@@ -20,21 +20,13 @@
 | [.github/workflows/](.github/workflows/) | 共享 GitHub Actions 工作流 |
 | [docs/repository-layout.md](docs/repository-layout.md) | 命名标准与录入维护规则 |
 
-## 原书与资料
+## 分类入口
 
-| 书籍 | TeX/QA | 原始 PDF |
-|---|---|---|
-| 汤家凤1800题 · 2021 · 数学一 | [tang1800-2021-m1](books/tang1800-2021-m1/) | [tang1800-2021-m1.pdf](pdf/tang1800-2021-m1.pdf) |
-| 张宇1000题 · 2023 · 数学一 | [zhang1000-2023-m1](books/zhang1000-2023-m1/) | [zhang1000-2023-m1.pdf](pdf/zhang1000-2023-m1.pdf) |
-| 汤家凤1800题 · 2023 · 数学一 | [tang1800-2023-m1](books/tang1800-2023-m1/) | [tang1800-2023-m1.pdf](pdf/tang1800-2023-m1.pdf) |
-| 汤家凤1800题 · 2023 · 数学二 | [tang1800-2023-m2](books/tang1800-2023-m2/) | [tang1800-2023-m2.pdf](pdf/tang1800-2023-m2.pdf) |
-| 张宇1000题 · 2025 · 数学二 | [zhang1000-2025-m2](books/zhang1000-2025-m2/) | [zhang1000-2025-m2.pdf](pdf/zhang1000-2025-m2.pdf) |
-| 李林880题 · 2025 · 数学二 | [lilin880-2025-m2](books/lilin880-2025-m2/) | [lilin880-2025-m2.pdf](pdf/lilin880-2025-m2.pdf) |
-| 武忠祥公式手册 · 2027 · 综合 | [wuzhongxiang-2027](books/wuzhongxiang-2027/) | [wuzhongxiang-2027.pdf](pdf/wuzhongxiang-2027.pdf) |
-| 李林880题 · 未标年 · 数学一 | [lilin880-m1](books/lilin880-m1/) | [lilin880-m1.pdf](pdf/lilin880-m1.pdf) |
-| 过关新千题 · 未标年 · 数学一 | [xinqianti-m1](books/xinqianti-m1/) | [xinqianti-m1.pdf](pdf/xinqianti-m1.pdf) |
-| 过关新千题 · 未标年 · 数学二 | [xinqianti-m2](books/xinqianti-m2/) | [xinqianti-m2.pdf](pdf/xinqianti-m2.pdf) |
-| 2026 考研数学二原创强化题（**自编，不是原书真题**） | [original-2026-m2](books/original-2026-m2/) | 无扫描原版 |
+- [统考习题、公式手册及参考 PDF](books/README.md)：逐书目录为唯一人工书目入口，不在首页重复整张书表。
+- 原书证明题：[高等数学](books/calculus-proof-examples-500/) · [线性代数与概率统计](books/linear-algebra-probability-proof-examples-500/)。
+- 扩展证明题：[高等数学合订](books/gaoshu-zhengming-1000/) · [线性代数与概率统计合订](books/xiandai-gaitong-zhengming-1000/)。
+- 原创模拟：[统考十五套](books/original-mock-15/) · [数学专业二十套](books/professional-math-mock-20/)。
+- [数学专业历年考研真题汇编](books/professional-math-postgraduate-exams/)。
 
 - **文件夹编号与原书原印题号不是一回事。** `chapters/001-函数极限与连续.tex` 表示排在第一个的录入分卷，序号代表卷内排列，后缀代表实际章节内容。原题号、跨页小问、原 PDF 物理页码应以每书 `qa.json` 和原始 PDF 核对。
 - 不得把未做的解答、数学最终审核或 PDF 视觉终验写成完成状态；自动录入遵守 `compiled`、`verified`、`math_final_review` 等实际证据。
