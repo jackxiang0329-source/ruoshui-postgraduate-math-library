@@ -1,0 +1,260 @@
+% 本章主卷与后补题已按原书页码归并；已录题干与既有解答保留。
+\section{基础高等数学第10章：基础高数第10章-积分几何应用补录}
+
+\subsection{原书 PDF 物理第29页}
+% 原来源分节标题：第10章\quad 积分几何应用（补录）
+\problem{第10章·1}{29}
+求曲线
+$\displaystyle y=\frac1{x^2+4x+5}$ 在区间 $(0,+\infty)$ 上
+与 $x$ 轴所围图形的面积。
+\end{tcolorbox}
+\begin{solution}
+曲线在给定区间上恒为正，
+\[
+S=\int_0^\infty\frac{\mathrm dx}{(x+2)^2+1}
+ =\left[\arctan(x+2)\right]_0^\infty
+ =\boxed{\frac{\pi}{2}-\arctan2}.
+\]
+\end{solution}
+
+
+\problem{第10章·2}{29}
+曲线
+$\displaystyle y=\frac{\ln x}{\sqrt x}$ 在 $[1,e^2]$
+上与 $x$ 轴所围图形的面积为多少？
+\end{tcolorbox}
+\begin{solution}
+因为 $\ln x\ge0$（$x\in[1,e^2]$），面积为
+\[
+S=\int_1^{e^2}\frac{\ln x}{\sqrt x}\,\mathrm dx.
+\]
+令 $u=\sqrt x$，则 $x=u^2$、$\mathrm dx=2u\,\mathrm du$，
+故
+\[
+S=4\int_1^e\ln u\,\mathrm du
+ =4[u\ln u-u]_1^e
+ =\boxed4.
+\]
+\end{solution}
+
+% 原来源分节标题：基础篇第10章：积分几何应用原印第3、4、7、11题查漏
+% 源PDF物理29页（原印18页）；前两题必要图形据原印以原生TikZ定性重绘，其余积分及曲线原生TeX。
+% 本次只补已缺题目/图，不增加解析或宣布数学、编译QA通过。
+\problem{基础高数第10章·3}{29}
+如图所示，抛物线 $y=(\sqrt2-1)x^2$ 把 $y=x(b-x)$（$b>0$）与 $x$ 轴所围成的闭区域分为面积为 $S_A$ 与 $S_B$ 的两部分，则（\quad）。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=2cm,y=2cm,scale=1]
+\draw[->] (-.1,0)--(2.1,0) node[right] {$x$};
+\draw[->] (0,-.1)--(0,1.4) node[above] {$y$};
+\draw[thick,domain=0:1.8,samples=80] plot (\x,{\x*(1.8-\x)}) node[pos=.34,above] {$y=x(b-x)$};
+\draw[thick,domain=0:1.55,samples=80] plot (\x,{(sqrt(2)-1)*\x*\x}) node[pos=.8,above,sloped] {$y=(\sqrt2-1)x^2$};
+\node at (.57,.51) {$S_A$};\node at (1.45,.21) {$S_B$};
+\node[below] at (1.8,0) {$b$};\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\par (A) $S_A<S_B$\qquad (B) $S_A=S_B$\qquad
+(C) $S_A>S_B$\qquad (D) $S_A$ 与 $S_B$ 的大小关系与 $b$ 的数值有关。
+\par\textit{曲线与分区依原PDF物理29页作可编辑定性示意；纵向比例不代表精确度量。}
+\end{tcolorbox}
+\begin{solution}
+设 $c=\sqrt2-1$。两抛物线除原点外交于
+$x_0=b/(1+c)=b/\sqrt2$。原图中 $S_A$ 为
+$0\le x\le x_0$ 时两曲线间区域的面积，因此
+\[
+S_A=\int_0^{x_0}[x(b-x)-cx^2]dx
+=\int_0^{x_0}[bx-\sqrt2\,x^2]dx
+=\frac{b^3}{12}.
+\]
+整体区域面积为
+$S_A+S_B=\int_0^b x(b-x)dx=b^3/6$，
+所以 $S_B=b^3/12$。
+因而对任意 $b>0$，$\boxed{S_A=S_B}$，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+
+\problem{基础高数第10章·4}{29}
+过点 $(p,\sin p)$ 作曲线 $y=\sin x$ 的切线（见图）。设该曲线与切线及 $y$ 轴所围成图形的面积为 $S_1$，曲线与直线 $x=p$ 及 $x$ 轴所围成图形的面积为 $S_2$，则（\quad）。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=2cm,y=1.5cm]
+\draw[->] (-.05,0)--(3.4,0) node[right] {$x$};\draw[->] (0,-.1)--(0,1.4) node[above] {$y$};
+\draw[thick,domain=0:3.12,samples=65] plot (\x,{sin(\x r)});
+\draw[thick,domain=0:1.15] plot (\x,{sin(.65 r)+cos(.65 r)*(\x-.65)});
+\draw[densely dashed] (.65,0)--(.65,{sin(.65 r)});
+\node[below] at (.65,0) {$p$};\node[left] at (.12,.26) {$S_1$};\node at (.40,.22) {$S_2$};\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\par (A) $\displaystyle\lim_{p\to0^+}\frac{S_2}{S_1+S_2}=\frac13$
+\qquad (B) $\displaystyle\lim_{p\to0^+}\frac{S_2}{S_1+S_2}=\frac12$
+\par (C) $\displaystyle\lim_{p\to0^+}\frac{S_2}{S_1+S_2}=\frac23$
+\qquad (D) $\displaystyle\lim_{p\to0^+}\frac{S_2}{S_1+S_2}=1$。
+\par\textit{原PDF物理29页切线及面积示意，坐标用可编辑TikZ定性重绘。}
+\end{tcolorbox}
+\begin{solution}
+令 $0<p<\pi/2$。$\sin x$ 在 $[0,p]$ 上为凹函数，
+所以切线 $T_p(x)=\sin p+(x-p)\cos p$ 在曲线上方。
+由两处实际的上下边界，
+\[
+S_2=1-\cos p,\qquad
+S_1=\int_0^p\bigl[T_p(x)-\sin x\bigr]\,\mathrm dx
+=p\sin p-\frac{p^2}2\cos p-1+\cos p .
+\]
+在 $p\to0^+$ 时，Taylor 展开给出
+$S_2=\tfrac12p^2+O(p^4)$ 及 $S_1=\tfrac18p^4+O(p^6)$。
+所以 $S_1/S_2\to0$，所求极限为 $\boxed1$，选 D。
+
+也可直接估计。对 \(0\le x\le p<\pi/2\)，
+\[
+0\le T_p(x)-\sin x=\int_x^p(t-x)\sin t\,\mathrm dt
+\le \frac{p}{2}(p-x)^2.
+\]
+再积分得 \(0\le S_1\le p^4/6\)。而 \(S_2\sim p^2/2\)，
+故比值结论也由夹逼得到。
+\end{solution}
+
+
+\problem{第10章·5}{29}
+设 $f$ 具有二阶连续导数，曲线 $y=f(x)$ 过 $(0,0)$，
+且在 $(1,a)$ 处与 $y=a^x$（$a>1$）相切。若
+\[
+\int_0^1xf''(x)\,\mathrm dx=2\ln2-2,
+\]
+求 $a$。
+\end{tcolorbox}
+\begin{solution}
+相切条件给出 $f(1)=a$、$f'(1)=a\ln a$，
+又 $f(0)=0$。分部积分：
+\[
+\int_0^1xf''(x)\,\mathrm dx
+ =[xf'(x)]_0^1-\int_0^1f'(x)\,\mathrm dx
+ =a\ln a-a.
+\]
+故 $a(\ln a-1)=2(\ln2-1)$。
+设 $H(a)=a\ln a-a$，在 $a>1$ 时 $H'(a)=\ln a>0$，
+严格递增。因 $a=2$ 满足方程，故唯一答案是 $\boxed2$。
+\end{solution}
+
+
+\problem{第10章·6}{29}
+平面区域 $D$ 由曲线段
+$y=\sin(\pi x)$（$0\le x\le1$）与 $x$ 轴围成。
+求 $D$ 绕 $y$ 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+采用柱壳法，
+\[
+V=2\pi\int_0^1x\sin(\pi x)\,\mathrm dx.
+\]
+分部积分得
+\[
+\int_0^1x\sin(\pi x)\,\mathrm dx
+=\left[-\frac{x\cos(\pi x)}\pi
+ +\frac{\sin(\pi x)}{\pi^2}\right]_0^1=\frac1\pi.
+\]
+故 $V=\boxed2$。
+\end{solution}
+
+
+\problem{基础高数第10章·7}{29}
+已知函数
+\[
+f(x)=x\int_1^x\frac{e^{t^2}}t\,\mathrm dt,
+\]
+则 $f(x)$ 在 $(0,1)$ 上的平均值为 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+区间长度为 \(1\)，平均值就是 \(\int_0^1f(x)\,\mathrm dx\)。
+写成
+\[
+-\int_0^1\mathrm dx\int_x^1\frac{x e^{t^2}}t\,\mathrm dt.
+\]
+在三角形 \(0<x\le t\le1\) 上，\(xe^{t^2}/t\le e\)，
+故被积函数绝对可积，允许换序。于是
+\[
+-\int_0^1 \frac{e^{t^2}}t
+\left(\int_0^t x\,\mathrm dx\right)\mathrm dt
+=-\frac12\int_0^1 t e^{t^2}\,\mathrm dt
+=\boxed{\frac{1-e}{4}}.
+\]
+\end{solution}
+
+
+\problem{第10章·8}{29}
+已知曲线 $L\colon y=e^{-x}$（$x\ge0$），设 $P$ 是 $L$ 上的动点，
+$V$ 是 $L$ 上从点 $A(0,1)$ 到点 $P$ 的一段弧绕 $x$ 轴
+旋转一周所得的旋转体体积。
+当 $P$ 经过 $\bigl(1,e^{-1}\bigr)$ 时，沿 $x$ 轴正方向的速度为 $1$。
+求此时 $V$ 关于时间 $t$ 的变化率。
+\end{tcolorbox}
+\begin{solution}
+令 $x(t)$ 为动点的横坐标。原题所述旋转体按截面理解：
+沿 $x$ 轴从 $0$ 到 $x(t)$，与轴垂直的截面是半径为 $e^{-u}$
+的圆盘，故
+\[
+V(t)=\pi\int_0^{x(t)}e^{-2u}\,\mathrm du,\qquad
+\frac{\mathrm dV}{\mathrm dt}=\pi e^{-2x(t)}x'(t).
+\]
+当 $P=(1,e^{-1})$ 时 $x(t)=1$，沿 $x$ 轴正方向的速度为 $1$
+意味着 $x'(t)=1$。故所求体积变化率为 $\boxed{\pi e^{-2}}$。
+\end{solution}
+
+
+\problem{第10章·9}{29}
+求曲线
+$y=\ln\sin x$（$\frac\pi6\le x\le\frac\pi3$）
+的弧长。
+\end{tcolorbox}
+\begin{solution}
+$y'=\cot x$。区间内 $\sin x>0$，
+故 $\sqrt{1+(y')^2}=\csc x$。
+弧长为
+\[
+L=\int_{\pi/6}^{\pi/3}\csc x\,\mathrm dx
+=\left[\ln\left|\tan\frac x2\right|\right]_{\pi/6}^{\pi/3}
+=\ln\frac{\tan(\pi/6)}{\tan(\pi/12)}
+=\boxed{\ln\frac{2+\sqrt3}{\sqrt3}}.
+\]
+\end{solution}
+
+
+\problem{第10章·10}{29}
+极坐标曲线 $r=e^\theta$ 从 $\theta=0$ 到
+$\theta=1$ 的弧长为多少？
+\end{tcolorbox}
+\begin{solution}
+极坐标曲线弧长公式为
+\[
+L=\int_0^1\sqrt{r(\theta)^2+[r'(\theta)]^2}\,\mathrm d\theta.
+\]
+由于 $r=r'=e^\theta$，得
+$L=\sqrt2\int_0^1e^\theta\,\mathrm d\theta
+=\boxed{\sqrt2(e-1)}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/10-定积分应用与原函数性质.tex
+
+\problem{基础高数第10章·11}{29}
+已知函数 $y=y(x)$ 由方程
+\[
+y^4-6xy+3=0,\qquad 1\le y\le2
+\]
+所确定，则曲线 $y=y(x)$ 从点 $\left(\frac23,1\right)$ 到点 $\left(\frac{19}{12},2\right)$ 的长度为 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+解出 \(x=y^3/6+1/(2y)\)，\(1\le y\le2\)。
+以 \(y\) 为参数，\((x(y),y)\) 的速度向量第二分量为 \(1\)，故在全区间都是正则参数曲线。
+由 \(x'(y)=(y^2-y^{-2})/2\)，且
+\[
+1+[x'(y)]^2=\tfrac14(y^2+y^{-2})^2,
+\]
+得弧长
+\[
+L=\tfrac12\int_1^2(y^2+y^{-2})\,\mathrm dy
+=\left[\frac{y^3}6-\frac1{2y}\right]_1^2=\boxed{\frac{17}{12}} .
+\]
+端点 \(y=1,2\) 分别给出题中的两个点。
+
+对 \(1<y\le2\)，\(x'(y)>0\)，所以该参数段确对应一支单值图像。
+在 \(y=1\) 处 \(x'(1)=0\)，切向量为 \((0,1)\)，是竖切线；
+参数速度却仍为 \(1\)，因而弧长积分在该端点无需除以零。
+\end{solution}

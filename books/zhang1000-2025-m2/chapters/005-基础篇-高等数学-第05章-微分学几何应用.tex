@@ -1,0 +1,180 @@
+% 按原书同章来源物理页归并主卷与历史补遗，原题/既有解答保持不变。
+\section{基础高等数学第5章：基础高数第5章-微分几何应用}
+
+\subsection{原书 PDF 物理第19页}
+% >>> SOURCE chapters/高等数学/05-微分学几何应用.tex
+% 原分段标题：第5章\quad 一元函数微分学的应用（一）——几何应用
+% 原 PDF 物理第19--20页；第19页第5题的二阶导函数图已依原印定性重绘。
+\problem{1}{19}
+函数 $y=e^x+\dfrac{e^{-x}}2$ 的最小值为多少？
+\end{tcolorbox}
+\begin{solution}
+由算术--几何平均不等式，
+$e^x+\frac12e^{-x}\ge2\sqrt{e^x\cdot\frac12e^{-x}}=\sqrt2$。
+当 $e^x=e^{-x}/2$，即 $x=-\frac12\ln2$ 时取等号，故最小值为 $\boxed{\sqrt2}$。
+\end{solution}
+
+
+\problem{2}{19}
+若函数 $f(x)=e^{-ax}-ex$ 的极值点小于零，求常数 $a$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+$f'(x)=-ae^{-ax}-e$。若存在驻点，必有 $a<0$，且驻点唯一，
+$x_0=-\dfrac1a\ln\!\left(-\dfrac ea\right)$。
+因 $-1/a>0$，条件 $x_0<0$ 等价于
+$\ln(-e/a)<0$，即 $-e/a<1$，也即 $a<-e$。
+又 $f''(x)=a^2e^{-ax}>0$，该驻点确为极小值点。
+故 $\boxed{a<-e}$。
+\end{solution}
+
+
+\problem{3}{19}
+设
+$f(x)=\begin{cases}\cos|x|-1,&x\le0,\\x\ln x,&x>0.\end{cases}$
+判断 $x=0$ 是下列哪一种点：
+(A) 可导点、极值点；(B) 不可导点、极值点；
+(C) 可导点、非极值点；(D) 不可导点、非极值点。
+\end{tcolorbox}
+\begin{solution}
+$f(0)=0$，在 $0$ 左侧附近 $\cos|x|-1<0$，右侧附近 $x\ln x<0$，
+故 $0$ 是严格局部极大值点。
+但右差商 $\frac{f(x)-f(0)}x=\ln x\to-\infty$（$x\to0^+$），
+右导数不存在，故选 $\boxed{\text{(B)}}$。
+\end{solution}
+
+
+\problem{4}{19}
+已知对一切 $x>0$ 恒有 $x^2+ax^{-3}\ge\dfrac{10}{3}$，
+求 $a$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+两边乘以 $x^3>0$，得
+$a\ge \frac{10}{3}x^3-x^5=:g(x)$。
+$g'(x)=10x^2-5x^4=5x^2(2-x^2)$，
+所以 $g$ 在 $(0,\sqrt2)$ 递增，在 $(\sqrt2,\infty)$ 递减，
+最大值为
+$g(\sqrt2)=\frac{20\sqrt2}{3}-4\sqrt2=\frac{8\sqrt2}{3}$。
+故 $\boxed{a\ge\frac{8\sqrt2}{3}}$。
+\end{solution}
+
+% 原分段标题：基础篇高数第5章原书补遗
+\problem{基础高数第5章·5}{19}
+已知函数 $y=f(x)$ 连续，其二阶导函数的图像如下图所示，则曲线 $y=f(x)$ 的拐点个数为（\quad）。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1.4cm,y=1cm]
+\draw[->] (-2.2,0)--(3.8,0) node[right] {$x$};
+\draw[->] (0,-1.45)--(0,2) node[above] {$f''(x)$};
+\draw[thick] (-1.9,-1.2) .. controls (-1.25,-.6) and (-.75,-.24) .. (-.55,0) .. controls (-.2,.45) and (-.02,1.15) .. (-.02,1.65);
+\draw[thick] (.02,-1.1) .. controls (.09,-.68) and (.16,-.29) .. (.23,0)
+  .. controls (.42,.79) and (.68,1.00) .. (1.03,.72) .. controls (1.35,.39) and (1.40,0) .. (1.92,0) .. controls (2.34,0) and (2.57,1.15) .. (2.94,1.55);
+\node[below] at (-.55,0) {$x_1$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (.23,0) {$x_2$};
+\node[below] at (1.92,0) {$x_3$};
+\end{tikzpicture}
+\end{center}
+\par (A) 1\qquad (B) 2\qquad (C) 3\qquad (D) 4。
+\par\textit{图形依原印物理第19页定性重绘；横坐标与曲线形状为示意。}
+\end{tcolorbox}
+\begin{solution}
+从原图读出：在 $x_1$、$0$、$x_2$ 的两侧，$f''$ 的符号分别由负变正、
+由正变负、由负变正。由二阶导数的符号，$f$ 在每个候选点左右的
+相邻区间内凹凸性相反；$f$ 在该点连续，故两侧的凹凸性可分别延伸
+至此端点，因而这三个点都是拐点。这个判据允许 $f''(0)$ 不存在。
+在 $x_3$ 的两侧 $f''$ 都为正，只有在 $x_3$ 点与横轴相切，
+$f$ 的凹凸性不变。所以共有 $\boxed3$ 个拐点，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{6}{19}
+设函数 $f(x)>0$ 且二阶可导，曲线 $y=\sqrt{f(x)}$
+有拐点 $(1,\sqrt2)$，$f'(1)=2$，求 $f''(1)$。
+\end{tcolorbox}
+\begin{solution}
+设 \(g(x)=\sqrt{f(x)}\)。由拐点坐标得 \(f(1)=2\)。
+\(g\) 在 \(1\) 处二阶可导。拐点两侧的凹凸性相反，故 \(g'\) 在两侧分别单调，且单调方向相反。
+又 \(g'\) 在 \(1\) 处连续，故 \(g'\) 在 \(1\) 处取局部极值，进而 \(g''(1)=0\)。
+链式法则给出
+\[
+g''(1)=\frac{f''(1)}{2\sqrt{f(1)}}-\frac{[f'(1)]^2}{4f(1)^{3/2}},
+\]
+所以 \(\boxed{f''(1)=[f'(1)]^2/(2f(1))=1}\)。
+\end{solution}
+
+
+\problem{7}{19}
+曲线 $y(x)=\ln|e^{2x}-1|$ 的斜渐近线是哪一条？
+(A) $y=2x+\frac1e$；(B) $y=2x$；
+(C) $y=-2x+\frac1e$；(D) $y=-2x$。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\to+\infty\)，\(y-2x=\ln(1-e^{-2x})\to0\)，
+故斜渐近线为 \(\boxed{y=2x}\)，选 \(\boxed{\mathrm B}\)。
+当 \(x\to-\infty\) 时 \(y\to0\)，对应的是水平渐近线。
+\end{solution}
+
+
+\problem{8}{19}
+曲线 $y=x\ln\!\left(e+\frac1x\right)$ 的斜渐近线是哪一条？
+(A) $y=x+e$；(B) $y=x-e$；
+(C) $y=x+\frac1e$；(D) $y=x-\frac1e$。
+\end{tcolorbox}
+\begin{solution}
+函数的实定义域是 \((-\infty,-1/e)\cup(0,+\infty)\)。
+当 \(x\to+\infty\) 或 \(x\to-\infty\) 时，
+\[
+y-x=x\ln\!\left(1+\frac1{ex}\right)\longrightarrow \frac1e,
+\]
+这里用到 \(\ln(1+u)/u\to1\)。
+故两端的斜渐近线相同，均为 \(\boxed{y=x+\frac1e}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{9}{19}
+曲线 $x^2-xy+y^2=1$ 在点 $(1,1)$ 处的曲率为多少？
+\end{tcolorbox}
+\begin{solution}
+令 \(F(x,y)=x^2-xy+y^2-1\)。在 \((1,1)\) 处 \(F_y=2y-x=1\ne0\)，
+故曲线在该点附近可表示为光滑函数 \(y(x)\)。
+对 \(F(x,y(x))=0\) 求导，得
+\[
+2x-y+(2y-x)y'=0,\qquad
+2-2y'+2(y')^2+(2y-x)y''=0 .
+\]
+在 \((1,1)\) 处由第一式得 \(y'=-1\)，由第二式得 \(y''=-6\)。
+从而曲率为
+\(\boxed{|y''|/(1+(y')^2)^{3/2}=3/\sqrt2}\)。
+
+还可令 \(u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2\)。原方程化为
+\(u^2/2+3v^2/2=1\)，所求点对应 \((u,v)=(\sqrt2,0)\)。
+参数化 \(u=\sqrt2\cos t,\ v=\sqrt{2/3}\sin t\)；
+在 \(t=0\) 速度大小为 \(\sqrt{2/3}\)，加速度垂直于速度、大小为 \(\sqrt2\)。
+曲率为 \(\sqrt2/(2/3)=3/\sqrt2\)，正交变换不改变此值。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第20页}
+
+\problem{10}{20}
+已知曲线 $y=f(x)$ 在点 $(0,1)$ 处的曲率圆方程为
+$(x-1)^2+y^2=2$，且当 $x\to0$ 时二阶可导函数 $f(x)$
+与 $a+bx+cx^2$ 的差为 $o(x^2)$。
+求 $a,b,c$，并在以下选项中选择：
+(A) $a=0,b=1,c=\frac32$；(B) $a=1,b=0,c=1$；
+(C) $a=1,b=1,c=-1$；(D) $a=1,b=0,c=-1$。
+\end{tcolorbox}
+\begin{solution}
+密切圆在切点与原曲线同切。圆心 $(1,0)$ 到切点 $(0,1)$
+的向量为 $(-1,1)$，故切向量 $(1,f'(0))$ 与其垂直，得 $f'(0)=1$。
+写 $q=f''(0)$。图像的带符号曲率为 $q/(1+f'(0)^2)^{3/2}$，
+正号对应左法向 $(-f'(0),1)$。圆心在右法向一侧，
+因为从切点到圆心的位移 $(1,-1)=-(-1,1)$。曲率半径为 $\sqrt2$，
+故 $q/(2\sqrt2)=-1/\sqrt2$，即 $q=-2$。
+也可直接展开经过切点的圆弧
+$y=\sqrt{2-(x-1)^2}=\sqrt{1+2x-x^2}=1+x-x^2+o(x^2)$；
+与曲线的二阶接触给出相同系数。
+因此 $f(x)=1+x-x^2+o(x^2)$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/05-微分学几何应用.tex

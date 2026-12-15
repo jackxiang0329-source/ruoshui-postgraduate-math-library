@@ -1,0 +1,261 @@
+% BEGIN ORIGINAL SOURCE: 021-中心极限定理-题面.tex
+\begin{ProofSection}{1.5.1}{依概率收敛和大数定律}{199--202}
+
+\ProofProblem{1}{199}{若 \(X_n\xrightarrow{P}X\) 且 \(g\) 连续，证明 \(g(X_n)\xrightarrow{P}g(X)\)。}
+
+\ProofProblem{2}{199}{若 \(X_n\xrightarrow{P}X\)、\(Y_n\xrightarrow{P}Y\)，且 \(g\) 在平面上连续，证明 \(g(X_n,Y_n)\xrightarrow{P}g(X,Y)\)。}
+
+\ProofProblem{3}{199}{若 \(X_n\xrightarrow{P}X\) 且 \(X_n\xrightarrow{P}Y\)，证明 \(P(X=Y)=1\)。}
+
+\ProofProblem{4}{199}{设 \(P(X_n\le Z_n\le Y_n)=1\)，且 \(X_n,Y_n\) 都依概率收敛于 \(Z\)。证明 \(Z_n\xrightarrow{P}Z\)。}
+
+\ProofProblem{5}{199}{若 \(X_n\xrightarrow{P}X\)、\(Y_n\xrightarrow{P}Y\)，证明 \(X_n\pm Y_n\xrightarrow{P}X\pm Y\)。}
+
+\ProofProblem{6}{199--200}{设 \(X_i\) 两两独立，且 \(DX_i\le C<\infty\)。记 \(\bar X_n=n^{-1}\sum_{i=1}^n X_i\)、\(\mu_n=n^{-1}\sum_{i=1}^n EX_i\)。证明 \(\bar X_n-\mu_n\xrightarrow{P}0\)。
+\variant{} 若这些变量还同分布，均值为 \(\mu\)、方差为 \(\sigma^2\)，证明 \(\bar X_n\xrightarrow{P}\mu\)。}
+
+\ProofProblem{7}{200}{设 \(X_i\) 两两独立且同分布，均值为 \(\mu\)、方差 \(\sigma^2<\infty\)。证明 \(n^{-1}\sum_{i=1}^n X_i\xrightarrow{P}\mu\)。}
+
+\ProofProblem{8}{200}{设 \(X_i\) 独立同分布，且 \(E|X_1|<\infty, EX_1=\mu\)。证明辛钦弱大数定律 \(\bar X_n\xrightarrow{P}\mu\)。}
+
+\ProofProblem{9}{200}{设 \(\nu_n\) 是 \(n\) 次独立伯努利试验的成功次数，每次成功概率为 \(p\)。证明频率 \(\nu_n/n\xrightarrow{P}p\)。}
+
+\ProofProblem{10}{200}{设每个 \(X_i\) 有有限二阶矩，且 \(D(\sum_{i=1}^n X_i)\to0\)。证明 \(n^{-1}\sum_{i=1}^n|X_i-EX_i|\xrightarrow{P}0\)。再写出归一化方差条件下的弱大数定律。}
+
+\ProofProblem{11}{201}{设 \(DX_i\le C\)，且当 \(|i-j|>1\) 时 \(X_i,X_j\) 独立。证明 \(n^{-1}\sum_{i=1}^n(X_i-EX_i)\xrightarrow{P}0\)。}
+
+\ProofProblem{12}{201}{设 \(c_{ij}=\operatorname{Cov}(X_i,X_j)\)，并有 \(c_{ii}\le C\)。分别在以下情形证明中心化平均值依概率趋于零。\par
+（1）\(c_{ij}\le0\)（\(i\ne j\)）。\par
+（2）\(c_{ij}\to0\) 当 \(|i-j|\to\infty\)，即远离对角线时一致趋零。}
+
+\ProofProblem{13}{201}{设 \(\nu_n\) 是前 \(n\) 次独立试验中事件 \(A\) 的出现次数，第 \(i\) 次出现概率为 \(p_i\)。证明 \(\nu_n/n-n^{-1}\sum_{i=1}^n p_i\xrightarrow{P}0\)。}
+
+\ProofProblem{14}{201}{设 \(X_i\) 独立同分布，均值 \(\mu\)，方差 \(\sigma^2\)，且 \(\sigma^2+\mu^2>0\)。分母为零时把左端的比值定义为零。证明 \[\frac{\sum_{i=1}^nX_i}{\sum_{i=1}^nX_i^2}\xrightarrow{P}\frac{\mu}{\sigma^2+\mu^2}.\]}
+
+\ProofProblem{15}{201}{设 \(X_i\) 独立同服从 \(U(0,1)\)，\(\Delta_i=1/n\)。证明 \(\sum_{i=1}^n e^{-X_i^2}\Delta_i\xrightarrow{P}\int_0^1e^{-x^2}\,\mathrm dx\)。}
+
+\ProofProblem{16}{201}{设 \(X_i\) 独立同服从 \(U(a,b)\)，\(a<b\)，且 \(g\in C[a,b]\)。证明 \(n^{-1}\sum g(X_i)\xrightarrow{P}(b-a)^{-1}\int_a^b g(x)\,\mathrm dx\)。}
+
+\ProofProblem{17}{202}{设 \(X_i\) 独立同服从 \(U(a,b)\)，\(a<b\)、\(f,g\in C[a,b]\) 且 \(g>0\)。证明 \[\frac{\sum_{i=1}^n f(X_i)}{\sum_{i=1}^n g(X_i)}\xrightarrow{P}\frac{\int_a^b f(x)\,\mathrm dx}{\int_a^b g(x)\,\mathrm dx}.\]}
+
+\ProofProblem{18}{202}{设 \(X_i\) 独立同服从 \(U(-1,2)\)。证明 \(n^{-1}\sum_{i=1}^n X_i^2\xrightarrow{P}1\)。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.5.2}{中心极限定理}{202--204}
+
+\ProofProblem{1}{202}{利用列维–林德伯格中心极限定理证明棣莫弗–拉普拉斯定理的积分形式。再核对二项分布在标准化取值有界时的局部正态近似。}
+
+\ProofProblem{2}{202}{设 \(X_i\) 独立同分布，\(EX_i=\mu\)、\(DX_i=\sigma^2>0\)。设 \(\Delta>0\)、\(0<\alpha<1\)。利用中心极限定理，在 \(P(|\bar X_n-\mu|\ge\Delta)=\alpha\) 中用 \((n,\alpha,\Delta)\) 的任意两个近似估计另一个。}
+
+\ProofProblem{3}{202}{设 \(X_i\) 独立同服从 \(U(0,1)\)。构造由 \(X_1,\ldots,X_n\) 组成、当 \(n\) 大时近似标准正态的随机变量。}
+
+\ProofProblem{4}{202}{独立同分布的产品箱重均值为 50 千克、标准差为 5 千克。载重上限为 5000 千克。用中心极限定理估算，按 97.7\% 的不超载概率目标，最多可装多少箱。}
+
+\ProofProblem{5}{202--203}{将 \(n\) 个观测数据四舍五入为整数后相加。假设各舍入误差独立同服从 \(U(-1/2,1/2)\)。设 \(0<\alpha<1\)。用中心极限定理估计误差和的绝对值超过 \(C>0\) 的概率，并估算使该绝对值小于 \(C\) 的概率达到 \(1-\alpha\) 时可相加的数据个数。}
+
+\ProofProblem{6}{203}{设 \(X\sim U(0,1)\)，十进制各位数字为 \(X_i\)，\(S_n=\sum_{i=1}^n X_i\)。证明 \((S_n-ES_n)/\sqrt{DS_n}\xrightarrow{d}N(0,1)\)。}
+
+\ProofProblem{7}{203}{独立掷均匀骰子 \(n\) 次，记点数和为 \(S_n\)。证明 \((6S_n-21n)/\sqrt{105n}\xrightarrow{d}N(0,1)\)。}
+
+\ProofProblem{8}{203}{设 \(Q_n\sim\chi^2_n\)。证明 \((Q_n-n)/\sqrt{2n}\xrightarrow{d}N(0,1)\)。}
+
+\ProofProblem{9}{203}{设 \(T_n\sim t_n\)。证明 \(T_n\xrightarrow{d}N(0,1)\)。}
+
+\ProofProblem{10}{203}{设 \(a_n=e^{-n}\sum_{k=0}^n n^k/k!\)。证明 \(a_n\to1/2\)。}
+
+\ProofProblem{11}{203}{设试验只发生成功、失败，概率为 \(p_1,p_2>0\)，次数 \(\nu_1,\nu_2\) 来自 \(n\) 次独立重复试验。证明 \(K=(\nu_1-np_1)^2/(np_1)+(\nu_2-np_2)^2/(np_2)\) 依分布收敛于 \(\chi^2_1\)。}
+
+\ProofProblem{12}{203--204}{交换台有 \(n\) 部分机、\(k\) 条外线，每台独立以概率 \(p\in(0,1)\) 呼叫，\(q=1-p\)。若把及时接通定义为总呼叫数不超过 \(k\)，用中心极限定理估计达到概率 \(\alpha\in(0,1)\) 所能容纳的最大分机数，并写出相应二次方程。}
+
+\ProofProblem{13}{204}{设 \(X_k\) 相互独立，且 \(P(X_k=k)=P(X_k=-k)=1/2\)。证明其和经中心化和方差标准化后满足中心极限定理。}
+
+\ProofProblem{14}{204}{设 \(X_k\) 独立，在 \(-k,0,k\) 处的概率分别为 \(1/(2\sqrt k),1-1/\sqrt k,1/(2\sqrt k)\)。证明其和经方差标准化后满足中心极限定理。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 021-中心极限定理-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第五章 中心极限定理}
+\fi
+% BEGIN ORIGINAL SOURCE: 022-中心极限定理-解析.tex
+\begin{SolutionSection}{1.5.1}{2.5.1}{依概率收敛和大数定律}{396--410}
+
+\noindent\textbf{第 396 页方法提示}\enspace 对任意 \(\varepsilon>0\) 均有 \(P(|X_n-X|\ge\varepsilon)\to0\) 时，称 \(X_n\) 依概率收敛于 \(X\)。切比雪夫、伯努利和辛钦三种大数定律分别在第 6、9、8 题核查。
+
+\ProofSolution{1}{给定 \(\varepsilon,\eta>0\)，取 \(M>0\) 使 \(P(|X|>M)<\eta\)。由 \(g\) 在 \([-M-1,M+1]\) 上一致连续，存在常数 \(0<\delta<1\)，使 \(|X|\le M\)、\(|X_n-X|<\delta\) 时有 \(|g(X_n)-g(X)|<\varepsilon\)。于是
+\[
+P(|g(X_n)-g(X)|\ge\varepsilon)\le\eta+P(|X_n-X|\ge\delta).
+\]
+先令 \(n\to\infty\)，再令 \(\eta\downarrow0\) 即得。
+\checknote{原印第 397 页把依赖基点的连续性半径直接用在随机基点 \(X\) 上。先限制到高概率紧区间，便能使用固定半径。}}
+
+\ProofSolution{2}{记 \(T_n=(X_n,Y_n),T=(X,Y)\)，取最大坐标范数。对任意 \(\delta>0\)，事件 \(\|T_n-T\|_\infty\ge\delta\) 是两坐标误差越过阈值的并集，故其概率趋于零。给定 \(\varepsilon,\eta>0\)，先取 \(M\) 使 \(P(\|T\|_\infty>M)<\eta\)，再由 \(g\) 在 \([-M-1,M+1]^2\) 上的一致连续性选 \(0<\delta<1\)。同第 1 题，不满足 \(|g(T_n)-g(T)|<\varepsilon\) 的概率上极限至多为 \(\eta\)。令 \(\eta\downarrow0\)。
+\checknote{原印评注中的比值推论需要 \(P(Y=0)=0\)。此时小分母事件可由 \(P(|Y|\le2\delta)+P(|Y_n-Y|\ge\delta)\) 控制，故可先使用连续函数 \(xy/\max(y^2,\delta^2)\)，再让 \(\delta\downarrow0\)。有限样本分母为零时可任意赋值。}
+原印的和、差、积三条推论，分别用连续函数 \(x+y\)、\(x-y\)、\(xy\)。商需要 \(P(Y\ne 0)=1\)；例如若仅有 \(P(Y\ne0)>0\)，则目标商甚至可能在正概率事件上无定义。}
+
+\ProofSolution{3}{对任意 \(\varepsilon>0\)，有 \(P(|X-Y|>\varepsilon)\le P(|X-X_n|>\varepsilon/2)+P(|Y-X_n|>\varepsilon/2)\to0\)。取 \(\varepsilon=1/k\) 后用可数并，得所求。}
+
+\ProofSolution{4}{在概率 1 的事件 \(X_n\le Z_n\le Y_n\) 上，若 \(Z_n-Z\ge\varepsilon\) 则 \(Y_n-Z\ge\varepsilon\)，若 \(Z_n-Z\le-\varepsilon\) 则 \(X_n-Z\le-\varepsilon\)。因此
+\[
+P(|Z_n-Z|\ge\varepsilon)
+\le P(|Y_n-Z|\ge\varepsilon)+P(|X_n-Z|\ge\varepsilon)\longrightarrow0.
+\]
+\checknote{第 399 页第一行的两个中心应同为 \(Z\)，如其后使用的事件包含关系所示。}}
+
+\ProofSolution{5}{和或差的误差的绝对值不超过 \(|X_n-X|+|Y_n-Y|\)。若它大于 \(\varepsilon\)，则至少一项大于 \(\varepsilon/2\)。用并集界即得。}
+
+\ProofSolution{6}{两两独立使不同项的协方差为零，因此 \(E\bar X_n=\mu_n\) 且 \(D\bar X_n=n^{-2}\sum_i DX_i\le C/n\)。由切比雪夫不等式，\(P(|\bar X_n-\mu_n|\ge\varepsilon)\le C/(n\varepsilon^2)\)。
+\variant{} 同分布时 \(\mu_n=\mu\)，\(D\bar X_n=\sigma^2/n\)，代入同一估计即可。}
+
+\ProofSolution{7}{方差之和公式只需两两不相关，得 \(D\bar X_n=\sigma^2/n\)。再用切比雪夫不等式。}
+
+\ProofSolution{8}{固定 \(M>0\)，令 \(Y_i=X_i\mathbf1_{\{|X_i|\le M\}}\) 并记 \(a_M=E[|X_1|\mathbf1_{\{|X_1|>M\}}]\)。由可积性 \(a_M\to0\)，且 \(|EY_1-\mu|\le a_M\)。对给定 \(\varepsilon>0\)，取 \(M\) 使 \(a_M<\varepsilon/3\)，则
+\[
+P(|\bar X_n-\mu|>\varepsilon)\le
+P(|\bar Y_n-EY_1|>\varepsilon/3)+3a_M/\varepsilon .
+\]
+第一项由有界方差的大数定律处理，第二项由 \(E|\bar X_n-\bar Y_n|\le a_M\) 和马尔可夫不等式得到。先令 \(n\to\infty\)，再令 \(M\to\infty\)。
+\checknote{原印第 401–402 页只按连续型情形写出证明，并把两项偏差的并事件写成了交事件。固定截断用期望表示，适用于任意分布；两两独立已足以应用第 6 题。}
+\par\smallskip\noindent\textbf{另解}\enspace 原印令 \(Y_{i,n}=X_i\mathbf1_{\{|X_i|<n\delta\}}\)，其中 \(\delta>0\) 固定。
+因为 \(E Y_{1,n}^2\le n\delta E|X_1|\)，截断均值的方差至多为 \(\delta E|X_1|\)。
+而原样本均值与截断均值不同的概率至多为
+\[
+ nP(|X_1|\ge n\delta)
+ \le\delta^{-1}E[|X_1|\mathbf1_{\{|X_1|\ge n\delta\}}]\longrightarrow0.
+\]
+又 \(EY_{1,n}\to\mu\)。对固定误差阈值先令 \(n\to\infty\)，再令 \(\delta\downarrow0\)，用切比雪夫界得结论。}
+
+\ProofSolution{9}{和的均值为 \(np\)，方差为 \(np(1-p)\)。切比雪夫不等式给出频率偏离 \(p\) 至少 \(\varepsilon\) 的概率不超过 \(p(1-p)/(n\varepsilon^2)\le 1/(4n\varepsilon^2)\)。该界包含 \(p=0,1\) 两端点。
+\par\smallskip\noindent\textbf{原印第二证}\enspace 频率是独立同分布的成功示性变量的平均，每项期望为 \(p\)。直接应用第 8 题即得。}
+
+\ProofSolution{10}{记 \(T_0=0\)、\(T_n=\sum_{i=1}^n(X_i-EX_i)\)。由题设 \(\|T_n\|_2=\sqrt{DT_n}\to0\)，从而
+\[
+E|X_n-EX_n|\le\|T_n-T_{n-1}\|_2\le\|T_n\|_2+\|T_{n-1}\|_2\longrightarrow0.
+\]
+其算术平均也趋于零，再用马尔可夫不等式即得题设结论。若只假设 \(DT_n/n^2\to0\)，由切比雪夫不等式得 \(T_n/n\xrightarrow{P}0\)。
+\checknote{原印第 403 页把逐项取绝对值后求和误写成先求和再取绝对值。令 \(X_{2j-1}=Z,X_{2j}=-Z\)，其中 \(Z\) 等概率取 \(\pm1\)。此时 \(DT_n/n^2\to0\)，但逐项绝对值的平均恒等于 1。}
+\par 第一问的证明实际得到 \(E[n^{-1}\sum_{i=1}^n|X_i-EX_i|]\to0\)，即这一非负平均值还依 \(L^1\) 收敛到零。}
+
+\ProofSolution{11}{方差展开中，非相邻且互异的指标协方差为零。由柯西–施瓦茨，相邻项的协方差绝对值至多为 \(C\)。所以 \(D(\sum_{i=1}^nX_i)\le nC+2(n-1)C\)，取归一化后由切比雪夫不等式即得。
+\checknote{原印第 404 页写相邻项的协方差不为零；题设也允许相邻项的协方差为零。}}
+
+\ProofSolution{12}{第一种情形，平均值方差不超过 \(C/n\)。第二种情形，由柯西–施瓦茨知 \(|c_{ij}|\le C\)。给定 \(\delta>0\)，选固定 \(M\) 使 \(|i-j|>M\) 时 \(|c_{ij}|<\delta\)。带内至多有 \((2M+1)n\) 项，故方差上界为 \(C(2M+1)/n+\delta\)。对固定 \(\delta\)，先取 \(n\to\infty\) 的上极限，得到不超过 \(\delta\)；再令 \(\delta\downarrow0\)，方差趋于零。两种情形均可应用切比雪夫不等式。
+按第 405 页逐条对角线计数，固定带宽 \(M<n\) 时带内有
+\[
+ n+2\sum_{j=1}^{M}(n-j)=(2M+1)n-M(M+1)
+\]
+项。带外每项绝对值小于 \(\delta\)，故固定 \(\delta\) 的上极限至多为 \(\delta\)，最后才令 \(\delta\downarrow0\)。}
+
+\ProofSolution{13}{每个事件的示性变量方差至多 1/4，且独立。故频率与平均概率之差的期望为零、方差至多 \(1/(4n)\)，由切比雪夫不等式即得。}
+
+\ProofSolution{14}{令 \(c=EX_1^2=\sigma^2+\mu^2>0\)。分别对 \(X_i,X_i^2\) 用辛钦大数定律，得 \(\bar X_n\xrightarrow{P}\mu\) 与 \(B_n=n^{-1}\sum_i X_i^2\xrightarrow{P}c\)。函数 \((x,b)\mapsto x/\max(b,c/2)\) 连续，在 \(B_n\ge c/2\) 时等于原比值。因 \(P(B_n<c/2)\to0\)，可用连续映射定理得到所求极限。
+\checknote{原印未处理分母为零。若 \(p_0=P(X_1=0)\)，则分母为零的概率为 \(p_0^n\)，其中 \(p_0<1\)。}}
+
+\ProofSolution{15}{令 \(Y_i=e^{-X_i^2}\)。这些变量独立同分布、取值在 \([e^{-1},1]\) 内，且 \(EY_i=\int_0^1e^{-x^2}\,\mathrm dx\)。左端是 \(\bar Y_n\)，用弱大数定律即得。也可直接用 \(D\bar Y_n=DY_1/n\) 及切比雪夫不等式。样本点在整个 \([0,1]\) 上均匀抽取。
+\checknote{原印的等长分割只用于给出权重 \(1/n\)。题设的 \(X_i\) 都在整个区间上同分布，可不落在各自编号的小区间。}}
+
+\ProofSolution{16}{由连续性，\(g\) 在 \([a,b]\) 有界，所以 \(g(X_i)\) 为独立同分布的有界变量。其均值是 \(\int_a^b g(x)\,\mathrm dx/(b-a)\)。应用弱大数定律便得到式中的归一化积分。}
+
+\ProofSolution{17}{分子与分母同除以 \(n\)，记得到的两个平均为 \(A_n,B_n\)。由上一题，它们分别依概率趋于
+\[
+Ef(X_1),\qquad Eg(X_1).
+\]由 \(g\) 在紧区间连续且严格为正，\(m=\min_{[a,b]}g>0\)。函数 \((x,y)\mapsto x/\max(y,m/2)\) 连续且在 \(B_n\) 处等于普通商。用连续映射定理并约去两个均值中相同的 \(1/(b-a)\) 即得。
+\checknote{原印用连续性作事件包含时，右端两坐标的阈值应为所选的 \(\delta\)。同一 \(X_i\) 产生的 \(f(X_i)\) 与 \(g(X_i)\) 无须相互独立。}}
+
+\ProofSolution{18}{\(EX_i^2=\frac13\int_{-1}^2 x^2\,\mathrm dx=1\)，由于平方变量独立同分布且有界，由弱大数定律即得。
+也可按原印先算 \(EX_i=1/2\)、\(DX_i=9/12\)，故 \(EX_i^2=9/12+(1/2)^2=1\)。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.5.2}{2.5.2}{中心极限定理}{410--421}
+
+\noindent\textbf{第 410–411 页方法提示}\enspace 对独立同分布且有有限正方差 \(\sigma^2\) 的变量，中心化和除以 \(\sigma\sqrt n\) 依分布收敛于标准正态。对独立但非同分布的变量，令 \(s_n^2=\sum_{i\le n}DX_i>0\)。若存在 \(\delta>0\) 使 \(s_n^{-2-\delta}\sum_{i\le n}E|X_i-EX_i|^{2+\delta}\to0\)，同样得到标准正态极限。原印的李雅普诺夫定理段落遗漏独立性条件。
+
+\ProofSolution{1}{设 \(0<p<1\)、\(q=1-p\)。将 \(S_n\sim B(n,p)\) 写成 \(n\) 个独立同分布的伯努利变量之和。每项均值为 \(p\)、方差为 \(pq>0\)，所以独立同分布的中心极限定理给出
+\[
+\frac{S_n-np}{\sqrt{npq}}\xrightarrow{d}N(0,1).
+\]
+因极限分布函数连续，这就给出固定标准化区间上的积分形式；区间端点取等与否均可。
+\par 对局部形式，设 \(z_k=(k-np)/\sqrt{npq}\) 有界，\(v=k/n\)。斯特林公式给出
+\[
+P(S_n=k)\sim\frac{e^{-nH(v)}}{\sqrt{2\pi nv(1-v)}},\qquad
+H(v)=v\ln(v/p)+(1-v)\ln((1-v)/q).
+\]
+这里 \(H(p)=H'(p)=0\)、\(H''(p)=1/(pq)\)，故由泰勒公式 \(nH(v)=z_k^2/2+O(n^{-1/2})\)，而 \(v(1-v)\to pq\)。于是局部近似为 \(e^{-z_k^2/2}/\sqrt{2\pi npq}\)；上述近似对有界的 \(z_k\) 一致。
+\checknote{第 410 页列出的局部公式需要另证；一般的依分布收敛本身仅推出区间概率的收敛。此处用斯特林公式单独核查逐点质量。}}
+
+\ProofSolution{2}{记 \(V_n=\sqrt n(\bar X_n-\mu)/\sigma\)，其分布函数依中心极限定理收敛到 \(\Phi\)。由于 \(\Phi\) 连续，分布函数的单调性和有限网格夹逼给出一致收敛；左极限也满足同一一致误差界。于是
+\[
+\alpha=P\bigl(|V_n|\ge\sqrt n\Delta/\sigma\bigr)
+\approx 2[1-\Phi(\sqrt n\Delta/\sigma)].
+\]
+若已知 \(\alpha\)，令 \(z=\Phi^{-1}(1-\alpha/2)\)，则 \(\Delta\approx\sigma z/\sqrt n\)，\(n\approx(\sigma z/\Delta)^2\)。在正态近似中用 \(\alpha\) 作为允许误差概率的上限时，样本量向上取整。
+\checknote{原印第 412 页把 \(\{|\bar X_n-\mu|\ge\Delta\}\) 的补事件写成了 \(\le\Delta\)。一般分布可能在边界上有质量。}
+\checknote{第 412 页所说由两个量确定第三个量，在这里是正态近似下的反解。原概率可能随 \(\Delta\) 跳跃，且 \(n\) 只能取整数。}}
+
+\ProofSolution{3}{取 \(U_n=\sqrt{12/n}\sum_{i=1}^n(X_i-1/2)\)。因 \(EX_i=1/2\)、\(DX_i=1/12\)，由独立同分布的中心极限定理，\(U_n\xrightarrow{d}N(0,1)\)。例如 \(n=12\) 时得到原印所列的 \(U_{12}=\sum_{i=1}^{12}X_i-6\)，其分布是有界的，正态分布用于近似。}
+
+\ProofSolution{4}{装 \(n\) 箱时，总重量 \(T_n\) 的均值为 \(50n\)，标准差为 \(5\sqrt n\)。正态近似给出
+\[
+P(T_n\le5000)\approx \Phi\!\left(\frac{5000-50n}{5\sqrt n}\right).
+\]
+括号内的值严格递减。\(n=98\) 时近似概率为 \(0.9783\)，\(n=99\) 时为 \(0.8426\)。故按此模型作正态近似，最多装 98 箱。
+\checknote{原印第 413 页重写标准化变量时漏了分母的 5。仅凭均值、方差和独立同分布，无法保证具体的有限样本概率。例如箱重取 \(49.95,550\)，概率依次为 \(10000/10001,1/10001\)，均值和标准差仍是 50、5。100 箱全为轻箱的概率至少为 \(1-100/10001>0.99\)，且这时不超载。}}
+
+\ProofSolution{5}{记误差和为 \(R_n\)。在题设舍入模型下，\(ER_n=0\)、\(DR_n=n/12\)。故
+\[
+P(|R_n|>C)\approx2[1-\Phi(C\sqrt{12/n})].
+\]
+令 \(z=\Phi^{-1}(1-\alpha/2)>0\)。在正态近似下要求 \(P(|R_n|<C)\ge1-\alpha\)，即 \(C\sqrt{12/n}\ge z\)。解得 \(n\le12C^2/z^2\)，近似上限按向下取整理解。
+\checknote{原印第 414 页对绝对值超过 \(C\) 的概率漏算一侧尾部，并颠倒了 \(\alpha\) 与 \(1-\alpha\)。独立均匀是舍入误差的模型假设。}}
+
+\ProofSolution{6}{除去概率为零的十进制端点。对任意 \(a_1,\ldots,a_n\in\{0,\ldots,9\}\)，令 \(k=\sum_{i=1}^n 10^{n-i}a_i\)。前 \(n\) 位等于这些数字的事件是 \(X\in[k/10^n,(k+1)/10^n)\)，概率 \(10^{-n}\)，等于各位边缘概率的乘积。这证明了数字列独立，且每位在 \(0,\ldots,9\) 上均匀。每位的均值为 \(9/2\)、方差为 \(33/4\)，应用中心极限定理即得。}
+
+\ProofSolution{7}{单次点数的均值为 \(7/2\)、方差为 \(35/12\)。所给变量正是对和减均值后除以标准差的形式，故结论由中心极限定理得到。}
+
+\ProofSolution{8}{取独立标准正态变量 \(Z_i\)，则 \(\sum_{i=1}^nZ_i^2\) 与 \(Q_n\) 同分布。标准正态二、四阶矩分别为 \(1,3\)，故 \(EZ_i^2=1\)、\(D(Z_i^2)=3-1=2\)。将平方和标准化后应用中心极限定理。
+\checknote{原印第 416 页把 \(2n\) 标成了期望，它是卡方变量的方差。}}
+
+\ProofSolution{9}{取 \(Z,Z_1,Z_2,\ldots\) 相互独立且标准正态，令 \(Q_n=\sum_{i=1}^nZ_i^2\)。按 \(t\) 分布的构造，\(T_n\) 与 \(Z/\sqrt{Q_n/n}\) 同分布。由 \(E(Q_n/n)=1\)、\(D(Q_n/n)=2/n\) 知 \(Q_n/n\xrightarrow{P}1\)。斯卢茨基定理给出该商依分布趋于 \(Z\)。
+在上述共同构造中，\(Q_n/n\xrightarrow{P}1\)，而同一个 \(Z\) 在每个 \(n\) 都固定为分子。连续映射给出 \(Z/\sqrt{Q_n/n}\xrightarrow{P}Z\)。对任意具有指定边缘分布的 \(T_n\)，由同分布转移的是依分布结论。}
+
+\ProofSolution{10}{令 \(S_n\) 为 \(n\) 个独立 \(\operatorname{Pois}(1)\) 变量之和，则 \(a_n=P(S_n\le n)=P((S_n-n)/\sqrt n\le0)\)。中心极限定理给出极限为 \(\Phi(0)=1/2\)。}
+
+\ProofSolution{11}{由 \(\nu_2=n-\nu_1\) 和 \(p_2=1-p_1\) 化简得 \(K=(\nu_1-np_1)^2/(np_1p_2)\)。这是标准化二项变量的平方，由中心极限定理和连续映射定理得到卡方极限。}
+
+\ProofSolution{12}{令 \(B_n\sim B(n,p)\) 为总呼叫数，\(u=\Phi^{-1}(\alpha)\)。不加连续性校正时，正态近似的要求是 \((k-np)/\sqrt{npq}\ge u\)。令 \(t=\sqrt n>0\)，得到 \(pt^2+u\sqrt{pq}\,t-k\le0\)。当 \(k>0\)，边界的唯一正根给出
+\[
+t_* = \frac{\sqrt{u^2pq+4pk}-u\sqrt{pq}}{2p},\qquad
+n_{\max}\approx\lfloor t_*^2\rfloor .
+\]
+\(k=0\) 时直接检查 \(-p\sqrt n/\sqrt{pq}\ge u\)。若对原边界式平方，则有 \(p^2n^2-(2kp+pqu^2)n+k^2=0\)，解须满足原式。连续性校正可把 \(k\) 换为 \(k+1/2\)。
+\par 以 \(k=30,p=0.12,\alpha=0.95\) 为例，未校正的边界为 \(188.797\)，估算可容纳 188 部。精确二项分布给出 \(P(B_{190}\le30)\approx0.95278\)、\(P(B_{191}\le30)\approx0.94989\)。该概率随 \(n\) 非增，因为新增一部分机只会增加或保持总呼叫数，故这个模型的精确最大容量为 190 部。
+\checknote{原印二次式中分位数漏平方，且题面误写成求「最少部数」。若以某台已发起呼叫为条件，仍要求所有呼叫都能接通，应计算其余 \(n-1\) 部分机的呼叫数不超过 \(k-1\) 的概率。}
+以本题数值代入，二次项和一次项给出 \(0.0144n^2-7.48570n+900=0\)。两个近似根为 \(188.797\) 与 \(331.044\)；后者使 \(30-0.12n<0\)，与平方前正分位数的右侧符号矛盾。}
+
+\ProofSolution{13}{各项均值为零，方差为 \(k^2\)，总标准差满足
+\[
+s_n^2=\sum_{k=1}^n k^2=n(n+1)(2n+1)/6.
+\]
+由于 \(|X_k|\le n\)（\(k\le n\)）且 \(n/s_n\to0\)，对每个 \(\varepsilon>0\)，当 \(n\) 足够大时所有截断事件 \(|X_k|>\varepsilon s_n\) 为空。林德伯格条件成立，故 \(\sum_{k=1}^nX_k/s_n\xrightarrow{d}N(0,1)\)。
+\checknote{原印同时写了「同分布」和第 \(k\) 项取 \(\pm k\)。这里保留各项列出的分布与相互独立的条件。}
+\par\smallskip\noindent\textbf{原印矩判别法}\enspace 当 \(\delta=1\) 时，
+\[
+ \frac{\sum_{k=1}^n E|X_k|^3}{s_n^3}
+ =\frac{n^2(n+1)^2/4}{[n(n+1)(2n+1)/6]^{3/2}}
+ =O(n^{-1/2}),
+\]
+故也满足李雅普诺夫条件。}
+
+\ProofSolution{14}{由对称性有 \(EX_k=0\)，且 \(DX_k=k^2/\sqrt k=k^{3/2}\)。对幂和用单调函数的积分上下界，得
+\[
+s_n^2=\sum_{k=1}^n k^{3/2}\sim\frac25 n^{5/2}.
+\]
+所以 \(n/s_n\to0\)。由于 \(|X_k|\le k\le n\)，与上一题相同，林德伯格和对每个固定的正截断比例最终为零，故标准化和依分布趋于标准正态。
+\par\smallskip\noindent\textbf{原印矩判别法}\enspace 对任意 \(\delta>0\)，\(E|X_k|^{2+\delta}=k^{3/2+\delta}\)。分子矩和为 \(O(n^{5/2+\delta})\)，而 \(s_n^{2+\delta}\sim (2/5)^{1+\delta/2}n^{5(2+\delta)/4}\)，故比值为 \(O(n^{-\delta/4})\to0\)。
+\checknote{第 420 页脚注把大 \(O\) 等同于比值有非零极限。标准大 \(O\) 只要求适当倍数的上界；控制这里的分母需要下界，以上渐近等价提供该下界。}}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 022-中心极限定理-解析.tex

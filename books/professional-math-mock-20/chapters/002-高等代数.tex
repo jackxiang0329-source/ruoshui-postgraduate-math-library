@@ -1,0 +1,1071 @@
+\section{高等代数}
+\exam{第一套（基础）}
+\Q{10}{多项式辗转相除与相容同余}{在 $\mathbb{Q}[x]$ 中设 $p=x^5-1,\ q=x^3-1$。求首一最大公因式及一组裴蜀等式；求满足 $f\equiv x\pmod p,\ f\equiv1\pmod q$ 的全部多项式。}{
+\step{5} 在 $\mathbb Q[x]$ 中作带余除法，\[\begin{aligned}p&=x^2q+(x^2-1),\\q&=x(x^2-1)+(x-1),\\x^2-1&=(x+1)(x-1).\end{aligned}\] 最后一个非零余式 $x-1$ 已为首一多项式，故为最大公因式。反向代入第二个等式，$x-1=q-x(p-x^2q)=(1+x^3)q-xp$，即所求裴蜀等式。
+\step{5} 注意 $x^6-x=x(x^5-1)=xp$，$x^6-1=(x^3+1)(x^3-1)=(x^3+1)q$，故 $f_0=x^6$ 同时满足两条同余。任意解 $f$ 与 $f_0$ 的差被 $p,q$ 同时整除；反之任意这样的差都给出解。写 $p=(x-1)p_1,q=(x-1)q_1$，则 $p_1,q_1$ 互素。由整除性质，公倍式恰为 $(x-1)p_1q_1$ 的倍式。因此全部解为\[f=x^6+\frac{(x^5-1)(x^3-1)}{x-1}h(x),\qquad h\in\mathbb Q[x].\] 该结论兼顾必要性和充分性，并非仅给出一个特解。
+\algebrascore{\scorepart{1}{\criterion{3}{完成带余除法并确定首一最大公因式}\criterion{2}{回代得到裴蜀等式}}\scorepart{2}{\criterion{2}{验证六次多项式满足两同余}\criterion{3}{由公倍式刻画全部解}}}
+}
+\Q{10}{循环稀疏行列式与排列符号}{设 $n\ge3$，矩阵 $A$ 的主对角元为 $a_1,\ldots,a_n$，上副对角线元素为 $b_1,\ldots,b_{n-1}$，左下角元为 $b_n$，其余元均为零。证明
+\[
+ \det A=\prod_{i=1}^na_i+(-1)^{n-1}\prod_{i=1}^nb_i.
+\]
+若所有 $a_i,b_i$ 非零且 $A$ 奇异，构造其零空间的一组基。}{
+\step{5} 由行列式的排列展开，每项形如 $\operatorname{sgn}(\sigma)\prod_{i=1}^na_{i,\sigma(i)}$，其中 $a_{ij}$ 表示矩阵元素。要使一项可能非零，每行所选列必须为本行或下一行对应的列（下标按模 $n$ 理解）。若某行选择下一列，则下一行的本列已被占用，只能再选择下一列；连续推演一周，所有行都必须选择下一列。否则所有行均选本列。因此仅恒等排列及循环排列 $(1\ 2\ \cdots\ n)$ 有贡献。后者可写成 $n-1$ 个对换，符号为 $(-1)^{n-1}$，于是 $\det A=\prod_i a_i+(-1)^{n-1}\prod_i b_i$。
+\step{5} 解齐次方程 $Ax=0$。前 $n-1$ 行给出 $a_ix_i+b_ix_{i+1}=0$，即 $x_{i+1}=-a_ix_i/b_i$，故所有坐标由 $x_1$ 唯一决定。取 $x_1=1$，得到 $x_k=(-1)^{k-1}\prod_{i=1}^{k-1}(a_i/b_i)$。最后一行左端为 $b_n+(-1)^{n-1}a_n\prod_{i<n}(a_i/b_i)$，乘以非零的 $\prod_{i<n}b_i$ 后得到 $\prod_i b_i+(-1)^{n-1}\prod_i a_i=(-1)^{n-1}\det A=0$。故此向量确实属于核。每个解都是它的标量倍数，且第一坐标为1，故它构成一组基，零空间维数为1。
+\algebrascore{\scorepart{1}{\criterion{3}{证明仅恒等与整周循环排列可能贡献}\criterion{2}{计算循环排列符号及行列式}}\scorepart{2}{\criterion{3}{递推确定各坐标}\criterion{2}{核验末行并说明核的维数}}}
+}
+\Q{15}{双参数线性方程组分支讨论}{设
+\[
+ \begin{cases}
+ x+y+z=1,\\
+ x+ty+2z=b,\\
+ x+2y+tz=b.
+ \end{cases}
+\]
+讨论实参数 $t,b$ 下解的存在性，并写出全部解。}{
+\step{8} 将第二、三式分别减去第一式，得到等价方程组\[\begin{cases}(t-1)y+z=b-1,\\y+(t-1)z=b-1.\end{cases}\] 两式相加、相减（均为可逆的初等变换，实域特征为零），即 $t(y+z)=2(b-1)$、$(t-2)(y-z)=0$。分母可能为零的参数恰为 $t=0,2$，因此必须分开讨论。
+\step{7} （1）若 $t\ne0,2$，得 $y=z=(b-1)/t$，再由首式得 $x=1-2(b-1)/t$，唯一解。\par （2）若 $t=0$，第一关系要求 $b=1$，否则无解；当 $b=1$ 时第二关系给 $y=z=s$，于是 $x=1-2s$。\par （3）若 $t=2$，第一关系为 $y+z=b-1$，第二关系恒成立，令 $y=s$ 则 $z=b-1-s$，$x=2-b$。两处 $s$ 均为任意实数。上述步骤为等价变换，故已穷尽所有解。
+\algebrascore{\scorepart{1}{\criterion{3}{消去首个未知量}\criterion{3}{相加相减得到两条等价关系}\criterion{2}{识别两个临界参数}}\scorepart{2}{\criterion{2}{求一般参数唯一解}\criterion{3}{讨论参数为零时的相容条件与解}\criterion{2}{讨论参数为二时的全部解}}}
+}
+\Q{15}{矩阵乘积秩的精确损失}{设 $A\in F^{m\times n}, B\in F^{n\times p}$。证明
+\[
+ r(AB)=r(B)-\dim(\operatorname{Im}B\cap\ker A)
+\]
+及西尔维斯特不等式，并给出等号成立的充要条件。}{
+\step{8} 将 $A:F^n\to F^m$、$B:F^p\to F^n$ 视为线性映射。令 $W=\operatorname{Im}B$，考虑限制映射 $A|_W:W\to F^m$。对任意 $y\in W$，存在 $x$ 使 $y=Bx$，所以 $Ay=ABx$；反过来每个 $ABx$ 都是 $A$ 对 $W$ 中向量的像。因此 $\operatorname{Im}(A|_W)=\operatorname{Im}(AB)$。限制映射的核正是 $W\cap\ker A$。由维数定理，\[r(AB)+\dim(W\cap\ker A)=\dim W=r(B),\] 移项即得精确的秩损失公式。
+\step{7} 由 $W\cap\ker A\subseteq\ker A$ 与秩零度定理，$\dim(W\cap\ker A)\le\dim\ker A=n-r(A)$。代入上式，得到 $r(AB)\ge r(A)+r(B)-n$。要使等号成立，充要条件是 $\dim(W\cap\ker A)=\dim\ker A$。有限维空间中子空间维数与母空间相等当且仅当二者相同，故等价于 $W\cap\ker A=\ker A$，即 $\ker A\subseteq\operatorname{Im}B$。反之若此包含成立，代回精确公式立即得到等号；由此正反两向均已证明。
+\algebrascore{\scorepart{1}{\criterion{3}{确定限制映射的像}\criterion{3}{确定限制映射的核}\criterion{2}{应用秩零度公式}}\scorepart{2}{\criterion{3}{估计交空间维数}\criterion{4}{证明取等的充要条件}}}
+}
+\Q{15}{含参实二次型的惯性指数}{设
+\[
+ q_t=2x^2+4xy+(2+t)y^2+2yz+z^2.
+\]
+通过非奇异线性替换化为对角型，讨论全部 $t\in\mathbb{R}$ 的正、负、零惯性指数及正定性。}{
+\step{8} 按 $x,y,z$ 的交叉项系数依次配方：\[\begin{aligned}q_t&=2(x+y)^2+ty^2+2yz+z^2\\&=2(x+y)^2+(z+y)^2+(t-1)y^2.\end{aligned}\] 令 $u=x+y,v=z+y,w=y$，反变换为 $x=u-w,y=w,z=v-w$，故新坐标独立且变换非奇异。对角形为 $2u^2+v^2+(t-1)w^2$。
+\step{7} 依惯性定理，正、负、零系数的个数即正、负、零惯性指数。按 $t-1$ 的符号列出：\[\begin{array}{c|c|c}t&\text{惯性指数}&\text{性质}\\\hline t>1&(3,0,0)&\text{正定}\\t=1&(2,0,1)&\text{半正定而不正定}\\t<1&(2,1,0)&\text{不定}\end{array}\] 最后一种情形可分别取 $(u,v,w)=(1,0,0),(0,0,1)$ 得到正、负函数值，故确为不定。
+\algebrascore{\scorepart{1}{\criterion{4}{逐项配方得到对角形}\criterion{4}{给出可逆坐标变换}}\scorepart{2}{\criterion{4}{列出三类惯性指数}\criterion{3}{判定正定、半正定及不定性}}}
+}
+\Q{15}{子空间的交、和及维数公式}{证明有限维空间中 $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$。设 $e_i$ 为 $\mathbb{R}^4$ 的标准基，
+$U=\operatorname{span}(e_1+e_2,e_3,e_4)$，
+$W=\operatorname{span}(e_2+e_3,e_4)$。求交与和的一组基，判断是否直和。}{
+\step{8} 设 $U\cap W$ 的一组基为 $\alpha_1,\ldots,\alpha_k$，将其分别扩充为 $U$ 的基 $(\alpha_i,\beta_1,\ldots,\beta_r)$ 与 $W$ 的基 $(\alpha_i,\gamma_1,\ldots,\gamma_s)$。合并向量组 $(\alpha_i,\beta_j,\gamma_l)$ 显然生成 $U+W$。若 $\sum a_i\alpha_i+\sum b_j\beta_j+\sum c_l\gamma_l=0$，则 $\sum b_j\beta_j=-\sum a_i\alpha_i-\sum c_l\gamma_l\in U\cap W$。由 $U$ 中基的无关性知所有 $b_j=0$；再由 $W$ 中基的无关性知所有 $a_i,c_l=0$。故合并组为基，维数为 $k+r+s=(k+r)+(k+s)-k$，所需公式成立。
+\step{7} 设交中的向量分别写成 $a(e_1+e_2)+be_3+ce_4=d(e_2+e_3)+ee_4$。比较四个标准坐标，得 $a=0,a=d,b=d,c=e$，故 $a=b=d=0$，只有 $e_4$ 方向可保留。因此 $U\cap W=\operatorname{span}(e_4)$。题中两个生成组各自无关，$\dim U=3,\dim W=2$，由公式 $\dim(U+W)=4$，即和空间为 $\mathbb R^4$。合并且去掉重复的 $e_4$ 后得到基 $(e_1+e_2,e_3,e_4,e_2+e_3)$。交含非零向量，故不是直和；例如 $e_4=e_4+0=0+e_4$ 的分解已不唯一。
+\algebrascore{\scorepart{1}{\criterion{3}{从交空间扩充两组基}\criterion{3}{证明合并组线性无关且生成和}\criterion{2}{得到维数公式}}\scorepart{2}{\criterion{4}{比较坐标求交空间}\criterion{3}{核对和空间维数及生成}}}
+}
+\Q{15}{无重根零化多项式与谱分解}{设 $T$ 是实有限维空间的线性变换，且 $(T-I)(T-2I)=0$。不用若尔当标准形证明 $T$ 可对角化，并构造到两个特征子空间的投影；若 $\dim V=7,\ r(T-I)=3$，求两个特征值的重数。}{
+\step{9} 记 $V_1=\ker(T-I)$、$V_2=\ker(T-2I)$。任意 $v\in V$ 可分解为 $v=(2I-T)v+(T-I)v$。由题设 $(T-I)(T-2I)=0$，且多项式算子互相交换，第一项被 $T-I$ 消去，第二项被 $T-2I$ 消去，故分别属于 $V_1,V_2$。若 $w$ 属于交，则 $Tw=w=2w$，推出 $w=0$。所以 $V=V_1\oplus V_2$。在各空间分别取基后合并，$T$ 在该基下为对角阵。$P_1=2I-T$ 在 $V_1$ 上为恒等、在 $V_2$ 上为零；$P_2=T-I$ 恰相反，因此 $P_i^2=P_i$、$P_1P_2=0$、$P_1+P_2=I$，确为两个投影。
+\step{6} 在上述直和分解下，$T-I$ 对 $v=v_1+v_2$ 的作用为 $(T-I)v=v_2$，因此其像正是 $V_2$，核正是 $V_1$。已知秩为3，所以 $\dim V_2=3$，再由总维数7得到 $\dim V_1=4$。对角矩阵为 $\operatorname{diag}(I_4,2I_3)$，特征多项式为 $(t-1)^4(t-2)^3$，故特征值1、2的代数重数分别为4、3，几何重数也分别为4、3。全过程未使用若尔当标准形。
+\algebrascore{\scorepart{1}{\criterion{4}{构造两谱分量并验证零化关系}\criterion{3}{证明交为零}\criterion{2}{合并特征空间基}}\scorepart{2}{\criterion{3}{由秩确定两空间维数}\criterion{3}{写对角形及特征多项式}}}
+}
+\Q{15}{多项式内积空间的正交化与投影}{在 $P_3(\mathbb{R})$ 中定义 $\langle f,g\rangle=\int_{-1}^1f(x)g(x)\dd x$。对 $1,x,x^2$ 作施密特正交化（不要求单位化），并求 $x^3$ 到 $P_2$ 的正交投影及误差平方范数。}{
+\step{8} 令 $p_0=1$，因奇偶性 $\langle x,p_0\rangle=\int_{-1}^1x\dd x=0$，故 $p_1=x$。对 $x^2$ 减去它在 $p_0,p_1$ 上的正交分量：\[\begin{aligned}p_2&=x^2-\frac{\langle x^2,p_0\rangle}{\langle p_0,p_0\rangle}p_0-\frac{\langle x^2,p_1\rangle}{\langle p_1,p_1\rangle}p_1\\&=x^2-\frac{\frac{2}{3}}{2}\cdot1=x^2-\frac{1}{3}.\end{aligned}\] 三个多项式均非零且相互正交，所以为 $P_2$ 的一组正交基。
+\step{7} $x^3$ 为奇函数，与偶多项式 $p_0,p_2$ 的内积为零，只需保留 $p_1$ 上的分量。投影\[p=\frac{\int_{-1}^1x^4\dd x}{\int_{-1}^1x^2\dd x}x=\frac{\frac{2}{5}}{\frac{2}{3}}x=\frac35x.\] 因 $x^3-p\perp p$，由勾股定理\[\|x^3-p\|^2=\|x^3\|^2-\|p\|^2=\frac{2}{7}-\frac9{25}\cdot\frac{2}{3}=\frac8{175}.\]
+\algebrascore{\scorepart{1}{\criterion{3}{用奇偶性确定前两个正交多项式}\criterion{3}{计算二次项投影系数}\criterion{2}{写出正交基}}\scorepart{2}{\criterion{4}{利用奇偶性求三次项投影}\criterion{3}{计算平方误差}}}
+}
+\Q{10}{多项式·余数定理与参数确定}{设 $p=x^4+ax^2+bx+1$ 被 $x^2+x+1$ 整除，求 $a,b$ 及商式。}{
+\step{5} 模 $g(x)=x^2+x+1$ 计算时，$x^2\equiv-x-1$，于是 $x^3\equiv-x^2-x\equiv1$，$x^4\equiv x$。将各幂代入 $p(x)$，余式为\[r(x)=x+a(-x-1)+bx+1=(1-a+b)x+1-a.\]
+\step{5} 因为 $g$ 为二次首一多项式，次数低于二次的余式唯一；整除等价于余式恒为零，即 $1-a=0$、$1-a+b=0$。解得 $a=1,b=0$。代回\[x^4+x^2+1=(x^2+x+1)(x^2-x+1),\] 故所求商式为 $x^2-x+1$。
+\algebrascore{\scorepart{1}{\criterion{3}{逐次降低多项式幂次}\criterion{2}{算出一次余式}}\scorepart{2}{\criterion{3}{由整除解出参数}\criterion{2}{核对商式}}}
+}
+\Q{10}{齐次方程组同解与行空间判据}{
+设 $A,B$ 为实数域上两个具有相同列数的矩阵。证明齐次线性方程组 $Ax=0$ 与 $Bx=0$ 同解，当且仅当 $A,B$ 的行空间相同。若二者还具有相同的行数，证明存在可逆矩阵 $P$ 使 $B=PA$。
+}{
+\step{5} 将 $A,B$ 的各行视为列数对应的欧氏空间中的向量。记行空间分别为 $U,W$。由矩阵乘法的定义，$Ax=0$ 当且仅当 $x$ 与 $A$ 的每一行正交，亦即 $x\in U^\perp$；同理 $Bx=0$ 当且仅当 $x\in W^\perp$。因此两方程组同解等价于 $U^\perp=W^\perp$。在有限维欧氏空间内 $(U^\perp)^\perp=U$，故该等式又等价于 $U=W$。这同时证明了两个方向。
+\step{5} 若两矩阵还具有相同行数，则尺寸相同。由初等行变换将它们分别化为行最简形 $R_A,R_B$。初等行变换保持行空间；同一行空间具有唯一的非零行组成的行最简形，而且两个矩阵的行数相同，故补零行后 $R_A=R_B$。设 $E_A A=R_A$、$E_B B=R_B$，其中 $E_A,E_B$ 均为可逆初等矩阵的乘积，则
+\[
+ B=E_B^{-1}E_A A.
+\]
+取 $P=E_B^{-1}E_A$ 即可。反之，若 $B=PA$ 且 $P$ 可逆，则 $Bx=0$ 与 $Ax=0$ 等价。这说明尺寸相同时，同解性等价于行等价，而不仅仅是秩相同。
+\algebrascore{\scorepart{1}{\criterion{3}{建立核与行空间正交补关系}\criterion{2}{用双重正交补证明等价}}\scorepart{2}{\criterion{3}{利用行最简形同一性构造可逆矩阵}\criterion{2}{验证反向命题}}}
+}
+\Q{10}{向量组·线性相关参数与关系}{求 $v_1=(1,0,1)^{\mathrm T},v_2=(0,1,1)^{\mathrm T},v_3=(t,2,t+2)^{\mathrm T}$ 的极大线性无关组，并写出全部线性关系。}{
+\step{5} 设 $c_1v_1+c_2v_2=0$，比较前两个坐标即 $c_1=c_2=0$，故 $v_1,v_2$ 线性无关。直接计算 $tv_1+2v_2=(t,2,t+2)^{\mathrm T}=v_3$，故第三个向量由前两个线性表出。对于任意实参数 $t$，秩均为 $2$。
+\step{5} 设 $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$。代入上述表示并利用无关性，得到\[\begin{cases}\lambda_1+t\lambda_3=0,\\\lambda_2+2\lambda_3=0.\end{cases}\] 令 $\lambda_3=s$，全部关系系数为 $s(-t,-2,1)$，$s\in\mathbb{R}$。一组极大线性无关组可取 $v_1,v_2$。
+\algebrascore{\scorepart{1}{\criterion{2}{验证前两向量无关}\criterion{3}{写第三向量线性表示并确定秩}}\scorepart{2}{\criterion{3}{由无关性列系数方程}\criterion{2}{参数化全部线性关系并选极大无关组}}}
+}
+\Q{10}{矩阵·分块三角矩阵的逆}{设 $A,D$ 可逆，求 $M=\begin{pmatrix}A&B\\0&D\end{pmatrix}$ 的逆，并说明若 $M$ 可逆则两对角块必须可逆。}{
+\step{5} 设待求逆矩阵为分块上三角形 
+\[N=\begin{pmatrix}X&Y\\0&Z\end{pmatrix}\text{。}\]
+从 $MN=I$ 得 $AX=I,DZ=I,AY+BZ=0$，依次解得 $X=A^{-1},Z=D^{-1},Y=-A^{-1}BD^{-1}$。所以\[M^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}\end{pmatrix}.\] 直接按分块乘法验证 $MN=NM=I$。
+\step{5} 反过来，若 $M$ 可逆，由分块三角行列式公式 $\det M=(\det A)(\det D)\ne0$。数域中两个数的乘积非零则每个数均非零，因此 $\det A\ne0,\det D\ne0$，两个对角块都必须可逆。
+\algebrascore{\scorepart{1}{\criterion{3}{按分块乘法解出三块}\criterion{2}{验证逆矩阵}}\scorepart{2}{\criterion{3}{由分块行列式推出两对角块非奇异}\criterion{2}{得必要条件}}}
+}
+\exam{第二套（基础）}
+\Q{10}{整系数多项式的不可约性与无重根}{设 $p(x)=x^4+4x+2$。证明其在 $\mathbb{Q}[x]$ 中不可约，并证明其在 $\mathbb{C}$ 中没有重根。}{
+\step{5} 将多项式写成 $p(x)=x^4+0x^3+0x^2+4x+2$。应用艾森斯坦判别法时选素数 $2$：首项系数为 $1$，不被 $2$ 整除；其余系数 $0,0,4,2$ 均被 $2$ 整除；常数项 $2$ 不被 $2^2=4$ 整除。全部条件满足，故 $p(x)$ 在有理数域不可约。
+\step{5} 若 $z$ 是复重根，则 $p(z)=p'(z)=0$。求导得到 $p'(x)=4x^3+4$，故 $z^3=-1$。利用 $z^4=z\cdot z^3=-z$ 代入原式，有 $0=p(z)=-z+4z+2=3z+2$，推出 $z=-2/3$。但 $(-2/3)^3=-8/27\ne-1$，矛盾。因此 $p,p'$ 没有公共复根，$p$ 在复数域无重根。
+\algebrascore{\scorepart{1}{\criterion{3}{逐项核查艾森斯坦条件}\criterion{2}{得有理域不可约性}}\scorepart{2}{\criterion{3}{由公共根方程导出候选值}\criterion{2}{代回矛盾排除重根}}}
+}
+\Q{10}{范德蒙德行列式与插值首项}{设 $t_1,\ldots,t_n$ 为域 $F$ 中互异元素。证明矩阵 $(t_i^{j-1})_{i,j=1}^n$ 的行列式非零并求其值；证明次数小于 $n$、满足 $p(t_i)=b_i$ 的唯一多项式的 $x^{n-1}$ 系数为
+$\sum_i b_i/\prod_{j\ne i}(t_i-t_j)$。}{
+\step{5} 记范德蒙德行列式为 $D_n(t_1,\ldots,t_n)$。对最后一行展开，视 $t_n$ 为形式变量，$D_n$ 次数至多 $n-1$，最高次项系数为 $D_{n-1}(t_1,\ldots,t_{n-1})$（来自最后一列，余子式符号为正）。当 $t_n=t_i$（$i<n$）时两行相同，行列式为零。由于 $t_i$ 互异，且归纳假设 $D_{n-1}\ne0$，得到 $D_n=D_{n-1}\prod_{i<n}(t_n-t_i)$。从 $D_1=1$ 递推，\[D_n=\prod_{1\le i<j\le n}(t_j-t_i)\ne0.\] 该证明在任意数域上均可通过形式多项式进行。
+\step{5} 构造基本插值多项式 $L_i(x)=\prod_{j\ne i}(x-t_j)/\prod_{j\ne i}(t_i-t_j)$。由于节点互异，分母非零；代入节点可得 $L_i(t_k)=\delta_{ik}$，故 $p(x)=\sum_i b_i L_i(x)$ 次数至多 $n-1$ 并满足 $p(t_i)=b_i$。若还有另一解，两者之差次数小于 $n$ 却有 $n$ 个互异根，只能为零，故唯一。每个 $L_i$ 的最高次项系数为 $1/\prod_{j\ne i}(t_i-t_j)$，线性相加即得所求 $x^{n-1}$ 系数 $\sum_i b_i/\prod_{j\ne i}(t_i-t_j)$。
+\algebrascore{\scorepart{1}{\criterion{3}{确定最高次项和全部零点}\criterion{2}{归纳得到行列式乘积}}\scorepart{2}{\criterion{3}{构造拉格朗日基及唯一性}\criterion{2}{提取最高次系数}}}
+}
+\Q{15}{秩一更新的逆矩阵与奇异核}{设 $A$ 为可逆 $n$ 阶矩阵，$u,v$ 为非零列向量，记 $\alpha=1+v^{\mathrm T}A^{-1}u$。证明 $A+uv^{\mathrm T}$ 可逆当且仅当 $\alpha\ne0$，求逆；若 $\alpha=0$，求其核和秩。}{
+\step{8} 记 $M=A+uv^{\mathrm T}$、$w=A^{-1}u$。若 $Mx=0$，左乘 $A^{-1}$ 得 $x=-w(v^{\mathrm T}x)$，再左乘 $v^{\mathrm T}$ 得 $(1+v^{\mathrm T}w)v^{\mathrm T}x=\alpha v^{\mathrm T}x=0$。当 $\alpha\ne0$ 时 $v^{\mathrm T}x=0$，进而 $x=0$，故方阵 $M$ 可逆。为求逆，设 $Mx=b$，则 $x=A^{-1}b-w(v^{\mathrm T}x)$，左乘 $v^{\mathrm T}$ 解得 $v^{\mathrm T}x=\alpha^{-1}v^{\mathrm T}A^{-1}b$。代回，对任意 $b$ 有 $x=(A^{-1}-\alpha^{-1}wv^{\mathrm T}A^{-1})b$，因此\[M^{-1}=A^{-1}-\frac{A^{-1}uv^{\mathrm T}A^{-1}}{1+v^{\mathrm T}A^{-1}u}.\]
+\step{7} 当 $\alpha=0$ 时，$Mw=(A+uv^{\mathrm T})A^{-1}u=u+u(v^{\mathrm T}w)=\alpha u=0$。因 $A$ 可逆且 $u\ne0$，$w\ne0$，故 $M$ 奇异。另一方面，任意核向量由第一步等式 $x=-w(v^{\mathrm T}x)$ 可知属于 $\operatorname{span}(w)$，而 $w$ 已在核中，故 $\ker M=\operatorname{span}(A^{-1}u)$，维数1。由秩零度定理 $r(M)=n-1$。两种情形也证明了可逆当且仅当 $\alpha\ne0$。
+\algebrascore{\scorepart{1}{\criterion{4}{建立核方程并证明非临界时可逆}\criterion{4}{构造并验证秩一更新逆式}}\scorepart{2}{\criterion{4}{构造非零核向量}\criterion{3}{证明核恰为该一维空间}}}
+}
+\Q{15}{交换的可对角化变换同时对角化}{设 $A,B$ 是有限维复线性空间上的两个可对角化变换，且 $AB=BA$。证明存在同时由 $A,B$ 的特征向量构成的一组基，并说明若去掉交换条件结论一般不成立（举出二维例子）。}{
+\step{9} 设 $A$ 的互异特征值为 $\lambda_1,\ldots,\lambda_k$，对应特征子空间 $V_i=\ker(A-\lambda_iI)$。因 $A$ 可对角化，$V=\bigoplus_iV_i$。若 $x\in V_i$，则 $A(Bx)=B(Ax)=\lambda_iBx$，所以 $B(V_i)\subseteq V_i$。又 $B$ 可对角化，其最小多项式 $m_B(t)$ 是互异一次因子的乘积。对限制变换 $B_i=B|_{V_i}$，有 $m_B(B_i)=0$，因而 $m_{B_i}\mid m_B$；故 $m_{B_i}$ 也是互异一次因子的乘积，$B_i$ 可对角化。每个 $V_i$ 取一组 $B_i$ 的特征向量基，这些向量同时是 $A$ 的特征向量。由直和分解，合并各组基得到全空间的公共特征基。
+\step{6} 去掉交换条件，取 $A=\operatorname{diag}(1,2)$、$B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。$A$ 已对角化，$B$ 的特征值为 $1,-1$（对应向量 $(1,1)^{\mathrm T},(1,-1)^{\mathrm T}$），两者都可对角化。但 $AB=\begin{pmatrix}0&1\\2&0\end{pmatrix}$，$BA=\begin{pmatrix}0&2\\1&0\end{pmatrix}$，二者不同。若存在公共特征基，其换基矩阵 $P$ 会使 $P^{-1}AP,P^{-1}BP$ 都为对角阵，二者必交换，再作相似变换还原便推出 $AB=BA$，与计算矛盾。因此交换条件不能随意删除。
+\algebrascore{\scorepart{1}{\criterion{4}{证明各特征空间在另一算子下不变}\criterion{3}{证明限制变换可对角化}\criterion{2}{合并共同特征基}}\scorepart{2}{\criterion{3}{构造分别可对角化的矩阵}\criterion{3}{验证不交换且不能同时对角化}}}
+}
+\Q{15}{加权差平方型的核空间及定点正定化}{
+设 $n\ge2$，对 $1\le i<j\le n$ 给定 $w_{ij}\ge0$，定义二次型
+\[
+ q(x)=\sum_{i<j}w_{ij}(x_i-x_j)^2.
+\]
+将指标 $i,j$ 规定为同组，当且仅当 $i=j$，或可从 $i$ 到 $j$ 找到一条相邻权值均严格为正的有限指标链（权值按无序指标对理解）。设由此得到 $c$ 个组。证明 $q$ 的惯性指数为 $(n-c,0,c)$（依次为正、负、零指数）；再证明对任意指标子集 $S$，二次型 $q(x)+\sum_{i\in S}x_i^2$ 正定的充要条件是 $S$ 与每个组均有交集。
+}{
+\step{8} 指标同组关系具有自反性、对称性及传递性：将正权链反向或首尾拼接即可验证后两者。因此各组构成指标集的划分。记第 $l$ 组为 $C_l$。每一项 $w_{ij}(x_i-x_j)^2$ 非负，故 $q(x)=0$ 当且仅当 $x_i=x_j$ 对全部正权指标对成立。沿正权链逐次使用等式，得 $x$ 在每组上为常数；反之组内常数显然使每个正权项为零。故零值向量集合正是由各组的指示向量 $u_1,\ldots,u_c$ 张成的空间，其中 $(u_l)_i$ 在 $i\in C_l$ 时为 $1$，否则为 $0$。这些向量的非零坐标互不相交，因而线性无关，零值空间维数为 $c$。由实对称矩阵的正交对角化，半正定二次型的零值空间正是矩阵的核；故零指数为 $c$，负指数为零，正指数为 $n-c$。
+\step{7} 记 $\widetilde q(x)=q(x)+\sum_{i\in S}x_i^2$。由于各项非负，$\widetilde q(x)=0$ 等价于 $q(x)=0$ 且 $x_i=0$ 对所有 $i\in S$ 成立。若 $S$ 与每个 $C_l$ 相交，则每组的常数值都必须为零，故零向量是唯一零值向量，从而 $\widetilde q$ 正定。反之，若 $S$ 与某组 $C_l$ 无交集，则非零指示向量 $u_l$ 满足 $q(u_l)=0$ 以及在 $S$ 上各坐标均为零，所以 $\widetilde q(u_l)=0$，不正定。两方向都已证明。该判据也适用于全部权值为零的情形，此时每组仅含一个指标，必须选取全部指标。
+\algebrascore{\scorepart{1}{\criterion{3}{验证正权链划分}\criterion{3}{刻画零值向量在各组常值}\criterion{2}{给出核空间基及维数}}\scorepart{2}{\criterion{4}{证明选点遍及每组时正定}\criterion{3}{构造遗漏某组时的非零零值向量}}}
+}
+\Q{15}{多项式空间的评价映射与原像}{设 $L:P_3(\mathbb{R})\to\mathbb{R}^3$，$L(f)=(f(1),f(-1),f'(0))$。求核、像、秩；为任意 $(a,b,c)$ 构造其全部原像。}{
+\step{8} 设 $f(x)=A+Bx+Cx^2+Dx^3$，由定义 $L(f)=(A+B+C+D,A-B+C-D,B)$。令 $L(f)=0$，从第三坐标知 $B=0$，前两式相加与相减分别得到 $A+C=0,B+D=0$，进而 $D=0,A=-C$。所以 $f=C(x^2-1)$，核的一组基为 $x^2-1$，维数1。定义域 $P_3$ 维数4，故秩零度定理给 $r(L)=4-1=3$，值域是三维目标空间的三维子空间，即 $\operatorname{Im}L=\mathbb R^3$。
+\step{7} 对一般数据 $(a,b,c)$，系数方程为 $A+B+C+D=a,A-B+C-D=b,B=c$。相加、相减得 $A+C=(a+b)/2,B+D=(a-b)/2$。因此令 $C=s$ 任意，$A=(a+b)/2-s$、$B=c$、$D=(a-b)/2-c$。代回并按数据整理，\[f=\frac a2(1+x^3)+\frac b2(1-x^3)+c(x-x^3)+s(x^2-1),\quad s\in\mathbb R.\] 其中前三个多项式分别映到三个标准基，末项映到零，直接验证每个给出的式子均满足要求。由于消元已给出全部系数，且自由参数恰有一个，所以无遗漏。
+\algebrascore{\scorepart{1}{\criterion{4}{解齐次评价方程}\criterion{2}{写核基}\criterion{2}{用秩零度判定满射}}\scorepart{2}{\criterion{4}{解一般评价方程}\criterion{3}{整理全部原像并核验}}}
+}
+\Q{15}{幂零矩阵的秩序列与若尔当块}{设 $N$ 为五阶复矩阵，$N^3=0,\ r(N)=3,\ r(N^2)=1$。确定其若尔当标准形，并求任意整数 $m\ge1$ 的 $(I+N)^m$；证明该矩阵的全部特征值均为 $1$。}{
+\step{8} 由 $N^3=0$ 知唯一可能特征值为0；又 $r(N^2)=1$，故 $N^2\ne0$，幂零指数恰为3。设三阶、二阶、一阶幂零若尔当块个数分别为 $a,b,c$。一个 $k$ 阶幂零块的秩为 $k-1$，平方秩为 $\max(k-2,0)$，直接由上副对角线非零位置可见。因此\[\begin{cases}3a+2b+c=5,\\2a+b=3,\\a=1.\end{cases}\] 解得 $a=b=1,c=0$，故标准形为 $J_3(0)\oplus J_2(0)$。例如核维数为两个块数之和2，与 $5-r(N)=2$ 一致。
+\step{7} 因为 $I$ 与 $N$ 交换，可使用二项式公式，且所有 $N^k$（$k\ge3$）均为零，故 $ (I+N)^m=I+mN+\binom m2N^2$（$m=1$ 时最后系数为零）。设 $P^{-1}NP=J$ 为上述标准形，则 $P^{-1}(I+N)^mP=I+mJ+\binom m2J^2$，右侧为上三角矩阵且 $J,J^2$ 的对角元均为零，所以对角元全为1。其特征多项式为 $(t-1)^5$，原矩阵亦然，全部特征值均为1。
+\algebrascore{\scorepart{1}{\criterion{3}{确定幂零指数}\criterion{3}{列块数与秩方程}\criterion{2}{解出标准形}}\scorepart{2}{\criterion{4}{由二项式公式计算幂}\criterion{3}{由三角形确定特征多项式}}}
+}
+\Q{15}{欧氏空间的镜面反射}{设 $u=(1,2,2)^{\mathrm T}$，求关于平面 $u^\perp$ 的正交反射矩阵 $R$。证明 $R$ 正交，求其特征值、行列式及不动点集合。}{
+\step{8} 先计算 $u^{\mathrm T}u=1+4+4=9$。任意 $x$ 的法向分量为 $x_\parallel=\frac{u^{\mathrm T}x}{9}u$，切向分量 $x_\perp=x-x_\parallel$，满足 $u^{\mathrm T}x_\perp=0$。镜面反射将 $x_\parallel$ 变为其相反数并保持 $x_\perp$，即 $Rx=x_\perp-x_\parallel=x-2u(u^{\mathrm T}x)/9$。因此\[R=I-\frac29uu^{\mathrm T}=\frac{1}{9}\begin{pmatrix}7&-4&-4\\-4&1&-8\\-4&-8&1\end{pmatrix}.\]
+\step{7} 记 $P=uu^{\mathrm T}/9$，直接计算 $P^{\mathrm T}=P$，且 $P^2=u(u^{\mathrm T}u)u^{\mathrm T}/81=P$。于是 $R^{\mathrm T}R=(I-2P)^2=I-4P+4P^2=I$，故正交。对 $x\in u^\perp$ 有 $Px=0$、$Rx=x$；对 $x\in\mathbb Ru$ 有 $Px=x$、$Rx=-x$。这两个空间直和为 $\mathbb R^3$，维数分别2、1，故特征值为 $1,1,-1$，行列式为 $-1$。若 $Rx=x$，则 $Px=0$，等价于 $u^{\mathrm T}x=0$。故不动点恰为平面 $x_1+2x_2+2x_3=0$，没有额外不动向量。
+\algebrascore{\scorepart{1}{\criterion{3}{计算法向与切向分量}\criterion{3}{构造反射矩阵}\criterion{2}{给出具体矩阵}}\scorepart{2}{\criterion{3}{核验投影幂等及反射正交性}\criterion{4}{确定两特征空间及相应结论}}}
+}
+\Q{10}{多项式·共轭根及实系数分解}{在实数域分解 $x^4+4$ 为不可约因式。}{
+\step{5} 直接配方，把四次多项式改写为平方差：\[\begin{aligned}x^4+4&=x^4+4x^2+4-4x^2\\&=(x^2+2)^2-(2x)^2\\&=(x^2+2x+2)(x^2-2x+2).\end{aligned}\] 这给出两个实系数二次因子。
+\step{5} 分别检查不可约性。第一个二次因子为 $(x+1)^2+1$，第二个为 $(x-1)^2+1$，二者在实数轴均严格为正。等价地，两者判别式均为 $-4$，没有实根。实系数二次多项式若可约，必能分解为两个一次多项式，从而必有实根。因此两个因子在 $\mathbb R[x]$ 中均不可约。综上，$x^4+4=(x^2+2x+2)(x^2-2x+2)$ 即所求完全实不可约分解。
+\algebrascore{\scorepart{1}{\criterion{3}{构造平方差}\criterion{2}{分解为两个二次因子}}\scorepart{2}{\criterion{3}{证明两因子无实根}\criterion{2}{得实域不可约分解}}}
+}
+\Q{10}{线性空间·矩阵单位基与坐标泛函}{在 $M_2(\mathbb{R})$ 中证明 $E_{11},E_{12},E_{21},I$ 为一组基，并给出矩阵 $X=(x_{ij})$ 的坐标。}{
+\step{5} 设 $aE_{11}+bE_{12}+cE_{21}+dI=0$。按矩阵单位定义，左侧为\[\begin{pmatrix}a+d&b\\c&d\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.\] 比较元素得 $d=b=c=0$，再得 $a=0$，因此四个矩阵线性无关。
+\step{5} 因 $M_2(\mathbb{R})$ 的维数为 $4$，这四个无关向量必构成基。将任意矩阵 $X=(x_{ij})$ 写为上述组合，逐项比较得 $d=x_{22},b=x_{12},c=x_{21},a=x_{11}-x_{22}$。所以该基下坐标为 $(x_{11}-x_{22},x_{12},x_{21},x_{22})^{\mathrm T}$。
+\algebrascore{\scorepart{1}{\criterion{3}{列矩阵线性关系并比较元素}\criterion{2}{推出四向量无关}}\scorepart{2}{\criterion{2}{用维数证明为基}\criterion{3}{求任意矩阵的坐标}}}
+}
+\Q{10}{齐次方程组全非零坐标解与删列秩判据}{设 $A$ 为实 $m\times n$ 矩阵（$n\ge2$），$A_{\widehat j}$ 表示删去第 $j$ 列后所得矩阵。证明 $Ax=0$ 存在各坐标均非零的解，当且仅当对所有 $j=1,\ldots,n$ 均有
+\[
+ r(A_{\widehat j})=r(A).
+\]}{
+\step{5} 将 $A$ 的列向量记为 $a_1,\ldots,a_n$。若有解 $x$ 的全部坐标非零，则对任意 $j$，由 $\sum_{i=1}^n x_i a_i=0$ 得
+\[
+ a_j=-\sum_{i\ne j}\frac{x_i}{x_j}a_i.
+\]
+因此删去任一列均不改变列空间，从而不改变秩。反过来，若对每个 $j$ 均有题设秩等式，则 $a_j$ 属于其余列张成的空间。由此可构造 $u^{(j)}\in\ker A$ 且 $u^{(j)}_j=1$：先将 $a_j$ 表示成其余列的线性组合，再移项即可。此时尚不能直接断言把这些向量相加就能使所有坐标非零，因为可能发生抵消。
+\step{5} 考虑含实参数 $t$ 的向量
+\[
+ u(t)=\sum_{j=1}^n t^{j-1}u^{(j)}.
+\]
+由核空间的线性性，$Au(t)=0$。其第 $i$ 个坐标是次数不超过 $n-1$ 的实多项式，其中 $t^{i-1}$ 的系数为 $u^{(i)}_i=1$，故不是零多项式。每个坐标多项式仅有有限个实根；所有坐标的零点集合之并仍为有限集。取不属于该有限集的实数 $t_0$，则 $u(t_0)$ 是各坐标均非零的齐次方程组解，充分性得证。
+\algebrascore{\scorepart{1}{\criterion{3}{由全非零解推出删列不改秩}\criterion{2}{由删列条件分别构造核向量}}\scorepart{2}{\criterion{3}{构造参数向量并证明各坐标多项式非零}\criterion{2}{避开有限零点得到全非零解}}}
+}
+\Q{10}{欧氏空间·格拉姆行列式与无关性}{设 $v_1,\ldots,v_k$ 为实内积空间向量，$G=(\langle v_i,v_j\rangle)$。证明 $G$ 半正定且 $\det G>0$ 当且仅当向量组线性无关。}{
+\step{5} 令 $c=(c_1,\ldots,c_k)^{\mathrm T}$，由内积双线性及对称性，\[c^{\mathrm T}Gc=\sum_{i=1}^k\sum_{j=1}^kc_ic_j\langle v_i,v_j\rangle=\left\|\sum_{i=1}^kc_iv_i\right\|^2\ge0.\] 故格拉姆矩阵为实对称半正定阵。
+\step{5} 若向量组线性无关，则 $c\ne0$ 时 $\sum_i c_iv_i\ne0$，上式严格大于零，$G$ 正定，故全部特征值正，$\det G>0$。若相关，取非零 $c$ 使线性组合为零，则 $(Gc)_i=\langle v_i,\sum_jc_jv_j\rangle=0$ 对所有 $i$ 成立，$G$ 奇异，行列式为零。两方向证明完毕。
+\algebrascore{\scorepart{1}{\criterion{3}{展开格拉姆二次型为平方范数}\criterion{2}{得半正定性}}\scorepart{2}{\criterion{3}{由无关性推出正定与正行列式}\criterion{2}{由相关性构造非零核}}}
+}
+\exam{第三套（基础）}
+\Q{10}{多项式重数判定与完全分解}{设
+$p(x)=x^5+x^4-5x^3-x^2+8x-4$。
+已知 $1,-2$ 均为根，通过导数判定各自重数，求其完全因式分解及 $\gcd(p,p')$。}{
+\step{5} 逐阶求导得到\[\begin{aligned}p'(x)&=5x^4+4x^3-15x^2-2x+8,\\p''(x)&=20x^3+12x^2-30x-2,\\p'''(x)&=60x^2+24x-30.\end{aligned}\] 在 $x=1$ 处，$p(1)=p'(1)=p''(1)=0$，而 $p'''(1)=60+24-30=54\ne0$，故按重根的导数判据，$1$ 恰为三重根。在 $x=-2$ 处，$p(-2)=p'(-2)=0$，而 $p''(-2)=-160+48+60-2=-54\ne0$，故 $-2$ 恰为二重根。
+\step{5} 因为 $(x-1)^3$ 与 $(x+2)^2$ 互素，它们的乘积整除 $p$；乘积次数为5且首一，故 $p=(x-1)^3(x+2)^2$。对乘积求导可得\[p'(x)=(x-1)^2(x+2)[3(x+2)+2(x-1)]=(x-1)^2(x+2)(5x+4).\] 末因子在 $1,-2$ 处均非零，所以导数中这两个根的重数分别为2和1。原多项式没有其他根，由此最大公因式只包含这些公共因子，且首一，故 $\gcd(p,p')=(x-1)^2(x+2)$。
+\algebrascore{\scorepart{1}{\criterion{3}{逐阶求导并核对根值}\criterion{2}{确定两个根的确切重数}}\scorepart{2}{\criterion{2}{由次数与首一性完成分解}\criterion{3}{确定导数的公共根重数及最大公因式}}}
+}
+\Q{10}{三对角行列式与差分方程}{设 $A_n$ 为主对角元均为 $2$、相邻两副对角元均为 $-1$ 的 $n$ 阶三对角矩阵。求 $\det A_n$ 和 $A_n^{-1}e_1$。}{
+\step{5} 记 $D_n=\det A_n$，并约定 $D_0=1$，$D_1=2$。对首行按代数余子式展开，第一项为 $2D_{n-1}$。第二项的余子式删除首行第二列后，剩余矩阵首列只有首个元素 $-1$ 非零，再按此列展开得 $-D_{n-2}$；首行第二元素及其余子式的符号合并恰使该项为 $-D_{n-2}$。所以 $D_n=2D_{n-1}-D_{n-2}$，即 $D_n-D_{n-1}=D_{n-1}-D_{n-2}=\cdots=D_1-D_0=1$，从而 $D_n=n+1\ne0$，矩阵可逆。
+\step{5} 令 $y=A_n^{-1}e_1$。方程 $A_ny=e_1$ 可统一写为 $-y_{i-1}+2y_i-y_{i+1}=0$（$1\le i\le n$），其中引入虚拟边界 $y_0=1,y_{n+1}=0$，即可得到原首行右端1、末行右端0（$n=1$ 时两端条件同时应用）。该式等价于 $y_{i+1}-y_i=y_i-y_{i-1}$，所以 $y_i=1+id$。由 $y_{n+1}=0$ 解得 $d=-1/(n+1)$，故\[A_n^{-1}e_1=\frac1{n+1}(n,n-1,\ldots,1)^{\mathrm T}.\] 所得向量满足全部方程；因前一步已证 $D_n\ne0$，解唯一。
+\algebrascore{\scorepart{1}{\criterion{3}{按首行展开建立递推}\criterion{2}{解差分得到行列式及可逆性}}\scorepart{2}{\criterion{3}{建立含边界的差分方程}\criterion{2}{求逆矩阵首列并验证唯一性}}}
+}
+\Q{15}{矩阵交换子的像与核}{设 $A=\operatorname{diag}(1,1,3)$，定义 $L(X)=AX-XA$，其中 $X\in M_3(\mathbb{R})$。求 $\ker L,\operatorname{Im}L$ 的基与维数；说明对于任意同阶实矩阵 $C,D$，为何 $CD-DC$ 不可能为单位矩阵。}{
+\step{8} 设 $a_1=a_2=1,a_3=3$，记 $E_{ij}$ 为仅第 $i$ 行第 $j$ 列为1的矩阵单位。$AE_{ij}=a_iE_{ij}$、$E_{ij}A=a_jE_{ij}$，故 $L(E_{ij})=(a_i-a_j)E_{ij}$。将任意 $X$ 按矩阵单位展开，$L(X)$ 各位置独立乘以相应系数：第一、二行列之间及 $(3,3)$ 位置系数为零，其余四位置系数为 $-2,-2,2,2$。所以核由 $E_{11},E_{12},E_{21},E_{22},E_{33}$ 构成一组基，维数5；像由 $E_{13},E_{23},E_{31},E_{32}$ 构成一组基，维数4（四个非零倍数均可反向除以 $\pm2$ 得到）。总维数 $5+4=9$ 与定义域一致。
+\step{7} 对任意同阶实矩阵 $C=(c_{ij}),D=(d_{ij})$，$\operatorname{tr}(CD)=\sum_i\sum_jc_{ij}d_{ji}=\sum_j\sum_id_{ji}c_{ij}=\operatorname{tr}(DC)$，所以 $\operatorname{tr}(CD-DC)=0$。若 $CD-DC=I_n$（$n\ge1$），取迹则 $0=\operatorname{tr}I_n=n$，在实数域不成立。因此单位矩阵不可能表示为这类交换子。这里不能用矩阵乘法交换律；实际用的是迹在线性求和后的循环性质。
+\algebrascore{\scorepart{1}{\criterion{3}{计算矩阵单位的像}\criterion{3}{确定核和像的基}\criterion{2}{核对维数}}\scorepart{2}{\criterion{3}{展开证明迹的循环性}\criterion{4}{用迹矛盾排除单位矩阵为交换子}}}
+}
+\Q{15}{伴随矩阵的秩分类}{设 $A$ 为 $n$ 阶矩阵，$n\ge2$。证明 $\operatorname{adj}A$ 的秩在 $r(A)=n,\ n-1,\ \le n-2$ 时分别为 $n,1,0$；并证明当 $r(A)=n-1$ 时 $\operatorname{Im}(\operatorname{adj}A)=\ker A$。}{
+\step{8} 按原矩阵的秩分三种情形。若 $r(A)=n$，$A$ 可逆，利用伴随恒等式得 $\operatorname{adj}A=(\det A)A^{-1}$。右端是可逆矩阵的非零数乘，故秩为 $n$。若 $r(A)\le n-2$，由矩阵秩的子式判据，所有 $n-1$ 阶子式均为零。伴随矩阵每个元素均为相应 $n-1$ 阶子式乘符号，因而整个伴随矩阵为零，秩为零。
+\step{7} 若 $r(A)=n-1$，至少存在一个非零 $n-1$ 阶子式，所以 $\operatorname{adj}A\ne0$。又此时 $\det A=0$，由 $A\operatorname{adj}A=0$，伴随矩阵的每一列都属于 $\ker A$，故 $\operatorname{Im}(\operatorname{adj}A)\subseteq\ker A$。由秩与零度公式，$\dim\ker A=n-r(A)=1$。左端为非零子空间，只能等于这个一维核。因此 $\operatorname{Im}(\operatorname{adj}A)=\ker A$，且 $r(\operatorname{adj}A)=1$。三种秩的情形穷尽全部可能。
+\algebrascore{\scorepart{1}{\criterion{4}{处理满秩时的伴随恒等式}\criterion{4}{处理秩至多低两阶时的子式全零}}\scorepart{2}{\criterion{3}{证明秩低一阶时伴随非零}\criterion{4}{利用像包含于一维核确定秩和像}}}
+}
+\Q{15}{求导算子的不变子空间}{设 $D:P_3(\mathbb{R})\to P_3(\mathbb{R})$，$D(f)=f'$。求其最小多项式、若尔当块，并证明它的非零不变子空间恰为 $P_k$（$k=0,1,2,3$）。}{
+\step{7} 取有序基 $\mathcal B=(1,x,x^2/2!,x^3/3!)$，记其向量为 $e_0,e_1,e_2,e_3$。$De_0=0$，且 $De_j=e_{j-1}$（$1\le j\le3$），因此矩阵为\[[D]_{\mathcal B}=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}=J_4(0).\] 它满足 $D^4=0$ 而 $D^3(x^3/3!)=1\ne0$，故幂零指数为4，最小多项式为 $t^4$。
+\step{8} 设 $W\ne\{0\}$ 为不变子空间。因为 $W\subset P_3$，其中非零多项式的次数存在最大值 $k\in\{0,1,2,3\}$。取 $f\in W$ 次数为 $k$，其首项系数非零。由不变性，$f,Df,\ldots,D^kf$ 全在 $W$ 内，次数依次为 $k,k-1,\ldots,0$。若这组向量存在非平凡线性关系，取其中次数最高且系数非零的一项，其首项无法被任何较低次项抵消，矛盾。因此它们无关，且共有 $k+1$ 个向量，构成 $P_k$ 的基。于是 $P_k\subseteq W$；由 $k$ 最大又有 $W\subseteq P_k$，故 $W=P_k$。反之求导不增加次数，所以每个 $P_k$ 均不变，分类完备。
+\algebrascore{\scorepart{1}{\criterion{3}{选阶乘归一基并写求导矩阵}\criterion{4}{确定幂零指数及最小多项式}}\scorepart{2}{\criterion{3}{选择最高次数多项式}\criterion{3}{证明各阶导数生成相应多项式空间}\criterion{2}{验证分类充分必要}}}
+}
+\Q{15}{伴随型矩阵的循环向量与最小多项式}{在实空间 $V=P_2(\mathbb{R})$ 上定义 $T(f)$ 为 $xf$ 除以 $p=x^3-3x+2$ 的余式。求 $T$ 在基 $1,x,x^2$ 下的矩阵、特征多项式、最小多项式与若尔当标准形。}{
+\step{8} 对基 $\mathcal B=(1,x,x^2)$，直接有 $T(1)=x,T(x)=x^2$；而 $x^3\equiv3x-2\pmod p$，故 $T(x^2)=3x-2$。将这些像的坐标作为列，得到\[A=\begin{pmatrix}0&0&-2\\1&0&3\\0&1&0\end{pmatrix},\qquad\det(tI-A)=\begin{vmatrix}t&0&2\\-1&t&-3\\0&-1&t\end{vmatrix}=t(t^2-3)+2.\] 所以特征多项式为 $t^3-3t+2=(t-1)^2(t+2)$。
+\step{7} 在模 $p$ 的余式意义下，$T^kf$ 对应 $x^kf$ 的余式，因此 $p(T)f$ 对应 $p(x)f(x)$ 的余式，恒为零。另一方面 $1,T1,T^21$ 构成题设基，故若 $q(t)=a+bt+ct^2$ 且 $q(T)=0$，作用于 $1$ 得 $a+bx+cx^2=0$，迫使各系数为零。故不存在次数低于3的非零零化多项式，最小多项式为 $p$。特征值1代数重数2，而最小多项式中对应因子指数2，故最大若尔当块长为2，只能是一个二阶块；特征值 $-2$ 仅有一个一阶块。因而标准形为 $J_2(1)\oplus(-2)$。
+\algebrascore{\scorepart{1}{\criterion{4}{求乘法算子的矩阵}\criterion{4}{计算特征多项式}}\scorepart{2}{\criterion{4}{用循环基确定最小多项式}\criterion{3}{由因子指数恢复若尔当块}}}
+}
+\Q{15}{实对称矩阵的正交相似对角化}{设
+$A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$。
+构造正交矩阵 $Q$ 使 $Q^{\mathrm T}AQ$ 对角化，并求二次型 $x^{\mathrm T}Ax$ 在单位球面上的最小值和全部取等向量。}{
+\step{8} 令 $u=(1,1,1)^{\mathrm T}$，则 $A=I+uu^{\mathrm T}$。因为 $u^{\mathrm T}u=3$，$Au=4u$；对 $u^\perp$ 中任意 $v$，$Av=v+u(u^{\mathrm T}v)=v$。取 $u^\perp$ 中的无关向量 $(1,-1,0)^{\mathrm T},(1,1,-2)^{\mathrm T}$，它们内积为零，模分别为 $\sqrt2,\sqrt6$。连同 $u$ 归一化，得到正交矩阵\[Q=\begin{pmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&-1/\sqrt2&1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\end{pmatrix}.\] 三列正交单位且为特征向量，故 $Q^{\mathrm T}Q=I$，$Q^{\mathrm T}AQ=\operatorname{diag}(4,1,1)$。
+\step{7} 对任意单位向量 $x$，令 $y=Q^{\mathrm T}x$，则 $\|y\|=1$ 且 $x=Qy$。因此 $x^{\mathrm T}Ax=y^{\mathrm T}\operatorname{diag}(4,1,1)y=4y_1^2+y_2^2+y_3^2=1+3y_1^2\ge1$。等号当且仅当 $y_1=0$，即 $x$ 与 $u$ 正交。所以最小值为1，全部取等向量是 $\{x:\|x\|=1,\ x_1+x_2+x_3=0\}$，亦可表示为 $x=q_2\cos\theta+q_3\sin\theta$，其中 $q_2,q_3$ 为 $Q$ 的后两列。这不是仅有两个特征向量取等，而是整个相应特征子空间的单位圆。
+\algebrascore{\scorepart{1}{\criterion{3}{分离秩一部分和正交补}\criterion{3}{构造正交单位特征基}\criterion{2}{写正交相似形式}}\scorepart{2}{\criterion{4}{化单位球二次型并求两极值}\criterion{3}{刻画全部取等向量}}}
+}
+\Q{15}{最小二乘法的正交残差}{求使
+\[
+ (a-1)^2+(a+b)^2+(a+2b-2)^2
+\]
+最小的 $(a,b)$，并由正交投影说明最小值唯一。}{
+\step{8} 设 $v=(1,1,1)^{\mathrm T}$、$w=(0,1,2)^{\mathrm T}$、$h=(1,0,2)^{\mathrm T}$。所求平方和是 $\|av+bw-h\|^2$。两个向量 $v,w$ 无关，故到其张成的子空间的正交投影唯一。设残差 $r=h-av-bw$，投影条件为 $v^{\mathrm T}r=w^{\mathrm T}r=0$。计算 $v^{\mathrm T}v=3,v^{\mathrm T}w=3,w^{\mathrm T}w=5,v^{\mathrm T}h=3,w^{\mathrm T}h=4$，所以正规方程为\[\begin{pmatrix}3&3\\3&5\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}3\\4\end{pmatrix}.\] 两式相减得 $2b=1$，再代回得 $a=b=1/2$。
+\step{7} 此时 $r=(1/2,-1,1/2)^{\mathrm T}$，与 $v,w$ 均正交，平方范数 $1/4+1+1/4=3/2$。对任意其他 $(a',b')$，令 $d=(a'-a)v+(b'-b)w$，则 $d\perp r$，故 $\|a'v+b'w-h\|^2=\|d-r\|^2=\|d\|^2+\|r\|^2\ge3/2$。等号要求 $d=0$，由 $v,w$ 无关推出 $a'=a,b'=b$。因此唯一最优参数为 $(1/2,1/2)$，最小值 $3/2$。这一论证不仅解出了正规方程，还证明了它给出的确实是全局最小值。
+\algebrascore{\scorepart{1}{\criterion{3}{转为向量逼近并列正规方程}\criterion{3}{算出系数}\criterion{2}{核对正交关系所需条件}}\scorepart{2}{\criterion{3}{计算残差范数}\criterion{4}{用正交分解证明全局最优及唯一性}}}
+}
+\Q{10}{多项式·整数根定理及有限候选}{证明首一整系数多项式的有理根必为整数，且非零整数根整除常数项。用此判定 $x^3-x+1$ 在有理数域是否可约。}{
+\step{5} 设首一整系数多项式为 $x^n+a_{n-1}x^{n-1}+\cdots+a_0$。有理根写为既约分数 $p/q$，其中 $q>0$。代入并乘 $q^n$ 得 $p^n+a_{n-1}p^{n-1}q+\cdots+a_0q^n=0$，所以 $q\mid p^n$。因 $\gcd(p,q)=1$，只可能 $q=1$，故根为整数。若整数根 $p\ne0$，移项得 $a_0=-p(p^{n-1}+\cdots+a_1)$，故 $p\mid a_0$。
+\step{5} 三次多项式在有理域可约必含一次因子，因而必有有理根。对 $x^3-x+1$，由上一步，候选非零整数根只能为 $\pm1$；零不是根。分别代入得 $1-1+1=1$、$-1+1+1=1$，均非零，故没有有理根，从而在有理域不可约。
+\algebrascore{\scorepart{1}{\criterion{3}{既约分数代入并证明分母为一}\criterion{2}{推出非零整数根整除常数}}\scorepart{2}{\criterion{3}{检查所有候选根}\criterion{2}{由三次可约必有根推出不可约}}}
+}
+\Q{10}{线性变换·秩零度与像空间直和}{设 $T:V\to W$ 为线性满射，$U$ 为 $W$ 的线性子空间。证明 $\dim T^{-1}(U)=\dim U+\dim\ker T$（均有限维）。}{
+\step{5} 由于 $U$ 是子空间，$T^{-1}(U)=\{v\in V:T(v)\in U\}$ 亦是子空间。考虑限制映射 $S=T|_{T^{-1}(U)}:T^{-1}(U)\to U$。对每个 $u\in U$，由 $T$ 满射存在 $v\in V$ 使 $Tv=u$；此 $v$ 必在原像空间中，故 $S$ 满射。
+\step{5} 又因 $0\in U$，有 $\ker S=\ker T$。对有限维限制映射应用秩与零度定理，\[\dim T^{-1}(U)=\dim\ker S+\dim\operatorname{Im}S=\dim\ker T+\dim U.\] 这就是所证维数关系。
+\algebrascore{\scorepart{1}{\criterion{2}{验证原像为子空间}\criterion{3}{构造限制映射并证明满射}}\scorepart{2}{\criterion{2}{确定限制映射的核}\criterion{3}{应用秩零度公式求维数}}}
+}
+\Q{10}{行列式·行列加法与公共常数}{求 $n\ge2$ 时对角元 $a+b$、非对角元 $b$ 的 $n$ 阶矩阵行列式，允许 $a=0$。}{
+\step{5} 设矩阵元素为 $a+b$（对角）与 $b$（非对角）。从第二行起各行减第一行，所得第 $i$ 行（$i\ge2$）只有第1列为 $-a$、第 $i$ 列为 $a$，其余元素为零。再把第2至第 $n$ 列依次加到第1列，第一列首元素变为 $a+nb$，其下元素均为零。两类变换均不改变行列式。
+\step{5} 现按第一列展开，余下右下角是 $(n-1)$ 阶数量矩阵 $aI_{n-1}$，故\[D_n=(a+nb)\det(aI_{n-1})=a^{n-1}(a+nb).\] 整个推导只使用行列加法，没有除以 $a$；因此 $a=0$ 时公式仍成立。
+\algebrascore{\scorepart{1}{\criterion{3}{正确执行行减法与列加法}\criterion{2}{说明行列式保持}}\scorepart{2}{\criterion{3}{按首列展开得到公式}\criterion{2}{说明不除参数及退化情形}}}
+}
+\Q{10}{二次型·二次型的极化恢复}{设 $q(x)=x^2+2xy+3y^2$。求对应对称双线性型，并证明实数域上二次型唯一确定其对称双线性型。}{
+\step{5} 将 $q(x,y)=x^2+2xy+3y^2$ 写为二次型矩阵表示 $q(u)=u^{\mathrm T}Mu$，其中 $M=\begin{pmatrix}1&1\\1&3\end{pmatrix}$ 对称。故相应对称双线性型为 $B(u,v)=u^{\mathrm T}Mv=xs+xt+ys+3yt$（$u=(x,y)^{\mathrm T},v=(s,t)^{\mathrm T}$）。代入 $u=v$ 即恢复原二次型。
+\step{5} 任意对称双线性型满足\[\begin{aligned}q(u+v)&=B(u+v,u+v)\\&=q(u)+2B(u,v)+q(v).\end{aligned}\] 实数域中可除以 $2$，所以 $B(u,v)=[q(u+v)-q(u)-q(v)]/2$。右端只含给定二次型，故任何两个产生同一二次型的对称双线性型均相等，唯一性得证。
+\algebrascore{\scorepart{1}{\criterion{3}{写对称矩阵与双线性表达}\criterion{2}{验证恢复原二次型}}\scorepart{2}{\criterion{3}{展开极化恒等式}\criterion{2}{由表达式唯一性完成证明}}}
+}
+\exam{第四套（基础）}
+\Q{10}{带导数约束的 埃尔米特 插值}{求次数不超过三的多项式 $p$，使 $p(0)=1,\ p'(0)=2,\ p(1)=0,\ p'(1)=3$；不用线性方程组行列式证明唯一性，并说明一般四个给定数据在 $0,1$ 处均可实现。}{
+\step{5} 设 $p(x)=a+bx+cx^2+dx^3$，则 $p'(x)=b+2cx+3dx^2$。由 $p(0)=1,p'(0)=2$ 得 $a=1,b=2$。剩余两条件化为\[\begin{cases}c+d=-3,\\2c+3d=1.\end{cases}\] 第二式减第一式的两倍，得 $d=7$，代回得 $c=-10$。所以 $p(x)=1+2x-10x^2+7x^3$。直接代入四个条件，依次得到 $1,2,0,3$。
+\step{5} 为证明唯一性，设两解之差为 $h$，则 $h(0)=h'(0)=h(1)=h'(1)=0$，故 $0,1$ 都是其至少二重的根，$x^2(x-1)^2\mid h$。但 $\deg h\le3$，只能 $h=0$。一般地，映射 $L:P_3\to\mathbb{R}^4$，$L(p)=(p(0),p'(0),p(1),p'(1))$ 是线性映射；以上论证给出 $\ker L=\{0\}$。定义域与值域维数同为四，故单射推出满射，任意四组给定数据均存在唯一三次以下插值多项式。
+\algebrascore{\scorepart{1}{\criterion{3}{列四个条件并解系数}\criterion{2}{验证插值多项式}}\scorepart{2}{\criterion{3}{由差多项式的两个二重根证唯一}\criterion{2}{由同维单射推出一般存在性}}}
+}
+\Q{10}{柯西型行列式}{设实数 $x_i,y_j$（$1\le i,j\le n$）分别互异且 $x_i+y_j\ne0$。证明
+\[
+ \det\left(\frac1{x_i+y_j}\right)
+ =\frac{\prod_{i<j}(x_j-x_i)(y_j-y_i)}
+ {\prod_{i,j}(x_i+y_j)}.
+\]}{
+\step{6} 令 $D=\det(1/(x_i+y_j))$，乘以 $H=\prod_{i,j}(x_i+y_j)$ 后，排列展开中的每一项都是 $n(n-1)$ 个一次因子的乘积，故 $P=HD$ 是总次数至多 $n(n-1)$ 的多项式。交换两个 $x$ 相当于交换两行，$H$ 不变，故 $P$ 变号；交换两个 $y$ 同理。因此 $P$ 在 $x_i=x_j$ 或 $y_i=y_j$ 时恒为零，分别被各一次差因子整除。不同差因子互不相伴，在多元多项式环中它们的乘积整除 $P$。该乘积的总次数恰为 $n(n-1)$，所以 $P=c_n\prod_{i<j}(x_j-x_i)(y_j-y_i)$，其中 $c_n$ 为常数。
+\step{4} 当 $n=1$，$c_1=1$。固定其余变量为一般位置，使除 $x_n+y_n$ 外的分母在 $x_n=-y_n$ 处均非零。对 $D$ 乘以 $x_n+y_n$ 后令 $x_n\to-y_n$，最后一行最后一列的余子式留下，其余项均趋零，极限为 $D_{n-1}$。对第一步所得的乘积表达式作同样操作，新增的因子比值为\[\prod_{i=1}^{n-1}\frac{(-y_n-x_i)(y_n-y_i)}{(x_i+y_n)(y_i-y_n)}=1.\] 所以 $D_{n-1}$ 等于 $c_n$ 乘低阶的乘积比值，也等于 $c_{n-1}$ 乘该比值；因其非零，$c_n=c_{n-1}$。归纳得 $c_n=1$，再除以题设非零分母即得原公式。一般位置只用于确定常数，最终多项式恒等式适用于所有满足题设的变量。
+\algebrascore{\scorepart{1}{\criterion{3}{清分母并确定次数}\criterion{3}{利用交错性析出两组范德蒙德因子}}\scorepart{2}{\criterion{2}{在单极点处取极限得到常数递推}\criterion{2}{归纳确定常数并说明一般性}}}
+}
+\Q{15}{线性方程可解性的左零空间判据}{设 $A\in\mathbb{R}^{m\times n}$，证明 $Ax=b$ 可解当且仅当对一切满足 $A^{\mathrm T}y=0$ 的 $y$，均有 $y^{\mathrm T}b=0$。据此讨论
+\[
+ \begin{pmatrix}1&0\\0&1\\1&1\\2&-1\end{pmatrix}x
+ =\begin{pmatrix}b_1\\b_2\\b_3\\b_4\end{pmatrix}
+\]
+的可解条件及解。}{
+\step{8} 把 $A$ 的列向量记为 $a_1,\ldots,a_n$。$A^{\mathrm T}y=0$ 的每个分量都是 $a_i^{\mathrm T}y=0$，故等价于 $y\perp\operatorname{span}(a_1,\ldots,a_n)=\operatorname{Im}A$。因此 $\ker A^{\mathrm T}=(\operatorname{Im}A)^\perp$。在有限维欧氏空间中，子空间的两次正交补等于自身，故 $\operatorname{Im}A=(\ker A^{\mathrm T})^\perp$。另一方面，$Ax=b$ 可解的充要条件是 $b\in\operatorname{Im}A$。合并即得所需条件。必要性亦可直接检验：若 $b=Ax$，则 $y^{\mathrm T}b=(A^{\mathrm T}y)^{\mathrm T}x=0$。
+\step{7} 对于给定矩阵，写 $y=(y_1,y_2,y_3,y_4)^{\mathrm T}$。$A^{\mathrm T}y=0$ 等价于 $y_1+y_3+2y_4=0,y_2+y_3-y_4=0$。令 $y_3=s,y_4=t$，则 $y=s(-1,-1,1,0)^{\mathrm T}+t(-2,1,0,1)^{\mathrm T}$，两个向量无关，构成左零空间基。$b$ 与它们正交当且仅当 $-b_1-b_2+b_3=0,-2b_1+b_2+b_4=0$，即 $b_3=b_1+b_2,b_4=2b_1-b_2$。满足时由前两行得到 $x=(b_1,b_2)^{\mathrm T}$，代入后两行恰满足条件；否则无解。前两行决定了全部未知量，所以有解时唯一。
+\algebrascore{\scorepart{1}{\criterion{4}{证明左零空间等于列空间正交补}\criterion{4}{用双重正交补给相容判据}}\scorepart{2}{\criterion{4}{解左零空间并列相容条件}\criterion{3}{求唯一解及验证}}}
+}
+\Q{15}{矩形矩阵乘积的行列式恒等式}{设 $A$ 为 $m\times n$，$B$ 为 $n\times m$，证明
+$\det(I_m+AB)=\det(I_n+BA)$。进而证明 $AB$ 与 $BA$ 的非零特征值及其代数重数相同。}{
+\step{8} 设 $M=\begin{pmatrix}I_m&A\\-B&I_n\end{pmatrix}$。用两个行列式为1的块三角矩阵分别左乘，得到\[\begin{aligned}\begin{pmatrix}I_m&0\\B&I_n\end{pmatrix}M&=\begin{pmatrix}I_m&A\\0&I_n+BA\end{pmatrix},\\\begin{pmatrix}I_m&-A\\0&I_n\end{pmatrix}M&=\begin{pmatrix}I_m+AB&0\\-B&I_n\end{pmatrix}.\end{aligned}\] 两个右端均为块三角矩阵，行列式等于对角块行列式之积。因此 $\det M=\det(I_n+BA)=\det(I_m+AB)$，不要求 $AB$ 或 $BA$ 可逆。
+\step{7} 在有理函数域中以 $-t^{-1}A$ 代替 $A$，恒等式变成 $\det(I_m-t^{-1}AB)=\det(I_n-t^{-1}BA)$。利用 $\det(I_m-t^{-1}AB)=t^{-m}\det(tI_m-AB)$ 及对应的 $n$ 阶公式，同乘 $t^{m+n}$，得到 $t^n\det(tI_m-AB)=t^m\det(tI_n-BA)$。这是多项式恒等式，故在代数闭包中，对任何非零根 $t_0$，左右额外因子 $t^n,t^m$ 在该点均非零，不改变该根的重数。因此两特征多项式的所有非零根及重数完全相同。零特征值的重数可能因阶数不同而不同。
+\algebrascore{\scorepart{1}{\criterion{4}{构造两种块消元}\criterion{4}{比较块三角行列式得到恒等式}}\scorepart{2}{\criterion{4}{代入参数并清除负幂}\criterion{3}{比较非零根及其重数}}}
+}
+\Q{15}{惯性定理的子空间维数证明}{设实二次型已经化为
+$q=\sum_{i=1}^p x_i^2-\sum_{i=p+1}^{p+r}x_i^2$，
+其余坐标不出现。证明 $p$ 等于使 $q$ 在非零向量上恒正的线性子空间的最大维数，并给出负指数的对应结论，进而解释惯性指数在非奇异合同下不变。}{
+\step{8} 设全空间维数为 $n$。令 $E_+=\operatorname{span}(e_1,\ldots,e_p)$，任意非零 $x\in E_+$ 都满足 $q(x)=\sum_{i=1}^p x_i^2>0$，故所求最大维数至少为 $p$。再令 $E_0=\{x:x_1=\cdots=x_p=0\}$，其维数为 $n-p$，且 $q$ 在此空间上恒非正。若某个子空间 $W$ 的维数大于 $p$，则由维数公式 $\dim(W\cap E_0)=\dim W+\dim E_0-\dim(W+E_0)\ge\dim W-p>0$。取交中非零向量，便有 $q(x)\le0$，与 $W$ 正定矛盾。因此所有正定子空间维数均至多 $p$，且上界由 $E_+$ 达到。
+\step{7} 将同样结论应用于 $-q$，其正平方项有 $r$ 个，所以使原 $q$ 恒负（除零向量外）的子空间最大维数为 $r$。若经非奇异替换 $x=Py$ 得到另一二次型 $\widetilde q(y)=q(Py)$，则可逆线性映射 $P$ 把每个 $\widetilde q$ 正定子空间双射到 $q$ 的正定子空间，并保持维数；负定子空间同理。因此两者的最大正、负维数相同，即正惯性指数 $p$、负惯性指数 $r$ 不变。零指数为 $n-p-r$，也随之不变。论证包括 $p=0$ 或 $r=0$ 的退化情形，零子空间按空条件计入。
+\algebrascore{\scorepart{1}{\criterion{3}{构造达到正指数的正定子空间}\criterion{5}{用维数交非正空间证明上界}}\scorepart{2}{\criterion{3}{对负型重复论证}\criterion{4}{由可逆变量替换保持极大维数推出三指数不变}}}
+}
+\Q{15}{基变换与线性变换矩阵表示}{在 $\mathbb{R}^3$ 中 $T(x,y,z)=(x+y,y+z,z)$。设新基 $\mathcal B=(e_1,e_2+e_3,e_3)$。求新基下的矩阵及 $(2,3,5)^{\mathrm T}$ 的新基坐标，再用新基矩阵计算其像的标准坐标；推导一般换基公式。}{
+\step{8} 设标准基下矩阵为 $A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$，新基列矩阵为 $P=\begin{pmatrix}1&0&0\\0&1&0\\0&1&1\end{pmatrix}$。在新基中，$T(e_1)=e_1$，$T(e_2+e_3)=e_1+2e_2+e_3=e_1+2(e_2+e_3)-e_3$，$T(e_3)=e_2+e_3$。把这三组坐标按列放入矩阵，得\[[T]_{\mathcal B}=\begin{pmatrix}1&1&0\\0&2&1\\0&-1&0\end{pmatrix}.\] 也可由 $P^{-1}AP$ 直接复核，注意矩阵的列而不是行代表基向量的像。
+\step{7} 设 $v=(2,3,5)^{\mathrm T}=2e_1+3(e_2+e_3)+2e_3$，所以 $[v]_{\mathcal B}=(2,3,2)^{\mathrm T}$。左乘新基矩阵得到 $[Tv]_{\mathcal B}=(5,8,-3)^{\mathrm T}$，还原标准坐标得 $Tv=P(5,8,-3)^{\mathrm T}=(5,8,5)^{\mathrm T}$，与原变换直接计算一致。一般地，若 $P$ 的各列是新基向量在旧基下的坐标，则 $[v]_{\rm old}=P[v]_{\rm new}$。由 $[Tv]_{\rm old}=AP[v]_{\rm new}=P[T]_{\rm new}[v]_{\rm new}$ 对任意坐标成立，得 $AP=P[T]_{\rm new}$，故 $[T]_{\rm new}=P^{-1}AP$。
+\algebrascore{\scorepart{1}{\criterion{3}{写新基过渡矩阵}\criterion{3}{逐列计算像坐标}\criterion{2}{确定新基表示}}\scorepart{2}{\criterion{3}{计算指定向量与其像的坐标}\criterion{4}{推导一般换基矩阵公式}}}
+}
+\Q{15}{行列式因子、不变因子与有理标准形的显式构造}{设
+$A=J_2(1)\oplus (1)\oplus(2)$。求 $\lambda I-A$ 的各阶行列式因子与不变因子，写出初等因子和有理标准形，并构造一组基，直接验证 $A$ 与所得有理标准形相似。约定伴随矩阵的次对角线元素为 $1$。}{
+\step{8} 令 $u=\lambda-1,v=\lambda-2$，则 $M=\lambda I-A=\begin{pmatrix}u&-1&0&0\\0&u&0&0\\0&0&u&0\\0&0&0&v\end{pmatrix}$。各阶行列式因子取所有该阶子式的首一最大公因式。由于一阶子式包含 $-1$，$D_1=1$；取第1、3行与第2、3列得 $-u$，取第1、4行与第2、4列得 $-v$，两者互素，故 $D_2=1$。当 $\lambda=1$ 时 $M$ 的秩为2，因此所有三阶子式在此处为零，均被 $u$ 整除。其中取前三行列得 $u^3$，取第1、3、4行与第2、3、4列得 $-uv$，两者的首一最大公因式恰为 $u$，故 $D_3=u$。四阶仅有一个子式，$D_4=u^3v$。
+\step{3} 令 $D_0=1$。按照不变因子定义，$d_i=D_i/D_{i-1}$，故四个不变因子依次为 $1,1,u,u^2v$。它们满足 $d_i\mid d_{i+1}$，且乘积为特征多项式 $u^3v$，可作一致性检查。将每个非单位不变因子分别分解成互异首一不可约因子的幂：$u$ 给出初等因子 $u$，$u^2v$ 给出 $u^2,v$。所以初等因子为 $(\lambda-1),(\lambda-1)^2,(\lambda-2)$，分别对应一阶块 $J_1(1)$、二阶块 $J_2(1)$ 和一阶块 $J_1(2)$。单位不变因子不产生初等因子。恢复的标准形与题设矩阵相符。
+\step{4} 有理标准形由非单位不变因子的伴随矩阵组成。令 $d(\lambda)=(\lambda-1)^2(\lambda-2)=\lambda^3-4\lambda^2+5\lambda-2$，按题设约定，所得矩阵为
+\[C=\begin{pmatrix}1&0&0&0\\0&0&0&2\\0&1&0&-5\\0&0&1&4\end{pmatrix}.\]
+下面不依赖标准形存在定理作直接验证。以 $e_i$ 表示原坐标的第 $i$ 个标准基向量，取 $w=e_2+e_4$。由于 $Ae_2=e_1+e_2$、$Ae_1=e_1$、$Ae_3=e_3$、$Ae_4=2e_4$，有
+\[\begin{aligned}
+ Aw&=e_1+e_2+2e_4,\\
+ A^2w&=2e_1+e_2+4e_4,\\
+ A^3w&=3e_1+e_2+8e_4=2w-5Aw+4A^2w.
+\end{aligned}\]
+在 $(e_1,e_2,e_4)$ 坐标下，$(w,Aw,A^2w)$ 的列矩阵为
+\[\begin{pmatrix}0&1&2\\1&1&1\\1&2&4\end{pmatrix},\]
+行列式为 $-1$，故三向量线性无关，张成 $\operatorname{span}\{e_1,e_2,e_4\}$。再加入 $e_3$ 即得全空间的一组基 $\mathcal B=(e_3,w,Aw,A^2w)$。由 $Ae_3=e_3$ 及上述三次递推式，逐列写出 $A$ 在 $\mathcal B$ 下的矩阵正是 $C$，从而完成直接相似验证。注意有理标准形的两个伴随块与初等因子给出的三个若尔当块不同。
+\algebrascore{\scorepart{1}{\criterion{4}{确定一二阶行列式因子}\criterion{3}{确定三阶行列式因子}\criterion{1}{计算四阶因子}}\scorepart{2}{\criterion{2}{求全部不变因子}\criterion{1}{恢复初等因子和若尔当块}}\scorepart{3}{\criterion{2}{写伴随块}\criterion{2}{构造并验证相似基}}}
+}
+\Q{15}{二维正交变换的完整分类}{证明任意实二阶正交矩阵，若行列式为 $1$，可写成
+$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$；
+若行列式为 $-1$，可写成
+$\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$。
+讨论两类的实特征值及是否有非零不动向量。}{
+\step{8} 设二阶实正交阵的第一列为 $u=(a,b)^{\mathrm T}$，因 $u$ 为单位向量，存在 $\theta$ 使 $a=\cos\theta,b=\sin\theta$。第二列 $v$ 必为 $u$ 的单位正交向量，在二维空间中只能为 $(-b,a)^{\mathrm T}$ 或 $(b,-a)^{\mathrm T}$。分别计算两种列矩阵的行列式，第一种为 $a^2+b^2=1$，第二种为 $-a^2-b^2=-1$。所以行列式为1时得到旋转型矩阵，行列式为 $-1$ 时得到反射型矩阵，恰为题中两式。反之两种矩阵的列均为正交单位向量，确是正交矩阵，分类穷尽。
+\step{7} 旋转型矩阵的特征多项式为 $t^2-2\cos\theta\,t+1$，判别式 $-4\sin^2\theta$。当 $\sin\theta\ne0$ 时没有实特征值；当 $\theta$ 为偶数倍 $\pi$ 时矩阵为 $I$，特征值均为1，全部向量不动；当 $\theta$ 为奇数倍 $\pi$ 时矩阵为 $-I$，特征值均为 $-1$，无非零不动向量。反射型矩阵的迹为零、行列式为 $-1$，故特征多项式 $t^2-1$，两个不同实特征值为 $1,-1$，相应特征子空间均为一维。其非零不动向量恰为特征值1的非零特征向量，构成一条通过原点的直线。
+\algebrascore{\scorepart{1}{\criterion{3}{以单位首列参数化第二列}\criterion{3}{按行列式分类}\criterion{2}{验证两类均正交}}\scorepart{2}{\criterion{4}{讨论旋转型特征值}\criterion{3}{确定反射型特征值及不动直线}}}
+}
+\Q{10}{多项式·互素因子整除幂}{设非零多项式 $f,g\in F[x]$ 互素，证明 $f^m,g^n$ 对任意正整数 $m,n$ 仍互素，并证明 $f\mid gh$ 时 $f\mid h$。}{
+\step{5} 由于 $F[x]$ 是欧几里得整环，非零多项式具有不可约因子分解。假设 $f^m$ 与 $g^n$ 不互素，则存在共同的不可约因子 $p$。不可约多项式在 $F[x]$ 中是素元，所以从 $p\mid f^m$ 逐次应用素元整除乘积的性质，得 $p\mid f$；同理 $p\mid g$。这与 $f,g$ 互素矛盾。因此 $\gcd(f^m,g^n)=1$（首一约定）。
+\step{5} 再设 $f\mid gh$。由 $\gcd(f,g)=1$ 及裴蜀等式，存在 $u,v\in F[x]$ 使 $uf+vg=1$。两边乘以 $h$，得到\[h=ufh+vgh.\] 第一项显然是 $f$ 的倍式；第二项因 $f\mid gh$ 也为 $f$ 的倍式。两倍式之和仍为倍式，故 $f\mid h$。此处不能仅由 $f\mid gh$ 无条件约去 $g$，互素性正是关键。
+\algebrascore{\scorepart{1}{\criterion{3}{用不可约因子素性证明幂互素}\criterion{2}{排除共同因子并取首一约定}}\scorepart{2}{\criterion{3}{写裴蜀等式乘以第三因子}\criterion{2}{用整除性推出结论}}}
+}
+\Q{10}{矩阵·初等矩阵与逆的构造}{用初等行变换求 $A=\begin{pmatrix}1&2\\3&5\end{pmatrix}$ 的逆，并写出所用变换顺序。}{
+\step{5} 将 $A$ 与同阶单位矩阵拼成增广矩阵，按初等行变换逐步消元：\[\begin{aligned}\left(\begin{array}{cc|cc}1&2&1&0\\3&5&0&1\end{array}\right)&\xrightarrow{R_2-3R_1}\left(\begin{array}{cc|cc}1&2&1&0\\0&-1&-3&1\end{array}\right)\\&\xrightarrow{-R_2}\left(\begin{array}{cc|cc}1&2&1&0\\0&1&3&-1\end{array}\right).\end{aligned}\] 第二行的主元已化为 $1$。
+\step{5} 再用第二行消去第一行的第二个元素：\[\left(\begin{array}{cc|cc}1&2&1&0\\0&1&3&-1\end{array}\right)\xrightarrow{R_1-2R_2}\left(\begin{array}{cc|cc}1&0&-5&2\\0&1&3&-1\end{array}\right).\] 左半已为 $I$，所以 $A^{-1}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$。理由是每步行变换相当于左乘可逆初等矩阵，累积乘积 $E$ 满足 $EA=I$，右半正为 $EI=E=A^{-1}$。
+\algebrascore{\scorepart{1}{\criterion{3}{增广矩阵行消元}\criterion{2}{将第二主元化为一}}\scorepart{2}{\criterion{3}{继续消元得到逆矩阵}\criterion{2}{说明初等矩阵累乘依据}}}
+}
+\Q{10}{特征值·迹与行列式恢复二阶谱}{设实二阶矩阵 $A$ 满足 $\operatorname{tr} A=5,\det A=6$。求特征值，并判断可否在实域对角化。}{
+\step{5} 对于实二阶矩阵，特征多项式由迹与行列式给出：\[\begin{aligned}\det(\lambda I-A)&=\lambda^2-(\operatorname{tr} A)\lambda+\det A\\&=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3).\end{aligned}\] 故特征值为 $2,3$。
+\step{5} 两个特征值为互异实根，分别取对应非零实特征向量 $u,v$。若二者相关，则同一个非零向量既属于特征值 $2$ 又属于特征值 $3$ 的特征子空间，不可能。因此 $u,v$ 线性无关，组成实二维空间的一组基，在此基下 $A$ 的矩阵为 $\operatorname{diag}(2,3)$，故可在实域相似对角化。
+\algebrascore{\scorepart{1}{\criterion{3}{由迹和行列式写特征多项式}\criterion{2}{求两实根}}\scorepart{2}{\criterion{3}{证明两特征向量无关}\criterion{2}{构成基并写对角矩阵}}}
+}
+\Q{10}{欧氏空间·正交补的基扩充}{求 $W=\operatorname{span}\{(1,1,0,0),(0,1,1,0)\}$ 在 $\mathbb{R}^4$ 的正交补的一组基，说明维数关系。}{
+\step{5} 设 $x=(x_1,x_2,x_3,x_4)^{\mathrm T}\in W^\perp$。与两个生成向量正交等价于\[\begin{cases}x_1+x_2=0,\\x_2+x_3=0.\end{cases}\] 令 $x_2=s,x_4=t$，则 $x_1=x_3=-s$，所以 $x=s(-1,1,-1,0)^{\mathrm T}+t(0,0,0,1)^{\mathrm T}$。
+\step{5} 这两个向量相互线性无关（比较第二、第四坐标），且张成全部正交补，故为所求基。原 $W$ 的两个生成向量也无关，故 $\dim W=2$、$\dim W^\perp=2$，两维数之和为 $4$，符合 $\mathbb{R}^4=W\oplus W^\perp$ 的正交直和分解。
+\algebrascore{\scorepart{1}{\criterion{3}{建立正交条件方程}\criterion{2}{求全部解的参数表示}}\scorepart{2}{\criterion{3}{证明所得向量组为基}\criterion{2}{核对正交补维数及直和}}}
+}
+\exam{第五套（强化）}
+\Q{10}{根与系数关系及幂和递推}{设 $a,b,c$ 为 $x^3-2x^2-x+1$ 的三个复根（计重数），记 $s_k=a^k+b^k+c^k$。由根与系数关系求 $s_1,s_2,s_3,s_4$，并给出适用于 $k\ge3$ 的递推。}{
+\step{5} 由韦达定理，$a+b+c=2$、$ab+bc+ca=-1$、$abc=-1$。因此\[s_0=3,\quad s_1=2,\quad s_2=(a+b+c)^2-2(ab+bc+ca)=4+2=6.\] 这里根按代数重数计入，韦达关系对重根同样成立。
+\step{5} 每个根 $z$ 满足 $z^3=2z^2+z-1$。当 $k\ge3$，乘以 $z^{k-3}$（$k=3$ 直接使用原等式）并对三个根求和，得到递推 $s_k=2s_{k-1}+s_{k-2}-s_{k-3}$。于是\[\begin{aligned}s_3&=2s_2+s_1-s_0=12+2-3=11,\\s_4&=2s_3+s_2-s_1=22+6-2=26.\end{aligned}\] 故所求四个幂和依次为 $2,6,11,26$，以后各项可由上述三阶递推计算，无需求出三个根的具体值。
+\algebrascore{\scorepart{1}{\criterion{3}{写韦达关系}\criterion{2}{计算初始幂和}}\scorepart{2}{\criterion{3}{由根方程推出三阶递推}\criterion{2}{计算第三、四幂和}}}
+}
+\Q{10}{反对称行列式的奇偶性质}{证明奇数阶实反对称矩阵必奇异。对
+\[
+ K=\begin{pmatrix}
+ 0&a&b&c\\-a&0&d&e\\-b&-d&0&f\\-c&-e&-f&0
+ \end{pmatrix},
+\]
+用行列式展开证明 $\det K=(af-be+cd)^2$ 并给出可逆条件。}{
+\step{4} 设 $K$ 为 $n$ 阶实反对称阵，即 $K^{\mathrm T}=-K$。利用转置不改变行列式，$\det K=\det K^{\mathrm T}=\det(-K)=(-1)^n\det K$。若 $n$ 为奇数，则 $2\det K=0$，在实数域上推出 $\det K=0$，故 $K$ 不可逆。这一步依赖于数域的特征不是2，题设实数域满足该条件。
+\step{6} 对于题给四阶阵，沿第一行展开，$\det K=-aM_{12}+bM_{13}-cM_{14}$，其中 $M_{ij}$ 为删除对应行列后的三阶行列式。逐项展开得到 $M_{12}=-af^2+bef-cdf$，$M_{13}=-aef+be^2-cde$，$M_{14}=-adf+bde-cd^2$。代回整理为\[\begin{aligned}\det K&=a^2f^2+b^2e^2+c^2d^2-2abef+2acdf-2bcde\\&=(af-be+cd)^2.\end{aligned}\] 故四阶阵可逆当且仅当 $af-be+cd\ne0$。这里直接展开而没有引用一般反对称阵的额外理论。
+\algebrascore{\scorepart{1}{\criterion{2}{用转置及奇偶性建立行列式等式}\criterion{2}{推出奇阶奇异}}\scorepart{2}{\criterion{3}{正确展开三项余子式}\criterion{3}{配成完全平方并给可逆判据}}}
+}
+\Q{15}{矩阵方程 $AXB=C$ 的线性映射秩}{设 $A\in F^{m\times n}, B\in F^{p\times q}$，秩分别为 $r,s$。将 $X\mapsto AXB$ 看成从 $F^{n\times p}$ 到 $F^{m\times q}$ 的线性映射。证明其秩为 $rs$，并给出方程 $AXB=C$ 可解的充要条件与有解时自由参数数目。}{
+\step{9} 取适当阶数的可逆矩阵 $P,Q,R,S$，使 $PAQ=J_r$、$RBS=J_s$，其中 $J_r,J_s$ 为对应矩形的等价标准形（左上单位块，其余为零）。在方程中令 $Y=Q^{-1}XR^{-1}$、$D=PCS$，则 $X=QYR$，故 $AXB=C$ 等价于 $J_rYJ_s=D$。输入与输出的这些左右乘变换都是向量空间的可逆线性映射，不改变线性映射的秩。将 $Y$ 按前 $r$ 行、前 $s$ 列分块，$J_rYJ_s$ 只保留左上 $r\times s$ 块 $Y_{11}$，其余元素皆为零；而该块每个元素可独立任取。像空间以此块中的矩阵单位为基，维数为 $rs$，故秩为 $rs$。
+\step{6} 等价标准形下方程可解当且仅当 $D$ 的最后 $m-r$ 行和最后 $q-s$ 列均为零。前一条件等价于 $\operatorname{Im}D\subseteq\operatorname{Im}J_r$，后一条件等价于 $\ker J_s\subseteq\ker D$。由于 $\operatorname{Im}J_r=P\operatorname{Im}A$、$\operatorname{Im}D=P\operatorname{Im}C$，且 $\ker J_s=S^{-1}\ker B$、$\ker D=S^{-1}\ker C$，还原得到充要条件 $\operatorname{Im}C\subseteq\operatorname{Im}A$ 且 $\ker B\subseteq\ker C$。满足条件时，固定 $Y_{11}=D_{11}$，其余 $np-rs$ 个坐标任意，再以 $X=QYR$ 还原所有解。因此自由参数为 $np-rs$，也与秩零度定理一致。
+\algebrascore{\scorepart{1}{\criterion{3}{构造两边等价标准形与变量代换}\criterion{4}{识别保留的矩形块}\criterion{2}{求映射秩}}\scorepart{2}{\criterion{3}{把零块条件还原为像与核条件}\criterion{3}{参数化全部解并计算自由度}}}
+}
+\Q{15}{非零顺序主子式与 LU 分解}{证明若方阵 $A$ 的全部顺序主子式非零，则存在唯一分解 $A=LU$，其中 $L$ 为单位下三角阵、$U$ 为可逆上三角阵。并分解
+\[
+ A=\begin{pmatrix}2&1&3\\4&5&8\\2&3&7\end{pmatrix}.
+\]}{
+\step{8} 记前 $k$ 阶顺序主子式为 $\Delta_k$，令 $\Delta_0=1$。因 $\Delta_1=a_{11}\ne0$，可用行加法消去首列下方元素。对每个前 $k+1$ 阶主块做同样消元后，其行列式等于 $a_{11}$ 乘消元所得右下前 $k$ 阶主子式，故后者为 $\Delta_{k+1}/a_{11}\ne0$。归纳可继续消元，不需要交换行；每步消去矩阵为单位下三角阵，乘积 $E$ 也是单位下三角阵，并使 $U=EA$ 上三角且各主元非零。令 $L=E^{-1}$，得到 $A=LU$。若 $LU=L'U'$，则 $L'^{-1}L=U'U^{-1}$，左边单位下三角，右边上三角，故共同矩阵只能是单位阵，于是分解唯一。
+\step{7} 实际消元：从第二行减第一行的2倍，从第三行减第一行，得到 $\begin{pmatrix}2&1&3\\0&3&2\\0&2&4\end{pmatrix}$。再从第三行减第二行的 $2/3$ 倍，得到上三角阵 $U$。消元乘子填入 $L$ 的对应下三角位置，\[L=\begin{pmatrix}1&0&0\\2&1&0\\1&2/3&1\end{pmatrix},\quad U=\begin{pmatrix}2&1&3\\0&3&2\\0&0&8/3\end{pmatrix}.\] 为核验，$LU$ 的第二行为 $(4,2+3,6+2)=(4,5,8)$，第三行为 $(2,1+2,3+4/3+8/3)=(2,3,7)$，第一行为原首行，故相乘确为原矩阵。
+\algebrascore{\scorepart{1}{\criterion{4}{用顺序主子式保证消元主元非零}\criterion{2}{构造分解}\criterion{2}{以三角矩阵证明唯一}}\scorepart{2}{\criterion{4}{计算消元乘子及上下三角因子}\criterion{3}{相乘核验}}}
+}
+\Q{15}{半正定矩阵的零值向量与核空间}{设 $A,B$ 为同阶实对称半正定矩阵。不用对角化定理证明 $x^{\mathrm T}Ax=0$ 当且仅当 $Ax=0$，并证明 $\ker(A+B)=\ker A\cap\ker B$。推出 $A+B$ 正定的充要条件。}{
+\step{8} 若 $Ax=0$，则 $x^{\mathrm T}Ax=0$。反之，设 $x^{\mathrm T}Ax=0$，任取 $y$。由实对称性和半正定性，对所有实数 $t$ 有 $0\le(x+ty)^{\mathrm T}A(x+ty)=2t\alpha+t^2\beta$，其中 $\alpha=x^{\mathrm T}Ay$、$\beta=y^{\mathrm T}Ay\ge0$。若 $\alpha\ne0$，取 $t$ 与 $\alpha$ 异号且满足 $0<|t|<2|\alpha|/(\beta+1)$，则 $2t\alpha+t^2\beta<0$，矛盾。故 $x^{\mathrm T}Ay=0$ 对任意 $y$ 成立；取各标准基向量知 $x^{\mathrm T}A=0$，转置并用 $A^{\mathrm T}=A$ 得 $Ax=0$。
+\step{7} 若 $(A+B)x=0$，左乘 $x^{\mathrm T}$ 得 $x^{\mathrm T}Ax+x^{\mathrm T}Bx=0$。两项各自非负，故分别为零。由第一步的等价性，$Ax=Bx=0$，即 $x\in\ker A\cap\ker B$。反过来，若两个矩阵均消去 $x$，其和也消去 $x$，故核等式成立。又 $A+B$ 对称半正定；对任何半正定阵，第一步说明零二次型值的向量恰为核中的向量。因此它正定当且仅当其核只有零向量，亦即 $\ker A\cap\ker B=\{0\}$。无需假设两个矩阵交换或可同时对角化。
+\algebrascore{\scorepart{1}{\criterion{3}{展开二次型参数式}\criterion{3}{用小参数反证交叉项为零}\criterion{2}{推出零值与核等价}}\scorepart{2}{\criterion{4}{由非负和证明核交公式}\criterion{3}{给正定充要条件}}}
+}
+\Q{15}{对称与反对称矩阵空间的直和分解}{令 $V=M_n(\mathbb{R})$，$U=\{X:X^{\mathrm T}=X\}$，$W=\{X:X^{\mathrm T}=-X\}$。证明 $V=U\oplus W$，分别构造两空间的基，求维数，并证明二者关于内积 $\operatorname{tr}(X^{\mathrm T}Y)$ 正交。}{
+\step{8} 任取 $X\in V$，令 $X_+=(X+X^{\mathrm T})/2$、$X_-=(X-X^{\mathrm T})/2$。直接转置可知 $X_+^{\mathrm T}=X_+$、$X_-^{\mathrm T}=-X_-$，且 $X=X_++X_-$。若 $Y$ 同时属于 $U,W$，则 $Y=-Y$，所以 $Y=0$，分解唯一，即 $V=U\oplus W$。对称阵的对角元任意、每对非对角元相等，故基为 $E_{ii}$ 及 $E_{ij}+E_{ji}$（$i<j$）；反对称阵对角元为0、每对非对角元互为相反数，故基为 $E_{ij}-E_{ji}$（$i<j$）。这些组合由各独立位置决定，均线性无关且生成相应空间。因此 $\dim U=n+n(n-1)/2=n(n+1)/2$，$\dim W=n(n-1)/2$。
+\step{7} 题中内积满足 $\langle X,X\rangle=\operatorname{tr}(X^{\mathrm T}X)=\sum_{i,j}x_{ij}^2\ge0$，仅零阵取零。若 $X\in U,Y\in W$，则\[\begin{aligned}\langle X,Y\rangle&=\operatorname{tr}(X^{\mathrm T}Y)=\operatorname{tr}(XY)\\&=\operatorname{tr}((XY)^{\mathrm T})=\operatorname{tr}(Y^{\mathrm T}X^{\mathrm T})\\&=-\operatorname{tr}(YX)=-\operatorname{tr}(XY).\end{aligned}\] 其中使用迹的转置不变性与 $\operatorname{tr}(YX)=\operatorname{tr}(XY)$。因此内积为0，两空间正交。由于它们维数之和为 $n^2=\dim V$，还可知 $W=U^\perp$、$U=W^\perp$。
+\algebrascore{\scorepart{1}{\criterion{3}{构造对称、反对称分量及直和}\criterion{3}{列两组矩阵单位基}\criterion{2}{算维数}}\scorepart{2}{\criterion{3}{验证迹内积正定性}\criterion{4}{用转置和循环迹证明正交补关系}}}
+}
+\Q{15}{凯莱--哈密顿定理与矩阵多项式求逆}{设三阶矩阵 $A$ 的特征多项式为 $p(t)=t^3-2t+3$。不用求特征值，求 $A^{-1}$ 与 $(A-I)^{-1}$ 的矩阵多项式表达；并证明若 $g$ 与 $p$ 互素，则 $g(A)$ 可逆。}{
+\step{8} 由凯莱--哈密顿定理 $p(A)=A^3-2A+3I=0$，移项可得 $A(2I-A^2)=3I$。因 $A$ 与自身的多项式交换，左右乘积均为 $I$，故 $A^{-1}=(2I-A^2)/3$。再计算 $p(1)=2$，对多项式作因式分解 $p(t)-2=t^3-2t+1=(t-1)(t^2+t-1)$。代入 $A$，得 $(A-I)(A^2+A-I)=p(A)-2I=-2I$。同样由交换性知两侧逆均存在，故\[A^{-1}=\frac{1}{3}(2I-A^2),\qquad(A-I)^{-1}=-\frac{1}{2}(A^2+A-I).\] 不必先求出三个特征值，也没有先假定 $A-I$ 可逆后再约分。
+\step{7} 若 $g$ 与 $p$ 互素，由多项式辗转相除法存在 $u,v$ 使 $u(t)g(t)+v(t)p(t)=1$。将代数恒等式中的变量替换为矩阵 $A$，多项式代入保持加法与乘法，因此 $u(A)g(A)+v(A)p(A)=I$。由 $p(A)=0$ 得 $u(A)g(A)=I$；又同一矩阵的多项式彼此交换，所以 $g(A)u(A)=I$ 也成立，故 $g(A)$ 可逆且逆为 $u(A)$。这里裴蜀等式给出了通用的矩阵多项式求逆构造。
+\algebrascore{\scorepart{1}{\criterion{4}{由特征多项式构造原矩阵逆}\criterion{4}{分解平移多项式构造平移矩阵逆}}\scorepart{2}{\criterion{3}{写多项式裴蜀等式}\criterion{4}{矩阵代入得到一般逆式}}}
+}
+\Q{15}{正定二次型与对称二次型的同时合同化}{设 $A,B$ 为同阶实对称矩阵，$A$ 正定。证明存在可逆实矩阵 $P$ 使 $P^{\mathrm T}AP=I,\ P^{\mathrm T}BP$ 为实对角阵。对
+\[
+ A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+ B=\begin{pmatrix}2&2\\2&1\end{pmatrix}
+\]
+求这样的 $P$ 及对角阵。}{
+\step{8} 因 $A$ 实对称正定，可取正交阵 $U$ 使 $U^{\mathrm T}AU=\operatorname{diag}(\alpha_1,\ldots,\alpha_n)$，且每个 $\alpha_i>0$。构造 $C=U\operatorname{diag}(1/\sqrt{\alpha_i})U^{\mathrm T}$，则 $C$ 可逆，且 $C^{\mathrm T}AC=U I U^{\mathrm T}=I$。矩阵 $D=C^{\mathrm T}BC$ 仍实对称，因为 $D^{\mathrm T}=C^{\mathrm T}B^{\mathrm T}C=D$。故有正交 $Q$ 使 $Q^{\mathrm T}DQ$ 为实对角阵。令 $P=CQ$，可逆，并有 $P^{\mathrm T}AP=Q^{\mathrm T}IQ=I$、$P^{\mathrm T}BP=Q^{\mathrm T}DQ$，所求存在性成立。
+\step{7} 本题取 $C=\operatorname{diag}(1/\sqrt2,1)$，相乘得 $D=\begin{pmatrix}1&\sqrt2\\\sqrt2&1\end{pmatrix}$。其特征多项式为 $(t-1)^2-2$，特征值 $1+\sqrt2,1-\sqrt2$，分别对应单位特征向量 $(1,1)^{\mathrm T}/\sqrt2$、$(1,-1)^{\mathrm T}/\sqrt2$。故 $Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$，从而\[P=CQ=\begin{pmatrix}1/2&1/2\\1/\sqrt2&-1/\sqrt2\end{pmatrix}.\] 此时 $P^{\mathrm T}AP=I_2$、$P^{\mathrm T}BP=\operatorname{diag}(1+\sqrt2,1-\sqrt2)$。这两个对角化使用的是同一个非奇异合同变换，并不要求 $A,B$ 交换。
+\algebrascore{\scorepart{1}{\criterion{4}{正定型归一化}\criterion{4}{对剩余对称型正交对角化并合成合同变换}}\scorepart{2}{\criterion{3}{计算归一化后矩阵及谱}\criterion{4}{给具体变换并验两合同结果}}}
+}
+\Q{10}{复多项式迭代整除的根与重数刻画}{设首一复多项式 $p$ 非零，证明 $p(x)\mid p(x^2)$ 的充要条件为：每个非零根 $\alpha$ 的平方仍为根，且 $\alpha^2$ 的重数不小于 $\alpha$ 的重数。进一步证明所有非零根均为单位根。}{
+\step{5} 按复根分解 $p(x)=x^r\prod_{\alpha\ne0}(x-\alpha)^{m_\alpha}$。在非零点 $\alpha$，若 $\alpha^2$ 是 $p$ 的 $k$ 重根，则 $p(x^2)=(x^2-\alpha^2)^kh(x^2)$，其中 $h(\alpha^2)\ne0$。由于 $x+\alpha$ 在 $x=\alpha$ 非零，$p(x^2)$ 在该处重数恰为 $k$；若不是根则重数为零。在零点的重数由 $r$ 变成 $2r$，自动满足整除要求。逐根比较重数便得充要条件。
+\step{5} 若 $\alpha\ne0$ 为根，则 $\alpha,\alpha^2,\alpha^4,\ldots$ 全在有限根集内，故存在 $i<j$ 使 $\alpha^{2^i}=\alpha^{2^j}$，即 $\alpha^{2^j-2^i}=1$。指数为正整数，所以 $\alpha$ 为单位根。此结论不要求 $p$ 无重根；重数限制必须单独核查，不能只判断根集是否封闭。
+\algebrascore{\scorepart{1}{\criterion{3}{比较非零根平方映射下的重数}\criterion{2}{处理零根并给整除充要性}}\scorepart{2}{\criterion{3}{由有限根集得到重复幂}\criterion{2}{推出非零根为单位根}}}
+}
+\Q{10}{限制与商变换的最小多项式乘积界}{设 $T\in L(V)$，$V$ 为有限维非零空间，$U$ 为非零真不变子空间。设 $T$、限制 $T|_U$ 及诱导商变换的最小多项式分别为 $m,m_1,m_2$。证明 $\operatorname{lcm}(m_1,m_2)\mid m\mid m_1m_2$，并各举例说明两个界可以严格。}{
+\step{5} 若 $g(T)=0$，则限制到 $U$ 及取商均为零，故 $m_1\mid g,m_2\mid g$。令 $g=m$，得左侧整除。另一方面，$m_2(\overline T)=0$ 意味着 $m_2(T)V\subseteq U$，而 $m_1(T)$ 在 $U$ 上为零，故 $m_1(T)m_2(T)=0$，即 $m\mid m_1m_2$。两次使用最小多项式整除所有零化多项式的性质。
+\step{5} 取 $V=F^2,U=Fe_1$。若 $T=J_2(0)$，则 $m=x^2,m_1=m_2=x$，左界为 $x$，严格小于 $m$；右界恰取到。若 $T=0$，则 $m=m_1=m_2=x$，右界为 $x^2$，严格大于 $m$。所以两边均不能普遍改为等号；不变子空间存在补空间不意味着补空间也不变。
+\algebrascore{\scorepart{1}{\criterion{2}{由限制与取商推出最小公倍式整除}\criterion{3}{用像包含与零化推出乘积界}}\scorepart{2}{\criterion{3}{构造左界严格例}\criterion{2}{构造右界严格例}}}
+}
+\Q{10}{给定值域约束下的矩阵秩最佳逼近}{设 $A:V\to W$ 为有限维线性映射，$U\subseteq W$ 为子空间。证明
+\[
+ \min_{\operatorname{Im}X\subseteq U}r(A-X)
+ =r(A)-\dim(\operatorname{Im}A\cap U),
+\]
+其中 $X:V\to W$ 取遍符合条件的线性映射。并证明取到最小值的充要条件为 $\operatorname{Im}(A-X)\cap U=\{0\}$。}{
+\step{5} 令 $\pi:W\to W/U$ 为自然商映射。任意允许的 $X$ 满足 $\pi X=0$，故 $\pi(A-X)=\pi A$。限制 $\pi$ 到 $\operatorname{Im}A$ 后，其核恰为 $\operatorname{Im}A\cap U$，由秩零度定理，
+\[
+ r(\pi A)=r(A)-\dim(\operatorname{Im}A\cap U).
+\]
+又 $r(\pi(A-X))\le r(A-X)$，故右端为所有允许映射的共同下界。
+\step{5} 选 $W=U\oplus Z$，令 $P$ 是沿 $Z$ 到 $U$ 的投影，取 $X=PA$。此时 $(I-P)A=A-X$ 的像包含于 $Z$，故与 $U$ 交为零，$\pi$ 在该像上的限制单射，秩下界实际取到。对一般允许的 $X$，对 $\pi$ 在 $\operatorname{Im}(A-X)$ 上应用秩零度公式得到
+\[
+ r(A-X)=r(\pi A)+\dim[\operatorname{Im}(A-X)\cap U].
+\]
+因此等号条件正是最后一项为零，既充分又必要。
+\algebrascore{\scorepart{1}{\criterion{3}{用商映射消去允许扰动}\criterion{2}{由秩零度得到下界}}\scorepart{2}{\criterion{3}{选补空间投影构造取等扰动}\criterion{2}{证明全部取等条件}}}
+}
+\Q{10}{格拉姆行列式商与最佳逼近距离}{设欧氏空间中 $v_1,\ldots,v_k$ 线性无关，$w$ 为任意向量，$G(v_1,\ldots,v_k)$ 表示格拉姆矩阵。证明 $w$ 到 $U=\operatorname{span}(v_1,\ldots,v_k)$ 的距离平方为
+\[\frac{\det G(v_1,\ldots,v_k,w)}{\det G(v_1,\ldots,v_k)}.\]}{
+\step{5} 令 $G=(\langle v_i,v_j\rangle)$，$b=(\langle v_i,w\rangle)_i$。对非零系数列 $z$，$z^{\mathrm T}Gz=\|\sum z_iv_i\|^2>0$，故 $G$ 正定可逆。令 $c=G^{-1}b$，则 $r=w-\sum c_iv_i$ 与每个 $v_j$ 正交。任意 $u\in U$ 满足 $\|w-u\|^2=\|r\|^2+\|\sum c_iv_i-u\|^2$，所以距离平方即 $\|r\|^2=\langle w,w\rangle-b^{\mathrm T}G^{-1}b$。
+\step{5} 扩充格拉姆阵为 $H=\begin{pmatrix}G&b\\b^{\mathrm T}&\langle w,w\rangle\end{pmatrix}$。将末行减去前 $k$ 行以 $b^{\mathrm T}G^{-1}$ 为系数的组合，左下块变零，右下元变为上述距离平方。行列式不变，因此 $\det H=\det G\,\|r\|^2$。因 $\det G\ne0$，可相除，结论成立；若 $w\in U$，分子为零，与距离为零一致。
+\algebrascore{\scorepart{1}{\criterion{3}{解格拉姆正规方程并证明残差正交}\criterion{2}{计算距离平方}}\scorepart{2}{\criterion{3}{扩充格拉姆矩阵并消元}\criterion{2}{得行列式商及零距离情形}}}
+}
+\exam{第六套（强化）}
+\Q{10}{回文多项式的降阶表示与根成对性}{设实多项式 $p$ 次数为 $2n$（$n\ge1$），首项系数非零，且 $x^{2n}p(1/x)=p(x)$。证明存在唯一次数为 $n$ 的实多项式 $q$，使 $p(x)=x^nq(x+1/x)$（$x\ne0$）。并说明 $p$ 的非零根在倒数变换下重数不变。}{
+\step{5} 由系数对称性可写 $x^{-n}p(x)=a_0+\sum_{k=1}^na_k(x^k+x^{-k})$，其中 $a_n\ne0$。定义 $s_0(t)=2,s_1(t)=t,s_{k+1}(t)=ts_k(t)-s_{k-1}(t)$。归纳验证 $s_k(x+1/x)=x^k+x^{-k}$，且 $k\ge1$ 时 $s_k$ 为首一 $k$ 次多项式。取 $q=a_0+\sum_{k=1}^na_ks_k$ 即得到所需表示及次数。
+\step{5} 若另有 $q_1,q_2$ 满足表示，则对每个 $x>0$，两者在 $t=x+1/x$ 处相等，而这些 $t$ 覆盖 $[2,\infty)$，故多项式差有无限个根，只能恒为零。若 $\alpha\ne0$ 是 $p$ 的 $r$ 重根，写 $p(t)=(t-\alpha)^rh(t)$，$h(\alpha)\ne0$。代入回文恒等式后，$1/x-\alpha=(1-\alpha x)/x$，在 $x=1/\alpha$ 恰有一重零点，其他因子非零，故倒数根也恰为 $r$ 重。
+\algebrascore{\scorepart{1}{\criterion{3}{利用回文系数构造递推多项式}\criterion{2}{确认次数与表示}}\scorepart{2}{\criterion{2}{用无穷多取值证唯一}\criterion{3}{用倒数替换证明根重数保持}}}
+}
+\Q{10}{行列式·列线性与替换列求解}{设 $A$ 可逆且 $Ax=b$。证明将第 $i$ 列替换为 $b$ 的行列式为 $x_i\det A$，并求 $2x+y=5,x+3y=5$。}{
+\step{5} 写 $A=(a_1,\ldots,a_n)$，由 $Ax=b$ 得 $b=\sum_{j=1}^n x_ja_j$。将 $b$ 放在第 $i$ 列，按该列的线性性展开；当 $j\ne i$ 时出现两列 $a_j$，行列式为零，只剩 $j=i$ 项。因此 $D_i=x_i\det A$。因 $A$ 可逆，$x_i=D_i/\det A$。
+\step{5} 对所给方程组，计算三个二阶行列式：\[D=\begin{vmatrix}2&1\\1&3\end{vmatrix}=5,\quad D_1=\begin{vmatrix}5&1\\5&3\end{vmatrix}=10,\quad D_2=\begin{vmatrix}2&5\\1&5\end{vmatrix}=5.\] 所以 $x=D_1/D=2$，$y=D_2/D=1$。代回两式均满足右端，解正确且唯一。
+\algebrascore{\scorepart{1}{\criterion{3}{按替换列的线性性展开}\criterion{2}{证明克拉默公式}}\scorepart{2}{\criterion{3}{计算三个行列式}\criterion{2}{求解并验证}}}
+}
+\Q{10}{正定矩阵逆序比较及严格性}{
+设 $A,B$ 为同阶实对称正定矩阵，且 $B-A$ 半正定。证明 $A^{-1}-B^{-1}$ 半正定，并证明它正定当且仅当 $B-A$ 正定。要求从二次型极值出发，不直接引用矩阵逆序定理。
+}{
+\step{5} 对任意实列向量 $x$ 和正定阵 $C$，直接配方得
+\[
+ 2x^{\mathrm T}y-y^{\mathrm T}Cy=x^{\mathrm T}C^{-1}x-(y-C^{-1}x)^{\mathrm T}C(y-C^{-1}x).
+\]
+故左边关于 $y$ 的最大值为 $x^{\mathrm T}C^{-1}x$，且唯一在 $y=C^{-1}x$ 处达到。由于 $y^{\mathrm T}By\ge y^{\mathrm T}Ay$，对每个 $y$ 都有 $2x^{\mathrm T}y-y^{\mathrm T}By\le 2x^{\mathrm T}y-y^{\mathrm T}Ay$。取最大值，得到 $x^{\mathrm T}B^{-1}x\le x^{\mathrm T}A^{-1}x$，故所求差矩阵半正定。
+\step{5} 若 $B-A$ 正定，对非零 $x$ 取 $y=B^{-1}x\ne0$，则
+\[
+\begin{aligned}
+ x^{\mathrm T}B^{-1}x&=2x^{\mathrm T}y-y^{\mathrm T}By\\
+ &<2x^{\mathrm T}y-y^{\mathrm T}Ay\le x^{\mathrm T}A^{-1}x.
+\end{aligned}
+\]
+因此逆矩阵之差正定。反过来，若 $B-A$ 半正定但不正定，由实对称矩阵谱定理存在非零 $z\in\ker(B-A)$。取 $x=Az=Bz\ne0$，则 $A^{-1}x=B^{-1}x=z$，所以差矩阵有非零核，不可能正定。两个方向均已证明。注意不能将 $A,B$ 当作可交换矩阵直接约分。
+\algebrascore{\scorepart{1}{\criterion{3}{配方得到逆二次型的极大表示}\criterion{2}{比较极大值推出半正定逆序}}\scorepart{2}{\criterion{3}{用非零最优点得严格比较}\criterion{2}{构造非严格情形的非零核}}}
+}
+\Q{10}{多项式矩阵的一般秩与例外参数的消元}{设 $A(t)$ 为实系数多项式组成的 $m\times n$ 矩阵，$r=\max_{t\in\mathbb R}r(A(t))$。证明除有限个参数外 $r(A(t))=r$；并证明在某个非零多项式 $d(t)$ 的非零点集上，可选出由有理函数组成的 $n-r$ 个向量，在每一点构成 $\ker A(t)$ 的基。}{
+\step{5} 若 $r=0$，所有元素在每个实数处为零，故为零多项式，取 $d=1$ 和标准基即可。若 $r>0$，选 $t_0$ 使秩为 $r$，存在一个 $r$ 阶子式 $d(t)$ 满足 $d(t_0)\ne0$。它是非零多项式，只有有限个实零点。若 $d(t)\ne0$，秩至少为 $r$，又按定义不超过 $r$，所以必等于 $r$。
+\step{5} 经固定的行、列置换将此子式移到左上，写 $A=\begin{pmatrix}B&C\\D&E\end{pmatrix}$，其中 $B$ 为 $r$ 阶且 $\det B=d$。在 $d\ne0$ 时，前 $r$ 行独立，且秩为 $r$，其他行是它们的线性组合。因此齐次方程等价于 $Bx_1+Cx_2=0$，即 $x_1=-B^{-1}Cx_2$，$x_2$ 任意。取 $x_2$ 为 $n-r$ 个标准基向量，所得列向量组成矩阵
+\[
+ \begin{pmatrix}-B^{-1}C\\I_{n-r}\end{pmatrix}.
+\]
+由 $B^{-1}=\operatorname{adj}B/d$，所有分量为有理函数；底部单位块保证无关，消元式保证生成核。再恢复原列次序即得所需基。$r=n$ 时核为零，空向量组为其基。
+\algebrascore{\scorepart{1}{\criterion{3}{选取一般秩的非零子式}\criterion{2}{确定有限例外及零秩情形}}\scorepart{2}{\criterion{3}{分块消元得到核基}\criterion{2}{说明有理函数及基的无关生成性}}}
+}
+\Q{10}{等维子空间的公共补空间构造}{设 $U,W$ 为有限维空间 $V$ 的子空间。证明存在子空间 $Z$ 使 $V=U\oplus Z=W\oplus Z$ 当且仅当 $\dim U=\dim W$，要求给出显式基构造。}{
+\step{5} 必要性由维数相加立即得到。为证明充分性，设 $C=U\cap W$ 的基为 $c_1,\ldots,c_r$，分别扩充为 $U$ 的基 $c_i,u_1,\ldots,u_k$ 及 $W$ 的基 $c_i,w_1,\ldots,w_k$。由交的定义，合并的 $c_i,u_j,w_j$ 线性无关并生成 $U+W$。再补入 $z_1,\ldots,z_l$，成为 $V$ 的一组基。
+\step{5} 定义 $Z=\operatorname{span}(u_j+w_j,z_i)$。若其中向量属于 $U$，比较上述基中的 $w_j$ 与 $z_i$ 系数，知所有系数为零，故 $U\cap Z=0$；同理 $W\cap Z=0$。且 $\dim Z=k+l=\dim V-\dim U=\dim V-\dim W$，故两个直和均覆盖全空间。构造也适用于 $U=W$（此时 $k=0$）。
+\algebrascore{\scorepart{1}{\criterion{2}{由维数给必要条件}\criterion{3}{扩充交空间的公共基}}\scorepart{2}{\criterion{3}{构造配对和向量及剩余基}\criterion{2}{验证两直和与维数}}}
+}
+\Q{10}{正定矩阵的阿达马行列式不等式及等号}{
+设 $A=(a_{ij})$ 为 $n$ 阶实对称正定矩阵。证明
+\[
+ \det A\le\prod_{i=1}^{n}a_{ii},
+\]
+并确定等号成立的充要条件。要求利用分块消元及数学归纳法证明。
+}{
+\step{5} 对阶数归纳。$n=1$ 时恒取等。设 $n\ge2$，写
+\[
+ A=\begin{pmatrix}a&b^{\mathrm T}\\b&C\end{pmatrix}.
+\]
+由正定性 $a>0$。令 $S=C-bb^{\mathrm T}/a$。对任意非零列向量 $y$，取 $x=-b^{\mathrm T}y/a$，则 $(x,y^{\mathrm T})^{\mathrm T}$ 非零，且其二次型值为 $y^{\mathrm T}Sy>0$。所以 $S$ 仍正定。用首行消去左下块，得到 $\det A=a\det S$。
+\step{5} 由归纳假设及 $S$ 的正对角元，
+\[
+ \det A\le a\prod_{i=1}^{n-1}s_{ii}
+ \le a\prod_{i=1}^{n-1}c_{ii}=\prod_{i=1}^n a_{ii}.
+\]
+第二个不等式逐因子使用 $s_{ii}=c_{ii}-b_i^2/a\le c_{ii}$。所有因子为正，故若最终取等，则第二个不等式取等要求每个 $b_i=0$，此时 $S=C$；第一个不等式取等又由归纳假设推出 $C$ 为对角阵。因此 $A$ 为对角阵。反过来，正定对角阵的行列式恰等于对角元之积，必取等。归纳完成。
+\algebrascore{\scorepart{1}{\criterion{3}{构造并证明舒尔补正定}\criterion{2}{得到行列式递推}}\scorepart{2}{\criterion{3}{归纳估计对角元乘积}\criterion{2}{完整证明等号条件}}}
+}
+\Q{15}{满列秩矩阵的薄正交三角分解与唯一性}{设 $A\in\mathbb R^{m\times n}$（$m\ge n$）的列向量线性无关。证明存在唯一分解 $A=QR$，其中 $Q\in\mathbb R^{m\times n}$ 满足 $Q^{\mathrm T}Q=I_n$，$R$ 为对角元全正的 $n$ 阶上三角矩阵。对
+\[
+ A=\begin{pmatrix}1&1\\1&0\\0&1\end{pmatrix}
+\]
+求该分解，并证明 $\det(A^{\mathrm T}A)=(r_{11}\cdots r_{nn})^2$。}{
+\step{7} 记 $A$ 的列为 $a_1,\ldots,a_n$。依次构造
+\[
+ u_j=a_j-\sum_{i<j}(q_i^{\mathrm T}a_j)q_i,
+ \qquad q_j=\frac{u_j}{\|u_j\|}.
+\]
+归纳可知先前 $q_i$ 为标准正交向量，且张成 $a_1,\ldots,a_{j-1}$ 的空间，故 $u_j\ne0$，否则 $a_j$ 为前列的线性组合，与满列秩矛盾。取 $r_{ij}=q_i^{\mathrm T}a_j$（$i<j$），$r_{jj}=\|u_j\|>0$，$r_{ij}=0$（$i>j$）。逐列有 $a_j=\sum_{i\le j}r_{ij}q_i$，于是 $A=QR$。此构造也证明 $Q^{\mathrm T}Q=I_n$。若 $A=\widetilde Q\widetilde R$ 为另一满足条件的分解，则 $\widetilde Q=Q R\widetilde R^{-1}$。令 $U=R\widetilde R^{-1}$，它是正对角元的上三角阵，且 $U^{\mathrm T}U=I_n$。由 $U^{-1}=U^{\mathrm T}$ 同时为上下三角阵知 $U$ 为对角阵；对角元正且绝对值为1，故 $U=I_n$。从而两个分解相同。
+\step{8} 对给定矩阵，$q_1=(1,1,0)^{\mathrm T}/\sqrt2$，第二列减去其在 $q_1$ 上的投影得 $(1/2,-1/2,1)^{\mathrm T}$，长度为 $\sqrt{3/2}$。因此
+\[
+ Q=\begin{pmatrix}1/\sqrt2&1/\sqrt6\\1/\sqrt2&-1/\sqrt6\\0&2/\sqrt6\end{pmatrix},\qquad
+ R=\begin{pmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{pmatrix}.
+\]
+直接相乘得原矩阵。一般地 $A^{\mathrm T}A=R^{\mathrm T}Q^{\mathrm T}QR=R^{\mathrm T}R$，故其行列式为 $(\det R)^2=(r_{11}\cdots r_{nn})^2$。算例中 $A^{\mathrm T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，行列式为3，与两正对角元平方乘积一致。
+\algebrascore{\scorepart{1}{\criterion{3}{施行施密特正交化并保证各余向量非零}\criterion{2}{构造薄三角分解}\criterion{2}{利用三角正交矩阵证唯一}}\scorepart{2}{\criterion{4}{计算具体正交向量及三角阵}\criterion{4}{证明格拉姆行列式与对角元乘积关系}}}
+}
+\Q{15}{非交换矩阵多项式差的秩界与锐性}{
+设 $A,B$ 为同阶实方阵，$p$ 为次数 $d\ge1$ 的实多项式。证明
+\[
+ r(p(A)-p(B))\le d\,r(A-B).
+\]
+不得假设 $AB=BA$。并对每个 $d\ge2$ 构造使该界达到等号的例子。
+}{
+\step{7} 记 $p(t)=\sum_{j=0}^d c_jt^j$，$D=A-B$。不要求交换，有限和直接消去中间项，得
+\[
+ A^j-B^j=\sum_{k=0}^{j-1} A^kD B^{j-1-k}.
+\]
+因为 $A^kD B^{j-1-k}=A^{k+1}B^{j-1-k}-A^kB^{j-k}$，相邻项恰抵消。对 $j$ 求和，重排有限项得
+\[
+ p(A)-p(B)=\sum_{k=0}^{d-1} A^kD\left(\sum_{j=k+1}^d c_jB^{j-1-k}\right).
+\]
+每个外层求和项的秩不超过 $r(D)$，由秩的次可加性，左端秩至多 $d\,r(D)$。按幂逐项估计只能得到更粗的界，按 $k$ 合并才得到题设常数。
+\step{8} 在 $\mathbb R^d$ 的标准基 $e_1,\ldots,e_d$ 上，取 $Ae_i=e_{i+1}$（$i<d$）、$Ae_d=0$；取 $Be_i=e_{i+1}$（$i<d$）、$Be_d=e_1$。于是 $A-B$ 只在 $e_d$ 上取非零值 $-e_1$，秩为1。$A^d=0$，而 $B$ 是长度为 $d$ 的循环移位，$B^d=I$。取 $p(t)=t^d$，就有 $p(A)-p(B)=-I$，其秩为 $d=d\,r(A-B)$。因此系数 $d$ 一般不能降低。此例也表明不能将非交换矩阵的幂差直接按普通数的因式分解处理。
+\algebrascore{\scorepart{1}{\criterion{3}{建立非交换幂差求和式}\criterion{4}{按左侧幂次合并并证明秩界}}\scorepart{2}{\criterion{4}{构造秩一差的两移位算子}\criterion{4}{计算幂差满秩并证明常数锐性}}}
+}
+\Q{15}{可交换幂零变换之和的幂零指数界}{设 $A,B$ 为同阶实方阵，且 $A^r=B^s=0$、$AB=BA$，其中 $r,s\ge1$。证明 $(A+B)^{r+s-1}=0$，并在实向量空间中构造使幂零指数恰为 $r+s-1$ 的例子。}{
+\step{7} 由交换性，二项式公式适用。展开 $(A+B)^{r+s-1}=\sum_{j=0}^{r+s-1}\binom{r+s-1}{j}A^jB^{r+s-1-j}$。每一项要么 $j\ge r$，要么 $r+s-1-j\ge s$，至少一个因子为零，故全和为零。若不交换，不能采用这个二项式展开。
+\step{8} 令空间的基为 $e_{ij}$（$0\le i<r,0\le j<s$）。定义 $Ae_{ij}=e_{i+1,j}$（越界取零），$Be_{ij}=e_{i,j+1}$（越界取零），则二者交换，且满足所给幂零关系。作用 $(A+B)^{r+s-2}$ 于 $e_{00}$，只有指数分别为 $r-1,s-1$ 的一项不越界，结果为 $\binom{r+s-2}{r-1}e_{r-1,s-1}\ne0$。因此界可达到，包括 $r=1$ 或 $s=1$ 的情形。
+\algebrascore{\scorepart{1}{\criterion{3}{用交换性展开二项式}\criterion{4}{逐项利用指数界证全和为零}}\scorepart{2}{\criterion{4}{构造二维指标移位算子并验交换}\criterion{4}{计算唯一非零项证锐性}}}
+}
+\Q{15}{子空间等距同构的正交延拓与全部延拓刻画}{设 $U,W$ 为 $n$ 维实欧氏空间 $V$ 的两个 $k$ 维子空间（$1\le k<n$），$S:U\to W$ 为保持内积的线性映射。证明存在正交变换 $Q:V\to V$ 使 $Q|_U=S$，并刻画全部此类 $Q$。进一步证明其中既有行列式为 $1$ 的延拓，也有行列式为 $-1$ 的延拓；说明 $k=n$ 时结论应作何调整。}{
+\step{4} 取 $U$ 的一组标准正交基 $u_1,\ldots,u_k$。令 $w_i=Su_i$，由保持内积，$\langle w_i,w_j\rangle=\delta_{ij}$。因 $W$ 的维数是 $k$，故 $w_1,\ldots,w_k$ 为 $W$ 的标准正交基，$S$ 也是满射。分别扩充这两组基为 $V$ 的标准正交基 $u_1,\ldots,u_n$ 与 $w_1,\ldots,w_n$。定义 $Q_0u_i=w_i$（$1\le i\le n$），并按线性延拓。标准正交基间的映射保持内积，故 $Q_0$ 为正交变换，且 $Q_0|_U=S$。
+\step{5} 若 $Q$ 为任一所求延拓，则任取 $x\in U^\perp$、$y\in W$，可写 $y=Su=Qu$，其中 $u\in U$，因而
+\[
+ \langle Qx,y\rangle=\langle Qx,Qu\rangle=\langle x,u\rangle=0.
+\]
+故 $Q(U^\perp)\subseteq W^\perp$。二者维数均为 $n-k$ 且 $Q$ 单射，实际为等号。在上述源、目标标准正交基下，$Q$ 的矩阵必为
+\[
+ \begin{pmatrix}I_k&0\\0&R\end{pmatrix},\qquad R^{\mathrm T}R=I_{n-k}.
+\]
+反之，每个满足该条件的实矩阵 $R$ 都给出正交延拓。因而这就是全部延拓，而非仅一种构造。
+\step{4} 固定 $Q_0$。在 $U^\perp$ 内选单位向量 $u_{k+1}$，令 $H$ 固定 $u_{k+1}^\perp$ 上的每个向量，并将 $u_{k+1}$ 变为 $-u_{k+1}$。则 $H$ 正交、$H|_U=I_U$、$\det H=-1$。所以 $Q_0H$ 仍为所求延拓，且
+\[
+ \det(Q_0H)=-\det Q_0.
+\]
+正交变换的行列式只能是 $\pm1$，故两种符号均能实现。
+\step{2} 若 $k=n$，则 $U=W=V$，原映射 $S$ 自身就是正交变换，而且延拓只能是 $S$；此时行列式符号由 $S$ 唯一确定，不能再任选。
+\algebrascore{\scorepart{1}{\criterion{2}{构造两组标准正交基}\criterion{2}{扩充并定义正交延拓}}\scorepart{2}{\criterion{3}{证明延拓在正交补上的限制}\criterion{2}{刻画全部正交延拓}}\scorepart{3}{\criterion{2}{构造补空间反射}\criterion{2}{验证两种行列式符号}}\scorepart{4}{\criterion{2}{处理全维情形唯一性}}}
+}
+\Q{15}{实二次型·无平方项时的消交叉项}{将 $q=2xy+4xz+2yz+3z^2$ 用非奇异线性变换化为标准形并求惯性指数（不求特征值）。}{
+\step{7} 令 $u=x+y,v=x-y$，则 $x=(u+v)/2,y=(u-v)/2$，这一变量替换非奇异。将各交叉项代入：\[q=\frac{u^2-v^2}{2}+3uz+vz+3z^2.\] 先消除 $uz$、$vz$，分别对 $u,v$ 配方。
+\step{8} 整理得\[q=\frac{1}{2}(u+3z)^2-\frac{1}{2}(v-z)^2-z^2.\] 令 $\xi=(u+3z)/\sqrt2$、$\eta=(v-z)/\sqrt2$、$\zeta=z$。可由 $\zeta$ 恢复 $z$，再唯一恢复 $u,v$ 和 $x,y$，故变换非奇异。标准形为 $\xi^2-\eta^2-\zeta^2$，正、负、零惯性指数分别为 $1,2,0$。
+\algebrascore{\scorepart{1}{\criterion{3}{建立可逆的和差变量}\criterion{4}{代入并整理二次项}}\scorepart{2}{\criterion{4}{配方消去交叉项}\criterion{4}{规范化并确定惯性指数}}}
+}
+\Q{15}{线性映射·有限差分算子的原像}{在 $P_2(\mathbb{R})$ 上令 $L(f)=f(x+1)-f(x)$。求 $\ker L,\operatorname{Im}L$，并构造满足 $L(f)=2x+3$ 的所有 $f$。}{
+\step{7} 写 $f(x)=a+bx+cx^2$。利用二项式展开，\[L(f)=a+b(x+1)+c(x+1)^2-(a+bx+cx^2)=b+c+2cx.\] 因此 $L(f)=0$ 当且仅当 $b=c=0$，故核为常数多项式空间。任意一次多项式 $u+vx$ 可取 $c=v/2,b=u-c$ 实现，故像为 $P_1$。
+\step{8} 要求 $L(f)=2x+3$，比较系数有 $2c=2$、$b+c=3$，解得 $c=1,b=2$。常数项 $a$ 不受约束，因此全部原像为 $f(x)=x^2+2x+a$（$a\in\mathbb{R}$）。代回差分确为 $2x+3$，说明解集完整。
+\algebrascore{\scorepart{1}{\criterion{3}{计算差分多项式}\criterion{4}{求核与像并验证满射到一次空间}}\scorepart{2}{\criterion{4}{比较目标多项式系数}\criterion{4}{参数化全部原像并核验}}}
+}
+\exam{第七套（强化）}
+\Q{10}{导数整除原多项式的根结构}{设 $p\in\mathbb R[x]$ 为非常数多项式。证明 $p'\mid p$ 当且仅当 $p(x)=c(x-a)^n$，其中 $c\ne0,a\in\mathbb R,n\ge1$。}{
+\step{5} 在复域分解 $p=c\prod_{i=1}^k(x-\alpha_i)^{m_i}$，各 $\alpha_i$ 互异，$\sum m_i=n$。对于每个 $\alpha_i$，写 $p=(x-\alpha_i)^{m_i}h_i$，$h_i(\alpha_i)\ne0$。求导后可见 $p'$ 在该点恰有 $m_i-1$ 重零点（因为特征为零）。这些零点的总重数为 $n-k$。
+\step{5} 若 $p'\mid p$，则 $p'$ 的全部复根都必须在上述根集中，故其次数 $n-1$ 等于 $n-k$，从而 $k=1$。实系数保证唯一复根的共轭仍为根，故该根为实数 $a$。于是 $p=c(x-a)^n$。反之 $p'=cn(x-a)^{n-1}$，显然整除 $p$，充要性得证。
+\algebrascore{\scorepart{1}{\criterion{3}{分解多项式并计算导数在原根处重数}\criterion{2}{求其重数总和}}\scorepart{2}{\criterion{3}{由整除与次数推出单一实根}\criterion{2}{核验反向整除}}}
+}
+\Q{10}{累积和型行列式及逆二次型的差分结构}{设 $a_1,\ldots,a_n$ 为非零实数，$s_i=\sum_{k=1}^ia_k$，矩阵 $M=(s_{\min(i,j)})_{i,j=1}^n$。证明 $\det M=\prod_{k=1}^na_k$，并证明对任意 $x=(x_1,\ldots,x_n)^{\mathrm T}$，有
+\[
+ x^{\mathrm T}M^{-1}x=\sum_{k=1}^n\frac{(x_k-x_{k-1})^2}{a_k},\qquad x_0=0.
+\]
+据此给出 $M$ 的正定条件。}{
+\step{5} 令 $L$ 为下三角阵，$l_{ij}=1$ 当 $j\le i$，其余为零；令 $D=\operatorname{diag}(a_1,\ldots,a_n)$。矩阵乘法给出 $(LDL^{\mathrm T})_{ij}=\sum_{k\le\min(i,j)}a_k=s_{\min(i,j)}$。故 $M=LDL^{\mathrm T}$。$L$ 的对角元均为 $1$，所以 $\det M=\det D=\prod_k a_k\ne0$，$M$ 可逆。
+\step{5} 设 $y=L^{-1}x$。从 $x_i=\sum_{k=1}^i y_k$ 得 $y_i=x_i-x_{i-1}$，故
+\[
+ x^{\mathrm T}M^{-1}x=(L^{-1}x)^{\mathrm T}D^{-1}(L^{-1}x)=\sum_{i=1}^n y_i^2/a_i.
+\]
+由 $M=LDL^{\mathrm T}$ 且 $L^{\mathrm T}$ 可逆，$M$ 正定当且仅当 $D$ 正定，即所有 $a_i>0$。若某个 $a_i<0$，取 $L^{\mathrm T}x=e_i$ 可直接得到负的二次型值，说明条件必要。
+\algebrascore{\scorepart{1}{\criterion{3}{构造累积和矩阵分解}\criterion{2}{求行列式及可逆性}}\scorepart{2}{\criterion{3}{计算逆变换与差分二次型}\criterion{2}{证明正定充要条件}}}
+}
+\Q{10}{严格对角占优与实方阵的统一可逆分解}{
+设 $A_1,\ldots,A_k$ 为任意有限多个同阶实方阵，令
+\[
+ M=\max_{1\le i\le k}\max_{1\le j\le n}\sum_{l=1}^n|(A_i)_{jl}|.
+\]
+证明对任意 $t>M$，$tI$ 与所有 $A_i-tI$ 均可逆。进而证明任意实方阵可表示为两个可逆实矩阵之和；若各矩阵均对称，说明构造可以保持对称性。要求直接从齐次方程出发，不求特征值。
+}{
+\step{5} 由于 $M\ge0$，$t>M$ 意味着 $t>0$，故 $tI$ 可逆。固定 $i$，反设 $(A_i-tI)x=0$ 有非零解 $x$。选取坐标 $j$ 使 $|x_j|=\max_l|x_l|>0$。由第 $j$ 行方程得
+\[
+\begin{aligned}
+ t|x_j|&=\left|\sum_{l=1}^n (A_i)_{jl}x_l\right|\\
+ &\le \sum_{l=1}^n |(A_i)_{jl}|\,|x_l|\le M|x_j|.
+\end{aligned}
+\]
+除以 $|x_j|$ 得 $t\le M$，矛盾。因此齐次方程仅有零解，方阵 $A_i-tI$ 可逆。估计中的 $M$ 同时控制所有矩阵，故同一个 $t$ 可用于全部矩阵。
+\step{5} 对任意 $i$，写 $A_i=tI+(A_i-tI)$。右边两阵均可逆；取 $k=1$ 即得任意实方阵的可逆和分解。若各 $A_i$ 对称，则 $tI$ 与 $A_i-tI$ 均对称。此构造给出了明确可选的参数，例如 $t=M+1$，无需求出特征值或检查矩阵之间是否交换。
+\algebrascore{\scorepart{1}{\criterion{3}{选绝对值最大坐标估计}\criterion{2}{反证统一参数下可逆}}\scorepart{2}{\criterion{3}{构造两可逆矩阵的和}\criterion{2}{验证对称性保持及明确参数}}}
+}
+\Q{10}{满秩分解的存在性与基变换唯一性}{设 $A\in F^{m\times n}$，$F$ 为数域，$r(A)=r>0$。证明存在 $B\in F^{m\times r}$、$C\in F^{r\times n}$，使 $A=BC$ 且 $r(B)=r(C)=r$。证明若 $A=\widetilde B\widetilde C$ 为另一满秩分解，则存在唯一可逆的 $r$ 阶矩阵 $S$ 使 $\widetilde B=BS,\ \widetilde C=S^{-1}C$。对矩阵
+\[
+ A=\begin{pmatrix}1&2&3\\0&1&1\\1&3&4\end{pmatrix}
+\]
+构造一个满秩分解。}{
+\step{5} 选取 $A$ 的 $r$ 个线性无关列向量，作成矩阵 $B$。它们是 $A$ 的列空间的一组基，故每列 $a_j$ 唯一表示为 $a_j=Bc_j$。令 $C=(c_1,\ldots,c_n)$，得 $A=BC$；所选的 $r$ 列在 $C$ 中组成单位矩阵，故 $r(C)=r$，且 $r(B)=r$。对另一分解，$\operatorname{Im} A\subseteq\operatorname{Im}\widetilde B$，两者维数均为 $r$，故相等；同理 $\operatorname{Im}B=\operatorname{Im}A$。于是 $B,\widetilde B$ 的列都是同一空间的基，存在唯一基变换矩阵 $S$ 使 $\widetilde B=BS$，且 $S$ 可逆。
+\step{5} 代回 $BC=BS\widetilde C$，由 $B$ 满列秩，左乘 $B$ 是单射（对每一列分别成立），得 $C=S\widetilde C$，即 $\widetilde C=S^{-1}C$。这也说明唯一性只在选定列空间的基后成立，而不是说分解本身唯一。算例中第三列是前两列之和，前两列在前两行构成的子式为1，因而秩恰为2。选前两列得到
+\[
+ B=\begin{pmatrix}1&2\\0&1\\1&3\end{pmatrix},\qquad
+ C=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}.
+\]
+逐列相乘可还原 $A$，两个矩阵的秩均为2，符合要求。
+\algebrascore{\scorepart{1}{\criterion{3}{由列空间基构造满秩分解}\criterion{2}{证明两分解左因子的唯一基变换}}\scorepart{2}{\criterion{3}{利用满列秩确定右因子变化}\criterion{2}{给出具体分解并验秩}}}
+}
+\Q{10}{秩稳定性与可逆部分的相似分离}{设 $A$ 为 $n$ 阶矩阵，秩为 $r$。证明 $r(A^2)=r(A)$ 当且仅当 $A$ 相似于 $\operatorname{diag}(B,0)$，其中 $B$ 为 $r$ 阶可逆矩阵（允许空块）。并证明满足条件时对每个 $k\ge1$ 有 $r(A^k)=r$。}{
+\step{5} 令 $U=\operatorname{Im}A,W=\ker A$。若秩稳定，则 $A(U)=\operatorname{Im}A^2$ 为 $U$ 的子空间且维数相等，故 $A|_U$ 满射到 $U$，有限维下亦单射。因此 $U\cap W=0$，而秩零度公式给 $\dim U+\dim W=n$，故 $V=U\oplus W$。
+\step{5} 在 $U$ 和 $W$ 中分别取基并合并。由于 $U$ 不变且 $A|_U$ 可逆，$W$ 上 $A=0$，矩阵恰为 $\operatorname{diag}(B,0)$。反之若有此相似形式，$A^2$ 相似于 $\operatorname{diag}(B^2,0)$，与原阵均秩为 $r$。更一般地 $A^k$ 相似于 $\operatorname{diag}(B^k,0)$，因 $B^k$ 可逆，故秩保持。零秩和满秩情形同样成立。
+\algebrascore{\scorepart{1}{\criterion{3}{由秩稳定证明像上限制可逆}\criterion{2}{证明像与核直和}}\scorepart{2}{\criterion{3}{构造分块相似形式并证反向}\criterion{2}{推出各正整数幂秩稳定}}}
+}
+\Q{10}{满行秩鞍点矩阵的惯性指数与核空间}{设 $B\in\mathbb R^{m\times n}$ 满行秩，$1\le m<n$，$C\in\mathbb R^{n\times n}$ 为实对称矩阵。记 $Z$ 为由 $\ker B$ 的一组基作列组成的矩阵，$H=Z^{\mathrm T}CZ$。证明实对称矩阵
+\[
+ M=\begin{pmatrix}0&B\\B^{\mathrm T}&C\end{pmatrix}
+\]
+的正、负、零惯性指数分别为 $m+i_+(H)$、$m+i_-(H)$、$i_0(H)$。进一步证明 $M$ 可逆当且仅当 $H$ 可逆，并说明 $H$ 的惯性指数不依赖于所选基。}{
+\step{3} 由 $B$ 满行秩，存在右逆 $R\in\mathbb R^{n\times m}$ 满足 $BR=I_m$。又 $BZ=0$，且 $Z$ 的 $n-m$ 列线性无关。若 $Ry+Zz=0$，左乘 $B$ 得 $y=0$，继而 $z=0$。故 $[R\ Z]$ 可逆，每个 $v\in\mathbb R^n$ 唯一写成 $v=Ry+Zz$。令 $u\in\mathbb R^m$，原二次型为
+\[
+ q(u,v)=2u^{\mathrm T}Bv+v^{\mathrm T}Cv.
+\]
+\step{4} 将 $v=Ry+Zz$ 代入，并记 $D=R^{\mathrm T}CR$、$E=R^{\mathrm T}CZ$，得到
+\[
+ q=2u^{\mathrm T}y+y^{\mathrm T}Dy+2y^{\mathrm T}Ez+z^{\mathrm T}Hz.
+\]
+作可逆代换 $u'=u+Dy/2+Ez$（$y,z$ 保持不变）。由于 $D$ 对称，恰有 $q=2u'^{\mathrm T}y+z^{\mathrm T}Hz$。再令 $p=(u'+y)/\sqrt2$、$r=(u'-y)/\sqrt2$，此变换也可逆，于是
+\[
+ q=p^{\mathrm T}p-r^{\mathrm T}r+z^{\mathrm T}Hz.
+\]
+由惯性定理及 $H$ 的合同标准形，正、负指数各增加 $m$，零指数保持为 $i_0(H)$，即得所求三式。
+\step{3} 对实对称矩阵，零惯性指数等于核空间维数，故 $M$ 可逆等价于 $i_0(M)=0$，也等价于 $i_0(H)=0$，即 $H$ 可逆。若换取 $\ker B$ 的另一组基 $Z_1=ZS$，其中 $S$ 为可逆方阵，则 $Z_1^{\mathrm T}CZ_1=S^{\mathrm T}HS$。两矩阵合同，由惯性定理其三个指数不变。整个结论仅依赖 $C$ 在 $\ker B$ 上的限制二次型，不依赖辅助基或右逆的选择。
+\algebrascore{\scorepart{1}{\criterion{2}{构造右逆与核空间基并证合并无关}\criterion{1}{写原二次型}}\scorepart{2}{\criterion{2}{代换消去耦合项}\criterion{2}{用惯性定理求三指数}}\scorepart{3}{\criterion{2}{得可逆性判据}\criterion{1}{证明核空间基选择不影响结果}}}
+}
+\Q{15}{保持所有定维子空间的线性变换刚性}{设 $V$ 为 $n$ 维实线性空间，$n\ge2$，$1\le k<n$ 为固定整数。证明线性变换 $T:V\to V$ 使每一个 $k$ 维子空间 $U$ 均满足 $T(U)\subseteq U$，当且仅当 $T$ 为数量变换，即存在 $\lambda\in\mathbb R$ 使 $T=\lambda I$。}{
+\step{7} 首先证明，对任意非零向量 $v$，所有包含 $v$ 的 $k$ 维子空间之交恰为 $\mathbb Rv$。显然交包含 $\mathbb Rv$。若 $w\notin\mathbb Rv$，则 $v,w$ 线性无关，可将其扩充为一组基 $v,w,e_3,\ldots,e_n$。由于 $k<n$，可从 $e_3,\ldots,e_n$ 中选取 $k-1$ 个向量，与 $v$ 一起张成一个 $k$ 维子空间；由基的线性无关性，该子空间不含 $w$。当 $k=1$ 时直接取 $\mathbb Rv$。因此上述交不含任何不属于 $\mathbb Rv$ 的向量。现在 $v$ 属于每个这类子空间，且它们均为 $T$ 的不变子空间，故 $Tv$ 属于上述交，即 $Tv=\lambda_v v$。
+\step{8} 取 $V$ 的一组基 $e_1,\ldots,e_n$。由第一步，$Te_i=\lambda_i e_i$。对任意 $i\ne j$，向量 $e_i+e_j\ne0$，同样存在标量 $\mu$ 使
+\[
+ T(e_i+e_j)=\mu(e_i+e_j).
+\]
+另一方面，线性性给出 $T(e_i+e_j)=\lambda_i e_i+\lambda_j e_j$。比较独立向量 $e_i,e_j$ 的系数，得到 $\lambda_i=\mu=\lambda_j$。因此全部 $\lambda_i$ 为同一标量 $\lambda$，而 $T$ 在一组基上的作用决定整个线性变换，故 $T=\lambda I$。反之，数量变换显然保持每个子空间。注意 $k<n$ 是实质条件：若 $k=n$，唯一的 $n$ 维子空间就是 $V$，任意线性变换都保持它。
+\algebrascore{\scorepart{1}{\criterion{4}{证明所有含固定向量的定维空间之交为其直线}\criterion{3}{推出每个非零向量为特征向量}}\scorepart{2}{\criterion{4}{对基向量之和比较特征值}\criterion{4}{推出数量变换并验证反向及维数限制}}}
+}
+\Q{15}{交换关系的谱平移与幂零指数上界}{
+设 $A,B$ 为 $n$ 阶复矩阵，满足 $AB-BA=B$。证明 $AB^k-B^kA=kB^k$（$k\ge1$），并利用 $A$ 的广义特征子空间分解证明 $B^n=0$。不得仅以取迹说明 $B$ 奇异。
+}{
+\step{7} 对 $k$ 归纳。$k=1$ 为题设。若结论对 $k$ 成立，则
+\[
+\begin{aligned}
+ AB^{k+1}-B^{k+1}A
+ &=(AB^k-B^kA)B+B^k(AB-BA)\\
+ &=(k+1)B^{k+1}.
+\end{aligned}
+\]
+进一步，由 $AB=B(A+I)$ 可得
+\[
+ (A-(\lambda+1)I)B=B(A-\lambda I).
+\]
+两边反复相乘（或归纳），对任意正整数 $m$ 有 $(A-(\lambda+1)I)^mB=B(A-\lambda I)^m$。若 $v\in V_\lambda=\ker(A-\lambda I)^n$，则 $Bv\in\ker(A-(\lambda+1)I)^n$。
+\step{8} 若 $\lambda+1$ 不是 $A$ 的特征值，则后一核为零，故 $Bv=0$；否则 $Bv$ 属于 $V_{\lambda+1}$。逐次应用这一结论：若 $B^nv\ne0$，则 $v,Bv,\ldots,B^nv$ 均非零，对应 $\lambda,\lambda+1,\ldots,\lambda+n$ 均为 $A$ 的特征值。这是 $n+1$ 个互异复数，与 $n$ 阶矩阵至多有 $n$ 个互异特征值矛盾。故对每个广义特征子空间都有 $B^n v=0$。由复数域上的若尔当理论，全部广义特征子空间直和为 $\mathbb C^n$，于是 $B^n=0$。该结论强于不可逆性，并给出不超过 $n$ 的幂零指数界。实矩阵也可在复数域中使用同样论证。
+\algebrascore{\scorepart{1}{\criterion{3}{归纳交换子幂公式}\criterion{4}{建立广义特征空间谱平移关系}}\scorepart{2}{\criterion{4}{利用不同谱值个数限制迭代链}\criterion{4}{由广义特征空间直和推出幂零指数界}}}
+}
+\Q{15}{线性变换·不变子空间上的块三角形}{设 $U$ 是 $T$ 的不变子空间。证明 $T$ 的特征多项式等于限制变换与商空间诱导变换的特征多项式之积。}{
+\step{7} 设 $\dim U=k$、$\dim V=n$，选取 $U$ 的基 $u_1,\ldots,u_k$，并扩充为 $V$ 的基 $u_1,\ldots,u_k,v_{k+1},\ldots,v_n$。由于 $T(U)\subseteq U$，每个 $Tu_i$ 都可仅用 $u_1,\ldots,u_k$ 线性表示，因此 $T$ 在此基下的矩阵具有形式\[M=\begin{pmatrix}A&B\\0&C\end{pmatrix},\] 左上块 $A$ 正是限制变换 $T|_U$ 的矩阵。
+\step{8} 定义商空间诱导变换 $\overline T(x+U)=Tx+U$。若 $x-x'\in U$，则 $T(x-x')\in U$，故定义与代表元的选取无关。商空间以 $v_{k+1}+U,\ldots,v_n+U$ 为基；作用 $\overline T$ 时，$Tu_i$ 方向的分量在商中为零，所以矩阵为 $C$。利用块上三角行列式，\[\det(tI-M)=\det(tI_k-A)\det(tI_{n-k}-C).\] 这正是原变换的特征多项式等于限制变换和诱导变换的特征多项式之积（零维情形的特征多项式约定为 $1$）。
+\algebrascore{\scorepart{1}{\criterion{3}{扩充不变子空间基}\criterion{4}{写块三角矩阵与限制块}}\scorepart{2}{\criterion{4}{证明商变换良定义并识别商块}\criterion{4}{分解特征多项式}}}
+}
+\Q{15}{若尔当形·非标准基下的广义特征向量链}{设 $A=\begin{pmatrix}2&1&0\\0&2&0\\0&1&2\end{pmatrix}$。构造一组基，使 $A$ 化为若尔当标准形，给出相似变换矩阵。}{
+\step{7} 令 $N=A-2I=\begin{pmatrix}0&1&0\\0&0&0\\0&1&0\end{pmatrix}$，则 $Ne_1=0,Ne_2=e_1+e_3,Ne_3=0$。像为 $\operatorname{span}(e_1+e_3)$，故 $r(N)=1$，且 $N^2=0$ 而 $N\ne0$。因此幂零指数为2，若尔当块长度至多2，其中必须有一个长度2的块，其对秩贡献1；总维数为3，剩余一个长度1的块。要构造基，取 $v_2=e_2$，其像 $v_1=Nv_2=e_1+e_3\ne0$，形成长度2的链。
+\step{8} 再选 $v_3=e_3\in\ker N$，它不在 $v_1,v_2$ 的张成空间内。以这些向量为列，\[P=\begin{pmatrix}1&0&0\\0&1&0\\1&0&1\end{pmatrix},\qquad\det P=1.\] 由 $Av_1=2v_1,Av_2=v_1+2v_2,Av_3=2v_3$，可直接读出新基矩阵 $P^{-1}AP=\begin{pmatrix}2&1&0\\0&2&0\\0&0&2\end{pmatrix}$。也可由 $AP=P(J_2(2)\oplus(2))$ 核验相似关系。注意链中 $Nv_2=v_1$ 的顺序决定1出现在上副对角线上。
+\algebrascore{\scorepart{1}{\criterion{3}{计算幂零部分与秩}\criterion{4}{构造长度二广义特征链}}\scorepart{2}{\criterion{4}{补齐核向量构成基}\criterion{4}{写过渡矩阵并验证标准形}}}
+}
+\Q{15}{欧氏空间·正交投影的矩阵刻画}{证明实方阵 $P$ 是某子空间的正交投影当且仅当 $P^2=P,P^{\mathrm T}=P$。}{
+\step{7} 若 $P$ 为到子空间 $U$ 的正交投影，任意向量唯一分解为 $x=u+v$，其中 $u\in U,v\in U^\perp$，且 $Px=u$。所以 $P(Px)=Pu=u=Px$，即 $P^2=P$。分别选 $U$ 与 $U^\perp$ 的标准正交基，合并得到全空间标准正交基。在该基下，$P$ 的矩阵为 $\operatorname{diag}(I_r,0)$，是对称矩阵；换回原标准基为 $Q\operatorname{diag}(I_r,0)Q^{\mathrm T}$，仍对称，故 $P^{\mathrm T}=P$。
+\step{8} 反之，若 $P^2=P$ 且 $P^{\mathrm T}=P$，任意 $x$ 可写为 $Px+(x-Px)$。前项属于像，后项因 $P(x-Px)=0$ 属于核。若 $y=Pu$ 又满足 $Py=0$，则 $y=P^2u=Py=0$，故像、核直和。任取 $Pu\in\operatorname{Im}P$ 与 $v\in\ker P$，有 $(Pu)^{\mathrm T}v=u^{\mathrm T}P^{\mathrm T}v=u^{\mathrm T}Pv=0$。因而这是正交直和，且 $P$ 在像上恒等、在核上为零，正是到像空间的正交投影。
+\algebrascore{\scorepart{1}{\criterion{3}{由正交分解推出幂等性}\criterion{4}{在正交基下证明自伴性}}\scorepart{2}{\criterion{4}{由幂等得到像核直和}\criterion{4}{用对称性证正交并识别投影}}}
+}
+\Q{15}{双生成向量的循环子空间直和条件}{设 $T$ 为有限维线性空间上的线性变换，$u,v$ 为非零向量，记 $m_u,m_v$ 为分别消去 $u,v$ 的首一最低次多项式，且二者互素。证明循环子空间 $U=\operatorname{span}\{T^ku:k\ge0\}$ 与 $W=\operatorname{span}\{T^kv:k\ge0\}$ 直和；并证明 $u+v$ 的最低次零化多项式为 $m_um_v$。}{
+\step{7} 对任意 $z\in U\cap W$，由多项式矩阵交换性，$m_u(T)z=m_v(T)z=0$。因互素，存在多项式 $a,b$ 使 $am_u+bm_v=1$。代入 $T$ 并作用于 $z$ 即得 $z=0$，故交为零。
+\step{8} 设 $g(T)(u+v)=0$，则 $g(T)u=-g(T)v$ 属于交，故两边分别为零。由带余除法，$g(T)u=0$ 蕴含 $m_u\mid g$：否则余式会以更低次数消去 $u$，矛盾。类似 $m_v\mid g$，故 $m_um_v\mid g$。反过来乘积多项式显然同时消去 $u,v$，因此也消去其和；所以所求首一最低次多项式恰为乘积。
+\algebrascore{\scorepart{1}{\criterion{3}{证明交中向量被两个最小多项式零化}\criterion{4}{用裴蜀等式证交为零}}\scorepart{2}{\criterion{4}{由直和及带余除法推出两个因子整除}\criterion{4}{证乘积恰为最小零化多项式}}}
+}
+\exam{第八套（冲刺）}
+\Q{10}{实轴非负多项式的两平方分解}{证明非零实多项式 $p$ 在整个实轴上非负，当且仅当存在实多项式 $u,v$ 使 $p=u^2+v^2$。若 $\deg p=2n$，证明可使 $\deg u,\deg v\le n$；并刻画何时可写成单个实多项式的平方。}{
+\step{5} 平方和显然非负。反之，非零非负多项式的最高次必须为偶数且首项系数 $c>0$；每个实根的重数必须为偶数，否则跨根时符号改变。在复域分解后，把共轭非实根配成对，写成 $p=c\prod_i(x-a_i)^{2r_i}\prod_j[(x-b_j)^2+d_j^2]^{s_j}$，其中 $d_j>0$。令复多项式 $h=\sqrt c\prod_i(x-a_i)^{r_i}\prod_j(x-b_j-\mathrm{i} d_j)^{s_j}$，则 $p=h\overline h$（共轭系数）。
+\step{5} 将 $h=u+\mathrm{i} v$ 分解成实、虚系数部分，得到 $h\overline h=u^2+v^2$，且 $h$ 次数为 $n$，故两实多项式次数均不超过 $n$。若 $p=w^2$，其所有复根的重数均为偶数，因此各 $s_j$ 必为偶数；反过来若各 $s_j$ 为偶数，取 $w=\sqrt c\prod_i(x-a_i)^{r_i}\prod_j[(x-b_j)^2+d_j^2]^{s_j/2}$ 即得。这里正的常数多项式对应 $n=0$。
+\algebrascore{\scorepart{1}{\criterion{3}{证明非负多项式的实根偶重性与首项条件}\criterion{2}{配对非实根构造复多项式}}\scorepart{2}{\criterion{2}{分离实虚部得平方和}\criterion{3}{刻画单平方条件及反向构造}}}
+}
+\Q{10}{一般柯西–比内公式与最大子式的定量下界}{设 $1\le m\le n$，$A$ 为实 $m\times n$ 矩阵，$B$ 为实 $n\times m$ 矩阵。对 $I=\{i_1<\cdots<i_m\}\subset\{1,\ldots,n\}$，记 $A_I$ 为取这些列所得方阵，$B_I$ 为取这些行所得方阵。证明
+\[\det(AB)=\sum_{|I|=m}\det A_I\det B_I.\]
+进而证明，当 $A$ 满行秩时，至少存在一个 $I$ 满足 $|\det A_I|\ge\sqrt{\det(AA^{\mathrm T})/\binom nm}$，并刻画所有 $m$ 阶子式的绝对值均不超过该下界时的等号条件。}{\step{6} 记 $a_i$ 为 $A$ 的第 $i$ 列，$b_{ij}$ 为 $B$ 的元素。由行列式对各列的线性性，
+\[\det(AB)=\sum_{k_1,\ldots,k_m=1}^n\left(\prod_{j=1}^m b_{k_jj}\right)\det(a_{k_1},\ldots,a_{k_m}).\]
+若两个 $k_j$ 相同，相应行列式为零；其余指标恰可按无序集合 $I$ 分组。固定 $I=\{i_1<\cdots<i_m\}$，所有排列对应 $k_j=i_{\sigma(j)}$，其中 $\sigma$ 遍历 $m$ 阶排列群 $S_m$。由列交换的符号，固定组的贡献为
+\[\det A_I\sum_{\sigma\in S_m}\operatorname{sgn}(\sigma)\prod_{j=1}^m b_{i_{\sigma(j)},j}=\det A_I\det B_I.\]
+最后一个等式正是 $B_I$ 的按列行列式展开。对所有集合求和即得公式。
+\step{4} 令 $B=A^{\mathrm T}$，则 $B_I=A_I^{\mathrm T}$，从而 $\det(AA^{\mathrm T})=\sum_{|I|=m}(\det A_I)^2$。满行秩保证 $A^{\mathrm T}x\ne0$ 对非零 $x$ 成立，因此 $AA^{\mathrm T}$ 正定，行列式为正。令 $N=\binom nm$、$M=\max_{|I|=m}|\det A_I|$，则 $\det(AA^{\mathrm T})\le NM^2$，所求下界成立。若所有子式绝对值均不超过该下界，则每个平方都不超过平均值且总和固定，必每个平方等于平均值；反之所有子式绝对值相等时，最大值正好达到下界。因行列式正，此时每个子式均非零。
+\algebrascore{\scorepart{1}{\criterion{3}{按列多线性展开并排除重复指标}\criterion{3}{重排指标得到子式乘积和}}\scorepart{2}{\criterion{2}{代入转置得到平方和与下界}\criterion{2}{刻画等号成立条件}}}
+}
+\Q{10}{矩阵秩可加性的列空间与行空间双条件}{设 $A,B\in F^{m\times n}$。证明 $r(A+B)=r(A)+r(B)$ 当且仅当 $\operatorname{Im}A\cap\operatorname{Im}B=\{0\}$ 且 $\operatorname{Im}A^{\mathrm T}\cap\operatorname{Im}B^{\mathrm T}=\{0\}$。}{
+\step{5} 若秩取等，则 $\operatorname{Im}(A+B)\subseteq\operatorname{Im}A+\operatorname{Im}B$，故后者的维数至少为 $r(A)+r(B)$，又至多为此数，交的维数必为零。对转置矩阵重复同一论证，得到行空间交也为零。
+\step{5} 反之，定义 $L:F^n\to\operatorname{Im}A\oplus\operatorname{Im}B$，$Lx=(Ax,Bx)$。把目标直和空间自然嵌入 $F^m\times F^m$ 后，复合映射的矩阵为纵向叠放的 $\begin{pmatrix}A\\B\end{pmatrix}$；嵌入不改变秩，该矩阵的行空间恰为两行空间之和。由第二条件，$r(L)=r(A)+r(B)$，等于目标空间维数，故 $L$ 满射。定义 $S(u,v)=u+v$，由第一条件知 $S$ 单射，且 $A+B=SL$。因此 $r(A+B)=r(L)=r(A)+r(B)$，充要性成立。
+\algebrascore{\scorepart{1}{\criterion{3}{由秩取等推出列空间交为零}\criterion{2}{转置得行空间条件}}\scorepart{2}{\criterion{3}{用直和目标空间证明联合映射满射}\criterion{2}{用加法映射单射推出秩取等}}}
+}
+\Q{10}{三组互补子空间的图像表示与同构}{设 $V=U\oplus W$ 且 $\dim U=\dim W=n$。若 $X,Y$ 都与 $U$、$W$ 互为补空间，证明存在可逆变换 $T$ 逐点固定 $U$、保持 $W$ 且将 $X$ 映成 $Y$。进一步证明这样的 $T$ 唯一。}{
+\step{5} 设 $\pi_U,\pi_W$ 为直和投影。因 $X\cap W=0$ 且 $\dim X=n$，$\pi_U|_X$ 为同构，故 $X=\{u+Au:u\in U\}$，其中 $A=\pi_W(\pi_U|_X)^{-1}:U\to W$。又 $X\cap U=0$，故 $A$ 单射，从而可逆。类似 $Y$ 为某个同构 $B:U\to W$ 的图像。
+\step{5} 定义 $T(u+w)=u+BA^{-1}w$，因 $BA^{-1}$ 可逆，$T$ 为可逆线性变换，逐点固定 $U$ 且保持 $W$。对 $u+Au\in X$，有 $T(u+Au)=u+Bu\in Y$，故 $T(X)=Y$。若另一变换满足条件，写其在 $W$ 上限制为 $C$，则 $T(u+Au)=u+CAu\in Y$，图像表示的唯一性给 $CA=B$，所以 $C=BA^{-1}$。在两个直和分量上的限制均确定，故唯一。
+\algebrascore{\scorepart{1}{\criterion{3}{利用投影同构构造两个图像映射}\criterion{2}{证明映射可逆}}\scorepart{2}{\criterion{3}{构造所求自同构并核验}\criterion{2}{比较限制证明唯一性}}}
+}
+\Q{10}{零复合映射对的相容基与标准形分类}{设 $S:U\to V,T:V\to W$ 为有限维线性映射，且 $TS=0$。证明可以同时选择 $U,V,W$ 的基，使两映射的矩阵各只含一个单位块及零块，且 $S$ 的非零像坐标与 $T$ 的非零作用坐标互不重合。证明在三空间维数固定时，这类映射对在独立换基下的等价类完全由 $r(S),r(T)$ 决定。}{
+\step{5} 记 $r=r(S),s=r(T)$。因 $TS=0$，$\operatorname{Im}S\subseteq\ker T$。取 $\operatorname{Im}S$ 的一组基 $v_1,\ldots,v_r$，扩充为 $\ker T$ 的基 $v_1,\ldots,v_{\dim V-s}$，再扩充为 $V$ 的基。对 $i\le r$ 取 $Su_i=v_i$；这些原像向量与 $\ker S$ 的任意基合并为 $U$ 的基：若有线性关系，施加 $S$ 后各 $u_i$ 的系数为零，余下由核基无关性消去。向量总数为 $r+\dim\ker S=\dim U$。
+\step{5} 最后 $s$ 个 $V$ 基向量的像 $Tv_{\dim V-s+1},\ldots,Tv_{\dim V}$ 线性无关，否则其某非零组合落在 $\ker T$，违背基的无关性。将这些像扩充为 $W$ 的基（排在最前）。于是 $S$ 将前 $r$ 个基向量对应到 $V$ 的前 $r$ 个坐标，其余为零；$T$ 仅将 $V$ 的最后 $s$ 个基向量对应到 $W$ 的前 $s$ 个坐标。由于 $r\le\dim V-s$，两单位块不重合。这些零块尺寸和单位块位置全由三空间维数与 $r,s$ 决定。反之换基不改变秩，故相同秩数据是等价的充要条件。
+\algebrascore{\scorepart{1}{\criterion{3}{从像空间基扩充核基及全空间基}\criterion{2}{在源空间选相容原像基}}\scorepart{2}{\criterion{3}{在目标空间扩充像基并写标准形}\criterion{2}{证明秩与维数决定等价类型}}}
+}
+\Q{10}{非退化对称型限制到超平面的根基维数}{设 $A$ 为可逆实对称 $n$ 阶矩阵（$n\ge2$），$a\ne0$，令 $H=\{x:a^{\mathrm T}x=0\}$。考虑 $H$ 上的对称双线性型 $B(x,y)=x^{\mathrm T}Ay$。证明它的根基（与 $H$ 中所有向量均正交的向量组成的子空间）维数为零或一；给出两种情形的充要条件，并求相应限制二次型的秩。}{
+\step{5} 对 $x\in H$，$B(x,y)=0$ 对所有 $y\in H$ 成立，等价于 $(Ax)^{\mathrm T}y=0$ 对所有 $y\in H$ 成立。标准欧氏内积下 $H^\perp=\mathbb Ra$：它包含 $a$ 且由维数公式为一维。因此 $Ax=ta$，即 $x=tA^{-1}a$。反过来任一此形式且属于 $H$ 的向量都与 $H$ 关于 $B$ 正交。
+\step{5} 令 $\gamma=a^{\mathrm T}A^{-1}a$，则 $tA^{-1}a\in H$ 当且仅当 $t\gamma=0$。若 $\gamma\ne0$，只能 $t=0$，根基为零；若 $\gamma=0$，任意 $t$ 都可，且 $A^{-1}a\ne0$，故根基为 $\mathbb R A^{-1}a$。在 $H$ 任意一组基下，限制型矩阵的核正对应此根基，由秩零度定理秩为
+\[
+ \begin{cases}n-1,&\gamma\ne0,\\n-2,&\gamma=0.\end{cases}
+\]
+例如 $A=\operatorname{diag}(1,-1),a=(1,1)^{\mathrm T}$ 时 $\gamma=0$；若 $A$ 正定，则 $\gamma>0$，限制非退化。
+\algebrascore{\scorepart{1}{\criterion{3}{把限制型根基条件化为欧氏正交}\criterion{2}{确定候选向量直线}}\scorepart{2}{\criterion{3}{由标量条件分类根基维数}\criterion{2}{给退化及正定情形说明}}}
+}
+\Q{15}{迹为零矩阵的零对角相似形式}{
+设 $A$ 为 $n$ 阶实矩阵。证明 $A$ 相似于一个主对角元全为零的矩阵，当且仅当 $\operatorname{tr} A=0$。要求给出归纳构造，不假设 $A$ 可对角化。
+}{
+\step{7} 必要性由迹的相似不变性直接得到。证明充分性，对阶数 $n$ 作归纳。$n=1$ 时，迹为零即 $A=0$。设结论已对 $n-1$ 阶矩阵成立。若 $A=\lambda I$，则 $0=\operatorname{tr} A=n\lambda$，故 $A=0$，无需换基。否则存在向量 $v$，使 $v,Av$ 线性无关。事实上，若每个非零向量均为特征向量，取任一基 $(e_1,\ldots,e_n)$，写 $Ae_i=\lambda_i e_i$；再对 $e_i+e_j$ 使用假设，比较独立的两个坐标，得 $\lambda_i=\lambda_j$，这将推出 $A$ 是数量矩阵，矛盾。将 $(v,Av)$ 扩充为一组基，记其过渡矩阵为 $P$，则 $P^{-1}AP$ 的第一列为 $(0,1,0,\ldots,0)^{\mathrm T}$，特别是左上角为零。
+\step{8} 将上述矩阵写成分块形式
+\[
+ P^{-1}AP=\begin{pmatrix}0&\alpha\\\beta&B\end{pmatrix},
+ \qquad B\in M_{n-1}(\mathbb R).
+\]
+由迹不变性知 $\operatorname{tr}B=0$。应用归纳假设，存在可逆矩阵 $S$ 使 $S^{-1}BS$ 的所有对角元为零。令 $R=\operatorname{diag}(1,S)$，则
+\[
+ R^{-1}(P^{-1}AP)R=
+ \begin{pmatrix}0&\alpha S\\ S^{-1}\beta&S^{-1}BS\end{pmatrix}.
+\]
+这正是所求零对角形式，且整体换基矩阵为 $PR$，可逆性由两个因子保证。归纳结束。注意这里只能保证主对角元全零，不要求矩阵为零，也不需要特征多项式具有单根。
+\algebrascore{\scorepart{1}{\criterion{3}{证必要性及归纳起点}\criterion{4}{非数量矩阵选取向量及其像为无关组}}\scorepart{2}{\criterion{4}{利用剩余块零迹及归纳假设}\criterion{4}{构造整体相似变换完成证明}}}
+}
+\Q{15}{复正规矩阵的酉对角化与伴随特征空间}{设 $A$ 为 $n$ 阶复矩阵，记 $A^*=\overline A^{\mathrm T}$。称 $A$ 正规，若 $A^*A=AA^*$。证明 $A$ 正规当且仅当存在酉矩阵 $U$ 使 $U^*AU$ 为对角矩阵。不得直接引用正规矩阵的谱定理。进一步证明正规矩阵若全部特征值为实数，则 $A=A^*$。}{
+\step{7} 对任意复列向量 $z$，利用正规性得到
+\[
+ \|Az\|^2=z^*A^*Az=z^*AA^*z=\|A^*z\|^2.
+\]
+对任意 $\lambda\in\mathbb C$，$B=A-\lambda I$ 仍正规：展开 $B^*B$ 和 $BB^*$，差等于 $A^*A-AA^*=0$。因此 $\|Bz\|=\|B^*z\|$。若 $Av=\lambda v$，则 $Bv=0$，从而 $B^*v=0$，即 $A^*v=\overline\lambda v$。这一结论也说明 $\ker(A-\lambda I)=\ker(A^*-\overline\lambda I)$。
+\step{8} 由代数基本定理取 $A$ 的一个单位特征向量 $v$。对任意 $w\perp v$，
+\[
+ v^*Aw=(A^*v)^*w=\lambda v^*w=0,
+ \qquad v^*A^*w=(Av)^*w=\overline\lambda v^*w=0.
+\]
+故 $v^\perp$ 同时对 $A,A^*$ 不变。在正交分解 $\mathbb C^n=\mathbb Cv\oplus v^\perp$ 下，二者分别具有分块对角形 $\operatorname{diag}(\lambda,C)$ 与 $\operatorname{diag}(\overline\lambda,C^*)$。由原正规等式比较右下块得 $C^*C=CC^*$。对维数归纳（$n=1$ 显然），在 $v^\perp$ 取由 $C$ 的特征向量构成的标准正交基，与 $v$ 合并，所得酉矩阵 $U$ 满足 $U^*AU=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。反之，若有该酉对角化，对角阵与其共轭转置交换，乘回 $U,U^*$ 即得正规性。若全部 $\lambda_i$ 实，则对角阵等于其共轭转置，从而 $A=A^*$。证明中普通转置与共轭转置必须区分。
+\algebrascore{\scorepart{1}{\criterion{3}{利用正规性证明范数恒等}\criterion{4}{由平移正规性得伴随特征空间相等}}\scorepart{2}{\criterion{3}{证明特征向量正交补对两算子不变}\criterion{3}{归纳酉对角化}\criterion{2}{验证反向及实谱结论}}}
+}
+\Q{15}{单若尔当块多项式像的全部链长与最小多项式}{设 $A=J_n(\lambda)$ 为复数域上 $n$ 阶若尔当块（$n\ge1$），$p(t)\in\mathbb C[t]$。若 $p(t)-p(\lambda)=(t-\lambda)^s q(t)$，其中 $s\ge1$ 且 $q(\lambda)\ne0$，确定 $p(A)$ 的若尔当标准形、各块的长度及最小多项式，并证明所得结论。另讨论 $p$ 为常数或 $s\ge n$ 的情形。}{
+\step{5} 记 $N=A-\lambda I=J_n(0)$，$B=p(A)-p(\lambda)I=N^s q(A)$。若 $p$ 为常数或 $s\ge n$，则 $B=0$，$p(A)=p(\lambda)I$，有 $n$ 个一阶块，最小多项式为 $t-p(\lambda)$。以下设 $1\le s<n$。由于 $q(A)$ 是对角元均为 $q(\lambda)$ 的上三角矩阵，故可逆；它与 $N$ 交换。于是对每个整数 $k\ge1$，
+\[
+ B^k=N^{sk}q(A)^k,\qquad
+ r(B^k)=\max\{n-sk,0\}.
+\]
+特别地，$B$ 为幂零矩阵，其幂零指数为 $\lceil n/s\rceil$。
+\step{5} 写 $n=as+b$，其中 $a\ge1$，$0\le b<s$。为计算链长，可先考察 $N^s$：对标准基 $e_1,\ldots,e_n$，$N^se_j=e_{j-s}$（$j>s$），$N^se_j=0$（$j\le s$）。按下标对 $s$ 取余分组，形成 $s$ 条互不相交的链
+\[
+ (e_j,e_{j+s},e_{j+2s},\ldots),\qquad 1\le j\le s,
+\]
+每条止于最后一个不超过 $n$ 的指标。前 $b$ 条长度为 $a+1$，其余 $s-b$ 条长度为 $a$。这些向量恰好构成一组重排的标准基。
+\step{5} 要把这一链长结论转移给 $B$，记 $r_k=r(B^k)$，$r_0=n$。任何幂零若尔当块的长度为 $\ell$ 时，它对 $r_{k-1}-r_k$ 的贡献为 $1$ 当且仅当 $\ell\ge k$。因此全部幂的秩序列唯一决定块长多重集。$B$ 与 $N^s$ 的各幂秩相同，故具有相同的若尔当形。将每块加上 $p(\lambda)$ 倍的单位阵，得
+\[
+ p(A)\sim \underbrace{J_{a+1}(p(\lambda))\oplus\cdots\oplus J_{a+1}(p(\lambda))}_{b\ \text{个}}
+ \oplus \underbrace{J_a(p(\lambda))\oplus\cdots\oplus J_a(p(\lambda))}_{s-b\ \text{个}}.
+\]
+若 $b=0$，第一组为空。最大块长为 $\lceil n/s\rceil$，故最小多项式为 $(t-p(\lambda))^{\lceil n/s\rceil}$。
+\algebrascore{\scorepart{1}{\criterion{2}{处理常数与高重数退化情况}\criterion{3}{利用可逆多项式因子证明全部幂秩公式}}\scorepart{2}{\criterion{2}{进行指标余类分组并写出链}\criterion{3}{按整除余数确定两类链长}}\scorepart{3}{\criterion{3}{证明秩差唯一恢复块长并转移结论}\criterion{2}{写标准形与最小多项式}}}
+}
+\Q{15}{实矩阵的最近正交阵与奇异值等号分类}{设 $A\in\mathbb R^{n\times n}$，记 $\|B\|_F^2=\operatorname{tr}(B^{\mathrm T}B)$。设 $\sigma_1,\ldots,\sigma_n$ 为 $A^{\mathrm T}A$ 的特征值的非负平方根。证明
+\[\min_{Q^{\mathrm T}Q=I}\|A-Q\|_F^2=\sum_{i=1}^n(\sigma_i-1)^2.\]
+要求从实对称矩阵的谱定理构造取等矩阵，并刻画最小点唯一的充要条件。}{
+\step{7} $A^{\mathrm T}A$ 为实对称半正定矩阵，因 $x^{\mathrm T}A^{\mathrm T}Ax=\|Ax\|^2\ge0$。由谱定理，存在标准正交基 $v_1,\ldots,v_n$，使 $A^{\mathrm T}Av_i=\sigma_i^2v_i$。重排指标令 $\sigma_i>0$（$1\le i\le r$），其余为零。对 $i\le r$，定义 $u_i=Av_i/\sigma_i$，则
+\[u_i^{\mathrm T}u_j=\frac{v_i^{\mathrm T}A^{\mathrm T}Av_j}{\sigma_i\sigma_j}=\delta_{ij}.\]
+对 $i>r$，$\|Av_i\|^2=0$，即 $Av_i=0$。将前 $r$ 个 $u_i$ 扩充为标准正交基，记 $U=(u_1,\ldots,u_n)$、$V=(v_1,\ldots,v_n)$、$D=\operatorname{diag}(\sigma_1,\ldots,\sigma_n)$，便有 $AV=UD$，即 $A=UDV^{\mathrm T}$。整个构造只使用谱定理及标准正交基扩充。
+\step{8} 对任意正交阵 $Q$，令 $W=U^{\mathrm T}QV$，则 $W$ 亦为正交阵；反之任一正交阵 $W$ 对应 $Q=UWV^{\mathrm T}$。展开平方并用迹的循环性质：
+\[\begin{aligned}\|A-Q\|_F^2&=\operatorname{tr}(A^{\mathrm T}A)+n-2\operatorname{tr}(A^{\mathrm T}Q)\\&=\sum_{i=1}^n\sigma_i^2+n-2\sum_{i=1}^n\sigma_iw_{ii}\\&\ge\sum_{i=1}^n(\sigma_i-1)^2.\end{aligned}\]
+其中 $w_{ii}\le1$ 来自正交阵列向量的单位长度。取 $W=I$，即 $Q=UV^{\mathrm T}$，不等式成为等式。因为每个 $\sigma_i(1-w_{ii})\ge0$，取等当且仅当 $w_{ii}=1$ 对 $1\le i\le r$ 成立。正交性进一步迫使相应行列的其余分量全为零，因此全部最小点为
+\[Q=U\begin{pmatrix}I_r&0\\0&W_0\end{pmatrix}V^{\mathrm T},\qquad W_0^{\mathrm T}W_0=I_{n-r}.\]
+当 $r=n$ 时没有自由块，最小点唯一；当 $r<n$ 时可分别取 $W_0=I_{n-r}$ 及 $-I_{n-r}$ 得到不同最小点。由于 $r$ 是 $A$ 的秩，故唯一性等价于 $A$ 可逆。
+\algebrascore{\scorepart{1}{\criterion{3}{由谱定理取得右奇异向量}\criterion{4}{构造左奇异向量并扩充基完成分解}}\scorepart{2}{\criterion{3}{将目标化为迹的最大化}\criterion{3}{确定全部最优正交矩阵}\criterion{2}{证明唯一性判据}}}
+}
+\Q{15}{给定三块矩阵的最小补全秩}{
+设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $m\times q$ 矩阵，$C$ 为 $p\times n$ 矩阵。令 $X$ 遍历所有 $p\times q$ 矩阵。证明
+\[
+ \min_X r\begin{pmatrix}A&B\\C&X\end{pmatrix}
+ =r(A\ \ B)+r\begin{pmatrix}A\\C\end{pmatrix}-r(A),
+\]
+并构造一个达到最小值的补全矩阵。
+}{
+\step{7} 设 $r(A)=r$。对首块行和首块列分别作可逆变换，令 $A$ 变为 $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$。相应地记变换后的 $B=\binom{B_1}{B_2}$、$C=(C_1\ \ C_2)$（右下块 $X$ 不变）。消去单位块所在的行、列后，整个矩阵的秩为
+\[
+ r+r\begin{pmatrix}0&B_2\\C_2&X-C_1B_1\end{pmatrix}.
+\]
+同时 $r(A\ \ B)=r+r(B_2)$，$r\binom AC=r+r(C_2)$。这些等式对零尺寸块也成立。
+\step{8} 记 $Z=X-C_1B_1$。矩阵 $\begin{pmatrix}0&B_2\\C_2&Z\end{pmatrix}$ 的像在第一分量空间上的投影恰为 $\operatorname{Im}B_2$；该投影在像空间上的核包含所有 $(0,C_2u)$，故由秩与零度公式，其秩至少为 $r(B_2)+r(C_2)$。当 $X=C_1B_1$（即 $Z=0$），像恰为 $\operatorname{Im}B_2\oplus\operatorname{Im}C_2$，达到下界。这给出原矩阵的一种补全：先确定化简 $A$ 所用的行列变换，再取变换后的 $C_1B_1$ 作为原右下块。代回上述秩关系即证。
+\algebrascore{\scorepart{1}{\criterion{3}{化主块为等价标准形}\criterion{4}{分块消元建立三个秩关系}}\scorepart{2}{\criterion{4}{用像的投影和核证明下界}\criterion{4}{构造补全达到下界并还原}}}
+}
+\Q{15}{分块半正定矩阵的奇异主块判据}{设 $A,C$ 为实对称矩阵，$A$ 半正定，$B$ 为相容尺寸矩阵。证明分块阵 $M=\begin{pmatrix}A&B\\B^{\mathrm T}&C\end{pmatrix}$ 半正定当且仅当存在矩阵 $X$ 满足 $AX=B$，且 $C-X^{\mathrm T}AX$ 半正定。}{
+\step{7} 若 $M$ 半正定，任取 $z\in\ker A$ 与任意 $y$，其在向量 $(tz,y)$ 上的二次型为 $2t z^{\mathrm T}By+y^{\mathrm T}Cy$，对一切实数 $t$ 非负，故 $z^{\mathrm T}By=0$。因此 $B$ 的每列垂直于 $\ker A$，而 $A$ 对称，$\operatorname{Im}A=(\ker A)^\perp$，所以 $AX=B$ 有解。取任意这样的 $X$。
+\step{8} 二次型配方得
+\[\begin{pmatrix}x\\y\end{pmatrix}^{\!\mathrm T}M\begin{pmatrix}x\\y\end{pmatrix}=(x+Xy)^{\mathrm T}A(x+Xy)+y^{\mathrm T}(C-X^{\mathrm T}AX)y.\]
+若原阵半正定，令 $x=-Xy$ 即推出第二项半正定。反过来若存在上述 $X$ 且两项系数阵半正定，配方右端对所有 $x,y$ 非负，故 $M$ 半正定。即使 $A$ 不可逆也无需写 $A^{-1}$；若换另一解，差的每列在 $\ker A$，所以 $X^{\mathrm T}AX$ 不变。
+\algebrascore{\scorepart{1}{\criterion{4}{用参数二次型证明核与交叉块正交}\criterion{3}{由像空间等式得到方程可解}}\scorepart{2}{\criterion{4}{完成配方}\criterion{4}{证明半正定充要性及解选择无关}}}
+}
+\exam{第九套（冲刺）}
+\Q{10}{多项式组合映射的核维数与互素判据}{设首一多项式 $p,q$ 次数分别为 $m,n>0$，定义线性映射 $L:P_{n-1}\times P_{m-1}\to P_{m+n-1}$，$L(u,v)=up+vq$。证明 $\dim\ker L=\deg\gcd(p,q)$，并说明 $L$ 为同构的充要条件。}{
+\step{5} 记首一最大公因式 $d$，$\deg d=r$，写 $p=dp_0,q=dq_0$，其中 $p_0,q_0$ 互素。若 $up+vq=0$，则 $up_0=-vq_0$，由互素整除性 $q_0\mid u$、$p_0\mid v$。所以存在唯一 $h$ 使 $u=q_0h,v=-p_0h$。次数限制 $\deg u<n$ 等价于 $\deg h<r$；第二限制同样等价，零多项式自然允许。
+\step{5} 反之任意次数小于 $r$ 的 $h$ 都给出核中的元素，且映射 $h\mapsto(q_0h,-p_0h)$ 为线性双射，故核维数为 $r$（$r=0$ 时仅零元）。定义域及值域均为 $m+n$ 维，因此 $L$ 为同构当且仅当核为零，即 $p,q$ 互素。若不互素，像恰为次数小于 $m+n$ 且能被 $d$ 整除的多项式空间，因为像包含于其中且二者维数同为 $m+n-r$。
+\algebrascore{\scorepart{1}{\criterion{3}{提出最大公因式并用互素性参数化核}\criterion{2}{推导参数次数限制}}\scorepart{2}{\criterion{3}{证明核的线性双射与维数}\criterion{2}{由同维性得互素同构判据及像刻画}}}
+}
+\Q{10}{奇异主块加边行列式的可逆性判据}{设 $A$ 为 $n$ 阶实矩阵，$r(A)=n-1$（$n\ge2$），取非零列向量 $u,v$ 分别生成 $\ker A,\ker A^{\mathrm T}$。对任意列向量 $b,c$ 和实数 $d$，证明
+\[
+ \begin{pmatrix}A&b\\c^{\mathrm T}&d\end{pmatrix}
+\]
+可逆当且仅当 $v^{\mathrm T}b\ne0$ 且 $c^{\mathrm T}u\ne0$。并证明当它可逆时，其逆矩阵右下角元素恒为零。}{
+\step{5} 若 $v^{\mathrm T}b=0$，则非零行向量 $(v^{\mathrm T},0)$ 左乘分块阵为零，故奇异；若 $c^{\mathrm T}u=0$，则非零列向量 $(u,0)^{\mathrm T}$ 属于其核，也奇异。反之，设齐次方程为 $Ax+bt=0$、$c^{\mathrm T}x+dt=0$。第一式左乘 $v^{\mathrm T}$ 给 $t v^{\mathrm T}b=0$，故 $t=0$。进而 $x=ku$，代入第二式得 $k c^{\mathrm T}u=0$，故 $k=0$，即核为零，方阵可逆。
+\step{5} 设逆矩阵最后一列为 $(x,t)^{\mathrm T}$，它满足 $Ax+bt=0$ 及 $c^{\mathrm T}x+dt=1$。仍由左乘 $v^{\mathrm T}$ 得 $t=0$，再由第一式 $x=ku$，第二式给 $k=1/(c^{\mathrm T}u)$。故最后一列为 $(u/(c^{\mathrm T}u),0)^{\mathrm T}$，其末元素即逆矩阵的右下角元素，恒为零。此结论与 $d$ 的取值无关。
+\algebrascore{\scorepart{1}{\criterion{2}{用左右核向量证明必要性}\criterion{3}{解齐次分块方程证充分性}}\scorepart{2}{\criterion{3}{求逆矩阵最后一列}\criterion{2}{得右下元恒为零及独立于参数}}}
+}
+\Q{10}{矩阵铅笔行列式的次数与最高次系数}{
+设 $A,B$ 为同阶方阵，$r(B)=r$。证明多项式 $D(t)=\det(A+tB)$ 的次数不超过 $r$（零多项式也允许）。设可逆矩阵 $P,Q$ 使 $PBQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$，将 $PAQ$ 按同样分块记为 $(A_{ij})$，证明 $t^r$ 的系数为 $\det(A_{22})/(\det P\det Q)$，并说明何时次数恰为 $r$。
+}{
+\step{5} 因 $r(B)=r$，由矩阵等价标准形存在题中 $P,Q$。行列式乘法给
+\[
+ (\det P)(\det Q)D(t)=
+ \det\begin{pmatrix}A_{11}+tI_r&A_{12}\\A_{21}&A_{22}\end{pmatrix}.
+\]
+右端仅前 $r$ 列含有 $t$，且每列关于 $t$ 至多一次；按列多线性展开，所有项次数不超过 $r$，故原多项式也如此。
+\step{5} 要产生 $t^r$ 项，必须在前 $r$ 列全部选取 $t e_i$，其余列保持原样。因此该项系数为
+\[
+ \det\begin{pmatrix}I_r&A_{12}\\0&A_{22}\end{pmatrix}=\det A_{22}.
+\]
+再除以非零的 $(\det P)(\det Q)$ 即得公式。次数恰为 $r$ 当且仅当 $A_{22}$ 可逆；否则次数低于 $r$ 或为零多项式。若 $r=n$，采用零阶行列式等于1的约定，此时最高次系数为 $\det B$；若 $r=0$，$D(t)=\det A$，同一公式成立。
+\algebrascore{\scorepart{1}{\criterion{3}{利用等价变换标准化参数矩阵}\criterion{2}{按列多线性确定次数上界}}\scorepart{2}{\criterion{3}{提取最高次系数并还原行列式因子}\criterion{2}{给次数取等判据与边界情形}}}
+}
+\Q{10}{双侧线性矩阵方程的兼容条件与自由度}{设 $A\in F^{m\times n},C\in F^{q\times p},B\in F^{m\times q},D\in F^{n\times p}$。证明存在 $X\in F^{n\times q}$ 同时满足 $AX=B,XC=D$ 的充要条件为 $\operatorname{Im}B\subseteq\operatorname{Im}A$、$\ker C\subseteq\ker D$、$AD=BC$。有解时求自由参数数目。}{
+\step{5} 将 $A:F^n\to F^m$、$C:F^p\to F^q$ 看作映射。必要性分别由 $B=AX,D=XC,AD=AXC=BC$ 得到。在 $U=\operatorname{Im}C$ 上定义 $X_0(Cv)=Dv$，由核包含关系知定义良好，且 $AX_0(Cv)=ADv=BCv$，因此 $AX_0=B$ 在 $U$ 上成立。
+\step{5} 取 $U$ 的任意补空间 $W$，在 $W$ 的一组基上逐一选取满足 $Ax=Bw$ 的向量 $x$，由像包含关系保证可以选取。将该选取线性延拓，并与 $X_0$ 合并，就得到所求 $X$。任意两解之差 $H$ 满足 $AH=0,HC=0$，即 $H$ 在 $U$ 上为零、将 $W$ 映入 $\ker A$。反之任意这种 $H$ 加到特解仍是解。因此自由参数为 $(n-r(A))(q-r(C))$。
+\algebrascore{\scorepart{1}{\criterion{2}{推出三个相容必要条件}\criterion{3}{在给定像空间构造良定义的限制解}}\scorepart{2}{\criterion{3}{在补空间上延拓得到全解}\criterion{2}{刻画齐次自由度}}}
+}
+\Q{10}{三子空间维数容斥公式的缺项}{设 $U,V,W$ 为有限维空间的子空间。证明
+\[\begin{aligned}\dim(U+V+W)={}&\dim U+\dim V+\dim W\\&-\dim(U\cap V)-\dim(U\cap W)-\dim(V\cap W)\\&+\dim(U\cap V\cap W)-d,\end{aligned}\]
+其中 $d=\dim[(U+V)\cap W]-\dim[(U\cap W)+(V\cap W)]\ge0$。举例说明 $d$ 可以非零。}{
+\step{5} 对 $U+V$ 与 $W$ 应用两子空间维数公式，再对 $U,V$ 应用该公式，得 $\dim(U+V+W)=\dim U+\dim V-\dim(U\cap V)+\dim W-\dim[(U+V)\cap W]$。注意 $(U\cap W)+(V\cap W)\subseteq(U+V)\cap W$，所以 $d\ge0$。
+\step{5} 再对 $U\cap W,V\cap W$ 应用维数公式，二者交恰为 $U\cap V\cap W$。将定义中的 $\dim[(U+V)\cap W]$ 改写为两者和的维数加 $d$，代入第一式即得题中等式。取 $F=\mathbb R$、$U=\mathbb Re_1,V=\mathbb Re_2,W=\mathbb R(e_1+e_2)$ 于二维空间，则所有两两交为零，但 $(U+V)\cap W=W$，所以 $d=1$。这解释了为什么普通集合的容斥形式不能原样用于三子空间维数。
+\algebrascore{\scorepart{1}{\criterion{3}{连续应用两次维数公式}\criterion{2}{证明缺项非负}}\scorepart{2}{\criterion{3}{代入交空间维数公式得修正容斥}\criterion{2}{构造缺项非零例}}}
+}
+\Q{10}{实对称型全零子空间的最大维数}{设实二次型 $q$ 的正、负、零惯性指数为 $(p,r,z)$。称线性子空间 $U$ 为全零子空间，若对所有 $x\in U$ 均有 $q(x)=0$。证明全零子空间的最大维数为 $z+\min(p,r)$，并构造达到该维数的子空间。}{
+\step{5} 由惯性定理，经非奇异变换可写 $q(x,y,w)=\|x\|^2-\|y\|^2$，其中 $x\in\mathbb R^p,y\in\mathbb R^r,w\in\mathbb R^z$。若 $U$ 为全零子空间，考虑限制于 $U$ 的坐标投影 $\pi_x$。当 $x=0$ 时，由 $q=0$ 立即得 $y=0$，故 $\ker(\pi_x|_U)$ 包含于纯 $w$ 空间，维数至多 $z$，而像维数至多 $p$。由秩零度公式，$\dim U\le z+p$。同理投影到 $y$ 坐标，得 $\dim U\le z+r$，合并即所需上界。
+\step{5} 令 $k=\min(p,r)$。以 $e_i$ 和 $f_i$ 分别表示 $x,y$ 空间的标准基向量，取 $U_0$ 为 $e_i+f_i$（$1\le i\le k$）以及全部 $z$ 个 $w$ 坐标基向量的线性包。该组向量线性无关，维数为 $k+z$。任意线性组合的前 $k$ 个正、负坐标一一相同，其他正负坐标均零，故 $q$ 恒为零。逆变换将它送回原坐标中的全零子空间，维数保持。因此上界达到。即使 $p=0$ 或 $r=0$，构造也适用，此时最大维数恰为零指数。
+\algebrascore{\scorepart{1}{\criterion{3}{化为惯性标准形并限制正坐标投影}\criterion{2}{由负坐标投影补足上界}}\scorepart{2}{\criterion{3}{构造配对坐标与零方向}\criterion{2}{验证全零性和达到维数}}}
+}
+\Q{15}{若尔当块交织方程的解空间维数}{设 $J_r(\lambda),J_s(\mu)$ 为复域上的若尔当块。证明矩阵方程 $J_r(\lambda)X=XJ_s(\mu)$ 的解空间维数为：当 $\lambda\ne\mu$ 时为0，当 $\lambda=\mu$ 时为 $\min(r,s)$。}{
+\step{7} 记幂零部分 $N_r,N_s$。若 $\lambda\ne\mu$，由方程推出 $(J_r(\lambda)-\mu I)^sX=X(J_s(\mu)-\mu I)^s=0$。左侧因子为可逆矩阵的幂（上三角对角元均为 $\lambda-\mu\ne0$），故 $X=0$。
+\step{8} 若 $\lambda=\mu$，方程成为 $N_rX=XN_s$。令 $z=Xe_s$，因为 $e_s,N_se_s,\ldots,N_s^{s-1}e_s$ 为定义域的一组基，交换关系迫使 $X(N_s^je_s)=N_r^jz$。最后一个基向量再作用 $N_s$ 为零，故必须 $N_r^sz=0$。反之任意 $z\in\ker N_r^s$，按上述公式在基上定义 $X$，逐个基向量核验交织关系成立（末项由核条件保证）。所以解空间与 $\ker N_r^s$ 线性同构，后者维数为 $\min(r,s)$。这不是简单计数矩阵中的自由元，而是利用循环基刻画全部解。
+\algebrascore{\scorepart{1}{\criterion{3}{由交织关系推出幂等式}\criterion{4}{利用不同特征值的可逆性推出零解}}\scorepart{2}{\criterion{4}{以循环末向量参数化映射}\criterion{4}{验证核条件充要并计算维数}}}
+}
+\Q{15}{矩阵迹幂和矩阵的秩与不同特征值个数}{设 $A$ 为 $n$ 阶复矩阵，记 $s_k=\operatorname{tr}(A^k)$（$k\ge0$，$A^0=I$），并令
+\[
+ H_m=(s_{i+j})_{0\le i,j<m}\quad (m\ge1).
+\]
+若 $A$ 有 $d$ 个不同的特征值，证明 $r(H_m)=d$ 对一切 $m\ge d$ 成立，且 $H_d$ 可逆。证明仅由 $s_0,\ldots,s_{2n-1}$ 即可确定 $d$ 及以不同特征值为全部单根的首一多项式。}{
+\step{7} 记不同特征值为 $\lambda_1,\ldots,\lambda_d$，代数重数为 $\mu_1,\ldots,\mu_d$。复矩阵可相似化为上三角阵，故无须假定可对角化，即有 $s_k=\sum_{j=1}^d\mu_j\lambda_j^k$（$k=0$ 时每个零次幂均取1）。设 $V_m=(\lambda_j^i)_{0\le i<m,1\le j\le d}$，$D=\operatorname{diag}(\mu_1,\ldots,\mu_d)$，则
+\[
+ H_m=V_m D V_m^{\mathrm T}.
+\]
+若 $m\ge d$，$V_m$ 的前 $d$ 行组成范德蒙德矩阵 $V_d$，其行列式 $\prod_{i<j}(\lambda_j-\lambda_i)\ne0$。故 $V_m$ 满列秩，$V_m^{\mathrm T}$ 满行秩，且 $D$ 可逆；作为映射的复合，先满射到 $\mathbb C^d$ 再单射到 $\mathbb C^m$，从而 $r(H_m)=d$。特别 $\det H_d=(\det V_d)^2\prod_j\mu_j\ne0$。这里不能用实正定性推断复矩阵的秩，满秩分解才是依据。
+\step{8} 从给定数据构造 $H_n$，得 $d=r(H_n)$。令目标多项式 $p(t)=t^d+c_{d-1}t^{d-1}+\cdots+c_0=\prod_{j=1}^d(t-\lambda_j)$。对 $i=0,\ldots,d-1$，乘 $p(\lambda_j)=0$ 以 $\mu_j\lambda_j^i$ 并对 $j$ 求和，得到
+\[
+ \sum_{k=0}^{d-1}s_{i+k}c_k=-s_{i+d}.
+\]
+写成线性方程组
+\[
+ H_d(c_0,\ldots,c_{d-1})^{\mathrm T}
+ =-(s_d,\ldots,s_{2d-1})^{\mathrm T}.
+\]
+由于 $H_d$ 可逆，系数唯一确定，且全部所用下标不超过 $2n-1$。反过来，解出的多项式就是上述首一乘积，因为该乘积的系数满足同一方程组。也可从 $V_dD(p(\lambda_j))_{j=1}^d=0$ 直接推出各 $p(\lambda_j)=0$。注意此多项式刻画不同特征值，不一定是 $A$ 的最小多项式（非平凡若尔当块可能要求更高重数）。
+\algebrascore{\scorepart{1}{\criterion{2}{用复三角化建立含代数重数的迹幂和}\criterion{3}{建立范德蒙德分解并验证满秩}\criterion{2}{证明秩公式与方阵可逆性}}\scorepart{2}{\criterion{2}{由最大矩阵秩恢复不同特征值个数}\criterion{4}{构造并求解唯一的系数线性方程组}\criterion{2}{验证所得多项式及数据下标范围}}}
+}
+\Q{15}{交换算子族的共同不变旗与同时三角化}{设 $V$ 是 $n$ 维复线性空间，$n\ge1$，$T_1,\ldots,T_m$（$m\ge1$）为两两可交换的线性变换。证明存在一组共同的基，使全部 $T_j$ 的矩阵同时为上三角形；若改为实线性空间，证明上述结论成立的充要条件是每个 $T_j$ 的特征多项式均在实数域上完全分解为一次因子。要求给出共同不变子空间的构造过程。}{
+\step{5} 先在复数域上构造公共特征向量。取 $T_1$ 的任一非零特征空间 $W_1$。对任意 $v\in W_1$ 和 $j$，有
+\[
+ T_1(T_jv)=T_j(T_1v)=\lambda_1T_jv,
+\]
+故 $W_1$ 对所有算子不变。在 $W_1$ 上取 $T_2|_{W_1}$ 的非零特征空间 $W_2$；由于各算子仍交换，$W_2$ 同样对全部算子不变。依次进行至 $W_m$，各空间均非零，且 $W_j\subseteq W_{j-1}$。任取 $0\ne v\in W_m$，即有 $T_jv=\lambda_j v$ 对所有 $j$ 成立。由此得到一维公共不变子空间 $V_1=\operatorname{span}\{v\}$。
+\step{5} 对维数归纳。$n=1$ 时显然。设 $n>1$，由于 $V_1$ 为公共不变子空间，每个 $T_j$ 都诱导商空间 $V/V_1$ 上的线性变换 $\overline T_j$，且仍两两交换。由归纳假设，商空间有一组同时三角化的基 $\overline v_2,\ldots,\overline v_n$。任取代表元 $v_2,\ldots,v_n$，与 $v_1=v$ 合成 $V$ 的基：若其线性组合为零，取商先得后 $n-1$ 个系数为零，再得首系数为零。对每个 $k$，$\operatorname{span}\{v_1,\ldots,v_k\}$ 对所有 $T_j$ 不变（在商空间中验证后取原像）。因此每个 $T_jv_k$ 都属于该前 $k$ 个向量的张成空间；各矩阵第 $k$ 列的第 $k$ 行以下均为零，所求共同上三角基构造完成。
+\step{5} 在实数域上，若已能同时上三角化，则各自的特征多项式都是实对角元对应的一次因子的乘积，必要性成立。反之设各特征多项式均完全分解。任一算子在其不变子空间上的限制或在商空间上的诱导变换，其特征多项式均整除原多项式：取适配该子空间的基，矩阵呈分块上三角形，行列式为两个对角块行列式之积。故上述逐次寻找特征空间的每一步以及商空间归纳的每一步均仍有实特征值，无须转入复数域。完全照此构造，即得实公共上三角基。这里不要求各算子可对角化。
+\algebrascore{\scorepart{1}{\criterion{3}{利用交换性证明共同特征空间不变}\criterion{2}{逐次限制得到公共特征向量}}\scorepart{2}{\criterion{2}{商空间诱导算子并验证交换}\criterion{3}{归纳提升基与完整不变旗}}\scorepart{3}{\criterion{2}{证明实上三角化的必要条件}\criterion{3}{利用限制及商的特征多项式因子关系完成实域充分性}}}
+}
+\Q{15}{反对称矩阵与无负一特征值正交矩阵的凯莱对应}{设 $K$ 为 $n$ 阶实反对称矩阵。证明 $I+K$ 可逆，并证明
+\[Q=(I-K)(I+K)^{-1}\]
+是满足 $\det Q=1$ 且 $I+Q$ 可逆的正交矩阵。反之，证明每个满足 $I+Q$ 可逆的实正交矩阵均唯一由上述公式表示。最后对 $K=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ 求 $Q$。}{\step{4} 对实列向量 $x$，因 $K^{\mathrm T}=-K$，标量 $x^{\mathrm T}Kx$ 等于其转置 $-x^{\mathrm T}Kx$，从而为零。如果 $(I+K)x=0$，左乘 $x^{\mathrm T}$ 得 $\|x\|^2=0$，故 $x=0$。因此 $I+K$ 可逆。同理 $I-K$ 可逆。二者均为 $K$ 的多项式，彼此交换，也与各自的逆交换。
+\step{4} 取转置得 $Q^{\mathrm T}=(I-K)^{-1}(I+K)$，利用上述交换性得 $Q^{\mathrm T}Q=I$。又 $\det(I-K)=\det((I+K)^{\mathrm T})=\det(I+K)$，故 $\det Q=1$。直接计算 $I+Q=2(I+K)^{-1}$，所以 $I+Q$ 可逆。
+\step{5} 反过来，设 $Q^{\mathrm T}Q=I$，$I+Q$ 可逆。若原公式成立，则 $Q(I+K)=I-K$，唯一可能的解为
+\[K=(I+Q)^{-1}(I-Q)=(I-Q)(I+Q)^{-1}.\]
+由 $Q^{\mathrm T}=Q^{-1}$ 得
+\[\begin{aligned}K^{\mathrm T}&=(I+Q^{-1})^{-1}(I-Q^{-1})\\&=(I+Q)^{-1}(Q-I)=-K.\end{aligned}\]
+这里 $I+Q^{-1}=Q^{-1}(I+Q)$，所有因子均与 $Q$ 交换。由 $I+K=2(I+Q)^{-1}$ 及 $I-K=2Q(I+Q)^{-1}$ 可还原 $Q$，故存在性和唯一性均已证明。
+\step{2} 代入给定 $K$，直接求逆并相乘：
+\[\begin{aligned}Q&=\begin{pmatrix}1&2\\-2&1\end{pmatrix}\frac{1}{5}\begin{pmatrix}1&2\\-2&1\end{pmatrix}\\&=\frac{1}{5}\begin{pmatrix}-3&4\\-4&-3\end{pmatrix}.\end{aligned}\]
+两列单位正交且行列式为1，与一般结论一致。
+\algebrascore{\scorepart{1}{\criterion{2}{证明反对称型的二次型为零}\criterion{2}{证明两个平移矩阵可逆}}\scorepart{2}{\criterion{2}{计算转置乘积证正交性}\criterion{2}{核对行列式与无负一特征值}}\scorepart{3}{\criterion{2}{构造逆向公式}\criterion{3}{证反对称性及互逆}}\scorepart{4}{\criterion{2}{计算指定二阶矩阵}}}
+}
+\Q{15}{秩至多一的矩阵子空间的二择一结构}{设实矩阵线性子空间 $\mathcal L\subseteq M_{m\times n}(\mathbb R)$，其中每个矩阵的秩至多为1。证明若 $\mathcal L\ne0$，则或者所有矩阵的像都包含于某一固定直线，或者所有矩阵的核都包含某一固定超平面。}{
+\step{7} 取非零 $A=uv^{\mathrm T}\in\mathcal L$。任意非零 $B=ab^{\mathrm T}\in\mathcal L$。若 $u,a$ 无关且 $v,b$ 无关，则线性映射 $x\mapsto(v^{\mathrm T}x,b^{\mathrm T}x)$ 满射到二维空间，于是 $(A+B)x=u(v^{\mathrm T}x)+a(b^{\mathrm T}x)$ 的像为 $\operatorname{span}(u,a)$，秩为2，矛盾。所以每个 $B$ 必有 $a\parallel u$ 或 $b\parallel v$。
+\step{8} 若所有非零 $B$ 均满足 $a\parallel u$，即得第一结论。否则选一个 $B=ab^{\mathrm T}$ 使 $a$ 不平行 $u$，则 $b\parallel v$。若又存在 $C=cd^{\mathrm T}$ 使 $d$ 不平行 $v$，先前结论迫使 $c\parallel u$；于是 $a,c$ 无关且 $b,d$ 无关，按第一步 $B+C$ 秩为2，再次矛盾。因此所有非零矩阵的行因子都平行 $v$，其核都包含 $v^\perp$。零矩阵自然也符合两种结构。
+\algebrascore{\scorepart{1}{\criterion{3}{将非零秩一矩阵分解为列行因子}\criterion{4}{证明两侧独立会使和秩为二}}\scorepart{2}{\criterion{4}{按列因子是否共线分类}\criterion{4}{用第二次秩反证迫使全部行因子共线}}}
+}
+\Q{15}{乔列斯基分解与秩一降阶扰动的正定临界值}{设 $A$ 为实对称正定矩阵，且 $A=LL^{\mathrm T}$，$L$ 为对角元正的下三角阵。对非零列向量 $v$，证明 $A-tv v^{\mathrm T}$ 正定的充要条件是
+\[t<\frac1{v^{\mathrm T}A^{-1}v},\]
+并说明临界点处的核空间。对
+\[A=\begin{pmatrix}4&2&0\\2&5&2\\0&2&5\end{pmatrix},\qquad v=\begin{pmatrix}2\\1\\1\end{pmatrix},\]
+先求 $L$，再求临界参数及临界点核空间。}{\step{6} 因 $L$ 可逆，作合同变换，令 $w=L^{-1}v\ne0$，得到
+\[L^{-1}(A-tv v^{\mathrm T})L^{-\mathrm T}=I-tww^{\mathrm T}.\]
+对任意 $y$，唯一写成 $y=\alpha w+z$，其中 $z\perp w$，则
+\[y^{\mathrm T}(I-tww^{\mathrm T})y=\|z\|^2+\alpha^2\|w\|^2(1-t\|w\|^2).\]
+所以矩阵正定当且仅当 $1-t\|w\|^2>0$；这里不要求 $t$ 非负。又 $\|w\|^2=v^{\mathrm T}L^{-\mathrm T}L^{-1}v=v^{\mathrm T}A^{-1}v>0$，得所求阈值。临界时合同后的矩阵半正定，核为 $\operatorname{span}\{w\}$，因 $y=L^{\mathrm T}x$，原矩阵的核为 $\operatorname{span}\{L^{-\mathrm T}w\}=\operatorname{span}\{A^{-1}v\}$。超过阈值时取 $y=w$ 即得负二次型值。
+\step{5} 对给定矩阵，设 $L=(l_{ij})$ 为下三角阵。按 $LL^{\mathrm T}=A$ 比较元素，先得 $l_{11}=2$、$l_{21}=1$、$l_{31}=0$，再得 $l_{22}=2$、$l_{32}=1$、$l_{33}=2$，所以
+\[L=\begin{pmatrix}2&0&0\\1&2&0\\0&1&2\end{pmatrix}.\]
+对角元均正，直接相乘验证 $LL^{\mathrm T}=A$，也验证了给定矩阵正定。由三角方程 $Lw=v$，依次解得 $w_1=1,w_2=0,w_3=1/2$。
+\step{4} 此时 $\|w\|^2=5/4$，临界值为 $t_*=4/5$。再解 $L^{\mathrm T}u=w$，从第三行往上回代得 $u_3=1/4,u_2=-1/8,u_1=9/16$。故临界点核空间为 $\operatorname{span}\{(9,-2,4)^{\mathrm T}\}$。可直接核验 $Au=v$ 以及 $(A-\frac45vv^{\mathrm T})u=0$；上面的合同分解已保证核恰为一维，不只是找到一个零向量。
+\algebrascore{\scorepart{1}{\criterion{3}{合同化为单位阵秩一扰动}\criterion{3}{分离扰动方向与正交补得临界值}}\scorepart{2}{\criterion{3}{逐项构造正对角下三角因子}\criterion{2}{计算变换后向量}}\scorepart{3}{\criterion{2}{计算具体临界参数}\criterion{2}{求临界点核空间并验证}}}
+}
+\exam{第十套（冲刺）}
+\Q{10}{多项式平移公因式与连续根链的极值结构}{设 $p\in\mathbb C[x]$ 为 $n$ 次非零多项式（$n\ge1$）。证明
+\[
+ \deg\gcd(p(x),p(x+1))\le n-1,
+\]
+且等号成立当且仅当存在 $c\ne0,\alpha\in\mathbb C$，使 $p(x)=c\prod_{j=0}^{n-1}(x-\alpha-j)$。}{
+\step{5} 将根按差是否为整数分成有限个等价类。每类选代表 $\alpha$，令 $m_j$ 为 $\alpha+j$ 作为 $p$ 的根的重数（$j\in\mathbb Z$，未出现时取零）。仅有限个 $m_j$ 非零。在 $p(x+1)$ 中对应重数为 $m_{j+1}$，故该类对最大公因式的次数贡献为 $\sum_j\min(m_j,m_{j+1})$。该类的次数损失为
+\[
+ \sum_j[m_j-\min(m_j,m_{j+1})]=\sum_j\max\{m_j-m_{j+1},0\}.
+\]
+有限支撑的非零整数序列至少有一次严格下降，故每类损失至少为 $1$，总损失至少为 $1$。
+\step{5} 若总损失为 $1$，只能有一个等价类，且该类下降幅度之和为 $1$。由于两端最终均为零，总上升幅度也为 $1$。非负整数重数于是只能先从零升到 $1$、在一段连续整数指标上保持 $1$、再降到零；若出现空隙或重数大于 $1$，总上升幅度必至少为 $2$。故所有 $n$ 个根互异并构成长度 $n$ 的连续根链。反之若根为 $\alpha,\ldots,\alpha+n-1$，平移后根为 $\alpha-1,\ldots,\alpha+n-2$，恰有 $n-1$ 个公共简单根，故公因式次数为 $n-1$。首项系数 $c$ 不影响结论。
+\algebrascore{\scorepart{1}{\criterion{3}{按整数差分根类并写重数}\criterion{2}{将公因式次数损失化为下降总幅度}}\scorepart{2}{\criterion{3}{由单位损失推出单一连续简单根链}\criterion{2}{证明反向及极值结构}}}
+}
+\Q{10}{三阶分块循环行列式的复根分解}{设 $A,B,C$ 为任意同阶复矩阵，不假设它们交换，令 $\omega$ 为非实三次单位根。证明
+\[\det\begin{pmatrix}A&B&C\\C&A&B\\B&C&A\end{pmatrix}=\prod_{k=0}^{2}\det(A+\omega^kB+\omega^{2k}C).\]}{
+\step{5} 将分块矩阵视作 $(\mathbb C^n)^3$ 上的线性变换 $M$。对每个 $z\in\{1,\omega,\omega^2\}$，考虑 $U_z=\{(x,zx,z^2x):x\in\mathbb C^n\}$。因 $z^3=1$，直接计算三个分量得 $M(x,zx,z^2x)=(y,zy,z^2y)$，其中 $y=(A+zB+z^2C)x$。因此每个 $U_z$ 不变，限制矩阵为 $A+zB+z^2C$。
+\step{5} 若 $\sum_z(x_z,zx_z,z^2x_z)=0$，逐坐标得到以 $1,\omega,\omega^2$ 为节点的三阶范德蒙德方程组，其行列式非零，故各 $x_z=0$。三个 $n$ 维子空间直和即全空间。在其合并基下 $M$ 成为以三个限制矩阵为对角块的分块对角矩阵；行列式为各块乘积。论证只使用复标量与矩阵相容，不要求 $A,B,C$ 相互交换。
+\algebrascore{\scorepart{1}{\criterion{3}{构造复根对应的不变子空间}\criterion{2}{计算限制矩阵}}\scorepart{2}{\criterion{3}{用范德蒙德无关性证明直和}\criterion{2}{乘各块行列式且无需块交换}}}
+}
+\Q{10}{可逆复矩阵的多项式平方根构造}{设 $A$ 为可逆复方阵。证明存在复多项式 $g$ 使 $g(A)^2=A$，要求利用最小多项式和多项式同余构造，不直接对矩阵取标准形平方根。}{
+\step{5} 将最小多项式分解为 $m(t)=\prod_{j=1}^l(t-\lambda_j)^{r_j}$，因 $A$ 可逆，各 $\lambda_j\ne0$（否则由 $A m_0(A)=0$ 得低次零化多项式）。选择 $\rho_j^2=\lambda_j$，令 $u=t-\lambda_j$。递归构造 $h_j(u)=\rho_j+c_1u+\cdots+c_{r_j-1}u^{r_j-1}$：要求 $h_j(u)^2\equiv\lambda_j+u\pmod{u^{r_j}}$。比较 $u^k$ 系数，$2\rho_j c_k+\sum_{i=1}^{k-1}c_ic_{k-i}$ 应等于 $k=1$ 时的1或其余时的0，因 $2\rho_j\ne0$，可逐次唯一求出。
+\step{5} 不同 $(t-\lambda_j)^{r_j}$ 两两互素。令 $M_j=m/(t-\lambda_j)^{r_j}$，由裴蜀等式选 $b_j$ 使 $b_jM_j\equiv1$ 模第 $j$ 个因子。置 $g=\sum_j h_j(t-\lambda_j)b_jM_j$，则模任一因子恰为对应的 $h_j$。因而每个因子都整除 $g(t)^2-t$，互素性给出 $m\mid g^2-t$。将 $t$ 换为 $A$，由 $m(A)=0$ 得 $g(A)^2-A=0$，构造完成。
+\algebrascore{\scorepart{1}{\criterion{2}{分解最小多项式并排除零根}\criterion{3}{递推构造局部多项式平方根}}\scorepart{2}{\criterion{3}{用裴蜀等式拼合局部同余}\criterion{2}{代入矩阵证明平方根关系}}}
+}
+\Q{10}{循环向量下的秩一扰动特征多项式配置}{设 $A\in M_n(F)$，存在向量 $u$ 使 $u,Au,\ldots,A^{n-1}u$ 构成一组基。证明对任意首一 $n$ 次多项式 $q(t)$，存在唯一行向量 $v^{\mathrm T}$，使 $A+uv^{\mathrm T}$ 的特征多项式为 $q(t)$。}{
+\step{5} 记 $p(t)=\det(tI-A)$。按列多线性展开行列式，选择两个以上扰动列的项均为零（都与 $u$ 成比例），故
+\[\det(tI-A-uv^{\mathrm T})=p(t)-v^{\mathrm T}\operatorname{adj}(tI-A)u.\]
+记 $w(t)=\operatorname{adj}(tI-A)u=\sum_{j=0}^{n-1}t^{n-1-j}w_j$。由 $(tI-A)w(t)=p(t)u$，比较最高次得 $w_0=u$；若 $p(t)=t^n+p_1t^{n-1}+\cdots+p_n$，继续比较得 $w_j=Aw_{j-1}+p_j u$（$1\le j<n$）。
+\step{5} 递推表明 $w_j=A^ju+p_1 A^{j-1}u+\cdots+p_j u$，故与循环基的过渡矩阵为对角元全为1的三角阵。于是 $w_0,\ldots,w_{n-1}$ 也是基。因 $p,q$ 首一且同次，$p-q$ 次数小于 $n$；要求 $v^{\mathrm T}w(t)=p(t)-q(t)$ 等价于指定线性泛函在这一组基上的全部取值。这样的线性泛函存在且唯一，在原坐标下即唯一行向量 $v^{\mathrm T}$。代回行列式恒等式即得指定的特征多项式。
+\algebrascore{\scorepart{1}{\criterion{3}{按列展开得到秩一扰动公式}\criterion{2}{比较系数建立向量递推}}\scorepart{2}{\criterion{3}{证明递推系数向量为基}\criterion{2}{由指定线性泛函证明存在唯一性}}}
+}
+\Q{10}{每个不变子空间均有不变补空间的充要条件}{设 $T$ 为有限维复线性空间上的线性变换。证明 $T$ 可对角化，当且仅当它的每个不变子空间都存在一个同样不变的直和补空间。}{
+\step{5} 若 $T$ 可对角化，记不同特征值为 $\lambda_1,\ldots,\lambda_s$，特征子空间为 $E_i$。定义投影多项式 $P_i(T)=\prod_{j\ne i}(T-\lambda_jI)/(\lambda_i-\lambda_j)$。它在 $E_i$ 为恒等，在其他特征空间为零。若 $U$ 不变，则对 $u\in U$，各分量 $P_i(T)u$ 都在 $U$，故 $U=\bigoplus_i(U\cap E_i)$。在每个 $E_i$ 内选 $U\cap E_i$ 的补空间 $W_i$，由于 $T$ 在 $E_i$ 上为标量乘法，$W_i$ 不变；合并即得不变补空间。
+\step{5} 若 $T$ 不可对角化，存在长度至少2的若尔当链，取其中两个向量 $u\ne0,v$ 满足 $(T-\lambda I)u=0,(T-\lambda I)v=u$。直线 $U=\mathbb Cu$ 不变。若有不变补空间 $W$，写 $v=cu+w$，$w\in W$。则 $(T-\lambda I)w=u$，左侧属于 $W$，右侧属于 $U$ 且非零，与 $U\cap W=0$ 矛盾。因此该直线没有不变补空间，逆向得证。
+\algebrascore{\scorepart{1}{\criterion{3}{用谱投影分解任意不变子空间}\criterion{2}{逐特征空间选择不变补空间}}\scorepart{2}{\criterion{3}{构造非对角化的二元若尔当链}\criterion{2}{假定补空间推出矛盾}}}
+}
+\Q{10}{非退化不定二次型零锥上的比例刚性}{设 $q$ 为有限维实线性空间 $V$ 上的非退化不定二次型，其正、负惯性指数均大于零；$h$ 为同一空间上的任意实二次型。证明若对所有 $x\in V$ 均有 $q(x)=0\Rightarrow h(x)=0$，则存在实数 $c$ 使 $h=cq$。并说明若 $h$ 也非退化，则何时可由二者的惯性指数确定 $c$ 的符号。}{
+\step{5} 由惯性定理，选基 $e_1,\ldots,e_p,f_1,\ldots,f_r$ 使 $q(\sum x_ie_i+\sum y_jf_j)=\sum x_i^2-\sum y_j^2$，$p,r\ge1$。记 $b_h$ 为 $h$ 的对称双线性型，即 $h(v+w)=h(v)+2b_h(v,w)+h(w)$。对任意 $i,j$，$q(e_i\pm f_j)=0$，所以
+\[
+ h(e_i)\pm2b_h(e_i,f_j)+h(f_j)=0.
+\]
+两式相减及相加分别给 $b_h(e_i,f_j)=0$、$h(e_i)=-h(f_j)$。因两组基均非空，可取 $c=h(e_1)$，得到全部 $h(e_i)=c$、$h(f_j)=-c$，以及所有正负混合项为零。
+\step{5} 若 $i\ne k$，则 $q((e_i+e_k)/\sqrt2+f_1)=0$。展开 $h$，利用已经得到的混合项和对角项，有 $0=(c+c)/2+b_h(e_i,e_k)-c$，故 $b_h(e_i,e_k)=0$。同理对 $e_1+(f_j+f_l)/\sqrt2$，$j\ne l$，得 $b_h(f_j,f_l)=0$。若某组仅一维，则无该组的非对角项，结论照样成立。因此 $h$ 在此基下的矩阵为 $\operatorname{diag}(cI_p,-cI_r)$，即 $h=cq$。若 $h$ 非退化，则 $c\ne0$；$c>0$ 时其正、负惯性指数为 $(p,r)$，$c<0$ 时为 $(r,p)$。当 $p\ne r$，两种情形可由有序惯性指数区分；当 $p=r$ 则不能仅据惯性指数判断符号。反之任意 $h=cq$ 均满足零锥条件。
+\algebrascore{\scorepart{1}{\criterion{2}{化为正负惯性标准形}\criterion{2}{用正负基向量和差的零锥条件消去混合项}\criterion{1}{确定对角元比例}}\scorepart{2}{\criterion{3}{构造同号基向量组合并消去各组非对角项}\criterion{2}{得比例刚性与惯性指数符号分类}}}
+}
+\Q{15}{对称矩阵主子矩阵的特征值交错}{
+设 $A$ 为 $n$ 阶实对称矩阵（$n\ge2$），$B$ 为删去 $A$ 的最后一行及最后一列得到的主子矩阵。将特征值（计重数）分别记为
+\[
+ \lambda_1\ge\cdots\ge\lambda_n,\qquad
+ \mu_1\ge\cdots\ge\mu_{n-1}.
+\]
+证明 $\lambda_i\ge\mu_i\ge\lambda_{i+1}$（$1\le i\le n-1$）。要求仅用实对称矩阵的谱定理及子空间维数公式证明，并举例说明两个不等号可以同时严格。
+}{
+\step{7} 由谱定理，选取 $A$ 的正交单位特征向量 $u_1,\ldots,u_n$，选取 $B$ 的正交单位特征向量 $v_1,\ldots,v_{n-1}$，均按题中顺序排列。把 $\mathbb R^{n-1}$ 嵌入 $\mathbb R^n$ 的超平面 $H=\{x_n=0\}$，记嵌入后的 $v_j$ 为 $\widetilde v_j$。对 $x=(y,0)\in H$，有
+\[
+ x^{\mathrm T}Ax=y^{\mathrm T}By,\qquad
+ \|x\|^2=\|y\|^2.
+\]
+固定 $i$，令 $U=\operatorname{span}(\widetilde v_1,\ldots,\widetilde v_i)$，$W=\operatorname{span}(u_i,\ldots,u_n)$。二者维数之和为 $i+(n-i+1)=n+1$，故交集含非零向量 $x$。分别在两组正交基下展开并使用上述二次型恒等式，得到
+\[
+ \mu_i\|x\|^2\le x^{\mathrm T}Ax\le\lambda_i\|x\|^2.
+\]
+因 $x\ne0$，除以平方范数便得 $\mu_i\le\lambda_i$。
+\step{8} 令 $U'=\operatorname{span}(\widetilde v_i,\ldots,\widetilde v_{n-1})$，$W'=\operatorname{span}(u_1,\ldots,u_{i+1})$。此时维数之和为 $(n-i)+(i+1)=n+1$。再选非零向量 $z\in U'\cap W'$，在 $U'$ 中的展开只使用不大于 $\mu_i$ 的特征值，在 $W'$ 中的展开只使用不小于 $\lambda_{i+1}$ 的特征值。因此
+\[
+ \lambda_{i+1}\|z\|^2\le z^{\mathrm T}Az\le\mu_i\|z\|^2.
+\]
+除以平方范数得 $\lambda_{i+1}\le\mu_i$。两个不等式合并即为交错关系；重根不影响维数及二次型估计。例取
+\[
+ A=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad B=(0).
+\]
+则 $\lambda_1=1,\lambda_2=-1,\mu_1=0$，故 $1>0>-1$，两个不等号确可同时严格。
+\algebrascore{\scorepart{1}{\criterion{3}{建立主子矩阵二次型的嵌入关系}\criterion{4}{由子空间交构造第一侧交错不等式}}\scorepart{2}{\criterion{4}{选择相反谱序的子空间并证有非零交}\criterion{4}{比较瑞利商得到另一侧界}}}
+}
+\Q{15}{循环变换的对偶循环基与转置相似}{设 $A$ 为数域 $F$ 上的 $n$ 阶矩阵，存在向量 $u$ 使 $u,Au,\ldots,A^{n-1}u$ 为一组基。证明 $A^{\mathrm T}$ 也有循环向量，并构造之；进而不用若尔当标准形证明 $A$ 与 $A^{\mathrm T}$ 相似。}{
+\step{7} 令 $C=(u,Au,\ldots,A^{n-1}u)$ 可逆。取列向量 $v=C^{-\mathrm T}e_n$，则 $v^{\mathrm T}A^ku=0$（$0\le k<n-1$），而 $v^{\mathrm T}A^{n-1}u=1$。考察 $D=(v,A^{\mathrm T}v,\ldots,(A^{\mathrm T})^{n-1}v)$。矩阵 $D^{\mathrm T}C$ 的第 $i+1,j+1$ 元（$0\le i,j<n$）为 $v^{\mathrm T}A^{i+j}u$，在 $i+j<n-1$ 时为零，在 $i+j=n-1$ 时为 $1$。将其列次序反转，得到对角元为 $1$ 的下三角阵，故 $D^{\mathrm T}C$ 可逆；$C$ 可逆遂推出 $D$ 可逆，$v$ 正是转置矩阵的循环向量。
+\step{8} 设共同的特征多项式为 $p(t)=\det(tI-A)=t^n+c_{n-1}t^{n-1}+\cdots+c_0$。因行列式转置不变，$A^{\mathrm T}$ 的特征多项式同为 $p$。由凯莱--哈密顿定理，在循环基 $C$ 下，$A$ 将前 $n-1$ 个基向量映为下一基向量，最后一列由 $A^nu=-\sum_{k=0}^{n-1}c_kA^ku$ 决定。转置矩阵在循环基 $D$ 下有完全相同的表示。因此 $C^{-1}AC=D^{-1}A^{\mathrm T}D$，从而 $A^{\mathrm T}=(DC^{-1})A(DC^{-1})^{-1}$。这个构造只用循环向量与特征多项式，适用于任意数域。
+\algebrascore{\scorepart{1}{\criterion{3}{构造对偶末向量}\criterion{4}{证明两循环矩阵的配对矩阵可逆}}\scorepart{2}{\criterion{4}{用共同特征多项式和递推确定伴随表示}\criterion{4}{构造转置相似关系}}}
+}
+\Q{15}{反交换对合算子的同时标准形与公共交换代数}{设 $V$ 为非零实有限维线性空间，线性变换 $S,T$ 满足
+\[S^2=T^2=I,\qquad ST=-TS.\]
+证明 $\dim V=2m$，并构造一组共同的基，使得 $S,T$ 的矩阵分别为
+\[\begin{pmatrix}I_m&0\\0&-I_m\end{pmatrix},\qquad\begin{pmatrix}0&I_m\\I_m&0\end{pmatrix}.\]
+进一步求所有同时与 $S,T$ 交换的线性变换构成的空间的维数，并刻画其中的可逆变换。}{\step{4} 令 $V_+=\ker(S-I)$，$V_-=\ker(S+I)$。对任意 $v\in V$，有
+\[v=\frac{v+Sv}{2}+\frac{v-Sv}{2},\]
+第一项属于 $V_+$，第二项属于 $V_-$。若 $v$ 同时属于二者，则 $v=-v$，故 $v=0$。因此 $V=V_+\oplus V_-$。
+\step{5} 对 $u\in V_+$，$S(Tu)=-T(Su)=-Tu$，故 $Tu\in V_-$；同理 $T(V_-)\subseteq V_+$。因 $T^2=I$，两个限制映射互逆。因此两个子空间等维，记为 $m$，则 $\dim V=2m$。取 $V_+$ 的基 $u_1,\ldots,u_m$，$Tu_1,\ldots,Tu_m$ 是 $V_-$ 的基。按该次序合并两组基，$S$ 在第一组上为恒等，在第二组上为负恒等；$T$ 交换两组对应向量，得到题中两矩阵。
+\step{4} 在这组基下，将任意线性变换 $X$ 写为 $\begin{pmatrix}A&B\\C&D\end{pmatrix}$，各块均为 $m$ 阶。比较 $XS$ 与 $SX$，得到 $-B=B$、$C=-C$，故 $B=C=0$。此时
+\[XT=\begin{pmatrix}0&A\\D&0\end{pmatrix},\qquad TX=\begin{pmatrix}0&D\\A&0\end{pmatrix}.\]
+二者相等当且仅当 $A=D$。反之 $X=\operatorname{diag}(A,A)$ 确实与两个给定矩阵交换。故公共交换空间与全体 $m$ 阶实矩阵空间线性同构，维数为 $m^2$。
+\step{2} 对这样的 $X$，有 $\det X=(\det A)^2$，因此 $X$ 可逆当且仅当 $A$ 可逆；此时 $X^{-1}=\operatorname{diag}(A^{-1},A^{-1})$ 仍属于公共交换空间。这给出了所有解，而非仅构造某个特例。
+\algebrascore{\scorepart{1}{\criterion{2}{构造两个对合谱分量}\criterion{2}{证明直和}}\scorepart{2}{\criterion{3}{用反交换性得到互逆限制与等维性}\criterion{2}{构造两算子的共同标准基}}\scorepart{3}{\criterion{2}{与首算子交换推出非对角块为零}\criterion{2}{与次算子交换推出两对角块相同}}\scorepart{4}{\criterion{2}{给可逆性判据及逆的形式}}}
+}
+\Q{15}{两个正交投影的交换性与联合空间分解}{
+设 $P,Q$ 是实有限维欧氏空间的正交投影。证明 $PQ$ 是正交投影当且仅当 $PQ=QP$；若 $PQ=QP$，证明空间可以正交分解为
+\[
+ (\operatorname{Im}P\cap\operatorname{Im}Q)\oplus
+ (\operatorname{Im}P\cap\ker Q)\oplus
+ (\ker P\cap\operatorname{Im}Q)\oplus
+ (\ker P\cap\ker Q),
+\]
+并据此证明 $r(P+Q)=r(P)+r(Q)-r(PQ)$。
+}{
+\step{7} 正交投影满足 $P^{\mathrm T}=P,P^2=P$，$Q$ 同理。若 $PQ$ 是正交投影，它必自伴，故 $PQ=(PQ)^{\mathrm T}=QP$。反之若 $PQ=QP$，则 $(PQ)^2=P^2Q^2=PQ$，且 $(PQ)^{\mathrm T}=QP=PQ$。自伴幂等算子的像与核正交：若 $u=PQv$、$PQw=0$，则 $\langle u,w\rangle=\langle v,PQw\rangle=0$；结合幂等算子的像核直和，$PQ$ 即为正交投影。
+\step{8} 交换条件使 $P,I-P,Q,I-Q$ 两两交换。任意向量 $v$ 可写为
+\[
+ v=PQv+P(I-Q)v+(I-P)Qv+(I-P)(I-Q)v.
+\]
+四项依次属于题中四个空间；任意两个不同空间至少在 $P$ 或 $Q$ 的像、核上相反，故两两正交。由分解式，四空间之和为全空间，因正交性为直和。记其维数依次为 $a,b,c,d$。在四个空间上，$P+Q$ 分别是 $2I,I,I,0$，故秩为 $a+b+c$；$P,Q,PQ$ 的秩分别为 $a+b,a+c,a$，代入即得恒等式。该论证不要求两个投影的像具有相同维数。
+\algebrascore{\scorepart{1}{\criterion{3}{由乘积自伴推出交换必要性}\criterion{4}{证明交换时乘积为正交投影}}\scorepart{2}{\criterion{4}{构造四空间正交直和}\criterion{4}{在各空间上计算算子作用并得秩关系}}}
+}
+\Q{15}{对称矩阵空间上的合同诱导变换及其特征多项式}{设 $A$ 为 $n$ 阶复矩阵，特征值（计代数重数）为 $\lambda_1,\ldots,\lambda_n$。在复对称矩阵空间 $S_n=\{X\in M_n(\mathbb C):X^{\mathrm T}=X\}$ 上定义 $L_A(X)=AXA^{\mathrm T}$。证明
+\[
+ \det(tI-L_A)=\prod_{1\le i\le j\le n}(t-\lambda_i\lambda_j),
+\]
+并由此求 $\det L_A$ 与 $\operatorname{tr}L_A$。}{
+\step{8} 因 $(AXA^{\mathrm T})^{\mathrm T}=AX^{\mathrm T}A^{\mathrm T}$，$L_A$ 确实为 $S_n$ 上的线性变换。复数域上可将 $A$ 相似化为上三角阵 $B=P^{-1}AP$，其对角元为 $\lambda_1,\ldots,\lambda_n$。这是因为复矩阵有特征向量，以其为首向量扩充基后，对余下的对角块归纳三角化即可。定义 $\Phi(X)=PXP^{\mathrm T}$，它在 $S_n$ 上可逆，逆为 $Y\mapsto P^{-1}Y(P^{-1})^{\mathrm T}$。直接计算得 $L_A\Phi=\Phi L_B$，故两诱导变换相似。只须研究 $B$ 的情形。
+
+设 $e_i$ 为标准基向量，取对称矩阵空间的一组基
+\[
+ F_{ii}=e_i e_i^{\mathrm T},\qquad
+ F_{ij}=e_i e_j^{\mathrm T}+e_j e_i^{\mathrm T}\quad(i<j).
+\]
+按指标对 $(i,j)$ 的第二指标 $j$ 由小到大排列，再按第一指标 $i$ 由小到大排列。上三角性意味着 $Be_i\in\operatorname{span}(e_1,\ldots,e_i)$。于是展开 $BF_{ij}B^{\mathrm T}$ 时，排序后的每个指标对均不晚于 $(i,j)$；其对应 $F_{ij}$ 的系数为 $\lambda_i\lambda_j$（$i=j$ 时为 $\lambda_i^2$）。对 $i<j$，例如欲产生指标 $j$，它只能来自 $Be_j$ 中的 $e_j$ 分量；另一指标 $i$ 必来自 $Be_i$，故没有额外系数。由此 $L_B$ 的表示矩阵为上三角阵，对角元正为所有 $\lambda_i\lambda_j$（$i\le j$），得到题设特征多项式。
+\step{7} 将所有对角元相乘。固定一个 $\lambda_i$，配对中它在 $i=j$ 的项出现两次，在其余 $n-1$ 个不同指标的配对中各出现一次，故总指数为 $n+1$。因此
+\[
+ \det L_A=(\det A)^{n+1}.
+\]
+此计数不需要 $A$ 可逆。迹等于全部对角元的和，因
+\[
+ \sum_{i\le j}\lambda_i\lambda_j
+ =\frac{1}{2}\left[\left(\sum_i\lambda_i\right)^2+\sum_i\lambda_i^2\right],
+\]
+而 $\operatorname{tr}A=\sum_i\lambda_i$、$\operatorname{tr}(A^2)=\sum_i\lambda_i^2$（在上三角形下直接可见），故
+\[
+ \operatorname{tr}L_A=\frac{(\operatorname{tr}A)^2+\operatorname{tr}(A^2)}2.
+\]
+本题使用普通转置而非共轭转置，因此诱导空间是复对称矩阵空间，特征值积中也不出现复共轭。
+\algebrascore{\scorepart{1}{\criterion{3}{证明诱导变换良定义及相似三角化传递}\criterion{5}{在对称矩阵基下得到全部谱对角元}}\scorepart{2}{\criterion{3}{计算行列式的指数}\criterion{4}{由谱对求迹及特征多项式相关结论}}}
+}
+\Q{15}{非退化反对称双线性型的标准基构造}{设 $V$ 为有限维实向量空间，$\beta$ 是非退化反对称双线性型。证明 $\dim V$ 必为偶数，且存在一组基使矩阵为若干个 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 的直和。}{
+\step{7} 若 $V=0$ 结论显然。否则取非零 $u$，非退化性保证存在 $v$ 使 $\beta(u,v)\ne0$，缩放 $v$ 使 $\beta(u,v)=1$。反对称性给 $\beta(v,u)=-1,\beta(u,u)=\beta(v,v)=0$。令 $E=\operatorname{span}(u,v)$，其限制矩阵即目标二阶块。定义 $W=\{z:\beta(u,z)=\beta(v,z)=0\}$。对任意 $z$，写 $z=-\beta(v,z)u+\beta(u,z)v+w$，直接代入验证 $w\in W$，且 $E\cap W=0$，故 $V=E\oplus W$。
+\step{8} 若 $w\in W$ 且 $\beta(w,z)=0$ 对所有 $z\in W$ 成立，则 $w$ 与 $E$ 也正交（由反对称性），于是与 $V=E+W$ 中所有向量正交，由非退化性 $w=0$。故在 $W$ 上的限制仍非退化、反对称，维数减少2。不断重复构造，最终只能到达零空间（非零一维反对称型必退化）。因此总维数为偶数，合并各二元组，跨组双线性值为零，矩阵恰为所述分块直和。
+\algebrascore{\scorepart{1}{\criterion{3}{利用非退化性构造标准二元组}\criterion{4}{证明与其正交补的直和分解}}\scorepart{2}{\criterion{4}{证明限制型非退化并递归构造}\criterion{4}{推出偶维性及标准分块矩阵}}}
+}

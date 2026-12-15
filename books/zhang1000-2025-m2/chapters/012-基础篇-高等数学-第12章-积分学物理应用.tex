@@ -1,0 +1,165 @@
+% >>> SOURCE chapters/高等数学/12-积分物理应用.tex
+\section{第12章\quad 一元函数积分学的应用（三）：物理应用}
+\noindent\textbf{原书来源：}《2025张宇1000题 数二 习题分册》，PDF物理第32页（印刷第21页）。
+原第5题示意图用TikZ原生重绘，非截图嵌入。
+
+\problem{第12章·1}{32}
+设沿 $y$ 轴上的区间 $[0,1]$ 放置一长度为1且线密度为 $\rho$
+的均匀细杆，在 $x$ 轴上 $x=1$ 处有一单位质点，
+则该细杆对此质点的引力（$G$ 为引力常量）沿 $x$ 轴正向的分力为多少？
+\end{tcolorbox}
+\begin{solution}
+长度元 \(\mathrm dy\) 位于 \((0,y)\)，质量为 \(\rho\,\mathrm dy\)。
+它对质点 \((1,0)\) 的引力指向该长度元，方向向量为 \((-1,y)\)，
+距离是 \(\sqrt{1+y^2}\)，故沿 \(x\) 轴正向的有向分量为
+\[
+\mathrm dF_x=-\frac{G\rho}{(1+y^2)^{3/2}}\,\mathrm dy.
+\]
+积分得到
+\[
+F_x=-G\rho\int_0^1\frac{\mathrm dy}{(1+y^2)^{3/2}}
+=-G\rho\left[\frac{y}{\sqrt{1+y^2}}\right]_0^1
+=\boxed{-\frac{G\rho}{\sqrt2}}.
+\]
+负号表示该分力沿 \(x\) 轴负向，分力大小为 \(G\rho/\sqrt2\)。
+\end{solution}
+
+\problem{第12章·2（1）}{32}
+有一内表面为旋转抛物面的水缸，其深为 $a$ 米、缸口直径为 $2a$ 米，
+缸内盛满水，水的密度为 $\rho$ 千克/立方米。
+若以每秒 $Q$ 立方米的速率将水全部抽出，求所需时间。
+\end{tcolorbox}
+\begin{solution}
+以缸底为 $z=0$，抛物面母线满足 $r^2=az$（因 $r(a)=a$）。
+水平截面积为 $A(z)=\pi az$，故缸容积
+$V=\int_0^a\pi az\,\mathrm dz=\pi a^3/2$。
+流量恒为 $Q$，时间为 $\boxed{T=\pi a^3/(2Q)}$。
+\end{solution}
+
+\problem{第12章·2（2）}{32}
+接上题，求将缸中全部水抽至缸口所需的功（重力加速度记为 $g$）。
+\end{tcolorbox}
+\begin{solution}
+高度 $z$ 处水层体积为 $\pi az\,\mathrm dz$，
+重量为 $\rho g\pi az\,\mathrm dz$，
+提升到缸口需升高 $a-z$。因此
+\[
+W=\rho g\pi a\int_0^a z(a-z)\,\mathrm dz
+=\rho g\pi a\left(\frac{a^3}2-\frac{a^3}3\right)
+=\boxed{\frac{\pi\rho ga^4}{6}}.
+\]
+\end{solution}
+
+\problem{第12章·3（1）}{32}
+在一个高为1米的圆柱形容器内储存液体，将容器横放，
+底面圆方程为 $x^2+y^2=1$（单位：米）。
+容器盛满液体后，以每分钟 $0.2$ 立方米的速率从顶部抽水。
+当液面位于 $y=0$ 时，求液面下降的速率。
+\end{tcolorbox}
+\begin{solution}
+圆柱轴向长度为1米，液面高度为 $h$ 时，
+液体体积的导数
+$\frac{\mathrm dV}{\mathrm dh}=2\sqrt{1-h^2}\cdot1$。
+抽水使 $\mathrm dV/\mathrm dt=-0.2$，
+故 $\mathrm dh/\mathrm dt=-0.2/[2\sqrt{1-h^2}]$。
+在 $h=0$ 时为 $\boxed{-0.1\ \mathrm{m/min}}$
+（下降速率的大小为 $0.1\ \mathrm{m/min}$）。
+\end{solution}
+
+\problem{第12章·3（2）}{32}
+接上题，若1立方米液体所受重力为1牛顿，
+求将容器中液体全部抽至容器顶部所需的功。
+\end{tcolorbox}
+\begin{solution}
+高度 $y\in[-1,1]$ 的薄层体积为
+$2\sqrt{1-y^2}\,\mathrm dy$ 立方米，
+须提升 $1-y$ 米。于是
+\[
+W=2\int_{-1}^1(1-y)\sqrt{1-y^2}\,\mathrm dy
+=2\int_{-1}^1\sqrt{1-y^2}\,\mathrm dy
+=\boxed{\pi\ \mathrm J},
+\]
+其中奇函数部分积分为零，剩余积分为半径1半圆的面积。
+\end{solution}
+
+\problem{第12章·4（1）}{32}
+设有一内表面为旋转抛物面的容器，深为 $a$ 米、容器口直径为 $2a$ 米。
+求容器容积及内表面面积。
+\end{tcolorbox}
+\begin{solution}
+设缸底为 \(z=0\)，高度 \(z\) 处的横截面半径为 \(r\)。
+旋转抛物面给出 \(z=c r^2\)，由缸口 \(r=a,\ z=a\) 得 \(c=1/a\)。
+于是容积
+\[
+V=\int_0^a\pi r(z)^2\,\mathrm dz
+=\pi a\int_0^a z\,\mathrm dz=\boxed{\pi a^3/2}.
+\]
+内表面是母线 \(z=r^2/a\) 从 \(r=0\) 到 \(r=a\) 绕轴形成的曲面，
+故
+\[
+S=2\pi\int_0^a r\sqrt{1+4r^2/a^2}\,\mathrm dr
+=\frac{\pi a^2}{4}\int_1^5\sqrt u\,\mathrm du
+=\boxed{\frac{\pi a^2}{6}(5\sqrt5-1)},
+\]
+其中 \(u=1+4r^2/a^2\)。
+\end{solution}
+
+\problem{第12章·4（2）}{32}
+接上题，若以每秒 $Q$ 立方米的速率往容器内注水，
+求水深为 $a/2$ 米时水面上升的速率。
+\end{tcolorbox}
+\begin{solution}
+水深为 $h$ 时 $V(h)=\pi ah^2/2$，
+故 $Q=\mathrm dV/\mathrm dt=\pi ah\,\mathrm dh/\mathrm dt$。
+在 $h=a/2$ 时
+$\boxed{\mathrm dh/\mathrm dt=2Q/(\pi a^2)}$。
+\end{solution}
+
+\problem{第12章·5（原图TikZ重绘）}{32}
+以 $yOz$ 面上的曲线段 $y=f(z)$（$z\ge0$）绕 $z$ 轴旋转一周，
+所得旋转曲面与 $xOy$ 面围成一个无上盖容器（原书示意图重绘如下）。
+以每秒 $3\,\mathrm{cm}^3$ 的速率注水，水面面积以每秒
+$\pi\,\mathrm{cm}^2$ 的速率增加，已知容器底面积为
+$16\pi\,\mathrm{cm}^2$，求曲线 $y=f(z)$ 的方程。
+\begin{center}
+\begin{tikzpicture}[scale=.8,>=stealth]
+\draw[->] (0,0)--(0,4.2) node[above]{$z$};
+\draw[->] (0,0)--(2.9,-.65) node[right]{$y$};
+\draw[->] (0,0)--(-2.5,-1.0) node[below]{$x$};
+\draw[dashed] (-1.0,0) arc[start angle=180,end angle=0,x radius=1,y radius=.27];
+\draw (-1.0,0) arc[start angle=180,end angle=360,x radius=1,y radius=.27];
+\draw[thick] (-1,0).. controls (-1.2,1.3) and (-1.8,2.7)..(-2.1,3.3);
+\draw[thick] (1,0).. controls (1.2,1.3) and (1.8,2.7)..(2.1,3.3);
+\draw (0,3.3) ellipse[x radius=2.1,y radius=.48];
+\draw[dashed] (-1.48,1.75) arc[start angle=180,end angle=0,x radius=1.48,y radius=.34];
+\draw (-1.48,1.75) arc[start angle=180,end angle=360,x radius=1.48,y radius=.34];
+\node[right] at (1.9,2.4) {$y=f(z)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+按原图取 $y=f(z)$ 为旋转半径所在的非负分支。令水深为 $z$，
+水平截面积为 $A(z)=\pi[f(z)]^2$，容积为
+$V(z)=\int_0^z A(u)\,\mathrm du$。以从容器底开始注水为时间零点，
+当水面到达深度 $z$ 时，恒定进水量给出 $t=V(z)/3$，
+恒定面积增长率给出 $A(z)=16\pi+\pi t$。因此
+\[
+A(z)=16\pi+\frac{\pi}{3}\int_0^z A(u)\,\mathrm du .
+\]
+右端可微，故 $A'=(\pi/3)A$，由底部初值解得
+$A(z)=16\pi e^{\pi z/3}$。反求半径得到
+\[
+\boxed{f(z)=4e^{\pi z/6}}
+\]
+（$z$、$f(z)$ 以厘米计，在容器从缸底到开口的高度范围内有效）。
+代回可得 $\mathrm dV/\mathrm dt=3$ 时 $\mathrm dA/\mathrm dt=\pi$。
+
+由上式积分还得到 \(V(z)=48(e^{\pi z/3}-1)\)，因而在水面尚未达到开口时，
+\[
+z(t)=\frac3\pi\ln(1+t/16),\qquad A(z(t))=16\pi+\pi t.
+\]
+其中 \(t\) 以秒计；这也明确核对了空缸初值和两个恒定速率。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/12-积分物理应用.tex

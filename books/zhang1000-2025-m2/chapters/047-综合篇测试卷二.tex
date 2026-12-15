@@ -1,0 +1,833 @@
+% 综合篇原书整套试卷：选择、填空、解答回到同一份TeX，题号页码优先。
+\section{综合篇测试卷二}
+
+\subsection{原书 PDF 物理第113页}
+% 原分卷标题：综合篇测试卷二：选择1—10
+% 原PDF物理113、114页，原题与选择题完整选项原生TeX，解析、数学终审、XeLaTeX编译后置。
+\problem{综合篇测试卷二1}{113}
+设函数 $f(x)$ 与 $g(x)$ 在 $(-\infty,+\infty)$ 上均有一个间断点，
+则 $f[g(x)]$ 在 $(-\infty,+\infty)$ 上（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 仅有一个间断点
+\item 仅有两个间断点
+\item 间断点个数不超过 $2$
+\item 间断点个数可为无穷多个
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+构造
+\[
+f(t)=\begin{cases}1,&t=0,\\0,&t\ne0,\end{cases}\qquad
+g(x)=\begin{cases}2,&x=0,\\\sin x,&x\ne0.\end{cases}
+\]
+\(f\) 仅在自变量 \(t=0\) 处间断；
+\(g\) 仅在 \(x=0\) 处间断。
+但是 \(f(g(x))=1\) 在 \(x=k\pi\)、
+\(k\in\mathbb Z\setminus\{0\}\) 处成立，
+在其附近其他点为0，因而有无穷多个间断点。
+故“间断点个数可为无穷多个”，选
+\(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二2}{113}
+当 $x\to0$ 时，连续函数
+\[
+f(x)=1+x-\cos\sqrt[3]{x}+o(x),
+\]
+$o(x)$ 表示 $x$ 的高阶无穷小，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f'(0)=1$
+\item $f'(0)=\dfrac13$
+\item $f'(0)$ 不存在
+\item $f'(0)$ 与 $o(x)$ 有关
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+右端在 \(x\to0\) 时趋零，结合连续性得 \(f(0)=0\)。
+题中实立方根满足
+\[
+1-\cos\sqrt[3]{x}
+=\frac12|x|^{2/3}+O(|x|^{4/3}).
+\]
+故
+\[
+\frac{f(x)-f(0)}x
+=1+\frac{|x|^{2/3}}{2x}+o(1)
++O(|x|^{1/3}\operatorname{sgn}x).
+\]
+在 \(x\to0^+\) 时差商趋 \(+\infty\)，
+在 \(x\to0^-\) 时趋 \(-\infty\)，
+因此 \(f'(0)\) 不存在，
+且结论不受 \(o(x)\) 的具体选择影响。
+选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二3}{113}
+设 $f(x),g(x)$ 在 $(-\infty,+\infty)$ 内可导，且
+\[
+\begin{vmatrix}f(x)&g(x)\\f'(x)&g'(x)\end{vmatrix}<0.
+\]
+又 $a<b$、$f(a)=f(b)=0$，
+则 $g(x)$ 在 $[a,b]$ 上（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 恒正\item 恒负\item 至少有一个零点\item 至多有一个零点
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令题给的严格负Wronskian为
+\(W=f g'-f'g<0\)。
+反设 \(g\) 在闭区间 \([a,b]\) 上无零点，
+则由连续性 \(g\) 始终同号，
+比值 \(f/g\) 在 \([a,b]\) 连续、内部可导，并且
+\[
+\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}
+=-\frac W{g^2}>0.
+\]
+所以 \(f/g\) 严格递增；
+但 \(f(a)=f(b)=0\) 却要求两个端点比值均为零，
+矛盾。故 \(g\) 至少有一个零点。
+取 \(f(x)=\sin x,\ g(x)=\cos x,\ [a,b]=[0,2\pi]\)，
+则 \(W=-1\)，而 \(g\) 有两个零点，排除(D)。
+因此选 \(\boxed{\mathrm C}\)。
+
+实际上，\(f\) 的每个零点 \(x_0\) 都满足
+\(-f'(x_0)g(x_0)<0\)，故 \(f'(x_0)\ne0\) 且 \(g(x_0)\ne0\)。
+若 \(a,b\) 是 \(f\) 的相邻零点，则 \(g\) 的零点必在 \((a,b)\) 内，
+且
+\[
+\left(\frac{g}{f}\right)'=\frac{W}{f^2}<0
+\]
+在该开区间成立。因此 \(g/f\) 至多有一个零点，结合存在性可知此时恰有一个。
+题设中的 \(a,b\) 可以跨过 \(f\) 的其他零点，所以一般只能保证至少一个。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二4}{113}
+设某物体运动的路程 $s$ 和加速度 $a$ 与时间 $t$
+的关系分别为 $s=s(t)$、$a=a(t)$。已知该物体从 $t=0$ 到 $t=1$
+时刻运动的路程是 $2$，在 $t=1$ 时刻的速度为 $2$，则
+\[
+\int_0^1t\,a(t)\,\mathrm dt=(\quad).
+\]
+\begin{enumerate}[label=(\Alph*)]
+\item $0$\item $1$\item $2$\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(v\) 为沿运动直线的有向速度，则 \(a=v'\)。
+分部积分给出
+\[
+\int_0^1t\,a(t)\,\mathrm dt
+=v(1)-\int_0^1 v(t)\,\mathrm dt.
+\]
+若以运动方向为正且全程不反向，则路程等于位移，
+\(\int_0^1v(t)\,\mathrm dt=2\)，从而答案为 \(\boxed{0}\)，选(A)。
+
+若严格将“路程”理解为 \(\int_0^1|v(t)|\,\mathrm dt\)，
+并允许速度变号，题给数据不能唯一确定积分。
+例如取 \(k=4+2\sqrt2\)、\(v(t)=2-k(1-t)\)，则 \(v(1)=2\)，且
+\[
+\int_0^1|v(t)|\,\mathrm dt
+=\frac{(k-2)^2+4}{2k}=2,\qquad
+\int_0^1t\,a(t)\,\mathrm dt=\frac{k}{2}=2+\sqrt2.
+\]
+所以(A)依赖于全程不反向或题中“路程”实际指有向位移的解释。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二5}{113}
+设函数
+\[
+f(x,y)=\begin{cases}
+1,&y=x^3,\ x\ne0,\\
+0,&\text{其他}.
+\end{cases}
+\]
+则以下结论中：
+① $\displaystyle\lim_{\substack{x\to0\\y=x^3}}f(x,y)=1$；
+② $\displaystyle\frac{\partial f(0,0)}{\partial x}=0$；
+③ $\displaystyle\frac{\partial f(0,0)}{\partial y}=1$；
+④ $f(x,y)$ 在点 $(0,0)$ 处可微。
+正确结论的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1$\item $2$\item $3$\item $4$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原点的函数值为 \(f(0,0)=0\)。
+沿曲线 \(y=x^3\)、\(x\ne0\) 逼近原点，
+函数值恒为1，故①正确，且 \(f\) 在原点
+不连续，④不可微。
+沿 \(x\) 轴有 \(f(h,0)=0\)（\(h\ne0\)），
+故 \(f_x(0,0)=0\)，②正确。
+沿 \(y\) 轴 \(f(0,k)=0\)，故 \(f_y(0,0)=0\ne1\)，
+③错误。正确结论共 \(\boxed2\) 个，
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二6}{113--114}
+设
+\[
+f(x)=\begin{cases}e^{x^2}+x^2,&x\ne0,\\a,&x=0,\end{cases}
+\]
+其中 $a$ 为常数，令
+\[
+F(x)=\int_{-1}^x f(t)\,\mathrm dt.
+\]
+以下命题：
+
+① 当 $a=1$ 时，$F(x)$ 在 $x=0$ 处可导；
+② 当 $a\ne1$ 时，$F(x)$ 在 $x=0$ 处可导；
+③ 当 $a=1$ 时，$F(x)$ 在 $x=0$ 处不可导；
+④ 当 $a\ne1$ 时，$F(x)$ 在 $x=0$ 处不可导。
+
+所有真命题的序号为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item ①②\item ①④\item ③④\item ②③
+\end{enumerate}
+\emph{原题第④及选项续印于源PDF第114页。}
+\end{tcolorbox}
+
+\begin{solution}
+对所有 \(a\)，被积函数在零点以外满足
+\(f(t)=e^{t^2}+t^2\)，且
+\(\lim_{t\to0}f(t)=1\)。
+改变 \(f(0)\) 一个点的函数值不影响积分
+\(F(x)=\int_{-1}^x f(t)\,\mathrm dt\)。
+对增量求差商，
+\[
+\frac{F(h)-F(0)}h=\frac1h\int_0^h f(t)\,\mathrm dt
+\longrightarrow1.
+\]
+所以无论 \(a=1\) 与否，\(F'(0)=1\) 都存在；
+真命题是①②，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第114页}
+
+\problem{综合篇测试卷二7}{114}
+下列反常积分中，收敛的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_0^1\frac{\sin x}{1-x^2}\,\mathrm dx$
+\item $\displaystyle\int_1^{+\infty}\frac1{x\ln x}\,\mathrm dx$
+\item $\displaystyle\int_{1/2}^{+\infty}\frac{\cos\pi x}{(2x-1)^{3/2}}\,\mathrm dx$
+\item $\displaystyle\int_0^{+\infty}\frac1{x^2+x^3}\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+(A) 在 \(x\to1^-\) 时分子
+\(\sin x\to\sin1>0\)，分母 \(1-x^2\asymp1-x\)，
+积分发散。
+(B) 在 \(x\to1^+\) 时
+\(x\ln x\sim x-1\)，积分发散。
+(D) 在 \(x\to0^+\) 时
+\(x^2+x^3\sim x^2\)，积分发散。
+(C) 在下端 \(x=1/2\) 附近
+\(\cos\pi x=-\pi(x-\tfrac12)+O((x-\tfrac12)^3)\)，
+故积分核为 \(O((x-\tfrac12)^{-1/2})\)，
+可积；在 \(+\infty\) 处绝对值受
+\(C x^{-3/2}\) 控制，同样可积。
+因此唯一收敛项为 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二8}{114}
+设 $A,B$ 均为三阶可逆矩阵，
+$A^*,B^*$ 分别为 $A,B$ 的伴随矩阵，
+则分块矩阵 $\begin{pmatrix}O&A\\B&C\end{pmatrix}$
+的伴随矩阵为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{pmatrix}-B^*CA^*&-|A|B^*\\|B|A^*&O\end{pmatrix}$
+\item $\begin{pmatrix}B^*CA^*&-|A|B^*\\-|B|A^*&O\end{pmatrix}$
+\item $\begin{pmatrix}-A^*CB^*&|A|B^*\\|B|A^*&O\end{pmatrix}$
+\item $\begin{pmatrix}A^*CB^*&|A|B^*\\-|B|A^*&O\end{pmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记 \(M=\begin{pmatrix}O&A\\B&C\end{pmatrix}\)。
+若 \(M\binom{x}{y}=\binom{u}{v}\)，则先由 \(Ay=u\) 得 \(y=A^{-1}u\)，
+再由 \(Bx+Cy=v\) 得 \(x=B^{-1}v-B^{-1}CA^{-1}u\)。
+两步都唯一，故
+\[
+M^{-1}=\begin{pmatrix}-B^{-1}CA^{-1}&B^{-1}\\A^{-1}&O\end{pmatrix}.
+\]
+对 \(M\) 交换两个三列块需要 \(3\cdot3=9\) 次相邻列交换，
+交换后为分块下三角矩阵 \(\begin{pmatrix}A&O\\C&B\end{pmatrix}\)，
+所以 \(\det M=-|A||B|\)。
+将此行列式乘到 \(M^{-1}\) 上，利用 \(A^*=|A|A^{-1}\)、\(B^*=|B|B^{-1}\)，得
+\[
+\boxed{M^*=\begin{pmatrix}B^*CA^*&-|A|B^*\\-|B|A^*&O\end{pmatrix}}.
+\]
+故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二9}{114}
+设 $A,B$ 均为三阶矩阵，
+$\xi,\eta$ 均为三维非零列向量，
+非齐次线性方程组 $Ax=\xi$ 与 $Bx=\eta$ 均有解，
+则它们同解的充分必要条件为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 的行向量组与 $B$ 的行向量组等价
+\item $[A\mid\xi]$ 的行向量组与 $[B\mid\eta]$ 的行向量组等价
+\item $A$ 的列向量组与 $B$ 的列向量组等价
+\item $[A\mid\xi]$ 的列向量组与 $[B\mid\eta]$ 的列向量组等价
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+一致线性方程组的解集仅由其增广矩阵的
+行向量所张成的线性方程集合决定；
+对增广矩阵作可逆初等行变换不改变解集。
+因此增广矩阵行空间相等是两非齐次方程组
+同解的充分条件。
+反之，若二者同解且均有解，取其共同特解
+\(x_0\)；对应齐次解空间相同，
+由正交补关系两系数矩阵的行空间相同，
+又每条增广方程右端都是该行与 \(x_0\) 的内积，
+故增广行空间也相同。
+因此充分必要条件是
+\([A\mid\xi]\) 与 \([B\mid\eta]\)
+的行向量组等价，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二10}{114}
+设二次型
+\[
+f=x_1^2-2x_2^2+3x_3^2-4x_1x_2,\qquad
+g=ay_2^2-6y_1y_3.
+\]
+若存在可逆线性变换将 $f$ 化为 $g$，
+但不存在正交变换将 $f$ 化为 $g$，
+则 $a$ 的取值范围是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a<0$ 且 $a\ne-3$
+\item $a<0$ 且 $a\ne-2$
+\item $a>0$ 且 $a\ne3$
+\item $a>0$ 且 $a\ne2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+二次型 \(f,g\) 的实对称矩阵分别为
+\[
+F=\begin{pmatrix}1&-2&0\\-2&-2&0\\0&0&3\end{pmatrix},\qquad
+G=\begin{pmatrix}0&0&-3\\0&a&0\\-3&0&0\end{pmatrix}.
+\]
+\(F\) 的左上二阶块的特征多项式为
+\(\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)\)，所以 \(F\) 的谱为 \(2,-3,3\)。
+对 \(G\)，第二坐标方向的特征值为 \(a\)，第一、第三坐标平面上的特征值为 \(3,-3\)。
+因此两者同为两正一负且满秩的充要条件是 \(a>0\)。
+由惯性定理，这也就是存在可逆合同变换的条件。
+
+正交合同等同于正交相似，故要求两者有相同的特征值多重集合，必有 \(a=2\)。
+反过来，若 \(a=2\)，实谱定理保证它们都能正交对角化到同一个有序对角矩阵，
+所以两者确有正交合同变换。
+所求范围为 \(\boxed{a>0,\ a\ne2}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+% 原分卷标题：综合篇测试卷二：填空11—16
+% 原PDF物理114页，原题与选择题完整选项原生TeX，解析、数学终审、XeLaTeX编译后置。
+\problem{综合篇测试卷二11}{114}
+曲线 $y=x(x-1)^{1/3}$ 的拐点为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原曲线 $y=x(x-1)^{1/3}$，其中立方根取实值，
+定义域为全体实数，$x=1$ 处函数连续。
+在 $x\ne1$ 的区间上直接求导，
+\[
+y'=\frac{4x-3}{3(x-1)^{2/3}},\qquad
+y''=\frac{2(2x-3)}{9(x-1)^{5/3}}.
+\]
+注意实数$(x-1)^{5/3}$与$x-1$同号，故
+\[
+\begin{array}{c|ccc}
+x&(-\infty,1)&(1,\frac32)&(\frac32,\infty)\\\hline
+y''&+&-&+
+\end{array}.
+\]
+于是曲线的凹凸方向在 $x=1$ 与 $x=\frac32$ 均改变。
+令 $s=\sqrt[3]{x-1}$，则曲线的光滑参数式为
+$(x,y)=(1+s^3,s+s^4)$。在 $s=0$ 的切向量为 $(0,1)$，
+故切线为 $x=1$。结合两侧凹凸性改变，$(1,0)$ 为竖直切线拐点。
+另一方面 $y''(\frac32)=0$，它是普通光滑拐点。
+坐标分别为
+\[
+\boxed{(1,0)},\qquad
+\boxed{\left(\frac32,\frac{3}{2^{4/3}}\right)}.
+\]
+本判定采用“曲线在点两侧凹凸性改变”为拐点定义，
+允许竖直切线。若采用另一个\emph{额外要求有限导数}
+的教材定义，只有第二点符合该较狭义规定，
+但这不是原印已给的限定条件。两种定义差异已明示。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二12}{114}
+设函数 $f(x)=(1-x)^n\cos\pi x$，$n=1,2,\ldots$，
+则 $f^{(n)}(1)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+用Leibniz公式计算
+\(f(x)=(1-x)^n\cos\pi x\) 的第 \(n\) 阶导数。
+在 \(x=1\)，若给多项式因子微分不足 \(n\) 次，
+该项仍含 \((1-x)^k\)、\(k>0\)，所以为零。
+唯一存活的是对 \((1-x)^n\) 微分 \(n\) 次的项：
+\[
+f^{(n)}(1)=(-1)^nn!\cos\pi
+=\boxed{(-1)^{n+1}n!}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷二13}{114}
+曲线
+\[
+y=\frac{\sqrt{x\ln x}}{1+x^2},\qquad x\ge1
+\]
+与 $x$ 轴之间的图形绕 $x$ 轴旋转一周所得旋转体体积为
+$\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+曲线非负，旋转体采用垫片法：
+\[
+V=\pi\int_1^\infty\frac{x\ln x}{(1+x^2)^2}\,\mathrm dx.
+\]
+分部积分，令
+\(u=\ln x\)、
+\(\mathrm dv=x(1+x^2)^{-2}\mathrm dx
+=-\tfrac12\mathrm d[(1+x^2)^{-1}]\)。
+两端边界项均为0，故
+\[
+\begin{aligned}
+V&=\frac\pi2\int_1^\infty\frac{\mathrm dx}{x(1+x^2)}
+=\frac\pi2\left[
+\ln x-\frac12\ln(1+x^2)\right]_1^\infty\\
+&=\boxed{\frac{\pi\ln2}{4}}.
+\end{aligned}
+\]
+积分收敛，旋转体有有限体积。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二14}{114}
+已知有密度均匀、长度为 $1$ 且质量为 $2$
+的细棒 $AB$，记 $G$ 为万有引力常数。
+假设有一质量为 $1$ 的质点在 $BA$ 的延长线上距 $A$ 为 $a$ 处，
+则细棒 $AB$ 对该质点的引力为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+均匀细棒长度1、质量2，故线密度为2。
+设质点在 \(BA\) 延长线超出 \(A\) 一侧，离 \(A\)
+距离 \(a>0\)，沿细棒从 \(A\) 向 \(B\) 取坐标 \(s\in[0,1]\)，
+质量元为 \(2\,\mathrm ds\)，质点距质量元为 \(a+s\)。
+所以引力大小为
+\[
+F=2G\int_0^1\frac{\mathrm ds}{(a+s)^2}
+=2G\left(\frac1a-\frac1{a+1}\right)
+=\boxed{\frac{2G}{a(a+1)}}.
+\]
+方向沿棒指向 \(B\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二15}{114}
+已知函数 $f(x,y)$ 满足
+\[
+\mathrm d[f(x,y)]
+=\frac{(x+2y)\,\mathrm dx+y\,\mathrm dy}{(x+y)^2},
+\qquad f(1,1)=\ln2-\frac12,
+\]
+则 $f(2,2)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原一阶微分恰是势函数
+\[
+\mathrm d\left[\ln(x+y)-\frac{y}{x+y}\right]
+=\frac{(x+2y)\,\mathrm dx+y\,\mathrm dy}{(x+y)^2}
+\]
+（在 \(x+y>0\) 的相应连通域上）。
+因此
+\(f(x,y)=\ln(x+y)-y/(x+y)+C\)。
+由 \(f(1,1)=\ln2-\frac12\)，可知 \(C=0\)。
+所以
+\[
+\boxed{f(2,2)=\ln4-\frac12}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷二16}{114}
+已知
+\[
+A=\begin{pmatrix}1&0&0\\0&1&-1\\2&0&0\end{pmatrix}.
+\]
+若 $(PA)^2=PA$，且 $P$ 可逆，则
+$P$ 可以为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+取可逆矩阵
+\[
+\boxed{
+P=\begin{pmatrix}
+1&0&0\\0&1&0\\-2&0&1
+\end{pmatrix}}
+\qquad(\det P=1).
+\]
+直接相乘给
+\[
+PA=\begin{pmatrix}
+1&0&0\\0&1&-1\\0&0&0
+\end{pmatrix},
+\]
+而其平方仍等于自身，所以
+\((PA)^2=PA\)；本题只需提供一个可行的 \(P\)，
+不要求求出所有可能矩阵。
+
+若要描述全部可行矩阵，令
+\(u=(1,0,2)^{\mathsf T}\)、\(v=(0,1,0)^{\mathsf T}\)，则
+\(\operatorname{im}A=\operatorname{span}(u,v)\)。
+由 \(P\) 可逆，\((PA)^2=PA\) 等价于 \(APA=A\)，
+也就是 \(A(Pu)=u,\ A(Pv)=v\)。
+因 \(A(z_1,z_2,z_3)^{\mathsf T}=z_1u+(z_2-z_3)v\)，这等价于
+\[
+Pu=(1,b,b)^{\mathsf T},\qquad Pv=(0,c+1,c)^{\mathsf T}
+\qquad (b,c\in\mathbb R).
+\]
+这两个像向量线性无关。选 \(Pe_3\) 为它们张成的平面外任一向量，
+就唯一确定一个可逆 \(P\)，因为 \(u,v,e_3\) 构成基。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第115页}
+% 原分卷标题：综合篇测试卷二：解答17—22
+% 原PDF物理115页，原题与选择题完整选项原生TeX，解析、数学终审、XeLaTeX编译后置。
+\problem{综合篇测试卷二17}{115}
+求不定积分
+\[
+\int\frac{x^3}{(x+1)^2(x^2+x+1)}\,\mathrm dx.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+先作部分分式分解：
+\[
+\frac{x^3}{(x+1)^2(x^2+x+1)}
+=\frac2{x+1}-\frac1{(x+1)^2}
+-\frac{x+1}{x^2+x+1}.
+\]
+在任意不含 \(x=-1\) 的实区间积分，
+并将最后一项拆成
+\(x+1=\tfrac12(2x+1)+\tfrac12\)，得到
+\[
+\boxed{
+\begin{aligned}
+\int\frac{x^3}{(x+1)^2(x^2+x+1)}\,\mathrm dx
+={}&2\ln|x+1|+\frac1{x+1}
+-\frac12\ln(x^2+x+1)\\
+&-\frac1{\sqrt3}
+\arctan\frac{2x+1}{\sqrt3}+C.
+\end{aligned}}
+\]
+因 \(x^2+x+1>0\) 恒成立，
+实数域唯一奇点是 \(x=-1\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二18（1）}{115}
+设常数 $a>1$、$b>0$。
+证明：当 $x\to+\infty$ 时，
+\[
+\frac1{a^x}=o\!\left(\frac1{x^b}\right).
+\]
+\end{tcolorbox}
+
+\begin{solution}
+设 \(c=\ln a>0\)。
+所需关系等价于
+\(\lim_{x\to\infty}x^b/a^x=0\)。
+取自然对数：
+\[
+\ln\frac{x^b}{a^x}=b\ln x-cx
+=x\left(b\frac{\ln x}x-c\right)\longrightarrow-\infty
+\]
+（因 \(\ln x/x\to0\)）。
+故
+\[
+\boxed{\frac1{a^x}=o\!\left(\frac1{x^b}\right)}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷二18（2）}{115}
+设常数 $a>1$、$b>0$。
+证明：微分方程
+\[
+y'+a^xy=x^b,\qquad x>0,
+\]
+的任一解 $y(x)$ 满足
+$\displaystyle\lim_{x\to+\infty}y(x)=0$。
+\end{tcolorbox}
+
+\begin{solution}
+设积分因子
+\[
+\mu(x)=\exp\!\left(\int_1^x a^t\,\mathrm dt\right)>0.
+\]
+由于 \(a>1\)，\(\mu(x)\to+\infty\)；
+给定任意 \(y(1)\)，解为
+\[
+y(x)=\frac{\mu(1)y(1)+\int_1^x t^b\mu(t)\,\mathrm dt}
+{\mu(x)}.
+\]
+第一项趋0。
+第二项由洛必达法则（分子、分母均趋正无穷）
+有
+\[
+\lim_{x\to\infty}
+\frac{\int_1^x t^b\mu(t)\,\mathrm dt}{\mu(x)}
+=\lim_{x\to\infty}\frac{x^b\mu(x)}{a^x\mu(x)}
+=\lim_{x\to\infty}\frac{x^b}{a^x}=0
+\]
+（使用第一问）。
+所以每一个实初值解均满足
+\(\boxed{\lim_{x\to\infty}y(x)=0}\)。
+
+还可确定衰减的首项。记 \(c=\ln a\)，
+则 \(\mu(x)=\exp((a^x-a)/c)\)，故 \(\mu(x)x^b a^{-x}\to+\infty\)。
+用这一量作为分母时，初值项趋于 \(0\)，积分项的导数比为
+\[
+\frac{x^b\mu(x)}
+{\bigl(\mu(x)x^b a^{-x}\bigr)'}
+=\frac{1}{1+(b/x-c)a^{-x}}\longrightarrow 1.
+\]
+分母导数最终非零，且分子、分母都趋于正无穷，
+故洛必达法则给出 \(y(x)\sim x^b a^{-x}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二19}{115}
+求函数
+\[
+u=xy+2xz
+\]
+在约束条件 $x^2+y^2+z^2=10$ 下的最值。
+\end{tcolorbox}
+
+\begin{solution}
+由柯西不等式和约束，
+\[
+|u|=|x(y+2z)|
+\le\sqrt5\,|x|\sqrt{y^2+z^2}
+=\sqrt5\,|x|\sqrt{10-x^2}.
+\]
+再由 \(2|x|\sqrt{10-x^2}\le x^2+(10-x^2)=10\)，
+得 \(|u|\le5\sqrt5\)。
+当
+\((x,y,z)=(\sqrt5,1,2)\) 时
+\(u=5\sqrt5\)，
+而 \((-\sqrt5,1,2)\) 时
+\(u=-5\sqrt5\)；两点均满足球面约束。
+因此
+\[
+\boxed{u_{\max}=5\sqrt5,\qquad u_{\min}=-5\sqrt5}.
+\]
+
+两次取等分别要求 \((y,z)\) 与 \((1,2)\) 成比例和
+\(x^2=y^2+z^2=5\)。故 \((y,z)=s(1,2)\)、\(x=t\sqrt5\)，
+其中 \(s,t\in\{-1,1\}\)。当 \(st=1\) 时取最大值，
+当 \(st=-1\) 时取最小值。这给出了全部四个等号点。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二20}{115}
+设曲线
+\[
+L:\quad y=\frac{e^x+e^{-x}}2,\qquad x\ge0.
+\]
+$P$ 为 $L$ 上任意一点，记 $L$ 上从点 $A(0,1)$ 到点 $P$
+的一段弧绕 $x$ 轴旋转一周所得旋转体的侧面积为 $S$。
+当点 $P$ 沿 $x$ 轴正向速度为 $2$ 时，
+$S$ 对时间 $t$ 的变化率为
+\[
+\frac{\pi(e+1)^2}{e}.
+\]
+求此时点 $P$ 的坐标。
+\end{tcolorbox}
+
+\begin{solution}
+原曲线是 \(y=\cosh x\)，且
+\(y'=\sinh x\)，故
+\(\sqrt{1+(y')^2}=\cosh x\)。
+从 \(0\) 至当前横坐标 \(x\) 的绕轴曲面侧面积为
+\[
+S(x)=2\pi\int_0^x\cosh^2u\,\mathrm du.
+\]
+因点的横向速度为 \(\mathrm dx/\mathrm dt=2\)，
+链式法则给
+\[
+\frac{\mathrm dS}{\mathrm dt}
+=\frac{\mathrm dS}{\mathrm dx}\cdot2
+=4\pi\cosh^2x.
+\]
+题给
+\(4\pi\cosh^2x=\pi(e+1)^2/e\)，
+即
+\(\cosh^2x=(e+2+e^{-1})/4=\cosh^2(\tfrac12)\)。
+由于 \(x\ge0\)，\(\cosh x\) 严格递增，
+所以 \(x=1/2\)。
+当前点
+\[
+\boxed{P=\left(\tfrac12,\,
+\frac{e^{1/2}+e^{-1/2}}2\right)}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷二21}{115}
+设
+\[
+D=\{(x,y)\mid x^2+y^2\le2x\},
+\]
+计算
+\[
+\iint_D |x-y|\,\mathrm d\sigma.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+原圆盘 \(x^2+y^2\le2x\)
+极坐标表示为
+\(-\pi/2\le\theta\le\pi/2\)、
+\(0\le r\le2\cos\theta\)。
+被积函数是
+\(|x-y|=r|\cos\theta-\sin\theta|\)；
+连同Jacobian \(r\)，
+\[
+I=\frac83\int_{-\pi/2}^{\pi/2}
+\cos^3\theta\,|\cos\theta-\sin\theta|\,
+\mathrm d\theta.
+\]
+在 \(\theta=\pi/4\) 处分割绝对值。原函数可取
+\[
+\begin{aligned}
+H_\pm(\theta)
+&=\int (\cos^4\theta\pm\cos^3\theta\sin\theta)\,\mathrm d\theta\\
+&=\frac{3\theta}{8}+\frac{\sin2\theta}{4}+\frac{\sin4\theta}{32}
+\mp\frac{\cos^4\theta}{4}.
+\end{aligned}
+\]
+在 \([-\pi/2,\pi/4]\) 代入 \(H_-\)，在 \([\pi/4,\pi/2]\) 代入 \(-H_-\)，得到
+\[
+\begin{aligned}
+I=\frac83\Bigg(&
+\int_{-\pi/2}^{\pi/4}\cos^3\theta
+(\cos\theta-\sin\theta)\,\mathrm d\theta\\
+&+\int_{\pi/4}^{\pi/2}\cos^3\theta
+(\sin\theta-\cos\theta)\,\mathrm d\theta\Bigg)
+=\boxed{\frac\pi2+\frac53}.
+\end{aligned}
+\]
+
+可用另一种坐标复算。令
+\[
+t=\frac{x-1-y}{\sqrt2},\qquad s=\frac{x-1+y}{\sqrt2}.
+\]
+这是平移后的正交变换，积分域变成 \(t^2+s^2\le1\)，
+且 \(x-y=1+\sqrt2\,t\)。
+其有符号积分为 \(\pi\)，负部位于 \(t<-1/\sqrt2\)，
+故加回两倍负部得
+\[
+I=\pi-4\int_{-1}^{-1/\sqrt2}(1+\sqrt2\,t)\sqrt{1-t^2}\,\mathrm dt
+=\frac{\pi}{2}+\frac53.
+\]
+这里两个原函数分别为
+\(\tfrac12(t\sqrt{1-t^2}+\arcsin t)\) 与
+\(-\tfrac13(1-t^2)^{3/2}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二22（1）}{115}
+设矩阵
+\[
+A=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+B=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+证明 $A$ 为正定矩阵。
+\end{tcolorbox}
+
+\begin{solution}
+矩阵 \(A\) 是实对称矩阵，且顺序主子式满足
+\(\Delta_1=1>0\)、\(\Delta_2=\det A=2-1=1>0\)。
+由Sylvester正定性判别法，
+\(\boxed{A\text{ 为正定矩阵}}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷二22（2）}{115}
+设
+$A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$，
+$B=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$。
+求一个可逆矩阵 $P$，
+使得 $P^{\mathrm T}AP$ 与 $P^{\mathrm T}BP$ 均为对角矩阵。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(p=(1,1)^{\mathsf T}\)，因 \(Bp=0\)，以 \(p\) 为第一列即可消去
+\(P^{\mathsf T}BP\) 的非对角元。
+要同时消去 \(P^{\mathsf T}AP\) 的非对角元，第二列 \(q\) 只需满足
+\(p^{\mathsf T}Aq=0\)。计算 \(p^{\mathsf T}A=(2,3)\)，故可取
+\(q=(-3,2)^{\mathsf T}\)。
+于是
+\[
+\boxed{P=(p,q)=\begin{pmatrix}1&-3\\1&2\end{pmatrix}},\qquad \det P=5.
+\]
+逐项计算对角元，
+\[
+P^{\mathsf T}AP=\operatorname{diag}(5,5),\qquad
+P^{\mathsf T}BP=\operatorname{diag}(0,25).
+\]
+这给出所需可逆矩阵。
+\end{solution}
+

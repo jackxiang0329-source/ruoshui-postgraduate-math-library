@@ -1,0 +1,807 @@
+% 原书章节重排：第十四章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/线性代数/10-相似矩阵基础与对角化.tex
+% !TeX encoding = UTF-8
+% 原PDF物理76–78页，第十四章《相似矩阵》。
+% 原书PDF物理第78页综合选择(3)已核图恢复；相似与合同分别验算。
+\section{第十四章：相似矩阵基础及综合判别}
+
+\problem{第十四章·基础选择(1)}{76}
+设 \(2\) 是可逆矩阵 \(A\) 的特征值，求 \((\frac13A^2)^{-1}\) 的一个特征值。
+
+A. \(4/3\)；B. \(3/4\)；C. \(1/2\)；D. \(1/4\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(Av=2v\) 且 \(v\ne0\)，则 \(\frac13A^2v=\frac43v\)。取逆后特征值为 \(\boxed{3/4}\)，选 B。
+\end{solution}
+
+
+\problem{第十四章·基础选择(2)}{76}
+四阶实对称矩阵的特征值为 \(0,1,2,3\)，求矩阵秩。
+
+A. 1；B. 2；C. 3；D. 4。
+\end{tcolorbox}
+\begin{solution}
+实对称矩阵必正交可对角化，秩等于非零特征值的个数，故 \(\boxed{r(A)=3}\)，选 C。
+\end{solution}
+
+
+\problem{第十四章·基础选择(3)}{76}
+设 \(C=\operatorname{diag}(1,2,2),\ A=\begin{pmatrix}2&0&0\\0&2&1\\0&0&1\end{pmatrix},\ B=\begin{pmatrix}2&1&0\\0&2&0\\0&0&1\end{pmatrix}\)。判断 \(A,B\) 与 \(C\) 的相似关系。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(A\sim C\)，\(B\not\sim C\)；
+\item \(A\sim C\)，\(B\sim C\)；
+\item \(A\not\sim C\)，\(B\sim C\)；
+\item \(A\not\sim C\)，\(B\not\sim C\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+两上三角矩阵的特征值均为 \(2,2,1\)。矩阵 \(A-2E\) 的非零行是 \((0,0,1)\) 与 \((0,0,-1)\)，秩为1，所以 \(\dim\ker(A-2E)=2\)。再取一个对应特征值1的向量，就有三个线性无关的特征向量，故 \(A\sim C\)。
+矩阵 \(B-2E\) 有两行 \((0,1,0)\)、\((0,0,-1)\) 线性无关，故 \(\dim\ker(B-2E)=1\)，其重特征值2缺少第二个独立特征向量。于是 \(B\) 不可对角化，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十四章·基础选择(4)}{76}
+原书给出
+\(A=\begin{pmatrix}1&-1&3\\-1&2&0\\3&0&6\end{pmatrix}\)，
+\(B=\begin{pmatrix}1&0&0\\0&2&0\\5&0&3\end{pmatrix}\)，
+\(C=\begin{pmatrix}0&0&0\\0&0&0\\1&2&3\end{pmatrix}\)，
+\(D=\begin{pmatrix}1&2&0\\0&0&3\\0&0&0\end{pmatrix}\)。
+选出不能相似于对角矩阵的一个。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 实对称；\(B\) 有互异特征值1,2,3；\(C^2=3C\)，最小多项式无重根，三者均可对角化。\(D\) 的特征值为1,0,0，但 \(r(D)=2\)，0的特征空间维数仅1，所以 \(\boxed{\mathrm D}\) 不可对角化。
+\end{solution}
+
+
+\problem{第十四章·基础选择(5)}{76}
+设 \(A\sim B\)，判断必真命题：A. \(\lambda E-A=\lambda E-B\)；B. 二者同时可逆或同时不可逆；C. 有相同的特征向量；D. 均与一个对角矩阵相似。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵行列式相同，故可逆性相同，选 \(\boxed{\mathrm B}\)。相似矩阵未必相等、未必有同坐标特征向量，也未必可对角化。
+\end{solution}
+
+
+\problem{第十四章·基础选择(6)}{76}
+三阶矩阵 \(A\) 的特征值为 \(1,1,2\)，相应特征向量为 \(\alpha_1,\alpha_2,\alpha_3\)。判断下列说法。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(\alpha_1,\alpha_2,\alpha_3\) 必为 \(2E-A\) 的特征向量；
+\item \(\alpha_1+\alpha_3\) 必为 \(2E-A\) 的特征向量；
+\item \(\alpha_1-\alpha_2\) 必为 \(2E-A\) 的特征向量；
+\item \(\alpha_1,\alpha_2\) 必为 \(2E-A\) 的特征向量，\(\alpha_3\) 不是。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对每个非零的 \(\alpha_i\)，有 \((2E-A)\alpha_i=(2-\lambda_i)\alpha_i\)，故对应特征值分别为 \(1,1,0\)。A 成立，D 不成立，零也可以是矩阵的特征值。
+因 \(\alpha_1,\alpha_3\) 属于不同特征值，它们线性无关，并且 \((2E-A)(\alpha_1+\alpha_3)=\alpha_1\) 无法写成 \(\alpha_1+\alpha_3\) 的倍数，故 B 不成立。
+如果 \(\alpha_1-\alpha_2\ne0\)，该差确是特征值1的特征向量，但题设允许 \(\alpha_1=\alpha_2\)，此时差为零向量，故 C 不恒成立。选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十四章·基础填空(1)}{76}
+若 \(A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}\) 与 \(B=\operatorname{diag}(-1,5,a)\) 相似，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+\(A=2J-E\)，全1矩阵 \(J\) 的特征值为3,0,0，故 \(A\) 的特征值为5,-1,-1。特征值的多重集合相同，\(\boxed{a=-1}\)。
+\end{solution}
+
+
+\problem{第十四章·基础填空(2)}{76}
+设 \(n\) 阶矩阵 \(A\)，\(B=AA^*\)，\(A^*\) 为伴随矩阵。求 \(B\) 的特征值和相应特征向量。
+\end{tcolorbox}
+\begin{solution}
+恒有 \(AA^*=|A|E\)，即 \(B=|A|E\)。故唯一特征值是 \(\boxed{|A|}\)，其特征向量为 \(\boxed{\text{全部非零的 }n\text{ 维列向量}}\)。
+\end{solution}
+
+
+\problem{第十四章·基础填空(3)}{76}
+设 \(A^2+2A+E=O\)，求 \(A\) 的特征值。
+\end{tcolorbox}
+\begin{solution}
+\((A+E)^2=O\)。若 \(Av=\lambda v\ (v\ne0)\)，则 \((\lambda+1)^2v=0\)，故 \(\boxed{\lambda=-1}\)。
+\end{solution}
+
+
+\problem{第十四章·基础填空(4)}{76}
+三阶矩阵 \(A\) 的特征值为0,1,2，令 \(B=A^3-2A^2\)，求 \(r(B)\)。
+\end{tcolorbox}
+\begin{solution}
+特征值互异，\(A\) 可对角化，\(B\) 在相应特征向量上的特征值为0,-1,0，因此 \(\boxed{r(B)=1}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(1)(I)}{77}
+设 \(A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}\)，求全部特征值与特征向量。
+\end{tcolorbox}
+\begin{solution}
+\(A=2J-E\)，故特征值5对应 \((1,1,1)^{\mathsf T}\)，特征值-1对应分量和为零的平面。故
+\[
+\boxed{\lambda_1=5,\ E_5=\operatorname{span}\{(1,1,1)^{\mathsf T}\}},\quad
+\boxed{\lambda_{2,3}=-1,\ E_{-1}=\operatorname{span}\{(1,-1,0)^{\mathsf T},(1,1,-2)^{\mathsf T}\}}.
+\]
+特征向量须取各特征空间中的非零向量。
+\end{solution}
+
+
+\problem{第十四章·基础解答(1)(II)}{77}
+沿用上一题 \(A\)，求可逆 \(P\) 使 \(P^{-1}AP=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+以特征向量作列：
+\[
+\boxed{P=\begin{pmatrix}1&1&1\\1&-1&1\\1&0&-2\end{pmatrix}},\qquad
+\boxed{\Lambda=\operatorname{diag}(5,-1,-1)}.
+\]
+三列互相正交且非零，因此 \(P\) 可逆并满足 \(AP=P\Lambda\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(1)(III)}{77}
+沿用上一题，求正交矩阵 \(Q\) 使 \(Q^{-1}AQ=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+把上一问 \(P\) 的三列分别除以范数 \(\sqrt3,\sqrt2,\sqrt6\)，得
+\[
+\boxed{Q=\begin{pmatrix}
+1/\sqrt3&1/\sqrt2&1/\sqrt6\\
+1/\sqrt3&-1/\sqrt2&1/\sqrt6\\
+1/\sqrt3&0&-2/\sqrt6
+\end{pmatrix}}.
+\]
+直接验算 \(Q^{\mathsf T}Q=E,\ Q^{\mathsf T}AQ=\operatorname{diag}(5,-1,-1)\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(2)(I)}{77}
+判断全1矩阵 \(A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\) 与 \(B=\operatorname{diag}(3,0,0)\) 是否相似，并求 \(P\) 使 \(P^{-1}AP=B\)。
+\end{tcolorbox}
+\begin{solution}
+全1矩阵在 \((1,1,1)^{\mathsf T}\) 上的特征值为3，在分量和为零的二维子空间上为0。取
+\[
+\boxed{P=\begin{pmatrix}1&1&1\\1&-1&1\\1&0&-2\end{pmatrix}},
+\]
+其三列为对应特征向量，且 \(P\) 可逆，因此 \(\boxed{P^{-1}AP=B}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(2)(II)}{77}
+判断矩阵
+\[
+A=\begin{pmatrix}2&0&0\\0&0&1\\0&1&0\end{pmatrix},\quad
+B=\begin{pmatrix}1&0&0\\0&-1&0\\0&-6&2\end{pmatrix}
+\]
+是否相似。若相似，求可逆矩阵 $P$，使 $P^{-1}AP=B$。
+\end{tcolorbox}
+\begin{solution}
+两矩阵的特征多项式均为
+\[
+\chi(\lambda)=(\lambda-2)(\lambda-1)(\lambda+1).
+\]
+三个特征值两两不同，故 $A,B$ 均可对角化并且相似。
+按特征值 $2,1,-1$ 的顺序，$A$ 的三个特征向量可取
+\[
+u_2=(1,0,0)^{\mathsf T},\quad
+u_1=(0,1,1)^{\mathsf T},\quad
+u_{-1}=(0,-1,1)^{\mathsf T};
+\]
+$B$ 的相应特征向量可取
+\[
+v_2=(0,0,1)^{\mathsf T},\quad
+v_1=(1,0,0)^{\mathsf T},\quad
+v_{-1}=(0,\tfrac12,1)^{\mathsf T}.
+\]
+记 $U=(u_2,u_1,u_{-1})$、$V=(v_2,v_1,v_{-1})$，
+则 $AU=U\Lambda$、$BV=V\Lambda$，
+其中 $\Lambda=\operatorname{diag}(2,1,-1)$。
+因此 $P=UV^{-1}$ 满足 $AP=PB$。具体可取
+\[
+\boxed{P=\begin{pmatrix}0&-2&1\\1&-2&0\\1&2&0\end{pmatrix}},
+\quad \det P=4\ne0,\qquad
+\boxed{P^{-1}AP=B}.
+\]
+\end{solution}
+
+\problem{第十四章·基础解答(3)(I)}{77}
+设 \(A=\begin{pmatrix}2&-1&2\\5&a&3\\-1&b&-2\end{pmatrix}\) 的特征向量为 \((1,1,-1)^{\mathsf T}\)。求 \(a,b\) 和相应特征值。
+\end{tcolorbox}
+\begin{solution}
+相乘得
+\(A(1,1,-1)^{\mathsf T}=(-1,a+2,b+1)^{\mathsf T}\)，必须等于 \((\lambda,\lambda,-\lambda)^{\mathsf T}\)。比较得
+\(\boxed{\lambda=-1,\ a=-3,\ b=0}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(3)(II)}{77}
+沿用上一小题的 \(a=-3,b=0\)，判断 \(A\) 能否相似于对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+代入 \(a=-3,b=0\)，将 \(N=A+E\) 写为
+\[
+N=\begin{pmatrix}3&-1&2\\5&-2&3\\-1&0&-1\end{pmatrix}.
+\]
+直接相乘得
+\(N^2=\begin{pmatrix}2&-1&1\\2&-1&1\\-2&1&-1\end{pmatrix}\ne O\)，且 \(N^3=O\)。
+若 \(A\) 可对角化，则 \(N\) 也可对角化；而 \(N^3=O\) 使它的每个特征值都为零，故其对角形只能为零矩阵。这与 \(N^2\ne O\) 矛盾。因此 \(\boxed{A\text{ 不可对角化}}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(4)}{77}
+设 \(A=\begin{pmatrix}1&-1&1\\x&4&y\\-3&-3&5\end{pmatrix}\)，\(A\) 可对角化且2为二重特征值。求 \(x,y\) 及 \(P,\Lambda\) 使 \(P^{-1}AP=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+因2的代数重数为2，且 \(\operatorname{tr}A=10\)，第三个特征值是 \(10-2-2=6\)。题设可对角化，故 \(\dim\ker(A-2E)=2\)，即 \(r(A-2E)=1\)。
+\(A-2E\) 的首行是 \((-1,-1,1)\)，第三行为首行的3倍；由第二行的第二个分量 \(2\)，第二行必为首行的 \(-2\) 倍，故 \(x=2,y=-2\)。
+此时特征值2的特征方程仅为 \(-u-v+w=0\)，可取 \((-1,1,0)^{\mathsf T}\)、\((1,0,1)^{\mathsf T}\)。直接相乘知 \((1,-2,3)^{\mathsf T}\) 对应特征值6。因此可取
+\[
+\boxed{P=\begin{pmatrix}-1&1&1\\1&0&-2\\0&1&3\end{pmatrix},\qquad
+\Lambda=\operatorname{diag}(2,2,6)}.
+\]
+三列线性无关，且 \(AP=P\Lambda\)，也验证了参数值确实满足题设。
+\end{solution}
+
+
+\problem{第十四章·基础解答(5)(I)}{77}
+设 \(\alpha_1,\alpha_2,\alpha_3\) 为三维线性无关向量，
+\(A\alpha_1=\alpha_1+\alpha_2+\alpha_3\)，
+\(A\alpha_2=2\alpha_2+\alpha_3\)，
+\(A\alpha_3=2\alpha_2+3\alpha_3\)。求 \(A\) 的特征值。
+\end{tcolorbox}
+\begin{solution}
+以三向量为基，\(A\) 的表示矩阵为
+\(T=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)。
+其特征多项式为 \((\lambda-1)^2(\lambda-4)\)，故 \(\boxed{1\text{（二重）},\ 4}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(5)(II)}{77}
+沿用上一题，求 \(P,\Lambda\) 使 \(P^{-1}AP=\Lambda\)，并求 \(|A-2E|\)。
+\end{tcolorbox}
+\begin{solution}
+在原向量基中，\(T-E\) 的后两行相同，方程仅为 \(x_1+x_2+2x_3=0\)。取 \(x_3=0,x_2=1\) 或 \(x_3=1,x_2=0\)，分别得特征向量 \((-1,1,0)^{\mathsf T},(-2,0,1)^{\mathsf T}\)。
+解 \((T-4E)x=0\) 得 \(x_1=0,x_2=x_3\)，可取 \((0,1,1)^{\mathsf T}\)。换回原题向量后，
+\[
+\boxed{P=(\alpha_2-\alpha_1,\ \alpha_3-2\alpha_1,\ \alpha_2+\alpha_3)},\qquad
+\Lambda=\operatorname{diag}(1,1,4).
+\]
+前三列对应一组特征向量基，所以 \(P^{-1}AP=\Lambda\)。故 \(\boxed{|A-2E|=(1-2)^2(4-2)=2}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(6)(I)}{77}
+设 \(A=\begin{pmatrix}-1&0&2\\a&1&1\\1&0&0\end{pmatrix}\) 有三个线性无关特征向量，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+特征多项式是 \((\lambda-1)^2(\lambda+2)\)。要可对角化，特征值1必须有二维特征空间，即 \(r(A-E)=1\)。由
+\(A-E=\begin{pmatrix}-2&0&2\\a&0&1\\1&0&-1\end{pmatrix}\)，第二行与第一行成比例当且仅当 \(\boxed{a=-1}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(6)(II)}{77}
+沿用 \(a=-1\)，求可逆 \(P\) 使 \(P^{-1}AP\) 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+特征值1的独立特征向量取 \((0,1,0)^{\mathsf T},(1,0,1)^{\mathsf T}\)，特征值-2的取 \((-2,-1,1)^{\mathsf T}\)。
+故
+\[
+\boxed{P=\begin{pmatrix}0&1&-2\\1&0&-1\\0&1&1\end{pmatrix}},\qquad
+\boxed{P^{-1}AP=\operatorname{diag}(1,1,-2)}.
+\]
+\end{solution}
+
+
+\problem{第十四章·基础解答(7)(I)}{77}
+设三阶实对称矩阵 $A$ 与
+\[
+B=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}
+\]
+相似，且 $A$ 的二重特征值对应的两个线性无关特征向量为
+$\alpha_1=(1,1,0)^{\mathsf T}$、
+$\alpha_2=(0,2,1)^{\mathsf T}$。
+求 $A$ 的全部特征值及特征向量。
+\end{tcolorbox}
+\begin{solution}
+$B=vv^{\mathsf T}$，$v=(1,2,3)^{\mathsf T}$，
+故特征值为 $14,0,0$。相似的 $A$ 亦然。
+因 $A$ 是实对称矩阵，不同特征值的特征向量正交。
+对应 $\lambda=0$ 的全部非零特征向量为
+$c_1\alpha_1+c_2\alpha_2$（$c_1,c_2$ 不全为零）。
+对应 $\lambda=14$ 的特征向量须同时与
+$\alpha_1,\alpha_2$ 正交，故为
+\[
+\boxed{\lambda=14:\ k(1,-1,2)^{\mathsf T}\ (k\ne0)}.
+\]
+同时
+\[
+\boxed{\lambda=0:\ c_1(1,1,0)^{\mathsf T}
++c_2(0,2,1)^{\mathsf T},\quad (c_1,c_2)\ne(0,0)}.
+\]
+\end{solution}
+
+\problem{第十四章·基础解答(7)(II)}{77}
+沿用上一问的三阶实对称矩阵 $A$，
+求可逆矩阵 $P$，使 $P^{-1}AP=\Lambda$ 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+依次取对应特征值 $14,0,0$ 的特征向量作列：
+\[
+\boxed{P=\begin{pmatrix}
+1&1&0\\-1&1&2\\2&0&1
+\end{pmatrix}},
+\qquad
+\boxed{P^{-1}AP=\operatorname{diag}(14,0,0)}.
+\]
+$P$ 的三列线性无关。若还需恢复原矩阵，
+由对称性与秩一特征分解得到
+$A=\frac73(1,-1,2)^{\mathsf T}(1,-1,2)$。
+\end{solution}
+
+\problem{第十四章·基础解答(8)}{77}
+已知
+\[
+A=\begin{pmatrix}1&a&-1\\1&5&1\\4&12&6\end{pmatrix}
+\sim B=\begin{pmatrix}b&0&0\\0&b&0\\0&0&c\end{pmatrix},
+\]
+求参数 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+沿 \(\lambda E-A\) 第一行展开并整理得
+\[
+\det(\lambda E-A)=(\lambda-2)(\lambda^2-10\lambda+13-a).
+\]
+因 \(B\) 对角线上有两个 \(b\)，这个多项式有重根。若重根来自二次因子自身，则其根只能为5，判别式为 \(48+4a=0\)，即 \(a=-12\)。此时 \(A-5E\) 的左上二阶子式为12，故其秩至少为2，特征值5的几何重数小于2，不能相似于对角阵。
+若重根是一次因子与二次因子的公共根2，代入二次因子得 \(-3-a=0\)，即 \(a=-3\)。此时 \(A-2E\) 的三行分别为 \((-1,-3,-1)\) 及其 \(-1,-4\) 倍，故特征值2的特征空间恰有两维。剩余特征值为8，因此 \(A\) 确可对角化，答案为 \(\boxed{(a,b,c)=(-3,2,8)}\)。
+\end{solution}
+
+\problem{第十四章·基础解答(9)(I)}{77--78}
+三阶实对称矩阵 $A$ 的特征值为
+$\lambda_1=\lambda_2=1,\ \lambda_3=-1$，
+且 $\alpha_1=(1,1,1)^{\mathsf T}$、
+$\alpha_2=(2,2,1)^{\mathsf T}$
+是对应特征值 $1$ 的两个线性无关特征向量。
+求属于特征值 $-1$ 的特征向量。
+\end{tcolorbox}
+\begin{solution}
+由于实对称矩阵不同特征值的特征向量正交，
+所求非零向量 $v$ 应满足
+$v\cdot\alpha_1=v\cdot\alpha_2=0$。
+两式相减可得 $v_3=0$，再得 $v_1=-v_2$。
+因此全部非零特征向量为
+\[
+\boxed{\lambda_3=-1:\quad v=t(1,-1,0)^{\mathsf T},\ t\ne0}.
+\]
+\end{solution}
+
+\problem{第十四章·基础解答(9)(II)}{77--78}
+沿用上题条件，求实对称矩阵 $A$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\frac1{\sqrt2}(1,-1,0)^{\mathsf T}$，
+这是特征值 $-1$ 的单位特征向量，
+其正交补为特征值 $1$ 的二维特征子空间。
+按正交投影分解，
+\[
+A=1\cdot(E-uu^{\mathsf T})-uu^{\mathsf T}
+=E-2uu^{\mathsf T}.
+\]
+故
+\[
+\boxed{A=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}}.
+\]
+代入核对 $A\alpha_1=\alpha_1$、
+$A\alpha_2=\alpha_2$，且 $A(1,-1,0)^{\mathsf T}
+=-(1,-1,0)^{\mathsf T}$。
+\end{solution}
+
+\problem{第十四章·基础解答(10)(I)}{78}
+设 \(A\) 为 \(n\) 阶实对称矩阵，且 \(A^2=A,r(A)=r<n\)。求 \(|3E-A|\)。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 的特征值仅为0与1，且 \(r\) 个1、\(n-r\) 个0（代数重数计）。故 \(3E-A\) 的特征值为 \(2\)（\(r\) 次）与3（\(n-r\) 次），
+\(\boxed{|3E-A|=2^r3^{n-r}}\)。
+\end{solution}
+
+
+\problem{第十四章·基础解答(10)(II)}{78}
+设 \(A\) 为任意 \(n\) 阶矩阵，\(A^2=A,r(A)=r<n\)。求 \(|3E-A|\)。
+\end{tcolorbox}
+\begin{solution}
+任取 \(x\)，分解为 \(x=Ax+(x-Ax)\)。其中 \(Ax\in\operatorname{im}A\)，且 \(A(x-Ax)=0\)，所以两部分分别属于像空间和零空间。
+若 \(y\in\operatorname{im}A\cap\ker A\)，写 \(y=Az\)，则 \(Ay=A^2z=Az=y\)，而 \(Ay=0\)，故 \(y=0\)。因此两个空间直和，维数分别为 \(r,n-r\)。
+\(3E-A\) 在像空间上乘以2，在零空间上乘以3。取两空间的基合并，得到 \(\boxed{|3E-A|=2^r3^{n-r}}\)。
+\end{solution}
+
+
+\problem{第十四章·综合选择(1)}{78}
+设 \(A,B\) 可逆且 \(A^{-1}\sim B^{-1}\)。判断四命题：① \(AB\sim BA\)；② \(A\sim B\)；③ \(A^2\sim B^2\)；④ \(A^{\mathsf T}\sim B^{\mathsf T}\)。
+正确的命题有几个？
+
+A. 1；B. 2；C. 3；D. 4。
+\end{tcolorbox}
+\begin{solution}
+相似关系取逆可得 \(A\sim B\)；相似变换可保持任意多项式与转置（取转置后调整变换阵），所以③④成立。因 \(A\) 可逆，\(A^{-1}(AB)A=BA\)，①也成立。故四项皆真，选 \(\boxed{\mathrm D:\ 4}\)。
+\end{solution}
+
+
+\problem{第十四章·综合选择(2)}{78}
+设 \(B\) 与 \(A=\operatorname{diag}(\begin{pmatrix}1&1\\1&1\end{pmatrix},\begin{pmatrix}2&2\\2&2\end{pmatrix})\) 相似，比较 \(r_1=r(B),r_2=r(B-E),r_3=r(B-2E)\)。
+
+A. \(r_1<r_2<r_3\)；B. \(r_2<r_3<r_1\)；
+C. \(r_3<r_1<r_2\)；D. \(r_1<r_3<r_2\)。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 的特征值为2,0,4,0，故 \(r(B)=2\)；\(B-E\) 的特征值为1,-1,3,-1，无零根，秩4；\(B-2E\) 的特征值为0,-2,2,-2，秩3。
+所以 \(\boxed{r_1<r_3<r_2}\)，选 D。
+\end{solution}
+
+
+
+\problem{第十四章·综合选择(3)}{78}
+设 \(A=\operatorname{diag}(0,1,-1)\)。原书给出以下四个矩阵，问与 \(A\) \textbf{既相似又合同}的是哪一个？
+\[
+\begin{aligned}
+\text{A. }&\begin{pmatrix}1&0&0\\0&1&-1\\0&2&-2\end{pmatrix},&
+\text{B. }&\begin{pmatrix}1&0&0\\0&-1&-2\\0&-2&-4\end{pmatrix},\\
+\text{C. }&\begin{pmatrix}1&0&0\\0&-\frac12&\frac12\\0&\frac12&-\frac12\end{pmatrix},&
+\text{D. }&\begin{pmatrix}1&0&0\\0&-1&2\\0&2&2\end{pmatrix}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+相似矩阵必须具有相同的特征多项式 \(t(t-1)(t+1)\)；与实对称矩阵 \(A\) 合同的矩阵也必须对称，因为 \(P^{\mathsf T}AP\) 对称。
+选项 A 虽与 \(A\) 有相同特征值，但不对称，故不合同。B 的特征多项式为 \(t(t-1)(t+5)\)；D 的为 \((t-1)(t-3)(t+2)\)，均不相似。
+选项 C 对称，特征值恰为 \(0,1,-1\)，可正交对角化为 \(\operatorname{diag}(1,0,-1)\)，与 \(A\) 只差对角元排列，故二者\emph{正交相似}，从而也合同。因此 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第十四章·综合选择(4)}{78}
+下列哪个矩阵与 \(J=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}\) 相似？
+\[
+\begin{aligned}
+\text{A. }&\begin{pmatrix}1&1&-1\\0&1&1\\0&0&1\end{pmatrix},&
+\text{B. }&\begin{pmatrix}1&0&-1\\0&1&1\\0&0&1\end{pmatrix},\\
+\text{C. }&\begin{pmatrix}1&1&-1\\0&1&0\\0&0&1\end{pmatrix},&
+\text{D. }&\begin{pmatrix}1&0&-1\\0&1&0\\0&0&1\end{pmatrix}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+记题给矩阵为 \(J\)，则 \((J-E)^2=E_{13}\ne O\)。选项 B、C、D 各矩阵减去 \(E\) 后平方均为零，相似变换保持这一性质，故可排除。
+对选项 A 的矩阵 \(M\)，令 \(N=M-E\)。有 \(Ne_3=-e_1+e_2,\ N^2e_3=e_1,\ N^3e_3=0\)。因此 \(P=(N^2e_3,Ne_3,e_3)\) 可逆。按列相乘得到 \(MP=PJ\)，故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十四章·综合选择(5)}{78}
+设
+\[
+A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&1\end{pmatrix},\quad
+B=\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&1\end{pmatrix},\quad
+C=\operatorname{diag}(3,2,0),\quad
+D=\begin{pmatrix}1&2&0\\-2&1&0\\0&0&1\end{pmatrix}.
+\]
+问 \(B,C,D\) 中与 \(A\) 不合同的矩阵有几个。
+
+A. 3 个；B. 2 个；C. 1 个；D. 0 个。
+\end{tcolorbox}
+\begin{solution}
+\(A,B,C\) 都是实对称半正定矩阵，且秩均为 2，正、负惯性指数都为 \((2,0)\)。
+由实二次型惯性定律，\(B,C\) 均与 \(A\) 合同。
+而 \(D\) 非对称，任何 \(P^{\mathsf T}AP\) 都对称，故 \(D\) 不可能与 \(A\) 合同。
+只有 1 个不合同，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/10-相似矩阵基础与对角化.tex
+
+% >>> SOURCE chapters/线性代数/11-相似矩阵余题及拓展79-80.tex
+% !TeX encoding = UTF-8
+% 李林880题数学一：第十四章余题，原PDF物理79--80页（书页72--73）。
+% 全部包含原书题号、物理源页及独立完整解答。
+\section{第十四章：相似矩阵综合题续题与拓展}
+
+\problem{第十四章·综合填空(1)}{79}
+设 \(A\) 为三阶方阵，\(\alpha\in\mathbb R^3\)，\(P=(\alpha,A\alpha,A^2\alpha)\) 可逆，\(B=P^{-1}AP\)，且 \(A^3\alpha+2A^2\alpha=3A\alpha\)。求 \(|A+E|\)。
+\end{tcolorbox}
+\begin{solution}
+以 \((\alpha,A\alpha,A^2\alpha)\) 为基，有
+\[
+B=\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}.
+\]
+相似关系给 \(|A+E|=|B+E|\)。后者按第一行展开可直接得到
+\[
+|B+E|=\begin{vmatrix}1&3\\1&-1\end{vmatrix}=\boxed{-4}.
+\]
+\end{solution}
+
+\problem{第十四章·综合填空(2)}{79}
+设三阶实对称矩阵 \(A\) 秩为1，特征值 \(\lambda_1=2\) 对应特征向量 \(\alpha_1=(-1,1,1)^{\mathsf T}\)。求 \(Ax=0\) 的基础解系。
+\end{tcolorbox}
+\begin{solution}
+实对称矩阵不同特征值的特征空间正交。因为 \(r(A)=1\)，零空间恰为 \(\alpha_1^\perp\)，维数为2，其约束为 \(-x_1+x_2+x_3=0\)。
+一组基础解系是
+\[
+\boxed{\xi_1=(1,1,0)^{\mathsf T},\quad \xi_2=(1,0,1)^{\mathsf T}}.
+\]
+两向量线性无关且与 \(\alpha_1\) 正交。
+\end{solution}
+
+\problem{第十四章·综合解答(1)(I)}{79}
+设 \(A=(\alpha_1,\alpha_2,\alpha_3)\) 为可逆三阶矩阵，\(B\) 为三阶矩阵，且 \(BA=(\alpha_1,-4\alpha_3,-\alpha_2)\)。求 \(B\) 的全部特征值。
+\end{tcolorbox}
+\begin{solution}
+由 \(BA=AC\)，
+\[
+C=\begin{pmatrix}1&0&0\\0&0&-1\\0&-4&0\end{pmatrix}.
+\]
+故 \(B=ACA^{-1}\)，与 \(C\) 相似。后者的特征多项式为 \((t-1)(t^2-4)\)，因此
+\(\boxed{\lambda_1=1,\lambda_2=2,\lambda_3=-2}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(1)(II)}{79}
+沿用 \(BA=(\alpha_1,-4\alpha_3,-\alpha_2)\)，求可逆 \(P\) 使 \(P^{-1}BP=\Lambda\) 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+在 \(C\) 的基下，特征值 \(1,2,-2\) 对应特征向量分别为 \(e_1,(0,1,-2)^{\mathsf T},(0,1,2)^{\mathsf T}\)。因此取
+\[
+\boxed{P=(\alpha_1,\alpha_2-2\alpha_3,\alpha_2+2\alpha_3)},\qquad
+\boxed{\Lambda=\operatorname{diag}(1,2,-2)}.
+\]
+三列相对于 \((\alpha_1,\alpha_2,\alpha_3)\) 的过渡行列式非零，且直接验算 \(BP=P\Lambda\)。
+\end{solution}
+
+\problem{第十四章·综合解答(2)(I)}{79}
+设 \(A\) 是 \(n\ge2\) 阶矩阵，\(A\alpha_1=\alpha_2,\ldots,A\alpha_{n-1}=\alpha_n,A\alpha_n=0\)，其中 \(\alpha_n\ne0\)。证明 \(\alpha_1,\ldots,\alpha_n\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+设 \(\sum_{j=1}^nc_j\alpha_j=0\)，令 \(j\) 为最小的非零系数下标。两边作用 \(A^{n-j}\)，则 \(\alpha_j\) 变为 \(\alpha_n\)，而所有较后项变为零，得到 \(c_j\alpha_n=0\)。与 \(c_j\ne0,\alpha_n\ne0\) 矛盾。故全部系数为零，\(\boxed{\alpha_1,\ldots,\alpha_n\text{ 线性无关}}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(2)(II)}{79}
+沿用 \(A\alpha_j=\alpha_{j+1}\ (1\le j<n),A\alpha_n=0,\alpha_n\ne0\)，求可逆 \(P\) 和三角矩阵 \(B\)，使 \(P^{-1}AP=B\)。
+\end{tcolorbox}
+\begin{solution}
+由上一问 \(P=(\alpha_1,\ldots,\alpha_n)\) 可逆。按列计算 \(AP\)，得到
+\[
+\boxed{P^{-1}AP=B=(b_{ij}),\qquad
+b_{ij}=\begin{cases}1,&i=j+1,\\0,&\text{其他}.\end{cases}}
+\]
+这是主对角线全为0、下副对角线全为1的严格下三角幂零矩阵。
+\end{solution}
+
+\problem{第十四章·综合解答(3)(I)}{79}
+设三阶矩阵 \(A\) 有三个互异特征值 \(\lambda_1,\lambda_2,\lambda_3\)，对应特征向量 \(\alpha_1,\alpha_2,\alpha_3\)。令 \(\beta=\alpha_1+\alpha_2+\alpha_3\)。证明 \(\beta,A\beta,A^2\beta\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+在特征向量基下，三向量的坐标分别为
+\((1,1,1)^{\mathsf T},(\lambda_1,\lambda_2,\lambda_3)^{\mathsf T},(\lambda_1^2,\lambda_2^2,\lambda_3^2)^{\mathsf T}\)。
+这是 Vandermonde 矩阵，其行列式为
+\(\prod_{i<j}(\lambda_j-\lambda_i)\ne0\)。故三向量线性无关。
+\end{solution}
+
+\problem{第十四章·综合解答(3)(II)}{79}
+沿用上一问，若 \(A^3\beta=A\beta\)，求 \(r(A-E)\)。
+\end{tcolorbox}
+\begin{solution}
+由特征向量线性无关，将等式分解成
+\((\lambda_i^3-\lambda_i)\alpha_i\) 的和为零，故每个 \(\lambda_i\in\{-1,0,1\}\)。三个特征值互异，所以恰为这三个数。特征值1的特征空间一维，因而
+\(\boxed{r(A-E)=2}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(4)(I)}{79}
+设
+\(A=\begin{pmatrix}1&a&0&2\\0&1&2&0\\0&0&-1&b\\0&0&0&-1\end{pmatrix}\)
+有四个线性无关的特征向量。求 \(a,b\) 与可逆 \(P\)，使 \(P^{-1}AP=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+由上三角结构，\(1,-1\) 各是二重特征值。令未知列为 \(x=(x_1,\ldots,x_4)^{\mathsf T}\)。
+解 \((A-E)x=0\) 时，下两式强制 \(x_3=x_4=0\)，上面还剩 \(ax_2=0\)，故特征值1的特征空间为二维恰当且仅当 \(a=0\)。
+解 \((A+E)x=0\) 时，后两式只剩 \(bx_4=0\)，而前两式可由 \(x_3,x_4\) 唯一求出 \(x_1,x_2\)，所以 \(-1\) 的特征空间为二维恰当且仅当 \(b=0\)。
+此时可取
+\[
+\boxed{a=b=0,\quad P=\begin{pmatrix}1&0&-1&0\\0&1&0&-1\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+\Lambda=\operatorname{diag}(1,1,-1,-1)}.
+\]
+前两列是特征值1的向量，后两列满足 \(x_1=-x_4,x_2=-x_3\)，是特征值 \(-1\) 的向量；四列无关，故 \(P^{-1}AP=\Lambda\)。
+\end{solution}
+
+\problem{第十四章·综合解答(4)(II)}{79}
+沿用上一小题 \(A\) 的条件，求 \((2E-A^2)^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+上题有 \(A=P\operatorname{diag}(1,1,-1,-1)P^{-1}\)，故 \(A^2=E\)，从而
+\(\boxed{(2E-A^2)^{-1}=E}\)（四阶单位矩阵）。
+\end{solution}
+
+\problem{第十四章·综合解答(5)(I)}{79}
+设非零列向量 \(\alpha,\beta\in\mathbb R^n\)，且 \(A=\alpha\beta^{\mathsf T}\)（\(n\ge2\)）。求 \(A\) 的全部特征值。
+\end{tcolorbox}
+\begin{solution}
+因 \(\alpha,\beta\ne0\)，映射 \(x\mapsto\alpha(\beta^{\mathsf T}x)\) 的像为 \(\operatorname{span}\{\alpha\}\)，核为 \(\{x:\beta^{\mathsf T}x=0\}\)，核维数为 \(n-1\)。
+在核的一组基后补上任意向量 \(w\) 使之成为基。对应矩阵仅最后一列可能非零，所以特征多项式为 \(t^{n-1}(t-d)\)，其中 \(d\) 是最后一个对角元，也是矩阵的迹 \(\sum_i \alpha_i\beta_i=\beta^{\mathsf T}\alpha\)。
+故 \(\boxed{\det(tE-A)=t^{n-1}(t-\beta^{\mathsf T}\alpha)}\)。若 \(\beta^{\mathsf T}\alpha=0\)，唯一特征值0的代数重数为 \(n\)。
+\end{solution}
+
+\problem{第十四章·综合解答(5)(II)}{79}
+沿用 \(A=\alpha\beta^{\mathsf T}\) 且 \(\alpha,\beta\ne0\)，求 \(A\) 可对角化的条件与相应 \(P,\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(s=\beta^{\mathsf T}\alpha\ne0\)，有 \(A\alpha=s\alpha\)，而 \(\ker A=\{v:\beta^{\mathsf T}v=0\}\) 为 \(n-1\) 维。取该核空间任一组基 \(v_2,\ldots,v_n\)，则
+\[
+\boxed{P=(\alpha,v_2,\ldots,v_n),\quad
+P^{-1}AP=\operatorname{diag}(s,0,\ldots,0)}.
+\]
+若 \(s=0\)，则 \(A^2=O\) 但 \(A\ne O\)，不可能相似于零对角矩阵。故充要条件为 \(\boxed{\beta^{\mathsf T}\alpha\ne0}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(6)(I)}{79}
+设 \(n\ge2\)，\(A\) 是对角元为 \(a\)、非对角元均为1的 \(n\) 阶实矩阵。求可逆 \(P\)、对角矩阵 \(\Lambda\)，使 \(P^{-1}AP=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+\(A=(a-1)E+J\)，其中 \(J=\mathbf e\mathbf e^{\mathsf T}\)，\(\mathbf e=(1,\ldots,1)^{\mathsf T}\)。故 \(A\mathbf e=(a+n-1)\mathbf e\)，而对 \(\sum_i v_i=0\) 的向量有 \(Av=(a-1)v\)。
+取
+\[
+\boxed{P=(\mathbf e,e_1-e_n,\ldots,e_{n-1}-e_n),\quad
+\Lambda=\operatorname{diag}(a+n-1,a-1,\ldots,a-1)}.
+\]
+这些列向量线性无关，所以 \(P\) 可逆。
+\end{solution}
+
+\problem{第十四章·综合解答(6)(II)}{79}
+沿用对角元为 \(a\)、其余为1的 \(n\) 阶矩阵 \(A\)，求伴随矩阵 \(A^*\) 的秩。
+\end{tcolorbox}
+\begin{solution}
+若 \(r(A)=n\)，伴随矩阵等于 \(|A|A^{-1}\)，秩为 \(n\)。
+若 \(r(A)=n-1\)，至少一个 \(n-1\) 阶子式非零，故 \(A^*\ne O\)；又 \(AA^*=O\)，其列空间包含在一维的 \(\ker A\) 中，所以秩为1。
+若 \(r(A)\le n-2\)，所有 \(n-1\) 阶子式为零，故 \(A^*=O\)。
+结合上问 \(A\) 的特征值 \(a+n-1\)（一次）及 \(a-1\)（\(n-1\) 次），得到
+\[
+\boxed{r(A^*)=\begin{cases}
+n,&a\notin\{1,1-n\},\\
+1,&a=1-n\text{ 或 }(a=1,n=2),\\
+0,&a=1,\ n\ge3 .
+\end{cases}}
+\]
+\end{solution}
+
+\problem{第十四章·综合解答(7)(I)}{79}
+设二阶矩阵 \(A\)、非零向量 \(\alpha\)，且 \(\alpha\) 不是 \(A\) 的特征向量。证明 \(\alpha,A\alpha\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+若 \(\alpha,A\alpha\) 线性相关，由 \(\alpha\ne0\) 可写 \(A\alpha=c\alpha\)，这恰表示 \(\alpha\) 是特征向量，与题设矛盾。所以 \(\boxed{\alpha,A\alpha\text{ 线性无关}}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(7)(II)}{79}
+沿用上一问，设 \(P=(\alpha,A\alpha)\)，且 \(A^2\alpha-2A\alpha=8\alpha\)。证明 \(A\) 可对角化并求 \(P^{-1}AP\)。
+\end{tcolorbox}
+\begin{solution}
+由上问 \(P\) 可逆，按列有 \(AP=(A\alpha,A^2\alpha)\)，并用 \(A^2\alpha=8\alpha+2A\alpha\) 得
+\[
+\boxed{P^{-1}AP=\begin{pmatrix}0&8\\1&2\end{pmatrix}}.
+\]
+其特征多项式 \(t^2-2t-8=(t-4)(t+2)\)，两根互异，故相似于 \(\operatorname{diag}(4,-2)\)。
+\end{solution}
+
+\problem{第十四章·综合解答(8)(I)}{79}
+设 \(\alpha,\beta\) 为三维单位列向量，且 \(\alpha^{\mathsf T}\beta=0\)。令 \(A=\alpha\beta^{\mathsf T}+\beta\alpha^{\mathsf T}\)。证明 \(A\) 可对角化。
+\end{tcolorbox}
+\begin{solution}
+直接计算 \(A\alpha=\beta,\ A\beta=\alpha\)，故 \(\alpha+\beta,\alpha-\beta\) 分别是特征值 \(1,-1\) 的非零特征向量。取任何非零 \(\gamma\perp\alpha,\beta\)，有 \(A\gamma=0\)。三者互相正交且构成 \(\mathbb R^3\) 的基，因此 \(A\) 可对角化。
+\end{solution}
+
+\problem{第十四章·综合解答(8)(II)}{79}
+沿用上一问，设 \(\gamma\ne0\) 满足 \(A\gamma=0\)，取 \(P=(\gamma,2(\alpha+\beta),\beta-\alpha)\)，求 \(P^{-1}AP\)。
+\end{tcolorbox}
+\begin{solution}
+\(\gamma\) 为特征值0的特征向量，\(2(\alpha+\beta)\) 为特征值1的特征向量，\(\beta-\alpha\) 为特征值-1的特征向量。三列线性无关，故
+\(\boxed{P^{-1}AP=\operatorname{diag}(0,1,-1)}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(9)(I)}{79--80}
+设
+\(A=\begin{pmatrix}1&a_{12}&a_{13}\\1&a_{22}&a_{23}\\1&a_{32}&a_{33}\end{pmatrix}\) 可逆，\(B\) 为实对称三阶矩阵，满足
+\[
+BA=\begin{pmatrix}1&2a_{12}&2a_{13}\\1&2a_{22}&2a_{23}\\1&2a_{32}&2a_{33}\end{pmatrix}.
+\]
+求 \(B\) 的特征值与对应特征向量。
+\end{tcolorbox}
+\begin{solution}
+等式表示 \(BA=A\operatorname{diag}(1,2,2)\)，所以特征值为1,2,2。特征值1的特征向量为 \((1,1,1)^{\mathsf T}\) 的非零倍数。
+因 \(B\) 实对称，特征值2的特征空间与 \((1,1,1)^{\mathsf T}\) 正交，故对应所有向量 \(x_1+x_2+x_3=0\)（非零）。
+更确切地，
+\(\boxed{B=2E-\frac13J}\)，其中 \(J\) 为三阶全1矩阵。
+\end{solution}
+
+\problem{第十四章·综合解答(9)(II)}{79--80}
+沿用上一问，求正交矩阵 \(Q\)，使 \(Q^{\mathsf T}BQ=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+取标准正交特征向量
+\[
+q_1=(1,1,1)^{\mathsf T}/\sqrt3,\quad
+q_2=(1,-1,0)^{\mathsf T}/\sqrt2,\quad
+q_3=(1,1,-2)^{\mathsf T}/\sqrt6.
+\]
+于是 \(\boxed{Q=(q_1,q_2,q_3),\quad Q^{\mathsf T}BQ=\operatorname{diag}(1,2,2)}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(10)(I)}{80}
+设 \(A,B\) 是同阶方阵。证明 \(AB\) 与 \(BA\) 有相同的特征值（按代数重数计）。
+\end{tcolorbox}
+\begin{solution}
+对任意同阶矩阵 \(X,Y\)，分块矩阵
+\(\begin{pmatrix}E&X\\Y&E\end{pmatrix}\)
+既可通过消去左下块得到行列式 \(|E-YX|\)，也可通过消去右上块得到 \(|E-XY|\)。这两种消元都只使用分块行倍加，故不改变行列式。
+当 \(t\ne0\) 时，取 \(X=A/t,Y=B\)，于是
+\[
+\det(tE-AB)=t^n|E-AB/t|=t^n|E-BA/t|=\det(tE-BA).
+\]
+两边都是 \(t\) 的多项式，故处处相等。于是 \(AB,BA\) 的特征值及各自代数重数相同。
+\end{solution}
+
+\problem{第十四章·综合解答(10)(II)}{80}
+设 \(AB=BA\)，且 \(A\) 有 \(n\) 个互异特征值。证明 \(B\) 相似于对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+在复数域（若所有特征值实，则可在实数域）取 \(A\) 的特征向量基 \(v_1,\ldots,v_n\)，各特征空间一维。由 \(AB=BA\)，对 \(Av_i=\lambda_iv_i\) 有 \(A(Bv_i)=\lambda_iBv_i\)，所以 \(Bv_i=\mu_iv_i\)。因此这组向量同时使 \(B\) 对角化：\(\boxed{P^{-1}BP=\operatorname{diag}(\mu_1,\ldots,\mu_n)}\)。
+\end{solution}
+
+\problem{第十四章·综合解答(11)}{80}
+设 \(A\) 为实对称 \(n\) 阶矩阵，\(\alpha_1,\ldots,\alpha_n\) 是单位正交特征向量组，特征值为 \(\lambda_1,\ldots,\lambda_n\)。证明
+\(A=\sum_{j=1}^n\lambda_j\alpha_j\alpha_j^{\mathsf T}\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(Q=(\alpha_1,\ldots,\alpha_n)\)，则 \(Q^{\mathsf T}Q=E\)，\(AQ=Q\Lambda\)。从而
+\[
+A=Q\Lambda Q^{\mathsf T}
+=\boxed{\sum_{j=1}^n\lambda_j\alpha_j\alpha_j^{\mathsf T}}.
+\]
+这是实对称矩阵的谱分解。
+\end{solution}
+
+\problem{第十四章·拓展解答(1)(I)}{80}
+设实对称三阶矩阵 \(A\sim\operatorname{diag}(1,2,-1)\)。已知 \(\alpha_1=(1,k+1,2)^{\mathsf T},\alpha_2=(k-1,-k,1)^{\mathsf T}\) 分别为特征值1与2的特征向量；\(A^*\) 的某特征值 \(\lambda_0\) 对应特征向量 \(\beta=(2,-5k,2k+1)^{\mathsf T}\)。求 \(k,\lambda_0\)。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 可逆，且 \(|A|=1\cdot2\cdot(-1)=-2\)。所以 \(A^*=-2A^{-1}\) 与 \(A\) 共享三个特征方向，对应特征值为 \(-2,-1,2\)。
+由不同特征值的特征向量正交，
+\[
+0=\alpha_1^{\mathsf T}\alpha_2=(k-1)-k(k+1)+2=1-k^2,
+\]
+故 \(k=\pm1\)。若 \(k=1\)，\(\beta=(2,-5,3)^{\mathsf T}\) 与两已知特征向量都不成比例，并且 \(\beta^{\mathsf T}\alpha_1=-2\ne0\)，也不属于第三个方向。
+若 \(k=-1\)，\(\beta=(2,5,-1)^{\mathsf T}\) 同时与 \((1,0,2)^{\mathsf T}\)、\((-2,1,1)^{\mathsf T}\) 正交，故属于第三个方向。因而 \(\boxed{k=-1,\ \lambda_0=2}\)。
+\end{solution}
+
+\problem{第十四章·拓展解答(1)(II)}{80}
+沿用上一问的全部条件，求矩阵 \((A^{-1})^*\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(k=-1\)，三组正交特征向量可取
+\(p_1=(1,0,2)^{\mathsf T},p_2=(-2,1,1)^{\mathsf T},p_3=(2,5,-1)^{\mathsf T}\)，构成可逆矩阵 \(P=(p_1,p_2,p_3)\)。
+于是 \(A=P\operatorname{diag}(1,2,-1)P^{-1}\)。
+由 \(|A^{-1}|=-1/2\)，
+\[
+(A^{-1})^*=|A^{-1}|A=-\tfrac12 A
+=\boxed{\begin{pmatrix}
+-\frac7{10}&\frac12&\frac1{10}\\
+\frac12&\frac14&-\frac14\\
+\frac1{10}&-\frac14&-\frac{11}{20}
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第十四章·拓展解答(2)}{80}
+设
+\(A=\begin{pmatrix}k&-2&2\\-3&3&-1\\-15&8&-6\end{pmatrix}\)，
+\(B=\begin{pmatrix}1&0&2\\0&2&0\\0&4&-1\end{pmatrix}\)，且 \(A\sim B\)。
+求 \(k\) 以及可逆矩阵 \(P\)，使 \(P^{-1}AP=B\)。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵的迹相同。由 \(\operatorname{tr}A=k-3\)、\(\operatorname{tr}B=2\)，得 \(\boxed{k=5}\)。
+此时取
+\[
+\boxed{P=\begin{pmatrix}-9&32&-6\\-9&60&-9\\9&0&0\end{pmatrix}},
+\]
+直接计算得 \(\det P=648\ne0\)，且
+\[
+\begin{pmatrix}5&-2&2\\-3&3&-1\\-15&8&-6\end{pmatrix}P=PB,
+\]
+故 \(P^{-1}AP=B\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/11-相似矩阵余题及拓展79-80.tex

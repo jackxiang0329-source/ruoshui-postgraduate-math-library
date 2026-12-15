@@ -1,0 +1,278 @@
+% 2025张宇1000题·数学二，源PDF物理77—78页，强化篇第11章积分等式与不等式1—8、第12章积分物理应用1—3；原印选择及小问，新增解答0。
+\section{强化篇第11章 一元函数积分学的应用（二）——积分等式与积分不等式（1—8）}
+\problem{强化高数第11章·1}{77}
+设 $f(x)$ 在 $[-1,1]$ 上二阶可导，且 $f''(x)>0,\ f(0)=-1$。则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_{-1}^1 f(x)\,\mathrm dx>0$
+\item $\displaystyle\int_{-1}^1 f(x)\,\mathrm dx<0$
+\item $\displaystyle\int_{-1}^1 f(x)\,\mathrm dx>-2$
+\item $\displaystyle\int_{-1}^1 f(x)\,\mathrm dx<-2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 $f''>0$，对 $0<x<1$ 有严格中点不等式
+$f(-x)+f(x)>2f(0)=-2$。因为左侧关于 $x$ 连续，
+这个严格不等式在任一内点附近都给出正的积分差，
+所以
+\[
+\int_{-1}^1 f(x)\,\mathrm dx
+=\int_0^1[f(-x)+f(x)]\,\mathrm dx>-2 .
+\]
+故 (C) 成立，(D) 不成立。若取 $f(x)=c x^2-1$（$c>0$），
+则题设成立且积分为 $2c/3-2$，可随 $c$ 取负值、零或正值。
+故 (A)、(B) 均不是必然结论。
+\end{solution}
+
+
+\problem{强化高数第11章·2}{77}
+设 $f(x)$ 是 $[0,1]$ 上的连续函数，利用分部积分法证明
+\[
+\int_0^1\left[\int_{x^2}^{\sqrt x}f(t)\,\mathrm dt\right]\mathrm dx
+=\int_0^1(\sqrt x-x^2)f(x)\,\mathrm dx.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+记 \(F(u)=\int_0^u f(t)\,\mathrm dt\)，则 \(F'=f\)。
+先在 \([\varepsilon,1]\) 对 \(F(\sqrt x)-F(x^2)\) 分部积分，
+其 \(x=1\) 处边界项为零，而 \(x=\varepsilon\) 处
+\(\varepsilon[F(\sqrt\varepsilon)-F(\varepsilon^2)]\to0\)。
+令 \(\varepsilon\to0^+\)，得
+\[
+I=-\int_0^1\frac{\sqrt x}{2}f(\sqrt x)\,\mathrm dx
++\int_0^1 2x^2 f(x^2)\,\mathrm dx .
+\]
+两个新被积函数都能在 \(0\) 处连续补值。
+第一项令 \(t=\sqrt x\)，第二项令 \(t=x^2\)，于是
+\(I=-\int_0^1t^2f(t)\,\mathrm dt+\int_0^1\sqrt t\,f(t)\,\mathrm dt\)，
+即所证等式。
+\end{solution}
+
+
+\problem{强化高数第11章·3}{77}
+设 $f(x)$ 是 $[0,1]$ 上的可导函数，
+$f(0)=f(1)=1$，且
+$\displaystyle\max_{0\le x\le1}\{|f'(x)|\}=1$。
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\frac14<\int_0^1f(x)\,\mathrm dx<\frac12$
+\item $\displaystyle\frac12<\int_0^1f(x)\,\mathrm dx<\frac34$
+\item $\displaystyle\frac34<\int_0^1f(x)\,\mathrm dx<\frac54$
+\item $\displaystyle\frac54<\int_0^1f(x)\,\mathrm dx<\frac74$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 \(\max_{[0,1]}|f'|=1\)，中值定理给
+\[
+f(x)\ge1-x,\quad f(x)\ge1-(1-x)=x,
+\]
+同时 \(f(x)\le1+x,\ f(x)\le2-x\)。
+故
+\[
+1-\min(x,1-x)\le f(x)\le1+\min(x,1-x).
+\]
+积分得 \(3/4\le\int_0^1 f\le5/4\)。
+若某一端取等号，因被积非负连续函数积分为零，
+必有 \(f(x)=1\mp\min(x,1-x)\) 对全部 \(x\) 成立；
+但这些折线在 \(x=1/2\) 不可导，
+与 \(f\) 可导矛盾。
+因此
+\[
+\boxed{\frac34<\int_0^1f(x)\,dx<\frac54},
+\]
+选 \(\boxed{\mathrm C}\)。
+
+两端常数仍可任意逼近。令 \(u=x-\tfrac12\)，取 \(0<\varepsilon<1/2\)，
+定义
+\[
+h_\varepsilon(x)=
+\begin{cases}
+\tfrac12-|u|,&|u|\ge\varepsilon,\\
+\tfrac12-\tfrac{\varepsilon}{2}-\dfrac{u^2}{2\varepsilon},&|u|<\varepsilon.
+\end{cases}
+\]
+在两个拼接点，函数值与一阶导数相接；
+且 \(h_\varepsilon(0)=h_\varepsilon(1)=0\)、\(\max|h_\varepsilon'|=1\)。
+于是 \(f_\varepsilon=1\pm h_\varepsilon\) 都满足题设。
+当 \(\varepsilon\downarrow0\)，\(h_\varepsilon\) 一致趋于 \(\min(x,1-x)\)，
+故两族积分分别趋于 \(5/4\) 和 \(3/4\)。
+\end{solution}
+
+
+\problem{强化高数第11章·4}{77}
+证明
+\[
+\int_0^1\left(\int_x^{\sqrt x}\frac{\sin t}{t}\,\mathrm dt\right)\mathrm dx
+=1-\sin1.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+原题要求证明
+\[
+I=\int_0^1\left(\int_x^{\sqrt{x}}
+\frac{\sin t}{t}\,\mathrm dt\right)\mathrm dx=1-\sin1.
+\]
+由于 $0\le x\le1$ 时有 $x\le\sqrt x$，
+且 $\sin t/t$ 在 $t=0$ 按极限1连续延拓，
+积分区域紧致、被积函数有界，故可用Fubini定理换序。
+区域精确为
+\[
+D=\{(x,t):0\le x\le1,\ x\le t\le\sqrt x\}
+ =\{(x,t):0\le t\le1,\ t^2\le x\le t\}.
+\]
+据此
+\[
+\begin{aligned}
+I&=\int_0^1\!\left(
+\int_{t^2}^{t}\frac{\sin t}{t}\,\mathrm dx
+\right)\mathrm dt\\
+&=\int_0^1(1-t)\sin t\,\mathrm dt\\
+&=\underbrace{\int_0^1\sin t\,\mathrm dt}_{1-\cos1}
+-\underbrace{\int_0^1t\sin t\,\mathrm dt}_{\sin1-\cos1}\\
+&=\boxed{1-\sin1}.
+\end{aligned}
+\]
+独立校验内层区间宽度$t-t^2\ge0$，
+并取极限$t\to0$时$(t-t^2)\sin t/t\to0$，
+积分端点不存在伪奇性。证毕。
+\end{solution}
+
+
+\problem{强化高数第11章·5}{77}
+设函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，对任意 $x\in[a,b]$，满足
+$\int_a^x g(t)\,\mathrm dt\le\int_a^x f(t)\,\mathrm dt$，
+且 $\int_a^b g(t)\,\mathrm dt=\int_a^b f(t)\,\mathrm dt$。
+证明
+\[
+\int_a^b xf(x)\,\mathrm dx\le\int_a^b xg(x)\,\mathrm dx.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+令
+\(H(x)=\int_a^x[f(t)-g(t)]\,dt\)。
+题设给 \(H(x)\ge0\) 对全部 \(x\in[a,b]\) 成立，
+且 \(H(a)=H(b)=0\)。
+由分部积分，
+\[
+\int_a^b x[f(x)-g(x)]\,dx
+=\bigl[xH(x)\bigr]_a^b-\int_a^b H(x)\,dx
+=-\int_a^bH(x)\,dx\le0.
+\]
+故
+\(\boxed{\int_a^b xf(x)\,dx\le\int_a^b xg(x)\,dx}\)。
+无需假设 \(f\) 或 \(g\) 逐点非负。
+
+对非退化区间，等号当且仅当 \(f=g\)：若取等，
+非负连续函数 \(H\) 的积分为零，故 \(H\equiv0\)，对其求导即得 \(f=g\)。
+同理，若将权 \(x\) 换为任一一阶连续可导且 \(w'\ge0\) 的函数 \(w(x)\)，
+仍有 \(\int_a^b w(f-g)=-\int_a^b w'H\le0\)。
+\end{solution}
+
+
+\problem{强化高数第11章·6}{77}
+设 $f(x)$ 在 $[0,1]$ 上可导，$f(0)=0$，且对任意 $x\in[0,1]$，有 $0<f'(x)<1$。
+证明
+\[
+\left[\int_0^1f(x)\,\mathrm dx\right]^2
+>\int_0^1[f(x)]^3\,\mathrm dx.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+中值定理给 \(f(x)>0\)（\(0<x\le1\)）。
+令 \(F(x)=\int_0^x f(t)\,\mathrm dt\)，则
+\[
+(2F-f^2)'=2f(1-f')>0 \qquad(0<x<1).
+\]
+由 \(F(0)=f(0)=0\) 可知 \(2F(x)>f(x)^2\)（\(0<x\le1\)）。
+乘正数 \(f(x)\) 后积分，并用 \(F'=f\)，得
+\[
+\int_0^1 f(x)^3\,\mathrm dx
+< 2\int_0^1 F(x)F'(x)\,\mathrm dx
+=F(1)^2
+=\left[\int_0^1 f(x)\,\mathrm dx\right]^2 .
+\]
+\end{solution}
+
+
+\problem{强化高数第11章·7}{77}
+设 $0\le f(x)\le\pi$，$f'(x)\ge m>0$（$a\le x\le b$）。
+证明
+\[
+\left|\int_a^b\sin f(x)\,\mathrm dx\right|\le\frac2m.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+因 \(0\le f(x)\le\pi\)，有 \(\sin f(x)\ge0\)。
+定义
+\[
+H(x)=-\cos f(x)-m\int_a^x\sin f(t)\,dt .
+\]
+由链式法则，\(H'(x)=[f'(x)-m]\sin f(x)\ge0\)。
+故 \(H(b)\ge H(a)\)，从而
+\[
+0\le m\int_a^b\sin f(x)\,dx
+\le\cos f(a)-\cos f(b)\le2.
+\]
+因此 \(\boxed{\left|\int_a^b\sin f(x)\,dx\right|\le2/m}\)。
+
+若 \(a<b\)，要取等必须同时有 \(f(a)=0,\ f(b)=\pi\) 及 \(H(b)=H(a)\)。
+因 \(H\) 非减，后者使 \(H\) 在整个区间为常数。
+又 \(f'\ge m>0\) 使 \(0<f(x)<\pi\) 对每个内点成立，
+因此由 \(H'=0\) 得 \(f'(x)=m\)。反之，
+\(f(x)=m(x-a)\) 且 \(m(b-a)=\pi\) 时恰能取等。
+\end{solution}
+
+
+\problem{强化高数第11章·8（1）}{77}
+设函数 $F(x)=\int_0^x f(t)\,\mathrm dt$ 在 $[0,1]$ 上二阶连续可导，
+$\int_0^1f(x)\,\mathrm dx=1$，且
+$\int_0^{1/2}f(x)\,\mathrm dx>\frac14$。
+证明：存在 $\xi\in(0,1)$，使得 $f'(\xi)<2$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(F(x)=\int_0^x f(t)\,\mathrm dt\)、\(G(x)=F(x)-x^2\)。
+则 \(G(0)=G(1)=0\)、\(G(1/2)>0\)。
+分别在 \([0,1/2]\)、\([1/2,1]\) 上使用中值定理，可取 \(u<1/2<v\)，
+使 \(G'(u)>0>G'(v)\)。再在 \([u,v]\) 上对 \(G'\) 使用中值定理，
+得某个 \(\xi\) 满足 \(G''(\xi)<0\)，即 \(\boxed{F''(\xi)<2}\)。
+若 \(f\) 在 \((0,1)\) 连续，则微积分基本定理给出 \(F'=f\)，
+从而在该点有 \(f'(\xi)=F''(\xi)<2\)。
+
+\textbf{题设辨析。}原印只说明 \(F\in C^2[0,1]\)，
+没有给出 \(f\) 连续。若按此条件逐字理解，\(f'\) 甚至可以处处不存在。
+例如取 \(f(t)=1+h(t)\)：若 \(t\in[0,1]\) 是最简分母为 \(2^m\) 的二进有理数，则
+\(h(t)=2^{-m/2}\)；其他点令 \(h(t)=0\)。
+将 \(h\) 截断为只保留 \(m\le N\) 的情形，所得函数只有有限处非零，
+而截断误差一致不超过 \(2^{-(N+1)/2}\)，故 \(h\) 黎曼可积且任意区间积分为零。
+于是 \(F(x)=x\)，满足 \(F(1)=1\)、\(F(1/2)=1/2>1/4\)。
+但 \(h\) 在二进有理点不连续；在其他内点 \(t\)，取距离不超过 \(2^{-m}\) 的
+二进网格点 \(t_m\)，则 \(h(t_m)\ge2^{-m/2}\)，
+差商绝对值至少为 \(2^{m/2}\)，故也不可导。
+补充 \(f\) 在 \((0,1)\) 连续，或将第（1）问改为 \(F''(\xi)<2\)，可使结论成立。
+\end{solution}
+
+
+\problem{强化高数第11章·8（2）}{77}
+承第8题，若当 $0<x<1$ 时有 $f'(x)\ne2$，证明
+$\displaystyle\int_0^x f(t)\,\mathrm dt>x^2$。
+\end{tcolorbox}
+
+\begin{solution}
+本问的附加条件 \(f'(x)\ne2\) 对每个 \(x\in(0,1)\) 成立，
+其中包含这些内点的导数存在性。因此 \(f\) 在内点连续，
+微积分基本定理使 \(F'=f\)，从而 \(F''=f'\)。
+由第（1）问针对 \(F''\) 的证明，有某点 \(F''(\xi)<2\)。
+由于 \(F''\) 连续且在内点处处不等于 \(2\)，介值定理给出
+\(F''(x)<2\) 在整个 \((0,1)\) 上成立。
+令 \(G(x)=F(x)-x^2\)，则 \(G''<0\)、\(G(0)=G(1)=0\)，
+故严格凹性给出 \(G(x)>(1-x)G(0)+xG(1)=0\)。
+于是 \(\boxed{\int_0^x f(t)\,\mathrm dt>x^2}\) 对 \(0<x<1\) 成立。
+\end{solution}
+

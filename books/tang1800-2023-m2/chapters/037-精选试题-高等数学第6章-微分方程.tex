@@ -1,0 +1,314 @@
+% >>> SOURCE chapters/高等数学/125-精选试题重积分综合与微分方程开篇物理141页.tex
+% 源：原PDF物理141页（印刷133页）；重积分12—26与微分方程1。
+\section{精选试题·微分方程（物理141页）}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\problem{精选试题微分方程1}{141}
+设 $\varphi(u)$ 可导且 $\varphi(0)=1$，二元函数 $z=\varphi(x+y)e^{xy}$ 满足 $z_x+z_y=0$，求 $\varphi(u)$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x+y$。由链式法则，
+\[
+z_x+z_y=e^{xy}\bigl(2\varphi'(u)+u\varphi(u)\bigr).
+\]
+故 $(e^{u^2/4}\varphi(u))'=0$。由 $\varphi(0)=1$，
+得到 $\boxed{\varphi(u)=e^{-u^2/4}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/125-精选试题重积分综合与微分方程开篇物理141页.tex
+
+
+% >>> SOURCE chapters/高等数学/126-精选试题微分方程原PDF142页.tex
+% 源：原PDF物理142页（印刷134页），精选微分方程2—21；按原版题号录入。
+\section{精选试题·微分方程（物理142页）}
+\problem{精选试题微分方程2}{142}
+微分方程 $y''-y=e^x+1$ 的一个特解具有何种形式？原书选项为（A）$ae^x+b$；（B）$axe^x+b$；（C）$ae^x+bx$；（D）$axe^x+bx$（$a,b$ 为常数）。
+\end{tcolorbox}
+\begin{solution}
+对应齐次方程的特征根为 $1,-1$。常数激励可取常数特解，而 $e^x$ 与齐次解共振，必须乘 $x$。取 $y_p=axe^x+b$，代入得 $2ae^x-b=e^x+1$，故 $a=1/2,b=-1$。选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{精选试题微分方程3}{142}
+以下哪一微分方程以 $y=C_1e^x+C_2\cos2x+C_3\sin2x$（$C_i$ 为任意常数）为通解？
+（A）$y'''+y''-4y'-4y=0$；
+（B）$y'''+y''+4y'+4y=0$；
+（C）$y'''-y''-4y'+4y=0$；
+（D）$y'''-y''+4y'-4y=0$。
+\end{tcolorbox}
+\begin{solution}
+三个特征根为 $1,2i,-2i$，故特征多项式
+$(\lambda-1)(\lambda^2+4)=\lambda^3-\lambda^2+4\lambda-4$。于是方程为
+$\boxed{y'''-y''+4y'-4y=0}$，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{精选试题微分方程4}{142}
+设 $y=y(x)$ 满足
+$\Delta y=\dfrac{(2y+1)x}{x^2+1}\Delta x+o(\Delta x)$，且 $y(0)=0$，求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+由增量定义 $y'=\frac{x(2y+1)}{x^2+1}$。令 $w=2y+1$，则
+$w'=\frac{2x}{x^2+1}w$，积分得 $w=C(x^2+1)$。由 $w(0)=1$ 知 $C=1$，故
+$\boxed{y(x)=x^2/2}$。
+也可直接验证 \((w/(1+x^2))'=0\)，不用预设 \(w\ne0\)，且初值确定唯一常数。
+\end{solution}
+
+\problem{精选试题微分方程5}{142}
+设 $f(x)$ 在 $\mathbb R$ 上有定义，且对任意实数 $a,b$ 都有
+$f(a+b)=e^af(b)+e^bf(a)$，又 $f'(0)=1$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=e^{-x}f(x)$，则 $g(a+b)=g(a)+g(b)$。
+取 $a=b=0$ 得 $g(0)=f(0)=0$，因而 $g'(0)=f'(0)=1$。
+由加法关系，对任意实数 $x$ 都有
+\[
+\lim_{h\to0}\frac{g(x+h)-g(x)}h=\lim_{h\to0}\frac{g(h)}h=1.
+\]
+故 $g(x)=x$，所以 $\boxed{f(x)=xe^x}$。代入可验证原函数方程和导数条件。
+\end{solution}
+
+\problem{精选试题微分方程6}{142}
+设 $f(u)$ 在 $u>0$ 一阶连续可导、$f(1)=0$。二元函数 $z=f(e^x-e^y)$ 满足 $z_x+z_y=1$，求 $f(u)$。
+\end{tcolorbox}
+\begin{solution}
+置 $u=e^x-e^y>0$。由链式法则
+$z_x+z_y=(e^x-e^y)f'(u)=u f'(u)=1$。故 $f'(u)=1/u$，积分后由 $f(1)=0$ 得
+$\boxed{f(u)=\ln u}$（$u>0$）。
+对任意 \(u>0\)，取 \(y=0,\ x=\ln(1+u)\) 即可使 \(e^x-e^y=u\)，
+所以导出的方程覆盖全部 \(u>0\)。
+\end{solution}
+
+\problem{精选试题微分方程7}{142}
+求微分方程 $xy\,dy/dx=x^2+y^2$ 满足 $y|_{x=e}=2e$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在包含 $x=e$ 的正半轴区间令 $v=y/x$，原式化为
+$v^2+xvv'=1+v^2$。积分得 $v^2=2\ln x+C$。
+由 $v(e)=2$ 得 $C=2$，选与初值同号的分支，
+\[
+\boxed{y=x\sqrt{2\ln x+2},\qquad x>e^{-1}}.
+\]
+区间内根号为正，公式可微且满足方程。在 $x=e^{-1}$ 时连续极限为 $y=0$，
+但原方程左端为零而右端为 $x^2>0$，所以不能跨过该点作可微延拓。
+\end{solution}
+
+\problem{精选试题微分方程8}{142}
+求微分方程 $x\,dy/dx=y(\ln y-\ln x)$ 的通解（$x>0,y>0$）。
+\end{tcolorbox}
+\begin{solution}
+令 $y=xv$（$v>0$），则
+$x(v+xv')=xv\ln v$，即
+$xv'=v(\ln v-1)$。置 $w=\ln v$，有 $xw'=w-1$，解得 $w-1=Cx$（在 $x>0$ 上）。故
+$\boxed{y=x e^{1+Cx}}$。
+因为 \(((w-1)/x)'=0\)，求通解无需除以 \(w-1\)，所以 \(w=1\) 的分支也被包含（\(C=0\)）。
+\end{solution}
+
+\problem{精选试题微分方程9}{142}
+求微分方程 $y'+y/x=1/[x(x^2+1)]$ 的通解（$x\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+两边乘 $x$，得 $(xy)'=1/(1+x^2)$。积分即
+$xy=\arctan x+C$，故
+$\boxed{y=(\arctan x+C)/x}$，在任一不穿过 $0$ 的区间成立。
+若把通解理解为在 \(\mathbb R\setminus\{0\}\) 上定义，左右两个连通分支可分别取独立的常数。
+\end{solution}
+
+\problem{精选试题微分方程10}{142}
+求微分方程 $xy'+(1-x)y=e^{2x}$（$x>0$）满足 $\lim_{x\to0^+}y(x)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+标准化后积分因子为 $\mu=x e^{-x}$，于是
+$(xe^{-x}y)'=e^x$，从而 $xe^{-x}y=e^x+C$。
+欲使 $y$ 在 $0^+$ 趋于有限数，必须 $C=-1$；此时
+\[
+\boxed{y(x)=\frac{e^x(e^x-1)}x},
+\]
+且极限为 $1$。
+\end{solution}
+
+\problem{精选试题微分方程11}{142}
+求微分方程 $y'+y\cos x=(\ln x)e^{-\sin x}$ 的通解（$x>0$）。
+\end{tcolorbox}
+\begin{solution}
+积分因子为 $e^{\sin x}$，有
+$(e^{\sin x}y)'=\ln x$。
+因为 \((x\ln x-x)'=\ln x\)，积分后有 \(e^{\sin x}y=x\ln x-x+C\)。
+所以
+\[
+\boxed{y=e^{-\sin x}(x\ln x-x+C)}.
+\]
+\end{solution}
+
+\problem{精选试题微分方程12}{142}
+求微分方程 $x\,dy/dx-2y=x\ln x$ 满足 $y(1)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$，写成 $y'-2y/x=\ln x$。乘积分因子 $x^{-2}$：
+$(y/x^2)'=(\ln x)/x^2$。
+积分得 $y/x^2=-(\ln x+1)/x+C$，即
+$y=Cx^2-x(\ln x+1)$。由 $y(1)=0$ 得 $C=1$，故
+$\boxed{y=x^2-x\ln x-x}$。
+\end{solution}
+
+\problem{精选试题微分方程13}{142}
+求微分方程 $(1-x^2)y''-xy'=0$ 满足 $y(0)=0,\ y'(0)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+置 $v=y'$，则
+$(1-x^2)v'-xv=0$，故在 $|x|<1$ 时
+$v=C(1-x^2)^{-1/2}$。由 $v(0)=1$ 得 $C=1$，积分得 $y=\arcsin x+C_2$。由 $y(0)=0$ 得
+$\boxed{y=\arcsin x}$（$|x|<1$）。
+该初值解的最大开区间为 \((-1,1)\)。
+当 \(x\) 从区间内趋于任一端点，\(y'(x)=1/\sqrt{1-x^2}\) 发散，因此无法作经典可微延拓。
+
+也可在端点直接检查差商。若连续补上 \(y(1)=\pi/2\)，令
+\(x=\cos h\)（\(h\downarrow0\)），则
+\[
+\frac{y(1)-y(x)}{1-x}=\frac{h}{1-\cos h}\longrightarrow+\infty.
+\]
+在 \(-1\) 处由反正弦的奇性得到同样的发散。
+因此即使先连续补值，两个端点仍没有有限的单侧导数。
+\end{solution}
+
+\problem{精选试题微分方程14}{142}
+已知微分方程 $y'+y=f(x)$，其中
+$f(x)=\begin{cases}2,&0\le x\le1,\\0,&x>1,\end{cases}$
+求满足 $y(0)=0$ 的解。
+\end{tcolorbox}
+\begin{solution}
+对 $0\le x<1$ 解 $y'+y=2$ 并代入初值，
+得 $y=2(1-e^{-x})$。对 $x>1$ 解齐次方程并要求在 $x=1$ 连续，
+得分段解
+\[
+\boxed{y(x)=\begin{cases}
+2(1-e^{-x}),&0\le x\le1,\\
+2(1-e^{-1})e^{-(x-1)},&x>1.
+\end{cases}}
+\]
+在 $x=1$ 处左导数为 $2/e$，右导数为 $-2+2/e$。
+所以这是分段经典解，也是几乎处处满足方程的连续解。
+若要求在 $x=1$ 也可导且逐点满足方程，则原印条件下没有这样的解。
+若采用绝对连续解的定义，积分因子给出唯一公式
+\(y(x)=e^{-x}\int_0^x e^t f(t)\,\mathrm dt\)，从而直接得到上述两段并确定拼接值。
+\end{solution}
+
+\problem{精选试题微分方程15}{142}
+解方程 $(3x^2+2)y''=6xy'$，已知解与 $e^x-1$（$x\to0$）为等价无穷小。
+\end{tcolorbox}
+\begin{solution}
+因为
+\[
+\left(\frac{y'}{3x^2+2}\right)'=\frac{(3x^2+2)y''-6xy'}{(3x^2+2)^2}=0,
+\]
+通解为 $y=C(x^3+2x)+D$，包括 $y'$ 恒为零的分支。
+由 $e^x-1\sim x$ 及题给等价无穷小条件，得到 $D=0$、$2C=1$，
+故 $\boxed{y=x+x^3/2}$。
+\end{solution}
+
+\problem{精选试题微分方程16}{142}
+求微分方程 $yy''+(y')^2=0$ 满足 $y(0)=1,\ y'(0)=1/2$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+左边为 $(yy')'$，故 $yy'=C$，由初值得 $C=1/2$。于是 $(y^2)'=1$，故 $y^2=1+x$，由 $y(0)=1>0$ 选正分支，
+$\boxed{y=\sqrt{1+x}}$（$x>-1$ 的相应局部区间）。
+这是包含初值点的最大经典解区间。由 \(y^2=1+x\)，在 \(x<-1\) 不存在实值解，且在 \(x=-1\) 有 \(y=0\)，与 \(yy'=1/2\) 不相容。
+\end{solution}
+
+\problem{精选试题微分方程17}{142}
+设 $y=y(x)$ 满足 $y''-3y'+2y=2e^x$，且图形在 $(0,1)$ 处的切线与曲线 $y=x^2-x+1$ 在该点的切线重合，求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+特征根为 $1,2$，因右端与特征根 $1$ 共振，一个特解为 $-2xe^x$。通解
+$y=C_1e^x+C_2e^{2x}-2xe^x$。
+切线条件即 $y(0)=1,y'(0)=-1$，给出
+$C_1+C_2=1$、$C_1+2C_2-2=-1$，故 $C_1=1,C_2=0$。答案
+$\boxed{y=(1-2x)e^x}$。
+\end{solution}
+
+\problem{精选试题微分方程18}{142}
+求微分方程 $y''-y=4\cos x+e^x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次通解 $C_1e^x+C_2e^{-x}$。对 $4\cos x$ 试 $A\cos x+B\sin x$，取 $A=-2,B=0$；对共振项 $e^x$ 取 $+\frac12xe^x$，代入可直接检查。因此
+\[
+\boxed{y=C_1e^x+C_2e^{-x}-2\cos x+\frac12xe^x}.
+\]
+\end{solution}
+
+\problem{精选试题微分方程19}{142}
+设连续函数 $f(x)$ 满足
+$\displaystyle\int_0^1[f(x)+xf(xt)]\,dt$ 与 $x$ 无关，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+当 $x\ne0$ 时，换元 $u=xt$ 得
+$f(x)+\int_0^xf(u)du=C$，并且 $x=0$ 时 $C=f(0)$。由右端关系 $f$ 可导，再求导得 $f'+f=0$。故
+$\boxed{f(x)=Ce^{-x}}$（任意常数 $C$），代回原式确为常数 $C$。
+\end{solution}
+
+\problem{精选试题微分方程20}{142}
+设 $f(x)$ 二阶可导，且
+$\displaystyle\int_0^xf(t)\,dt+\int_0^x t f(x-t)\,dt=x$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+第二项换元 $u=x-t$ 得 $\int_0^x(x-u)f(u)du$。两边对 $x$ 求导，
+$f(x)+\int_0^xf(u)\,du=1$；
+再求导 $f'+f=0$，而 $x=0$ 处上式给出 $f(0)=1$。因此
+$\boxed{f(x)=e^{-x}}$。代回一阶积分关系和原式均成立。
+
+对 \(f(u)=e^{-u}\)，第一个有向积分是 \(1-e^{-x}\)。
+第二个换元后为 \(\int_0^x(x-u)e^{-u}\,\mathrm du=x-1+e^{-x}\)。
+这两个公式对正负 \(x\) 都成立，求和恰为 \(x\)，
+故求导得到的唯一候选解确实满足原式。
+\end{solution}
+
+\problem{精选试题微分方程21}{142}
+设 $u=f(\ln\sqrt{x^2+y^2})$ 满足
+$\displaystyle u_{xx}+u_{yy}=(x^2+y^2)^{3/2}$，求 $f(t)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+令 $r=\sqrt{x^2+y^2}>0$，$t=\ln r$。对径向函数 $u=f(\ln r)$，
+\[
+\Delta u=u_{rr}+\frac1r u_r=\frac{f''(\ln r)}{r^2}.
+\]
+因此 $f''(t)=r^5=e^{5t}$。两次积分得
+\[
+\boxed{f(t)=\frac1{25}e^{5t}+C_1t+C_2}.
+\]
+
+具体地，设 \(U(r)=f(\ln r)\)，则 \(U'(r)=f'(\ln r)/r\)、
+\(U''(r)=[f''(\ln r)-f'(\ln r)]/r^2\)。
+与 \(U'(r)/r\) 相加，两个一阶导数项恰相消。
+原式只在 \(r>0\) 有定义。若还要求连续延拓到原点，
+因所得 \(U(r)=r^5/25+C_1\ln r+C_2\)，必须且只需 \(C_1=0\)。
+此时 \(r^5\) 的二阶偏导均可连续延拓为零，
+延拓后的拉普拉斯方程在原点也成立。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/126-精选试题微分方程原PDF142页.tex

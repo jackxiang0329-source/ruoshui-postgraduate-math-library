@@ -1,0 +1,183 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/线性代数/86-向量空间-填空801至803及解答804至810.tex
+\section{线性代数：向量空间填空801—803与解答804—810}
+\problem{填空801}{390}
+$\mathbb R^3$ 的一组基为 $\alpha_1=(1,1,0)^T$、$\alpha_2=(1,0,1)^T$、$\alpha_3=(0,0,1)^T$。求 $\beta=(2,1,0)^T$ 在该基下的坐标。
+\end{tcolorbox}
+\begin{solution}
+设 $\beta=c_1\alpha_1+c_2\alpha_2+c_3\alpha_3$，按三坐标比较得
+$c_1+c_2=2,c_1=1,c_2+c_3=0$，解出 $c_1=1,c_2=1,c_3=-1$。故所求坐标为
+$\boxed{(1,1,-1)^T}$。反向代入得 $(1,1,0)+(1,0,1)-(0,0,1)=(2,1,0)$。
+\end{solution}
+
+\problem{填空802}{390}
+三维向量空间两组基 $\alpha_i$、$\beta_i$ 满足 $\beta_1=\alpha_1+2\alpha_2+\alpha_3$，$\beta_2=\alpha_1+\alpha_2$，$\beta_3=\alpha_1$。向量 $\xi$ 在 $\beta$ 基下坐标为 $(1,2,2)^T$，求在 $\alpha$ 基下坐标。
+\end{tcolorbox}
+\begin{solution}
+由定义 $\xi=\beta_1+2\beta_2+2\beta_3$，逐项代入：
+\[
+\xi=(\alpha_1+2\alpha_2+\alpha_3)+2(\alpha_1+\alpha_2)+2\alpha_1
+=5\alpha_1+4\alpha_2+\alpha_3.
+\]
+所以坐标是 $\boxed{(5,4,1)^T}$。该转换矩阵的列为各 $\beta$ 在 $\alpha$ 基下的坐标，方向不能反置。
+\end{solution}
+
+\problem{填空803}{390}
+$\mathbb R^3$ 的基 $\alpha_1=(1,1,1)^T,\alpha_2=(1,0,-1)^T,\alpha_3=(1,0,1)^T$ 与
+$\beta_1=(1,2,1)^T,\beta_2=(2,3,4)^T,\beta_3=(3,4,3)^T$。求由 $\alpha$ 基到 $\beta$ 基的过渡矩阵 $P$。
+\end{tcolorbox}
+\begin{solution}
+以原坐标写出两组基的列矩阵
+\[
+ S=\begin{pmatrix}1&1&1\\1&0&0\\1&-1&1\end{pmatrix},
+ \qquad T=\begin{pmatrix}1&2&3\\2&3&4\\1&4&3\end{pmatrix}.
+\]
+按本书的过渡矩阵约定 $T=SP$，所以 $P$ 的第 $j$ 列是 $\beta_j$ 在 $\alpha$ 基下的坐标。
+逐列计算 $2\alpha_1-\alpha_3=\beta_1$、$3\alpha_1-\alpha_2=\beta_2$、
+$4\alpha_1-\alpha_3=\beta_3$，得
+\[
+ \boxed{P=\begin{pmatrix}2&3&4\\0&-1&0\\-1&0&-1\end{pmatrix}}.
+\]
+若同一向量在两基下的坐标是 $u_\alpha,u_\beta$，则
+$Su_\alpha=Tu_\beta=SPu_\beta$，故 $u_\beta=P^{-1}u_\alpha$。
+这解释了为何从 $\alpha$ 坐标变到 $\beta$ 坐标要用 $P^{-1}$。
+\end{solution}
+
+\problem{解答804}{391}
+设 $B$ 是 $5\times4$ 实矩阵，$r(B)=2$；已知
+$\alpha_1=(1,1,2,3)^T$、$\alpha_2=(-1,1,4,-1)^T$、$\alpha_3=(5,-1,-8,9)^T$
+都是 $Bx=0$ 的解。求该解空间的一组规范正交基。
+\end{tcolorbox}
+\begin{solution}
+由秩—零度定理，$\dim\ker B=4-r(B)=2$。先验
+$\alpha_3=2\alpha_1-3\alpha_2$；$\alpha_1,\alpha_2$ 显然不成比例，故它们是解空间的一组基。
+Gram--Schmidt正交化：$\|\alpha_1\|^2=15$，$\alpha_1^T\alpha_2=5$，取
+\[
+v_1=\alpha_1,\qquad v_2=\alpha_2-\frac{\alpha_1^T\alpha_2}{\|\alpha_1\|^2}\alpha_1
+=\frac23(-2,1,5,-3)^T.
+\]
+$\|(-2,1,5,-3)\|^2=39$，且与 $\alpha_1$ 的内积为 $-2+1+10-9=0$。从而规范正交基为
+\[
+\boxed{e_1=\frac1{\sqrt{15}}(1,1,2,3)^T,\qquad
+e_2=\frac1{\sqrt{39}}(-2,1,5,-3)^T}.\]
+两向量均属于 $\operatorname{span}(\alpha_1,\alpha_2)=\ker B$，正交且各自长度为1，故满足全部条件。
+\end{solution}
+
+\problem{解答805（I）}{391}
+在标准基 $e_1,e_2,e_3$ 下，设 $\eta_1=(1,2,3)^T$、$\eta_2=(1,1,-2)^T$、$\eta_3=(-1,0,1)^T$。判断 $\eta_1,\eta_2,\eta_3$ 是否是一组基并证明。
+\end{tcolorbox}
+\begin{solution}
+三个向量的列矩阵
+$M=\begin{pmatrix}1&1&-1\\2&1&0\\3&-2&1\end{pmatrix}$，直接按第一行展开：
+\[\det M=1\cdot1-1\cdot2+(-1)(-7)=6\ne0.\]
+于是 $M$ 可逆，三个向量线性无关，因 $\dim\mathbb R^3=3$，故确实是一组基。
+\end{solution}
+
+\problem{解答805（II）}{391}
+承上题，设 $\alpha=\eta_1+2\eta_2-\eta_3$，求 $\alpha$ 在标准基 $e_1,e_2,e_3$ 下的坐标。
+\end{tcolorbox}
+\begin{solution}
+逐坐标相加：
+\[
+\alpha=(1,2,3)^T+2(1,1,-2)^T-(-1,0,1)^T
+=\boxed{(4,4,-2)^T}.
+\]
+因 $e_i$ 是标准基，上式列向量就是所求坐标。
+\end{solution}
+
+\problem{解答806}{392}
+$\mathbb R^3$ 中坐标变换为 $y_1=x_1-x_2-x_3$、$y_2=-x_1+2x_2$、$y_3=x_1+2x_3$。求对应基变换公式。
+\end{tcolorbox}
+\begin{solution}
+设同一向量在旧基 $(e_1,e_2,e_3)$ 与新基
+$(f_1,f_2,f_3)$ 下的坐标列分别为 $x,y$。
+题给 $y=Tx$，其中
+\[
+T=\begin{pmatrix}1&-1&-1\\-1&2&0\\1&0&2\end{pmatrix},\qquad
+T^{-1}=\begin{pmatrix}1&1/2&1/2\\1/2&3/4&1/4\\-1/2&-1/4&1/4\end{pmatrix}.
+\]
+由 $(e_1,e_2,e_3)x=(f_1,f_2,f_3)y$、$x=T^{-1}y$，
+得 $(f_1,f_2,f_3)=(e_1,e_2,e_3)T^{-1}$，即
+\[
+\boxed{\begin{aligned}
+f_1&=e_1+\tfrac12e_2-\tfrac12e_3,\\
+f_2&=\tfrac12e_1+\tfrac34e_2-\tfrac14e_3,\\
+f_3&=\tfrac12e_1+\tfrac14e_2+\tfrac14e_3 .
+\end{aligned}}
+\]
+矩阵的第 $j$ 列是 $f_j$ 在旧基中的坐标。
+\end{solution}
+
+\problem{解答807}{392}
+证明向量 $\alpha_1=(0,1,1)$、$\alpha_2=(1,0,1)$、$\alpha_3=(1,1,0)$ 所生成的空间就是 $\mathbb R^3$。
+\end{tcolorbox}
+\begin{solution}
+把三个向量作为列，得 $M=\begin{psmallmatrix}0&1&1\\1&0&1\\1&1&0\end{psmallmatrix}$。行列式由第一行展开为
+$\det M=-1(0-1)+1(1-0)=2\ne0$。故三列线性无关，构成 $\mathbb R^3$ 的基，其张成空间恰等于 $\mathbb R^3$。
+\end{solution}
+
+\problem{解答808}{392}
+$V_1=\operatorname{span}\{\alpha_1=(1,1,0,0),\alpha_2=(1,0,1,1)\}$，$V_2=\operatorname{span}\{\beta_1=(2,-1,3,3),\beta_2=(0,1,-1,-1)\}$。证明 $V_1=V_2$。
+\end{tcolorbox}
+\begin{solution}
+直接逐坐标验证
+\[
+ \beta_1=-\alpha_1+3\alpha_2,\qquad \beta_2=\alpha_1-\alpha_2,
+\]
+故 $V_2\subseteq V_1$。反过来，联立两式给出
+\[
+ \alpha_2=\tfrac12(\beta_1+\beta_2),\qquad
+ \alpha_1=\tfrac12(\beta_1+3\beta_2).
+\]
+这说明 $V_1\subseteq V_2$，所以 $\boxed{V_1=V_2}$。
+\end{solution}
+
+\problem{解答809（I）}{393}
+$e_1,e_2,e_3$ 是三维空间的一组基，给定
+$\alpha_1=e_1+e_3$、$\alpha_2=e_2$、$\alpha_3=e_1+2e_2+2e_3$，及
+$\beta_1=e_1$、$\beta_2=e_1+e_2$、$\beta_3=e_1+e_2+e_3$。
+证明 $\alpha_i$ 和 $\beta_i$ 各自构成基。
+\end{tcolorbox}
+\begin{solution}
+相对于 $e$ 基的两组列矩阵分别为
+\[
+S_\alpha=\begin{pmatrix}1&0&1\\0&1&2\\1&0&2\end{pmatrix},\qquad
+S_\beta=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+$\det S_\alpha=1$、$\det S_\beta=1$，均非零。于是两组向量各有三个线性无关向量，故均为三维空间的一组基。
+\end{solution}
+
+\problem{解答809（II）}{393}
+承上题，求由 $\alpha$ 基到 $\beta$ 基的过渡矩阵 $P$。
+\end{tcolorbox}
+\begin{solution}
+按书后所用约定 $(\beta)=(\alpha)P$，有 $P=S_\alpha^{-1}S_\beta$，用高斯消元或逐列比较，得
+\[\boxed{P=\begin{pmatrix}2&2&1\\2&3&1\\-1&-1&0\end{pmatrix}}.\]
+验证：矩阵乘法给出 $S_\alpha P=S_\beta$，且 $\det P=\det S_\beta/\det S_\alpha=1$，方向与定义一致。
+\end{solution}
+
+\problem{解答809（III）}{393}
+承上题，求由 $\alpha$ 基到 $\beta$ 基的坐标变换公式。
+\end{tcolorbox}
+\begin{solution}
+设同一向量的坐标列分别为 $u=[v]_\alpha$ 和 $w=[v]_\beta$。由
+$v=(\alpha)u=(\beta)w=(\alpha)Pw$，可知 $u=Pw$，故
+\[\boxed{w=P^{-1}u=\begin{pmatrix}1&-1&-1\\-1&1&0\\1&0&2\end{pmatrix}u}.\]
+由上题 $P^{-1}P=E$ 可以直接核验。\emph{注意}基底变换 $P$ 与坐标变换 $P^{-1}$ 的方向相反。
+\end{solution}
+
+\problem{解答810}{393}
+求向量 $\alpha=(3,1,1)^T$ 在基
+$\alpha_1=(1,3,5)^T$、$\alpha_2=(6,3,2)^T$、$\alpha_3=(3,1,0)^T$ 下的坐标。
+\end{tcolorbox}
+\begin{solution}
+列矩阵
+$C=\begin{pmatrix}1&6&3\\3&3&1\\5&2&0\end{pmatrix}$，其行列式 $\det C=1\ne0$，所以确为一组基。设坐标为 $(u,v,w)^T$，解
+\[
+\begin{cases}u+6v+3w=3,\\3u+3v+w=1,\\5u+2v=1,\end{cases}
+\]
+得到 $u=-3,v=8,w=-14$。因此
+$\boxed{[\alpha]_{(\alpha_1,\alpha_2,\alpha_3)}=(-3,8,-14)^T}$；代入验算三坐标分别为 $-3+48-42=3$、$-9+24-14=1$、$-15+16=1$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/86-向量空间-填空801至803及解答804至810.tex

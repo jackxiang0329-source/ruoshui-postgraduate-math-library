@@ -1,0 +1,333 @@
+% BEGIN ORIGINAL SOURCE: 013-随机事件和概率-题面.tex
+\begin{ProofSection}{1.1.1}{事件及其关系和运算}{165--166}
+
+\ProofProblem{1}{165}{对任意事件 \(A,B,C\)，证明（1）\((A+C)(B+C)=AB+C\)；（2）\((A+B)(A+\overline B)(\overline A+B)(\overline A+\overline B)=\varnothing\)；（3）\(AB+\overline AB+A\overline B+\overline A\overline B-\overline{AB}=AB\)；（4）\((A-B)+(A-C)=A-BC\)；（5）\(A-(B+C)=(A-B)-C\)。本章 \(+\) 表示并，连写表示交，上划线表示补。}
+
+\ProofProblem{2}{165}{证明若 \(AB=\varnothing\) 且 \(\overline A\overline B=\varnothing\)，则 \(\overline A=B\)。}
+
+\ProofProblem{3}{165}{证明（1）\((A+B)-B=A-AB=A\overline B\)；（2）\((A+B)-(AB)=A\overline B+\overline AB\)；（3）\(\overline{(AB)+(CD)}=(\overline A+\overline B)(\overline C+\overline D)\)；（4）\((A+B)(A+\overline B)+(\overline A+B)(\overline A+\overline B)=\Omega\)；（5）\((A+B)(A+C)(B+C)=AB+AC+BC\)；（6）\(A-BC=(A-B)+(A-C)\)；（7）\(A-(B+C)=(A-B)-C\)。}
+
+\ProofProblem{4}{165}{证明（1）\((A+B)+(A+\overline B)=\Omega\)；（2）\((A+B)(A+\overline B)=A\)；（3）\((A+B)(\overline A+B)(A+\overline B)=AB\)。}
+
+\ProofProblem{5}{166}{证明（1）\(A\subseteq B\) 蕴含 \(\overline A\supseteq\overline B\)；（2）若 \(A\subseteq B\) 且 \(\overline A\subseteq\overline B\)，则 \(A=B\)；（3）若 \(A,B\) 互为对立事件，则 \(\overline A,\overline B\) 也互为对立事件；（4）若 \(P(B)=1\)，则 \(P(AB)=P(A),\ P(A+B)=1\)。}
+
+\ProofProblem{6}{166}{证明 \(A,\overline AB,\overline{A+B}\) 构成完备事件组。}
+
+\ProofProblem{7}{166}{证明 \(A\subseteq B,\ \overline A\supseteq\overline B,\ A\overline B=\varnothing,\ A+B=B\) 等价。}
+
+\ProofProblem{8}{166}{证明事件运算的对偶律 \(\overline{\bigcup_{i=1}^n A_i}=\bigcap_{i=1}^n\overline{A_i}\) 及 \(\overline{\bigcap_{i=1}^n A_i}=\bigcup_{i=1}^n\overline{A_i}\)。}
+
+\ProofProblem{9}{166}{证明 \(\overline{A+B}C=\overline AC+\overline BC\) 当且仅当 \(AC=BC\)。}
+
+\ProofProblem{10}{166}{电路 \(MN\) 有两个继电器 \(a,b\)。令 \(A,B\) 分别表示对应继电器通路，补事件表示断路。用通断状态说明 \(\overline{A+B}=\overline A\overline B,\ \overline{AB}=\overline A+\overline B\)。\par\begin{center}\begin{tikzpicture}[x=8mm,y=7mm,baseline=0pt]\draw (0,0) node[left]{\(M\)}--(1,0) (1,-.65) rectangle (4,.65) (4,0)--(5,0) node[right]{\(N\)};\node[circle,draw,fill=white,inner sep=1.7pt] at (2.5,.65){\(a\)};\node[circle,draw,fill=white,inner sep=1.7pt] at (2.5,-.65){\(b\)};\end{tikzpicture}\end{center}}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.1.2}{事件的概率}{166--170}
+
+\ProofProblem{1}{166--167}{由概率公理证明（1）\(P(\varnothing)=0\)；（2）\(P(\overline A)=1-P(A)\)；（3）\(P(A-B)=P(A)-P(AB)\)；（4）\(P(A+B)=P(A)+P(B)-P(AB)\)。
+\variant{} 证明 \(P(A\overline B+\overline AB)=P(A)+P(B)-2P(AB)\)。}
+
+\ProofProblem{2}{167}{用古典概率方法证明 \(\sum_{k=0}^n\binom ak\binom b{n-k}=\binom{a+b}n\)（\(n\le a,b\)）。}
+
+\ProofProblem{3}{167}{若 \(P(A)=P(B)=1/2\)，证明 \(P(AB)=P(\overline A\overline B)\)。}
+
+\ProofProblem{4}{167}{证明 \(P(A\cup B)P(AB)\le P(A)P(B)\)。}
+
+\ProofProblem{5}{167}{证明 \(P(AB)^2+P(A+B)^2=P(A)^2+P(B)^2+2P(A\overline B)P(\overline AB)\)。
+\variant{} 证明 \(P(AB)^2+P(\overline AB)^2+P(A\overline B)^2+P(\overline A\overline B)^2\ge1/4\)，并求等号成立的充要条件。}
+
+\ProofProblem{6}{167}{若 \(A_n\) 单调增加，令 \(A=\bigcup_n A_n\)；若单调减少，令 \(A=\bigcap_n A_n\)。证明 \(P(A)=\lim_n P(A_n)\)。}
+
+\ProofProblem{7}{168}{设 \(P(A)=P(B)=P(C)=1/2\) 且 \(P(ABC)=P(\overline A\overline B\overline C)\)。证明 \(2P(ABC)=P(AB)+P(AC)+P(BC)-1/2\)。}
+
+\ProofProblem{8}{168}{若 \(A_1,\ldots,A_n\) 同时出现时 \(A\) 也出现，证明 \(P(A)\ge\sum_{i=1}^nP(A_i)-(n-1)\)。}
+
+\ProofProblem{9}{168}{证明（1）\(P(AB)+P(AC)+P(BC)\ge P(A)+P(B)+P(C)-1\)；（2）\(P(A)\ge P(AB)+P(AC)-P(BC)\)；（3）若 \(A\subseteq B\)，则 \(P(A)\le P(B)\)。}
+
+\ProofProblem{10}{168}{证明任意事件 \(A,B\) 满足 \(|P(AB)-P(A)P(B)|\le1/4\)。}
+
+\ProofProblem{11}{168}{证明在放回或不放回的等概率抽样中，每次抽到不合格品的边缘概率都只取决于不合格品的比例，与第几次抽样无关。}
+
+\ProofProblem{12}{168}{向单位正方形 \([0,1]^2\) 均匀投点 \((X,Y)\)。证明任意实数 \(x,y\) 均有 \(P(X\le x,Y\le y)=P(X\le x)P(Y\le y)\)，并求联合分布函数，说明 \(0\le x,y\le1\) 时它等于 \(xy\)。}
+
+\ProofProblem{13}{168}{设 \(n\) 为正整数，在非退化三角形 \(ABC\) 中均匀取点 \(P\)。证明 \(P\) 到直线 \(AB\) 的距离与 \(C\) 到该直线的距离之比大于 \((n-1)/n\) 的概率为 \(1/n^2\)。}
+
+\ProofProblem{14}{168}{证明（1）\(P(AB)\le\min\{P(A),P(B)\}\le P(A\cup B)\)；（2）\(\max\{P(A),P(B)\}\le P(A\cup B)\le2\max\{P(A),P(B)\}\)。}
+
+\ProofProblem{15}{168--169}{（1）设 \(P(B)>0\)，证明 \(\dfrac{P(A)+P(B)-1}{P(B)}\le\dfrac{P(AB)}{P(B)}\le\dfrac{P(A)+P(B)}{P(B)}\)，以及 \(P(A\mid B)\ge1-P(\overline A)/P(B)\)。（2）设 \(P(A)>0,\ P(B)>0\)。若 \(P(B\mid A)\le P(B)\)，证明 \(P(A\mid B)\le P(A)\)。}
+
+\ProofProblem{16}{169}{设 \(P(A)=a,\ P(B)=1-b>0\)，证明 \((a-b)/(1-b)\le P(A\mid B)\le a/(1-b)\)。}
+
+\ProofProblem{17}{169}{设 \(A>a\) 均为正整数。用概率方法证明 \(\sum_{k=0}^{A-a}\prod_{j=0}^{k-1}(A-a-j)/(A-1-j)=A/a\)，其中 \(k=0\) 时乘积为 \(1\)。}
+
+\ProofProblem{18}{169}{证明 \(P(\bigcup_{i=1}^n A_i)\le\sum_i P(A_i)\)（\(n\ge2\)）。
+\variant{1} 记 \(C_i^{(n)}\) 为 \(A_1,\ldots,A_n\) 中至少 \(i\) 个发生的事件，证明 \(\sum_i P(C_i^{(n)})=\sum_iP(A_i)\)。
+\variant{2} 证明 \(\prod_i P(C_i^{(n)})\le\prod_iP(A_i)\)。}
+
+\ProofProblem{19}{169--170}{证明容斥公式 \(P(\bigcup_i A_i)=\sum_{j=1}^n(-1)^{j-1}S_j^{(n)}\)，其中 \(S_j^{(n)}\) 为所有 \(j\) 重交的概率之和，\(S_0^{(n)}=1\)。
+\variant{1} 证明恰有 \(r\) 个事件发生的概率是 \(\sum_{k=0}^{n-r}(-1)^k\binom{r+k}{r}S_{r+k}^{(n)}\)（\(r=0,\ldots,n\)）。
+\variant{2} 当 \(1\le r\le n\) 时，证明至少有 \(r\) 个发生的概率是 \(\sum_{k=0}^{n-r}(-1)^k\binom{r+k-1}{r-1}S_{r+k}^{(n)}\)。
+\variant{3} 分母为正时，证明 \(P(\bigcup_iA_i)\ge(\sum_iP(A_i))^2/[\sum_iP(A_i)+2\sum_{i<j}P(A_iA_j)]\)。}
+
+\ProofProblem{20}{170}{证明（1）\(P(\bigcap_{k=1}^n A_k)\ge1-\sum_{k=1}^n P(\overline A_k)\)；（2）\(P(\bigcap_{k=1}^n A_k)\ge\sum_{k=1}^nP(A_k)-(n-1)\)。}
+
+\ProofProblem{21}{170}{证明若 \(AB=\varnothing\) 且 \(\overline A\overline B=\varnothing\)，则 \(\overline A=B\)。}
+
+\ProofProblem{22}{170}{设 \(0<P(A),P(B)<1\) 且 \(A\supseteq B\)。证明 \(P(\overline A+\overline B)=P(\overline B)\)。}
+
+\ProofProblem{23}{170}{若 \(A,B\) 同时出现时 \(C\) 也出现，证明 \(P(C)\ge P(A)-P(\overline B)\)。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.1.3}{独立事件和独立试验}{171--173}
+
+\ProofProblem{1}{171}{设 \(A,B\) 是任意二事件，证明（1）若它们独立且 \(A\subseteq B\)，则 \(P(A)=0\) 或 \(P(B)=1\)；（2）若它们独立且不相容，则至少一个概率为零。}
+
+\ProofProblem{2}{171}{在单位正方形 \([0,1]^2\) 内均匀投点 \((X,Y)\)。令 \(A=\{X\le1/2\}, B=\{Y\le1/2\}, C=\{(X-1/2)(Y-1/2)<0\}\)。证明三者两两独立但不相互独立，且 \(AB\) 与 \(C\) 不独立。\par\begin{center}\begin{tikzpicture}[x=22mm,y=22mm,baseline=0pt]\draw[->] (-.18,0)--(1.21,0) node[right]{\(x\)};\draw[->] (0,-.18)--(0,1.18) node[above]{\(y\)};\draw (0,0) rectangle (1,1) (.5,0)--(.5,1) (0,.5)--(1,.5);\node[below left] at (0,0){\(O\)};\node[left] at (0,.5){\(\tfrac12\)};\node[left] at (0,1){\(1\)};\node[below] at (.5,0){\(\tfrac12\)};\node[below] at (1,0){\(1\)};\node at (.25,.75){\(D\)};\node at (.25,.25){\(E\)};\node at (.75,.25){\(F\)};\end{tikzpicture}\end{center}}
+
+\ProofProblem{3}{171}{在面积为 \(1\) 的正方形 \(\Omega\) 内均匀投点。图中 \(A\) 为中间横带，\(B\) 为中间竖带，\(C\) 为阴影区。证明 \(A,B\) 独立，但给定 \(C\) 时不条件独立。\par\begin{center}\begin{tikzpicture}[x=9mm,y=9mm,baseline=0pt]\fill[gray!40] (0,0) rectangle (3,1);\fill[gray!40] (2,1) rectangle (3,3);\draw (0,0) rectangle (3,3) (1,0)--(1,3) (2,0)--(2,3);\draw[dashed] (0,1)--(3,1) (0,2)--(3,2);\node[above left] at (0,3){\(\Omega\)};\node[left] at (0,1.5){\(A\)};\node[above] at (1.5,3){\(B\)};\node at (1.5,1.5){\(AB\)};\node at (2.5,.5){\(C\)};\end{tikzpicture}\end{center}}
+
+\ProofProblem{4}{171}{证明若 \(A\) 与自己独立，则 \(P(A)=0\) 或 \(P(A)=1\)。}
+
+\ProofProblem{5}{171--172}{若 \(A,B,C\) 两两独立，证明三者相互独立当且仅当 \(A\) 和 \(B-C\) 独立。
+\variant{} 证明三者相互独立当且仅当它们两两独立，且任一事件与其余二事件的并、差、交都独立。}
+
+\ProofProblem{6}{172}{证明每个条件都足以使 \(A,B\) 独立。（1）至少一个事件概率为 \(0\) 或 \(1\)；（2）\(0<P(A)<1\)，且 \(P(B\mid A)=P(B\mid\overline A)\)。}
+
+\ProofProblem{7}{172}{证明（1）概率为 \(0\) 或 \(1\) 的事件和任意事件独立；（2）概率均不为 \(0,1\) 的两个不相容事件不独立。}
+
+\ProofProblem{8}{172}{若 \(A,B\) 独立，证明 \(\overline A,B\)，\(A,\overline B\)，\(\overline A,\overline B\) 都独立。
+\variant{} 证明有限个相互独立事件中，任选若干事件以其补代替后，所得事件仍相互独立。}
+
+\ProofProblem{9}{172}{四个相同的球中，三个分别标 \(1,2,3\)，第四个同时标 \(1,2,3\)。等概率取一球，\(A_k\) 为所取球标有 \(k\)。证明 \(A_1,A_2,A_3\) 两两独立而不相互独立。}
+
+\ProofProblem{10}{172}{若 \(A\) 分别与 \(B_1,B_2\) 独立，且 \(B_1,B_2\) 不相容，证明 \(A\) 分别与 \(B_1+B_2,\ B_1-B_2,\ B_1B_2\) 独立。}
+
+\ProofProblem{11}{172--173}{在相应条件概率有定义时，证明下列每条等式均等价于 \(A,B\) 独立。（1）\(P(B\mid A)=P(B)\)；（2）\(P(B\mid A)=P(B\mid\overline A)\)；（3）\(P(A\mid B)=P(A)\)；（4）\(P(B\mid A)+P(\overline B\mid\overline A)=1\)。}
+
+\ProofProblem{12}{173}{独立掷公平骰子两次，\(A\) 为第一次点数为偶，\(B\) 为第二次点数为奇，\(C\) 为两点数之和为奇。证明 \(A,B,C\) 两两独立而不相互独立。}
+
+\ProofProblem{13}{173}{独立抛掷公平硬币 \(n\) 次，\(A\) 表示正面最多一次，\(B\) 表示正反面各至少一次。对每个正整数 \(n\)，判断 \(A,B\) 是否独立。}
+
+\ProofProblem{14}{173}{证明若伯努利试验的单次成功概率 \(p>0\)，在无限独立重复下以概率 \(1\) 迟早会成功。}
+
+\ProofProblem{15}{173}{若伯努利试验成功概率 \(p\)、失败概率 \(q=1-p\)，\(\nu_n\) 为 \(n\) 次中成功次数，证明 \(P(\nu_n=k)=\binom nk p^kq^{n-k}\)（\(k=0,\ldots,n\)）。}
+
+\ProofProblem{16}{173}{将公平硬币抛掷 \(n=2k+1\) 次，证明「正面次数多于反面」与「正面次数不多于反面」等概率。}
+
+\ProofProblem{17}{173}{证明 \(A_1,\ldots,A_n\) 相互独立当且仅当任一事件与其余事件的任意非空子集之交独立。}
+
+\ProofProblem{18}{173}{若 \(A\) 分别与 \(B,C\) 独立，证明（1）若 \(C\subseteq B\)，则 \(A\) 与 \(B-C\) 独立；（2）若 \(BC=\varnothing\)，则 \(A\) 与 \(B+C\) 独立。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 013-随机事件和概率-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第一章 随机事件和概率}
+\fi
+% BEGIN ORIGINAL SOURCE: 014-随机事件和概率-解析.tex
+\begin{SolutionSection}{1.1.1}{2.1.1}{事件及其关系和运算}{224--232}
+
+原印第 224–225 页约定 \(A+B=A\cup B\)、\(AB=A\cap B\)、\(A-B=A\overline B\)。包含记号允许两事件相等。完全事件组要求各事件两两不相容且并为 \(\Omega\)。除交换律、结合律外，原印还列出 \(A(B+C)=AB+AC\)、\(A(B-C)=AB-AC\) 及第 8 题的对偶律；乘法对可数并也分配，这些等式均可逐点检验。
+
+\ProofSolution{1}{（1）同时属于 \(A+C\) 和 \(B+C\) 的样本点，或属于 \(C\)，或同时属于 \(A,B\)。（2）用（1）将前两个因子化为 \(A\)，后两个化为 \(\overline A\)。（3）前四项组成 \(\Omega\)，去掉 \(\overline{AB}\) 得 \(AB\)。（4）\(A\overline B+A\overline C=A(\overline B+\overline C)=A\overline{BC}\)。（5）两边都表示 \(A\overline B\overline C\)。
+\par 原印（1）的展开也给出 \((A+C)(B+C)=AB+BC+AC+C=AB+C\)，此处用 \(BC,AC\subseteq C\) 消去两项。（3）的前四项是按 \(A,B\) 发生与否划分的四个互斥事件，故其并为 \(\Omega\)。}
+
+\ProofSolution{2}{第一个条件给出 \(B\subseteq\overline A\)，第二个条件给出 \(\overline A\subseteq B\)。
+\par 原印利用对偶律得 \(A+B=\overline{\overline A\,\overline B}=\Omega\)，并与 \(AB=\varnothing\) 合用，所以 \(B\) 恰是 \(A\) 的补事件。}
+
+\ProofSolution{3}{（1）所保留的是在 \(A\) 中而不在 \(B\) 中的点。（2）所保留的是恰属于一个事件的点。（3）先对并用对偶律，再对两个交分别用对偶律。（4）两个乘积依次为 \(A,\overline A\)。（5）两侧都是「三个事件中至少两个发生」。（6）左边为 \(A\overline{BC}=A(\overline B+\overline C)\)。（7）两边均为 \(A\overline B\overline C\)。
+\par 原印（1）（2）的代数步骤是
+\[
+ \begin{aligned}
+ (A+B)-B &= (A+B)\overline B=A\overline B=A-AB,\\
+ (A+B)-AB &= (A+B)(\overline A+\overline B)=A\overline B+\overline A B.
+ \end{aligned}
+\]
+（5）也可先把前两因子化为 \(A+BC\)，再与 \(B+C\) 相交，得到 \(AB+AC+BC\)。}
+
+\ProofSolution{4}{（1）展开含 \(B+\overline B=\Omega\)。（2）用第二分配律化为 \(A+B\overline B=A\)。（3）前两项乘积为 \(B+A\overline A=B\)，再乘 \(A+\overline B\) 即 \(AB\)。
+\par （2）还可依原印用第一分配律展开为 \(A+A\overline B+AB+B\overline B\)，再由吸收律化为 \(A\)。}
+
+\ProofSolution{5}{（1）不在 \(B\) 中便不在 \(A\) 中。（2）对第二个包含取补得 \(B\subseteq A\)。（3）若 \(A=\overline B\)，则 \(\overline A=B\)，所以 \(\overline A\) 为 \(\overline B\) 的补。（4）\(A=AB+A\overline B\) 是不交并，且 \(P(A\overline B)\le P(\overline B)=0\)；\(A+B\) 包含概率为 \(1\) 的 \(B\)，故其概率为 \(1\)。原印第 229 页将 \(P(A+B)\) 直接写成 \(P(B)\)，这一步应由概率的单调性和上界 \(1\) 推出。
+\par （4）也可对补事件使用 \(P(\overline{A+B})=P(\overline A\,\overline B)\le P(\overline B)=0\)。原印的中间集合式 \(A+(\Omega-C)=\Omega-C\)（\(C=\overline B\)）需要 \(A\subseteq B\)，这里实际只知道这个并集与 \(B\) 的概率相等。}
+
+\ProofSolution{6}{三者依次表示 \(A\) 发生、\(A\) 不发生但 \(B\) 发生、两者都不发生。三个条件两两互斥并穷尽 \(\Omega\)。
+\par 原印还直接计算 \(A+\overline A B+\overline{A+B}=A+\overline A(B+\overline B)=\Omega\)。三个事件两两相交都含 \(A\overline A\) 或 \(B\overline B\)，故交为空。}
+
+\ProofSolution{7}{首两式由取补等价。\(A\overline B=\varnothing\) 表示不存在属于 \(A\) 却不属于 \(B\) 的点，而 \(A+B=B\) 表示加入 \(A\) 未增添任何点，都等价于 \(A\subseteq B\)。
+\par 原印从 \(A\overline B=\varnothing\) 出发，将 \(A=AB+A\overline B\) 化为 \(A=AB\)，再得 \(A+B=AB+B=B\)；末式通过 \(A\subseteq A+B\) 回到首式。}
+
+\ProofSolution{8}{
+\checknote 第一式两侧的指标范围须相同。采用 \(1,\ldots,n\) 后，某点不在并集中等价于它不属于任一个 \(A_i\)，即在所有补的交中；不在交中等价于至少不属于一个 \(A_i\)，即在补的并中。原印第 166、230 页第一式左侧从 \(0\) 起、右侧从 \(1\) 起。令 \(A_0=\Omega\)、其余 \(A_i=\varnothing\)，原印左右分别为 \(\varnothing\) 与 \(\Omega\)。若保留首项 \(i=0\)，两侧均须从 \(0\) 起。
+\par 这两条对偶律按同样的逐点推理适用于可数族事件，补集始终相对于同一个样本空间。}
+
+\ProofSolution{9}{设 \(U=\overline AC,\ V=\overline BC\)。由对偶律左边为 \(U\cap V\)，故原式成立当且仅当 \(U\cap V=U\cup V\)，即 \(U=V\)。在 \(C\) 内取相对补便等价于 \(AC=BC\)。
+\par 也可按原印先在 \(C\) 内取相对补，将给出的事件等式化为 \((A+B)C=ABC\)。分别与 \(A,B\) 相交，得 \(AC=ABC=BC\)。反之若 \(AC=BC\)，则它们的并和交相同，取相对补即得原式。}
+
+\ProofSolution{10}{图为并联，整体通路当且仅当至少有一支导通，因此整体断路当且仅当两支都断开，给出第一式。若把继电器串联，整体通路当且仅当两支都导通，故整体断路当且仅当至少一支断开，给出第二式。也可直接从第一式推出：将 \(A,B\) 换成 \(\overline A,\overline B\)，再取补，即为原印用同一个并联图得到第二式的思路。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.1.2}{2.1.2}{事件的概率}{232--248}
+
+\ProofSolution{1}{（1）对 \(\Omega=\Omega\cup\varnothing\) 用可加性。（2）分割 \(\Omega=A\cup\overline A\)。（3）分割 \(A=(A-B)\cup AB\)。（4）分割 \(A+B=A\cup(B-A)\) 并用（3）。四处并均互斥。\par
+变式对互斥 \(A-B,B-A\) 分别用（3）后相加。
+\par 原印（1）也可直接对 \(\varnothing=\varnothing\cup\varnothing\) 使用可加性，因为两个空事件的交仍为空事件。}
+
+\ProofSolution{2}{在 \(a+b\) 个不同物件中等概率抽 \(n\) 个，前 \(a\) 个里恰取 \(k\) 个的概率为 \(\binom ak\binom b{n-k}/\binom{a+b}n\)。对全部 \(k\) 求和为 \(1\)。其实只需 \(0\le n\le a+b\)（\(a,b\) 为非负整数），把不可能选择的组合数定义为零即可。}
+
+\ProofSolution{3}{由补及加法公式，\(P(\overline A\overline B)=1-P(A+B)=1-P(A)-P(B)+P(AB)=P(AB)\)。}
+
+\ProofSolution{4}{右减左等于 \([P(A)-P(AB)][P(B)-P(AB)]=P(A-B)P(B-A)\ge0\)。等号当且仅当 \(P(A-B)=0\) 或 \(P(B-A)=0\)。}
+
+\ProofSolution{5}{设 \(u,v,w,z\) 依次为 \(AB,A\overline B,\overline AB,\overline A\overline B\) 的概率。主式化为 \(u^2+(u+v+w)^2=(u+v)^2+(u+w)^2+2vw\)，展开即得。变式由柯西不等式，\(u^2+v^2+w^2+z^2\ge(u+v+w+z)^2/4=1/4\)，等号恰在四者都为 \(1/4\) 时成立。\par
+\checknote 正确等号条件为 \(P(A)=P(B)=1/2,\ P(AB)=1/4\)，这三个条件也足以推出四个原子等概率。原印第 167、235 页写成 \(P(A)+P(B)=1/2\)、\(P(AB)=1/4\)。例如等概率样本空间 \(\{1,2,3,4\}\) 中取 \(A=B=\{1\}\)，两条原印条件均成立，而四项平方和为 \(5/8\)。
+\par 原印只给出了主式的展开。对变式另可写成
+\(u^2+v^2+w^2+z^2-1/4=(u-1/4)^2+(v-1/4)^2+(w-1/4)^2+(z-1/4)^2\)。}
+
+\ProofSolution{6}{递增时把并分割为互斥的 \(A_1,A_2-A_1,A_3-A_2,\ldots\)，由可列可加性得到所求极限：有限部分和恰为 \(P(A_n)\)，故极限为并的概率。递减时对 \(\overline A_n\) 应用递增结论，再用补事件公式。}
+
+\ProofSolution{7}{用补及三事件容斥，\(P(\overline A\overline B\overline C)=1-3/2+P(AB)+P(AC)+P(BC)-P(ABC)\)。与 \(P(ABC)\) 相等即得。}
+
+\ProofSolution{8}{因 \(\bigcap_i A_i\subseteq A\)，只需对交给出下界。其补为 \(\bigcup_i\overline A_i\)，概率至多 \(\sum_i[1-P(A_i)]\)。
+\par 原印用归纳法。设 \(D_k=\bigcap_{i=1}^kA_i\)，由两事件加法公式，\(P(D_{k+1})\ge P(D_k)+P(A_{k+1})-1\)。从 \(D_1=A_1\) 归纳得交事件下界，再用 \(D_n\subseteq A\)。第 237 页归纳假设应直接用于 \(D_k\)，\(D_{k+1}\subseteq A\) 无法推出 \(D_k\subseteq A\)。}
+
+\ProofSolution{9}{（1）三事件容斥及 \(P(A+B+C)\le1\) 给出（1），还可加上 \(P(ABC)\) 于右侧。（2）\(AB+AC\subseteq A\)，故 \(P(A)\ge P(AB)+P(AC)-P(ABC)\)，而 \(P(ABC)\le P(BC)\)。（3）\(B=A\cup(B-A)\) 为不交分解。
+\par （1）两边之差为 \(P(\overline{A\cup B\cup C})+P(ABC)\)，故取等恰当这两项均为零。（2）两边之差为 \(P(A\setminus(B\cup C))+P(BC\setminus A)\)，可直接读出等号条件。（3）同理由 \(P(B-A)\) 判定取等。}
+
+\ProofSolution{10}{左侧是指标变量 \(\mathbf1_A,\mathbf1_B\) 的协方差的绝对值。由柯西不等式，它不超过 \(\sqrt{p(1-p)q(1-q)}\le1/4\)，其中 \(p=P(A),q=P(B)\)。要取到 \(1/4\)，必须 \(p=q=1/2\)，此时绝对值取到上界当且仅当 \(P(AB)=0\) 或 \(P(AB)=1/2\)。这两种情形分别是 \(B\) 与 \(\overline A\)、与 \(A\) 仅相差零概率集合。
+\par 原印的事件分解法可整理为：令 \(u,v,w,z\) 为 \(AB,A\overline B,\overline AB,\overline A\overline B\) 的概率，则 \(P(AB)-P(A)P(B)=uz-vw\)。由 \(u+z\le1,\ v+w\le1\)，可得 \(0\le uz\le1/4,\ 0\le vw\le1/4\)。这也证明了绝对值上界，并直接给出两种取等分布。}
+
+\ProofSolution{11}{设总数为 \(N\ge1\)，不合格数为 \(D\)。放回时每次均从同一总体均匀抽取，不合格概率为 \(D/N\)。不放回时可先随机排列 \(N\) 件产品后顺次取；对第 \(k\) 次抽取（\(1\le k\le N\)），每件产品恰出现在第 \(k\) 个位置的概率为 \((N-1)!/N!\)，故不合格概率是 \(D/N\)。这里是不对前面抽样结果作条件化的概率。
+\par 原印另按前 \(k\) 次的有序结果计数。样本总数是 \(N(N-1)\cdots(N-k+1)\)。先指定第 \(k\) 位的不合格品，再排列其余 \(k-1\) 位，故有利数是 \(D(N-1)\cdots(N-k+1)\)。还可直接按不合格品占据的位置计数，\(D\ge1\) 时第 \(k\) 位被占据的概率为 \(\binom{N-1}{D-1}/\binom ND=D/N\)，而 \(D=0\) 时该概率为零。}
+
+\ProofSolution{12}{令 \(c(t)=\min\{1,\max\{0,t\}\}\)。按矩形面积，联合概率为 \(c(x)c(y)\)，边缘概率分别为 \(c(x),c(y)\)，故乘积关系对任意实数成立。\par
+\checknote 原印第 168 页对任意实数写下 \(=xy\)，第 240–241 页的解析实际只在 \([0,1]^2\) 上计算这个乘积。例如 \(x=2,y=1/2\) 时联合概率为 \(1/2\)，而 \(xy=1\)。}
+
+\ProofSolution{13}{令 \(H=d(C,AB)>0\)。与 \(AB\) 平行且距 \(AB\) 为 \((1-1/n)H\) 的截线，连同 \(C\) 截出由原三角形以 \(C\) 为中心、比例 \(1/n\) 缩小的三角形。符合题意的是截线靠 \(C\) 的一侧，面积比为 \(1/n^2\)。截线概率为零，\(n=1\) 时也是如此。原印第 241 页把这个区域的距离比写成了「小于」。}
+
+\ProofSolution{14}{交包含在两个事件中，两事件又都包含在并中，得各下界及（1）。对（2）的上界用 \(P(A\cup B)\le P(A)+P(B)\)。}
+
+\ProofSolution{15}{（1）由容斥公式和 \(P(A+B)\le1\) 得下界。又 \(P(AB)\le\min\{P(A),P(B)\}\)，比题中用于上界的 \(P(A)+P(B)\) 更紧。各式除以 \(P(B)\) 即可。另一条只是同一下界重写。（2）在 \(P(A),P(B)>0\) 时，乘以 \(P(A)\) 得 \(P(AB)\le P(A)P(B)\)，再除以 \(P(B)\)。\par
+\checknote 第（2）问须保证两个条件概率均有定义。
+\par （1）给定 \(p=P(A)\)、\(q=P(B)>0\) 时，准确的两端为
+\[
+ \frac{\max\{0,p+q-1\}}{q}\le P(A\mid B)\le\frac{\min\{p,q\}}q.
+\]
+任取区间内的分子 \(u\)，四块 \(AB,A\setminus B,B\setminus A,\overline{A\cup B}\) 分别赋概率 \(u,p-u,q-u,1-p-q+u\)，即可达到该值，故两端均可达。}
+
+\ProofSolution{16}{由 \(P(AB)=P(A)-P(A\overline B)\) 与 \(0\le P(A\overline B)\le b\)，得 \(a-b\le P(AB)\le a\)。除以 \(1-b>0\) 即得。\par
+\checknote 须有 \(b<1\) 方可定义条件概率并除以 \(1-b\)。
+\par 原印上界来自 \(AB\subseteq A\)，下界也可按 \(P(AB)=P(A)+P(B)-P(A+B)\) 推得。用上一题的准确两端，分子下界可写成 \(\max\{0,a-b\}\)，上界可写成 \(\min\{a,1-b\}\)。}
+
+\ProofSolution{17}{在 \(1,\ldots,A\) 的位置中均匀选 \(a\) 个标记位，条件是最后一位已被标记。令 \(T\) 为第一个标记的位置。若标记位为 \(t_1<\cdots<t_a=A\)，令 \(t_0=0\)。各距离 \(t_i-t_{i-1}\)，连同起点到首标记的距离，构成均匀的 \(a\) 个正整数、总和为 \(A\) 的有序拆分，所以 \(E[T]=A/a\)。另一方面，\(\{T>k\}\) 指前 \(k\) 位均未标记，前 \(A-1\) 个位置中有 \(A-a\) 个未标记位，所以依次检查前 \(k\) 个位置，其概率为 \(\prod_{j=0}^{k-1}(A-a-j)/(A-1-j)\)。由 \(E[T]=\sum_{k\ge0}P(T>k)\) 得证。\par
+原印另用不放回抽球。\(A\) 个球中有 \(a\) 个白球，第 \(k+1\) 次首见白球的概率为 \(\frac aA\prod_{j=0}^{k-1}(A-a-j)/(A-1-j)\)。从 \(k=0\) 到 \(A-a\) 的这些互斥事件穷尽样本空间，求和也得到题中恒等式。}
+
+\ProofSolution{18}{令 \(S=\sum_i\mathbf1_{A_i}\)。有 \(\mathbf1_{\{S\ge1\}}\le S\)，取期望得主式；又 \(S=\sum_i\mathbf1_{\{S\ge i\}}\)，得变式 1。\par
+对变式 2，把 \(p_i=P(A_i)\) 按从大到小排序，令 \(q_i=P(S\ge i)\)。对任意 \(k\)，前 \(k\) 个事件的发生数至多 \(\min(S,k)\)，故 \(D_k=\sum_{i=1}^k(q_i-p_i)\ge0\)，且 \(D_n=0\)。若 \(p_i=0\)，则 \(q_n=0\)；若仅某个 \(q_i=0\)，乘积不等式也成立。其余情况下，\(\sum_i(\ln q_i-\ln p_i)\le\sum_i(q_i-p_i)/p_i=\sum_{k=1}^{n-1}D_k(1/p_k-1/p_{k+1})\le0\)。\par
+\checknote 原印在并号下用了不一致的下标，且把 \(P\) 写入被并对象。\(C_i^{(n)}\) 应为事件 \(\{S\ge i\}\)，即 \(\bigcup_{j_1<\cdots<j_i}(A_{j_1}\cdots A_{j_i})\)。
+\par 原印主式另用归纳：在前 \(k\) 个事件的并中加入 \(A_{k+1}\)，新并的概率增加至多 \(P(A_{k+1})\)。原印第 244–245 页只证明了主式，本稿补全两道变式。变式 2 在两种乘积都为正时，\(\ln t\le t-1\) 的等号要求每个 \(q_i=p_i\)。若有零因子，等号恰在两种乘积均为零时成立。}
+
+\ProofSolution{19}{令 \(S\) 为发生数，则 \(S_j^{(n)}=E\binom Sj\)。将 \(\mathbf1_{\{S\ge1\}}=1-(1-1)^S\) 展开并取期望即容斥公式。\par
+变式 1 使用逐点恒等式 \(\sum_{j=r}^S (-1)^{j-r}\binom jr\binom Sj=\binom Sr(1-1)^{S-r}\)（\(S<r\) 时和为零），它恰等于 \(\mathbf1_{\{S=r\}}\)。变式 2 把变式 1 的精确概率从 \(r\) 到 \(n\) 相加，系数由 \(\sum_{h=r}^j(-1)^{j-h}\binom jh=(-1)^{j-r}\binom{j-1}{r-1}\) 得到。变式 3 由 \(E[S]=E[S\mathbf1_{\{S>0\}}]\) 及柯西不等式得 \(E[S]^2\le E[S^2]P(S>0)\)，展开 \(E[S^2]\) 即得。\par
+\checknote \(S_0^{(n)}=1\)，其余 \(S_j^{(n)}\) 都用 \(j\) 重交。原印第 170、245 页的 \(S_{r+k}^{(n)}\) 在求和下标处漏计了 \(r\)。变式 2 的二项式写法适用于 \(r\ge1\)，\(r=0\) 时所求概率为 \(1\)。变式 3 当分母为零时应用未相除的形式，两侧均为零。\par
+原印第 246 页另列出了容斥截断的邦弗罗尼不等式。对发生数 \(S=s\ge1\)，\(\sum_{j=1}^m(-1)^{j-1}\binom sj=1-(-1)^m\binom{s-1}{m}\)，超过次数的组合数取零。偶数 \(m\) 时不超过 \(1\)，奇数 \(m\) 时不小于 \(1\)。若 \(s=0\)，截断和为零。取期望即得偶数截断为下界、奇数截断为上界。
+\par 原印主式的归纳法用 \(U=\bigcup_{i=1}^{n-1}A_i\)，写 \(P(U\cup A_n)=P(U)+P(A_n)-P(\bigcup_{i=1}^{n-1}A_iA_n)\)。对两项并概率应用归纳式。末项的负号使每个含 \(A_n\) 的 \(j\) 重交获得系数 \((-1)^{j-1}\)，与不含 \(A_n\) 的项一致。\par
+原印第 246 页的评注给的是容斥的交错截断界。题面变式 3 的分式是由二阶矩得到的另一条下界。在分母为正时，该界取等当且仅当 \(S\) 在 \(\{S>0\}\) 上几乎处处为同一个正整数，这是柯西不等式取等的条件。}
+
+\ProofSolution{20}{对交的补用对偶律及并概率的上界，得（1）；用 \(P(\overline A_k)=1-P(A_k)\) 得（2）。
+\par 原印第 247 页归纳起步等式的末项应为 \(P(A_1\cup A_2)\)。一般地，
+\(P(D\cap A_{k+1})=P(D)+P(A_{k+1})-P(D\cup A_{k+1})\ge P(D)+P(A_{k+1})-1\)，取 \(D=\bigcap_{i=1}^kA_i\) 即给出（2）的归纳证法。}
+
+\ProofSolution{21}{由第一个条件 \(B\subseteq\overline A\)，由第二个条件 \(\overline A\subseteq B\)。该题与上一小节第 2 题同题，保留原题号。
+\par 按原印的对偶律证法，\(\overline A\overline B=\varnothing\) 给出 \(A\cup B=\Omega\)，与 \(AB=\varnothing\) 合用即得 \(B=\overline A\)。}
+
+\ProofSolution{22}{包含关系取补得 \(\overline A\subseteq\overline B\)，所以并恰为 \(\overline B\)。
+\par 原印另由 \(AB=B\) 得 \(\overline{AB}=\overline B\)，再用对偶律。这个事件恒等式对任意概率值都成立，包括 \(P(A)\) 或 \(P(B)\) 取 \(0,1\) 的情形。}
+
+\ProofSolution{23}{有 \(AB\subseteq C\)。又 \(P(AB)=P(A)-P(A\overline B)\ge P(A)-P(\overline B)\)。
+\par 原印用加法公式得到 \(P(AB)=P(A)+P(B)-P(A+B)\ge P(A)+P(B)-1\)。原不等式取等当且仅当 \(P(C\setminus AB)=0\) 且 \(P(\overline{A\cup B})=0\)，因为总差恰为这两项之和。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.1.3}{2.1.3}{独立事件和独立试验}{248--260}
+
+原印节首回顾：一族事件相互独立，要求任意有限非空子族的交概率等于边缘概率之积。两两独立只检验二元子族。独立重复试验还要求各次试验的概率分布相同；每次只区分成功与失败时得到伯努利试验。
+
+
+\ProofSolution{1}{独立给出 \(P(AB)=P(A)P(B)\)。（1）包含关系使左端为 \(P(A)\)，于是 \(P(A)(1-P(B))=0\)。（2）不相容使左端为零，故乘积至少一个因子为零。
+\par 在（1）的包含条件下，这两个概率边界条件也各自足以推出独立。第 249 页的第二个推论应为：若 \(P(B)\ne1\)，则 \(P(A)=0\)。取 \(B=\Omega\) 和 \(0<P(A)<1\)，即得原印将 \(1\) 写成 \(0\) 的反例。对（2）的互斥条件，至少一个概率为零也是独立的充分条件。}
+
+\ProofSolution{2}{三个事件各占面积 \(1/2\)，每个两两之交占 \(1/4\)。\(AB\) 为左下方小方格及相应边界。其上 \((X-1/2)(Y-1/2)\ge0\)，所以 \(AB\) 与 \(C\) 不相交，故 \(P(ABC)=0\)，不同于 \(P(A)P(B)P(C)=1/8\)，也不同于 \(P(AB)P(C)=1/8\)。
+\par 在图中按原印把左上、左下、右下三格分别记作 \(D,E,F\)。忽略零面积的边界，\(A=D\cup E\)、\(B=E\cup F\)、\(C=D\cup F\)，两两交分别是 \(E,D,F\)，三重交为空。第 250 页附注提出的并、差、交三个等价判据，在本节第 5 题统一证明。}
+
+\ProofSolution{3}{按九个等面积小格计，\(P(A)=P(B)=1/3\)，\(P(AB)=1/9\)，故独立。\(C\) 有五格，且 \(AC,BC\) 在 \(C\) 内各一格，三重交面积为零。所以 \(P(A\mid C)=P(B\mid C)=1/5\)，而 \(P(AB\mid C)=0\)，不条件独立。九格的边界在均匀投点下概率为零，计数不受边界归属的影响。
+\par 原印还说明，若 \(A,B,C\) 相互独立且 \(P(C)>0\)，则
+\(P(AB\mid C)=P(A)P(B)=P(A\mid C)P(B\mid C)\)。
+这一步须同时使用三重交的乘积公式以及 \(A,C\) 和 \(B,C\) 的两两独立。}
+
+\ProofSolution{4}{因 \(AA=A\)，独立性化为 \(P(A)=P(A)^2\)。
+\par 方程的两个根都满足定义。概率为零的事件未必为空事件，概率为一的事件也可能漏掉非空的零概率集合。}
+
+\ProofSolution{5}{由 \(P(A(B-C))=P(AB)-P(ABC)\)，而 \(P(A)P(B-C)=P(A)[P(B)-P(BC)]\)。在两两独立下，两式相等正好等价于 \(P(ABC)=P(A)P(B)P(C)\)。变式的正向对差用这两个式子，对交用三重积，对并用加法公式；交换角色同理。反向只需两两独立及 \(A\) 与 \(BC\) 独立。事实上，在两两独立的前提下，固定 \(A\)，它与 \(B+C\)、\(B-C\)、\(BC\) 中任意一个独立，都能等价地给出三重交的乘积式。
+\par 设 \(D=P(ABC)-P(A)P(B)P(C)\)。在两两独立下，
+\[
+\begin{aligned}
+ P(A(B\cup C))-P(A)P(B\cup C)&=-D,\\
+ P(A(B\setminus C))-P(A)P(B\setminus C)&=-D,\\
+ P(A(BC))-P(A)P(BC)&=D .
+\end{aligned}
+\]
+这给出原印第 250–252 页的三个判据，并明确了每个判据所缺的正是同一条三重交等式。}
+
+\ProofSolution{6}{（1）若 \(P(A)=0\)，则 \(P(AB)=0\)；若 \(P(A)=1\)，则 \(P(B- A)=0\)，故 \(P(AB)=P(B)\)。交换事件同理。（2）由全概率公式，两个条件概率的公共值是 \(P(B)\)，故 \(P(AB)=P(A)P(B)\)。
+\par 原印（2）也直接交叉相乘。两边分别是 \(P(AB)/P(A)\) 与 \([P(B)-P(AB)]/[1-P(A)]\)，整理后恰得 \(P(AB)=P(A)P(B)\)。第 252 页的中间分母应写 \(P(\overline A)\)。}
+
+\ProofSolution{7}{（1）由第 6 题（1）。（2）不相容给出 \(P(AB)=0\)，而两边缘概率之积严格为正。原书指出，不相容是指集合交为空，独立则是关于概率乘积的关系。对两个不相容事件，独立的充要条件是至少一个概率为零；若其中一个概率为 \(1\)，另一个必为零。}
+
+\ProofSolution{8}{例如 \(P(\overline AB)=P(B)-P(AB)=[1-P(A)]P(B)\)，另外两对同理。变式中，只需证明一次替换保留所有子集的概率乘积：若交中含被替换的事件 \(\overline A_i\)，从其他事件的交的概率中减去它与 \(A_i\) 的交的概率，便得到因子 \(1-P(A_i)\)。多次重复即可。
+\par 若把若干事件同时取补，也可以对所选任意一组直接计算。记 \(I\) 为未取补的下标集、\(J\) 为已取补的下标集，则用容斥展开并代入原独立性，结果为
+\[
+ P\left(\bigcap_{i\in I}A_i\cap\bigcap_{j\in J}\overline A_j\right)
+ =\prod_{i\in I}P(A_i)\prod_{j\in J}\bigl(1-P(A_j)\bigr).
+\]
+空交按全集、空积按 \(1\) 处理，故全取补也成立。}
+
+\ProofSolution{9}{每个事件概率 \(1/2\)，任两个的交都只包含第四球，故概率 \(1/4\)。三重交也只有第四球，概率 \(1/4\ne1/8\)。}
+
+\ProofSolution{10}{并集的两块互斥，故 \(P(A(B_1+B_2))=P(AB_1)+P(AB_2)=P(A)[P(B_1)+P(B_2)]\)。由互斥，\(B_1-B_2=B_1,\ B_1B_2=\varnothing\)，剩下两个结论直接成立。}
+
+\ProofSolution{11}{（1）（3）在分母为正时，由条件概率定义可直接与 \(P(AB)=P(A)P(B)\) 互推。（2）由全概率公式等价于（1）。（4）因为 \(P(\overline B\mid\overline A)=1-P(B\mid\overline A)\)，化为（2）。\par
+\checknote （1）需 \(P(A)>0\)，（3）需 \(P(B)>0\)，（2）（4）需 \(0<P(A)<1\)；原印第 172–173 页未逐式列出这些分母条件。分母为零的情形仍可用独立性的乘积等式判断。
+\par 若记 \(p=P(A),q=P(B),u=P(AB)\)，在 \(0<p<1\) 时，第（2）问两边之差是 \((u-pq)/[p(1-p)]\)，第（4）问左边减 \(1\) 是同一量。这两式的分母条件完全相同。}
+
+\ProofSolution{12}{四组奇偶组合等概率。以 \(A,B\) 的真假编码，\(C\) 当且仅当两者同真或同假。各事件概率 \(1/2\)，各两重交概率 \(1/4\)，但三重交概率 \(1/4\ne1/8\)。
+\par 原印按条件概率计算：固定第一次为偶，第二次须为奇才有奇和，所以 \(P(C\mid A)=1/2\)；固定第二次为奇同理得到 \(P(C\mid B)=1/2\)。而 \(AB\subseteq C\)，故 \(P(C\mid AB)=1\)。展开各交概率即可逐项核验。}
+
+\ProofSolution{13}{对 \(n\ge2\)，\(P(A)=(n+1)/2^n,\ P(B)=1-2/2^n,\ P(AB)=n/2^n\)。代入乘积等式并乘 \(2^n\)，得到独立的充要条件 \(2^{n-1}=n+1\)。当 \(n=2\) 不成立，\(n=3\) 成立；当 \(n=4\)，\(2^{n-1}>n+1\)，且该严格不等式由 \(n\) 推到 \(n+1\)，故以后都不成立。\par
+\checknote \(n=1\) 时 \(A=\Omega,\ B=\varnothing\)，两者独立；原印第 173 页先设 \(n\ge2\)，又把 \(n=1\) 列入不独立的情形。上面的计数 \(P(AB)=n/2^n\) 只适用于 \(n\ge2\)，不能代入 \(n=1\)。因此全部独立情形为 \(n=1,3\)。
+\par 第 257–258 页的二项计数先假定 \(n\ge2\)。\(n=1\) 时必须直接用全集和空事件检验。对于 \(n\ge4\)，也可用 \(g(n)=2^{n-1}-n-1\)：它从 \(g(4)=3\) 起为正，且 \(g(n+1)-g(n)=2^{n-1}-1>0\)。}
+
+\newpage
+\ProofSolution{14}{前 \(n\) 次均失败的概率为 \((1-p)^n\to0\)。由概率对递减事件列的连续性，永远失败的概率为零。等价地，首个成功的时刻 \(T\) 满足 \(P(T>n)=(1-p)^n\)，因而 \(T\) 几乎处处有限。
+\par 按原印先求有限次数内成功的概率 \(P(T\le n)=1-(1-p)^n\)，再用概率对递增事件列的连续性得到 \(P(T<\infty)=1\)。当 \(p=1\) 时 \(T=1\) 几乎处处。}
+
+\ProofSolution{15}{每组固定的 \(k\) 个成功位置给一个概率为 \(p^kq^{n-k}\) 的互斥结果类型。共有 \(\binom nk\) 组，故可直接相加。
+\par 逐次结果的事件应写成 \(B_i=A_i\) 或 \(\overline A_i\)，其中 \(A_i\) 是第 \(i\) 次成功；计数变量是 \(\nu_n\)，第 173、258 页的 \(\nu_k\) 应改为 \(\nu_n\)。在 \(p=0\) 或 \(p=1\) 时，分布分别集中在 \(k=0\) 或 \(k=n\)，可直接由试验定义得出，公式中的零次幂按空积 \(1\) 理解。}
+
+\ProofSolution{16}{逐次交换正反面，把第一种序列与反面严格占多数的序列一一配对，且概率不变。奇数次无平局，故后者就是第二事件。
+\par 原印的二项和还须用 \(\binom{2k+1}{i}=\binom{2k+1}{2k+1-i}\) 将上半区间与下半区间配对，再由总和为 \(1\) 得各为 \(1/2\)。奇数次确保不存在须单列的正反平局。}
+
+\ProofSolution{17}{正向由任意子集的乘积公式。反向对交中事件的数目归纳，把其中一项拆出来，所给条件使概率等于该项概率乘剩余交的概率，再用归纳假设。原印第 260 页末项应为 \(\prod_{r=0}^mP(A_{i_r})\)，其中也包括拆出的第一个因子。
+\par 只要下标集 \(J\) 至少有两个元素，就取出 \(j\) 并应用
+\(P(\bigcap_{i\in J}A_i)=P(A_j)P(\bigcap_{i\in J\setminus\{j\}}A_i)\)
+到单元素集合。拆出的因子必须保留，因此第 260 页的末项应从 \(r=0\) 起乘。}
+
+\ProofSolution{18}{（1）有 \(P(A(B-C))=P(AB)-P(AC)=P(A)[P(B)-P(C)]\)。（2）互斥时，分别对 \(A(B+C)\) 和 \(B+C\) 作不交分解，得到 \(P(A(B+C))=P(AB)+P(AC)=P(A)P(B+C)\)。
+\par 更一般地，令 \(D=P(ABC)-P(A)P(BC)\)。在 \(A\) 分别与 \(B,C\) 独立时，并与差各自的乘积等式都恰好等价于 \(D=0\)。若 \(C\subseteq B\)，则 \(BC=C\)；若 \(BC=\varnothing\)，则两项均为零。这统一给出两问。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 014-随机事件和概率-解析.tex

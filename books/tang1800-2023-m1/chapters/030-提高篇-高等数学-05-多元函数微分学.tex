@@ -1,0 +1,552 @@
+% 原书目录：提高篇 / 高等数学 / 第5章
+\section{提高篇·高等数学·第5章：多元函数微分学（续录与历史补录）}
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页128
+\subsection{提高篇第五章：多元函数微分学——填空题（物理128—129页）}
+
+\problem{高数·提高篇·第五章·填空(1)}{128}
+设 \(z=x^{2y}+y^{\sin^2x}\)，求全微分 \(dz\)（在 \(x>0,y>0\) 上）。
+\end{tcolorbox}
+\begin{solution}
+对两个变量分别求偏导：
+\[
+z_x=2yx^{2y-1}+y^{\sin^2x}\ln y\sin2x,\qquad
+z_y=2x^{2y}\ln x+\sin^2x\,y^{\sin^2x-1}.
+\]
+因此 \(\boxed{dz=z_x\,dx+z_y\,dy}\)，其中两偏导按上述表达式代入。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(2)}{128}
+设 \(z=xf(x+y)+g(x^y,x^2+y^2)\)，其中 \(f\) 二阶连续可导，\(g\) 二阶连续可偏导。求 \(z_{xy}\)（\(x>0\)）。
+\end{tcolorbox}
+\begin{solution}
+记 $s=x+y$、$u=x^y$、$v=x^2+y^2$，在 $x>0$ 上使用实幂。
+有 $u_x=yx^{y-1}$、$u_y=x^y\ln x$、$u_{xy}=x^{y-1}(1+y\ln x)$。
+先求 $z_x=f(s)+xf'(s)+g_1u_x+2xg_2$，再对 $y$ 求导。
+其中 $x$ 固定，所以 $\partial_y[xf'(s)]=xf''(s)$。由 $g_{12}=g_{21}$ 得
+\[
+\boxed{\begin{aligned}
+z_{xy}={}&f'(s)+xf''(s)+g_{11}yx^{2y-1}\ln x\\
+&+g_{12}\left(2y^2x^{y-1}+2x^{y+1}\ln x\right)\\
+&+g_1x^{y-1}(1+y\ln x)+4xyg_{22}.
+\end{aligned}}
+\]
+$g$ 的所有偏导均在 $(u,v)$ 处求值。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(3)}{129}
+设 \(f(u,v)\) 一阶连续可偏导，\(f(tx,ty)=t^3f(x,y)\)，且 \(f_1'(1,2)=1,\ f_2'(1,2)=4\)。求 \(f(1,2)\)。
+\end{tcolorbox}
+\begin{solution}
+固定 $(x,y)$，在 $t=1$ 处对 $f(tx,ty)=t^3f(x,y)$ 求导。
+一阶连续偏导使多元链式法则适用，得 $xf_x(x,y)+yf_y(x,y)=3f(x,y)$。
+代入 $(1,2)$，有 $3f(1,2)=1+2\cdot4=9$，故 $\boxed{f(1,2)=3}$。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(4)}{129}
+由 \(F(x+z,y+z)=0\) 确定 \(z=z(x,y)\)，其中 \(F\) 连续可偏导。求 \(z_x+z_y\)。
+\end{tcolorbox}
+\begin{solution}
+记 $F_1,F_2$ 为在 $(x+z,y+z)$ 处计算的偏导。链式法则给出
+$(F_1+F_2)z_x=-F_1$、$(F_1+F_2)z_y=-F_2$。
+当 $F_1+F_2\ne0$ 时，两式相加立即得 $\boxed{z_x+z_y=-1}$。
+
+即使偏导和为零，若题中“确定”表示局部唯一确定可微分支，结论仍成立。
+固定 $(x,y)$，对足够小的 $h$，值 $z(x,y)-h$ 满足平移后的方程
+$F(x+h+z(x,y)-h,y+h+z(x,y)-h)=0$。
+由局部唯一性，$z(x+h,y+h)=z(x,y)-h$，对 $h$ 在零点求导即得所求。
+若只要求可微函数满足方程而允许任意选支，$F\equiv0$ 即说明条件不足。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(5)}{129}
+设 \(F(x,y,z)=0\)，其中 \(F\) 连续可偏导且 \(F_xF_yF_z\ne0\)，求
+\(\displaystyle\frac{\partial x}{\partial y}\frac{\partial y}{\partial z}\frac{\partial z}{\partial x}\)，每次偏导固定第三变量。
+\end{tcolorbox}
+\begin{solution}
+在题设非零偏导的点，由隐函数定理，分别固定第三变量得到
+\[
+\left(\frac{\partial x}{\partial y}\right)_z=-\frac{F_y}{F_x},\quad
+\left(\frac{\partial y}{\partial z}\right)_x=-\frac{F_z}{F_y},\quad
+\left(\frac{\partial z}{\partial x}\right)_y=-\frac{F_x}{F_z}.
+\]
+三式相乘给出 $\boxed{-1}$。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(6)}{129}
+方程 \(e^{x+2y-z}=1+xy^{3/2}z\) 确定 \(z=z(x,y)\)，求 \(dz|_{(0,1)}\)。
+\end{tcolorbox}
+\begin{solution}
+代入 \((x,y)=(0,1)\) 得 \(z=2\)。
+设 \(H=e^{x+2y-z}-1-xy^{3/2}z\)，在 \((0,1,2)\) 有
+\(H_x=-1,\ H_y=2,\ H_z=-1\ne0\)。隐函数求导得
+\[
+dz=-\frac{H_x}{H_z}dx-\frac{H_y}{H_z}dy
+=\boxed{-dx+2dy}.
+\]
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(7)}{129}
+设 \(f(x,y)\) 连续，且
+\[
+\lim_{\substack{x\to1\\y\to-1}}
+\frac{f(x,y)-2x+y-3}{(x-1)^2+(y+1)^2}=2.
+\]
+求 \(df|_{(1,-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+由连续性与极限有限得 \(f(1,-1)=2-(-1)+3=6\)。
+记 \(r^2=(x-1)^2+(y+1)^2\)，极限等价于
+\(f(x,y)=2x-y+3+2r^2+o(r^2)\)。
+故在中心的线性主部是 \(2(x-1)-(y+1)\)，即
+\(\boxed{df|_{(1,-1)}=2\,dx-dy}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(8)}{129}
+设 \(z=f(x,y)\) 二阶可偏导，\(f_{yy}(x,y)=2\)，\(f(x,0)=1,\ f_y(x,0)=x\)，求 \(f(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+固定 $x$，因 $f_{yy}=2$，函数 $f_y(x,y)-2y$ 对 $y$ 的导数为零。
+由 $f_y(x,0)=x$，有 $f_y(x,y)=2y+x$。
+再用同样方法及 $f(x,0)=1$，得到 $\boxed{f(x,y)=y^2+xy+1}$。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(9)}{129}
+设 \(u(x,y)\) 二阶连续可偏导，满足 \(u_{xx}=u_{yy}\)，
+\(u(x,3x)=x,\ u_x(x,3x)=x^3\)。求 \(u_{xy}(x,3x)\)。
+\end{tcolorbox}
+\begin{solution}
+沿 \(y=3x\) 求导：
+\[
+u_x+3u_y=1,\qquad u_{xx}+3u_{xy}=3x^2.
+\]
+又 \(u_y(x,3x)=(1-x^3)/3\)，沿该曲线求导得
+\(u_{xy}+3u_{yy}=-x^2\)。
+令 \(A=u_{xx}=u_{yy},B=u_{xy}\)，解
+\(A+3B=3x^2,\ 3A+B=-x^2\)，得
+\(\boxed{u_{xy}(x,3x)=5x^2/4}\)。
+消元时，用 $3(A+3B)-(3A+B)=10x^2$，得到 $8B=10x^2$，同时 $A=-3x^2/4$。两式均沿 $y=3x$，且 $u_{yx}=u_{xy}$ 由二阶连续偏导保证。
+\end{solution}
+
+\problem{高数·提高篇·第五章·填空(10)}{129}
+若 \((ay-2xy^2)\,dx+(bx^2y+4x+3)\,dy\) 为某二元函数的全微分，求 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+记 $M=ay-2xy^2$、$N=bx^2y+4x+3$。
+若 $M\,dx+N\,dy$ 为全微分，则由于 $M,N$ 为光滑函数，其混合偏导满足
+$M_y=N_x$，即 $a-4xy=2bxy+4$。
+比较系数得 $\boxed{a=4,\ b=-2}$。
+反过来，代入此组常数后，两项分别是
+$4xy-x^2y^2+3y$ 的 $x$ 与 $y$ 偏导，所以确为全微分。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/159-提高篇多元微分-填空1至10物理128至129页.tex
+% >>> SOURCE chapters/高等数学/160-提高篇多元微分-选择1至5物理129至130页.tex
+% !TeX encoding = UTF-8
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页129
+\subsection{提高篇第五章：多元函数微分学——选择题（物理129—130页）}
+
+\problem{高数·提高篇·第五章·选择(1)}{129}
+设 \(f(x,y)=\sin\sqrt{x^2+y^4}\)，判断在 \((0,0)\) 处偏导数的存在性：
+(A) 均不存在；(B) \(f_x\) 存在、\(f_y\) 不存在；
+(C) \(f_x\) 不存在、\(f_y\) 存在；(D) 均存在。
+\end{tcolorbox}
+\begin{solution}
+沿 \(x\) 轴 \(f(h,0)=\sin|h|\)，差商 \(\sin|h|/h\) 的左右极限为 \(-1,1\)，故 \(f_x(0,0)\) 不存在。沿 \(y\) 轴 \(f(0,h)=\sin(h^2)\)，差商趋于 \(0\)，故 \(f_y(0,0)=0\)。答案 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·选择(2)}{129}
+设
+\[
+f(x,y)=\begin{cases}
+(x^2+y^2)\sin\frac1{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+判断在原点的性质：(A) 连续但不可偏导；(B) 可偏导但不连续；
+(C) 可微；(D) 一阶连续可偏导。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)，则 \(|f(x,y)|\le r^2\)，所以
+\(|f(x,y)-f(0,0)|/r\le r\to0\)。故原点可微，微分为零。
+沿 \(y=0\) 对 \(x\ne0\) 求导，
+\(f_x=2x\sin(1/x^2)-2x^{-1}\cos(1/x^2)\)，在原点附近不连续。
+因此唯一正确选项为 \(\boxed{\mathrm C}\)。
+例如取 $x_n=(2\pi n)^{-1/2}$，则 $f_x(x_n,0)=-2/x_n\to-\infty$，而原点的 $x$ 偏导为 $0$。可微还保证连续和两偏导存在，故（A）、（B）也均错误。
+\end{solution}
+
+\problem{高数·提高篇·第五章·选择(3)}{129}
+设 \(f\) 二阶连续可导，\(f_x>0,f_y<0\)，且 \(x_1<x_2,\ y_1>y_2\)。
+原印选项为：
+(A) \(f(x_1,y_1)<f(x_1,y_2)\)；
+(B) \(f(x_1,y_2)<f(x_2,y_1)\)；
+(C) \(f(x_2,y_2)<f(x_1,y_1)\)；
+(D) \(f(x_1,y_1)<f(x_2,y_2)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(f_y<0\) 及 \(y_1>y_2\) 得
+\(f(x_1,y_1)<f(x_1,y_2)\)，故 (A) 必真。
+又 \(f_x>0\) 给出 \(f(x_1,y_2)<f(x_2,y_2)\)，合并得到 (D) 必真。
+(B) 涉及两种相反变化，未必成立；(C) 与上述严格不等式相反。
+\textbf{原印题为单选题但 (A)、(D) 同时正确。}本稿如实记录此源题缺陷，不虚构唯一正确选项，出版社勘误待核。
+
+再对 \(y\mapsto f(x_2,y)\) 使用中值定理，可得
+\(f(x_2,y_1)<f(x_2,y_2)\)。四个角点中，
+\((x_1,y_1)\) 的函数值最小，\((x_2,y_2)\) 的函数值最大；
+中间两点的次序并不固定。令 \(f(x,y)=x-cy\)、\(c>0\)，则
+\[
+f(x_2,y_1)-f(x_1,y_2)=(x_2-x_1)-c(y_1-y_2).
+\]
+改变 \(c\)，这个差可以为正、零或负，因而 (B) 无法作统一判断。
+\end{solution}
+
+\problem{高数·提高篇·第五章·选择(4)}{129}
+对于二元函数 \(z=f(x,y)\)，判断正确结论：
+(A) 可微的充要条件是有连续偏导数；
+(B) 可微则偏导数连续；
+(C) 偏导数连续则一定可微；
+(D) 偏导数不连续则一定不可微。
+\end{tcolorbox}
+\begin{solution}
+在点的某邻域偏导存在且在该点连续，蕴含在该点可微，因此 (C) 正确。
+连续偏导不是可微的必要条件。例如 \(g(x,y)=x^2\sin(1/x^2)\)（\(x\ne0\)），\(g(0,y)=0\)，在原点可微但 \(g_x\) 在原点附近不连续。故 (A)、(B)、(D) 均错。答案 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·选择(5)}{129--130}
+设 \(f\) 在有界闭区域 \(D\) 上二阶连续可偏导，在内部 \(f_{xy}>0,\ f_{xx}+f_{yy}=0\)。
+判断最大、最小值点位置：
+(A) 均在内部；(B) 均在边界；
+(C) 最小在内部、最大在边界；(D) 最大在内部、最小在边界。
+\end{tcolorbox}
+\begin{solution}
+若在内部取得极大或极小，Hessian 应半定。
+但
+\[
+\det H=f_{xx}f_{yy}-f_{xy}^2=-f_{xx}^2-f_{xy}^2<0,
+\]
+所以 Hessian 不定，内部临界点只能是鞍点，不可能为极值点。
+紧性和连续性保证全局最大、最小均取得，因此只能在边界，答案 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/160-提高篇多元微分-选择1至5物理129至130页.tex
+% >>> SOURCE chapters/高等数学/161-提高篇多元微分-解答1至12精选物理130页.tex
+% !TeX encoding = UTF-8
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页130
+\subsection{提高篇第五章：多元函数微分学——链式法则、可微性与齐次函数（物理130页）}
+
+\problem{高数·提高篇·第五章·解答(1)}{130}
+设 \(z=(x^2+y^2)^{\sec^2(x+y)}\)，求 \(z_x,z_y\)（在 \(x^2+y^2>0,\ \cos(x+y)\ne0\) 上）。
+\end{tcolorbox}
+\begin{solution}
+记 \(s=x^2+y^2>0,\ \alpha=\sec^2(x+y)\)。对数求导得
+\(\ln z=\alpha\ln s\)，且 \(\alpha_x=\alpha_y=2\alpha\tan(x+y)\)，所以
+\[
+\boxed{\begin{aligned}
+z_x&=z\alpha\left(\frac{2x}{s}+2\tan(x+y)\ln s\right),\\
+z_y&=z\alpha\left(\frac{2y}{s}+2\tan(x+y)\ln s\right).
+\end{aligned}}
+\]
+若也考虑 $(0,0)$，原式可按 $0^1=0$ 定义。对 $0<s<1$，$\alpha\ge1$ 给出 $0\le z=s^\alpha\le s$，因此 $z=o(\sqrt{s})$，在原点也可微且两偏导均为零。其余使 $\cos(x+y)=0$ 的点不在原表达式的定义域内。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(2)}{130}
+设 \(z=f(x^2+y^2,\sin x,y\cos x)\)，其中 \(f\) 二阶连续可偏导，求 \(z_{xy}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x^2+y^2,\ v=\sin x,\ w=y\cos x\)，下式所有 \(f_i,f_{ij}\) 在 \((u,v,w)\) 处取值。先求
+\(z_y=2yf_1+\cos x\,f_3\)，再对 \(x\) 求导：
+\[
+\boxed{\begin{aligned}
+z_{xy}={}&4xyf_{11}+2y\cos x\,f_{12}
++(2x\cos x-2y^2\sin x)f_{13}\\
+&+\cos^2x\,f_{23}-y\sin x\cos x\,f_{33}
+-\sin x\,f_3.
+\end{aligned}}
+\]
+使用 \(f_{31}=f_{13},f_{32}=f_{23}\)；其中 \(w_x=-y\sin x\) 不可漏掉。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(3)}{130}
+设 \(z=f(e^{2t},\sin^2t)\)，其中 \(f\) 二阶连续可偏导，求 \(d^2z/dt^2\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(u=e^{2t},v=\sin^2t\)，则
+\(u'=2e^{2t},u''=4e^{2t},v'=\sin2t,v''=2\cos2t\)。
+二阶链式法则给出
+\[
+\boxed{\frac{d^2z}{dt^2}
+=4e^{4t}f_{11}+4e^{2t}\sin2t\,f_{12}
++\sin^22t\,f_{22}+4e^{2t}f_1+2\cos2t\,f_2}.
+\]
+偏导均在 \((e^{2t},\sin^2t)\) 处取值。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(4)}{130}
+设 \(\displaystyle z=\int_0^{x^2+y^2}e^t\,dt\)，求 \(z_{xx}+z_{yy}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=x^2+y^2\)，则 \(z=e^s-1\)。由链式法则，
+\[
+z_{xx}=(2+4x^2)e^s,\qquad z_{yy}=(2+4y^2)e^s.
+\]
+故 \(\boxed{z_{xx}+z_{yy}=4(1+x^2+y^2)e^{x^2+y^2}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(5)}{130}
+设
+\[
+f(x,y)=\begin{cases}
+xy\sin\frac1{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+讨论 \(f\) 在原点的连续性、偏导性及可微性。
+\end{tcolorbox}
+\begin{solution}
+由 \(2|xy|\le x^2+y^2=r^2\) 得 \(|f|\le r^2/2\to0\)，故连续。
+沿坐标轴函数恒为零，故 \(f_x(0,0)=f_y(0,0)=0\)。
+又 \(|f(x,y)-0-0x-0y|/r\le r/2\to0\)，所以
+\(\boxed{\text{在原点可微，且 }df=0}\)。
+但 \(y=x\ne0\) 时
+\(f_x=x\sin(1/(2x^2))-\frac1{2x}\cos(1/(2x^2))\)，在原点附近不连续，说明可微不必有连续偏导。
+取 $x_n=y_n=(4\pi n)^{-1/2}$ 便有 $f_x(x_n,y_n)=-1/(2x_n)\to-\infty$，与 $f_x(0,0)=0$ 对照即可严格确认不连续。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(6)(1)}{130}
+设
+\[
+f(x,y)=\begin{cases}
+\dfrac{\sqrt{|xy|}}{x^2+y^2}\sin(x^2+y^2),&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+判断 \(f\) 在原点是否连续。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。由
+\(\sqrt{|xy|}\le r/\sqrt2\) 与 \(|\sin r^2|\le r^2\)，
+\[
+|f(x,y)|\le\frac{r/\sqrt2}{r^2}\,r^2=\frac r{\sqrt2}\to0.
+\]
+故 \(\boxed{\text{在原点连续}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(6)(2)}{130}
+沿用解答(6)的分段函数，判断在原点是否可微。
+\end{tcolorbox}
+\begin{solution}
+沿两坐标轴 \(f(h,0)=f(0,h)=0\)，故两偏导均为零。
+若可微，须有 \(f(x,y)=o(r)\)。
+但取 \(x=y=t\ne0\)，
+\[
+f(t,t)=\frac{|t|}{2t^2}\sin(2t^2)
+=|t|\frac{\sin(2t^2)}{2t^2}\sim|t|.
+\]
+因此 \(f(t,t)/\sqrt{2t^2}\to1/\sqrt2\ne0\)，
+故 \(\boxed{\text{在原点不可微}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(7)}{130}
+设 \(u=f(x/y,y/z)\)，\(f(s,t)\) 二阶连续可偏导，求 \(du\) 与 \(u_{yz}\)（\(yz\ne0\)）。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=x/y,\ t=y/z\)，则
+\[
+ds=\frac{dx}{y}-\frac{x\,dy}{y^2},\qquad
+dt=\frac{dy}{z}-\frac{y\,dz}{z^2}.
+\]
+故
+\[
+\boxed{du=f_s\left(\frac{dx}{y}-\frac{x\,dy}{y^2}\right)
++f_t\left(\frac{dy}{z}-\frac{y\,dz}{z^2}\right)}.
+\]
+先求 \(u_y=-xf_s/y^2+f_t/z\)，再用 \(s_z=0,t_z=-y/z^2\)：
+\[
+\boxed{u_{yz}=\frac{x}{yz^2}f_{st}-\frac1{z^2}f_t-\frac{y}{z^3}f_{tt}}.
+\]
+偏导均在 \((x/y,y/z)\) 处取值。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(8)}{130}
+设 \(f(x,y,z)\) 一阶连续可偏导，且 \(f(tx,ty,tz)=t^kf(x,y,z)\)。证明 \(xf_x+yf_y+zf_z=kf(x,y,z)\)。
+\end{tcolorbox}
+\begin{solution}
+固定 \((x,y,z)\)，对 \(t>0\) 求导：
+\[
+xf_x(tx,ty,tz)+yf_y(tx,ty,tz)+zf_z(tx,ty,tz)
+=kt^{k-1}f(x,y,z).
+\]
+令 \(t=1\) 即得 \(\boxed{xf_x+yf_y+zf_z=kf(x,y,z)}\)。
+当 \(k\) 非整数时取 \(t>0\) 可避免实幂分支歧义。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(9)}{130}
+设 \(u=u(x,y)\) 由方程组
+\[
+u=f(x,y,z,t),\qquad g(y,z,t)=0,\qquad h(z,t)=0
+\]
+确定，其中 \(f,g,h\) 连续可偏导，且 \(\Delta=g_z h_t-g_t h_z\ne0\)。求 \(u_x,u_y\)。
+\end{tcolorbox}
+\begin{solution}
+关于 \((z,t)\) 的雅可比行列式为 \(\Delta\ne0\)。隐函数定理给出局部唯一的 \(z=z(y),t=t(y)\)，所以 \(z_x=t_x=0\)，而
+\[
+\begin{pmatrix}g_z&g_t\\h_z&h_t\end{pmatrix}
+\binom{z_y}{t_y}=\binom{-g_y}{0}.
+\]
+由克拉默法则得 \(z_y=-g_yh_t/\Delta\)、\(t_y=g_yh_z/\Delta\)。
+代入链式法则，
+\[
+\boxed{u_x=f_x,\qquad u_y=f_y+\frac{g_y(f_th_z-f_zh_t)}{\Delta}}.
+\]
+各偏导均在对应的隐函数值处计算。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(10)}{130}
+设 \(z=f(u)\)，\(u=\varphi(u)+\int_y^xP(t)\,dt\)，
+\(f,\varphi\) 可微，\(P,\varphi'\) 连续且 \(\varphi'(u)\ne1\)。
+求 \(P(y)z_x+P(x)z_y\)。
+\end{tcolorbox}
+\begin{solution}
+对隐式等式求偏导，
+\[
+(1-\varphi'(u))u_x=P(x),\qquad
+(1-\varphi'(u))u_y=-P(y).
+\]
+结合 \(z_x=f'(u)u_x,z_y=f'(u)u_y\)，得
+\[
+P(y)z_x+P(x)z_y
+=\frac{f'(u)[P(y)P(x)-P(x)P(y)]}{1-\varphi'(u)}
+=\boxed{0}.
+\]
+在所求点，用 $H(x,y,u)=u-\varphi(u)-\int_y^xP(t)\,dt$ 表示方程。它连续可偏导，且 $H_u=1-\varphi'(u)\ne0$，所以隐函数定理保证上述求导适用于局部唯一的 $C^1$ 分支。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(11)}{130}
+设 \(f(x,y)=|x-y|\varphi(x,y)\)，其中 \(\varphi\) 在原点某邻域连续。
+证明 \(f\) 在原点可微的充要条件是 \(\varphi(0,0)=0\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(\varphi(0,0)=0\)，由连续性，
+\[
+|f(x,y)|\le\sqrt2\,r|\varphi(x,y)|=o(r),\qquad r=\sqrt{x^2+y^2},
+\]
+故可微且微分为零。
+反之若可微，偏导 \(f_x(0,0)\) 必须存在。
+沿 \(y=0\) 的差商为
+\(\frac{f(h,0)}h=\frac{|h|}h\varphi(h,0)\)，
+左右极限分别为 \(\varphi(0,0)\) 与 \(-\varphi(0,0)\)，
+相等必有 \(\varphi(0,0)=0\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(12)(1)}{130}
+设 \(u(x,y,z)\) 连续可偏导，
+\(x=r\cos\theta\sin\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\varphi\)。
+若 \(xu_x+yu_y+zu_z=0\)，证明 \(u\) 仅为 \(\theta,\varphi\) 的函数（\(r>0\)）。
+\end{tcolorbox}
+\begin{solution}
+固定角度沿射线对 \(r\) 求导：
+\[
+u_r=u_x\cos\theta\sin\varphi+u_y\sin\theta\sin\varphi+u_z\cos\varphi
+=\frac{xu_x+yu_y+zu_z}{r}=0.
+\]
+故沿每条射线 \(u\) 不随 \(r\) 变化，仅依赖方向角。
+若 $u$ 还在整个球心邻域内连续，则对每条射线令 $r\to0^+$，所得方向函数都等于 $u(0,0,0)$。若定义域省去原点，按径向区间逐段使用一元中值定理即可得到原结论。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(12)(2)}{130}
+沿用上述球坐标。若 \(\frac1x u_x=\frac1y u_y=\frac1z u_z\)
+（先在 \(xyz\ne0\) 处理解），证明 \(u\) 仅为 \(r\) 的函数。
+\end{tcolorbox}
+\begin{solution}
+记 $p=(x,y,z)$。当 $xyz\ne0$ 时，由比例条件可知 $\nabla u$ 平行于 $p$，
+故 $p\times\nabla u=0$。由 $\nabla u$ 连续，该等式延伸到坐标平面上。
+于是在任一半径 $r>0$ 的完整球面上，沿任意分段光滑球面弧 $\gamma$，
+有 $(u\circ\gamma)'=\nabla u(\gamma)\cdot\gamma'=0$，
+因为 $\gamma\cdot\gamma'=0$。球面上的任意两点可由这类路径相连，
+故 $u$ 在每个球面上为常数，只依赖 $r$。若仅在部分球壳上讨论，结论在各连通球面截片成立。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/161-提高篇多元微分-解答1至12精选物理130页.tex
+% >>> SOURCE chapters/高等数学/162-提高篇多元微分-解答13至16物理131页.tex
+% !TeX encoding = UTF-8
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页131
+\subsection{提高篇第五章：多元函数微分学——解答13--16（原PDF物理131页）}
+\problem{高数·提高篇·第五章·解答(13)}{131}
+设 \(z=z(x,y)\) 满足 \(x^2z_x+y^2z_y=z^2\)，作变量变换
+\[
+u=x,\qquad v=\frac1y-\frac1x,\qquad
+\varphi(u,v)=\frac1z-\frac1x.
+\]
+证明 \(\partial\varphi/\partial u=0\)（在各分母非零的定义域内）。
+\end{tcolorbox}
+\begin{solution}
+固定 \(v\) 时，由 \(1/y=v+1/u\) 得 \(y=u/(1+uv)\)，故
+\[
+\left.\frac{\partial y}{\partial u}\right|_v
+=\frac1{(1+uv)^2}=\frac{y^2}{u^2}.
+\]
+利用链式法则和 \(x=u\)，
+\[
+\varphi_u=-\frac{z_x+z_y\,y_u}{z^2}+\frac1{u^2}
+=-\frac{x^2z_x+y^2z_y}{x^2z^2}+\frac1{x^2}=0.
+\]
+所证结论在 \(xyz\ne0\) 且变换可逆的局部区域成立。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(14)}{131}
+已知 \(f_x^2+f_y^2=4\)，作变换
+\(x=uv,\ y=\frac12(u^2-v^2)\)，令 \(f(x,y)=g(u,v)\)。
+若 \(a g_u^2-b g_v^2=u^2+v^2\)，求常数 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+由链式法则，
+\[
+g_u=vf_x+uf_y,\qquad g_v=uf_x-vf_y,\qquad
+g_u^2+g_v^2=4(u^2+v^2).
+\]
+所以能把题设方程统一化为所求形式的常数为 \(\boxed{a=1/4,\ b=-1/4}\)。
+
+若要求这组常数适用于所有满足条件的 \(f\)，取 \(f(x,y)=2x\)，则 \(g_u=2v,g_v=2u\)，比较 \(u^2,v^2\) 的系数即可确认唯一性。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(15)}{131}
+求 \(z=x^2y(4-x-y)\) 在由 \(x\) 轴、\(y\) 轴及 \(x+y=6\)
+围成的闭区域 \(D\) 上的最小值与最大值。
+\end{tcolorbox}
+\begin{solution}
+区域 \(D=\{x\ge0,y\ge0,x+y\le6\}\) 紧致，极值必存在。
+在内部
+\[
+z_x=xy(8-3x-2y),\qquad z_y=x^2(4-x-2y).
+\]
+若 \(x,y>0\)，联立得唯一驻点 \((2,1)\)，函数值为 \(4\)。
+在 \(x=0\) 或 \(y=0\) 上 \(z=0\)；在斜边 \(y=6-x\) 上
+\[
+z=-2x^2(6-x),\quad 0\le x\le6.
+\]
+导数为 \(-6x(4-x)\)，斜边最小值在 \(x=4,y=2\) 取得，为 \(-64\)。
+故 \(\boxed{\min_D z=-64,\quad\max_D z=4}\)。
+\end{solution}
+
+\problem{高数·提高篇·第五章·解答(16)}{131}
+求 \(z=x^2+12xy+2y^2\) 在 \(4x^2+y^2\le25\) 上的最值。
+\end{tcolorbox}
+\begin{solution}
+置 $X=2x$、$Y=y$，约束变为 $X^2+Y^2\le25$，而 $z=X^2/4+6XY+2Y^2$。分别配方得到
+\[
+ z+2(X^2+Y^2)=\frac14(3X+4Y)^2\ge0,\qquad
+ \frac{17}4(X^2+Y^2)-z=(2X-\tfrac32Y)^2\ge0 .
+\]
+因此 $-50\le -2(X^2+Y^2)\le z\le\tfrac{17}4(X^2+Y^2)\le\tfrac{425}4$。
+最小值的等号条件为 $3X+4Y=0$ 且 $X^2+Y^2=25$，即 $(X,Y)=(4,-3),(-4,3)$。
+最大值的等号条件为 $4X-3Y=0$ 且 $X^2+Y^2=25$，即 $(X,Y)=(3,4),(-3,-4)$。
+故 $\boxed{\min z=-50,\quad\max z=425/4}$，分别在 $(x,y)=(2,-3),(-2,3)$ 和 $(3/2,4),(-3/2,-4)$ 取到。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/162-提高篇多元微分-解答13至16物理131页.tex
+% >>> SOURCE chapters/高等数学/163-提高篇二重积分-填空1至9物理131页.tex
+% !TeX encoding = UTF-8

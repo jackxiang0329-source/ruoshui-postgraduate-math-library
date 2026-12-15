@@ -1,0 +1,833 @@
+% 综合篇原书完整试卷合并；原题题面、公式与已有解析不改动。
+\section{综合篇测试卷三}
+
+\subsection{原书 PDF 物理第116页}
+% 原来源小节：综合篇测试卷三：选择题1—10
+% 源PDF物理116、117页，依原印编号录题干与选项，不新增答案或解析。
+\problem{综合篇测试卷三1}{116}
+若函数 $f(x)$ 在 $\mathbb R$ 上连续，且
+\[
+g(x)=\int_0^{2x}f\left(x+\frac t2\right)\,\mathrm dt,
+\]
+则当 $x\to0^+$ 时，$g(x)$ 是 $\sqrt x$ 的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 高阶无穷小
+\item 低阶无穷小
+\item 等价无穷小
+\item 同阶非等价无穷小
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f\) 在整个实轴连续，故在零点某邻域有界，
+取 \(M>0\) 使相应自变量处 \(|f|\le M\)。
+对 \(x>0\) 足够小，积分变量范围 \(0\le t\le2x\)，
+因此
+\[
+|g(x)|=\left|\int_0^{2x}f(x+t/2)\,\mathrm dt\right|
+\le2Mx=O(x).
+\]
+从而
+\(g(x)/\sqrt x=O(\sqrt x)\to0\)，
+即 \(g(x)=o(\sqrt x)\)，选
+\(\boxed{\mathrm A}\)。
+即使 \(f(0)=0\) 仍然成立。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三2}{116}
+设函数 $f(x)$ 在 $(0,+\infty)$ 上可导，给出下列命题：
+\begin{enumerate}[label=\textcircled{\arabic*}]
+\item 若曲线 $y=f(x)$ 有水平渐近线 $y=1$，则 $\displaystyle\lim_{x\to+\infty}f'(x)=0$；
+\item 若曲线 $y=f(x)$ 有斜渐近线 $y=x$，则 $\displaystyle\lim_{x\to+\infty}f'(x)=1$；
+\item 若 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}x=1$，则曲线 $y=f(x)$ 的斜渐近线斜率为 $1$；
+\item 若曲线 $y=f(x)$ 的斜渐近线斜率为 $1$，则 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}x=1$。
+\end{enumerate}
+正确命题的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $1$\item $2$\item $3$\item $4$\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(h(x)=\sin(x^2)/x\)（\(x>0\)），则 \(h(x)\to0\)。
+但
+\[
+h'(x)=2\cos(x^2)-\frac{\sin(x^2)}{x^2}.
+\]
+沿 \(x_n=\sqrt{2n\pi}\) 与 \(u_n=\sqrt{(2n+1)\pi}\)（\(n\ge1\)），
+\(h'\) 分别恒为 \(2\) 与 \(-2\)，所以 \(h'\) 没有极限。
+取 \(f=1+h\) 否定①，取 \(f=x+h\) 否定②。
+
+对③，取 \(f(x)=x+\sqrt x\)，则 \(f(x)/x\to1\)。
+若存在斜渐近线 \(y=kx+b\)，对 \(f(x)-kx-b\to0\) 除以 \(x\) 可知 \(k=1\)；
+而此时 \(f(x)-x=\sqrt x\) 无有限极限，故③假。
+对④，存在斜率为 \(1\) 的斜渐近线就意味着 \(f(x)=x+b+o(1)\)，
+故 \(f(x)/x\to1\)。因此仅④正确，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三3}{116}
+设数列 $\{a_n\}$ 满足
+\[
+a_1>2,\qquad a_{n+1}=a_n-\frac{a_n-3}{a_n-2}
+\quad(n=1,2,\ldots),
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\{a_n\}$ 收敛于大于 $3$ 的数
+\item $\{a_n\}$ 收敛于 $3$
+\item $\{a_n\}$ 发散
+\item $\{a_n\}$ 的敛散性与 $a_1$ 有关
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(t_n=a_n-2>0\)，则原递推成为
+\[
+t_{n+1}=t_n-1+\frac1{t_n}
+=1+\frac{(t_n-1)^2}{t_n}\ge1.
+\]
+所以从第二项起 \(t_n\ge1\)，且
+\(t_{n+1}-t_n=(1-t_n)/t_n\le0\)。
+因此 \(\{t_n\}_{n\ge2}\) 单调不增、有下界1，
+收敛至某个 \(L\ge1\)。
+递推式取极限给
+\(L=L-1+1/L\)，故 \(L=1\)；
+从而 \(\boxed{a_n\to3}\)，选 \(\boxed{\mathrm B}\)。
+该结论不依赖 \(a_1>2\) 的具体取值。
+
+若 \(a_1=3\)，各项均为 \(3\)。
+若 \(a_1\ne3\)，则 \(a_2>3\)，且此后始终 \(a_n>3\)。
+记 \(e_n=a_n-3\)，上式给出
+\[
+e_{n+1}=\frac{e_n^2}{1+e_n}.
+\]
+结合 \(e_n\to0\)，在非平凡情形下有
+\(e_{n+1}/e_n^2\to1\)，因而误差二次收敛。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三4}{116}
+设
+\[
+\begin{aligned}
+M&=\int_{-1}^{1}\left(\frac{x}{1+x^2}+\cos^3 x\right)\,\mathrm dx,\\
+N&=\int_{-1}^{1}\left[\cos^4x+\ln\left(x+\sqrt{1+x^2}\right)\right]\,\mathrm dx,\\
+P&=\int_{-1}^{1}(x^3-\cos^5x)\,\mathrm dx,
+\end{aligned}
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $N>M>P$\item $P>M>N$\item $M>N>P$\item $M>P>N$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+利用对称区间上奇函数积分为零：
+\(x/(1+x^2)\)、\(\operatorname{arsinh}x
+=\ln(x+\sqrt{1+x^2})\) 与 \(x^3\) 均为奇函数。
+于是
+\[
+M=\int_{-1}^1\cos^3x\,\mathrm dx,\quad
+N=\int_{-1}^1\cos^4x\,\mathrm dx,\quad
+P=-\int_{-1}^1\cos^5x\,\mathrm dx.
+\]
+因为 \(0<\cos x\le1\) 于 \([-1,1]\)，
+且严格不等式在正测度集合内成立，
+得 \(\boxed{M>N>P}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三5}{116}
+设
+\[
+f(x,y)=
+\begin{cases}
+xy,&|x|\ge|y|,\\
+-xy,&|x|<|y|,
+\end{cases}
+\]
+则 $f''_{xy}(0,0)$ 和 $f''_{yx}(0,0)$ 依次为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1,1$\item $1,-1$\item $-1,1$\item $-1,-1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+固定 \(y\ne0\) 并令 \(x\to0\)，
+有 \(|x|<|y|\)，故
+\(f_x(0,y)=-y\)；而 \(f_x(0,0)=0\)。
+所以
+\[
+f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}h=-1.
+\]
+固定 \(x\ne0\) 并令 \(y\to0\)，有
+\(|x|\ge|y|\)，故 \(f_y(x,0)=x\)，
+且 \(f_y(0,0)=0\)。
+于是
+\[
+f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}h=1.
+\]
+按 \(f''_{xy}=(f_x)_y,\ f''_{yx}=(f_y)_x\) 的记号顺序，
+所求为 \(\boxed{(-1,1)}\)，
+选 \(\boxed{\mathrm C}\)。
+
+虽然这两个混合偏导数不相等，\(f\) 在原点仍可微：
+\[
+|f(x,y)|=|xy|\le\frac{x^2+y^2}{2}
+=o\bigl(\sqrt{x^2+y^2}\bigr),
+\]
+故该点的全微分为零。若存在二阶泰勒展开，其二次主部 \(Q\)
+沿任何固定方向都须等于 \(f\) 的该方向值，因为
+\(f(tx,ty)=t^2f(x,y)\)。
+在两条坐标轴上 \(Q\) 必为零，故 \(Q(x,y)=cxy\)。
+由 \(f(1,1)=1\) 得 \(c=1\)，但 \(f(1,2)=-2\)，矛盾。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三6}{116}
+如图所示，从曲线 $y=f(x)$ 上任一点 $P$ 分别作切线交 $x$ 轴于点 $T$，
+作垂线交 $x$ 轴于点 $Q$，三角形 $PTQ$ 的面积均为 $\frac12$，则（\quad）。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.9cm,>=stealth]
+\draw[->] (-.2,0)--(3.85,0) node[right]{$x$};
+\draw[->] (0,-.15)--(0,3.0) node[above]{$y$};
+\node[below left] at (0,0){$O$};
+\coordinate (P) at (1.7,1.63);
+\draw[thick] (.2,1.2) .. controls (.8,.9) and (1.35,.815) .. (P)
+                    .. controls (2.05,2.445) and (2.28,2.65) .. (2.4,2.9);
+\draw (1,0)--(P)--(1.7,0);
+\node[above left] at (P){$P(x,y)$};
+\node[below] at (1,0){$T$};
+\node[below] at (1.7,0){$Q(x,0)$};
+\node[right] at (2.42,2.82){$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\Alph*)]
+\item $y'=y$\item $y'=-y$\item $(y')^2=y$\item $y'=y^2$
+\end{enumerate}
+\emph{图为可编辑TikZ示意，题干几何条件以原卷为准。}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(P=(x,y)\)，切线与横轴的截距差为
+\(|QT|=|y/y'|\)，而垂直高度为 \(|PQ|=|y|\)。
+所以三角形面积
+\[
+S=\frac12\frac{y^2}{|y'|}=\frac12
+\quad\Longrightarrow\quad |y'|=y^2.
+\]
+原图中 \(P\) 在横轴上方且 \(T\) 在 \(Q\) 左侧，
+故 \(y>0,\ x-x_T>0\)，从而 \(y'=y/(x-x_T)>0\)。
+图示分支满足 \(\boxed{y'=y^2}\)，选 \(\boxed{\mathrm D}\)。
+单凭面积条件只能确定 \(|y'|=y^2\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第117页}
+
+\problem{综合篇测试卷三7}{117}
+设
+\[
+a_n=\sum_{i=1}^n\frac{\sqrt{i(i-1)}}{n^2+i(i-1)}
+\quad(n=2,3,\ldots),
+\]
+则 $\displaystyle\lim_{n\to\infty}a_n$ 为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $2\ln2$\item $2\ln\frac12$\item $\frac12\ln\frac12$\item $\frac12\ln2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(t_i=i/n\)，则
+\[
+a_n=\frac1n\sum_{i=1}^n
+\frac{\sqrt{(i/n)((i-1)/n)}}
+{1+(i/n)((i-1)/n)}.
+\]
+记 \(s_i=\sqrt{t_i(t_i-1/n)}\)。因 \(i\ge1\)，
+有 \(0\le t_i-1/n\le s_i\le t_i\)，故 \(|s_i-t_i|\le1/n\)。
+函数 \(H(t)=t/(1+t^2)\) 在 \([0,1]\) 满足 \(|H'|\le1\)。
+逐项替换 \(H(s_i)\) 为 \(H(t_i)\) 后，平均和的误差不超过 \(1/n\)。
+由黎曼和定理，
+\[
+\lim_{n\to\infty}a_n
+=\int_0^1\frac{t}{1+t^2}\,\mathrm dt
+=\boxed{\frac12\ln2},
+\]
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三8}{117}
+设 $A^*$ 为三阶非零矩阵，且
+\[
+A^*=[\alpha_1,\alpha_2,\alpha_3],\qquad
+\alpha_1=\alpha_3,\qquad\alpha_2+\alpha_3=0.
+\]
+$k,k_1,k_2$ 为任意常数，则 $Ax=0$ 的通解为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $k(\alpha_1+\alpha_2)$
+\item $k(\alpha_1+\alpha_3)$
+\item $k_1\alpha_1+k_2\alpha_2$
+\item $k_1\alpha_2+k_2\alpha_3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由题设，$A^*=[u,-u,u]$ 且 $u\ne0$，所以 $r(A^*)=1$。
+若 $A$ 可逆，则 $A^*$ 也可逆。现由非零二阶子式得 $r(A)=2$，
+又 $AA^*=0$，故 $\boxed{\ker A=\operatorname{span}\{u\}}$。
+(B) 给出 $2ku$，(C)、(D) 分别给出 $(k_1-k_2)u$、$(-k_1+k_2)u$，
+均遍历整个解空间。(A) 只给出零解。
+依原印参数约定，有 B、C、D 三个正确选项。
+若要求通解必须由一组线性无关的基本解向量参数化，则只有 B 符合。
+例如 $A=\begin{pmatrix}0&1&-1\\0&1&0\\0&0&1\end{pmatrix}$ 的伴随矩阵
+为 $[e_1,-e_1,e_1]$，三种参数式都给出同一直线。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三9}{117}
+设 $A_1,A_2,B_1,B_2$ 均为 $n$ 阶矩阵，给出以下结论：
+\begin{enumerate}[label=\textcircled{\arabic*}]
+\item 若 $\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix}$ 相似于
+$\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}$，则 $A_1$ 相似于 $B_1$，$A_2$ 相似于 $B_2$；
+\item 若 $A_1$ 相似于 $B_1$，$A_2$ 相似于 $B_2$，
+则 $\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix}$ 相似于
+$\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}$；
+\item 若 $\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix}$ 合同于
+$\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}$，则 $A_1$ 合同于 $B_1$，$A_2$ 合同于 $B_2$；
+\item 若 $A_1$ 合同于 $B_1$，$A_2$ 合同于 $B_2$，
+则 $\begin{pmatrix}A_2&O\\O&A_1\end{pmatrix}$ 合同于
+$\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}$。
+\end{enumerate}
+正确结论的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $1$\item $2$\item $3$\item $4$\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+①假：把对角块位置互换可使整体相似，
+却不能推出对应位置的两个块各自相似。
+②真：若 \(A_i=S_i^{-1}B_iS_i\)，
+则分块可逆矩阵
+\(\operatorname{diag}(S_1,S_2)\)
+立即构造整体相似变换。
+③假：即使对称标量矩阵
+\(\operatorname{diag}(1,-1)\)
+与 \(\operatorname{diag}(-1,1)\) 合同
+（交换两个坐标），标量 \(1\) 与 \(-1\)
+却不在实数域合同。
+④真：两个同阶矩阵分别合同，则
+通过各自可逆变换及分块置换，
+\(\operatorname{diag}(A_2,A_1)\) 与
+\(\operatorname{diag}(B_1,B_2)\) 合同。
+因此仅②④正确，共 \(\boxed2\) 项，
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三10}{117}
+已知二次型 $f(x_1,x_2,x_3)$ 在正交变换
+$x=Qy$ 下化为 $y_1^2-y_2^2$，其中
+\[
+Q=[e_1,e_2,e_3].
+\]
+若 $P=[e_2,-e_3,e_1]$，则 $f(x_1,x_2,x_3)$
+在变换 $x=Pz$ 下化为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $z_1^2+z_2^2+z_3^2$
+\item $z_1^2-z_2^2+z_3^2$
+\item $-z_1^2+z_3^2$
+\item $-z_1^2-z_3^2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+正交阵
+\(Q=[e_1,e_2,e_3]\) 使原二次型的表达为
+\(y_1^2-y_2^2\)。
+新的列阵 \(P=[e_2,-e_3,e_1]\)，
+意味着
+\[
+x=Pz=e_1z_3+e_2z_1-e_3z_2,
+\qquad
+y=Q^{\mathsf T}x=(z_3,z_1,-z_2)^{\mathsf T}.
+\]
+因此新标准式为
+\(\boxed{-z_1^2+z_3^2}\)，选
+\(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+% 原来源小节：综合篇测试卷三：填空题11—16
+% 源PDF物理117页，依原印编号录题干与选项，不新增答案或解析。
+\problem{综合篇测试卷三11}{117}
+设函数
+\[
+f(x)=\frac{(x-1)(x-2)^2(x-3)^3}{x},
+\]
+则 $f''(2)=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+把原式记为
+\(f(x)=(x-2)^2 h(x)\)，
+其中
+\[
+h(x)=\frac{(x-1)(x-3)^3}{x}
+\]
+在 \(x=2\) 处光滑。
+由乘积法则
+\(f''(2)=2h(2)\)，而
+\(h(2)=1\cdot(-1)^3/2=-1/2\)，
+所以 \(\boxed{f''(2)=-1}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三12}{117}
+设函数
+\[
+f(x)=\int_0^{x^2}(t-1)\sqrt t\,e^{\sqrt t}\,\mathrm dt,
+\]
+则 $f(x)$ 的极小值为 $\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(F(s)=\int_0^s(t-1)\sqrt t\,e^{\sqrt t}\,\mathrm dt\)，
+则 \(f(x)=F(x^2)\)。
+由于 \(F'(s)=(s-1)\sqrt s\,e^{\sqrt s}\)，
+在 \(0<s<1\) 为负、在 \(s>1\) 为正，
+故 \(F\) 在 \(s=1\) 取得唯一全局最小值，
+对应 \(x=\pm1\)。
+再令 \(u=\sqrt t\)：
+\[
+\begin{aligned}
+f_{\min}&=\int_0^1(t-1)\sqrt t\,e^{\sqrt t}\,\mathrm dt\\
+&=2\int_0^1(u^4-u^2)e^u\,\mathrm du
+=\boxed{16e-44}.
+\end{aligned}
+\]
+计算时可取原函数
+\(e^u(2u^4-8u^3+22u^2-44u+44)\)，
+求导即得 \(2(u^4-u^2)e^u\)，在 \(u=1,0\) 处分别为 \(16e,44\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三13}{117}
+曲线
+\[
+L:\quad y=x^2-\frac18\ln x,\qquad \frac12<x<2
+\]
+的弧长为 $\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+题给 \(y=x^2-\frac18\ln x\) 的
+\(y'=2x-1/(8x)\)，
+故对 \(x>0\)：
+\[
+\sqrt{1+y'^2}
+=\sqrt{\frac{(16x^2+1)^2}{64x^2}}
+=2x+\frac1{8x}.
+\]
+因此弧长
+\[
+L=\int_{1/2}^{2}
+\left(2x+\frac1{8x}\right)\mathrm dx
+=\left[x^2+\frac18\ln x\right]_{1/2}^{2}
+=\boxed{\frac{15}{4}+\frac14\ln2}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷三14}{117}
+若可微函数 $z=f(x,y)$ 在平面区域
+\[
+D=\{(x,y)\mid x^2+y^2\le5\}
+\]
+上的最大值点为 $(1,2)$，且 $f(1,2)=M$，
+则曲线 $f(x,y)=M$ 在点 $(1,2)$ 处的切线方程为
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原印问平面等值曲线 $f(x,y)=M$。
+若 $\nabla f(1,2)\ne0$，将 $f$ 限制在圆周上，
+其在 $(1,2)$ 取最大值，故梯度垂直于圆周切向量。
+梯度因而与 $(1,2)$ 平行。记 $P=(1,2)$、$n=\nabla f(P)/|\nabla f(P)|$，
+取与 $n$ 正交的单位向量 $v$。对任意充分小的非零 $t$，
+$f(P+tv\pm |t|n)-M$ 异号，这是在 $P$ 处的一阶展开所得。
+由连续性，两点之间存在等值点，故 $P$ 是等值集的聚点。
+对任一趋向 $P$ 的等值点 $P+h$，可微性给出
+$\nabla f(P)\cdot h=o(\|h\|)$。因此割线方向趋向垂直于梯度的直线
+\[
+\boxed{(x-1)+2(y-2)=0}.
+\]
+若还要求等值集在局部为一条 $C^1$ 曲线，可进一步假设 $f$ 在附近为 $C^1$，
+再用隐函数定理。
+原题可微性本身不足以推出切线。例如
+$f(x,y)=M-(x-1)^2-(y-2)^2$ 的等值集只有 $P$。
+另取 $f(x,y)=M-(x-1)^2-[\min\{y-2,0\}]^2$，
+它在圆盘上的最大值也只在 $P$ 取得，等值集是竖直射线
+$x=1,\ y\ge2$，其割线方向与前述直线不同。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三15}{117}
+计算
+\[
+\int_0^1\mathrm dy\int_y^1
+\left(\frac{\sin x^2}{x}-\sin y^2\right)\,\mathrm dx
+=\underline{\hspace{2.5cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+原区域为三角形 \(0\le y\le x\le1\)。
+第一项交换积分顺序给
+\[
+\int_0^1\mathrm dy\int_y^1\frac{\sin x^2}{x}\mathrm dx
+=\int_0^1\sin x^2\,\mathrm dx.
+\]
+第二项为
+\(\int_0^1(1-y)\sin y^2\,\mathrm dy\)。
+相减后只剩
+\[
+\int_0^1 y\sin y^2\,\mathrm dy
+=\boxed{\frac{1-\cos1}{2}}.
+\]
+零点处 \(\sin x^2/x\) 按连续值0延拓，可合法换序。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三16}{117}
+若正定矩阵 $A$ 满足
+\[
+A^2=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\]
+则 $A=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(M=\begin{pmatrix}2&1\\1&2\end{pmatrix}=A^2\)。
+由于 \(AM=MA\)，\(A\) 保持 \(M\) 的每个特征空间。
+\(M\) 的两个特征空间均为一维，单位基向量分别为
+\(u=(1,1)^{\mathsf T}/\sqrt2\)、\(v=(1,-1)^{\mathsf T}/\sqrt2\)，
+对应特征值 \(3,1\)。
+若 \(Au=su,\ Av=tv\)，则 \(s^2=3,\ t^2=1\)。
+正定性给出 \(s=u^{\mathsf T}Au>0\)、\(t=v^{\mathsf T}Av>0\)，
+因此 \(s=\sqrt3,\ t=1\)。
+于是
+\[
+\boxed{A=\sqrt3\,uu^{\mathsf T}+vv^{\mathsf T}
+=\frac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1\end{pmatrix}}.
+\]
+此矩阵在这组正交基下对角元均为正，平方后对角元为 \(3,1\)，
+故确为所求唯一正定矩阵。
+
+若暂不要求正定，交换关系和一维特征空间仍给出
+\[
+A=suu^{\mathsf T}+tvv^{\mathsf T},\qquad
+s\in\{-\sqrt3,\sqrt3\},\quad t\in\{-1,1\}.
+\]
+这四个矩阵均确实平方为 \(M\)，且自动对称。
+要求任意非零向量的二次型取正值，才把四种符号选择缩减为题中的唯一解。
+\end{solution}
+
+
+% 原来源小节：综合篇测试卷三：解答题17—22
+% 源PDF物理117、118页，依原印编号录题干与选项，不新增答案或解析。
+\problem{综合篇测试卷三17}{117}
+已知一容器的外表面由 $y=|x|^3$（$0\le y\le1$）绕 $y$ 轴旋转而成。
+现在该容器盛满了水，水的密度为 $\rho$，重力加速度为 $g$，
+将容器内的水全部抽出至少需做多少功？
+\end{tcolorbox}
+
+\begin{solution}
+按题目的理想薄壁容器模型，水在高度 \(0\le y\le1\) 的截面半径
+由 \(y=r^3\) 给出，即 \(r=y^{1/3}\)，截面积为 \(\pi y^{2/3}\)。
+排水口取在容器边缘 \(y=1\)。
+高度 \(y\) 处的薄水层质量为 \(\rho\pi y^{2/3}\,\mathrm dy\)，
+将它送到边缘至少增加势能
+\(\rho g\pi y^{2/3}(1-y)\,\mathrm dy\)。
+无损耗并使水从边缘排出时，这些势能增量之和即最小功：
+\[
+W_{\min}=\rho g\pi\int_0^1 y^{2/3}(1-y)\,\mathrm dy
+=\rho g\pi\left(\frac35-\frac38\right)
+=\boxed{\frac{9\pi\rho g}{40}}.
+\]
+这里用到了内截面可按题给外表面计算的薄壁约定；若壁厚不可忽略，还需要内壁尺寸。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第118页}
+
+\problem{综合篇测试卷三18}{117--118}
+已知函数 $f(x)$ 在 $x=0$ 处具有一阶导数，且
+\[
+\lim_{x\to0}
+\frac{xf(x)+e^{x^2}\sin x}{x^2}=1.
+\]
+求 $f(x)$ 在 $x=0$ 处的切线方程。
+\emph{题干起于源PDF物理第117页，极限式与问题续于第118页。}
+\end{tcolorbox}
+
+\begin{solution}
+由于 \(f\) 在零点可导，写
+\(f(x)=f(0)+f'(0)x+o(x)\)。
+另外
+\(e^{x^2}\sin x=x+O(x^3)\)，因此
+\[
+\frac{xf(x)+e^{x^2}\sin x}{x^2}
+=\frac{f(0)+1}{x}+f'(0)+o(1).
+\]
+原题二侧极限为有限值1，
+必有 \(f(0)=-1\)，继而 \(f'(0)=1\)。
+故曲线在零点的切线
+\(\boxed{y=x-1}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三19}{118}
+设函数
+\[
+f(x)=\int_0^1 |t(t-x)|e^{-t^2}\,\mathrm dt,\qquad 0\le x\le1,
+\]
+求 $f(x)$ 在极值点处的曲率。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(0\le x\le1\)，因 \(t\ge0\)，可把积分写为
+\[
+f(x)=\int_0^x t(x-t)e^{-t^2}\,\mathrm dt+
+\int_x^1 t(t-x)e^{-t^2}\,\mathrm dt.
+\]
+在 \(0<x<1\) 求导，移动界点的两项都为零，故
+\[
+\begin{aligned}
+f'(x)&=\int_0^x te^{-t^2}\,\mathrm dt-\int_x^1 te^{-t^2}\,\mathrm dt
+=\frac{1+e^{-1}}2-e^{-x^2},\\
+f''(x)&=2xe^{-x^2}>0.
+\end{aligned}
+\]
+\(f'\) 的两端单侧极限一负一正，故唯一内点极值为严格极小值，
+在 \(x_0=\sqrt{-\ln[(1+e^{-1})/2]}\) 取得。
+因 \(f'(x_0)=0\)，图像曲率为
+\[
+\boxed{\kappa(x_0)=\frac{|f''(x_0)|}{(1+f'(x_0)^2)^{3/2}}
+=(1+e^{-1})\sqrt{-\ln\frac{1+e^{-1}}2}}.
+\]
+
+若将闭区间端点也按相对邻域计作局部极值，\(0,1\) 均为单侧严格极大点。
+按域内曲率的单侧极限计算，记 \(c=(1-e^{-1})/2\)，则对应曲率分别为
+\(\kappa(0^+)=0\) 与 \(\kappa(1^-)=2e^{-1}/(1+c^2)^{3/2}\)。
+
+若另需比较闭区间的最大值，只须比较两个端点。
+令 \(w(t)=te^{-t^2}\)，则
+\[
+f(1)-f(0)=\int_0^{1/2}(1-2t)[w(t)-w(1-t)]\,\mathrm dt.
+\]
+当 \(0<t<1/2\) 时，
+\[
+\ln\frac{w(1-t)}{w(t)}
+=\ln\frac{1-t}{t}-(1-2t)>0,
+\]
+因为 \(\ln((1-t)/t)=\int_t^{1-t}\mathrm du/u>1-2t\)。
+所以上式的积分严格为负，全局最大值只在 \(x=0\) 取得。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三20（1）}{118}
+设函数 $f(x)$ 在区间 $[0,3]$ 上连续。
+若
+\[
+\int_0^1 f(x)\,\mathrm dx=e^2\int_0^3f(x)\,\mathrm dx,
+\]
+证明存在 $c\in(1,3)$，使得
+\[
+\int_0^c f(x)\,\mathrm dx+f(c)=0.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+记 \(F(x)=\int_0^x f(t)\,\mathrm dt\)，
+则 \(F\) 连续可导且 \(F'=f\)。
+设 \(H(x)=e^xF(x)\)，有
+\(H'(x)=e^x[F(x)+f(x)]\)。
+题设 \(F(1)=e^2F(3)\) 恰说明
+\(H(1)=eF(1)=e^3F(3)=H(3)\)。
+由Rolle定理，存在 \(c\in(1,3)\)
+使 \(H'(c)=0\)，由于 \(e^c>0\)，
+即
+\[
+\boxed{\int_0^c f(t)\,\mathrm dt+f(c)=0}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷三20（2）}{118}
+设函数 $f(x)$ 在 $[0,3]$ 上连续，
+若
+\[
+\int_0^1 f(x)\,\mathrm dx=\int_0^2 f(x)\,\mathrm dx=1,
+\]
+证明存在两个不同的点 $\xi,\eta\in(1,3)$，使得
+\[
+e^\xi\left[\int_0^\xi f(x)\,\mathrm dx+f(\xi)\right]=e^{\eta-1}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+令
+\[
+F(x)=\int_0^x f(t)\,\mathrm dt,\qquad H(x)=e^xF(x).
+\]
+题设 \(f\) 在 \([0,3]\) 连续，故
+\(F\) 连续可导、\(H\) 在 \([1,2]\) 满足拉格朗日中值定理条件。
+由
+\(F(1)=F(2)=1\)，有
+\(H(1)=e\)、\(H(2)=e^2\)。
+因此存在 \(\xi\in(1,2)\)，使
+\[
+H'(\xi)=\frac{H(2)-H(1)}{2-1}=e^2-e.
+\]
+而乘积求导给
+\(H'(x)=e^x[F(x)+f(x)]\)，
+所以
+\[
+e^\xi\left[\int_0^\xi f(t)\,\mathrm dt+f(\xi)\right]
+=e^2-e.
+\]
+定义
+\[
+\eta=1+\ln(e^2-e)=2+\ln(e-1).
+\]
+因为 \(1<e-1<e\)，所以
+\(2<\eta<3\)，并且
+\(e^{\eta-1}=e^2-e\)。
+这样已构造
+\[
+\boxed{\xi\in(1,2),\quad
+\eta=2+\ln(e-1)\in(2,3)}
+\]
+使题设等式成立。
+尤其 \(\xi<2<\eta\)，二者确实不同。
+本证无需事先求出 \(f(x)\) 的解析式，
+也未把题目中的两个不同变量误视作同一变量。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三21}{118}
+设函数 $f(x)$ 满足
+\[
+f'(x)+f^2(x)=0,\qquad f(0)=1.
+\]
+计算二重积分
+\[
+\iint_D f\left(\frac xy\right)e^{f(x/y)}\,\mathrm d\sigma,
+\]
+其中平面区域
+\[
+D=\{(x,y)\mid 0\le x\le1-y,\quad0<y<1\}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+函数 \(u\mapsto-u^2\) 局部 Lipschitz，因此初值 \(f(0)=1\) 的解唯一。
+直接验证 \(f(t)=1/(1+t)\) 满足方程和初值，且在 \(t>-1\) 定义，
+故适用于积分中 \(t=x/y\ge0\) 的全部取值。
+
+在 \(D\) 的内部令 \(s=x+y,\ v=y/(x+y)\)。
+反解为 \(x=s(1-v),\ y=sv\)，对应 \(0<s<1,\ 0<v<1\)，
+Jacobian 行列式为 \(s\)。
+此时 \(f(x/y)=1/(1+x/y)=v\)；
+原区域的边界为零测集，而且积分核 \(v e^v\) 有界，故可换元并分离两重积分：
+\[
+I=\int_0^1s\,\mathrm ds\int_0^1 ve^v\,\mathrm dv
+=\frac12[(v-1)e^v]_0^1
+=\boxed{\frac12}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷三22（1）}{118}
+已知三维列向量 $\xi_1$ 是三阶实对称矩阵 $A$
+属于特征值 $1$ 的特征向量，且
+\[
+|A+E|=0,\qquad |A|=1,
+\]
+$\eta$ 是三维非零列向量，$(\xi_1,\eta)=0$。
+证明 $\eta$ 是 $A$ 的特征向量。
+\end{tcolorbox}
+
+\begin{solution}
+实对称矩阵 \(A\) 的特征值均为实数，
+且不同特征值的特征向量相互正交。
+由 \(|A+I|=0\)，\(-1\) 为特征值；
+题给 \(\xi_1\) 属于特征值 \(1\)。
+设第三个特征值为 \(\lambda\)，
+由 \(\det A=1\) 得
+\(1\cdot(-1)\cdot\lambda=1\)，
+故 \(\lambda=-1\)。
+因此 \(1\) 的特征子空间是一维，
+其正交补恰为 \(-1\) 的二维特征子空间。
+已知 \((\xi_1,\eta)=0\)、\(\eta\ne0\)，
+所以 \(\boxed{A\eta=-\eta}\)，命题得证。
+\end{solution}
+
+
+
+\problem{综合篇测试卷三22（2）}{118}
+已知三维列向量 $\xi_1$ 是三阶实对称矩阵 $A$
+属于特征值 $1$ 的特征向量，$|A+E|=0$、$|A|=1$，
+$\eta$ 为三维非零列向量且 $(\xi_1,\eta)=0$。记
+\[
+\alpha=\frac{\xi_1}{\|\xi_1\|}
+=\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix},\qquad
+\beta=\frac{\eta}{\|\eta\|}
+=\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix}.
+\]
+证明二次型
+\[
+f(x_1,x_2,x_3)
+=(a_1x_1+a_2x_2+a_3x_3)^2
+-(b_1x_1+b_2x_2+b_3x_3)^2
+\]
+在正交变换下的标准形为 $y_1^2-y_2^2$。
+\end{tcolorbox}
+
+\begin{solution}
+由于 \(\alpha=\xi_1/\|\xi_1\|\)、
+\(\beta=\eta/\|\eta\|\) 且 \((\xi_1,\eta)=0\)，
+两者是互相正交的单位列向量。
+选择单位向量 \(\gamma\) 与两者均正交，
+则 \(Q=[\alpha,\beta,\gamma]\) 为正交矩阵。
+令 \(x=Qy\)，有
+\(\alpha^{\mathsf T}x=y_1\)、
+\(\beta^{\mathsf T}x=y_2\)，于是
+\[
+f(x)=
+(\alpha^{\mathsf T}x)^2-(\beta^{\mathsf T}x)^2
+=\boxed{y_1^2-y_2^2}.
+\]
+第三维的平方项系数为零，
+正好符合题给标准形。
+\end{solution}
+

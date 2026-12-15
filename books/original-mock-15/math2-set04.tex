@@ -1,0 +1,188 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学二第四套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学二 · 第四套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学二\enspace·\enspace 第四套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $f$ 在 $[0,1]$ 上连续、非负，且最大值为 $M>0$。记 $a_n=(\int_0^1 f(x)^n\dd x)^{1/n}$，则 $\lim a_n=$}
+\choice{$M/2$}{$\int_0^1 f(x)\dd x$}{$M$}{不一定存在}
+\medskip
+\question{2}{设 $f$ 在 $\mathbb R$ 上连续且严格递增，$G(x)=x^{-1}\int_0^x f(t)\dd t$（$x\ne0$），$G(0)=f(0)$。下列结论必成立的是}
+\choice{$G$ 在全实轴严格递增}{$G$ 在全实轴严格递减}{$G$ 在零点不连续}{$G$ 在零点必可导}
+\medskip
+\question{3}{设 $f$ 在 $(0,+\infty)$ 上二阶可导，$f^{\prime\prime}\ge0$，且 $f(x)/x\to 2$（$x\to+\infty$）。则 $\lim_{x\to+\infty}f^{\prime}(x)=$}
+\choice{$0$}{$2$}{$4$}{不一定存在}
+\medskip
+\question{4}{参数曲线 $x=t-\sin t,\ y=1-\cos t$（$-\pi<t<\pi$）在 $t=0$ 对应点处的切线方向为}
+\choice{水平}{斜率为1}{斜率为 $-1$}{竖直}
+\medskip
+\question{5}{设 $p,q$ 在 $[0,1]$ 上连续，$y_1,y_2$ 为 $y^{\prime\prime}+p(x)y^{\prime}+q(x)y=0$ 的解，且 $y_1(0)=y_2(0)=1,\ y_1^{\prime}(0)=-1,\ y_2^{\prime}(0)=1$。则 $y_1y_2^{\prime}-y_1^{\prime}y_2$ 在 $[0,1]$ 上必然}
+\choice{恒为零}{严格为正}{严格为负}{至少有一个零点}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{在单位正方形 $D=[0,1]^2$ 上，$\displaystyle\iint_D |x+y-1|(x-y)^2\dd x\dd y=$}
+\choice{$1/15$}{$1/20$}{$1/30$}{$1/12$}
+\medskip
+\question{7}{设 $f(u,v)$ 二阶连续可微，$F(x,y)=f(x+y,xy)$。若 $f_v(2,1)=3$，则在 $(1,1)$ 处 $F_{xx}-2F_{xy}+F_{yy}=$}
+\choice{$-6$}{$0$}{$3$}{$6$}
+\medskip
+\question{8}{实三阶矩阵 $A$ 满足 $A^TA=I$、$\det A=-1$。下列结论必成立的是}
+\choice{$A$ 有特征值 $1$}{$A$ 有特征值 $-1$}{$A$ 有三个互异实特征值}{$A$ 必为对称矩阵}
+\medskip
+\question{9}{设 $A$ 是 $m\times n$ 实矩阵，$B$ 是 $n\times n$ 可逆矩阵。记 $Q(x)=x^TB^TA^TABx$。下列结论一定正确的是}
+\choice{$Q$ 正定}{$\operatorname{rank}Q=m$}{$\operatorname{rank}Q=\operatorname{rank}A$}{$Q$ 的负惯性指数为 $n-m$}
+\medskip
+\question{10}{设 $A$ 为三阶实矩阵，$\det A=3,\ \det(A+I)=2,\ \det(A-I)=4$。则 $\operatorname{tr}A=$}
+\choice{$-2$}{$1$}{$2$}{$0$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\int_0^1(\arcsin x)^2\dd x=$\ansline。}
+\bigskip
+\question{12}{区域 $1\le x\le e,\ 0\le y\le\ln x$ 绕直线 $y=-1$ 旋转一周的体积为\ansline。}
+\bigskip
+\question{13}{$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\left(1-\cos\frac{k}{n^{3/2}}\right)=$\ansline。}
+\bigskip
+\question{14}{求二元函数的极限：\[\lim_{(x,y)\to(0,0)}\left(\frac{\sqrt{1+x^2+y^2}-1}{x^2+y^2}+\frac{xy^2}{x^2+y^2}\right)=\ansline\]}
+\bigskip
+\question{15}{设 $f$ 在零点邻域二阶连续可导且为偶函数，$g(x)=f(\sqrt{x})$（$x\ge0$）。则 $g$ 在零点的右导数为\ansline。}
+\bigskip
+\question{16}{设 $A,B$ 均为 $3\times3$ 实矩阵，$\operatorname{rank}A=2,\ \operatorname{rank}B=1$。求\[\operatorname{rank}\begin{pmatrix}A+B&A-B\\A-B&A+B\end{pmatrix}=\ansline.\]}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）对 $0\le a\le1/2$，定义积分与两个函数值的差 $E_a(f)=\int_0^1f(x)\dd x-[f(a)+f(1-a)]/2$，其中 $f\in C^2[0,1]$。\begin{enumerate}\item 证明 $E_a(f)=\int_0^1K_a(t)f^{\prime\prime}(t)\dd t$，其中 $K_a(t)=\frac12[(1-t)^2-(a-t)_+-(1-a-t)_+]$，$s_+=\max(s,0)$。\item 确定使所有满足 $f^{\prime\prime}\ge0$ 的函数均有 $E_a(f)\ge0$ 的全部 $a$。\item 在第二问允许的参数中，若 $0\le f^{\prime\prime}\le1$，求最小的统一误差上界，并确定实现该上界的函数。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $a>0$，记
+\[I(a)=\int_0^{+\infty}\frac{1}{x}\left(\frac1{1+x^2}-\frac1{1+a^2x^2}\right)\dd x.\]
+\begin{enumerate}\item 证明该反常积分收敛，并求 $I(a)$。\item 计算 $J(a)=\displaystyle\int_0^{+\infty}\frac{x\dd x}{(1+x^2)(1+a^2x^2)}$，并验证 $\lim_{a\to1}J(a)=J(1)$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）一块半径为 $2\,\mathrm m$ 的半圆形薄板竖直浸入水中，直径水平且在圆弧上方，直径所在直线距水面 $h\,\mathrm m$（$h\ge0$）。水的重度为常数 $\gamma$，深度 $d$ 处的压强为 $\gamma d$。
+\begin{enumerate}\item 用定积分表示并求薄板单侧所受的总压力 $F(h)$。\item 若总压力为 $h=0$ 时的两倍，求 $h$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）曲线 $y^2=x^2(1-x)$ 的 $0\le x\le1$ 部分形成一个闭环，记其围成的闭区域为 $D$。\begin{enumerate}\item 求 $D$ 的面积。\item 求闭环上所有具有水平切线的非奇异点。\item 计算 $\iint_D(x^2-y^2)\dd x\dd y$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $0<c<1$，过点 $P=(0,c)$ 作曲线 $y=e^x$ 的切线。\begin{enumerate}\item 证明恰有两条切线，设切点横坐标为 $u<v$，证明 $u<0<v<1$。\item 用 $u,v,c$ 表示两条切线与曲线围成的有界区域面积 $A(c)$。\item 求 $\lim_{c\to0^+}A(c)$ 和 $\lim_{c\to1^-}A(c)$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $A=\begin{pmatrix}1&2&3\\0&1&1\\1&3&4\end{pmatrix}$，$u,v\in\mathbb R^3$，记 $B=A+uv^T$。\begin{enumerate}\item 分别求齐次方程组 $Ax=0$ 与 $A^Tx=0$ 的基础解系。\item 证明 $B$ 可逆当且仅当 $u_3-u_1-u_2\ne0$ 且 $v_3-v_1-v_2\ne0$。\item 取 $u=v=(0,0,1)^T$，求 $Bx=(1,2,4)^T$ 的解，并验证。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &C&A&B&D&B&C&A&B&C&D\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$\pi^2/4-2$&$\pi e$&$1/6$&$1/2$&$f^{\prime\prime}(0)/2$&$3$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}C。由 $f\le M$ 得 $a_n\le M$。任取 $0<\varepsilon<M$，在某个最大值点附近存在长度 $\delta>0$ 的子区间（端点处取单侧），使 $f\ge M-\varepsilon$。于是 $a_n\ge\delta^{1/n}(M-\varepsilon)$。令 $n\to\infty$ 再令 $\varepsilon\to0$，由夹逼得 $M$。}
+\medskip
+\answer{2}{\textbf{答案：}A。换元 $t=xu$（包括 $x<0$ 的情形）得 $G(x)=\int_0^1 f(xu)\dd u$，在 $x=0$ 时也成立。若 $x_1<x_2$，则对 $u>0$ 有 $f(x_1u)<f(x_2u)$，故积分严格增加。连续性由 $f$ 在零点的连续性得到。取 $f(x)=\operatorname{sgn}(x)\sqrt{|x|}$，则 $G(x)=\tfrac23f(x)$，在零点不可导，故 D 不一定成立。}
+\medskip
+\answer{3}{\textbf{答案：}B。$f^{\prime}$ 单调不减。由中值定理，对 $x>0$ 有 $\frac{f(x)-f(x/2)}{x/2}\le f^{\prime}(x)\le\frac{f(2x)-f(x)}x$。两端分别为 $2f(x)/x-f(x/2)/(x/2)$ 与 $2f(2x)/(2x)-f(x)/x$，均趋于2，故结论成立。}
+\medskip
+\answer{4}{\textbf{答案：}D。原点附近 $x=t^3/6+o(t^3)$，$y=t^2/2+o(t^2)$。虽然两坐标的一阶导数在零点同时为零，但 $x/y=t/3+o(t)\to0$，且 $y>0$（$t\ne0$），故割线方向趋向竖直方向。切线为 $x=0$；不能直接将两个零导数相除。}
+\medskip
+\answer{5}{\textbf{答案：}B。记 $W=y_1y_2^{\prime}-y_1^{\prime}y_2$。直接求导并将方程代入得 $W^{\prime}=y_1y_2^{\prime\prime}-y_1^{\prime\prime}y_2=-pW$。又 $W(0)=2$，故 $W(x)=2\exp(-\int_0^x p(t)\dd t)>0$，结论成立。不要求两个解各自保持正值。}
+\medskip
+\answer{6}{\textbf{答案：}C。变换 $(x,y)\mapsto(1-x,1-y)$ 保持被积函数不变，并交换直线 $x+y=1$ 两侧。故积分为 $2\int_0^1\int_0^{1-x}(1-x-y)(x-y)^2\dd y\dd x$。令 $s=x+y$，内层按 $0\le x\le s$ 积分，可得 $2\int_0^1(1-s)s^3/3\dd s=1/30$。}
+\medskip
+\answer{7}{\textbf{答案：}A。沿 $(x,y)=(1+t,1-t)$，有 $F(1+t,1-t)=f(2,1-t^2)$。对 $t$ 求二阶导并取 $t=0$，左侧由链式法则为 $F_{xx}-2F_{xy}+F_{yy}$，右侧为 $-2f_v(2,1)=-6$。不需要知道 $f$ 的其他偏导数。}
+\medskip
+\answer{8}{\textbf{答案：}B。由 $A^{-1}=A^T$，有 $\det(A+I)=\det A\det(I+A^T)=-\det(A+I)$，故 $\det(A+I)=0$，从而 $-1$ 为特征值。取 $-I_3$ 排除 A、C；取 $\operatorname{diag}(-1,J)$，$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，排除 D。}
+\medskip
+\answer{9}{\textbf{答案：}C。$Q(x)=\|ABx\|^2\ge0$，其矩阵为 $(AB)^T(AB)$。若 $(AB)^T(AB)x=0$，左乘 $x^T$ 得 $ABx=0$；反向显然。因此两个齐次方程组具有完全相同的解集，基础解系含相同个数的向量。两矩阵的列数均为 $n$，故秩相同。$B$ 可逆，故 $\operatorname{rank}(AB)=\operatorname{rank}A$。取零矩阵 $A$ 可排除 A、B（$m>0$），取 $m=1,n=2$ 的零矩阵排除 D。}
+\medskip
+\answer{10}{\textbf{答案：}D。由行列式的多线性，$P(t)=\det(A+tI)=t^3+(\operatorname{tr}A)t^2+bt+3$，其中二次项系数为三个对角元之和。代入 $t=1,-1$，令 $s=\operatorname{tr}A$，得 $s+b=-2$、$s-b=2$，故 $s=0$。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$\pi^2/4-2$。令 $x=\sin t$，积分化为 $\int_0^{\pi/2}t^2\cos t\dd t$。两次分部积分得原函数 $t^2\sin t+2t\cos t-2\sin t$。代入两端得 $\pi^2/4-2$。}
+\medskip
+\answer{12}{\textbf{答案：}$\pi e$。在固定 $x$ 处，旋转截面是内半径1、外半径 $1+\ln x$ 的圆环，故 $V=\pi\int_1^e[(1+\ln x)^2-1]\dd x$。被积式为 $(\ln x)^2+2\ln x$，原函数为 $x(\ln x)^2$，代入得 $\pi e$。}
+\medskip
+\answer{13}{\textbf{答案：}$1/6$。记 $t_{nk}=k/n^{3/2}$，则 $0<t_{nk}\le n^{-1/2}$。由 $1-\cos t=t^2/2+o(t^2)$，任取 $\varepsilon>0$，充分大的 $n$ 对所有 $k$ 同时有 $|1-\cos t_{nk}-t_{nk}^2/2|\le\varepsilon t_{nk}^2$。又 $\sum_{k=1}^nt_{nk}^2=n(n+1)(2n+1)/(6n^3)\to1/3$。故所求极限为 $1/6$。}
+\medskip
+\answer{14}{\textbf{答案：}$1/2$。将第一项有理化，得 $1/(\sqrt{1+x^2+y^2}+1)$，趋于 $1/2$。对第二项有 $|xy^2/(x^2+y^2)|\le|x|$，由夹逼准则知其极限为零。故所求极限为 $1/2$。}
+\medskip
+\answer{15}{\textbf{答案：}$f^{\prime\prime}(0)/2$。偶性给出 $f'(0)=0$。由二阶泰勒公式，$f(t)=f(0)+f''(0)t^2/2+o(t^2)$。令 $t=\sqrt x$，计算右差商得到 $f''(0)/2$。}
+\medskip
+\answer{16}{\textbf{答案：}$3$。令 $H=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，$I=I_3$，则 $H^2=2I_6$，故可逆。题设矩阵 $M=H\operatorname{diag}(A,B)H$。可逆左右乘不改变秩，故 $\operatorname{rank}M=\operatorname{rank}A+\operatorname{rank}B=3$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）两次积分得 $f(x)=f(0)+xf^{\prime}(0)+\int_0^x(x-t)f^{\prime\prime}(t)\dd t$。由分部积分可直接验证上述等式。将它分别代入定积分和两个函数值，常数项与一次项恰好抵消。对连续函数的二重积分交换次序，得到
+\begin{align*}
+\int_0^1\int_0^x(x-t)f''(t)\dd t\dd x
+&=\int_0^1 f''(t)\int_t^1(x-t)\dd x\dd t\\
+&=\frac12\int_0^1(1-t)^2 f''(t)\dd t.
+\end{align*}
+两个函数值中的积分项分别可写为
+\[
+\int_0^1(a-t)_+f''(t)\dd t,\qquad
+\int_0^1(1-a-t)_+f''(t)\dd t.
+\]
+相减即得题给恒等式。（3分）\par （2）直接分段化简得 $K_a(t)=K_a(1-t)$，在 $[0,1/2]$ 上\[K_a(t)=\begin{cases}t^2/2,&0\le t\le a,\\(t^2-t+a)/2,&a\le t\le1/2.\end{cases}\]第二段最小值为 $(a-1/4)/2$，故当 $a\ge1/4$ 时核非负，结论成立。若 $a<1/4$，核在 $1/2$ 的某邻域严格为负，取 $f^{\prime\prime}$ 为该邻域内非零的连续非负三角形函数（在外部置零），经两次积分构造 $f$，便有 $E_a(f)<0$。故允许参数恰为 $[1/4,1/2]$。（4分）\par （3）核非负时，$0\le E_a(f)\le\int_0^1K_a(t)\dd t=E_a(x^2/2)=-1/12+a/2-a^2/2$。该上界实际由 $f=x^2/2$ 取得，且在允许区间单调递增（导数 $1/2-a$），故最小统一上界在 $a=1/4$ 取得，等于 $1/96$。此时核除有限个零点外严格为正，连续非负的 $(1-f^{\prime\prime})K_a$ 积分为零当且仅当 $f^{\prime\prime}\equiv1$，所以全部取等函数为 $f=x^2/2+bx+d$。（3分）}
+\bigskip
+\answer{18}{（1）被积函数等于 $(a^2-1)x/[(1+x^2)(1+a^2x^2)]$，在 $x\to0^+$ 时为 $O(x)$，在 $x\to+\infty$ 时为 $O(x^{-3})$，因此积分绝对收敛。注意到
+\[\frac{\dd}{\dd x}\left[\frac12\ln\frac{1+a^2x^2}{1+x^2}\right]=\frac{(a^2-1)x}{(1+x^2)(1+a^2x^2)},\]
+于是
+\[I(a)=\lim_{R\to+\infty}\frac12\ln\frac{1+a^2R^2}{1+R^2}=\ln a.\]
+（6分）
+\par （2）同样由两端的阶数可知 $J(a)$ 收敛。当 $a\ne1$ 时，$I(a)=(a^2-1)J(a)$，故 $J(a)=\ln a/(a^2-1)$。当 $a=1$ 时，
+\[J(1)=\int_0^{+\infty}\frac{x}{(1+x^2)^2}\dd x=\frac12.\]
+由洛必达法则，$\lim_{a\to1}\ln a/(a^2-1)=1/2=J(1)$。（6分）}
+\bigskip
+\clearpage
+\answer{19}{（1）以直径中点为原点，向下为 $y$ 轴正向。在 $0\le y\le2$ 处，水平薄条宽为 $2\sqrt{4-y^2}$，距水面为 $h+y$，故
+\begin{align*}F(h)&=2\gamma\int_0^2(h+y)\sqrt{4-y^2}\dd y\\&=2\gamma\left(h\pi+\frac83\right)\\&=\gamma\left(2\pi h+\frac{16}{3}\right).\end{align*}
+其中 $\int_0^2\sqrt{4-y^2}\dd y=\pi$ 可由四分之一圆面积得到，另一积分令 $u=4-y^2$ 即得。（8分）
+\par （2）$F(0)=16\gamma/3$。令 $F(h)=2F(0)$，解得 $h=8/(3\pi)\,\mathrm m$。由于 $F(h)$ 严格递增，所求深度唯一。（4分）}
+\bigskip
+\answer{20}{（1）在 $0\le x\le1$ 上，上下边界为 $y=\pm x\sqrt{1-x}$。面积为 $2\int_0^1x\sqrt{1-x}\dd x=2\int_0^1(1-u)\sqrt u\dd u=8/15$。（4分）\par （2）在 $0<x<1$ 上两支的导数为 $\pm(2-3x)/(2\sqrt{1-x})$，故水平切线恰在 $x=2/3$ 处，点为 $(2/3,\pm2/(3\sqrt3))$。原点为两支交会的奇异点；在 $(1,0)$，隐式方程 $F=y^2-x^2+x^3=0$ 有 $F_x=1,F_y=0$，切线竖直，故无其他非奇异水平切点。（4分）\par （3）令 $h=x\sqrt{1-x}$，先对 $y$ 积分得 $I=2\int_0^1(x^2h-h^3/3)\dd x=\frac23\int_0^1x^3(2+x)\sqrt{1-x}\dd x$。令 $u=1-x$，展开为 $\frac23\int_0^1(3-10u+12u^2-6u^3+u^4)\sqrt u\dd u$，逐项积分得 $128/693$。（4分）}
+\bigskip
+\clearpage
+\answer{21}{（1）在横坐标 $t$ 处的切线为 $y=e^t(x-t+1)$，通过 $P$ 当且仅当 $g(t)=e^t(1-t)=c$。$g^{\prime}(t)=-te^t$，故 $g$ 在 $(-\infty,0)$ 严格递增、在 $(0,+\infty)$ 严格递减。又 $g(-\infty)=0$（极限），$g(0)=1,g(1)=0$，所以恰有两根 $u<0<v<1$。（4分）\par （2）两切线为 $y=c+e^u x$、$y=c+e^v x$，在 $x=0$ 相交，斜率 $e^u<e^v$。凸函数 $e^x$ 位于各切线上方，左段 $[u,0]$ 取第一条切线为下边界，右段 $[0,v]$ 取第二条。故\begin{align*}A(c)&=\int_u^0(e^x-c-e^u x)\dd x+\int_0^v(e^x-c-e^v x)\dd x\\&=e^v-e^u-c(v-u)+\tfrac12(e^u u^2-e^v v^2).\end{align*}（5分）\par （3）由两段严格单调与连续性，$c\to1^-$ 时 $u,v\to0$，面积趋0。$c\to0^+$ 时 $u\to-\infty,v\to1$。由于 $c=e^u(1-u)$，$cu=e^u(u-u^2)\to0$，且 $e^u u^2\to0$，$cv\to0$，故面积趋 $e-e/2=e/2$。（3分）}
+\bigskip
+\answer{22}{（1）第三行等于前两行之和，且前两行独立，故秩为2。解齐次方程得 $x_2=-x_3,x_1=-x_3$，故 $Ax=0$ 的基础解系为 $r=(-1,-1,1)^T$。第三行关系给出 $A^Tr=0$，又 $\operatorname{rank}A^T=2$，所以 $A^Tx=0$ 的基础解系亦为 $r$。（4分）\par （2）若 $r^Tu=0$，则 $r^TB=0$，故 $B$ 奇异；若 $v^Tr=0$，则 $Br=0$，也奇异。反之若两者均非零，设 $Bx=0$，左乘 $r^T$ 得 $(r^Tu)(v^Tx)=0$，所以 $v^Tx=0$，继而 $Ax=0$。由第一问 $x=kr$，于是 $0=v^Tx=k v^Tr$，故 $k=0$。齐次方程只有零解，$B$ 可逆。将两内积写成分量即所述条件。（5分）\par （3）此时第三行减去前两行得 $x_3=4-1-2=1$；第二行得 $x_2=1$，第一行得 $x_1=-4$。故 $x=(-4,1,1)^T$。代入 $B$ 的三行分别得到 $1,2,4$，且第二问保证解唯一。（3分）\par\textbf{补充核验（不另计分）：} 对 $B$ 先将第三行减去前两行，再将第三列减去前两列。相应的 $A$ 化为 $\begin{pmatrix}1&2&0\\0&1&0\\0&0&0\end{pmatrix}$，扰动项仍为两个列向量的外积，其第三分量分别为 $r^Tu$、$v^Tr$。按列的多线性展开行列式，含两列及以上扰动列的项因列成比例而为零，第三列不取扰动的项也为零。仅第三列取扰动、前两列取原列的项保留，故 $\det B=(r^Tu)(v^Tr)$，与第二问的可逆条件完全一致。}
+\bigskip
+\end{document}

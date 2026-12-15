@@ -1,0 +1,450 @@
+% >>> SOURCE chapters/概率论与数理统计/131-第二章随机变量及分布强化选择1至6物理131页.tex
+\section{概率论与数理统计第二章：一维随机变量及其分布·强化选择1—6（物理131页，书内126页）}
+\problem{概率论与数理统计·第二章·强化训练·选择(1)}{131}
+设连续型随机变量 $X$ 的概率密度函数 $f(x)$ 满足 $f(x)=f(-x)$，$F(x)$ 为 $X$ 的分布函数。对于任意实数 $a$，选正确结论：
+(A) $F(-a)=1-\int_0^a f(x)\,dx$；
+(B) $F(-a)=-F(a)$；
+(C) $F(-a)=\frac12-\int_0^a f(x)\,dx$；
+(D) $F(-a)=2F(a)-1$。
+\end{tcolorbox}
+\begin{solution}
+密度关于原点对称，所以 $F(0)=1/2$。由分布函数与密度的关系，对任意实数$a$，
+$F(-a)=F(0)-\int_{-a}^0 f(x)\,dx=\frac12-\int_0^a f(t)\,dt$（利用$f(-t)=f(t)$）。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(2)}{131}
+已知 $F(x),G(x)$ 分别是随机变量的分布函数，下列函数中不一定是某随机变量分布函数的是（　）：
+(A) $0.4F(x)+0.6G(x)$；
+(B) $F(x)G(x)$；
+(C) $F(x^3)$；
+(D) $2F(x)-G(x)$。
+\end{tcolorbox}
+\begin{solution}
+取随机变量 $U,V$ 的分布函数分别为 $F,G$。
+按概率 $0.4,0.6$ 选取来自 $U,V$ 的一次样本，所得分布函数即为 (A)。
+取 $U,V$ 的相互独立版本，则 $\max(U,V)$ 的分布函数为 (B)。
+由于实立方根函数严格递增，$P(\sqrt[3]{U}\le x)=P(U\le x^3)=F(x^3)$，所以 (C) 也成立。
+对于 (D)，取 $U$ 恒等于 $1$、$V$ 恒等于 $0$，则 $0\le x<1$ 时
+$2F(x)-G(x)=2\cdot0-1=-1$，不可能是分布函数值。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(3)}{131}
+设 $X_1,X_2$ 为相互独立的随机变量，分布函数分别为 $F_1(x),F_2(x)$。下列函数一定是某个随机变量的分布函数的是（　）。
+(A) $F_1(x)+F_2(x)$；
+(B) $F_1(x)-F_2(x)$；
+(C) $F_1(x)F_2(x)$；
+(D) $F_1(x)/F_2(x)$。
+\end{tcolorbox}
+\begin{solution}
+由独立性，随机变量 $M=\max(X_1,X_2)$ 的分布函数为
+$P(M\le x)=P(X_1\le x,X_2\le x)=F_1(x)F_2(x)$，故(C)一定是分布函数。A在正无穷极限为2；B在正无穷极限为0；D可能无定义，均不能保证。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(4)}{131}
+若随机变量 $X$ 存在正概率点，即存在点 $a$ 使 $P(X=a)>0$，则 $X$ 为（　）。
+(A)连续型随机变量；(B)离散型随机变量；(C)非连续型随机变量；(D)非离散型随机变量。
+\end{tcolorbox}
+\begin{solution}
+若 $X$ 有概率密度，则单点集合的积分为零，因而 $P(X=a)=0$ 对所有 $a$ 成立。
+题设给出 $P(X=a)>0$，所以 $X$ 不是连续型，选 $\boxed{\mathrm C}$。
+
+例如 $X$ 恒等于 $a$ 时为离散型；若以概率 $1/2$ 取 $a$，
+以概率 $1/2$ 从 $(a,a+1)$ 均匀取值，则同时有非零的单点概率和连续部分。
+二者都满足题设，所以据此无法断定是否为离散型。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(5)}{131}
+随机变量 $X$ 的概率密度为 $f(x)=af_1(x)+bf_2(x)$，其中 $f_1$ 是正态分布 $N(0,\sigma^2)$ 的密度，$f_2$ 是参数为$\lambda$的指数分布密度，且已知其分布函数 $F(0)=\frac18$。求 $(a,b)$。
+(A)$(1,0)$；(B)$(\frac34,\frac14)$；(C)$(\frac12,\frac12)$；(D)$(\frac14,\frac34)$。
+\end{tcolorbox}
+\begin{solution}
+因整体密度积分为1，$a+b=1$。正态分布关于0对称，$F_1(0)=1/2$；指数分布在0及其左侧概率为0，$F_2(0)=0$。故 $F(0)=a/2=1/8$，得 $a=1/4$、$b=3/4$，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(6)}{131}
+随机变量 $X$ 的概率密度为
+\[
+f_X(x)=\begin{cases}x/2,&0\le x\le2,\\0,&\text{其他}.\end{cases}
+\]
+令 $Y=X^2$，求 $f_Y(2)$。
+(A)$\frac14$；(B)$\frac12$；(C)$\frac1{\sqrt2}$；(D)$\frac1{2\sqrt2}$。
+\end{tcolorbox}
+\begin{solution}
+因 \(X\) 取值在 \([0,2]\)，对 \(0<y<4\)，
+\[
+F_Y(y)=P(X\le\sqrt y)=\int_0^{\sqrt y}\frac{x}{2}\,dx=\frac y4.
+\]
+对分布函数求导，得到通常取用的密度 \(f_Y(y)=1/4\)（\(0<y<4\)），故 \(\boxed{f_Y(2)=1/4}\)，选 (A)。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/131-第二章随机变量及分布强化选择1至6物理131页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/132-第二章强化选择7至12填空13至18解答19物理132至133页.tex
+\section{概率论与数理统计第二章：强化选择7—12、填空13—18及解答19（物理132—133页）}
+\problem{概率论与数理统计·第二章·强化训练·选择(7)}{132}
+设 $X$ 的概率密度为
+$f(x)=\begin{cases}Ae^{-x},&x>\lambda,\\0,&\text{其他},\end{cases}$
+其中 $\lambda>0$。求 $P\{\lambda<X<\lambda+a\}$（$a>0$）随 $a,\lambda$ 的变化关系。
+（A）与 $a$ 无关、随 $\lambda$ 增大而增大；（B）与 $a$ 无关、随 $\lambda$ 增大而减小；（C）与 $\lambda$ 无关、随 $a$ 增大而增大；（D）与 $\lambda$ 无关、随 $a$ 增大而减小。
+\end{tcolorbox}
+\begin{solution}
+归一化要求 $A\int_{\lambda}^{\infty}e^{-x}dx=Ae^{-\lambda}=1$，故 $A=e^\lambda$。于是
+$P(\lambda<X<\lambda+a)=\int_\lambda^{\lambda+a}e^{\lambda-x}dx=1-e^{-a}$，
+该值不依赖$\lambda$，并随$a>0$增大而严格增大，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(8)}{132}
+设 $X\sim N(0,1)$，对 $0<\alpha<1$，定义 $u_\alpha$ 满足 $P(X>u_\alpha)=\alpha$。若 $P(|X|<x)=\alpha$，则 $x$ 等于（　）。
+（A）$u_{\alpha/2}$；（B）$u_{1-\alpha/2}$；（C）$u_{(1-\alpha)/2}$；（D）$u_{1-\alpha}$。
+\end{tcolorbox}
+\begin{solution}
+因 $\alpha>0$，必有 $x>0$。标准正态分布关于零对称且无单点概率，
+故 $\alpha=P(-x<X<x)=1-2P(X>x)$。于是 $P(X>x)=(1-\alpha)/2$。
+标准正态右尾概率随阈值严格递减，所以满足此式的 $x$ 唯一，
+按 $u_\gamma$ 的定义即 $\boxed{x=u_{(1-\alpha)/2}}$，选 C。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(9)}{132}
+设 $X\sim N(\mu,\sigma^2)$，随着 $\sigma$ 单调增加，概率 $P(|X-\mu|<1)$（　）。
+（A）单调增加；（B）单调减少；（C）不变；（D）变化不确定。
+\end{tcolorbox}
+\begin{solution}
+标准化 $Z=(X-\mu)/\sigma\sim N(0,1)$，故
+$P(|X-\mu|<1)=P(|Z|<1/\sigma)=2\Phi(1/\sigma)-1$。$\sigma$ 越大，$1/\sigma$ 越小，$\Phi$ 严格增大，所以原概率严格减小，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(10)}{132}
+若 $X\sim N(2,\sigma^2)$，且 $P(2<X<4)=0.3$，求 $P(X<0)$。
+（A）0.2；（B）0.3；（C）0.5；（D）0.7。
+\end{tcolorbox}
+\begin{solution}
+正态分布关于均值2对称，$P(X>2)=1/2$，故 $P(X>4)=1/2-0.3=0.2$。0与4关于均值2对称，所以 $P(X<0)=P(X>4)=\boxed{0.2}$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(11)}{132}
+设 $X\sim N(\mu,\sigma^2)$，$F$ 为其分布函数，$\mu>0$。对于任意实数 $a$，下列恒成立的是（　）。
+（A）$F(-a)+F(a)>1$；（B）$F(-a)+F(a)=1$；（C）$F(-a)+F(a)<1$；（D）$F(\mu-a)+F(\mu+a)=\sqrt2/2$。
+\end{tcolorbox}
+\begin{solution}
+令标准正态分布函数为$\Phi$，则
+$F(-a)+F(a)=1-\Phi((a+\mu)/\sigma)+\Phi((a-\mu)/\sigma)$。
+由于 $\mu>0$，有 $(a-\mu)/\sigma<(a+\mu)/\sigma$，而$\Phi$严格增，故和严格小于1。选 $\boxed{\mathrm C}$；事实上$F(\mu-a)+F(\mu+a)=1$，并非选项D中的值。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·选择(12)}{132}
+设 $X\sim N(\mu,4^2)$、$Y\sim N(\mu,5^2)$，记 $p_1=P(X\le\mu-4)$、$p_2=P(Y\ge\mu+5)$。下列正确的是（　）。
+（A）对任意实数$\mu$都有$p_1=p_2$；（B）对任意$\mu$都有$p_1<p_2$；（C）仅个别$\mu$相等；（D）对任意$\mu$都有$p_1>p_2$。
+\end{tcolorbox}
+\begin{solution}
+分别标准化，$p_1=P(Z\le-1)=\Phi(-1)$，$p_2=P(Z\ge1)=1-\Phi(1)=\Phi(-1)$。与均值$\mu$无关，故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(13)}{132}
+设 $X\sim N(\mu,\sigma^2)$（$\sigma>0$），一元二次方程 $y^2+4y+X=0$ 无实根的概率为 $\frac12$，求 $\mu$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+判别式为 \(\Delta=16-4X\)，方程无实根当且仅当 \(X>4\)。
+因此 \(P(X>4)=1/2\)。非退化正态分布的分布函数严格递增，且在均值处等于 \(1/2\)，故 \(\boxed{\mu=4}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(14)}{132}
+设 $X\sim N(\mu,\sigma^2)$，其概率密度为
+$f(x)=\dfrac1{\sqrt{6\pi}}\exp\!\left(-\dfrac{x^2-4x+4}{6}\right)$（$-\infty<x<+\infty$）。求 $\mu$ 和 $\sigma^2$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+配方 $x^2-4x+4=(x-2)^2$，与标准正态密度 $\dfrac1{\sqrt{2\pi\sigma^2}}\exp[-(x-\mu)^2/(2\sigma^2)]$ 比较，得 $\boxed{\mu=2,\ \sigma^2=3}$。常数 $1/\sqrt{6\pi}$ 同时吻合。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(15)}{132}
+某地电压服从正态分布 $N(220,20^2)$。某种元件在电压不超过200伏、超过200但不超过240伏、超过240伏时损坏的条件概率分别为0.05、0.1、0.15。电路含3个该种元件，各元件是否损坏相互独立；至少2个元件损坏电路才故障。求电路发生故障的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+记电压左右两尾的概率均为 $t$，相等性来自 $200$、$240$ 关于均值 $220$ 对称
+和正态分布无单点概率。中间区间概率为 $1-2t$，故单个元件的总损坏概率为
+$q=0.05t+0.10(1-2t)+0.15t=0.10$。
+题设给出三个损坏事件相互独立，所以损坏数服从 $\operatorname{Bin}(3,q)$。
+故电路故障的概率为
+\[
+\boxed{\binom32q^2(1-q)+q^3=0.028}.
+\]
+若改为三个元件共享同一电压，且仅在给定电压时条件独立，
+则应先在三个电压区间分别计算故障概率 $g(q)=3q^2-2q^3$，再取加权平均。
+这种模型下的结果为 $g(0.10)+t[g(0.05)+g(0.15)-2g(0.10)]=0.028+0.012t$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(16)}{132}
+设随机变量 $X$ 服从参数为 $\lambda$ 的Poisson分布，且 $P(X\le1)=4P(X=2)$。求 $P(X=3)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+Poisson概率公式给出 $e^{-\lambda}(1+\lambda)=4e^{-\lambda}\lambda^2/2$，即 $2\lambda^2-\lambda-1=0=(2\lambda+1)(\lambda-1)$。由参数$\lambda>0$ 得$\lambda=1$。于是 $\boxed{P(X=3)=e^{-1}/6}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(17)}{132}
+每次独立试验“成功”的概率为 $p$。现进行 $n$ 次独立重复试验，在“至少成功一次”的条件下，求“成功”不止一次的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+设 $n\ge1$，成功次数为 $K$。当 $0<p<1$ 时，$K\sim\operatorname{Bin}(n,p)$，
+且 $\{K\ge2\}\subseteq\{K\ge1\}$，故
+\[
+P(K\ge2\mid K\ge1)
+=\frac{P(K\ge1)-P(K=1)}{P(K\ge1)}
+=\boxed{\frac{1-(1-p)^n-np(1-p)^{n-1}}{1-(1-p)^n}} .
+\]
+当 $p=1$ 时，$K=n$ 几乎必然，所以 $n=1$ 时结果为 $0$，$n\ge2$ 时为 $1$。
+当 $p=0$ 时，条件事件概率为零，此条件概率未定义。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·填空(18)}{132}
+设 $X$ 服从参数为 $\lambda$ 的指数分布，对 $X$ 作3次独立重复观察，至少有1次观测值大于2的概率为 $\frac78$。求 $\lambda$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+一次观测超过2的概率$q=P(X>2)=e^{-2\lambda}$。3次中至少有1次超过2的概率为 $1-(1-q)^3=7/8$，故 $1-q=1/2$、$q=1/2$。解 $e^{-2\lambda}=1/2$ 得 $\boxed{\lambda=\frac{\ln2}{2}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·解答(19)(1))}{132}
+设连续型随机变量 $X$ 的分布函数为
+\[
+F(x)=\begin{cases}1-(1+x)e^{-x},&x\ge0,\\0,&x<0.\end{cases}
+\]
+（原印解答第19题始于物理132页，小问跨到物理133页。）求 $X$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$ 求导，
+$F'(x)=-\frac{d}{dx}[(1+x)e^{-x}]=xe^{-x}$；对 $x<0$，$F(x)=0$，导数0。在$x=0$处$F(0)=0$无概率跳跃，故可取概率密度
+$\boxed{f_X(x)=\begin{cases}xe^{-x},&x\ge0,\\0,&x<0.\end{cases}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·解答(19)(2))}{133}
+设连续型随机变量 $X$ 的分布函数为
+\[
+F(x)=\begin{cases}1-(1+x)e^{-x},&x\ge0,\\0,&x<0.\end{cases}
+\]
+（原印解答第19题始于物理132页，小问跨到物理133页。）求 $P(|X|\le1)$、$P(X>2)$、$P(1<X\le2)$。
+\end{tcolorbox}
+\begin{solution}
+由于 $X\ge0$ 几乎必然，$P(|X|\le1)=F(1)=\boxed{1-2/e}$。又 $P(X>2)=1-F(2)=\boxed{3e^{-2}}$，
+$P(1<X\le2)=F(2)-F(1)=\boxed{2e^{-1}-3e^{-2}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/132-第二章强化选择7至12填空13至18解答19物理132至133页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/133-第二章强化20至23巩固1至8物理133至134页.tex
+\section{概率论与数理统计第二章：强化解答20—23与巩固提高1—8（PDF物理133—134页）}
+\problem{概率论与数理统计·第二章·强化训练·解答(20)}{133}
+设随机变量 $X$ 的分布函数为
+$F(x)=\begin{cases}
+0,&x<-1,\\
+\frac12,&-1\le x<0,\\
+\frac57,&0\le x<2,\\
+1,&x\ge2.
+\end{cases}$求 $X$ 的分布律，并计算 $P(X<0)$、$P(X=1)$、$P(-1<X<3)$、$P(-2\le X<1\mid X<2)$。
+\end{tcolorbox}
+\begin{solution}
+分布函数在 $a$ 处的跳跃量 $F(a)-F(a-)$ 是 $P(X=a)$。
+题给函数在 $-1,0,2$ 处的跳跃量分别为
+$\frac12$、$\frac57-\frac12=\frac3{14}$、$1-\frac57=\frac27$，
+三者之和为 $1$，由此得到完整分布律。
+$X<0$ 仅含支持点 $-1$，所以 $P(X<0)=\frac12$；
+$1$ 非支持点，故 $P(X=1)=0$。
+$-1<X<3$ 含支持点 $0,2$，因此概率为 $\frac3{14}+\frac27=\frac12$。
+在条件 $X<2$ 下，剩余支持点为 $-1,0$，两者均满足 $-2\le X<1$。
+由于 $P(X<2)=\frac57>0$，故 $\boxed{P(-2\le X<1\mid X<2)=1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·解答(21)}{133}
+甲、乙射箭比赛，甲先射；若不中则乙射，再不中则甲射，如此交替，谁先射中谁获胜，比赛终止。甲、乙每次命中概率分别为0.4与0.6，求随机变量 $Y$ 的概率分布，其中 $Y=1$ 表示甲获胜，$Y=0$ 表示乙获胜。
+\end{tcolorbox}
+\begin{solution}
+按独立试射模型，一轮内甲先中、甲失手后乙命中、两人均失手的概率依次为
+\(0.4,\ 0.6\cdot0.6=0.36,\ 0.6\cdot0.4=0.24\)。
+连续 \(k\) 轮均失手后，第 \(k+1\) 轮甲获胜的概率为 \(0.24^k\cdot0.4\)，乙获胜的概率为 \(0.24^k\cdot0.36\)。
+对 \(k=0,1,\ldots\) 求和得
+\[
+\boxed{P(Y=1)=\frac{0.4}{1-0.24}=\frac{10}{19},\qquad
+P(Y=0)=\frac{0.36}{1-0.24}=\frac9{19}.}
+\]
+原印只给出命中概率。若它们仅表示预先设定的各次试射结果的边缘概率，答案随依赖关系变化。
+例如每轮独立地产生 \(U\sim U[0,1]\)，规定甲和乙的潜在命中事件分别为 \(U\le0.4\) 和 \(U\le0.6\)。
+各自边缘命中率仍为 \(0.4\) 与 \(0.6\)。每轮甲胜、乙胜及继续的概率却依次为 \(0.4,0.2,0.4\)，
+最终甲胜概率为 \(0.4/(1-0.4)=2/3\)。比赛在这两种模型中都以概率 \(1\) 结束。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·解答(22)}{133}
+某时段进入景区的游客人数 $N$ 服从参数 $\lambda=30$ 的Poisson分布，各位游客独立地以概率0.6乘坐观光缆车。求乘坐缆车的人数的分布、数学期望与方差。
+\end{tcolorbox}
+\begin{solution}
+给定游客总数 \(N=n\) 后，缆车人数 \(K\) 服从 \(\operatorname{Bin}(n,0.6)\)。
+对任意非负整数 \(k\)，由全概率公式并令 \(m=n-k\) 得
+\[
+\begin{aligned}
+P(K=k)
+&=\sum_{n=k}^\infty e^{-30}\frac{30^n}{n!}
+ \binom nk(0.6)^k(0.4)^{n-k}\\
+&=e^{-30}\frac{18^k}{k!}\sum_{m=0}^\infty\frac{12^m}{m!}
+=e^{-18}\frac{18^k}{k!}.
+\end{aligned}
+\]
+故 \(\boxed{K\sim\operatorname{Poi}(18),\quad E(K)=\operatorname{Var}(K)=18}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·强化训练·解答(23)}{133}
+抛一枚均匀硬币：若正面朝上，在区间 $[0,1)$ 上均匀随机取数 $X$；若反面朝上，在区间 $[2,4)$ 上均匀随机取数 $X$。求 $X$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+用全概率公式，正、反面各占$1/2$，两个条件均匀分布在不相交区间，所以
+\[
+\boxed{F_X(x)=
+\begin{cases}
+0,&x<0,\\
+x/2,&0\le x<1,\\
+1/2,&1\le x<2,\\
+1/2+(x-2)/4=x/4,&2\le x<4,\\
+1,&x\ge4.
+\end{cases}}
+\]
+在1、2、4三处函数值左右连续；无单点概率。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·选择(1)}{133}
+相互独立的随机变量 $X_1,X_2,X_3,X_4$ 均服从0—1分布，$P(X_i=1)=p$（$0<p<1$），且二阶行列式
+$\left|\begin{smallmatrix}X_1&X_2\\X_3&X_4\end{smallmatrix}\right|$ 大于零的概率为 $\frac14$，求 $p$。
+（A）$\frac13$；（B）$\frac12$；（C）$\frac1{\sqrt3}$；（D）$\frac1{\sqrt2}$。
+\end{tcolorbox}
+\begin{solution}
+行列式 $X_1X_4-X_2X_3$ 只能为$-1,0,1$。大于零当且仅当 $X_1=X_4=1$ 且 $(X_2,X_3)\ne(1,1)$。由四者独立，其概率为 $p^2(1-p^2)=1/4$，即 $(p^2-1/2)^2=0$。因$p>0$，$\boxed{p=1/\sqrt2}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·选择(2)}{133}
+设 $F_1(x),F_2(x)$ 为 $X_1,X_2$ 的分布函数，且在某个 $x_0$ 满足 $F_1(x_0)>F_2(x_0)$。若 $X_i\sim B(1,p_i)$（$0<p_i<1$，$i=1,2$），以下必有：
+（A）$p_1=p_2$；（B）$p_1+p_2=1$；（C）$p_1<p_2$；（D）$p_1>p_2$。
+\end{tcolorbox}
+\begin{solution}
+Bernoulli分布函数在 $x<0$ 为0、$0\le x<1$ 为 $1-p_i$、$x\ge1$为1。若某点出现严格不等式，必在 $[0,1)$，并有 $1-p_1>1-p_2$，即$\boxed{p_1<p_2}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·填空(3)}{133}
+市场某产品由甲、乙两厂各生产一半，甲、乙厂产品指标的分布函数分别为 $F_1(x)$、$F_2(x)$。从市场随机取一件产品，其指标的分布函数为\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+令 $H$ 表示产品来源，$P(H=\text{甲})=P(H=\text{乙})=1/2$。按全概率公式
+$F(x)=P(X\le x)=\frac12F_1(x)+\frac12F_2(x)=\boxed{(F_1(x)+F_2(x))/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(4)(1))}{133}
+电子元件正常工作寿命 $X$（小时）服从参数为 $\lambda$ 的指数分布。求该元件正常工作超过 $t$ 小时的概率。
+\end{tcolorbox}
+\begin{solution}
+指数密度为 $f(x)=\lambda e^{-\lambda x}$（$x\ge0$），故对 $t\ge0$，
+$\boxed{P(X>t)=\int_t^\infty\lambda e^{-\lambda x}dx=e^{-\lambda t}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(4)(2))}{133}
+电子元件正常工作寿命 $X$（小时）服从参数为 $\lambda$ 的指数分布。已知该元件正常工作10小时，求在此基础上再正常工作超过10小时的概率，取 $\lambda=0.01$。
+\end{tcolorbox}
+\begin{solution}
+由指数分布无记忆性，
+$P(X>20\mid X>10)=P(X>20)/P(X>10)=e^{-20\lambda}/e^{-10\lambda}=e^{-10\lambda}$。当$\lambda=0.01$，$\boxed{e^{-0.1}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(4)(3))}{133}
+电子元件正常工作寿命 $X$（小时）服从参数为 $\lambda$ 的指数分布。系统装有10个同类元件，寿命相互独立。只有当10个元件都无故障工作时系统才能正常工作，求系统正常工作超过20小时的概率。
+\end{tcolorbox}
+\begin{solution}
+每个元件工作超过20小时的概率为$e^{-20\lambda}$，10个元件寿命相互独立，故全数工作超过20小时的概率为
+$\boxed{(e^{-20\lambda})^{10}=e^{-200\lambda}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(5)}{133}
+随机变量 $X$ 满足 $1\le X\le4$，$P(X=1)=\frac14$、$P(X=4)=\frac13$，在区间 $(1,4)$ 内服从均匀分布。求 $X$ 的分布函数。（原题跨PDF物理133—134页。）
+\end{tcolorbox}
+\begin{solution}
+已知端点质量分别为 $1/4,1/3$，故 $P(1<X<4)=5/12$。
+给定 $1<X<4$，$X$ 在 $(1,4)$ 上均匀，所以对于 $1\le x<4$，
+\[
+P(X\le x)=P(X=1)+P(1<X<4)P(X\le x\mid 1<X<4)
+=\frac14+\frac5{36}(x-1).
+\]
+结合支持范围，得到
+\[
+\boxed{F_X(x)=\begin{cases}
+0,&x<1,\\
+\frac14+\frac5{36}(x-1),&1\le x<4,\\
+1,&x\ge4.
+\end{cases}}
+\]
+其中 $F_X(1)=1/4$，$F_X(4-)=2/3$ 且 $F_X(4)=1$，
+正好给出右连续性和两端点的质量。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(6)(1))}{134}
+电子管寿命 $X$ 的概率密度
+$f(x)=\begin{cases}100/x^2,&x>100,\\0,&\text{其他}.\end{cases}$
+收音机上装有3个该种电子管，是否正常工作相互独立；记前150小时烧坏的电子管数为 $Y$。求使用的最初150小时内，至少2个电子管被烧坏的概率。
+\end{tcolorbox}
+\begin{solution}
+单个电子管寿命超过150小时概率为 $\int_{150}^{\infty}100x^{-2}\,dx=100/150=2/3$，故150小时内烧坏概率 $p=1/3$。由3管独立，
+$P(Y\ge2)=\binom32(\frac13)^2(\frac23)+(\frac13)^3=\boxed{\frac7{27}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(6)(2))}{134}
+电子管寿命 $X$ 的概率密度
+$f(x)=\begin{cases}100/x^2,&x>100,\\0,&\text{其他}.\end{cases}$
+收音机上装有3个该种电子管，是否正常工作相互独立；记前150小时烧坏的电子管数为 $Y$。求最初150小时内烧坏电子管数 $Y$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+$Y\sim\operatorname{Bin}(3,\frac13)$，于是
+\[
+\boxed{P(Y=k)=\binom3k\left(\frac13\right)^k\left(\frac23\right)^{3-k},\quad k=0,1,2,3}.
+\]
+依次取值$P(Y=0)=8/27$、$P(Y=1)=12/27$、$P(Y=2)=6/27$、$P(Y=3)=1/27$，和为1。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(6)(3))}{134}
+电子管寿命 $X$ 的概率密度
+$f(x)=\begin{cases}100/x^2,&x>100,\\0,&\text{其他}.\end{cases}$
+收音机上装有3个该种电子管，是否正常工作相互独立；记前150小时烧坏的电子管数为 $Y$。求 $Y$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+将第（2）问的分布律逐级累加，得
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y<0,\\
+8/27,&0\le y<1,\\
+20/27,&1\le y<2,\\
+26/27,&2\le y<3,\\
+1,&y\ge3.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(7)}{134}
+顾客在银行窗口等候服务的时间 \(X\)（分钟）服从参数为 \(1/5\) 的指数分布。
+若等待超过 \(10\) 分钟，他就离开。设他一个月内来银行 \(5\) 次，
+\(Y\) 表示这个月未等到服务而离开窗口的次数。求 \(Y\) 的分布律及 \(P(Y\ge1)\)。
+\end{tcolorbox}
+\begin{solution}
+每次离开窗口的边缘概率为 \(q=P(X>10)=e^{-2}\)。
+在五次等待时间相互独立的模型下，\(Y\sim\operatorname{Bin}(5,q)\)，故
+\[
+\boxed{P(Y=k)=\binom5k q^k(1-q)^{5-k}\ (0\le k\le5),\qquad P(Y\ge1)=1-(1-q)^5.}
+\]
+原印未说明不同来访的等待时间是否独立。若五次等待时间均等于同一个
+\(X\sim\operatorname{Exp}(1/5)\)，各次边缘分布仍相同，但
+\(P(Y=0)=1-q,\ P(Y=5)=q\)，且 \(P(Y\ge1)=q\)。
+因此仅给出各次等待时间的边缘分布时，所求分布与概率无法唯一确定。
+\end{solution}
+
+\problem{概率论与数理统计·第二章·巩固提高·解答(8)}{134}
+向半径为 $r$ 的圆内均匀随机抛一点，记该点到圆心的距离为 $X$。求 $X$ 的分布函数 $F_X(x)$，并计算 $P(X>2r/3)$。
+\end{tcolorbox}
+\begin{solution}
+点在半径$x$的同心圆内的概率等于面积比，故
+\[
+\boxed{F_X(x)=\begin{cases}0,&x<0,\\x^2/r^2,&0\le x<r,\\1,&x\ge r.\end{cases}}
+\]
+由此 $P(X>2r/3)=1-F_X(2r/3)=1-4/9=\boxed{5/9}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/133-第二章强化20至23巩固1至8物理133至134页.tex

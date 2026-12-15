@@ -1,0 +1,297 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学三第五套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学三 · 第五套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学三\enspace·\enspace 第五套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $a_n=n^{1/n}$（$n\ge2$）。则 $\displaystyle\lim_{n\to\infty}\frac{n^2}{\ln n}(a_{n+1}-a_n)$ 等于}
+\choice{$-1$}{$0$}{$1$}{$-2$}
+\medskip
+\question{2}{设 $f\in C^1[0,1]$，$f(0)=f(1)=0$，$f^{\prime}(0)=f^{\prime}(1)=1$。下列结论必成立的是}
+\choice{$f$ 在 $(0,1)$ 恒正}{$f^{\prime}$ 在 $(0,1)$ 恰有一个零点}{$f^{\prime}$ 在 $(0,1)$ 至少有两个不同零点}{$f$ 在 $(0,1)$ 恒为零}
+\medskip
+\question{3}{某市场的需求量为 $6-p^2$、供给量为 $r$，其中 $p,r>0$ 分别为买方、卖方每单位价格。征收单位税 $t$ 后 $p-r=t$，且市场出清。零税率时 $p=r=2$。则零税率附近买方价格关于税率的导数 $p^{\prime}(0)$ 为}
+\choice{$1/4$}{$1/5$}{$4/5$}{$1$}
+\medskip
+\question{4}{设 $D=\{(x,y):x\ge0,\ y\ge0,\ x+y^2\le1\}$。则 $\displaystyle\iint_D\frac{x}{1+y^2}\dd x\dd y$ 等于}
+\choice{$\pi/4-1/3$}{$\pi/2-1$}{$\pi/4$}{$\pi/2-4/3$}
+\medskip
+\question{5}{设 $\alpha_1,\alpha_2,\alpha_3$ 是三个线性无关的三维实向量，令
+\[
+\begin{aligned}
+\beta_1&=\alpha_1+\alpha_2,&\beta_2&=\alpha_2+\alpha_3,&\beta_3&=\alpha_3,\\
+\gamma_1&=\beta_1,&\gamma_2&=\beta_1+\beta_2,&\gamma_3&=\beta_2+\beta_3.
+\end{aligned}
+\]
+若 $v=2\alpha_1+\alpha_2+3\alpha_3=c_1\gamma_1+c_2\gamma_2+c_3\gamma_3$，则 $(c_1,c_2,c_3)^T$ 为}
+\choice{$(2,-1,4)^T$}{$(7,-5,4)^T$}{$(1,3,4)^T$}{$(2,3,4)^T$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $A$ 是非零三阶实对称矩阵，三个主对角元素均为零。二次型 $x^TAx$ 必为}
+\choice{正定}{负定}{半正定}{不定}
+\medskip
+\question{7}{设三阶实对称矩阵 $A$ 满足 $\operatorname{tr}A=0$、$\det A=-8$。则 $\operatorname{tr}(A^3)=$}
+\choice{$-24$}{$-8$}{$8$}{$24$}
+\medskip
+\question{8}{设 $X$ 服从参数为2的泊松分布，则 $E\left(\dfrac{X}{X+1}\right)$ 等于}
+\choice{$(1-e^{-2})/2$}{$1-e^{-2}$}{$(1+e^{-2})/2$}{$2/3$}
+\medskip
+\question{9}{随机变量 $J,K,U,V$ 相互独立，其中 $J,K$ 均在 $\{0,1,2\}$ 上等可能取值，$U,V$ 均服从 $(0,1)$ 上的均匀分布。令
+\[
+X=\begin{cases}0,&J=0,\\1,&J=1,\\U,&J=2,\end{cases}
+\qquad
+Y=\begin{cases}0,&K=0,\\1,&K=1,\\V,&K=2.\end{cases}
+\]
+则 $P(X=Y)$ 等于}
+\choice{$2/9$}{$1/3$}{$0$}{$1/9$}
+\medskip
+\question{10}{设 $X$ 的密度为 $2e^{-2x}$（$x>0$，其余处为0），令 $Y=e^{-2X}$。则 $Y$ 服从}
+\choice{参数为2的指数分布}{$U(0,2)$}{$U(0,1)$}{$N(0,1)$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{在 $x>0$ 上求不定积分：\[\int\frac{(1+\ln x)^2}{x}\dd x=\ansline\]}
+\bigskip
+\question{12}{设 $f$ 在零点邻域二阶连续可导，$f(0)=1,f^{\prime}(0)=2,f^{\prime\prime}(0)=3$。则\[\lim_{x\to0}\frac{f(x)f(-x)-1}{x^2}=\ansline.\]}
+\bigskip
+\question{13}{某商品的反供给函数为 $p_s(q)=1+q^2$（$q\ge0$），市场价格为5，市场交易量为2。生产者剩余（市场价格与反供给价格之差对交易量的积分）为\ansline。}
+\bigskip
+\question{14}{设 $f$ 在全平面连续可微，且 $f_x(x,y)=e^{x+y}$、$f(y,y)=0$ 对所有实数 $x,y$ 成立。则 $f_y(1,0)$ 等于\ansline。}
+\bigskip
+\question{15}{设三阶实矩阵 $A$ 的特征值为 $1,2,4$，则\[\lim_{N\to\infty}\det\left[\sum_{k=1}^N(A/5)^k\right]=\ansline.\]}
+\bigskip
+\question{16}{设 $X$ 服从速率为1的指数分布，$Y=\lceil X\rceil$ 表示不小于 $X$ 的最小整数。则\[EY=\ansline.\]}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设
+\[
+f(x)=\int_0^1\frac{t}{1-xt}\dd t,\qquad |x|<1.
+\]
+\begin{enumerate}
+\item 求 $f(x)$ 的显式表达式（含 $x=0$）。
+\item 将 $f(x)$ 展开为 $x$ 的幂级数，并求级数 $\displaystyle\sum_{n=0}^{\infty}\frac{1}{2^n(n+2)}$ 的和。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $y$ 满足初值问题
+\[y^{\prime\prime}+2y^{\prime}+2y=0,\qquad y(0)=1,\quad y^{\prime}(0)=0.\]
+\begin{enumerate}\item 求解，并写出全部正零点。\item 计算 $\int_0^{+\infty}y(x)\dd x$，证明绝对积分收敛。\item 计算 $\int_0^{+\infty}|y(x)|\dd x$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）某商家持有一单位易耗库存，若在时刻 $t\ge0$ 一次售完，届时剩余数量为 $e^{-t}$，单价为 $1+a(1-e^{-t})$（$a>0$）。库存持有成本按剩余数量每单位时间2元计，其他成本忽略。
+\begin{enumerate}\item 写出净收益函数 $R_a(t)$。\item 按 $a$ 分类求最优销售时刻及最大净收益。\item 求使最大净收益比立即出售至少多 $1/2$ 元的全部 $a$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $D$ 为第一象限内满足
+\[0\le x^2-y^2\le1,\qquad 0\le2xy\le1\]
+的闭区域。
+\begin{enumerate}\item 用极坐标描述 $D$，求其面积。\item 求 $\iint_D(x^2+y^2)\dd x\dd y$。\item 证明 $\iint_D(x^2-y^2)\dd x\dd y=\iint_D2xy\dd x\dd y$，并计算共同值。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $A$ 为三阶实对称可逆矩阵，$\det A=2$，$e_1,e_2,e_3$ 为标准基。定义
+\[
+D(u,s)=\det\begin{pmatrix}A&u\\u^T&s\end{pmatrix}.
+\]
+已知
+\[
+\begin{aligned}
+D(e_1,0)&=-4,&D(e_2,0)&=-2,&D(e_3,0)&=-1,\\
+D(e_1+e_2,0)&=-10,&D(e_1+e_3,0)&=-5,&D(e_2+e_3,0)&=-3.
+\end{aligned}
+\]
+\begin{enumerate}
+\item 用初等行变换证明 $D(u,s)=2(s-u^TA^{-1}u)$。
+\item 求 $A$，并判断其正定性。
+\item 对任意实数 $t,s$，讨论取 $u=e_1+te_3$ 时，上述四阶对称矩阵对应二次型是否对每个非零向量取正值、是否对所有向量取非负值，并求矩阵的秩。
+\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$ 为独立同分布样本（$n\ge2$），总体分布律为
+\[P(X=0)=1-\theta,\quad P(X=1)=\theta(1-\theta),\quad P(X=2)=\theta^2,\quad 0\le\theta\le1.\]
+记 $N_j=\sum_{i=1}^n\boldsymbol1_{\{X_i=j\}}$（$j=0,1,2$）。
+\begin{enumerate}\item 求 $EX$、$DX$，并求一阶矩估计。\item 求 $\theta$ 的极大似然估计，包含样本全为0或全为2的边界情形。\item 证明任意 $\varepsilon>0$，当 $n\to\infty$ 时，两种估计与 $\theta$ 的绝对偏差不小于 $\varepsilon$ 的概率均趋于零，并用一个样本说明两者不一定相等。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &A&C&B&D&B&D&A&C&A&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$(1+\ln x)^3/3+C$&$-1$&$16/3$&$e-2$&$2/3$&$\frac1{1-e^{-1}}$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}A。令 $g(t)=\ln t/t$，$h(t)=e^{g(t)}$。由中值定理，存在 $\xi_n\in(n,n+1)$ 使 $a_{n+1}-a_n=h^{\prime}(\xi_n)$，其中 $h^{\prime}(t)=h(t)(1-\ln t)/t^2$。因为 $\xi_n/n\to1$、$\ln\xi_n/\ln n\to1$ 且 $h(\xi_n)\to1$，故原极限为 $-1$。}
+\medskip
+\answer{2}{\textbf{答案：}C。由 $\int_0^1f^{\prime}(x)\dd x=0$ 且 $f^{\prime}$ 在两个端点邻域为正，必有 $c\in(0,1)$ 使 $f^{\prime}(c)<0$，否则积分严格为正。对 $[0,c]$ 和 $[c,1]$ 分别用介值定理，得两个不同的内部零点。选项 A、D 均与 $f(1)=0,f^{\prime}(1)=1$ 导致的左邻域严格负值矛盾，B 与上述结论矛盾。例 $f=x(1-x)(1-2x)$ 满足全部条件，说明题设相容。}
+\medskip
+\answer{3}{\textbf{答案：}B。出清条件给出 $6-p^2=p-t$，即 $p^2+p=6+t$。正根为 $p=(-1+\sqrt{25+4t})/2$，在零点附近光滑，且 $r=p-t$ 仍为正。隐式求导 $(2p+1)p^{\prime}=1$，故 $p^{\prime}(0)=1/5$。若只允许非负税率，右导数亦为该值。}
+\medskip
+\answer{4}{\textbf{答案：}D。按 $y$ 截线，$0\le y\le1$，$0\le x\le1-y^2$。故所求积分为 $\frac12\int_0^1(1-y^2)^2/(1+y^2)\dd y$。多项式除法给出 $(1-y^2)^2/(1+y^2)=y^2-3+4/(1+y^2)$。逐项积分得 $\frac12(1/3-3+\pi)=\pi/2-4/3$。被积函数在整个闭区域连续，积分存在。}
+\medskip
+\answer{5}{\textbf{答案：}B。两次线性表出的系数矩阵分别为
+\[
+B=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\end{pmatrix},\qquad
+G=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+两矩阵行列式均为1，故两组新向量均线性无关。设 $v$ 由 $\beta$ 向量组、$\gamma$ 向量组线性表出时的系数列向量分别为 $b,c$，则 $Bb=(2,1,3)^T$，$Gc=b$。逐行求解得 $b=(2,-1,4)^T$、$c=(7,-5,4)^T$。代回 $BGc=(2,1,3)^T$，且因 $BG$ 可逆，坐标唯一。因此系数列向量唯一。}
+\medskip
+\answer{6}{\textbf{答案：}D。因为 $A\ne0$ 且对角元全为零，必存在 $i\ne j$ 使 $a_{ij}\ne0$。以 $e_i,e_j$ 表示标准基向量，有 $(e_i+e_j)^TA(e_i+e_j)=2a_{ij}$，而 $(e_i-e_j)^TA(e_i-e_j)=-2a_{ij}$。两值异号，因此二次型既取正值又取负值，必不定。}
+\medskip
+\answer{7}{\textbf{答案：}A。设特征值为 $a,b,c$，则 $a+b+c=0$ 且 $abc=-8$。恒等式 $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$ 给出 $a^3+b^3+c^3=3abc=-24$。对称矩阵可正交对角化，故该和即 $\operatorname{tr}(A^3)$。例如 $\operatorname{diag}(2,\sqrt5-1,-1-\sqrt5)$ 满足题设。}
+\medskip
+\answer{8}{\textbf{答案：}C。由泊松分布律及指数级数，\[E\frac1{X+1}=e^{-2}\sum_{k=0}^{\infty}\frac{2^k}{(k+1)!}=\frac{1-e^{-2}}2.\]因 $X/(X+1)=1-1/(X+1)$，所求为 $(1+e^{-2})/2$。级数各项非负且期望被1控制，计算合法。}
+\medskip
+\answer{9}{\textbf{答案：}A。按 $J,K$ 的取值分类：当二者均为0或均为1时，必有 $X=Y$；当二者均为2时，$X=Y$ 等价于 $U=V$。由独立均匀分布的联合密度，单位正方形内的对角线概率为零，因此该情形对所求概率没有贡献。其余情形下 $X,Y$ 不相等（均匀变量取端点的概率为零）。由独立性，
+\[
+P(X=Y)=P(J=K=0)+P(J=K=1)=\frac29.
+\]}
+\medskip
+\answer{10}{\textbf{答案：}C。当 $0<y<1$ 时，$P(Y\le y)=P(X\ge-\ln y/2)=y$。在 $y\le0$ 时分布函数为0，在 $y\ge1$ 时为1，故 $Y$ 服从 $(0,1)$ 上均匀分布。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$(1+\ln x)^3/3+C$。令 $u=1+\ln x$，则 $\dd u=\dd x/x$。原积分化为 $\int u^2\dd u=u^3/3+C$，回代得 $(1+\ln x)^3/3+C$，其中 $C$ 为任意常数。}
+\medskip
+\answer{12}{\textbf{答案：}$-1$。由二阶泰勒公式，$f(\pm x)=1\pm2x+3x^2/2+o(x^2)$。相乘一次项消失，二次项系数为 $3-4=-1$，其余项为 $o(x^2)$，故极限为 $-1$。}
+\medskip
+\answer{13}{\textbf{答案：}$16/3$。生产者剩余为\[\int_0^2[5-(1+q^2)]\dd q=\left[4q-\frac{q^3}{3}\right]_0^2=\frac{16}{3}.\]}
+\medskip
+\answer{14}{\textbf{答案：}$e-2$。固定 $y$，由 $f(y,y)=0$ 及偏导数积分得 $f(x,y)=e^{x+y}-e^{2y}$。求 $y$ 的偏导数并代入 $(1,0)$，得 $e-2$。}
+\medskip
+\answer{15}{\textbf{答案：}$2/3$。三个特征值互异，故存在可逆 $P$ 使 $P^{-1}AP=\operatorname{diag}(1,2,4)$。对有限和左乘 $P^{-1}$、右乘 $P$ 后得到对角矩阵，其三个对角元分别是以 $1/5,2/5,4/5$ 为公比的等比数列部分和。它们分别收敛于 $1/4,2/3,4$，故行列式的极限为 $(1/4)(2/3)4=2/3$。}
+\medskip
+\answer{16}{\textbf{答案：}$\frac1{1-e^{-1}}$。对 $k=1,2,\ldots$，$P(Y=k)=P(k-1<X\le k)=e^{-(k-1)}-e^{-k}$。由离散型随机变量期望的定义，令 $r=e^{-1}$，利用几何级数在 $|r|<1$ 内逐项求导，
+\[
+EY=(1-r)\sum_{k=1}^\infty kr^{k-1}
+=\frac{1-r}{(1-r)^2}
+=\frac1{1-e^{-1}}.
+\]}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）当 $x=0$ 时，$f(0)=\int_0^1t\dd t=1/2$。当 $x\ne0$ 时，由
+\[
+\frac{t}{1-xt}=\frac1x\left(\frac1{1-xt}-1\right)
+\]
+得
+\[
+f(x)=\frac{-\ln(1-x)-x}{x^2}.
+\]
+（4分）
+\par （2）利用 $-\ln(1-x)=\sum_{k=1}^{\infty}x^k/k$（$|x|<1$），对 $x\ne0$ 整理得
+\[
+f(x)=\sum_{n=0}^{\infty}\frac{x^n}{n+2}.
+\]
+在 $x=0$ 时右端亦为 $1/2$，故对所有 $|x|<1$ 成立。此级数的收敛半径为1（由比值判别法）。代入 $x=1/2$，得
+\[
+\sum_{n=0}^{\infty}\frac{1}{2^n(n+2)}=4\ln2-2.
+\]
+（6分）}
+\bigskip
+\answer{18}{（1）特征方程 $r^2+2r+2=0$ 的根为 $-1\pm i$，通解 $e^{-x}(C_1\cos x+C_2\sin x)$。由初值 $C_1=C_2=1$，故 $y=e^{-x}(\cos x+\sin x)$。线性方程初值解唯一。由 $\cos x+\sin x=\sqrt2\cos(x-\pi/4)$，全部正零点为 $z_k=3\pi/4+k\pi$（$k=0,1,\ldots$）。（4分）
+\par （2）原函数为 $-e^{-x}\cos x$，因而有符号积分为1。又 $|y(x)|\le\sqrt2e^{-x}$，由比较判别法绝对积分收敛。（3分）
+\par （3）记 $z=3\pi/4,r=e^{-\pi},d=e^{-z}/\sqrt2$。在 $[0,z]$ 内 $y\ge0$，积分为 $1+d$。在 $[z+k\pi,z+(k+1)\pi]$ 内 $y$ 符号恒定（端点为零），原函数端点值依次为 $(-1)^k dr^k,(-1)^{k+1}dr^{k+1}$，故该段绝对积分为 $dr^k(1+r)$。求等比级数得
+\[\int_0^\infty|y|\dd x=1+d+\frac{d(1+r)}{1-r}=1+\frac{\sqrt2e^{-3\pi/4}}{1-e^{-\pi}}.\]
+分段求和与反常积分一致，因为已证明绝对收敛。（5分）}
+\bigskip
+\clearpage
+\answer{19}{（1）持有成本 $C(t)=2\int_0^t e^{-s}\dd s=2(1-e^{-t})$，销售收入为 $e^{-t}[1+a(1-e^{-t})]$。故
+\[R_a(t)=-ae^{-2t}+(a+3)e^{-t}-2.\tag*{（3分）}\]
+（2）令 $u=e^{-t}$，则 $0<u\le1$，且 $R=-au^2+(a+3)u-2$。该严格凹二次函数的顶点横坐标 $u_*=(a+3)/(2a)>0$。当 $0<a\le3$ 时 $u_*\ge1$，唯一最大值点为 $u=1$，即 $t=0$，最大净收益为1。当 $a>3$ 时 $1/2<u_*<1$，顶点在可行域内，唯一最优时刻为 $\ln[2a/(a+3)]$，最大收益为 $(a+3)^2/(4a)-2$。未包含的边界 $u=0$ 对应 $t\to\infty$，极限为 $-2$，不影响最大值。（6分）
+\par （3）当 $a\le3$ 时增益为0；当 $a>3$ 时增益为 $(a-3)^2/(4a)$。要求其不小于 $1/2$，等价于 $a^2-8a+9\ge0$。其两根为 $4\pm\sqrt7$；结合 $a>3$，所求为 $a\ge4+\sqrt7$。（3分）}
+\bigskip
+\answer{20}{（1）令 $x=r\cos\theta,y=r\sin\theta$。除原点外，$x^2-y^2\ge0$ 使 $0\le\theta\le\pi/4$。其余两约束为 $r^2\cos2\theta\le1$、$r^2\sin2\theta\le1$，故 $0\le r\le R(\theta)$，其中
+\[R^2(\theta)=\begin{cases}\sec2\theta,&0\le\theta\le\pi/8,\\\csc2\theta,&\pi/8\le\theta\le\pi/4.\end{cases}\]
+在端点使用对应有限分支，区域有界。以 $\theta\mapsto\pi/4-\theta$ 将后半化为前半，得
+\[|D|=\int_0^{\pi/8}\sec2\theta\dd\theta=\tfrac12\ln(1+\sqrt2).\tag*{（4分）}\]
+（2）极坐标面积元为 $r\dd r\dd\theta$，故积分为
+\[\frac14\int_0^{\pi/4}R^4(\theta)\dd\theta=\frac12\int_0^{\pi/8}\sec^2(2\theta)\dd\theta=\frac14.\tag*{（3分）}\]
+（3）角度反射 $\theta\mapsto\pi/4-\theta$ 保持半径上界，互换 $\cos2\theta$ 与 $\sin2\theta$，所以两个积分相等。共同值为
+\begin{align*}J&=\frac14\left(\int_0^{\pi/8}\sec2\theta\dd\theta+\int_{\pi/8}^{\pi/4}\frac{\cos2\theta}{\sin^22\theta}\dd\theta\right)\\&=\frac{\ln(1+\sqrt2)+\sqrt2-1}{8}.\end{align*}
+所有被积函数连续，积分存在。（5分）}
+\bigskip
+\clearpage
+\answer{21}{（1）把前3行分别乘以行向量 $u^TA^{-1}$ 的对应分量，再从末行减去其和，行列式不变。于是
+\[
+D(u,s)=\det\begin{pmatrix}A&u\\0&s-u^TA^{-1}u\end{pmatrix}
+=2(s-u^TA^{-1}u).\tag*{（4分）}
+\]
+（2）设 $C=A^{-1}=(c_{ij})$，则 $C$ 对称。由前三个条件得 $c_{11}=2,c_{22}=1,c_{33}=1/2$。又
+\[
+D(e_i+e_j,0)=-2(c_{ii}+c_{jj}+2c_{ij}),
+\]
+故 $c_{12}=1,c_{13}=c_{23}=0$。于是
+\[
+C=\begin{pmatrix}2&1&0\\1&1&0\\0&0&1/2\end{pmatrix},
+\quad A=\begin{pmatrix}1&-1&0\\-1&2&0\\0&0&2\end{pmatrix}.
+\]
+此 $A$ 的行列式为2，代回六个条件均成立；其各阶顺序主子式为 $1,1,2$，所以正定。由对称性和六个独立元素的确定，解唯一。（4分）
+\par （3）设四阶矩阵为 $H$，任取 $x\in\mathbb R^3,z\in\mathbb R$，有
+\[
+\begin{aligned}
+(x^T,z)H(x^T,z)^T
+&=x^TAx+2zu^Tx+sz^2\\
+&=(x+zCu)^TA(x+zCu)
+ +(s-u^TCu)z^2 .
+\end{aligned}
+\]
+其中 $u^TCu=2+t^2/2$，且 $(x,z)\mapsto(x+zCu,z)$ 为可逆线性变换。由 $A$ 正定可知：当 $s>2+t^2/2$ 时 $H$ 正定、秩4；当 $s=2+t^2/2$ 时 $H$ 半正定而非正定、秩3；当 $s<2+t^2/2$ 时 $H$ 不定、秩4（取 $z=0,x\ne0$ 得正值，取 $z=1,x=-Cu$ 得负值）。（4分）}
+\bigskip
+\answer{22}{（1）分布概率非负且和为1。由分布律，$EX=\theta+\theta^2$，$EX^2=\theta+3\theta^2$，故
+\[DX=\theta+2\theta^2-2\theta^3-\theta^4.\]
+因 $\theta+\theta^2$ 在 $[0,1]$ 上严格递增且取值 $[0,2]$，令 $\bar X=\theta+\theta^2$ 有唯一解 $\widehat\theta_M=(\sqrt{1+4\bar X}-1)/2\in[0,1]$。（4分）
+\par （2）似然为 $L(\theta)=\theta^{N_1+2N_2}(1-\theta)^{N_0+N_1}$，约定零次幂为1。令 $a=N_1+2N_2,b=N_0+N_1$，则 $a+b=n+N_1+N_2>0$。若 $a,b>0$，对数似然导数为 $a/\theta-b/(1-\theta)$，二阶导数严格负，端点似然为零，唯一最大点 $a/(a+b)$。若 $a=0$（全为0），唯一最大点0；若 $b=0$（全为2），唯一最大点1。统一公式为
+\[\widehat\theta_L=\frac{N_1+2N_2}{n+N_1+N_2}.\tag*{（4分）}\]
+（3）记 $m_0=\theta+\theta^2$。由切比雪夫不等式，$P(|\bar X-m_0|\ge\varepsilon)\le DX/(n\varepsilon^2)$。矩估计满足
+\[
+|\widehat\theta_M-\theta|
+=\frac{2|\bar X-m_0|}{\sqrt{1+4\bar X}+1+2\theta}
+\le|\bar X-m_0|.
+\]
+故所求矩估计的概率趋于零。再令 $W=(N_1+N_2)/n$，它是 $n$ 个独立的伯努利变量的均值，$EW=\theta$，$DW=\theta(1-\theta)/n$。由极大似然估计公式，
+\[
+|\widehat\theta_L-\theta|
+=\frac{|\bar X-m_0-\theta(W-\theta)|}{1+W}
+\le|\bar X-m_0|+|W-\theta|.
+\]
+若左侧不小于 $\varepsilon$，右侧两项至少一项不小于 $\varepsilon/2$。由概率加法不等式及切比雪夫不等式，
+\[
+P(|\widehat\theta_L-\theta|\ge\varepsilon)
+\le\frac{4[DX+\theta(1-\theta)]}{n\varepsilon^2}\to0.
+\]取 $n=2$、样本 $(0,2)$，矩估计为 $(\sqrt5-1)/2$，似然估计为 $2/3$，二者不同；该样本在 $0<\theta<1$ 时具有正概率。（4分）}
+\bigskip
+\end{document}

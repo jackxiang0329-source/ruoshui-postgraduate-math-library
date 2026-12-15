@@ -1,0 +1,358 @@
+% >>> SOURCE chapters/高等数学/09-第三章微分概念强化1至9物理19页.tex
+% !TeX encoding = UTF-8
+% 对照《2023张宇1000题·数学一习题分册》原PDF物理19页，书内印刷11页。
+% 严格区分“第三章-强化训练-题号”与其他章节同号题。
+\section{第三章 一元函数微分学的概念：强化训练1—9（原PDF物理19页）}
+
+\problem{第三章·强化训练·选择(1)}{19}
+设函数
+\[
+f(x)=
+\begin{cases}
+\dfrac{2^x-e^{-x}+x}{\arctan x},&x\ne0,\\
+a,&x=0,
+\end{cases}
+\]
+在 \(x=0\) 处连续，则 \(f(x)\) 在 \(x=0\) 处（\quad）。
+(A) 可导，且 \(f'(0)=\frac12(\ln^22+1)\)；
+(B) 可导，且 \(f'(0)=\frac12(\ln^22-1)\)；
+(C) 不可导；(D) 是否可导与 \(a\) 的取值有关。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=\ln2\)。Taylor展开
+\[
+2^x-e^{-x}+x=(L+2)x+\frac{L^2-1}{2}x^2+O(x^3),
+\quad \arctan x=x+O(x^3).
+\]
+故 \(f(x)=L+2+\frac{L^2-1}{2}x+O(x^2)\)。
+连续性强制 \(a=L+2\)，并给出
+\(\boxed{f'(0)=(\ln^22-1)/2}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第三章·强化训练·选择(2)}{19}
+设函数
+\[
+f(x)=\begin{cases}
+\dfrac{e^{x^2}-1}{x},&x>0,\\
+x^2g(x),&x\le0,
+\end{cases}
+\]
+其中 \(g(x)\) 为有界函数。则在 \(x=0\) 处，\(f(x)\)（\quad）。
+(A) 极限不存在；(B) 极限存在但不连续；
+(C) 连续但不可导；(D) 可导。
+\end{tcolorbox}
+\begin{solution}
+因 \(g\) 有界，\(x^2g(x)\to0\)，且 \(f(0)=0\)；右侧
+\((e^{x^2}-1)/x=x+O(x^3)\to0\)，故连续。
+右导数 \(f'_+(0)=\lim_{x\downarrow0}(e^{x^2}-1)/x^2=1\)，
+左导数 \(f'_-(0)=\lim_{x\uparrow0}xg(x)=0\)，
+所以 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第三章·强化训练·选择(3)}{19}
+设 \(f(x)=\displaystyle\int_0^1\ln\sqrt{x^2+y^2}\,dy\)，
+\(0\le x\le1\)，则 \(f'_+(0)=(\quad)\)。
+(A) \(-\pi/2\)；(B) \(\pi/2\)；(C) \(-\pi\)；(D) \(\pi\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x>0\) 时，在 \(y\) 上分部积分，得到
+\[
+f(x)=\left[\frac{y}{2}\ln(x^2+y^2)\right]_{0}^{1}
+-\int_0^1\frac{y^2}{x^2+y^2}\,dy
+=\frac12\ln(1+x^2)-1+x\arctan(1/x).
+\]
+左端点处的反常积分为 \(f(0)=\int_0^1\ln y\,dy=-1\)，
+其中 \(y\ln y\to0\)（\(y\to0^+\)）。
+所以
+\[
+\frac{f(x)-f(0)}{x}
+=\frac{\ln(1+x^2)}{2x}+\arctan(1/x)\longrightarrow\frac{\pi}{2}
+\qquad(x\to0^+).
+\]
+故 \(f'_+(0)=\boxed{\pi/2}\)，选 (B)。
+\end{solution}
+
+\problem{第三章·强化训练·选择(4)}{19}
+设函数 \(f(x)\) 是定义在 \((-1,1)\) 内的奇函数，
+且 \(\displaystyle\lim_{x\to0^+}\frac{f(x)}x=a\ne0\)，
+则 \(f(x)\) 在 \(x=0\) 处的导数为（\quad）。
+(A) \(a\)；(B) \(-a\)；(C) \(0\)；(D) 不存在。
+\end{tcolorbox}
+\begin{solution}
+奇函数有 \(f(0)=0\)。对负 \(x\)，
+\(\frac{f(x)}x=\frac{-f(-x)}{-x}=\frac{f(-x)}{-x}\)。
+故左右差商极限相同且均为 \(a\)，
+\(\boxed{f'(0)=a}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第三章·强化训练·选择(5)}{19}
+设函数 \(f(x)\) 可导，且 \(y=f(x^3)\)。
+当自变量 \(x\) 在 \(x=-1\) 处取得增量
+\(\Delta x=-0.1\) 时，相应函数增量 \(\Delta y\) 的线性主部为 \(0.3\)。
+则 \(f'(-1)=(\quad)\)。
+(A) \(-1\)；(B) \(0.1\)；(C) \(1\)；(D) \(0.3\)。
+\end{tcolorbox}
+\begin{solution}
+\(y'(-1)\Delta x=0.3\) 给出 \(y'(-1)=-3\)。
+链式法则 \(y'(x)=3x^2f'(x^3)\)，代 \(x=-1\)
+得 \(3f'(-1)=-3\)，故 \(\boxed{f'(-1)=-1}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第三章·强化训练·填空(6)}{19}
+若 \(f(x)=e^{10x}x(x+1)(x+2)\cdots(x+10)\)，
+则 \(f'(0)=\underline{\hspace{2cm}}\)。
+\end{tcolorbox}
+\begin{solution}
+由原式 $f(0)=0$。当 $x\ne0$，差商为
+\[
+\frac{f(x)-f(0)}{x}=e^{10x}\prod_{k=1}^{10}(x+k).
+\]
+各因子在 $x=0$ 连续，故差商趋于 $1\cdot\prod_{k=1}^{10}k=\boxed{10!}$。
+\end{solution}
+
+\problem{第三章·强化训练·填空(7)}{19}
+设对任意 \(x\)，\(f(x)\) 满足
+\(f(x+1)=2f(x)\)，且 \(f(0)=1,\ f'(0)=C\)（常数），
+则 \(f'(1)=\underline{\hspace{2cm}}\)。
+\end{tcolorbox}
+\begin{solution}
+在等式 \(f(x+1)=2f(x)\) 两侧对 \(x=0\) 取差商；
+因 \(f(1)=2f(0)\)，有
+\(\dfrac{f(1+h)-f(1)}h=2\dfrac{f(h)-f(0)}h\)。
+右侧有极限，故 \(f'(1)=2f'(0)\)，
+故 \(\boxed{f'(1)=2C}\)。
+\end{solution}
+
+\problem{第三章·强化训练·填空(8)}{19}
+已知
+\(\displaystyle f(x)=\sqrt{1+x}+
+\arcsin\frac{1-x}{1+x^2}\)，则
+\(f'(1)=\underline{\hspace{2cm}}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u(x)=(1-x)/(1+x^2)\)，则 \(u(1)=0\)。
+由于 \(u\) 连续，在 \(1\) 附近有 \(|u(x)|<1\)，故 \(\arcsin u(x)\) 可求导。
+商法则给出 \(u'(1)=-(1+1^2)/(1+1^2)^2=-1/2\)。
+于是
+\[
+f'(1)=\frac1{2\sqrt2}+\frac{u'(1)}{\sqrt{1-u(1)^2}}
+=\boxed{\frac1{2\sqrt2}-\frac12}.
+\]
+\end{solution}
+
+\problem{第三章·强化训练·填空(9)}{19}
+设 \(f(x)\) 可导，\(f(0)=f'(0)=1\)，
+则 \(\displaystyle\lim_{x\to0}
+\frac{f(x)e^x-1}{f(x)\cos x-1}
+=\underline{\hspace{2cm}}\)。
+\end{tcolorbox}
+\begin{solution}
+仅用 \(f(x)=1+x+o(x)\)，有
+\(f(x)e^x-1=2x+o(x)\)，
+\(f(x)\cos x-1=x+o(x)\)。
+故极限为 \(\boxed{2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/09-第三章微分概念强化1至9物理19页.tex
+
+
+% >>> SOURCE chapters/高等数学/10-第三章微分概念强化10至14及巩固1至4物理20页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第20页，原印第12页；强化题10—14含11(1)(2)、12(1)(2)；巩固题1—4。
+\section{第三章：微分概念强化10—14与巩固1—4（原PDF物理20页）}
+
+\problem{第三章·强化训练·填空(10)}{20}
+设 \(y=f(x)\) 由方程 \(\sin(xy)+\ln y-x=1\) 确定，
+求 \(\displaystyle\lim_{n\to\infty}n\left[f\left(\frac2n\right)-e\right]\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(F(x,y)=\sin(xy)+\ln y-x-1\)，定义域中 \(y>0\)。
+由 \(F(0,y)=0\) 得 \(y=e\)，且
+\[
+F_x=y\cos(xy)-1,\qquad F_y=x\cos(xy)+\frac1y.
+\]
+在 \((0,e)\) 处 \(F_y=1/e\ne0\)，所以隐函数定理给出
+\(f'(0)=-(e-1)/(1/e)=e-e^2\)。
+这里附近的隐函数没有其它正根可选：由原方程，
+对充分小的 \(|x|\)，所有正根均满足 \(x\le\ln y\le 2+x\)，
+故 \(y\) 处于固定的正数有界区间，在该区间内 \(F_y>0\) 对充分小的 \(|x|\) 成立。
+于是
+\[
+\lim_{n\to\infty}n[f(2/n)-e]
+=2\lim_{n\to\infty}\frac{f(2/n)-f(0)}{2/n}
+=\boxed{2e-2e^2}.
+\]
+\end{solution}
+
+\problem{第三章·强化训练·解答(11)(1)}{20}
+函数 \(f(x)\) 定义于 \(\mathbb R\)，在 \([0,2]\) 上
+\(f(x)=x(x^2-4)\)，且任意 \(x\) 均满足 \(f(x)=kf(x+2)\)，
+其中 \(k\) 为常数。求 \(f(x)\) 在 \([-2,0)\) 上的表达式。
+\end{tcolorbox}
+\begin{solution}
+令 $p(t)=t(t^2-4)$。若 $k=0$，全实轴的等式将迫使 $f$ 恒为零，与 $f(1)=-3$ 矛盾，故 $k\ne0$。
+在 $-2\le x<0$ 时，$x+2\in[0,2)$，所以
+\[
+\boxed{f(x)=kp(x+2)=kx(x+2)(x+4)}.
+\]
+每个 $k\ne0$ 都可用 $f(2m+t)=k^{-m}p(t)$（$m\in\mathbb Z$、$0\le t<2$）定义全实轴延拓。
+因为 $p(0)=p(2)=0$，该延拓也满足原题在闭区间 $[0,2]$ 上的条件。
+\end{solution}
+
+\problem{第三章·强化训练·解答(11)(2)}{20}
+承上题，求使 \(f(x)\) 在 \(x=0\) 处可导的 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+\(f(0)=0\)，且由(1)左导数 \(f'_-(0)=8k\)，
+由原式右导数 \(f'_+(0)=-4\)，两者相等
+当且仅当 \(\boxed{k=-1/2}\)。
+此时 \(k\ne0\)，在每个区间 \([2m,2m+2)\) 上取
+\(f(x)=k^{-m}p(x-2m)\)，其中 \(m\in\mathbb Z\)、\(p(t)=t(t^2-4)\)，
+即可得到满足全局递推和原区间取值的函数。
+\end{solution}
+
+\problem{第三章·强化训练·解答(12)(1)}{20}
+设
+\[
+f(x)=\begin{cases}1-2x^2,&x<-1,\\x^3,&-1\le x\le2,\\12x-16,&x>2.\end{cases}
+\]
+求反函数 \(g(x)\)。
+\end{tcolorbox}
+\begin{solution}
+\(f\) 在三段内严格递增且拼接值分别为 \(-1,8\)，
+故严格递增，值域为 \(\mathbb R\)。按三段反解得
+\[
+\boxed{g(x)=\begin{cases}
+-\sqrt{\dfrac{1-x}{2}},&x<-1,\\
+\sqrt[3]{x},&-1\le x\le8,\\
+\dfrac{x+16}{12},&x>8.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{第三章·强化训练·解答(12)(2)}{20}
+承上题，讨论反函数 \(g(x)\) 的不可导点。
+\end{tcolorbox}
+\begin{solution}
+沿用第 (1) 问的三段反函数。各段内在 \(x\ne0\) 时可导，
+故只需核对 \(-1,0,8\)。
+在 \(-1\) 处，对左段 \(-\sqrt{(1-x)/2}\) 和右段 \(\sqrt[3]x\)
+分别取端点差商，左、右导数为 \(1/4,1/3\)，故不可导。
+在 \(0\) 处，差商 \(\sqrt[3]x/x=|x|^{-2/3}\to+\infty\)，不存在有限导数。
+在 \(8\) 处，左段的导数 \(1/[3(\sqrt[3]8)^2]=1/12\) 与右段斜率相同，
+所以可导。故不可导点恰为 \(\boxed{-1,\ 0}\)。
+\end{solution}
+
+\problem{第三章·强化训练·解答(13)}{20}
+\(f(x)\) 在 \(\left(-\frac\pi{2a},\frac\pi{2a}\right)\)
+（\(a>0\)）内有定义，\(f'(0)=a\)，且
+\[
+f(x+y)=\frac{f(x)+f(y)}{1-f(x)f(y)}
+\]
+对同属于定义域的 \(x,y,x+y\) 成立。求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(x=y=0\)，由题设分母非零，
+\(f(0)=2f(0)/(1-f(0)^2)\)，即 \(f(0)(1+f(0)^2)=0\)，故 \(f(0)=0\)。
+固定 \(x\)，把 \(y=h\) 作差商，
+\[
+\frac{f(x+h)-f(x)}h
+=\frac{(1+f(x)^2)[f(h)/h]}{1-f(x)f(h)}
+\longrightarrow a(1+f(x)^2).
+\]
+所以 \(\frac{d}{dx}\arctan f(x)=a\)；结合 \(f(0)=0\)，
+有 \(\arctan f(x)=ax\)。定义域保证 \(ax\in(-\pi/2,\pi/2)\)，
+故 \(\boxed{f(x)=\tan ax}\)。
+反过来，对题设范围内的 \(x,y,x+y\)，
+\(1-\tan(ax)\tan(ay)=\cos(a(x+y))/[\cos(ax)\cos(ay)]>0\)，
+故正切加法公式处处适用，且 \(f'(0)=a\)。
+\end{solution}
+
+\problem{第三章·强化训练·解答(14)}{20}
+函数 \(f\) 在 \(\mathbb R\) 上有定义且
+\(f(x_1+x_2)=f(x_1)f(x_2)\)，
+\(f(x)=1+xg(x)\)，其中 \(\lim_{x\to0}g(x)=1\)。
+证明 \(f\) 在全体实数上可导。
+\end{tcolorbox}
+\begin{solution}
+有 \(f(0)=1\)，且 \(f'(0)=\lim_{h\to0}g(h)=1\)。
+对任意 \(x\)，
+\[
+\frac{f(x+h)-f(x)}h
+=f(x)\frac{f(h)-1}h\longrightarrow f(x).
+\]
+故处处可导，并有 \(\boxed{f'(x)=f(x)}\)。
+\end{solution}
+
+\problem{第三章·巩固提高·填空(1)}{20}
+若 \(f(0)=0,\ f'(0)=2\)，求
+\(\displaystyle\lim_{n\to\infty}
+[f(1/n^2)-1/n^2+1]^{3n^2}\)。
+\end{tcolorbox}
+\begin{solution}
+由 $f(0)=0$ 和 $f'(0)=2$，有 $f(t)=2t+o(t)$。令 $u_n=f(1/n^2)-1/n^2$，则 $n^2u_n\to1$。
+特别地 $u_n\to0$ 且充分大的 $n$ 有 $1+u_n>0$、$u_n\ne0$，故可取对数：
+\[
+3n^2\ln(1+u_n)=3(n^2u_n)\frac{\ln(1+u_n)}{u_n}\longrightarrow3.
+\]
+由指数函数连续性，原极限为 $\boxed{e^3}$。
+\end{solution}
+
+\problem{第三章·巩固提高·解答(2)}{20}
+设 \(f(x)=\sqrt{x+5}\sqrt[3]{2x-7}\)，
+\(g(x)=\sqrt{x-3}\sqrt[3]{3x-11}\)。
+求 \(f'(4),g'(4)\)，并计算
+\[
+I=\lim_{x\to4}
+\frac{\sqrt{x+5}\sqrt[3]{2x-7}-3}
+{1-\sqrt{x-3}\sqrt[3]{3x-11}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+(1) 在 $4$ 附近，四个根式的被开方量都为正。用乘积和链式法则，得
+\[
+\begin{aligned}
+f'(4)&=\frac{\sqrt[3]{1}}{2\sqrt9}+\sqrt9\,\frac{2}{3\,1^{2/3}}=\boxed{13/6},\\
+g'(4)&=\frac{\sqrt[3]{1}}{2\sqrt1}+\sqrt1\,\frac{3}{3\,1^{2/3}}=\boxed{3/2}.
+\end{aligned}
+\]
+(2) 因 $f(4)=3$、$g(4)=1$，原商是
+$-[(f(x)-f(4))/(x-4)]/[(g(x)-g(4))/(x-4)]$。
+分母差商趋于 $3/2$，故在充分小的去心邻域内非零。取极限得 $\boxed{I=-13/9}$。
+\end{solution}
+
+\problem{第三章·巩固提高·解答(3)}{20}
+设 \(f\) 定义于 \(\mathbb R\)，对任意 \(x_1,x_2\) 有
+\(|f(x_1)-f(x_2)|\le(x_1-x_2)^2\)。
+证明 \(f(x)\) 是常值函数。
+\end{tcolorbox}
+\begin{solution}
+对任意 \(a<b\) 将区间等分 \(N\) 段，分点 \(x_k=a+k(b-a)/N\)，
+\[
+|f(b)-f(a)|\le\sum_{k=1}^N|f(x_k)-f(x_{k-1})|
+\le N\left(\frac{b-a}N\right)^2=\frac{(b-a)^2}N\to0.
+\]
+故 \(f(b)=f(a)\)，任意两点同值，证毕。
+\end{solution}
+
+\problem{第三章·巩固提高·解答(4)}{20}
+设 \(f(x)\) 在 \(x_0\) 处可导，\(\{a_n\},\{b_n\}\)
+均为趋于零的正项数列，求
+\[
+\lim_{n\to\infty}
+\frac{f(x_0+a_n)-f(x_0-b_n)}{a_n+b_n}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对每个 \(n\)，将原商拆成
+\[
+\frac{a_n}{a_n+b_n}\frac{f(x_0+a_n)-f(x_0)}{a_n}
++\frac{b_n}{a_n+b_n}\frac{f(x_0)-f(x_0-b_n)}{b_n}.
+\]
+由 \(f\) 在 \(x_0\) 可导，两项中的差商都趋于 \(L=f'(x_0)\)。
+两个权重皆非负、和为 \(1\)，故原商与 \(L\) 的差的绝对值
+至多为两个差商与 \(L\) 的误差中较大的一个，它趋于零。
+所以所求极限为 \(\boxed{f'(x_0)}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/10-第三章微分概念强化10至14及巩固1至4物理20页.tex

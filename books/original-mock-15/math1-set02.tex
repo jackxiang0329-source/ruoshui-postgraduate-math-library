@@ -1,0 +1,181 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学一第二套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学一 · 第二套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学一\enspace·\enspace 第二套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{\sqrt{n+1}+(-1)^n}$ 的敛散性为}
+\choice{绝对收敛}{条件收敛}{发散至 $+\infty$}{发散至 $-\infty$}
+\medskip
+\question{2}{定义 $f(0,0)=0$，当 $(x,y)\ne(0,0)$ 时，$f(x,y)=x^2y/(x^4+y^2)$。下列结论正确的是}
+\choice{沿每条过原点的直线极限为0，但二元极限不存在}{沿每条过原点的直线极限为0，故连续}{沿 $y=x$ 的极限为 $1/2$}{沿 $y=x^2$ 的极限为0}
+\medskip
+\question{3}{球面 $x^2+y^2+z^2=4$ 上满足 $x\ge0,\ y\ge x,\ z\ge0$ 的部分，其面积为}
+\choice{$\pi/2$}{$\pi$}{$2\pi$}{$4\pi$}
+\medskip
+\question{4}{在 $(0,+\infty)$ 上，$y=x$ 与 $y=x^2$ 均为方程 $y^{\prime\prime}+p(x)y^{\prime}+q(x)y=0$ 的解，则 $q(1)$ 等于}
+\choice{$-2$}{$-1$}{$1$}{$2$}
+\medskip
+\question{5}{设三个实向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。向量组 $\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+t\alpha_1$ 线性相关的充要条件为}
+\choice{$t=-1$}{$t=0$}{$t=1$}{$t=2$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $A$ 为任意 $n$ 阶实反对称矩阵（$A^T=-A$）。下列结论必成立的是}
+\choice{$A$ 可逆}{$I-A$ 可逆且 $(I-A)^{-1}(I+A)$ 为正交矩阵}{$I+A$ 不可逆}{$A$ 的全部特征值均为非零实数}
+\medskip
+\question{7}{设 $A,B$ 为同型实矩阵，且 $A^TB=0$。下列结论必成立的是}
+\choice{$\operatorname{rank}(A+B)=\operatorname{rank}A+\operatorname{rank}B$}{$AB^T=0$}{$\ker(A+B)=\ker A+\ker B$}{$\ker(A+B)=\ker A\cap\ker B$}
+\medskip
+\question{8}{独立随机变量 $X,Y$ 分别服从密度 $e^{-x}$（$x>0$）与 $2e^{-2y}$（$y>0$）的指数分布，则 $P(X/(X+Y)\le1/3)$ 等于}
+\choice{$1/5$}{$1/3$}{$1/2$}{$2/3$}
+\medskip
+\question{9}{设 $(X,Y)$ 的联合密度为 $1/x$（$0<y<x<1$），其余为0，则 $P(Y\le1/2)$ 等于}
+\choice{$1/2$}{$\ln2$}{$(1+\ln2)/2$}{$3/4$}
+\medskip
+\question{10}{设 $X\sim N(0,1)$，$Y=\max\{X,0\}$，则 $\operatorname{Var}(Y)=$}
+\choice{$1/2$}{$1/(2\pi)$}{$\frac12-\frac1{2\pi}$}{$1-1/(2\pi)$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{设曲线 $y=\ln x$（$x>0$）。该曲线在 $x=1$ 处的曲率半径为\ansline。}
+\bigskip
+\question{12}{$\displaystyle\int_0^1x^2\arcsin x\dd x=$\ansline。}
+\bigskip
+\question{13}{螺旋线 $C:x=\cos t,\ y=\sin t,\ z=t$（$0\le t\le\pi$）。则第一类曲线积分\[\int_C z\dd s=\ansline.\]}
+\bigskip
+\question{14}{设 $f(x,y,z)=x^2+2y+3z$。在 $P=(1/2,0,0)$ 处，沿所有满足 $u_1+u_2+u_3=0$ 的单位向量 $u$ 的方向导数的最大值为\ansline。}
+\bigskip
+\question{15}{设 $A$ 为四阶实正交矩阵，$\det A=-1$，$\operatorname{tr}A=1$。则 $\det(2I_4-A)=$\ansline。}
+\bigskip
+\question{16}{从 $N(\mu,4)$ 总体抽取独立样本。求均值 $\mu$ 的95\%双侧置信区间长度不超过2时的最小样本容量（取 $z_{0.975}=1.960$）：\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设平面区域 $D$ 由曲线 $y=xe^{-x}$、$x$ 轴及直线 $x=2$ 围成。
+\begin{enumerate}\item 求区域 $D$ 的面积。\item 求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）对实数 $a$，考虑初值问题 $y^{\prime}=(x+y)^2-1,\ y(0)=a$。\begin{enumerate}\item 求解，按 $a$ 的符号分类确定包含0的最大解区间。\item 对能够延拓至 $[0,+\infty)$ 的解，求 $\displaystyle\int_0^\infty(x+y(x))^2\dd x$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）设 $F(x,y)=(x+2y)e^{-x^2-y^2}$。\begin{enumerate}\item 求 $F$ 在全平面的全部驻点。\item 对固定 $r>0$，求 $F$ 在 $x^2+y^2=r^2$ 上的最大值与最小值及取等点。\item 求全局极值及全部取等点。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $S$ 为曲面 $z=xy$ 在 $x^2+y^2\le1$ 上的部分，取朝上的法向；其边界 $C$ 取相应正向。向量场 $\mathbf F=(yz,xz,xy+x^2)$。\begin{enumerate}\item 计算 $\nabla\times\mathbf F$，再求 $\displaystyle\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\dd S$。\item 直接参数化 $C$ 计算 $\displaystyle\oint_C\mathbf F\cdot\dd\mathbf r$，验证 Stokes 公式。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}$。求满足 $X^2=A$ 的全部三阶实对称矩阵 $X$（可用正交基表示），并回答：\begin{enumerate}\item 取正交矩阵 $P$ 使 $P^TAP=\operatorname{diag}(3,1,1)$，求 $P^TXP$ 的全部可能形式。\item 正定的 $X$ 是否唯一？写出该矩阵，并求全部可能的 $\operatorname{tr}X$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$ 独立同分布于指数分布，密度为 $\theta^{-1}e^{-x/\theta}$（$x>0,\theta>0$）。只能观测 $I_i=\mathbf1_{\{X_i>c\}}$（$c>0$ 已知），记 $K=\sum I_i$。\begin{enumerate}\item 求 $K$ 的分布，求 $p=P(I_i=1)$ 的无偏估计及其方差。\item 对 $0<K<n$，求 $\theta$ 的极大似然估计，并讨论 $K=0,n$ 时有限正参数的估计是否存在。\item 将端点情形的估计定义为 $c$，证明所得估计依概率收敛于 $\theta$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &D&A&B&D&A&B&D&A&C&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$2\sqrt2$&$\frac\pi6-\frac29$&$\frac{\sqrt2\pi^2}{2}$&$\sqrt2$&$9$&$16$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}D。有理化得通项 $(-1)^n\sqrt{n+1}/n-1/n$。第一部分的绝对值 $\sqrt{n+1}/n$ 严格递减趋零（其连续对应函数导数为负），由交错级数判别法收敛；第二部分为负调和级数，部分和趋于负无穷。两者合并即得 D。}
+\medskip
+\answer{2}{\textbf{答案：}A。沿 $x=0$ 或 $y=0$ 时函数恒为0；沿 $y=kx$（$k\ne0$）时 $f(x,kx)=kx/(x^2+k^2)\to0$。但沿 $y=x^2$ 且 $x\ne0$ 时 $f=1/2$，故二元极限不存在。直线路径检验不足以证明二元极限。}
+\medskip
+\answer{3}{\textbf{答案：}B。取球坐标 $x=2\sin\varphi\cos\theta$，$y=2\sin\varphi\sin\theta$，$z=2\cos\varphi$。除面积为零的边界外，$0\le\varphi\le\pi/2$，$\pi/4\le\theta\le\pi/2$。面积元为 $4\sin\varphi\dd\varphi\dd\theta$，故面积为 $4\cdot1\cdot\pi/4=\pi$。}
+\medskip
+\answer{4}{\textbf{答案：}D。分别代入得到 $p+xq=0$、$2+2xp+x^2q=0$。消去 $p$ 得 $q=2/x^2$，$p=-2/x$，故 $q(1)=2$。由于 $x>0$，上述消元无除零问题；反代可核验两个解。}
+\medskip
+\answer{5}{\textbf{答案：}A。新向量组可由原向量组右乘系数矩阵得到，且
+\[
+\det\begin{pmatrix}1&0&t\\1&1&0\\0&1&1\end{pmatrix}=1+t.
+\]
+因原向量组线性无关，新向量组线性相关当且仅当该行列式为零，故 $t=-1$。}
+\medskip
+\answer{6}{\textbf{答案：}B。若 $(I-A)v=0$（$v$ 为实向量），则 $\|v\|^2=v^TAv=0$，故 $I-A$ 可逆。同理 $I+A$ 可逆。记 $U=(I-A)^{-1}(I+A)$，两因子及其逆可交换，故 $U^T=(I-A)(I+A)^{-1}=U^{-1}$。取 $A=0$ 即排除 A、C、D（其中 C 也与可逆性直接矛盾）。}
+\medskip
+\answer{7}{\textbf{答案：}D。对任意同维列向量 $v$，$\|(A+B)v\|^2=\|Av\|^2+\|Bv\|^2$，因为 $(Av)^TBv=0$。左边为0等价于 $Av=Bv=0$，故 D 成立。取 $A=(1,0)^T,B=(0,1)^T$ 排除 A、B；取 $A=I_2,B=0$ 排除 C。}
+\medskip
+\answer{8}{\textbf{答案：}A。因 $X+Y>0$ 几乎必然，事件等价于 $Y\ge2X$。对 $X$ 积分，$P(Y\ge2x)=e^{-4x}$，由独立性得到 $\int_0^\infty e^{-x}e^{-4x}\dd x=1/5$。边界概率为零。}
+\medskip
+\answer{9}{\textbf{答案：}C。密度非负且 $\int_0^1\int_0^x x^{-1}\dd y\dd x=1$。按 $x=1/2$ 分割，得到 $\int_0^{1/2}1\dd x+\int_{1/2}^1(2x)^{-1}\dd x=(1+\ln2)/2$。也可先求边缘密度 $f_Y(y)=-\ln y$（$0<y<1$）再积分。}
+\medskip
+\answer{10}{\textbf{答案：}C。设标准正态密度为 $\phi(x)$。$EY=\int_0^\infty x\phi(x)\dd x=1/\sqrt{2\pi}$，使用 $\phi^{\prime}=-x\phi$。由对称性 $EY^2=\int_0^\infty x^2\phi(x)\dd x=EX^2/2=1/2$。二阶矩减去均值平方得所求；$Y$ 在0处有质量点，并非连续型变量。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$2\sqrt2$。由 $y^{\prime}=1/x$、$y^{\prime\prime}=-1/x^2$，在 $x=1$ 处曲率为\[\kappa=\frac{|y^{\prime\prime}|}{[1+(y^{\prime})^2]^{3/2}}=\frac1{2\sqrt2}.\]曲率半径为 $1/\kappa=2\sqrt2$。}
+\medskip
+\answer{12}{\textbf{答案：}$\frac\pi6-\frac29$。在 $[0,b]$（$b<1$）先分部积分，再令 $b\to1^-$，得到\[I=\frac\pi6-\frac13\int_0^1\frac{x^3}{\sqrt{1-x^2}}\dd x.\]后者令 $u=1-x^2$，化为 $\frac12\int_0^1(1-u)u^{-1/2}\dd u=2/3$，收敛。因此 $I=\pi/6-2/9$。}
+\medskip
+\answer{13}{\textbf{答案：}$\frac{\sqrt2\pi^2}{2}$。速度的模为 $\sqrt{\sin^2t+\cos^2t+1}=\sqrt2$，故 $\dd s=\sqrt2\dd t$。积分为 $\sqrt2\int_0^\pi t\dd t=\sqrt2\pi^2/2$，第一类积分与曲线方向无关。}
+\medskip
+\answer{14}{\textbf{答案：}$\sqrt2$。梯度为 $g=(1,2,3)^T$。记 $e=(1,1,1)^T$，因 $u^Te=0$，有 $u^Tg=u^T(g-2e)\le\sqrt2$。取 $u=(-1,0,1)^T/\sqrt2$ 满足条件并取等。}
+\medskip
+\answer{15}{\textbf{答案：}$9$。记 $p(t)=\det(tI_4-A)=t^4-t^3+bt^2+ct-1$，其中三次项系数为 $-\operatorname{tr}A$，常数项为 $\det A$。由 $A^{-1}=A^T$，对于 $t\ne0$，
+\[
+p(t)=\det(-A)\det(I_4-tA^T)
+=-\det(I_4-tA)=-t^4p(1/t).
+\]
+两端为多项式，故恒等式在 $t=0$ 亦成立。比较二次项、一次项，得 $b=-b,c=1$，即 $b=0,c=1$。因此 $p(2)=16-8+2-1=9$。该推导无需假定 $A$ 可在实数域对角化。题设相容，例如 $\operatorname{diag}(1,-1,R)$，其中 $R=\begin{pmatrix}1/2&-\sqrt3/2\\\sqrt3/2&1/2\end{pmatrix}$。}
+\medskip
+\answer{16}{\textbf{答案：}$16$。总体方差已知，双侧置信区间为 $\bar X\pm1.960\cdot2/\sqrt n$，其长度为 $2\cdot1.960\cdot2/\sqrt n$。要求长度不超过2，等价于 $n\ge4(1.960)^2\approx15.3664$，最小整数为16。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）由定积分的几何意义及分部积分，
+\[A=\int_0^2 xe^{-x}\dd x=\left[-(x+1)e^{-x}\right]_0^2=1-3e^{-2}.\]
+（4分）
+\par （2）在横坐标 $x$ 处，截面为半径 $xe^{-x}$ 的圆，故
+\[V=\pi\int_0^2 x^2e^{-2x}\dd x.\]
+两次分部积分，得到
+\begin{align*}V&=\pi\left[-e^{-2x}\left(\frac{x^2}{2}+\frac{x}{2}+\frac14\right)\right]_0^2\\&=\frac{\pi}{4}(1-13e^{-4}).\end{align*}
+（6分）}
+\bigskip
+\answer{18}{（1）令 $z=x+y$，则 $z^{\prime}=z^2,z(0)=a$。若 $a=0$，$z\equiv0$ 给出解 $y=-x$；任意解满足 $z^{\prime}-z(x)z=0$，乘以积分因子 $e^{-\int_0^x z(t)\dd t}$ 得 $z(x)e^{-\int_0^x z(t)\dd t}=a$，从而零初值只能为零，非零初值解不会在有限定义点变零。对 $a\ne0$，$(1/z)^{\prime}=-1$，故 $z=a/(1-ax)$，$y=a/(1-ax)-x$。反代验证。若 $a>0$，最大区间为 $(-\infty,1/a)$；若 $a<0$，为 $(1/a,+\infty)$；在有限端点函数无界，不能连续延拓。$a=0$ 的最大区间为全实轴。（8分）\par （2）可延拓至正半轴当且仅当 $a\le0$。$a=0$ 时积分为0；$a<0$ 时 $z(x)\to0$，由 $z^{\prime}=z^2$，$\int_0^R z^2\dd x=z(R)-a\to-a$，故积分统一为 $-a$。（4分）}
+\bigskip
+\clearpage
+\answer{19}{（1）令 $s=x+2y$，则 $F_x=e^{-x^2-y^2}(1-2xs)$、$F_y=e^{-x^2-y^2}(2-2ys)$。驻点须 $s\ne0$，且 $x=1/(2s),y=1/s$，由 $s=x+2y$ 得 $s^2=5/2$。故恰有两点 $\pm(1,2)/\sqrt{10}$。（4分）\par （2）由柯西不等式，$|x+2y|\le\sqrt5r$，等号恰在 $(x,y)=\pm r(1,2)/\sqrt5$。故圆上的最大、最小值分别为 $\pm\sqrt5r e^{-r^2}$，符号与取等点对应。（4分）\par （3）函数 $h(r)=\sqrt5r e^{-r^2}$ 在 $r\ge0$ 上的导数为 $\sqrt5e^{-r^2}(1-2r^2)$。它在 $[0,1/\sqrt2]$ 严格增加，之后严格减少，唯一最大值为 $\sqrt{5/(2e)}$。原点值0。因此全局最大值、最小值依次为 $\pm\sqrt{5/(2e)}$，分别仅在 $\pm(1,2)/\sqrt{10}$ 取得。（4分）}
+\bigskip
+\answer{20}{（1）逐项求偏导，$\nabla\times\mathbf F=(0,-2x,0)$。朝上的有向面积元为 $(-y,-x,1)\dd x\dd y$，故通量为\[\iint_{x^2+y^2\le1}2x^2\dd x\dd y.\]用极坐标，\[2\int_0^1r^3\dd r\int_0^{2\pi}\cos^2\theta\dd\theta=\frac\pi2.\]（6分）\par （2）正向为从上方看逆时针，取 $\mathbf r(t)=(\cos t,\sin t,\cos t\sin t)$，$0\le t\le2\pi$。注意 $\mathbf F\cdot\dd\mathbf r=\dd(xyz)+x^2\dd z$，闭曲线上的全微分积分为0。又 $\dd z=\cos(2t)\dd t$，故\[\oint_C\mathbf F\cdot\dd\mathbf r=\int_0^{2\pi}\cos^2t\cos(2t)\dd t=\frac\pi2.\]最后一步用 $\cos^2t=(1+\cos2t)/2$。曲面光滑、场连续可微，满足 Stokes 公式条件，两法相符。（6分）}
+\bigskip
+\clearpage
+\answer{21}{（1）取 $p=(1,1,0)^T/\sqrt2,q=(1,-1,0)^T/\sqrt2,w=(0,0,1)^T$，令 $P=(p,q,w)$，则 $P^TAP=\operatorname{diag}(3,1,1)$。由 $X^2=A$ 得 $AX=XA$。记 $Y=P^TXP$，$D=\operatorname{diag}(3,1,1)$，则 $DY=YD$。比较矩阵对应元素，第一行和第一列的非对角元素均为零。因 $Y$ 对称，故 $Y=\operatorname{diag}(s,B)$，其中 $s=\pm\sqrt3$，$B$ 为二阶实对称矩阵且 $B^2=I_2$。对称矩阵正交对角化给出 $B=\pm I_2$，或 $B=2vv^T-I_2$（$v\in\mathbb R^2,\ \|v\|=1$，分别对应特征值 $1,-1$）。这些形式反代均成立，无遗漏。（7分）\par （2）正定要求 $s=\sqrt3$ 且 $B=I_2$，故唯一正定解为\[X=I_3+(\sqrt3-1)pp^T.\]一般情形 $\operatorname{tr}B\in\{-2,0,2\}$，故全部迹为 $\{s+b:s\in\{-\sqrt3,\sqrt3\},b\in\{-2,0,2\}\}$；六种均能由上述构造实现。（5分）}
+\bigskip
+\answer{22}{（1）$p=e^{-c/\theta}\in(0,1)$，各 $I_i$ 独立服从参数 $p$ 的伯努利分布，所以 $K\sim B(n,p)$。$\hat p=K/n$ 的期望为 $p$、方差为 $p(1-p)/n$。（3分）\par （2）略去与参数无关的因子，似然为 $p^K(1-p)^{n-K}$；映射 $\theta\mapsto p$ 将 $(0,\infty)$ 严格递增地双射到 $(0,1)$。当 $0<K<n$ 时，对数似然导数为 $K/p-(n-K)/(1-p)$，在 $K/n$ 左正右负，故唯一最大值点为 $p=K/n$，得到 $\hat\theta=c/\ln(n/K)$。$K=0$ 时似然随 $p$ 严格递减，$p\to0^+$ 时趋于1；$K=n$ 时似然严格递增，$p\to1^-$ 时趋于1。由于 $0<p<1$，两种情形均不能在有限正参数处取得最大值。（6分）\par （3）由切比雪夫不等式，$K/n\to p$（依概率）。给定 $\varepsilon>0$，函数 $g(t)=-c/\ln t$ 在 $p\in(0,1)$ 连续，故存在 $\delta>0$ 使 $|t-p|<\delta$ 蕴含 $t\in(0,1)$ 且 $|g(t)-\theta|<\varepsilon$。于是 $P(|\hat\theta-\theta|\ge\varepsilon)\le P(|K/n-p|\ge\delta)\to0$；端点定义不影响此结论。（3分）}
+\bigskip
+\end{document}

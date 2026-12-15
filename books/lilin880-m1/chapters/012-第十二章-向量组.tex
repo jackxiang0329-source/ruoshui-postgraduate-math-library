@@ -1,0 +1,599 @@
+% 原书章节重排：第十二章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/线性代数/06-向量基础选择填空与解答.tex
+% !TeX encoding = UTF-8
+% 第十二章向量，原PDF物理68--69页。
+% 物理第68--71页按原印首轮核验。基础选择(6)按原题顺序判定必要性；拓展选择原选项的条件缺口附反例。
+\section{第十二章：向量基础选择填空与线性相关性证明}
+
+\problem{第十二章·基础选择(1)}{68}
+若 \(\alpha_1,\alpha_2,\alpha_3\) 线性相关，而 \(\alpha_2,\alpha_3,\alpha_4\) 线性无关，则哪项成立？
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(\alpha_1\) 可由 \(\alpha_2,\alpha_3\) 线性表示；
+\item \(\alpha_4\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表示；
+\item \(\alpha_4\) 可由 \(\alpha_1,\alpha_3\) 线性表示；
+\item \(\alpha_4\) 可由 \(\alpha_1,\alpha_2\) 线性表示。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+取不全为零的 \(u,v,w\) 使 \(u\alpha_1+v\alpha_2+w\alpha_3=0\)。若 \(u=0\)，由 \(\alpha_2,\alpha_3\) 线性无关便有 \(v=w=0\)，矛盾。故 \(u\ne0\)，可解出 \(\alpha_1=-(v/u)\alpha_2-(w/u)\alpha_3\)。于是 \(\alpha_1,\alpha_2,\alpha_3\) 的张成空间等于 \(\alpha_2,\alpha_3\) 的张成空间；\(\alpha_4\) 不在其中，因此 B、C、D 均不成立，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第十二章·基础选择(2)}{68}
+向量组 \(\alpha_1,\ldots,\alpha_n\) 线性无关等价于：
+A. 存在非零系数组合不为零；
+B. 存在一个向量不能由其余向量表示；
+C. 任意一个向量均不能由其余向量表示；
+D. 任意两个向量线性无关。
+\end{tcolorbox}
+\begin{solution}
+若任一向量由其余向量表示，则存在非平凡线性关系；反之若存在非平凡线性关系，取非零系数对应的一项移项便可表示。因此必要且充分条件为选项 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第十二章·基础选择(3)}{68}
+设向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 线性无关，问下列哪一组线性无关：
+\begin{enumerate}[label=\Alph*.]
+\item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4+\alpha_1$；
+\item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4-\alpha_1$；
+\item $\alpha_1+\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4-\alpha_1$；
+\item $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+各组向量都属于原四个向量张成的四维空间，以原四向量为基考察系数。
+A 的第1、3项之和等于第2、4项之和；C 的第1、4项之和等于第2、3项之和；D 的四项之和为零。
+对 B，设四个组合向量的系数分别为 \(c_1,c_2,c_3,c_4\)，线性组合为零。比较原基的系数得到
+\[
+c_1-c_4=0,\qquad c_1+c_2=0,\qquad
+c_2+c_3=0,\qquad c_3+c_4=0.
+\]
+前三式给 \(c_4=c_3=c_1,\ c_2=-c_1\)，最后一式给 \(2c_1=0\)。故只有零系数解，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第十二章·基础选择(4)}{68}
+设向量组(I)有 \(t\) 个向量 \(\beta_1,\dots,\beta_t\)，向量组(II)有 \(s\) 个向量 \(\alpha_1,\dots,\alpha_s\)。判断：
+①若(I)能由(II)表示且 \(s<t\)，则(I)线性相关；
+②若(II)能由(I)表示且 \(s<t\)，则(I)线性相关；
+③若(I)能由(II)表示且(I)线性无关，则 \(s\ge t\)；
+④若(II)能由(I)表示且(I)线性无关，则 \(s\ge t\)。
+
+A. ①④；B. ①③；C. ②③；D. ②④。
+\end{tcolorbox}
+\begin{solution}
+①由张成空间的维数界 \(r(\mathrm I)\le s<t\) 得真；③若(I)无关则 \(t=r(\mathrm I)\le s\)，也真。
+②不必成立：可取(I)为标准基，(II)仅为第一基向量；④亦不必成立，同一反例中 \(s=1<t\)。
+故正确为 \(\boxed{\text{①③}}\)，选 B。
+\end{solution}
+
+\problem{第十二章·基础选择(5)}{68}
+设
+\[
+\alpha_1=(a_1,a_2,a_3)^{\mathsf T},\quad
+\alpha_2=(b_1,b_2,b_3)^{\mathsf T},\quad
+\alpha_3=(c_1,c_2,c_3)^{\mathsf T},
+\]
+其中 \(a_i^2+b_i^2\ne0\ (i=1,2,3)\)。
+三条直线
+\[
+a_ix+b_iy+c_i=0\quad(i=1,2,3)
+\]
+恰好交于一点的充要条件是：
+A. \(r(\alpha_1,\alpha_2,\alpha_3)=3\)；
+B. \(r(\alpha_1,\alpha_2,\alpha_3)=1\)；
+C. \(r(\alpha_1,\alpha_2,\alpha_3)=r(\alpha_1,\alpha_2)\)；
+D. \(r(\alpha_1,\alpha_2,\alpha_3)=r(\alpha_1,\alpha_2)=2\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(M=(\alpha_1,\alpha_2)\)，则三条直线联立为
+\[
+M\binom{x}{y}=-\alpha_3.
+\]
+该方程组恰有唯一解，当且仅当
+\[
+r(M)=r(M,-\alpha_3)=2.
+\]
+因此充要条件正是
+\[
+r(\alpha_1,\alpha_2,\alpha_3)
+=r(\alpha_1,\alpha_2)=2,
+\]
+选 \(\boxed{\mathrm D}\)。
+
+选项C缺少秩为2这一条件：取
+\(\alpha_1=(1,1,1)^{\mathsf T}\)、
+\(\alpha_2=(2,2,2)^{\mathsf T}\)、
+\(\alpha_3=(3,3,3)^{\mathsf T}\)，
+三组秩均为1，三条直线却完全重合，公共点不是唯一。
+选项A使增广矩阵秩为3而系数矩阵秩至多为2，方程组不相容。
+\end{solution}
+
+\problem{第十二章·基础选择(6)}{68}
+设 \(\alpha_1,\alpha_2,\alpha_3\) 为三维向量。对任意常数 \(k,\mu\)，
+\(\alpha_1+k\alpha_3,\alpha_2+\mu\alpha_3\) 线性无关，是
+\(\alpha_1,\alpha_2,\alpha_3\) 线性无关的什么条件？
+
+A. 充分必要；B. 充分非必要；C. 必要非充分；D. 既非充分又非必要。
+\end{tcolorbox}
+\begin{solution}
+若三向量线性无关，则两新向量的线性关系可写为
+\[
+c_1\alpha_1+c_2\alpha_2+(kc_1+\mu c_2)\alpha_3=0.
+\]
+由三向量无关知 \(c_1=c_2=0\)，对每组 \(k,\mu\) 都成立，故题问条件是必要的。
+取 \(\alpha_1=e_1,\alpha_2=e_2,\alpha_3=0\)，
+此时两新向量始终无关而三向量相关，故条件不充分。
+因此 \(\boxed{\text{必要非充分}}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第十二章·基础填空(1)}{68}
+已知 \(\alpha_1=(1,2,3)^{\mathsf T},\alpha_2=(2,-1,1)^{\mathsf T},\alpha_3=(-2,k,4)^{\mathsf T}\) 线性相关，求 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+在以 \(\alpha_1,\alpha_2,\alpha_3\) 为列的矩阵中，将第三列加上第二列，得到第三列 \((0,k-1,5)^{\mathsf T}\)。沿第一行展开得
+\[
+\det(\alpha_1,\alpha_2,\alpha_3)
+=(-5-k+1)-2(10-3(k-1))=5(k-6).
+\]
+三向量线性相关当且仅当此行列式为零，故 \(\boxed{k=6}\)。
+\end{solution}
+
+\problem{第十二章·基础填空(2)}{68}
+已知基 \(\alpha_1=(1,1,0)^{\mathsf T},\alpha_2=(1,0,1)^{\mathsf T},\alpha_3=(0,1,1)^{\mathsf T}\)，求 \(\beta=(2,0,0)^{\mathsf T}\) 在此基下的坐标。
+\end{tcolorbox}
+\begin{solution}
+求解
+\(c_1\alpha_1+c_2\alpha_2+c_3\alpha_3=\beta\)，对应方程为
+\(c_1+c_2=2,\ c_1+c_3=0,\ c_2+c_3=0\)，得 \(c_1=c_2=1,c_3=-1\)。
+所以 \(\boxed{[\beta]_\alpha=(1,1,-1)^{\mathsf T}}\)。
+\end{solution}
+
+\problem{第十二章·基础填空(3)}{68}
+已知两组基
+\(\alpha_1=(1,2,3)^{\mathsf T},\alpha_2=(2,3,1)^{\mathsf T},\alpha_3=(3,1,2)^{\mathsf T}\)；
+\(\beta_1=(-1,-1,2)^{\mathsf T},\beta_2=(-1,2,-1)^{\mathsf T},\beta_3=(3,1,2)^{\mathsf T}\)。
+求满足 \((\beta_1,\beta_2,\beta_3)=(\alpha_1,\alpha_2,\alpha_3)P\) 的过渡矩阵 \(P\)。
+\end{tcolorbox}
+\begin{solution}
+逐列有
+\(\beta_1=\alpha_1-\alpha_2\)，
+\(\beta_2=\alpha_2-\alpha_3\)，
+\(\beta_3=\alpha_3\)。
+故
+\[
+\boxed{P=\begin{pmatrix}1&0&0\\-1&1&0\\0&-1&1\end{pmatrix}}.
+\]
+这里已明确过渡矩阵约定为 \((\beta)=(\alpha)P\)；反方向约定会得到 \(P^{-1}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(1)(I)}{69}
+设四维列向量
+\[
+\begin{aligned}
+\alpha_1&=(1,1,1,2)^{\mathsf T},&
+\alpha_2&=(3,a+4,2a+5,a+7)^{\mathsf T},\\
+\alpha_3&=(4,6,8,10)^{\mathsf T},&
+\alpha_4&=(2,3,2a+3,5)^{\mathsf T}.
+\end{aligned}
+\]
+求这四个向量的秩及其一个极大线性无关组。
+\end{tcolorbox}
+\begin{solution}
+记 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$。逐列有第四坐标等于第一、第二坐标之和，故 $r(A)\le3$。取第 $1,2,3$ 行及第 $1,3,4$ 列，得三阶子式
+\[
+\det A_{\{1,2,3\},\{1,3,4\}}=2(2a-1).
+\]
+当 $a\ne\frac12$ 时秩为 $3$，可取 $\{\alpha_1,\alpha_3,\alpha_4\}$。当 $a=\frac12$ 时，第三行等于第二行的两倍减第一行，而第 $1,2$ 行、第 $1,2$ 列的二阶子式为 $\frac32\ne0$，故秩为 $2$，可取 $\{\alpha_1,\alpha_2\}$。综上，
+\[
+\boxed{r(A)=\begin{cases}3,&a\ne\frac12,\\2,&a=\frac12.\end{cases}}
+\]
+\end{solution}
+
+\problem{第十二章·基础解答(1)(II)}{69}
+沿用上一问的 $\alpha_1,\ldots,\alpha_4$，令 $\alpha=(0,1,3,b)^{\mathsf T}$。若 $\alpha$ 不能由这四个向量线性表示，求参数 $a,b$ 的取值。
+\end{tcolorbox}
+\begin{solution}
+所有 $\alpha_i$ 都满足 $x_4=x_1+x_2$，故 $\alpha$ 可表示必有 $b=1$。若 $a\ne\frac12$，上一问已知四向量张成该三维超平面，因而 $b=1$ 亦充分。若 $a=\frac12$，所有 $\alpha_i$ 还满足 $x_3=2x_2-x_1$，但 $\alpha$ 的前三坐标为 $(0,1,3)$，不满足 $3=2\cdot1-0$，因此对任意 $b$ 都不可表示。故
+\[
+\boxed{\alpha\notin\operatorname{span}\{\alpha_1,\ldots,\alpha_4\}
+\iff a=\frac12\ \text{或}\ b\ne1.}
+\]
+\end{solution}
+
+\problem{第十二章·基础解答(2)}{69}
+设 \(\alpha_1=(0,4,2)^{\mathsf T},\alpha_2=(1,1,0)^{\mathsf T},\alpha_3=(-2,4,3)^{\mathsf T},\alpha_4=(-1,1,1)^{\mathsf T}\)。求该向量组的一个极大线性无关组，并将其余向量用它表示。
+\end{tcolorbox}
+\begin{solution}
+设目标向量为 \((x,y,z)^{\mathsf T}\)。若它等于 \(s\alpha_1+t\alpha_2\)，比较第一、三坐标即有 \(t=x,\ s=z/2\)，而第二坐标条件为 \(y=x+2z\)。
+两向量 \(\alpha_3,\alpha_4\) 都满足这个条件，代入相应坐标得
+\[
+\alpha_3=\tfrac32\alpha_1-2\alpha_2,\qquad
+\alpha_4=\tfrac12\alpha_1-\alpha_2.
+\]
+\(\alpha_1,\alpha_2\) 不成比例，且已张成全组，故 \(\boxed{\{\alpha_1,\alpha_2\}}\) 是极大线性无关组。
+\end{solution}
+
+\problem{第十二章·基础解答(3)}{69}
+设 \(\alpha_1=(1,0,2,3)^{\mathsf T},\alpha_2=(1,1,3,5)^{\mathsf T},\alpha_3=(1,-1,a,1)^{\mathsf T}\)，\(\beta=(1,b,4,7)^{\mathsf T}\)。
+判断 \(a,b\) 何时 \(\beta\) 不能由前三向量表示，何时能表示，并写出表示式。
+\end{tcolorbox}
+\begin{solution}
+每个 \(\alpha_i\) 都满足第四分量等于第一分量的3倍加第二分量的2倍，因此任意线性组合满足 \(v_4=3v_1+2v_2\)。
+\(\beta\) 满足这一必要条件当且仅当 \(7=3+2b\)，即 \(b=2\)。
+而当 \(b=2\)，直接验证
+\[
+\beta=-\alpha_1+2\alpha_2,
+\]
+与 \(a\) 无关。
+综上，\(a\) 任意时，\(\beta\) 可表示当且仅当 \(b=2\)，此时一个表示式如上。
+具体地，若 \(\beta=c_1\alpha_1+c_2\alpha_2+c_3\alpha_3\)，
+前两坐标给出 \(c_2=2+c_3\)、\(c_1=-1-2c_3\)，
+第三坐标再给出 \((a-1)c_3=0\)。
+所以 \(a\ne1\) 时该表示唯一，\(a=1\) 时 \(c_3\) 可任取。
+\end{solution}
+
+\problem{第十二章·基础解答(4)}{69}
+设 \(\alpha_1=(1,2,-3)^{\mathsf T},\alpha_2=(3,0,1)^{\mathsf T},\alpha_3=(9,6,-7)^{\mathsf T}\)；
+\(\beta_1=(0,1,-1)^{\mathsf T},\beta_2=(k,2,1)^{\mathsf T},\beta_3=(\mu,1,0)^{\mathsf T}\)。
+若两向量组有相同的秩，且 \(\beta_3\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 表示，求 \(k,\mu\)。
+\end{tcolorbox}
+\begin{solution}
+等式 \(\alpha_3=3\alpha_1+2\alpha_2\) 与前两列无关给第一组秩为2。向量 \(n=(-1,5,3)^{\mathsf T}\) 与这两列都正交且非零，因此第一组张成的平面恰是 \(n^{\mathsf T}x=0\)。对 \(\beta_3\) 应用该条件得 \(5-\mu=0\)，即 \(\mu=5\)。
+第二组要有秩2，必须有
+\(\det(\beta_1,\beta_2,\beta_3)=-k+3\mu=0\)，于是 \(k=15\)。
+在此值下 \(\beta_2\) 首坐标非零，\(\beta_1\) 首坐标为零且自身非零，故二者无关，第二组的秩确为2。因此 \(\boxed{(k,\mu)=(15,5)}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(5)}{69}
+设向量组(I)为 \((2,3,5)^{\mathsf T},(0,1,2)^{\mathsf T},(1,0,0)^{\mathsf T}\)；
+组(II)为 \((3,1,2)^{\mathsf T},(1,1,1)^{\mathsf T},(1,1,-1)^{\mathsf T},(2,1,0)^{\mathsf T}\)。证明两组等价。
+\end{tcolorbox}
+\begin{solution}
+将组(I)三向量排成矩阵，其行列式为 \(1\ne0\)，故它张成 \(\mathbb R^3\)。
+组(II)前三向量排成矩阵，其行列式为 \(-4\ne0\)，故组(II)也张成 \(\mathbb R^3\)。
+两组具有相同张成空间，所以 \(\boxed{\text{两组向量等价}}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(6)}{69}
+设 \(\alpha_1,\ldots,\alpha_k\) 线性无关且每个 \(\alpha_i\) 可由 \(\beta_1,\ldots,\beta_k\) 线性表示。证明两向量组等价。
+\end{tcolorbox}
+\begin{solution}
+记 \(U=\operatorname{span}\{\alpha_i\},V=\operatorname{span}\{\beta_i\}\)，已知 \(U\subseteq V\)。
+又 \(\dim U=k\)，而 \(V\) 由 \(k\) 个向量张成，故 \(\dim V\le k\)。
+所以 \(\dim V=k\) 且 \(U=V\)，即两组 \(\boxed{\text{等价}}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(7)}{69}
+设向量组(I)、(II)的秩相等，且组(I)可由组(II)线性表示。证明两组等价。
+\end{tcolorbox}
+\begin{solution}
+两组的张成子空间满足 \(U\subseteq V\)，而 \(\dim U=r(\mathrm I)=r(\mathrm{II})=\dim V\)。
+有限维子空间的包含与相同维数推出 \(U=V\)。因此 \(\boxed{\text{两向量组等价}}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(8)}{69}
+设向量组(I)为 \(\alpha_1,\alpha_2,\alpha_3\)，组(II)为 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\)，组(III)为 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5\)，且 \(r(\mathrm I)=r(\mathrm{II})=3,\ r(\mathrm{III})=4\)。证明 \(\alpha_1,\alpha_2,\alpha_3,\alpha_5-\alpha_4\) 秩为4。
+\end{tcolorbox}
+\begin{solution}
+由前两组秩相等可知 \(\alpha_4\in\operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}\)。
+而第三组秩为4说明 \(\alpha_5\) 不在此张成空间。
+若 \(\alpha_5-\alpha_4\) 在该空间内，则加上 \(\alpha_4\) 将推出 \(\alpha_5\) 在该空间内，矛盾。
+故四向量线性无关，\(\boxed{r=4}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(9)}{69}
+设 \(A\) 为三阶方阵，\(\alpha_1,\alpha_2\) 分别为特征值 \(-2,1\) 的特征向量，且 \(A\alpha_3=\alpha_2+\alpha_3\)。证明 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+属于不同特征值的非零特征向量 \(\alpha_1,\alpha_2\) 线性无关。
+反设 \(\alpha_3=c_1\alpha_1+c_2\alpha_2\)，则
+\(A\alpha_3=-2c_1\alpha_1+c_2\alpha_2\)，
+而题设给
+\(A\alpha_3=c_1\alpha_1+(c_2+1)\alpha_2\)。
+比较两无关向量系数得 \(-3c_1=0\) 和 \(0=1\)，矛盾。因此 \(\boxed{\alpha_1,\alpha_2,\alpha_3\text{ 线性无关}}\)。
+\end{solution}
+
+\problem{第十二章·基础解答(10)}{69}
+设 \(A\) 为 \(5\times4\) 实矩阵，\(r(A)=2\)，且
+\(\alpha_1=(1,1,2,3)^{\mathsf T},\alpha_2=(-1,1,4,-1)^{\mathsf T},\alpha_3=(5,-1,-8,9)^{\mathsf T}\) 均为 \(Ax=0\) 的解。
+求解空间的一组标准正交基。
+\end{tcolorbox}
+\begin{solution}
+由秩与零度定理，\(\ker A\) 是二维的。给定的 \(\alpha_1,\alpha_2\) 由前两个坐标可知不成比例，所以可取它们为基。
+\(\alpha_1^{\mathsf T}\alpha_2=5\)，\(\alpha_1^{\mathsf T}\alpha_1=15\)，故正交化后第二个向量是
+\[
+\alpha_2-\tfrac13\alpha_1=\tfrac23(-2,1,5,-3)^{\mathsf T}.
+\]
+右端整数向量的平方范数为 \(4+1+25+9=39\)，归一化即得
+\[
+\boxed{\left\{\frac{(1,1,2,3)^{\mathsf T}}{\sqrt{15}},
+\frac{(-2,1,5,-3)^{\mathsf T}}{\sqrt{39}}\right\}}.
+\]
+\end{solution}
+
+\problem{第十二章·综合选择(1)}{69}
+设 $A$ 为 $m\times n$ 矩阵，
+$\alpha_1,\alpha_2,\ldots,\alpha_t$ 是 $n$ 维列向量。
+记向量组
+\[
+(\mathrm I):\ \alpha_1,\alpha_2,\ldots,\alpha_t,
+\qquad
+(\mathrm{II}):\ A\alpha_1,A\alpha_2,\ldots,A\alpha_t.
+\]
+则正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 若（I）线性无关，则（II）线性无关。
+\item 若（II）线性相关，则（I）线性相关。
+\item 若（II）线性无关，则（I）线性无关。
+\item （I）与（II）具有相同的线性相关性。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若(I)相关，存在不全零系数 \(c_i\) 使 \(\sum c_i\alpha_i=0\)，左乘 \(A\) 得 \(\sum c_iA\alpha_i=0\)，故(II)相关。
+取逆否命题，若(II)无关则(I)无关，故选 \(\boxed{\mathrm C}\)。
+反例：\(A=O\) 且(I)为两个不相关标准基向量时，(II)相关而(I)无关，排除A、B、D。
+\end{solution}
+
+\problem{第十二章·综合选择(2)}{69}
+设三维向量 \(\alpha_1,\alpha_2,\alpha_3\) 线性相关，
+\(\alpha_2,\alpha_3,\alpha_4\) 线性无关。记
+\[
+(\beta_1,\beta_2,\beta_3)
+=(\alpha_1,\alpha_2,\alpha_3)A_{3\times3},\quad
+(\gamma_1,\gamma_2,\gamma_3)
+=(\alpha_2,\alpha_3,\alpha_4)B_{3\times3}.
+\]
+判断：
+A. 存在矩阵 \(A\)，使 \(\beta_1,\beta_2,\beta_3\) 线性无关；
+B. 不存在矩阵 \(A\)，使 \(\beta_1,\beta_2,\beta_3\) 线性相关；
+C. 存在矩阵 \(B\)，使 \(\gamma_1,\gamma_2,\gamma_3\) 线性无关；
+D. 不存在矩阵 \(B\)，使 \(\gamma_1,\gamma_2,\gamma_3\) 线性相关。
+\end{tcolorbox}
+\begin{solution}
+由于 \(\alpha_1,\alpha_2,\alpha_3\) 线性相关，
+其张成空间维数至多为2；任意矩阵 \(A\) 作用后，
+\(\beta_1,\beta_2,\beta_3\) 仍在原向量组的张成空间内，
+不可能线性无关，故A错。
+取 \(A=O\)，三向量全为零，便线性相关，故B错。
+而 \(\alpha_2,\alpha_3,\alpha_4\) 线性无关，
+取 \(B=E_3\) 即得 \(\gamma_i=\alpha_{i+1}\)，三者线性无关，
+故C正确；取 \(B=O\) 又可使三者线性相关，故D错。
+因此唯一正确项为 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第十二章·综合选择(3)}{69--70}
+设向量 \(\alpha_1,\alpha_2,\alpha_3\) 满足
+\[
+k_1\alpha_1+k_2\alpha_2+k_3\alpha_3=0,
+\qquad k_1,k_2,k_3\in\mathbb R,\quad k_1k_3\ne0.
+\]
+判断下列向量组等价关系：
+A. \(\alpha_1\) 与 \(\alpha_3\) 等价；
+B. \(\alpha_1,\alpha_2\) 与 \(\alpha_1,\alpha_3\) 等价；
+C. \(\alpha_1,\alpha_2\) 与 \(\alpha_2,\alpha_3\) 等价；
+D. \(\alpha_1,\alpha_3\) 与 \(\alpha_2,\alpha_3\) 等价。
+\end{tcolorbox}
+\begin{solution}
+由 \(k_1\ne0\)，
+\[
+\alpha_1=-\frac{k_2}{k_1}\alpha_2-\frac{k_3}{k_1}\alpha_3,
+\]
+故 \(\operatorname{span}\{\alpha_1,\alpha_2\}
+\subseteq\operatorname{span}\{\alpha_2,\alpha_3\}\)。
+又由 \(k_3\ne0\)，
+\[
+\alpha_3=-\frac{k_1}{k_3}\alpha_1-\frac{k_2}{k_3}\alpha_2,
+\]
+反向包含也成立。
+其余关系不必成立。取 \(\alpha_1=e_1\)、\(\alpha_3=e_1\)、
+\(\alpha_2=e_2\)、\((k_1,k_2,k_3)=(1,0,-1)\) 可排除 B、D；
+取 \(\alpha_1=e_1\)、\(\alpha_3=e_2\)、
+\(\alpha_2=-e_1-e_2\)、\(k_1=k_2=k_3=1\) 可排除 A。
+故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/线性代数/06-向量基础选择填空与解答.tex
+
+% >>> SOURCE chapters/线性代数/07-向量后续与拓展第63-64页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理70-71页（书页63-64）：第十二章向量续题与拓展。
+\section{第十二章：向量综合题续题及拓展}
+
+\problem{第十二章·综合选择(4)}{70}
+设 \(n\) 维向量组(I) \(\alpha_1,\ldots,\alpha_k\)（\(k<n\)）
+线性无关。向量组(II) \(\beta_1,\ldots,\beta_k\)
+也线性无关的充要条件是：
+A. \(\beta_1,\ldots,\beta_k\) 可由
+\(\alpha_1,\ldots,\alpha_k\) 线性表示；
+B. \(\alpha_1,\ldots,\alpha_k\) 可由
+\(\beta_1,\ldots,\beta_k\) 线性表示；
+C. 向量组(I)与向量组(II)等价；
+D. 矩阵 \((\alpha_1,\ldots,\alpha_k)\) 与
+\((\beta_1,\ldots,\beta_k)\) 等价。
+\end{tcolorbox}
+\begin{solution}
+两个矩阵同为 \(n\times k\) 型。矩阵等价当且仅当秩相等，而第一组的列秩为 \(k\)，所以矩阵等价恰意味着第二组列秩为 \(k\)。选 \(\boxed{\mathrm D}\)。
+A 不充分，例如可取所有 \(\beta_j=0\)。B、C 不必要，例如令 \(\alpha_j=e_j\)（\(1\le j\le k\)），取 \(\beta_j=e_j\)（\(j<k\)）且 \(\beta_k=e_{k+1}\)。两组都无关，但 \(\alpha_k\) 不在第二组的张成空间中。
+\end{solution}
+
+\problem{第十二章·综合选择(5)}{70}
+设四维向量 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，四个非零四维向量 \(\beta_i\ (i=1,2,3,4)\) 都与前三向量正交，求 \(r(\beta_1,\ldots,\beta_4)\)。
+
+A. 1；B. 2；C. 3；D. 4。
+\end{tcolorbox}
+\begin{solution}
+三个无关向量张成三维空间，其在 \(\mathbb R^4\) 中的正交补为一维。四个 \(\beta_i\) 非零且皆属于该空间，故 \(\boxed{r=1}\)，选 A。
+\end{solution}
+
+\problem{第十二章·综合选择(6)}{70}
+设 \(A,B\) 均为 \(m\times n\) 矩阵，问 \(Ax=0\) 与 \(Bx=0\) 同解的充要条件。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(A,B\) 的列向量组等价；
+\item \(A,B\) 的行向量组等价；
+\item \(A,B\) 是等价矩阵；
+\item \(A^{\mathsf T}x=0\) 与 \(B^{\mathsf T}x=0\) 同解。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+齐次解空间恰为行空间的正交补。在有限维实空间中再取一次正交补即还原行空间，
+故 \(\ker A=\ker B\) 当且仅当行空间相同，即行向量组等价。
+取 \(A=(1,0)\)、\(B=(0,1)\)，两者列空间、秩以及转置后的零空间均相同，
+而原零空间分别是两条不同的坐标轴，可排除 A、C、D。故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第十二章·综合填空(1)}{70}
+设 \(\alpha_1=(1,k+2,3)^{\mathsf T},\alpha_2=(2,-1,1)^{\mathsf T},\alpha_3=(k-1,1,-1)^{\mathsf T}\) 线性相关，但任意两个线性无关，求 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+以三向量为列取行列式，计算得
+\[
+\det(\alpha_1,\alpha_2,\alpha_3)=(k+1)(k+5).
+\]
+所以相关只可能在 \(k=-1,-5\) 时成立。\(k=-1\) 时有 \(\alpha_3=-\alpha_2\)，排除。
+\(k=-5\) 时，依次用 \((\alpha_1,\alpha_2)\)、\((\alpha_1,\alpha_3)\)、\((\alpha_2,\alpha_3)\) 作列，取前两个坐标构成的二阶子式分别为 \(5,-17,-4\)，均非零。因此三列两两线性无关，\(\boxed{k=-5}\)。
+\end{solution}
+
+\problem{第十二章·综合解答(1)(I)}{70}
+设 \(A=\begin{pmatrix}1&0&0&0\\1&2&0&0\\2&4&3&-3\end{pmatrix}=(\alpha_1,\ldots,\alpha_4)\)。求向量组的一个极大线性无关组。
+\end{tcolorbox}
+\begin{solution}
+前三列的三阶子式为 \(6\ne0\)，而 \(\alpha_4=-\alpha_3\)，所以 \(\boxed{\{\alpha_1,\alpha_2,\alpha_3\}}\) 为极大线性无关组，\(r(A)=3\)。
+\end{solution}
+
+\problem{第十二章·综合解答(1)(II)}{70}
+沿用上一题 \(A\)，令 \(B=\begin{pmatrix}1&0&0&0\\0&2&0&0\\0&0&3&0\end{pmatrix}\)。求可逆 \(P_{3\times3},Q_{4\times4}\) 使 \(PAQ=B\)。
+\end{tcolorbox}
+\begin{solution}
+取
+\[
+\boxed{P=\begin{pmatrix}1&0&0\\-1&1&0\\0&-2&1\end{pmatrix},\
+Q=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&1\\0&0&0&1\end{pmatrix}.}
+\]
+它们分别实施 \(R_2\gets R_2-R_1,R_3\gets R_3-2R_2^{\rm(old)}\) 与 \(C_4\gets C_4+C_3\)。两矩阵行列式均为1，且精确相乘 \(PAQ=B\)。
+\end{solution}
+
+\problem{第十二章·综合解答(2)}{70}
+设 \(\alpha_1=(1,0,1)^{\mathsf T},\alpha_2=(0,1,1)^{\mathsf T},\alpha_3=(1,3,5)^{\mathsf T}\)，\(\beta_1=(1,1,1)^{\mathsf T},\beta_2=(1,2,3)^{\mathsf T},\beta_3=(3,4,a)^{\mathsf T}\)。若 \(\alpha\) 组不能由 \(\beta\) 组表示，求 \(a\) 并用 \(\alpha\) 组表示 \(\beta\) 组。
+\end{tcolorbox}
+\begin{solution}
+以两组向量分别为列，记所得矩阵为 \(U,V\)。从 \(U\) 的第三列减第一列及第二列的三倍，得到 \((0,0,1)^{\mathsf T}\)，故 \(\det U=1\)。
+因此 \(V\) 能表示 \(U\) 的全部列当且仅当 \(V\) 张成 \(\mathbb R^3\)。从 \(V\) 的第三列减去第一列的两倍及第二列，得到 \((0,0,a-5)^{\mathsf T}\)，所以题意等价于 \(\det V=a-5=0\)。
+求 \(U\) 基中 \((x,y,z)^{\mathsf T}\) 的坐标时，由三个坐标方程可得 \(c_3=z-x-y,\ c_1=x-c_3,\ c_2=y-3c_3\)。
+代入 \(a=5\) 时的三列，得
+\[
+\beta_1=2\alpha_1+4\alpha_2-\alpha_3,\quad
+\beta_2=\alpha_1+2\alpha_2,\quad
+\beta_3=5\alpha_1+10\alpha_2-2\alpha_3.
+\]
+\end{solution}
+
+\problem{第十二章·综合解答(3)}{70}
+设三阶矩阵 \(A\) 的特征值 \(1,2,3\) 分别有特征向量 \(\alpha_1,\alpha_2,\alpha_3\)，令 \(\alpha=\alpha_1+\alpha_2+\alpha_3\)。证明 \(\alpha,A\alpha,A^2\alpha\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+不同特征值的特征向量线性无关。若 \(c_0\alpha+c_1A\alpha+c_2A^2\alpha=0\)，分别比较三特征向量系数，得二次多项式 \(c_0+c_1t+c_2t^2\) 在 \(t=1,2,3\) 均为0，故三个系数全为0。证毕。
+\end{solution}
+
+\problem{第十二章·综合解答(4)(I)}{70}
+设 \(\alpha_1=(1,0,1)^{\mathsf T},\alpha_2=(1,1,2)^{\mathsf T},\alpha_3=(1,2,a)^{\mathsf T}\)，\(\beta_1=(-1,2,1)^{\mathsf T},\beta_2=(1,0,b)^{\mathsf T}\)。何时 \(\beta_1,\beta_2\) 不能同时由 \(\alpha\) 组表示？
+\end{tcolorbox}
+\begin{solution}
+\(|\alpha_1,\alpha_2,\alpha_3|=a-3\)。若 \(a\ne3\)，能表示任何向量；若 \(a=3\)，\(\beta_1=-3\alpha_1+2\alpha_2\) 恒可表示，\(\beta_2\) 当且仅当 \(b=1\) 可表示。故 \(\boxed{a=3,b\ne1}\)。
+\end{solution}
+
+\problem{第十二章·综合解答(4)(II)}{70}
+沿用上一小题，何时 \(\beta_1,\beta_2\) 可同时表示，并写出表示式？
+\end{tcolorbox}
+\begin{solution}
+可同时表示的条件为 \(a\ne3\) 或 \(a=3,\ b=1\)。对 \(\beta_1\)，始终可取 \(\beta_1=-3\alpha_1+2\alpha_2\)。
+若 \(\beta_2=x_1\alpha_1+x_2\alpha_2+x_3\alpha_3\)，第一、二坐标给 \(x_2=-2x_3,\ x_1=1+x_3\)，第三坐标则给 \(1+(a-3)x_3=b\)。
+若 \(a\ne3\)，解得
+\[
+\boxed{\beta_2=\frac{a+b-4}{a-3}\alpha_1+
+\frac{2(1-b)}{a-3}\alpha_2+\frac{b-1}{a-3}\alpha_3}.
+\]
+若 \(a=3,b=1\)，可令 \(x_3=0\)，即取 \(\beta_2=\alpha_1\)。
+\end{solution}
+
+\problem{第十二章·综合解答(5)}{70}
+设 \(\alpha_1,\ldots,\alpha_k\ (k<n)\) 线性无关，且 \(\alpha_{k+1}=\sum_{j=1}^{k}\lambda_j\alpha_j\)，各 \(\lambda_j\ne0\)。证明这 \(k+1\) 个向量中任意 \(k\) 个线性无关。
+\end{tcolorbox}
+\begin{solution}
+去掉最后一个时结论已知。去掉第 \(j\le k\) 个时，由 \(\lambda_j\ne0\) 可以用余下 \(k\) 个向量表示 \(\alpha_j\)，因此余下向量张成原先 \(k\) 维空间；其本身恰好 \(k\) 个，故亦线性无关。
+\end{solution}
+
+\problem{第十二章·综合解答(6)}{70}
+设 \(A=(\alpha_1,\ldots,\alpha_m)\) 为 \(n\times m\) 实矩阵，\(m\le n\)。证明这些列向量线性无关当且仅当 \(|A^{\mathsf T}A|\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+在实数域中，若 \(A^{\mathsf T}Ax=0\)，则
+\(0=x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2\)，所以 \(Ax=0\)。反向由 \(Ax=0\) 左乘 \(A^{\mathsf T}\) 立即得到。因此两者零空间相同。
+列向量线性无关当且仅当 \(\ker A=\{0\}\)，也即方阵 \(A^{\mathsf T}A\) 可逆，当且仅当 \(\boxed{|A^{\mathsf T}A|\ne0}\)。
+\end{solution}
+
+\problem{第十二章·综合解答(7)(I)}{70}
+两组基 \(\alpha_i\)、\(\beta_i\) 的坐标满足 \(x_1=y_1,\ x_2=-y_1+y_2,\ x_3=-y_2+y_3\)，采用 \((\beta)=(\alpha)P\) 约定求过渡矩阵。
+\end{tcolorbox}
+\begin{solution}
+因 \((\alpha)x=(\beta)y\) 且
+\(x=\begin{pmatrix}1&0&0\\-1&1&0\\0&-1&1\end{pmatrix}y\)，
+故 \(\boxed{P=\begin{pmatrix}1&0&0\\-1&1&0\\0&-1&1\end{pmatrix}}\)。
+\end{solution}
+
+\problem{第十二章·综合解答(7)(II)}{70}
+上题中 \(\alpha_1=(1,2,3)^{\mathsf T},\alpha_2=(2,3,1)^{\mathsf T},\alpha_3=(3,1,2)^{\mathsf T}\)，求 \(\beta_1,\beta_2,\beta_3\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(P\) 的三列分别得到
+\[
+\begin{aligned}
+\beta_1&=\alpha_1-\alpha_2=(-1,-1,2)^{\mathsf T},\
+\beta_2&=\alpha_2-\alpha_3=(-1,2,-1)^{\mathsf T},\
+\beta_3&=\alpha_3=(3,1,2)^{\mathsf T}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{第十二章·拓展选择（原印无编号）}{71}
+设三个平面的方程分别为
+\(a_i x+b_i y+c_i z+d_i=0\ (i=1,2,3)\)。
+令
+\(\alpha_1=(a_1,a_2,a_3)^{\mathsf T}\)，
+\(\alpha_2=(b_1,b_2,b_3)^{\mathsf T}\)，
+\(\alpha_3=(c_1,c_2,c_3)^{\mathsf T}\)，
+\(\alpha_4=(d_1,d_2,d_3)^{\mathsf T}\)。
+判断三个平面两两相交成三条平行直线的充要条件。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(r(\alpha_1,\alpha_2,\alpha_3)=1,\quad r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=2\)；
+\item \(r(\alpha_1,\alpha_2,\alpha_3)=2,\quad r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=3\)；
+\item \(\alpha_1,\alpha_2,\alpha_3\) 中任意两个均线性无关，且 \(\alpha_4\) 可由三者线性表示；
+\item \(\alpha_1,\alpha_2,\alpha_3\) 中任意两个均线性无关，且 \(\alpha_4\) 不能由三者线性表示。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 \(M=(\alpha_1,\alpha_2,\alpha_3)\)，三行 \(n_i^{\mathsf T}\) 是三个平面的法向量。严格的充要条件是
+\[
+\operatorname{rank} M=2,\quad
+\operatorname{rank}(M,\alpha_4)=3,\quad
+n_i,n_j\text{ 对每个 }i\ne j\text{ 线性无关}.
+\]
+必要性：每对平面有交线，故对应法向量无关；三条交线的公共方向使 \(M\) 的零空间非零；三条交线互异使三平面无公共点，故增广秩大于系数秩。
+充分性：任取两行构成的线性映射，秩为2，所以任给对应右端都能得到一条交线。两行的公共零空间为一维且包含 \(\ker M\)，故恰为 \(\ker M\)。三条交线方向因此相同；若其中两条重合，联立三个方程就有解，与增广秩为3矛盾。
+若另有任意两平面相交的前提，选项 B 即给出其余两条条件。按原题，取 \(x+z=0,\ x+z=1,\ y+z=0\)，系数矩阵列为 \((1,1,0)^{\mathsf T}\)、\((0,0,1)^{\mathsf T}\) 及其和，增广列为 \((0,-1,0)^{\mathsf T}\)。所以 B 与 D 都成立，但前两个平面无交线。A 的系数秩仅为1，C 使三个方程有共同解。故原印四项均无法单独给出充要条件。
+\end{solution}
+\problem{第十二章·拓展解答（原印无编号）(I)}{71}
+设 \(\alpha_1,\ldots,\alpha_n\) 为 \(\mathbb R^n\) 的基，\(\beta_j=\alpha_1+\cdots+\alpha_j\)。证明 \(\beta\) 组亦为基，并按 \((\beta)=(\alpha)P\) 写出 \(P\)。
+\end{tcolorbox}
+\begin{solution}
+\(\boxed{p_{ij}=1\ (i\le j),\quad p_{ij}=0\ (i>j)}\)。这是全部主对角元为1的上三角矩阵，\(|P|=1\ne0\)，所以 \(\beta\) 组为基。
+\end{solution}
+
+\problem{第十二章·拓展解答（原印无编号）(II)}{71}
+沿用 \(\beta_j=\sum_{i=1}^j\alpha_i\)，向量 \(\alpha\) 在 \(\alpha_1,\ldots,\alpha_n\) 这组基下的坐标为 \((n,n-1,\ldots,1)^{\mathsf T}\)。求其在 \(\beta\) 基下坐标。
+\end{tcolorbox}
+\begin{solution}
+设所求坐标为 \(y_1,\ldots,y_n\)。由 \(\beta_j=\sum_{i=1}^j\alpha_i\)，在 \(\sum_j y_j\beta_j\) 中，\(\alpha_i\) 的系数是 \(y_i+\cdots+y_n\)。
+与给定坐标比较，\(y_i+\cdots+y_n=n+1-i\)。末式给 \(y_n=1\)，对 \(i<n\) 将相邻两式相减得 \(y_i=1\)。故 \(\boxed{[\alpha]_\beta=(1,\ldots,1)^{\mathsf T}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/07-向量后续与拓展第63-64页.tex

@@ -1,0 +1,628 @@
+\appendix
+\part{历年真题证明题附录}
+\chapter{考研数学证明题}
+% BEGIN EXAM SOURCE: kaoyan/2025-math1-q19.tex
+% 来源：2025全国硕士研究生招生考试，数学一，第19题；重述题意，自行给出完整证明。
+\subsection*{2025年考研数学一·第19题\quad 导数的严格递增性}
+\noindent\textbf{来源：}2025年全国硕士研究生招生考试数学（一）第19题。
+\href{https://edu.xaiu.edu.cn/__local/F/34/3C/E53427A7070AE155EC2FF88073B_9EAE259B_511D6.pdf}{原卷PDF（第4页）}。
+\par\noindent\textbf{题目：}
+设 $f$ 在开区间 $(a,b)$ 内可导。证明以下二者等价：
+\begin{enumerate}[label=(\arabic*)]
+\item 导函数 $f'$ 在 $(a,b)$ 上严格递增；
+\item 任意 $a<x_1<x_2<x_3<b$ 均满足
+\[
+\frac{f(x_2)-f(x_1)}{x_2-x_1}
+<
+\frac{f(x_3)-f(x_2)}{x_3-x_2}.
+\]
+\end{enumerate}
+\noindent\textbf{证明：}
+若 $f'$ 严格递增，由拉格朗日中值定理，
+存在 $\xi_1\in(x_1,x_2)$ 与 $\xi_2\in(x_2,x_3)$，使两侧割线斜率
+分别为 $f'(\xi_1)$、$f'(\xi_2)$。因 $\xi_1<\xi_2$，
+所要求的严格不等式成立。
+
+反之，设对所有三点严格割线不等式成立。任取 $a<x<y<b$。
+对 $a<t<x$ 应用题设于 $t,x,y$，得
+\[
+\frac{f(x)-f(t)}{x-t}
+<
+\frac{f(y)-f(x)}{y-x}.
+\]
+令 $t\uparrow x$，由 $f$ 在 $x$ 处可导，得到
+\[
+f'(x)\le \frac{f(y)-f(x)}{y-x}.
+\]
+同理，对 $x,y,z$（$y<z<b$）应用题设并令 $z\downarrow y$，得
+\[
+\frac{f(y)-f(x)}{y-x}\le f'(y).
+\]
+故 $f'(x)\le f'(y)$，即 $f'$ 非递减。
+
+若存在 $x<y$ 使 $f'(x)=f'(y)$，由非递减性，
+$f'$ 在 $[x,y]$ 上恒为同一常数 $c$。
+由中值定理，$f$ 在该区间为仿射函数，
+于是任选 $x<u<v<w<y$，相邻割线斜率均为 $c$，
+与假设的严格不等式矛盾。
+故 $f'(x)<f'(y)$，证明完毕。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对数学命题，题面作语言整理；证明为本汇编独立撰写。}
+% END EXAM SOURCE: kaoyan/2025-math1-q19.tex
+% BEGIN EXAM SOURCE: kaoyan/2026-math1-q20.tex
+% 2026考研数学一第20题；真题命题依公开试卷核对，本汇编独立撰写解析。
+\subsection*{2026年考研数学一·第20题\quad 单调函数积分与二次罗尔定理}
+\noindent\textbf{来源：}2026年全国硕士研究生招生考试数学（一），第20题（12分）。
+\href{https://cdn.liiistem.cn/library/2026-test-math1.pdf}{公开试卷及参考解答（第9页）}。
+\par\noindent\textbf{题目：}
+设 $f$ 在 $[-1,1]$ 上可导且严格递增，并有
+$\int_{-1}^1 f(x)\,\mathrm dx=0$。
+记 $a=\int_0^1 f(x)\,\mathrm dx$。
+证明 $a>0$；再证明函数
+\[
+F(x)=a(1-x^2)+\int_1^x f(t)\,\mathrm dt
+\]
+在 $(-1,1)$ 内至少有一个二阶导数为零的点。
+\par\noindent\textbf{证明：}
+严格递增性保证对 $-1\le x<0$ 有 $f(x)<f(0)$，
+对 $0<x\le1$ 有 $f(x)>f(0)$，积分得
+\[
+\int_{-1}^0 f(x)\,\mathrm dx<f(0)<
+\int_0^1 f(x)\,\mathrm dx.
+\]
+由整段积分为零，前一个积分等于 $-a$，后一个等于 $a$，
+所以 $-a<f(0)<a$，特别有 $a>0$。
+
+因 $f$ 可导而连续，$F$ 在 $[-1,1]$ 连续且在
+$(-1,1)$ 二次可导；由定积分基本定理，
+$F'(x)=f(x)-2ax$。又
+\[
+F(-1)=\int_1^{-1}f(t)\,\mathrm dt=0,\quad
+F(0)=a-\int_0^1f(t)\,\mathrm dt=0,\quad
+F(1)=0.
+\]
+分别在 $[-1,0]$、$[0,1]$ 上对 $F$ 用罗尔定理，
+存在 $\xi_1\in(-1,0)$、$\xi_2\in(0,1)$ 使
+$F'(\xi_1)=F'(\xi_2)=0$。
+再在 $[\xi_1,\xi_2]$ 上对 $F'$ 用罗尔定理，
+得到 $\xi\in(\xi_1,\xi_2)\subset(-1,1)$ 且
+$F''(\xi)=0$，结论成立。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 原卷中两个小问均以证明为目标；题面作语言整理，证明为本汇编独立撰写。}
+% END EXAM SOURCE: kaoyan/2026-math1-q20.tex
+\chapter{全国大学生数学竞赛证明题}
+% BEGIN EXAM SOURCE: cmc/2024-16-prelim-math-a-q05.tex
+\subsection*{第十六届全国大学生数学竞赛初赛·数学A类·第五题}
+\noindent\textbf{来源：}2024年，第十六届全国大学生数学竞赛初赛数学A类，第五题（15分）。
+\href{https://nhatchim37-sudo.github.io/cmc-preliminary-papers/}{公开整理版试题与参考答案索引（第十六届数学A类第9--10页）}。
+\par\noindent\textbf{题目：}
+记 $\lfloor t\rfloor$ 为实数 $t$ 的整数部分。
+严格判定下列两个级数的收敛性及绝对收敛性：
+\[
+\sum_{n=2}^{\infty}
+\frac{(-1)^n}{n+(-1)^{\lfloor\sqrt n\rfloor}},
+\qquad
+\sum_{n=2}^{\infty}
+\frac{(-1)^n}{\sqrt n+(-1)^{\lfloor\sqrt n\rfloor}}.
+\]
+\par\noindent\textbf{证明：}
+令 $\varepsilon_n=(-1)^{\lfloor\sqrt n\rfloor}\in\{-1,1\}$。
+第一项级数与交错调和级数的对应项之差满足
+\[
+\left|
+\frac{(-1)^n}{n+\varepsilon_n}
+-\frac{(-1)^n}{n}
+\right|
+=\frac1{n|n+\varepsilon_n|}
+\le\frac1{n(n-1)}.
+\]
+右侧可求和，且
+$\sum_{n=2}^{\infty}(-1)^n/n$
+由 Leibniz 判别法收敛，
+所以第一个级数收敛。
+另一方面，对 $n\ge2$ 有
+\[
+\frac1{|n+\varepsilon_n|}
+\ge\frac1{n+1},
+\]
+故其绝对值级数发散。
+因此第一个级数条件收敛。
+
+对于第二个级数，先把第 $2k$ 与第 $2k+1$
+项配对，记
+\[
+u_k=\frac1{\sqrt{2k}+\varepsilon_{2k}}
+-\frac1{\sqrt{2k+1}+\varepsilon_{2k+1}}.
+\]
+由于 $2k\ge2$，
+上述分母均为正，且大于
+$\sqrt{2k}-1$。
+通分后，
+\[
+|u_k|=
+\frac{\left|\sqrt{2k+1}-\sqrt{2k}
++\varepsilon_{2k+1}-\varepsilon_{2k}\right|}
+{(\sqrt{2k}+\varepsilon_{2k})
+(\sqrt{2k+1}+\varepsilon_{2k+1})}.
+\]
+当
+$\lfloor\sqrt{2k+1}\rfloor
+=\lfloor\sqrt{2k}\rfloor$ 时，
+$\varepsilon_{2k+1}=\varepsilon_{2k}$，
+且
+$\sqrt{2k+1}-\sqrt{2k}
+=1/(\sqrt{2k+1}+\sqrt{2k})$，
+故对充分大的 $k$ 有
+$|u_k|\le Ck^{-3/2}$。
+
+当两个整数部分不相等时，必有
+$2k+1=m^2$，其中 $m$ 为奇整数且 $m\ge3$。
+此时
+$|\varepsilon_{2k+1}-\varepsilon_{2k}|=2$，
+上述公式给出
+$|u_k|\le C/k\le C'/m^2$。
+因而在全部 $k$ 上，
+\[
+\sum_{k=1}^\infty|u_k|
+\le C\sum_{k=1}^\infty k^{-3/2}
++C'\sum_{\substack{m\ge3\\m\ \mathrm{odd}}}m^{-2}
+<\infty.
+\]
+所以相邻两项之和组成的级数绝对收敛。
+又原级数的通项趋于零，故原级数的偶数、
+奇数部分和均趋于同一极限，
+第二个级数收敛。
+但是
+\[
+\frac1{\sqrt n+\varepsilon_n}
+\ge\frac1{\sqrt n+1},
+\]
+而右侧级数发散，故第二个级数也不绝对收敛。
+综上，两个级数\textbf{均条件收敛}。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 已按公开第十六届初赛数学A类试卷逐题核对收敛性命题；配对估计证明由本汇编独立整理。}
+% END EXAM SOURCE: cmc/2024-16-prelim-math-a-q05.tex
+% BEGIN EXAM SOURCE: cmc/2025-17-prelim-math-a-q02.tex
+% 2025第十七届全国大学生数学竞赛初赛数学A类第二题；含计算先导与证明。
+\subsection*{第十七届全国大学生数学竞赛·初赛数学A类·第二题}
+\noindent\textbf{来源：}2025年11月，第十七届全国大学生数学竞赛初赛数学A类，第二题（15分）。
+\href{https://kmath.cn/math/papername.aspx?paperid=2107}{公开试题目录}。
+\par\noindent\textbf{题目（含证明所需前置结论）：}
+设 $S$ 为含 $N\ge1$ 个整数的集合，满足
+$a+b=c+d$（其中 $a,b,c,d\in S$）时，
+无序二元多重集合 $\{a,b\}$ 与 $\{c,d\}$ 必相同。
+令
+\[
+f(x)=\sum_{n\in S}e^{2\pi i n x}.
+\]
+先确定 $\int_0^1|f|^2$ 与 $\int_0^1|f|^4$，
+再证明 $\int_0^1|f(x)|\,\mathrm dx\ge1/(2\sqrt N)$。
+\par\noindent\textbf{证明：}
+利用整数指数函数在 $[0,1]$ 上的正交性，
+\[
+\int_0^1e^{2\pi ikx}\,\mathrm dx=
+\begin{cases}1,&k=0,\\0,&k\in\mathbb Z\setminus\{0\}.\end{cases}
+\]
+逐项展开平方模，得到
+\[
+\int_0^1|f(x)|^2\,\mathrm dx
+=\sum_{a,b\in S}\mathbf1_{\{a=b\}}=N.
+\]
+同理，四次方积分等于满足 $a+b=c+d$ 的
+有序四元组 $(a,b,c,d)\in S^4$ 的个数。
+若 $a=b$，仅有 $(c,d)=(a,a)$，共 $N$ 种；
+若 $a\ne b$，$(c,d)$ 恰为 $(a,b)$ 或 $(b,a)$，
+共 $2N(N-1)$ 种。因此
+\[
+\int_0^1|f(x)|^4\,\mathrm dx=2N^2-N.
+\]
+由 Hölder 不等式，
+\[
+N=\int_0^1|f|^{2/3}|f|^{4/3}\,\mathrm dx
+\le
+\left(\int_0^1|f|\,\mathrm dx\right)^{2/3}
+\left(\int_0^1|f|^4\,\mathrm dx\right)^{1/3}.
+\]
+于是
+\[
+\int_0^1|f|\,\mathrm dx\ge
+\frac{N^{3/2}}{\sqrt{2N^2-N}}
+\ge\sqrt{\frac N2}
+\ge \frac{1}{2\sqrt N},
+\]
+其中最后一步由 $N\ge1$ 保证，故题设下界成立。
+这实际上得到了更强的定量估计。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对命题，题面作语言整理；证明为本汇编独立撰写。}
+% END EXAM SOURCE: cmc/2025-17-prelim-math-a-q02.tex
+% BEGIN EXAM SOURCE: cmc/2025-17-prelim-math-a-q05.tex
+% 来源：第十七届全国大学生数学竞赛初赛，数学A类，2025年11月，第五题。
+\subsection*{第十七届全国大学生数学竞赛·初赛数学A类·第五题}
+\noindent\textbf{来源：}2025年11月，第十七届全国大学生数学竞赛初赛数学A类，第五题（15分）。
+\href{https://kmath.cn/math/papername.aspx?paperid=2107}{公开试题目录}。
+\par\noindent\textbf{题目：}
+给定 $f\in C[0,1]\cap C^2(0,1)$，并且
+$\sup_{0<x<1}f''(x)=2$。
+证明：恰有一个首项系数为 $1$ 的二次多项式
+$P(x)=x^2+bx+c$ 在 $0,1$ 两端与 $f$ 取值相同；
+且要么 $f$ 在开区间 $(0,1)$ 始终严格大于 $P$，
+要么 $f$ 在整个闭区间与 $P$ 恒等。
+\par\noindent\textbf{证明：}
+由两端的插值条件 $P(0)=f(0)$、$P(1)=f(1)$，
+必有
+\[
+c=f(0),\qquad b=f(1)-f(0)-1.
+\]
+所以这样的二次多项式存在且唯一。
+
+记 $h=f-P$。由 $\sup f''=2$，对每个 $x\in(0,1)$ 都有
+\[
+h''(x)=f''(x)-2\le0.
+\]
+因而 $h$ 在 $[0,1]$ 上为凹函数（端点用连续性延拓），且
+$h(0)=h(1)=0$。据凹性，$h(x)\ge0$ 对所有 $x\in[0,1]$ 成立。
+
+若 $h$ 恒为零，则 $f=P$。否则存在 $\xi\in(0,1)$
+使 $h(\xi)>0$。当 $0<x<\xi$ 时，凹性给出
+\[
+h(x)\ge\frac{x}{\xi}h(\xi)+
+\left(1-\frac{x}{\xi}\right)h(0)>0.
+\]
+当 $\xi<x<1$ 时，令
+$\lambda=(1-x)/(1-\xi)\in(0,1)$，则
+$x=\lambda\xi+(1-\lambda)$，故
+\[
+h(x)\ge\lambda h(\xi)+(1-\lambda)h(1)>0.
+\]
+点 $x=\xi$ 也严格为正，于是 $f(x)>P(x)$
+对每个 $x\in(0,1)$ 成立。
+这两种情形穷尽所有可能，结论成立。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对命题，题面作语言整理；证明为本汇编独立撰写。}
+% END EXAM SOURCE: cmc/2025-17-prelim-math-a-q05.tex
+% BEGIN EXAM SOURCE: cmc/2025-17-prelim-math-a-q06.tex
+% 2025第十七届全国大学生数学竞赛初赛数学A类第六题；密度与Riemann可积函数。
+\subsection*{第十七届全国大学生数学竞赛·初赛数学A类·第六题}
+\noindent\textbf{来源：}2025年11月，第十七届全国大学生数学竞赛初赛数学A类，第六题（20分）。
+\href{https://kmath.cn/math/papername.aspx?paperid=2107}{公开试题目录}。
+\par\noindent\textbf{题目：}
+设 $A\subset\mathbb N$ 的自然密度存在，记为
+\[
+p=\lim_{n\to\infty}\frac1n\#\{k\in A:1\le k\le n\}.
+\]
+对 $0\le a<b\le1$，令
+$S_n(a,b)=\#\{k\in A:an\le k\le bn\}$。
+证明 $S_n(a,b)/n\to p(b-a)$；
+并对每个在 $[0,1]$ 上 Riemann 可积的函数 $f$ 证明
+\[
+\lim_{n\to\infty}\frac1n
+\sum_{\substack{1\le k\le n\\k\in A}}f(k/n)
+=p\int_0^1 f(x)\,\mathrm dx.
+\]
+\par\noindent\textbf{证明：}
+记 $T(n)=\#(A\cap[1,n])$，其中 $n$ 为非负整数。
+由题设，$T(n)/n\to p$。
+当 $0<a<b\le1$ 时，忽略至多两个端点造成的有界计数误差，
+\[
+S_n(a,b)=T(\lfloor bn\rfloor)-T(\lfloor an\rfloor)+O(1).
+\]
+又 $T(\lfloor tn\rfloor)/n\to tp$ 对每个
+$t\in(0,1]$ 成立，因此
+$S_n(a,b)/n\to(b-a)p$。
+当 $a=0$ 时直接使用 $T(\lfloor bn\rfloor)$
+得到同一结论。
+
+对于任意分段常值函数 $\phi$，
+根据上一步对每个分段计数，且有限个分点贡献
+$O(1)/n$，有
+\[
+\frac1n\sum_{\substack{k\le n\\k\in A}}\phi(k/n)
+\longrightarrow p\int_0^1\phi(x)\,\mathrm dx. \tag{1}
+\]
+设 $f$ 在 $[0,1]$ 上 Riemann 可积，取任意划分
+$\mathcal P:0=x_0<\cdots<x_m=1$。
+在各个开区间 $(x_{j-1},x_j)$ 上分别取
+$f$ 的上确界和下确界，构成分段常值的上、下控制函数
+$U_{\mathcal P},L_{\mathcal P}$；
+在有限个分点处将上下控制函数分别取成
+$f$ 在全区间上的上界和下界。
+于是逐点有
+$L_{\mathcal P}\le f\le U_{\mathcal P}$。
+由式 (1)及上述逐点夹逼，
+\[
+pL(f;\mathcal P)\le
+\liminf_{n\to\infty}\frac1n
+\sum_{\substack{k\le n\\k\in A}}f(k/n)
+\le
+\limsup_{n\to\infty}\frac1n
+\sum_{\substack{k\le n\\k\in A}}f(k/n)
+\le pU(f;\mathcal P),
+\]
+其中 $L(f;\mathcal P),U(f;\mathcal P)$
+是 Darboux 下和与上和。
+由 $f$ 的 Riemann 可积性，对任意 $\varepsilon>0$
+可选择划分使上、下和之差小于 $\varepsilon$；
+又 $0\le p\le1$，因此上下极限只能同时等于
+$p\int_0^1 f$，结论成立。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对命题，题面作语言整理；证明为本汇编独立撰写。}
+% END EXAM SOURCE: cmc/2025-17-prelim-math-a-q06.tex
+
+% 第十八届（2026）用户文件库整理版；逐题核对官方扫描原卷前保留来源警示。
+\section*{第十八届初赛证明题}
+{\footnotesize 来源为试题整理版；官方原卷核验状态以仓库索引为准。\par}
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-math-a-q02.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·数学A类·第二题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，数学A类第二题（15分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第3页。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $f\in C^{1}[a,b]$。证明存在 $\xi\in[a,b]$，使对每个 $x\in[a,b]$，均有
+\[
+|f(x)-f(\xi)|\le\frac12\int_a^b|f'(t)|\,\mathrm dt.
+\]
+\par\noindent\textbf{证明：}
+若 $a=b$，取 $\xi=a$ 即可。以下设 $a<b$。
+令
+\[
+V(x)=\int_a^x|f'(t)|\,\mathrm dt,\qquad a\le x\le b.
+\]
+由于 $f'$ 连续，$V$ 连续且非递减，满足
+$V(a)=0$，$V(b)=\int_a^b|f'|$。
+由介值定理，存在 $\xi\in[a,b]$，使
+$V(\xi)=V(b)/2$。
+对于任意 $x\in[a,b]$，微积分基本定理与三角不等式给出
+\[
+|f(x)-f(\xi)|\le
+\int_{\min\{x,\xi\}}^{\max\{x,\xi\}}|f'(t)|\,\mathrm dt
+=|V(x)-V(\xi)|.
+\]
+又 $0\le V(x)\le V(b)$，所以
+$|V(x)-V(b)/2|\le V(b)/2$。
+所选的同一个 $\xi$ 对所有 $x$ 均成立，命题得证。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：已按用户提供的2026年整理版核对题面并独立整理证明；尚未与官方扫描原卷逐题比对。}
+% END EXAM SOURCE: cmc/2026-18-prelim-math-a-q02.tex
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-math-a-q06.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·数学A类·第六题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，数学A类第六题（20分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第4页。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $f:[0,+\infty)\to(0,+\infty)$ 二阶可导，并满足
+\[
+f''+2f'+8f=f^{-2}.
+\]
+令 $G(t)=4t^2+t^{-1}-3$（$t>0$）。
+证明
+\[
+\lim_{x\to+\infty}\left[\tfrac12(f'(x))^2+G(f(x))\right]
+\quad\text{存在},\qquad
+\int_0^\infty(f'(x))^2\,\mathrm dx<+\infty,
+\]
+且 $f,f',f''$ 在 $[0,+\infty)$ 上均有界，
+$f'(x)\to0$，$G(f(x))$ 收敛，最终 $f(x)\to\tfrac12$。
+\par\noindent\textbf{证明：}
+记
+\[
+E(x)=\frac12(f'(x))^2+G(f(x)).
+\]
+因 $G'(t)=8t-t^{-2}$，原方程化为
+$f''+2f'+G'(f)=0$。故
+\[
+E'(x)=f'(x)\bigl(f''(x)+G'(f(x))\bigr)
+=-2(f'(x))^2\le0. \tag{1}
+\]
+另一方面，
+$G''(t)=8+2t^{-3}>0$，
+$G'(\tfrac12)=0$，
+$G(\tfrac12)=0$；
+因此 $G(t)\ge0$（$t>0$）。
+于是 $E(x)\ge0$ 且单调非增，存在有限极限
+$E_\infty\ge0$。
+将式 (1) 在 $[0,X]$ 上积分得到
+\[
+2\int_0^X(f'(x))^2\,\mathrm dx=E(0)-E(X)
+\le E(0).
+\]
+令 $X\to+\infty$ 即得平方可积。
+
+由于 $0\le G(f(x))\le E(0)$，
+并且
+$\lim_{t\downarrow0}G(t)
+=\lim_{t\to\infty}G(t)=+\infty$，
+存在常数 $0<m\le M<\infty$，使
+$m\le f(x)\le M$ 对每个 $x\ge0$ 成立。
+同时
+$|f'(x)|\le\sqrt{2E(0)}$。
+由原方程
+\[
+f''(x)=f(x)^{-2}-2f'(x)-8f(x)
+\]
+可知 $f''$ 也有界。
+
+设 $|f''|\le K$。若 $f'(x)$ 不趋于零，
+则存在 $\varepsilon>0$ 与 $x_j\to\infty$，
+满足 $|f'(x_j)|\ge\varepsilon$。
+取 $\delta=\varepsilon/(2(K+1))>0$。
+由中值定理，当 $|x-x_j|\le\delta$ 时，
+$|f'(x)|\ge\varepsilon/2$。
+再从充分大的 $x_j$ 中抽出两两相隔超过 $2\delta$
+的子列，则相应区间互不相交，每一区间上
+$\int(f')^2\ge2\delta(\varepsilon/2)^2>0$，
+与全半轴平方可积矛盾。
+故 $f'(x)\to0$。由 $G(f)=E-\tfrac12(f')^2$
+立即得 $G(f(x))\to E_\infty$。
+
+最后令 $H(t)=t^{-2}-8t$。原方程给出
+$f''+2f'=H(f)$，因此
+\[
+\int_x^{x+1}H(f(t))\,\mathrm dt
+=f'(x+1)-f'(x)+2(f(x+1)-f(x))\to0,
+\]
+因为 $f'(x)\to0$，且
+$|f(x+1)-f(x)|\le
+\sup_{t\in[x,x+1]}|f'(t)|\to0$。
+在紧区间 $[m,M]$ 上 $H$ 为 Lipschitz 函数，
+故
+\[
+\left|H(f(x))-\int_x^{x+1}H(f(t))\,\mathrm dt\right|
+\le C\sup_{t\in[x,x+1]}|f'(t)|\to0.
+\]
+从而 $H(f(x))\to0$。
+因 $H(\tfrac12)=0$ 且
+$H'(t)=-2t^{-3}-8\le-8$，
+中值定理给出
+$8|f(x)-\tfrac12|\le|H(f(x))|$。
+因此
+\[
+\boxed{\lim_{x\to+\infty}f(x)=\tfrac12}.
+\]
+全部结论得证。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：依据用户文件库2026年整理版复核数学条件，证明独立整理；官方原卷题面交叉核验尚待完成。}
+% END EXAM SOURCE: cmc/2026-18-prelim-math-a-q06.tex
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-nonmath-a-q02.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·非数学A类·第二题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，非数学A类第二题（14分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第7页。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $f$ 在原点附近连续，且存在极限
+\[
+\lim_{(x,y)\to(0,0)}
+\frac{f(x,y)-xy}{x^2+y^2}=c.
+\]
+证明：当 $c>\tfrac12$ 时，原点为 $f$ 的严格局部极小点；
+讨论当 $c=\tfrac12$ 时是否必有相同结论，并给出严格依据。
+\par\noindent\textbf{证明：}
+将极限条件写成
+\[
+f(x,y)=xy+(c+\varepsilon(x,y))(x^2+y^2),
+\qquad\varepsilon(x,y)\to0.
+\]
+由连续性 $f(0,0)=0$。
+当 $c>\tfrac12$ 时，取
+$\delta=(c-\tfrac12)/2>0$。
+充分接近原点且 $(x,y)\ne(0,0)$ 时，
+$c+\varepsilon(x,y)\ge\tfrac12+\delta$。
+利用恒等式
+$xy\ge-\tfrac12(x^2+y^2)$，得到
+\[
+f(x,y)\ge\delta(x^2+y^2)>0=f(0,0),
+\]
+故原点是严格局部极小点。
+
+当 $c=\tfrac12$ 时，结论不必成立。
+例如取
+\[
+f_1(x,y)=xy+\frac{x^2+y^2}{2}-y^3.
+\]
+则
+$\dfrac{f_1(x,y)-xy}{x^2+y^2}
+=\tfrac12-\dfrac{y^3}{x^2+y^2}\to\tfrac12$，
+而在直线 $y=-x$ 上有
+$f_1(x,-x)=x^3$，在原点任意邻域内兼有正负值，
+故原点不是极值点。
+另一方面，取
+\[
+f_2(x,y)=\frac12(x+y)^2+(x^2+y^2)^2.
+\]
+亦满足所给极限且在非原点处严格为正，
+所以 $f_2$ 在原点反而有严格局部极小值。
+因此 $c=\tfrac12$ 时单凭题设无法确定极值性。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：题目依据用户文件库2026年整理版，非官方扫描原卷的独立认证文本；证明与反例由本汇编重新整理。}
+% END EXAM SOURCE: cmc/2026-18-prelim-nonmath-a-q02.tex
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-nonmath-a-q05.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·非数学A类·第五题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，非数学A类第五题（14分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第8页。整理版非数学B类第六题为同一题目，不重复计算。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $f\in C^{2}(\mathbb R)$ 且 $f$ 有界。
+证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 存在 $\xi\in\mathbb R$，使 $f''(\xi)=0$；
+\item 若 $f'$ 在 $\mathbb R$ 上无界，则存在 $\eta\in\mathbb R$，
+使 $f(\eta)+f''(\eta)=0$。
+\end{enumerate}
+\par\noindent\textbf{证明：}
+(1) 假设 $f''$ 处处不为零。
+由于 $f''$ 连续且 $\mathbb R$ 连通，
+$f''$ 只能恒正或恒负。
+必要时以 $-f$ 替代 $f$，可设 $f''>0$，
+即 $f$ 严格凸。
+$f'$ 因而严格递增，不可能恒为零。
+取 $\xi$ 使 $f'(\xi)\ne0$。
+由切线支撑不等式，
+\[
+f(x)\ge f(\xi)+f'(\xi)(x-\xi)
+\quad(x\in\mathbb R).
+\]
+若 $f'(\xi)>0$，令 $x\to+\infty$；
+若 $f'(\xi)<0$，令 $x\to-\infty$。
+两种情形都迫使 $f$ 无上界，与假设矛盾。
+因此 $f''$ 必在某点为零。
+
+(2) 取 $M>0$ 使 $|f(x)|\le M$。
+设
+\[
+F(x)=f(x)^2+f'(x)^2.
+\]
+因 $f'$ 无界，可取 $x_0$ 使
+$F(x_0)>M^2+1$。
+固定 $L>2M$。
+分别对 $f$ 在
+$[x_0-L,x_0]$ 和 $[x_0,x_0+L]$
+应用拉格朗日中值定理，
+存在 $u<x_0<v$，使
+\[
+|f'(u)|\le\frac{2M}{L}<1,\qquad
+|f'(v)|\le\frac{2M}{L}<1.
+\]
+从而 $F(u),F(v)<M^2+1<F(x_0)$。
+连续函数 $F$ 在 $[u,v]$ 上取得最大值，
+其最大值点 $\eta$ 必在 $(u,v)$ 内，
+且 $F(\eta)>M^2+1$；
+因此 $f'(\eta)\ne0$。
+由费马定理，
+\[
+0=F'(\eta)=
+2f'(\eta)\bigl(f(\eta)+f''(\eta)\bigr).
+\]
+除以 $2f'(\eta)$ 即得
+$f(\eta)+f''(\eta)=0$。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：题面按用户整理版第8页核对，证明独立整理；与非数学B类第六题同题，已排重。尚待官方原卷交叉核验。}
+% END EXAM SOURCE: cmc/2026-18-prelim-nonmath-a-q05.tex
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-math-b-q05.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·数学B类·第五题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，数学B类第五题（20分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第6页。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $1<a<b$，$f(x)=x^{2}\ln x$。
+证明存在 $\xi\in(a,b)$ 使
+$f(b)-f(a)=f'(\xi)(b-a)$，
+并进一步证明这样的 $\xi$ 必满足
+$\xi>(a+b)/2$。
+\par\noindent\textbf{证明：}
+由于 $f$ 在 $[a,b]$ 上连续且在 $(a,b)$ 上可导，
+由拉格朗日中值定理，至少存在
+$\xi\in(a,b)$，使
+\[
+f'(\xi)=\frac{f(b)-f(a)}{b-a}. \tag{1}
+\]
+记 $g=f'$，
+则
+\[
+g'(x)=f''(x)=2\ln x+3>0,\qquad
+g''(x)=f'''(x)=\frac2x>0
+\quad(x>1).
+\]
+所以 $g$ 在 $[a,b]$ 上严格递增且严格凸。
+令 $m=(a+b)/2$、$h=(b-a)/2$。
+当 $0<t\le h$ 时，严格凸性给出
+\[
+g(m-t)+g(m+t)>2g(m).
+\]
+在 $[0,h]$ 上积分，得
+\[
+\frac1{b-a}\int_a^b g(x)\,\mathrm dx
+=\frac1{2h}\int_0^h
+[g(m-t)+g(m+t)]\,\mathrm dt
+>g(m).
+\]
+由微积分基本定理和式 (1)，
+左侧等于 $g(\xi)$。故 $g(\xi)>g(m)$。
+又因 $g$ 严格递增，必有 $\xi>m$。
+同时 $g$ 的严格递增性保证满足式 (1) 的 $\xi$ 唯一，
+命题得证。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：依据用户文件库整理版第6页独立撰写证明；与官方原卷的独立核对尚未完成。}
+% END EXAM SOURCE: cmc/2026-18-prelim-math-b-q05.tex

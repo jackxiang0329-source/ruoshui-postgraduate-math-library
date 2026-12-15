@@ -1,0 +1,257 @@
+% 本章主卷与后补题已按原书页码归并；已录题干与既有解答保留。
+\section{基础高等数学第11章：基础高数第11章-积分等式不等式}
+
+\subsection{原书 PDF 物理第30页}
+% >>> SOURCE chapters/高等数学/11-积分等式不等式及图像.tex
+% 原来源分节标题：第11章\quad 一元函数积分学的应用（二）：积分等式与积分不等式
+\noindent\textbf{原书来源：}《2025张宇1000题 数二 习题分册》，PDF物理第30—31页（印刷第19—20页）。
+第5题示意图按源图重绘。
+\problem{第11章·1}{30}
+设 $f(x)$ 为连续函数，且
+$\displaystyle\int_0^\pi f(x\sin x)\sin x\,\mathrm dx=1$，
+则 $\displaystyle\int_0^\pi f(x\sin x)x\cos x\,\mathrm dx=$（\quad）。
+（A）$0$；（B）$1$；（C）$-1$；（D）$\pi$。
+\end{tcolorbox}
+\begin{solution}
+令 $F$ 为 $f$ 的一个原函数，$h(x)=x\sin x$。
+因为 $h(0)=h(\pi)=0$，
+$\int_0^\pi f(h(x))h'(x)\,\mathrm dx=F(h(\pi))-F(h(0))=0$。
+又 $h'=\sin x+x\cos x$，故待求积分 $=-1$，选 $\boxed{\mathrm{(C)}}$。
+
+这里 \(h\) 无需在整个区间单调：被积函数
+\(f(h(x))h'(x)\) 是 \(F(h(x))\) 的导数，基本定理直接适用。
+即使把区间分成单调段，中间端点处的原函数值也会逐项相消。
+\end{solution}
+
+
+\problem{第11章·2}{30}
+若函数 $f$ 的二阶导数连续，且满足 $f''(x)-f(x)=x$，
+则 $\displaystyle\int_{-\pi}^{\pi}f(x)\cos x\,\mathrm dx=$（\quad）。
+（A）$f'(\pi)-f'(-\pi)$；
+（B）$\displaystyle-\frac{f'(\pi)-f'(-\pi)}2$；
+（C）$f(\pi)-f(-\pi)$；
+（D）$\displaystyle-\frac{f(\pi)-f(-\pi)}2$。
+\end{tcolorbox}
+\begin{solution}
+设 $I=\int_{-\pi}^{\pi}f(x)\cos x\,\mathrm dx$。
+对 $f''\cos x$ 两次分部积分：
+$\int_{-\pi}^{\pi}f''\cos x\,\mathrm dx
+=[f'\cos x+f\sin x]_{-\pi}^{\pi}-I
+=f'(-\pi)-f'(\pi)-I$。
+由 $\int_{-\pi}^{\pi}x\cos x\,\mathrm dx=0$，得
+$0=f'(-\pi)-f'(\pi)-2I$，故选 $\boxed{\mathrm{(B)}}$。
+\end{solution}
+
+
+\problem{第11章·3}{30}
+设 $a>0$，则在 $[0,a]$ 上方程
+$\displaystyle\int_0^x\sqrt{4a^2-t^2}\,\mathrm dt+
+\int_a^x\frac{\mathrm dt}{\sqrt{4a^2-t^2}}=0$
+的根的个数为（\quad）。
+（A）$0$；（B）$1$；（C）$2$；（D）$3$。
+\end{tcolorbox}
+\begin{solution}
+记左侧为 $H(x)$。在 $[0,a]$ 上
+$H'(x)=\sqrt{4a^2-x^2}+1/\sqrt{4a^2-x^2}>0$，
+故严格递增。
+$H(0)=\int_a^0(4a^2-t^2)^{-1/2}\,\mathrm dt<0$，
+$H(a)=\int_0^a\sqrt{4a^2-t^2}\,\mathrm dt>0$。
+由介值定理及严格单调性恰有一根，选 $\boxed{\mathrm{(B)}}$。
+\end{solution}
+
+
+\problem{第11章·4}{30}
+当 $x\ge0$ 时，函数 $f(x)$ 可导，有反函数 $g(x)$，
+且恒等式 $\displaystyle\int_1^{f(x)}g(t)\,\mathrm dt=x^2-1$ 成立，
+则 $f(x)=$（\quad）。
+（A）$2x+1$；（B）$2x-1$；（C）$x^2+1$；（D）$x^2$。
+\end{tcolorbox}
+\begin{solution}
+\(f\) 连续且有反函数，故在区间 \([0,\infty)\) 上严格单调，其反函数 \(g\) 连续。
+对题给恒等式在 \(x>0\) 处求导，
+\[
+g(f(x))f'(x)=xf'(x)=2x.
+\]
+由此 \(f'(x)=2\)，并由端点连续性写成 \(f(x)=2x+c\)（\(x\ge0\)）。
+因积分下限 \(1\) 须属于 \(g\) 的定义域 \([c,\infty)\)，必有 \(c\le1\)。
+再取 \(x=1\)，得到 \(\int_1^{f(1)}g(t)\,\mathrm dt=0\)。
+\(g(t)>0\) 在 \(t>c\) 成立，因此该积分为零只可能是 \(f(1)=1\)，即 \(c=-1\)。
+反过来，\(f(x)=2x-1,\ g(t)=(t+1)/2\) 时，
+\(\int_1^{2x-1}g(t)\,\mathrm dt=x^2-1\)。
+所以 \(\boxed{f(x)=2x-1}\)，选 B。
+\end{solution}
+
+
+\problem{第11章·5（原图TikZ重绘）}{30}
+某人在 $x=0$ 时从静止开始运动，速度曲线为 $f_1(x)$，
+加速度曲线为 $f_2(x)$，速度函数在 $[x,x+1]$ 上的平均值函数曲线为 $f_3(x)$。
+原书给出如下三条曲线（示意图按原图定性走势用原生TikZ重绘），判断对应关系。
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=stealth]
+\begin{scope}[shift={(0,0)}]
+\draw[->] (-.3,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-.25)--(0,2.3) node[above]{$y$};
+\draw[thick] (0,1.0).. controls (1,2.05) and (1.55,1.85) .. (2.1,1.45)
+.. controls (2.6,1.2) and (3.0,1.16) .. (3.4,1.17);
+\node at (2.6,1.9) {$y_1(x)$};
+\end{scope}
+\begin{scope}[shift={(5,0)}]
+\draw[->] (-.3,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-.25)--(0,2.3) node[above]{$y$};
+\draw[thick] (0,0).. controls (.8,1.8) and (1.45,2.05) .. (2.1,1.82)
+.. controls (2.65,1.62) and (3.0,1.35) .. (3.4,1.30);
+\node at (2.55,2.1) {$y_2(x)$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\draw[->] (-.3,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,2.3) node[above]{$y$};
+\draw[thick] (0,1.8).. controls (1.0,1.4) and (1.6,.25) .. (2.0,0)
+.. controls (2.5,-.5) and (3,-.8) .. (3.4,-.67);
+\node at (1.2,1.8) {$y_3(x)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+（A）$f_1=y_2,f_2=y_1,f_3=y_3$；
+（B）$f_1=y_2,f_2=y_3,f_3=y_1$；
+（C）$f_1=y_3,f_2=y_2,f_3=y_1$；
+（D）$f_1=y_3,f_2=y_1,f_3=y_2$。
+\end{tcolorbox}
+\begin{solution}
+从静止出发要求 $f_1(0)=0$，三图中只有 $y_2(0)=0$，
+故 $f_1=y_2$。加速度是速度的导数：$y_2$ 初增后减，
+其导数先正后负，对应 $y_3$，故 $f_2=y_3$。
+剩余 $f_3=y_1$，亦符合正速度在长度为1的区间上的平均值初始非零。
+选 $\boxed{\mathrm{(B)}}$。
+\end{solution}
+
+
+\problem{第11章·6}{30}
+已知连续函数 $f(x)$ 满足
+$\displaystyle\int_0^x f(t)\,\mathrm dt+
+\int_0^x t f(x-t)\,\mathrm dt
+=\frac12(x-e^{-x}\sin x)$，
+求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+设 \(F(x)=\int_0^x f(u)\,\mathrm du\)，则 \(F(0)=0\)。
+第二项经换元化为 \(\int_0^x(x-u)f(u)\,\mathrm du\)，其导数为 \(F(x)\)。
+对原式求导得到
+\[
+F'(x)+F(x)=\tfrac12[1+e^{-x}(\sin x-\cos x)] .
+\]
+乘积分因子 \(e^x\) 后积分，并代 \(F(0)=0\)，得
+\[
+F(x)=\tfrac12[1-e^{-x}(\cos x+\sin x)],
+\qquad \boxed{f(x)=F'(x)=e^{-x}\sin x}.
+\]
+这也满足原式，因为两边的导数相同，且两边在 \(x=0\) 都为零。
+\end{solution}
+
+
+\problem{第11章·7（跨页原题）}{30--31}
+设函数 $f$ 在 $(-\infty,+\infty)$ 内具有二阶连续导数。
+证明：$f''(x)\ge0$ 的充分必要条件是，对任意不同实数 $a,b$，均有
+$\displaystyle f\left(\frac{a+b}{2}\right)
+\le\frac1{b-a}\int_a^bf(x)\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+记 $m=(a+b)/2$、$h=|b-a|/2$。交换积分端点同时改变分子和分母的符号，
+故待证的平均值可统一写成 $(2h)^{-1}\int_{m-h}^{m+h}f(x)\,\mathrm dx$。
+
+若 $f''\ge0$，则 $f$ 为凸函数。对 $0\le t\le h$，
+有 $2f(m)\le f(m+t)+f(m-t)$。对 $t$ 积分并除以 $2h$，
+得到所要求的平均值不等式。
+
+反过来，任取 $m\in\mathbb R$，在 $m$ 处展开
+\[
+f(m+t)=f(m)+f'(m)t+\tfrac12 f''(m)t^2+t^2r(t),\qquad r(t)\to0.
+\]
+对 $-h\le t\le h$，最后一项积分的绝对值除以 $2h$，
+至多为 $\tfrac13h^2\sup_{0<|t|\le h}|r(t)|=o(h^2)$。
+线性项积分为零，因此平均值为
+$f(m)+f''(m)h^2/6+o(h^2)$。
+用题给不等式、除以 $h^2$ 并令 $h\downarrow0$，得 $f''(m)\ge0$。
+因 $m$ 任意，两个方向均成立。
+
+也可反证必要性。若存在 \(m\) 使 \(f''(m)<0\)，
+连续性保证充分小的对称区间上 \(f''<0\)，因而对其中的 \(t>0\)
+有 \(f(m+t)+f(m-t)<2f(m)\)。积分即与题给不等式矛盾。
+此外，若每个区间都取等，则上面的二阶展开给出 \(f''\equiv0\)，
+从而 \(f\) 是仿射函数；反之仿射函数在任意区间上都取等。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第31页}
+% 原来源分节标题：基础篇第11章：积分等式与不等式——原印第8题
+% 原始来源：PDF物理第31页（印刷第20页），选择8；严格保留四个不同积分区间。
+\problem{基础高数第11章·8}{31}
+已知函数 $f(x),g(x)$ 可导，且 $f'(x)>0$，$g'(x)<0$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=2pt,topsep=2pt]
+\item $\displaystyle\int_{-1}^{0}f(x)g(x)\,\mathrm dx>
+          \int_{0}^{1}f(x)g(x)\,\mathrm dx$。
+\item $\displaystyle\int_{-1}^{0}|f(x)g(x)|\,\mathrm dx>
+          \int_{0}^{1}|f(x)g(x)|\,\mathrm dx$。
+\item $\displaystyle\int_{-1}^{0}f[g(x)]\,\mathrm dx>
+          \int_{0}^{1}f[g(x)]\,\mathrm dx$。
+\item $\displaystyle\int_{-1}^{0}f[f(x)]\,\mathrm dx>
+          \int_{0}^{1}g[g(x)]\,\mathrm dx$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+因为 $g'(x)<0$，函数 $g$ 严格递减；又
+$f'(t)>0$，函数 $f$ 严格递增，故合成函数
+$h(x)=f(g(x))$ 严格递减。对任意 $t\in[-1,0]$
+均有 $t<t+1$，所以
+$f(g(t))>f(g(t+1))$。
+两边对 $t\in[-1,0]$ 积分，换元 $u=t+1$，
+\[
+\int_{-1}^{0}f(g(t))\,dt
+>
+\int_{-1}^{0}f(g(t+1))\,dt
+=\int_0^1f(g(u))\,du.
+\]
+故 $\boxed{\mathrm C}$ 恒成立。
+原印物理第31页的选项B左积分上限为 $0$，此前仓库误作 $1$，已更正。
+为了证明B不必成立，取 $f(x)=x+2$、$g(x)=3-x$，
+满足 $f'=1>0$、$g'=-1<0$。对 $x\in[-1,1]$，
+$f(x)g(x)=6+x-x^2>0$，且
+\[
+\int_{-1}^{0}|f(x)g(x)|\,dx=\frac{31}{6}
+<\frac{37}{6}=\int_0^1|f(x)g(x)|\,dx.
+\]
+同一反例也否定选项A。再取 $f(x)=x$、$g(x)=-x$，
+有 $f(f(x))=g(g(x))=x$，D的左积分为 $-1/2$，
+右积分为 $1/2$，故D错误。
+因此按\textbf{已逐页纠正的原印选项}，唯一正确的是 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{第11章·9（1）}{31}
+设 $S(x)=\int_0^xf(t)\,\mathrm dt$，其中
+$f(x)=|\arcsin(\sin x)|$。写出 $f(x)$ 在 $[0,\pi]$ 上的表达式。
+\end{tcolorbox}
+\begin{solution}
+当 $0\le x\le\pi/2$ 时 $\arcsin(\sin x)=x$；
+当 $\pi/2\le x\le\pi$ 时 $\arcsin(\sin x)=\pi-x$。
+二者非负，故
+$\boxed{f(x)=\begin{cases}x,&0\le x\le\pi/2,\\
+\pi-x,&\pi/2\le x\le\pi.\end{cases}}$
+\end{solution}
+
+
+\problem{第11章·9（2）}{31}
+接上题，求 $\displaystyle\lim_{x\to+\infty}\frac{S(x)}{\sqrt{1+x^2}}$。
+\end{tcolorbox}
+\begin{solution}
+$f(x)=|\arcsin(\sin x)|$ 是周期为 $\pi$ 的连续函数，
+一个周期的积分为
+$\int_0^\pi f(t)\,\mathrm dt
+=2\int_0^{\pi/2}t\,\mathrm dt=\pi^2/4$。
+写 $x=n\pi+r$（$0\le r<\pi$），
+$S(x)=n\pi^2/4+O(1)$，从而
+$S(x)/x\to(\pi^2/4)/\pi=\pi/4$。
+又 $x/\sqrt{1+x^2}\to1$，故极限为 $\boxed{\pi/4}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/11-积分等式不等式及图像.tex

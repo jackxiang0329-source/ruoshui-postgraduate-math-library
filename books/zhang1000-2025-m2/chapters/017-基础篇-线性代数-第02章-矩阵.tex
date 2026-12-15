@@ -1,0 +1,406 @@
+% 来源原书页码归并补题和主稿，原题及已有解析保留。
+\section{基础线性代数第2章：矩阵}
+
+\subsection{原书 PDF 物理第40页}
+% 原历史分节：基础篇线性代数第2章：矩阵——原印第1题
+% 原始来源：PDF物理第40页（印刷第29页）。
+% 逐项录入 A、B、C、D 两个 3x3 矩阵，禁止将选项仅简写为相似形式。
+\problem{基础线代第2章·1}{40}
+已知矩阵方程 $A=BC$，其中
+\[
+A=\begin{pmatrix}
+1&1&1\\
+1&-1&0\\
+0&1&1
+\end{pmatrix},
+\]
+则 $B,C$ 可以是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=2pt,topsep=2pt]
+\item
+$\displaystyle B=\begin{pmatrix}
+\frac1{\sqrt2}&\frac1{\sqrt3}&-\frac1{\sqrt6}\\
+\frac1{\sqrt2}&-\frac1{\sqrt3}&\frac1{\sqrt6}\\
+0&\frac1{\sqrt3}&\frac2{\sqrt6}
+\end{pmatrix}$，
+$\displaystyle C=\begin{pmatrix}
+\sqrt2&0&0\\
+0&\sqrt3&0\\
+\frac1{\sqrt2}&\frac2{\sqrt3}&\frac1{\sqrt6}
+\end{pmatrix}$。
+\item
+$\displaystyle B=\begin{pmatrix}
+\frac1{\sqrt2}&\frac1{\sqrt3}&-\frac1{\sqrt6}\\
+\frac1{\sqrt3}&-\frac1{\sqrt3}&\frac1{\sqrt3}\\
+\frac1{\sqrt6}&\frac1{\sqrt3}&\frac1{\sqrt2}
+\end{pmatrix}$，
+$\displaystyle C=\begin{pmatrix}
+\sqrt2&0&\frac1{\sqrt2}\\
+0&\sqrt3&\frac2{\sqrt3}\\
+0&0&\frac1{\sqrt6}
+\end{pmatrix}$。
+\item
+$\displaystyle B=\begin{pmatrix}
+\frac1{\sqrt2}&\frac1{\sqrt3}&-\frac1{\sqrt6}\\
+\frac1{\sqrt3}&-\frac1{\sqrt3}&\frac1{\sqrt3}\\
+\frac1{\sqrt6}&\frac1{\sqrt3}&\frac1{\sqrt2}
+\end{pmatrix}$，
+$\displaystyle C=\begin{pmatrix}
+\sqrt2&0&0\\
+0&\sqrt3&\frac2{\sqrt3}\\
+0&0&\frac1{\sqrt6}
+\end{pmatrix}$。
+\item
+$\displaystyle B=\begin{pmatrix}
+\frac1{\sqrt2}&\frac1{\sqrt3}&-\frac1{\sqrt6}\\
+\frac1{\sqrt2}&-\frac1{\sqrt3}&\frac1{\sqrt6}\\
+0&\frac1{\sqrt3}&\frac2{\sqrt6}
+\end{pmatrix}$，
+$\displaystyle C=\begin{pmatrix}
+\sqrt2&0&\frac1{\sqrt2}\\
+0&\sqrt3&\frac2{\sqrt3}\\
+0&0&\frac1{\sqrt6}
+\end{pmatrix}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+把选项 D 中 \(B\) 的列记为 \(b_1,b_2,b_3\)。按 \(C\) 的三列进行线性组合：
+\[
+BC=\left[\sqrt2 b_1,\ \sqrt3 b_2,\
+\frac{b_1}{\sqrt2}+\frac{2b_2}{\sqrt3}+\frac{b_3}{\sqrt6}\right]
+=\begin{pmatrix}1&1&1\\1&-1&0\\0&1&1\end{pmatrix}=A.
+\]
+选项 A 中 \(B\) 与 D 相同，但 \(BC\) 的第一列多出非零向量 \(b_3/\sqrt2\)。
+B、C 两个选项的乘积第一列都为
+\((1,\sqrt{2/3},1/\sqrt3)^{\mathsf T}\)，不等于 \((1,1,0)^{\mathsf T}\)。
+因此选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+% >>> SOURCE chapters/线性代数/04-矩阵原书物理40至42页-仅题目.tex
+% 原书PDF：2025张宇1000题·数学二，物理40—42页（印刷29—31页）。
+% 矩阵章原题2—6、8—14；原第1/7题因复杂矩阵选项待后续复核，未计数。
+% 原历史分节：线性代数第2章 矩阵（题干初录）
+\problem{线代第2章·2}{40}
+设 $A$ 是 $n$ 阶矩阵，则下列说法错误的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 对任意的 $n$ 维列向量 $\xi$，有 $A\xi=0$，则 $A=O$
+\item 对任意的 $n$ 维列向量 $\xi$，有 $\xi^{\mathsf T}A\xi=0$，则 $A=O$
+\item 对任意的 $n$ 阶矩阵 $B$，有 $AB=O$，则 $A=O$
+\item 对任意的 $n$ 阶矩阵 $B$，有 $B^{\mathsf T}AB=O$，则 $A=O$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A) 对 \(\xi=e_j\) 逐列应用，得到 \(A\) 每一列为零；
+(C)、(D) 都可取 \(B=I\)，直接得到 \(A=O\)。
+对于 (B)，当 \(n\ge2\) 时，在 \(A\) 的左上 \(2\times2\) 块取
+\(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)，其余元素取零。
+于是 \(A\ne O\)，但 \(A^{\mathsf T}=-A\)，所以实数
+\(\xi^{\mathsf T}A\xi\) 等于其相反数，对任意 \(\xi\) 都为零。
+因此一般 \(n\) 阶命题中的错误项为 \(\boxed{\mathrm B}\)。
+若限定 \(n=1\)，(B) 可取 \(\xi=1\) 推出 \(A=O\)，该特例四个命题均成立。
+
+一般地，若 \(\xi^{\mathsf T}A\xi=0\) 对所有实向量成立，
+先取 \(\xi=e_i\) 得 \(a_{ii}=0\)，再取 \(\xi=e_i+e_j\) 得
+\(a_{ij}+a_{ji}=0\)。反过来，这些等式使所有平方项和交叉项都消失。
+所以 (B) 的前提等价于 \(A^{\mathsf T}=-A\)，
+若额外要求 \(A\) 对称才可推出 \(A=O\)。
+\end{solution}
+
+
+\problem{线代第2章·3}{40}
+设 $A,B,C$ 均是 $3$ 阶矩阵，满足 $AB=B^2-BC$，
+其中
+$B=\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}$，
+$C=\begin{bmatrix}0&1&1\\0&0&1\\0&0&1\end{bmatrix}$，
+则 $A^5=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原印 \(C\) 的右下角元素为 \(1\)。因此
+\[
+B-C=\operatorname{diag}(1,1,0)=D,\qquad AB=BD .
+\]
+\(B\) 可逆，故 \(A=BDB^{-1}\)。又 \(D^2=D\)，所以
+\[
+A^5=BD^5B^{-1}=BDB^{-1}
+=\boxed{\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&0\end{pmatrix}}.
+\]
+此处 \(B^{-1}=\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&1\end{pmatrix}\)，
+可用所求矩阵右乘 \(B\) 回验 \(AB=BD\)。
+\end{solution}
+
+
+\problem{线代第2章·4}{40}
+设
+$B=\begin{bmatrix}
+0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0
+\end{bmatrix}$，
+$A=E+B+B^2+B^3$，
+则 $A^{-1}=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+所给严格上三角移位矩阵满足 $B^4=O$，并有
+\[
+(I-B)(I+B+B^2+B^3)=I-B^4=I.
+\]
+所以 $\boxed{A^{-1}=I-B}$，即
+$\begin{pmatrix}1&-1&0&0\\0&1&-1&0\\0&0&1&-1\\0&0&0&1\end{pmatrix}$。
+\end{solution}
+
+
+\problem{线代第2章·5}{40}
+已知
+$A=\begin{bmatrix}1&-1\\1&0\end{bmatrix}$，
+若 $(PA)^2=PA$，$P$ 为可逆矩阵，
+则 $P=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因 $A,P$ 都可逆，$X=PA$ 可逆。由 $X^2=X$ 左乘 $X^{-1}$ 得 $X=I$，从而 $P=A^{-1}$。直接求逆得
+\[
+\boxed{P=\begin{pmatrix}0&1\\-1&1\end{pmatrix}}.
+\]
+反代 $PA=I$ 可验证唯一性。
+\end{solution}
+
+
+\problem{线代第2章·6}{40}
+设 $A,B$ 都是 $3$ 阶矩阵，
+若 $|A|=-3,\ |B|=4$，
+$C=\begin{bmatrix}2A^*&(AB)^*\\O&B^{-1}\end{bmatrix}$，
+则 $|C|=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+分块上三角矩阵的行列式为两个对角块行列式之积。对3阶矩阵，
+$\det(A^*)=(\det A)^2=9$、$\det((AB)^*)$ 不影响行列式（它在非对角块），且
+\[
+\det(2A^*)=2^3\cdot9=72,\quad
+\det(B^{-1})=1/4.
+\]
+所以 $\boxed{\det C=18}$。
+\end{solution}
+
+% 原历史分节：基础篇线性代数第2章矩阵补遗
+\problem{基础线代第2章·7}{40--41}
+设 $A$ 为2阶方阵，$B$ 为3阶方阵，$|A|=2$、$|B|=3$，
+\[
+C=\begin{pmatrix}O&A\\B&O\end{pmatrix},
+\]
+则 $C^*=$（\quad）。其中 $C^*$ 表示伴随矩阵，零块大小由分块矩阵确定（原书四个选项跨物理第40—41页）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{pmatrix}O&-3A^*\\-2B^*&O\end{pmatrix}$；
+\item $\begin{pmatrix}O&3A^*\\2B^*&O\end{pmatrix}$；
+\item $\begin{pmatrix}O&-2B^*\\-3A^*&O\end{pmatrix}$；
+\item $\begin{pmatrix}O&2B^*\\3A^*&O\end{pmatrix}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+按行分为 \(2+3\) 行，按列分为 \(3+2\) 列。将后两列移到最前面，
+需要 \(2\cdot3\) 次相邻列互换，得到 \(\operatorname{diag}(A,B)\)，故 \(\det C=6\)。
+直接按相容尺寸分块相乘，有
+\[
+C^{-1}=\begin{pmatrix}O_{3\times2}&B^{-1}\\ A^{-1}&O_{2\times3}\end{pmatrix}.
+\]
+于是
+\[
+C^*=(\det C)C^{-1}
+=\boxed{\begin{pmatrix}O_{3\times2}&2B^*\\3A^*&O_{2\times3}\end{pmatrix}},
+\]
+选 \(\mathrm D\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第41页}
+
+\problem{线代第2章·8}{41}
+设矩阵
+$A=\begin{bmatrix}1&2&4\\0&1&5\\0&0&3\end{bmatrix}$，
+$B=\begin{bmatrix}1&0&0\\3&1&0\\4&5&1\end{bmatrix}$，
+则 $\left|A^{-1}B^*-A^*B^{-1}\right|
+=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因 $\det A=3$、$\det B=1$，所以
+$B^*=B^{-1}$、$A^*=3A^{-1}$。从而
+\[
+A^{-1}B^*-A^*B^{-1}
+=A^{-1}B^{-1}-3A^{-1}B^{-1}
+=-2A^{-1}B^{-1}.
+\]
+对3阶方阵取行列式得
+\[
+\boxed{(-2)^3/(\det A\det B)=-8/3}.
+\]
+\end{solution}
+
+
+\problem{线代第2章·9}{41}
+设 $A,B$ 为 $3$ 阶矩阵，且
+$AB=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$，
+则必有（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 互换矩阵 $A^{-1}$ 的第 $1,2$ 行得矩阵 $B$
+\item 互换矩阵 $A^{-1}$ 的第 $1,2$ 列得矩阵 $B^{-1}$
+\item 互换矩阵 $A$ 的第 $1,2$ 行得矩阵 $B^{-1}$
+\item 互换矩阵 $A$ 的第 $1,2$ 列得矩阵 $B^{-1}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 $S=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，则 $S^2=I$。
+$AB=S$ 可逆，故 $A,B$ 都可逆，且
+\[
+B=A^{-1}S,\qquad B^{-1}=SA .
+\]
+左乘 $S$ 交换前两行，右乘 $S$ 交换前两列，故 (C) 恒成立。
+取 $A=\operatorname{diag}(2,3,1)$，
+$A^{-1}S$ 与 $SA^{-1}$ 不相等，排除 (A)；
+$A^{-1}S=B$ 与 $B^{-1}=SA$ 不相等，排除 (B)；
+$AS\ne SA$，排除 (D)。故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{线代第2章·10}{41}
+设 $A$ 为 $3$ 阶矩阵，将 $A$ 的第 $1$ 行加到第 $2$ 行得到 $B$，
+再将 $B$ 的第 $2$ 列的 $-1$ 倍加到第 $1$ 列得到 $C$，
+记
+$P=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}$，
+则 $C=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $P^{-1}AP$
+\item $PAP^{-1}$
+\item $P^{\mathsf T}AP$
+\item $P^{\mathsf T}A(P^{\mathsf T})^{-1}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+题给 $P=I+E_{12}$。把第1行加到第2行的左乘矩阵为
+$I+E_{21}=P^{\mathsf T}$；把第2列的负一倍加到第1列的右乘矩阵为
+$I-E_{21}=(P^{\mathsf T})^{-1}$。所以
+\[
+\boxed{C=P^{\mathsf T}A(P^{\mathsf T})^{-1}},
+\]
+选 $\mathrm D$。
+\end{solution}
+
+
+\problem{线代第2章·11}{41}
+设 $3$ 阶矩阵 $A$ 与 $B$ 等价，则下列结论正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 存在可逆矩阵 $P$，使得 $PA=B$
+\item 存在可逆矩阵 $Q$，使得 $AQ=B$
+\item 若 $r(A)=2$，$A$ 可经初等行变换化为矩阵 $B$
+\item 若 $r(A)=3$，$A$ 可经初等列变换化为矩阵 $B$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+等价意味着 \(r(A)=r(B)\)。若 \(r(A)=3\)，则两者均可逆。
+取 \(Q=A^{-1}B\) 可得 \(AQ=B\)，且 \(Q\) 可写成有限个初等矩阵之积，
+故 \(A\) 可经初等列变换化为 \(B\)。
+对于其余各项，统一取 \(A=\operatorname{diag}(1,1,0)\)、
+\(B=\operatorname{diag}(1,0,1)\)。两者同秩为 \(2\)，因此等价。
+可逆左乘保持行空间，但 \(\operatorname{row}A=\operatorname{span}(e_1^{\mathsf T},e_2^{\mathsf T})\)、
+\(\operatorname{row}B=\operatorname{span}(e_1^{\mathsf T},e_3^{\mathsf T})\)，排除 (A)、(C)。
+可逆右乘保持列空间，而两矩阵的列空间也不同，排除 (B)。故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{线代第2章·12}{41}
+将 $3$ 阶方阵 $A$ 的第 $1$ 行的 $2$ 倍加到第 $2$ 行得到矩阵 $B$，
+将 $3$ 阶方阵 $C$ 的第 $3$ 列的 $-3$ 倍加到第 $1$ 列得到矩阵 $D$。
+若
+$BD=\begin{bmatrix}1&0&0\\0&2&0\\0&0&3\end{bmatrix}$，
+则 $AC=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{bmatrix}1&0&0\\2&2&0\\-9&0&3\end{bmatrix}$
+\item $\begin{bmatrix}1&0&0\\-2&2&0\\9&0&3\end{bmatrix}$
+\item $\begin{bmatrix}-3&0&0\\-6&2&0\\0&0&3\end{bmatrix}$
+\item $\begin{bmatrix}1&0&0\\-2&2&0\\-1&0&3\end{bmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 $L=I+2E_{21}$、$R=I-3E_{31}$，则 $B=LA$、$D=CR$。由 $BD=\operatorname{diag}(1,2,3)$ 得
+\[
+AC=L^{-1}\operatorname{diag}(1,2,3)R^{-1}.
+\]
+因为 $L^{-1}=I-2E_{21}$、$R^{-1}=I+3E_{31}$，直接相乘得到
+\[
+\boxed{AC=\begin{pmatrix}1&0&0\\-2&2&0\\9&0&3\end{pmatrix}},
+\]
+选 $\mathrm B$。
+\end{solution}
+
+
+\problem{线代第2章·13}{41}
+设 $A,B$ 是 $3$ 阶矩阵，$A$ 是非零矩阵，且满足 $AB=O$，
+$B=\begin{bmatrix}
+1&-1&1\\2a&1-a&2a\\a&-a&a^2-2
+\end{bmatrix}$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a=-1$，必有 $r(A)=1$
+\item $a=2$，必有 $r(A)=2$
+\item $a=-1$，必有 $r(A)=2$
+\item $a=2$，必有 $r(A)=1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=O\) 及 \(A\ne O\) 知 \(B\) 不可逆。
+将 \(B\) 第三列减第一列，沿所得第三列展开：
+\[
+\det B=(a^2-a-2)(1+a)=(a-2)(a+1)^2.
+\]
+故 \(a\) 只能是 \(2\) 或 \(-1\)。在 \(a=2\) 时，第一、二列线性无关，第三列等于第一列，
+故 \(r(B)=2\)。由 \(\operatorname{im}B\subseteq\ker A\) 及 \(A\ne O\)，得 \(r(A)=1\)。
+在 \(a=-1\) 时，\(\operatorname{im}B=\operatorname{span}\{(1,-2,-1)^{\mathsf T}\}\)。
+\(A\) 的各行只需与此向量正交；只取一行 \((2,1,0)\) 非零可得秩 \(1\)，
+再取第二行为 \((1,0,1)\) 可得秩 \(2\)，两种都满足 \(AB=O\)。
+故仅选项 \(\boxed{\mathrm D}\) 必然成立。
+
+也可直接确定 \(A\) 的所有可能行。\(a=2\) 时，若一行记为 \((u,v,w)\)，
+由与 \(B\) 的前两列正交得 \(u+4v+2w=0\)、\(-u-v-2w=0\)，
+故 \(v=0,\ u=-2w\)。所有行均为 \((-2,0,1)\) 的倍数，
+任取不全为零的倍数就得到秩 \(1\)。
+\(a=-1\) 时，行向量的充要条件为 \(u-2v-w=0\)，
+即 \((u,v,w)=v(2,1,0)+w(1,0,1)\)，故秩 \(1,2\) 均可实现。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第42页}
+
+\problem{线代第2章·14}{42}
+已知 $A$ 为 $n$ 阶矩阵，$E$ 为 $n$ 阶单位矩阵，
+记矩阵
+\[
+\begin{bmatrix}O&A\\A^{\mathsf T}&E\end{bmatrix},\quad
+\begin{bmatrix}O&A^{\mathsf T}A\\A^{\mathsf T}&E\end{bmatrix},\quad
+\begin{bmatrix}A^{\mathsf T}&E\\A^{\mathsf T}AA^{\mathsf T}&A^{\mathsf T}A\end{bmatrix}
+\]
+的秩分别为 $r_1,r_2,r_3$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $r_1=r_2\ge r_3$
+\item $r_1=r_2\le r_3$
+\item $r_1=r_3\ge r_2$
+\item $r_1=r_3\le r_2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对 $\begin{pmatrix}O&U\\V&I\end{pmatrix}$，用上块行减去 $U$ 乘下块行，
+再用左块列减去右块列乘 $V$，化为 $\operatorname{diag}(-UV,I)$。
+故
+\[
+r_1=n+r(AA^{\mathsf T}),\qquad r_2=n+r(A^{\mathsf T}AA^{\mathsf T}).
+\]
+在实数域，$AA^{\mathsf T}x=0$ 等价于 $A^{\mathsf T}x=0$，
+因为 $x^{\mathsf T}AA^{\mathsf T}x=\|A^{\mathsf T}x\|^2$。
+若 $A^{\mathsf T}AA^{\mathsf T}x=0$，左乘 $x^{\mathsf T}A$
+可得 $\|AA^{\mathsf T}x\|^2=0$，从而也有 $A^{\mathsf T}x=0$。
+反向直接成立，所以两乘积的秩均为 $r(A)$。
+第三矩阵上块行含单位阵，且下块行为 $A^{\mathsf T}A$ 乘上块行，
+故 $r_3=n$。因此 $r_1=r_2=n+r(A)\ge r_3$，选 $\boxed{\mathrm A}$。
+取 $A=I$ 时严格有 $r_1=r_2>r_3$，其余选项均不恒成立。
+
+独立核验时，写实奇异值分解 \(A=U\Sigma V^{\mathsf T}\)，
+其中 \(U,V\) 正交。于是 \(AA^{\mathsf T}=U\Sigma^2U^{\mathsf T}\)，
+而 \(A^{\mathsf T}AA^{\mathsf T}=V\Sigma^3U^{\mathsf T}\)。
+平方和立方保留同一组非零奇异值的位置，
+故两个矩阵的秩都等于 \(\Sigma\) 的非零对角元个数。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/04-矩阵原书物理40至42页-仅题目.tex

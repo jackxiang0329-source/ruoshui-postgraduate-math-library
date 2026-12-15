@@ -1,0 +1,1582 @@
+% BEGIN PROOF BATCH: 042-新增741-745-概率不等式与相关性.tex
+% 概率741—745：矩与尾界及非同分布最大值。
+\chapter*{扩展证明题741--745：概率不等式与相关性}\addcontentsline{toc}{chapter}{扩展证明题741--745}
+
+\section*{例 741\quad 指数函数期望与总体均值的Jensen严格界}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实随机变量 $X$ 满足 $E|X|<\infty$、$Ee^X<\infty$。证明
+$Ee^X\ge e^{EX}$，并证明等号当且仅当 $X$ 几乎必然为常数。
+\paragraph{证明}
+令 $\mu=EX$，这是有限实数。对任意实数 $t$，指数函数的严格凸性给出其在 $t=\mu$ 处的切线支撑不等式
+\[
+e^t\ge e^\mu+e^\mu(t-\mu)=e^\mu(1+t-\mu),
+\]
+并且等号当且仅当 $t=\mu$。该不等式也可令 $s=t-\mu$，由 $e^s\ge1+s$ 证明；后者的差函数在 $s=0$ 唯一达到全局最小零值。将 $t=X$ 代入，左右两侧均可积，取期望得到
+$Ee^X\ge e^\mu[1+E(X-\mu)]=e^\mu=e^{EX}$。
+若等号成立，则非负随机变量
+$D=e^X-e^\mu(1+X-\mu)\ge0$ 的期望为零，因此 $D=0$ 几乎必然。因为指数切线不等式的等号仅在 $X=\mu$，故 $X=\mu$ 几乎必然。反过来若 $X$ 为常数，则两侧显然相等。该推导不要求 $X$ 正态或对称。
+
+\section*{例 742\quad 非负随机变量二阶矩的尾概率积分公式}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X\ge0$ 为随机变量，允许 $EX^2$ 无穷。证明
+\[
+EX^2=\int_0^\infty2t\,P(X>t)\,dt
+\]
+按非负扩展积分意义成立，并据此证明若 $P(X>t)\le Ce^{-ct}$（$C,c>0$），则 $EX^2\le2C/c^2$。
+\paragraph{证明}
+对每个确定的 $x\ge0$，基本微积分给
+$x^2=\int_0^x2t\,dt=\int_0^\infty2t\,\mathbf1_{\{x>t\}}dt$。
+将 $x$ 替换为随机变量 $X$，得到逐样本非负积分恒等式。由于被积函数
+$2t\,\mathbf1_{\{X>t\}}\ge0$，可以先对有限区间及简单函数求期望再按单调极限交换积分与期望（非负 Tonelli 原理），因此
+\[
+EX^2
+=\int_0^\infty2t\,E[\mathbf1_{\{X>t\}}]dt
+=\int_0^\infty2t\,P(X>t)dt.
+\]
+等式即使两端同时为无穷也成立。若尾概率满足指数上界，则
+$EX^2\le2C\int_0^\infty te^{-ct}dt$。分部积分或令 $u=ct$，有
+$\int_0^\infty te^{-ct}dt=1/c^2$，所以
+$EX^2\le2C/c^2<\infty$。这一估计将尾部指数衰减直接转换为有限二阶矩。
+
+\section*{例 743\quad 任意正阶矩的Markov尾界和取等实例}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X$ 为实随机变量，$r>0$，$E|X|^r<\infty$。证明对任意 $t>0$，
+\[
+P(|X|\ge t)\le\frac{E|X|^r}{t^r}.
+\]
+并构造非退化随机变量使在某个 $t$ 上取等。
+\paragraph{证明}
+因为 $|X|^r\ge0$，且事件 $\{|X|\ge t\}$ 上恒有 $|X|^r\ge t^r$，所以逐点有
+$|X|^r\ge t^r\mathbf1_{\{|X|\ge t\}}$。取期望并利用期望单调性，
+$E|X|^r\ge t^r P(|X|\ge t)$。除以正数 $t^r$，即得目标不等式。为证明可以取等，固定任意 $t>0$ 与 $\theta\in(0,1)$，取随机变量 $X$ 满足
+$P(X=t)=\theta$、$P(X=0)=1-\theta$。此时 $X$ 非退化，
+$P(|X|\ge t)=\theta$，而
+$E|X|^r=\theta t^r$，所以右侧等于 $\theta$，恰与左侧相等。取等原因是 $|X|^r$ 只在0与阈值 $t^r$ 两个数值间变化，不存在浪费在阈值上方的更大值。
+
+\section*{例 744\quad Pearson相关系数绝对值为一的仿射充要条件}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X,Y$ 有有限二阶矩，$\operatorname{Var}X>0$、$\operatorname{Var}Y>0$。记相关系数 $\rho$。证明 $|\rho|=1$ 当且仅当存在常数 $a\ne0,b$ 使 $Y=aX+b$ 几乎必然；并证明此时 $\rho$ 与 $a$ 同号。
+\paragraph{证明}
+记 $\mu_X=EX$、$\mu_Y=EY$，$v_X=\operatorname{Var}X>0$、$v_Y>0$、$c=\operatorname{Cov}(X,Y)$。对实参数 $t$，
+$E[(Y-\mu_Y)-t(X-\mu_X)]^2
+=v_Y-2tc+t^2v_X$。
+这是非负的二次式，在 $t_*=c/v_X$ 处达到最小值
+$v_Y-c^2/v_X\ge0$，等价于
+$c^2\le v_Xv_Y$，即 $|\rho|\le1$。
+若 $|\rho|=1$，则 $c^2=v_Xv_Y$，所以上述最小平方期望为零，意味着
+$(Y-\mu_Y)-t_*(X-\mu_X)=0$ 几乎必然，即
+$Y=aX+b$，其中 $a=c/v_X\ne0$（因 $v_Y>0$）、$b=\mu_Y-a\mu_X$。
+反过来若 $Y=aX+b$ 几乎必然且 $a\ne0$，则
+$\operatorname{Var}Y=a^2v_X$、$\operatorname{Cov}(X,Y)=av_X$，
+所以
+$\rho=av_X/\sqrt{v_Xa^2v_X}=a/|a|$，绝对值1且与 $a$ 同号。证明包括全部等号条件。
+
+\section*{例 745\quad 独立Bernoulli试验成功游程数的精确期望}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 相互独立且均服从 Bernoulli$(p)$，$n\ge2$、$0<p<1$。把连续出现的一个或多个成功视为一个“成功游程”，令 $R$ 是样本中成功游程的个数。证明
+$ER=p+(n-1)p(1-p)$。
+\paragraph{证明}
+每个成功游程有且只有一个起点：若第一个观测成功，它必开启游程；对于 $i\ge2$，当且仅当第 $i$ 次成功且第 $i-1$ 次失败，第 $i$ 次才会开启新的成功游程。定义指示变量
+$J_1=X_1$，以及对 $i=2,\ldots,n$ 定义
+$J_i=(1-X_{i-1})X_i$。逐样本可知
+$R=\sum_{i=1}^nJ_i$，因为每段连续成功恰被计数一次，其他成功没有额外计数。由期望线性性，
+$ER=\sum_iEJ_i$。第一个指标期望为 $EJ_1=EX_1=p$。当 $i\ge2$，由于相邻试验独立，
+\[
+EJ_i=E[(1-X_{i-1})X_i]
+=E(1-X_{i-1})\,EX_i=(1-p)p.
+\]
+共有 $n-1$ 个后续位置，故
+$ER=p+(n-1)p(1-p)$。
+需要注意，各个游程起点指示变量未必相互独立；例如相邻两个位置不可能同时是起点。期望相加不要求这些指示变量独立。
+% END PROOF BATCH: 042-新增741-745-概率不等式与相关性.tex
+% BEGIN PROOF BATCH: 043-新增746-750-经验统计与条件推断.tex
+% 概统746—750：条件协方差、经验分布与正态似然。
+\chapter*{扩展证明题746--750：经验统计量与条件推断}\addcontentsline{toc}{chapter}{扩展证明题746--750}
+
+\section*{例 746\quad 随机项数独立和的期望与方差分解}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设随机变量 $N$ 只取 $0,1,\ldots,m$（$m\ge1$），并与独立同分布的实随机变量 $X_1,\ldots,X_m$ 独立；$EX_i=\mu$、$\operatorname{Var}X_i=\sigma^2<\infty$。令 $S=\sum_{i=1}^{N}X_i$（空和为0）。证明
+$ES=\mu EN$、$\operatorname{Var}S=\sigma^2EN+\mu^2\operatorname{Var}N$。
+\paragraph{证明}
+因为 $N$ 有界，所有条件和与期望均为有限求和。给定 $N=k$ 时，随机和 $S$ 等于前 $k$ 个独立同分布样本之和；$N$ 与这些样本独立，故
+$E(S\mid N=k)=k\mu$，
+$\operatorname{Var}(S\mid N=k)=k\sigma^2$，包括 $k=0$ 时两者均为零。按全期望公式，
+$ES=E[E(S\mid N)]=E(N\mu)=\mu EN$。
+再由条件二阶矩恒等式，
+$E(S^2\mid N=k)=k\sigma^2+k^2\mu^2$。
+取全期望得
+$ES^2=\sigma^2EN+\mu^2EN^2$。因此
+\[
+\operatorname{Var}S=ES^2-(ES)^2
+=\sigma^2EN+\mu^2[EN^2-(EN)^2]
+=\sigma^2EN+\mu^2\operatorname{Var}N.
+\]
+第一项来自随机项内部的方差，第二项来自随机项数本身的波动；这是一种随机求和结构，而不是仅把两个固定状态的条件方差进行加权。
+\section*{例 747\quad Bernoulli参数平方的无偏成对乘积估计}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 Bernoulli$(p)$，$n\ge2$。构造
+\[
+U=\frac1{n(n-1)}\sum_{i\ne j}X_iX_j.
+\]
+证明 $EU=p^2$，并证明
+$U=[n\bar X^2-\bar X]/(n-1)$。
+\paragraph{证明}
+对不同指标 $i\ne j$，由独立性
+$E(X_iX_j)=EX_i\,EX_j=p^2$。有序且不同的指标对数量为 $n(n-1)$，故由期望线性性，
+\[
+EU=\frac1{n(n-1)}\sum_{i\ne j}E(X_iX_j)
+=\frac1{n(n-1)}n(n-1)p^2=p^2.
+\]
+所以该统计量是 $p^2$ 的无偏估计。再写 $S=\sum_{i=1}^nX_i=n\bar X$。由于 Bernoulli 变量只取0和1，逐样本满足 $X_i^2=X_i$，所以
+\[
+S^2=\left(\sum_iX_i\right)^2
+=\sum_iX_i^2+\sum_{i\ne j}X_iX_j
+=S+\sum_{i\ne j}X_iX_j.
+\]
+因此
+$\sum_{i\ne j}X_iX_j=S^2-S$，除以 $n(n-1)$ 得
+$U=(n^2\bar X^2-n\bar X)/[n(n-1)]
+=[n\bar X^2-\bar X]/(n-1)$。这里直接用 $\bar X^2$ 作为 $p^2$ 的估计通常有有限样本偏差，而成对乘积剔除了同一指标平方项。
+
+\section*{例 748\quad 经验分布函数的逐点无偏性与精确方差}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布，总体分布函数为 $F$。定义经验分布函数
+$F_n(t)=n^{-1}\sum_{i=1}^n\mathbf1_{\{X_i\le t\}}$。对任意固定实数 $t$，证明
+$EF_n(t)=F(t)$、$\operatorname{Var}F_n(t)=F(t)[1-F(t)]/n$，并证明 $F_n(t)$ 依概率趋于 $F(t)$。
+\paragraph{证明}
+固定任意 $t\in\mathbb R$，定义
+$I_i=\mathbf1_{\{X_i\le t\}}$。按总体分布函数定义，
+$P(I_i=1)=P(X_i\le t)=F(t)$，所以每个 $I_i$ 服从 Bernoulli$(F(t))$；由于样本相互独立，指标 $I_1,\ldots,I_n$ 也相互独立。于是
+\[
+EF_n(t)=\frac1n\sum_{i=1}^nEI_i
+=\frac1n\cdot nF(t)=F(t).
+\]
+又每个 $I_i$ 的方差为
+$F(t)[1-F(t)]$，独立性使均值方差为
+\[
+\operatorname{Var}F_n(t)
+=\frac1{n^2}\sum_i\operatorname{Var}I_i
+=\frac{F(t)[1-F(t)]}{n}.
+\]
+对任意 $\varepsilon>0$，Chebyshev 不等式给
+$P(|F_n(t)-F(t)|\ge\varepsilon)
+\le F(t)[1-F(t)]/(n\varepsilon^2)\to0$。
+这证明每个固定 $t$ 的逐点依概率收敛；它并未未经论证地声称对所有 $t$ 的一致收敛。
+
+\section*{例 749\quad 正规化概率密度的似然得分零均值原理}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设密度族 $f_\theta(x)>0$ 定义在与参数 $\theta$ 无关的区间 $I$ 上，且 $\int_If_\theta(x)dx=1$。假设可合法在积分号下求一次参数导数。证明单次观测的得分
+$U_\theta(X)=\partial_\theta\ln f_\theta(X)$
+满足 $E_\theta U_\theta(X)=0$。
+\paragraph{证明}
+因为密度对参数在给定点严格正，对数及其参数导数在正则性假设下有定义，并且链式法则给
+\[
+\partial_\theta\ln f_\theta(x)
+=\frac{\partial_\theta f_\theta(x)}{f_\theta(x)}.
+\]
+按在真参数 $\theta$ 下的期望定义，
+\[
+\begin{aligned}
+E_\theta U_\theta(X)
+&=\int_I\frac{\partial_\theta f_\theta(x)}{f_\theta(x)}
+f_\theta(x)dx\\
+&=\int_I\partial_\theta f_\theta(x)dx.
+\end{aligned}
+\]
+题设明确保证参数求导可与积分交换，而且支持区间不随 $\theta$ 改变，所以右侧等于
+$\partial_\theta\int_If_\theta(x)dx
+=\partial_\theta1=0$。
+因此得分的均值为零。该结论必须依赖正则条件，不能对移动边界支持的均匀分布等模型未经检查直接使用，因为那种情形下求导交换会产生边界项。对于独立样本，总对数似然得分是单次得分之和，只要相同正则条件成立，其期望也由线性性为零。
+\section*{例 750\quad 给定首个观测后的样本均值条件期望方差}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布，$n\ge2$，均值为 $\mu$、有限方差为 $\sigma^2>0$。证明
+\[
+E(\bar X\mid X_1)=\frac{X_1+(n-1)\mu}{n},\qquad
+\operatorname{Var}(\bar X\mid X_1)=\frac{n-1}{n^2}\sigma^2
+\]
+几乎必然成立。
+\paragraph{证明}
+将样本均值分解为
+\[
+\bar X=\frac1n X_1+\frac1n\sum_{i=2}^nX_i.
+\]
+因为 $X_2,\ldots,X_n$ 与 $X_1$ 相互独立，给定 $X_1$ 后，这些后续观测的条件分布不变，故对 $i\ge2$，
+$E(X_i\mid X_1)=EX_i=\mu$。条件期望线性性于是给
+\[
+E(\bar X\mid X_1)
+=\frac1nX_1+\frac1n\sum_{i=2}^n\mu
+=\frac{X_1+(n-1)\mu}{n}.
+\]
+在给定 $X_1$ 的条件下，$X_1/n$ 是常数项，故不影响条件方差。其他 $n-1$ 个样本仍相互独立，方差均为 $\sigma^2$，因此
+\[
+\operatorname{Var}(\bar X\mid X_1)
+=\operatorname{Var}\left(\frac1n\sum_{i=2}^nX_i\ \middle|\ X_1\right)
+=\frac1{n^2}\sum_{i=2}^n\sigma^2
+=\frac{n-1}{n^2}\sigma^2.
+\]
+该表达式不依赖所观察到的 $X_1$ 数值，但条件均值依赖。公式也与全方差分解一致。
+% END PROOF BATCH: 043-新增746-750-经验统计与条件推断.tex
+% BEGIN PROOF BATCH: 044-新增751-755-正定结构与离散谱.tex
+% 第六批线代751—755：正定矩阵公共核、内积自伴随与离散谱。
+\chapter*{扩展证明题751--755：半正定结构与精确特征谱}\addcontentsline{toc}{chapter}{扩展证明题751--755}
+
+\section*{例 751\quad 半正定矩阵乘积零迹迫使矩阵乘积为零}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A,B$ 是实对称半正定 $n$ 阶矩阵，且 $\operatorname{tr}(AB)=0$。证明 $AB=BA=0$。不得误认为一般非对称矩阵积的迹为零便能推出积为零。
+\paragraph{证明}
+因为 $A,B$ 实对称半正定，由谱定理可以取实对称半正定平方根 $A^{1/2},B^{1/2}$。设
+$C=A^{1/2}B^{1/2}$。利用迹的循环恒等式，
+\[
+\operatorname{tr}(C^{\mathsf T}C)
+=\operatorname{tr}(B^{1/2}A B^{1/2})
+=\operatorname{tr}(AB)=0.
+\]
+对任意实矩阵 $C=(c_{ij})$，有
+$\operatorname{tr}(C^{\mathsf T}C)=\sum_{i,j}c_{ij}^2\ge0$，
+而它等于零当且仅当所有 $c_{ij}=0$。因此 $C=0$，即
+$A^{1/2}B^{1/2}=0$。于是
+\[
+AB=A^{1/2}(A^{1/2}B^{1/2})B^{1/2}=0.
+\]
+因为 $A,B$ 都对称，$(AB)^{\mathsf T}=B A$，所以 $BA=0$。这里先把零迹转化为某个矩阵 $C$ 的平方范数为零，利用半正定平方根实现强结论；对任意实矩阵，单凭迹零当然不能推出乘积零。
+
+\section*{例 752\quad 半正定矩阵之和正定的公共核充要条件}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A,B$ 为实对称半正定矩阵。证明 $A+B$ 正定当且仅当 $\ker A\cap\ker B=\{0\}$。要求解释为何半正定矩阵的二次型为零便能推出该向量属于核。
+\paragraph{证明}
+首先证明引理：若 $A$ 实对称半正定，则
+$x^{\mathsf T}Ax=0$ 当且仅当 $Ax=0$。由谱定理，
+$A=Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}$，其中 $\lambda_i\ge0$。令 $y=Q^{\mathsf T}x$，则
+$x^{\mathsf T}Ax=\sum_i\lambda_i y_i^2$。该非负和为零当且仅当每个 $\lambda_i y_i=0$，等价于
+$Ax=Q\operatorname{diag}(\lambda_i)y=0$。引理成立。
+现在若 $A+B$ 正定，反设存在非零
+$x\in\ker A\cap\ker B$，则
+$(A+B)x=0$，从而
+$x^{\mathsf T}(A+B)x=0$，与正定性矛盾，故公共核只有零向量。
+反向若公共核平凡，对任意非零 $x$，两个非负二次型
+$x^{\mathsf T}Ax$、$x^{\mathsf T}Bx$ 不可能同时为零，否则由引理 $x$ 同时属于两个核。因此
+$x^{\mathsf T}(A+B)x=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0$。$A+B$ 仍对称，故正定。
+
+\section*{例 753\quad 有限向量外积和的核及秩精确刻画}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $v_1,\ldots,v_m\in\mathbb R^n$，定义
+$G=\sum_{i=1}^m v_iv_i^{\mathsf T}$。证明
+\[
+\ker G=\{x:v_i^{\mathsf T}x=0\text{ 对所有 }i\},
+\quad
+\operatorname{rank}G=\dim\operatorname{span}\{v_1,\ldots,v_m\}.
+\]
+允许各 $v_i$ 线性相关或为零。
+\paragraph{证明}
+矩阵 $G$ 为实对称且对任意 $x$，
+\[
+x^{\mathsf T}Gx
+=\sum_{i=1}^m x^{\mathsf T}v_iv_i^{\mathsf T}x
+=\sum_{i=1}^m(v_i^{\mathsf T}x)^2\ge0.
+\]
+若 $Gx=0$，左乘 $x^{\mathsf T}$ 得非负平方和为零，因此所有
+$v_i^{\mathsf T}x=0$。反过来若所有内积都为零，则
+$Gx=\sum_i v_i(v_i^{\mathsf T}x)=0$。故核恰为所有 $v_i$ 的共同正交补，记
+$W=\operatorname{span}\{v_i\}$，则
+$\ker G=W^\perp$。在有限维实欧氏空间中
+$\dim W^\perp=n-\dim W$，由秩—零化度定理
+\[
+\operatorname{rank}G=n-\dim\ker G
+=n-(n-\dim W)=\dim W.
+\]
+论证不要求 $v_i$ 两两不同、非零或无关；即使所有向量都为零，也得到 $G=0$、秩0，公式仍然成立。
+
+\section*{例 754\quad 正定内积自伴随算子的实特征值与相似对称性}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $H$ 是实对称正定矩阵，实方阵 $A$ 满足
+$A^{\mathsf T}H=HA$。证明 $A$ 与某个实对称矩阵相似，因而 $A$ 的全部特征值为实数且在实数域可对角化。
+\paragraph{证明}
+由于 $H$ 实对称正定，它有实对称正定平方根 $H^{1/2}$ 及逆平方根 $H^{-1/2}$。令
+$S=H^{1/2}AH^{-1/2}$。计算转置，
+\[
+S^{\mathsf T}
+=H^{-1/2}A^{\mathsf T}H^{1/2}.
+\]
+题设 $A^{\mathsf T}H=HA$ 等价于
+$A^{\mathsf T}H^{1/2}=H A H^{-1/2}$（两边右乘 $H^{-1/2}$），因此
+\[
+S^{\mathsf T}=H^{-1/2}H A H^{-1/2}
+=H^{1/2}AH^{-1/2}=S.
+\]
+所以 $S$ 是实对称矩阵。由谱定理，存在实正交矩阵 $Q$ 使
+$Q^{\mathsf T}SQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，每个 $\lambda_i$ 为实数。另一方面
+$A=H^{-1/2}SH^{1/2}$，故 $A$ 与 $S$ 相似，所以具有同样的实特征值并可对角化。这里 $A$ 本身未必对称，但它在由 $H$ 确定的正定内积下自伴随，正是实谱的原因。
+
+\section*{例 755\quad 离散Dirichlet二阶差分矩阵的正定性与精确谱}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $T_n$ 为 $n$ 阶实对称三对角矩阵，对角元素全为2，相邻上下对角元素全为 $-1$，其余为零。证明 $T_n$ 正定，并证明其全部特征值为
+\[
+\lambda_k=2-2\cos\frac{k\pi}{n+1},\quad k=1,\ldots,n.
+\]
+\paragraph{证明}
+对任意 $x=(x_1,\ldots,x_n)^{\mathsf T}$，约定 $x_0=x_{n+1}=0$，直接展开
+\[
+x^{\mathsf T}T_nx
+=\sum_{i=0}^n(x_{i+1}-x_i)^2.
+\]
+该和非负，若为零则所有相邻差为零；结合两端 $x_0=x_{n+1}=0$，推出全部 $x_i=0$。因此对任意非零 $x$，二次型严格正，$T_n$ 正定。
+为求谱，固定 $k\in\{1,\ldots,n\}$，令
+$\theta_k=k\pi/(n+1)$，定义向量
+$v^{(k)}_j=\sin(j\theta_k)$（$j=1,\ldots,n$）。它非零，因为 $0<\theta_k<\pi$，故第一分量 $\sin\theta_k>0$。利用
+$\sin((j-1)\theta)+\sin((j+1)\theta)=2\cos\theta\sin(j\theta)$，并注意边界
+$v^{(k)}_0=0$、
+$v^{(k)}_{n+1}=\sin(k\pi)=0$，对所有 $j$ 有
+\[
+(T_nv^{(k)})_j
+=2v_j^{(k)}-v_{j-1}^{(k)}-v_{j+1}^{(k)}
+=(2-2\cos\theta_k)v_j^{(k)}.
+\]
+所以 $\lambda_k=2-2\cos\theta_k$ 是特征值。因为 $\theta_1<\cdots<\theta_n$ 位于 $(0,\pi)$，余弦严格递减，故这些 $\lambda_k$ 两两不同。$n$ 阶矩阵至多有 $n$ 个不同特征值，因此它们已穷尽全部谱，并都严格正，与正定性吻合。
+% END PROOF BATCH: 044-新增751-755-正定结构与离散谱.tex
+% BEGIN PROOF BATCH: 045-新增756-760-合同惯性与结构行列式.tex
+% 第六批线代756—760：实复秩、Cauchy核与矩阵惯性。
+\chapter*{扩展证明题756--760：合同惯性与结构行列式}\addcontentsline{toc}{chapter}{扩展证明题756--760}
+
+\section*{例 756\quad 实矩阵在复数域扩张后的秩与核维数不变}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A\in\mathbb R^{m\times n}$，将它看作复矩阵。证明它在实数域和复数域计算所得的秩相同，并证明
+$\ker_{\mathbb C}A=\ker_{\mathbb R}A+i\ker_{\mathbb R}A$。
+\paragraph{证明}
+任取复向量 $z\in\mathbb C^n$，唯一写成
+$z=x+iy$，其中 $x,y\in\mathbb R^n$。因为 $A$ 的每个矩阵元都是实数，
+$Az=A(x+iy)=Ax+iAy$。复向量等于零当且仅当其实部、虚部都为零，所以
+$Az=0$ 当且仅当 $Ax=0$ 且 $Ay=0$。因此
+\[
+\ker_{\mathbb C}A
+=\{x+iy:x,y\in\ker_{\mathbb R}A\}.
+\]
+若 $v_1,\ldots,v_d$ 是 $\ker_{\mathbb R}A$ 的实基，那么任何复核向量都可表示为这些 $v_j$ 的复系数线性组合；反过来，若 $\sum_j(\alpha_j+i\beta_j)v_j=0$，分离实部和虚部并利用实基无关性，得到所有 $\alpha_j=\beta_j=0$。所以这些实基向量仍是复核空间的一组复基，复核维数等于实核维数 $d$。分别在实数域和复数域使用秩—零化度定理，得
+$\operatorname{rank}_{\mathbb R}A=n-d=\operatorname{rank}_{\mathbb C}A$。论证只依赖矩阵系数为实数，不要求 $A$ 是方阵。
+
+\section*{例 757\quad 互异正参数Cauchy核矩阵的严格正定性}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $x_1,\ldots,x_n>0$ 两两不同，定义实对称矩阵
+$C_{ij}=1/(x_i+x_j)$。证明 $C$ 严格正定，进而证明 $\det C>0$。
+\paragraph{证明}
+对 $x_i+x_j>0$，利用初等积分
+\[
+\frac1{x_i+x_j}=\int_0^\infty e^{-(x_i+x_j)t}dt.
+\]
+因此对任意实向量 $v=(v_i)$，
+\[
+v^{\mathsf T}Cv
+=\sum_{i,j}v_iv_j\int_0^\infty e^{-(x_i+x_j)t}dt
+=\int_0^\infty\left(\sum_{i=1}^nv_ie^{-x_it}\right)^2dt\ge0.
+\]
+有限求和与积分交换合法。为证明严格性，假设 $v^{\mathsf T}Cv=0$。平方核连续非负，其积分为零意味着
+$g(t):=\sum_i v_ie^{-x_it}=0$ 对所有 $t\ge0$。将参数升序排列
+$x_1<\cdots<x_n$，两边乘 $e^{x_1t}$ 并令 $t\to\infty$，得到
+$v_1+\sum_{i=2}^nv_i e^{-(x_i-x_1)t}\to v_1=0$。然后对余下求和按同样方法乘 $e^{x_2t}$ 并令 $t\to\infty$，得到 $v_2=0$，逐个归纳得全部 $v_i=0$。所以只要 $v\ne0$，二次型必严格正，证明 $C$ 正定。实对称正定矩阵全部特征值严格正，故行列式是正特征值的乘积，$\det C>0$。
+
+\section*{例 758\quad 实对称二次型在可逆合同下正负惯性指数不变}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A=A^{\mathsf T}\in M_n(\mathbb R)$、$P$ 可逆，令 $B=P^{\mathsf T}AP$。证明 $A$ 与 $B$ 的正特征值个数、负特征值个数、零特征值个数（均计重数）分别相同。
+\paragraph{证明}
+先刻画正惯性指数。对实对称矩阵 $A$，由谱定理有正交特征基，按正、零、负特征值把空间分成正特征子空间 $V_+$、零空间 $V_0$、负特征子空间 $V_-$。设正特征值个数为 $p$，则 $V_+$ 的维数为 $p$，且对其中任意非零向量有 $x^{\mathsf T}Ax>0$。反过来任何二次型在其上对所有非零向量都严格正的子空间 $W$，维数不能超过 $p$：若 $\dim W>p$，与维数为 $n-p$ 的 $V_0\oplus V_-$ 必有非零交向量，其二次型非正，矛盾。因此 $p$ 恰是正定限制子空间的最大维数。对 $B$，
+$x^{\mathsf T}Bx=(Px)^{\mathsf T}A(Px)$，而可逆 $P$ 在子空间之间建立保维双射。于是 $B$ 的正定限制子空间最大维数与 $A$ 相同，即正惯性指数相等。将 $A,B$ 同时取负号，可同理证明负惯性指数相等。最后由可逆合同不改变秩（$B=P^{\mathsf T}AP$ 且两侧矩阵可逆），$A,B$ 的零特征值个数都等于 $n-\operatorname{rank}A$，所以也相等。这证明了完整惯性规律，而不仅是正定性的保持。
+
+\section*{例 759\quad 二维两次镜像反射复合必为旋转的精确角度}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+在 $\mathbb R^2$，定义相对于过原点、与横轴成角 $\theta$ 的直线的镜像反射线性变换 $R_\theta$。证明
+$R_\theta=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$，
+并证明 $R_\beta R_\alpha$ 是转角 $2(\beta-\alpha)$ 的逆时针旋转矩阵。
+\paragraph{证明}
+设沿镜像轴的单位向量
+$u=(\cos\theta,\sin\theta)^{\mathsf T}$，其正交方向
+$v=(-\sin\theta,\cos\theta)^{\mathsf T}$。镜像反射在轴向保持不变，在垂直方向取负，因此算子为
+$R_\theta=uu^{\mathsf T}-vv^{\mathsf T}=2uu^{\mathsf T}-I_2$。直接展开，
+\[
+R_\theta=
+\begin{pmatrix}
+2\cos^2\theta-1&2\sin\theta\cos\theta\\
+2\sin\theta\cos\theta&2\sin^2\theta-1
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos2\theta&\sin2\theta\\
+\sin2\theta&-\cos2\theta
+\end{pmatrix}.
+\]
+把两反射矩阵相乘，利用三角恒等式，
+\[
+R_\beta R_\alpha=
+\begin{pmatrix}
+\cos[2(\beta-\alpha)]&-\sin[2(\beta-\alpha)]\\
+\sin[2(\beta-\alpha)]&\cos[2(\beta-\alpha)]
+\end{pmatrix}.
+\]
+这正是逆时针旋转 $2(\beta-\alpha)$ 的矩阵。每次反射行列式为 $-1$，其复合行列式为 $+1$，与所得旋转一致。还应注意复合次序重要：若颠倒反射顺序，旋转角会取相反数。
+
+\section*{例 760\quad 交替反对称三对角矩阵的行列式奇偶规律}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $c\ne0$，$K_n$ 为 $n$ 阶三对角矩阵，主对角全零，上对角全为 $c$、下对角全为 $-c$。证明
+\[
+\det K_n=\begin{cases}0,&n\text{ 为奇数},\\ c^n,&n\text{ 为偶数}.\end{cases}
+\]
+并证明偶数阶时 $K_n$ 可逆。
+\paragraph{证明}
+对 $n=1$，$K_1=(0)$，行列式为0；对 $n=2$，
+$K_2=\begin{pmatrix}0&c\\-c&0\end{pmatrix}$，行列式为 $c^2$。记 $D_n=\det K_n$。对 $n\ge3$，沿第一行展开，第一行只有第2列元素 $c$ 非零，所以
+$D_n=-c\,M_{12}$，其中 $M_{12}$ 是删去第一行、第二列后的余子式行列式。该余子式第一列只有其第一行来自原 $K_n$ 的元素 $-c$ 非零，其余为零；沿这一列再展开，余下的右下块恰是 $K_{n-2}$。故
+$M_{12}=(-c)D_{n-2}$，从而
+\[
+D_n=c^2D_{n-2}.
+\]
+由初值 $D_1=0$、$D_2=c^2$，归纳得
+$D_{2m+1}=0$、
+$D_{2m}=c^{2m}$。因为 $c\ne0$，偶数阶行列式非零，因而对应矩阵可逆；奇数阶行列式为零而奇异。结论也与实反对称矩阵奇数阶必奇异的普遍性质相吻合，但在此给出了偶数阶行列式的精确数值。
+% END PROOF BATCH: 045-新增756-760-合同惯性与结构行列式.tex
+% BEGIN PROOF BATCH: 046-新增761-765-谱圆盘与矩阵函数.tex
+% 第六批线代761—765：谱圆盘、矩阵序与Cayley变换。
+\chapter*{扩展证明题761--765：谱位置与矩阵函数}\addcontentsline{toc}{chapter}{扩展证明题761--765}
+
+\section*{例 761\quad 特征向量最大模分量导出的Gershgorin谱圆盘}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A=(a_{ij})$ 为任意实 $n$ 阶矩阵，$\lambda\in\mathbb C$ 是其某个特征值。证明必存在指标 $i$，使
+\[
+|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|.
+\]
+并给出当全部盘均与原点分离时的可逆性结论。
+\paragraph{证明}
+取对应特征值 $\lambda$ 的非零复特征向量 $v=(v_1,\ldots,v_n)^{\mathsf T}$，满足 $Av=\lambda v$。因为 $v\ne0$，存在指标 $k$ 使
+$|v_k|=\max_i|v_i|>0$。取特征方程第 $k$ 行，
+$\sum_{j=1}^na_{kj}v_j=\lambda v_k$，移项得
+\[
+(\lambda-a_{kk})v_k=\sum_{j\ne k}a_{kj}v_j.
+\]
+对复数取模并用三角不等式，
+\[
+|\lambda-a_{kk}|\,|v_k|
+\le\sum_{j\ne k}|a_{kj}|\,|v_j|
+\le\left(\sum_{j\ne k}|a_{kj}|\right)|v_k|.
+\]
+除以 $|v_k|>0$ 得所述圆盘包含关系。若对每个 $i$ 都有
+$|a_{ii}|>\sum_{j\ne i}|a_{ij}|$，则原点不在任何圆盘中，所以 $\lambda=0$ 不能是特征值。方阵没有零特征值当且仅当可逆。因此这一谱圆盘结论包含严格行对角占优可逆判别作为推论，但它更强，因为给出了全部复特征值的位置限制。
+
+\section*{例 762\quad 正定矩阵序关系对求逆的反向保持}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A,B$ 都是实对称正定矩阵，而且 $A-B$ 半正定。证明 $B^{-1}-A^{-1}$ 半正定。不得使用一般非交换矩阵的逐项不等式除法。
+\paragraph{证明}
+由 $B$ 正定，可取可逆实对称正定平方根 $B^{1/2}$。令
+$C=B^{-1/2}AB^{-1/2}$。因为 $A-B$ 半正定，对任意 $x$，
+\[
+x^{\mathsf T}(C-I)x
+=(B^{-1/2}x)^{\mathsf T}(A-B)(B^{-1/2}x)\ge0.
+\]
+因此 $C-I$ 半正定，且 $C$ 正定；由谱定理，$C$ 的全部实特征值 $\lambda_i\ge1$。于是
+$I-C^{-1}$ 的特征值为 $1-\lambda_i^{-1}\ge0$，故它半正定。再计算
+\[
+A^{-1}=B^{-1/2}C^{-1}B^{-1/2},
+\quad
+B^{-1}=B^{-1/2}IB^{-1/2}.
+\]
+所以
+$B^{-1}-A^{-1}=B^{-1/2}(I-C^{-1})B^{-1/2}$。
+可逆合同变换保持半正定性，因此该差矩阵半正定，完成证明。这一证明严格区分矩阵不等式的二次型意义与逐元比较；即使 $A,B$ 不交换，结论仍成立。
+
+\section*{例 763\quad 非负行随机矩阵的全部复特征值单位圆界}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $P=(p_{ij})$ 是 $n$ 阶实矩阵，$p_{ij}\ge0$ 且对每一行 $\sum_jp_{ij}=1$。证明1为 $P$ 的特征值，并证明任意复特征值 $\lambda$ 均满足 $|\lambda|\le1$。
+\paragraph{证明}
+令 $\mathbf1=(1,\ldots,1)^{\mathsf T}$，由每行元素和为1，
+$(P\mathbf1)_i=\sum_jp_{ij}=1$，所以
+$P\mathbf1=\mathbf1$，而 $\mathbf1\ne0$，故1是特征值。任取另一复特征值 $\lambda$ 及非零复特征向量 $v$，满足 $Pv=\lambda v$。取下标 $k$ 使
+$|v_k|=\max_j|v_j|>0$。根据第 $k$ 行，
+\[
+|\lambda|\,|v_k|
+=|(Pv)_k|
+=\left|\sum_jp_{kj}v_j\right|
+\le\sum_jp_{kj}|v_j|
+\le\left(\sum_jp_{kj}\right)|v_k|
+=|v_k|.
+\]
+其中第一不等式是复数三角不等式，第二不等式依赖 $p_{kj}\ge0$。除以正数 $|v_k|$，得
+$|\lambda|\le1$。因此整个复谱位于闭单位圆盘内，且1位于谱上。这比只知道常数向量是特征向量更强；若删去非负性，行和为1的矩阵也可能存在模大于1的特征值。
+
+\section*{例 764\quad 互异实谱矩阵的Lagrange多项式谱投影恒等式}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实 $n$ 阶矩阵 $A$ 有 $n$ 个互异的实特征值 $\lambda_1,\ldots,\lambda_n$。对每个 $k$ 定义
+\[
+P_k=\prod_{j\ne k}\frac{A-\lambda_jI}{\lambda_k-\lambda_j}.
+\]
+证明 $P_k^2=P_k$、$P_kP_\ell=0$（$k\ne\ell$）、$\sum_kP_k=I$，以及 $A=\sum_k\lambda_kP_k$。
+\paragraph{证明}
+由于 $A$ 有 $n$ 个互异实特征值，它在实数域可对角化。存在可逆实矩阵 $S$，使
+$A=SDS^{-1}$，$D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。定义 Lagrange 多项式
+$\ell_k(t)=\prod_{j\ne k}(t-\lambda_j)/(\lambda_k-\lambda_j)$，它满足
+$\ell_k(\lambda_i)=\delta_{ki}$。对矩阵代入与相似变换可交换，所以
+\[
+P_k=\ell_k(A)=S\ell_k(D)S^{-1}
+=S E_{kk}S^{-1},
+\]
+其中 $E_{kk}$ 是只有第 $k$ 个对角元为1的对角投影矩阵。显然
+$E_{kk}^2=E_{kk}$，
+$E_{kk}E_{\ell\ell}=0$ 对 $k\ne\ell$，
+$\sum_kE_{kk}=I$，
+$\sum_k\lambda_kE_{kk}=D$。用相似变换把这些恒等式同时转回，
+$P_k^2=P_k$、
+$P_kP_\ell=0$、
+$\sum_kP_k=I$、
+$\sum_k\lambda_kP_k=A$。因为所有分母 $\lambda_k-\lambda_j$ 非零，公式合法。结论给出从单一矩阵多项式构造全部特征子空间投影的显式方法，而不要求 $A$ 本身对称。
+
+\section*{例 765\quad 实反对称矩阵Cayley变换的正交性与特殊行列式}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A^{\mathsf T}=-A$ 为实 $n$ 阶矩阵。证明 $I+A$ 可逆，定义
+$Q=(I-A)(I+A)^{-1}$，证明 $Q^{\mathsf T}Q=I$ 且 $\det Q=1$。
+\paragraph{证明}
+若 $(I+A)x=0$，左乘 $x^{\mathsf T}$ 得
+$x^{\mathsf T}x+x^{\mathsf T}Ax=0$。由于 $A$ 反对称，
+$x^{\mathsf T}Ax=-(x^{\mathsf T}Ax)$，所以该标量为零，推出 $\|x\|^2=0$、$x=0$。因此 $I+A$ 可逆；同样把 $A$ 换成 $-A$ 得 $I-A$ 也可逆。因为 $I\pm A$ 是同一矩阵 $A$ 的多项式，它们彼此交换，其逆也与它们交换。计算转置：
+\[
+Q^{\mathsf T}
+=[(I+A)^{-1}]^{\mathsf T}(I-A)^{\mathsf T}
+=(I-A)^{-1}(I+A),
+\]
+使用了 $(I+A)^{\mathsf T}=I-A$。故
+\[
+Q^{\mathsf T}Q
+=(I-A)^{-1}(I+A)(I-A)(I+A)^{-1}=I,
+\]
+其中中间两因子可交换并抵消。再由转置不改变行列式，
+$\det(I-A)=\det[(I+A)^{\mathsf T}]=\det(I+A)$。因此
+\[
+\det Q=\frac{\det(I-A)}{\det(I+A)}=1.
+\]
+所以 $Q$ 是行列式为正1的正交矩阵；此构造不需要先讨论 $A$ 的复谱。
+% END PROOF BATCH: 046-新增761-765-谱圆盘与矩阵函数.tex
+% BEGIN PROOF BATCH: 047-新增766-770-矩阵方程投影与循环谱.tex
+% 第六批线代766—770：矩阵方程、投影与循环谱。
+\chapter*{扩展证明题766--770：线性映射的结构与解空间}\addcontentsline{toc}{chapter}{扩展证明题766--770}
+
+\section*{例 766\quad 互异谱对角矩阵的Sylvester方程精确可解条件}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_m)$、$E=\operatorname{diag}(\mu_1,\ldots,\mu_n)$，其中 $\lambda_i,\mu_j\in\mathbb R$。证明对每个 $C\in\mathbb R^{m\times n}$，矩阵方程
+$DX-XE=C$ 都有唯一解的充要条件为
+$\lambda_i\ne\mu_j$ 对所有 $(i,j)$ 成立，并给出解的逐元公式。
+\paragraph{证明}
+设未知矩阵 $X=(x_{ij})$、已知矩阵 $C=(c_{ij})$。因为左乘 $D$ 将第 $i$ 行各元素乘以 $\lambda_i$，右乘 $E$ 将第 $j$ 列各元素乘以 $\mu_j$，所以方程 $DX-XE=C$ 逐元等价于
+\[
+(\lambda_i-\mu_j)x_{ij}=c_{ij}
+\qquad(1\le i\le m,\ 1\le j\le n).
+\]
+如果所有 $\lambda_i-\mu_j$ 非零，则每一个未知元被唯一确定为
+$x_{ij}=c_{ij}/(\lambda_i-\mu_j)$。这些数构成唯一实矩阵 $X$，回代逐元等式即可验证原方程成立，证明充分性。反过来若存在某对 $(i_0,j_0)$ 使 $\lambda_{i_0}=\mu_{j_0}$，考虑右端 $C$ 在该位置取1、其他位置取0，则对应逐元方程变为 $0\cdot x_{i_0j_0}=1$，无解。因此“不论右端为何都有唯一解”不可能成立。此外当 $C=0$ 时该位置的 $x_{i_0j_0}$ 可任意取值，亦说明唯一性失效。故题给条件充要。该证明适用矩形未知矩阵，而非只对方阵或正定矩阵成立。
+
+\section*{例 767\quad 交换半正定矩阵的反交换和仍半正定}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A,B$ 为实对称半正定矩阵，且 $AB=BA$。证明 $AB+BA$ 半正定，并说明去掉交换条件后这一结论未必成立，给出二阶反例。
+\paragraph{证明}
+因为 $A,B$ 均为实对称且可交换，可以在实正交基中同时对角化。具体地，由 $A$ 的实对称谱定理将空间分解为其特征子空间；$B$ 与 $A$ 交换保证每个这样的子空间对 $B$ 不变，再在每个子空间内对称正交对角化 $B$，从而得到公共正交矩阵 $Q$，使
+$A=Q\operatorname{diag}(a_i)Q^{\mathsf T}$、
+$B=Q\operatorname{diag}(b_i)Q^{\mathsf T}$，其中 $a_i,b_i\ge0$。所以
+\[
+AB+BA=Q\operatorname{diag}(2a_ib_i)Q^{\mathsf T},
+\]
+全部对角元素非负，故该矩阵半正定。
+为证明交换条件不可随意删除，取
+$A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、
+$B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$。二者均实对称半正定，因为
+$x^{\mathsf T}Ax=x_1^2\ge0$，
+$x^{\mathsf T}Bx=(x_1+x_2)^2\ge0$，但
+\[
+AB+BA=\begin{pmatrix}2&1\\1&0\end{pmatrix}
+\]
+的行列式为 $-1<0$，实对称二阶矩阵有一正一负特征值，故不半正定。此时 $AB\ne BA$，确证不能省略交换假设。
+
+\section*{例 768\quad 满行秩矩形矩阵生成的正交行空间投影}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A\in\mathbb R^{m\times n}$ 满行秩，$m\le n$。定义
+$P=A^{\mathsf T}(AA^{\mathsf T})^{-1}A$。证明 $P$ 是 $\mathbb R^n$ 上投影到 $\operatorname{Im}A^{\mathsf T}$ 的正交投影矩阵，并证明 $\operatorname{rank}P=m$。
+\paragraph{证明}
+因为 $A$ 满行秩，$A^{\mathsf T}:\mathbb R^m\to\mathbb R^n$ 为单射，所以对任意非零 $y\in\mathbb R^m$，
+$y^{\mathsf T}AA^{\mathsf T}y=\|A^{\mathsf T}y\|^2>0$，故
+$AA^{\mathsf T}$ 实对称正定可逆，$P$ 定义合法。由于
+$(AA^{\mathsf T})^{-1}$ 对称，有 $P^{\mathsf T}=P$。又
+\[
+P^2=A^{\mathsf T}(AA^{\mathsf T})^{-1}
+AA^{\mathsf T}(AA^{\mathsf T})^{-1}A=P.
+\]
+因此 $P$ 是实对称幂等矩阵，为正交投影。它的像包含于
+$\operatorname{Im}A^{\mathsf T}$；反过来对任何 $v=A^{\mathsf T}y$，
+\[
+Pv=A^{\mathsf T}(AA^{\mathsf T})^{-1}AA^{\mathsf T}y
+=A^{\mathsf T}y=v.
+\]
+所以 $P$ 在整个行空间上恒为恒等映射，恰投影到该子空间。因为
+$\dim\operatorname{Im}A^{\mathsf T}
+=\operatorname{rank}A^{\mathsf T}=\operatorname{rank}A=m$，得到
+$\operatorname{rank}P=m$。该结论允许 $m<n$，不是只能在方阵可逆情形出现。
+
+\section*{例 769\quad 满行秩宽矩阵的最大子式构造非零核向量}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A$ 为实 $n\times(n+1)$ 矩阵，$\operatorname{rank}A=n$。记 $A_j$ 为删去第 $j$ 列所得的 $n$ 阶矩阵。定义
+$v_j=(-1)^{j+1}\det A_j$（$j=1,\ldots,n+1$）。证明 $v\ne0$ 且 $Av=0$，并证明它生成 $\ker A$。
+\paragraph{证明}
+因为 $\operatorname{rank}A=n$，存在至少一个非零 $n$ 阶子式，而 $A$ 恰有 $n+1$ 列，所以每个 $n$ 阶列子式都是某个删去一列的行列式 $\det A_j$，其中至少一个不为零。因此 $v\ne0$。为证明 $Av=0$，对任意行指标 $i\in\{1,\ldots,n\}$，构造一个 $(n+1)\times(n+1)$ 方阵 $M_i$：其前 $n$ 行是原矩阵 $A$，最后一行复制 $A$ 的第 $i$ 行。由于 $M_i$ 有两行相同，$\det M_i=0$。沿最后一行展开行列式，
+\[
+0=\det M_i
+=\sum_{j=1}^{n+1}(-1)^{n+1+j}a_{ij}\det A_j.
+\]
+乘以共同符号 $(-1)^{n+2}$，得到
+$\sum_j(-1)^{j+1}a_{ij}\det A_j
+=\sum_j a_{ij}v_j=0$。这正是 $Av$ 的第 $i$ 分量为零，故 $Av=0$。最后由秩—零化度定理，
+$\dim\ker A=(n+1)-n=1$。已得到非零 $v\in\ker A$，故 $\ker A=\operatorname{span}\{v\}$。此构造给出了核的一条具体代数余子式公式，而非仅证明核非空。
+
+\section*{例 770\quad 循环置换矩阵的完整复谱与特征向量构造}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $C\in M_n(\mathbb R)$ 为右循环位移矩阵：
+$C(x_1,\ldots,x_n)^{\mathsf T}=(x_n,x_1,\ldots,x_{n-1})^{\mathsf T}$。证明 $C^n=I$，其在复数域的全部特征值恰为 $n$ 次单位根，并证明这些特征值互异，因此 $C$ 在复数域可对角化。
+\paragraph{证明}
+右循环位移把各坐标向后移动一位，连续作用 $n$ 次，每个坐标都回到原位，因此 $C^n=I$。若 $Cv=\lambda v$ 且 $v\ne0$，则
+$C^nv=\lambda^nv=v$，所以 $\lambda^n=1$。这证明全部特征值都在 $n$ 次单位根中。反向任取满足 $\lambda^n=1$ 的复数 $\lambda$，定义向量
+$v=(1,\lambda^{-1},\lambda^{-2},\ldots,\lambda^{-(n-1)})^{\mathsf T}$。它非零。对 $j\ge2$，
+$(Cv)_j=v_{j-1}=\lambda^{-(j-2)}
+=\lambda v_j$；对 $j=1$，
+$(Cv)_1=v_n=\lambda^{-(n-1)}=\lambda$，因为 $\lambda^n=1$，也等于 $\lambda v_1$。故 $Cv=\lambda v$。因此每个 $n$ 次单位根都是特征值。复数域中方程 $\lambda^n=1$ 具有 $n$ 个互异根
+$e^{2\pi ik/n}$（$k=0,\ldots,n-1$），所以 $n$ 阶矩阵 $C$ 有 $n$ 个互异复特征值，对应特征向量线性无关，故可在复数域对角化。注意实数域未必可对角化，因为可能有非实单位根。
+% END PROOF BATCH: 047-新增766-770-矩阵方程投影与循环谱.tex
+% BEGIN PROOF BATCH: 048-新增771-775-矩形分块与权差矩阵.tex
+% 第六批线代771—775：矩形投影、正定分块与权差矩阵。
+\chapter*{扩展证明题771--775：结构矩阵的秩与谱界}\addcontentsline{toc}{chapter}{扩展证明题771--775}
+
+\section*{例 771\quad 正定二次型在单一线性约束下的精确最小值}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A$ 为实对称正定 $n$ 阶矩阵，$c\in\mathbb R^n$ 为非零向量。在约束 $c^{\mathsf T}x=1$ 下，证明
+\[
+\min_x x^{\mathsf T}Ax=\frac1{c^{\mathsf T}A^{-1}c},
+\]
+并证明唯一取等点为
+$x_*=A^{-1}c/(c^{\mathsf T}A^{-1}c)$。
+\paragraph{证明}
+因为 $A$ 实对称正定，可定义可逆实对称平方根 $A^{1/2}$ 与逆平方根 $A^{-1/2}$。并且
+$c^{\mathsf T}A^{-1}c>0$，因为 $A^{-1}$ 仍正定且 $c\ne0$。对任何满足 $c^{\mathsf T}x=1$ 的实向量 $x$，将约束写成
+\[
+1=c^{\mathsf T}x=(A^{-1/2}c)^{\mathsf T}(A^{1/2}x).
+\]
+对两个欧氏向量应用 Cauchy–Schwarz 不等式，得到
+\[
+1^2\le\|A^{-1/2}c\|^2\|A^{1/2}x\|^2
+=(c^{\mathsf T}A^{-1}c)(x^{\mathsf T}Ax).
+\]
+因此
+$x^{\mathsf T}Ax\ge1/(c^{\mathsf T}A^{-1}c)$。
+等号当且仅当 $A^{1/2}x$ 与 $A^{-1/2}c$ 成比例，即
+$x=tA^{-1}c$。代入约束得
+$t(c^{\mathsf T}A^{-1}c)=1$，所以比例系数唯一为
+$t=1/(c^{\mathsf T}A^{-1}c)$。于是唯一可能的等号点为
+$x_*=A^{-1}c/(c^{\mathsf T}A^{-1}c)$，它显然满足约束，且使 Cauchy–Schwarz 取等，因此确实达到下界。证明同时完成了存在性、数值和唯一性，不依赖矩阵分块 Schur 补判别。
+\section*{例 772\quad 行向量正交矩阵的右逆与最小范数解}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A\in\mathbb R^{m\times n}$，$m\le n$，各行向量两两正交且各行均非零。令
+$D=AA^{\mathsf T}$。证明 $D$ 是正对角矩阵；对任何 $b\in\mathbb R^m$，证明
+$x_*=A^{\mathsf T}D^{-1}b$ 满足 $Ax_*=b$，且是全部解中欧氏范数唯一最小者。
+\paragraph{证明}
+矩阵 $D=AA^{\mathsf T}$ 的第 $(i,j)$ 元是 $A$ 的第 $i$ 行与第 $j$ 行的内积。由两两正交，非对角元都为零；第 $i$ 个对角元等于第 $i$ 行的范数平方，因为每行非零而严格正，所以 $D$ 是正对角矩阵，可逆。
+定义 $x_*=A^{\mathsf T}D^{-1}b$，则
+$Ax_*=AA^{\mathsf T}D^{-1}b=DD^{-1}b=b$，确有解。若 $x$ 是任意其他解，则
+$A(x-x_*)=Ax-Ax_*=0$，故 $z=x-x_*\in\ker A$。由于 $x_*\in\operatorname{Im}A^{\mathsf T}$，存在 $y=D^{-1}b$ 使 $x_*=A^{\mathsf T}y$，所以
+$x_*^{\mathsf T}z=y^{\mathsf T}Az=0$。
+于是 Pythagoras 等式给
+\[
+\|x\|^2=\|x_*+z\|^2=\|x_*\|^2+\|z\|^2\ge\|x_*\|^2.
+\]
+等号当且仅当 $z=0$，即 $x=x_*$，证明唯一最小范数性质。它并不要求 $A$ 方阵可逆。
+
+\section*{例 773\quad 半正定矩阵乘积的单位扰动行列式下界}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A,B$ 是实对称半正定 $n$ 阶矩阵。证明
+$\det(I+AB)\ge1$，并证明等号当且仅当 $AB=0$。注意 $AB$ 未必对称。
+\paragraph{证明}
+由 $A$ 半正定，可定义实对称半正定平方根 $A^{1/2}$。利用矩形乘积的行列式恒等式
+$\det(I+UV)=\det(I+VU)$（这里 $U,V$ 都是 $n$ 阶），对
+$U=A^{1/2}$、$V=A^{1/2}B$ 得
+\[
+\det(I+AB)=\det(I+A^{1/2}BA^{1/2}).
+\]
+设 $C=A^{1/2}BA^{1/2}$。因为 $B$ 半正定，对任意 $x$，
+$x^{\mathsf T}Cx=(A^{1/2}x)^{\mathsf T}B(A^{1/2}x)\ge0$，故 $C$ 是实对称半正定矩阵，特征值 $\lambda_i(C)\ge0$。因此
+$\det(I+C)=\prod_i(1+\lambda_i)\ge1$。
+等号当且仅当全部 $\lambda_i=0$，即 $C=0$。若 $C=0$，则
+$0=\operatorname{tr}C=\operatorname{tr}(AB)$。利用半正定平方根，
+$\operatorname{tr}(AB)
+=\operatorname{tr}[(B^{1/2}A^{1/2})^{\mathsf T}(B^{1/2}A^{1/2})]$，
+所以迹为零迫使 $B^{1/2}A^{1/2}=0$，进而
+$BA=B^{1/2}(B^{1/2}A^{1/2})A^{1/2}=0$，转置得 $AB=0$。反向若 $AB=0$，显然 $\det(I+AB)=1$。证明完整处理了非交换乘积的等号条件。
+
+\section*{例 774\quad 矩形反对称分块矩阵的行列式严格正性}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A\in\mathbb R^{m\times n}$，构造
+$K=\begin{pmatrix}I_m&A\\-A^{\mathsf T}&I_n\end{pmatrix}$。
+证明 $\det K=\det(I_n+A^{\mathsf T}A)>0$，因此 $K$ 在任何实矩阵 $A$ 下均可逆。
+\paragraph{证明}
+从 $K$ 的第二个块行加上 $A^{\mathsf T}$ 倍的第一个块行（对应左乘可逆且行列式为1的块下三角矩阵），得到
+\[
+\begin{pmatrix}
+I_m&A\\0&I_n+A^{\mathsf T}A
+\end{pmatrix}.
+\]
+此分块上三角矩阵的行列式等于两个对角块行列式之积，所以
+\[
+\det K=\det I_m\det(I_n+A^{\mathsf T}A)
+=\det(I_n+A^{\mathsf T}A).
+\]
+对任意非零 $x\in\mathbb R^n$，
+\[
+x^{\mathsf T}(I_n+A^{\mathsf T}A)x
+=\|x\|^2+\|Ax\|^2>0.
+\]
+所以 $I_n+A^{\mathsf T}A$ 是实对称正定矩阵，其全部特征值严格正，行列式是正特征值之积，故
+$\det(I_n+A^{\mathsf T}A)>0$。
+从而 $\det K>0$，$K$ 可逆。该结果没有要求 $A$ 满秩、方阵或对称，是由正交块耦合的特殊符号结构保证的。
+
+\section*{例 775\quad 完全正权图差二次型的秩与非零谱下界}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $n\ge2$，给定对称严格正权 $w_{ij}=w_{ji}>0$（$i\ne j$），定义实对称矩阵 $L$：
+$L_{ii}=\sum_{j\ne i}w_{ij}$、$L_{ij}=-w_{ij}$（$i\ne j$）。证明
+$\ker L=\operatorname{span}\{\mathbf1\}$、$\operatorname{rank}L=n-1$；若 $w_*=\min_{i<j}w_{ij}$，证明对所有 $\sum_i x_i=0$ 的向量有 $x^{\mathsf T}Lx\ge n w_*\|x\|^2$。
+\paragraph{证明}
+直接展开二次型，
+\[
+x^{\mathsf T}Lx
+=\sum_{i<j}w_{ij}(x_i-x_j)^2\ge0.
+\]
+若 $Lx=0$，则 $x^{\mathsf T}Lx=0$；因为每个权 $w_{ij}>0$ 且每项平方非负，必须所有 $x_i-x_j=0$，即 $x$ 为常数向量。反过来对 $\mathbf1=(1,\ldots,1)^{\mathsf T}$，每行元素之和为零，所以 $L\mathbf1=0$。故
+$\ker L=\operatorname{span}\{\mathbf1\}$，零化度为1，秩—零化度定理给 $\operatorname{rank}L=n-1$。
+再假设 $\sum_i x_i=0$。因 $w_{ij}\ge w_*$，
+\[
+x^{\mathsf T}Lx\ge w_*\sum_{i<j}(x_i-x_j)^2.
+\]
+而展开平方可得恒等式
+$\sum_{i<j}(x_i-x_j)^2
+=n\sum_i x_i^2-(\sum_i x_i)^2$。
+在零和条件下第二项消失，因此
+$x^{\mathsf T}Lx\ge n w_*\sum_i x_i^2=n w_*\|x\|^2$。
+这同时给出公共零方向之外的严格定量下界，不只是证明半正定性。
+% END PROOF BATCH: 048-新增771-775-矩形分块与权差矩阵.tex
+% BEGIN PROOF BATCH: 049-新增776-780-离散概率与组合期望.tex
+% 第六批概率776—780：随机排列、不放回相邻计数。
+\chapter*{扩展证明题776--780：离散概率和组合期望}\addcontentsline{toc}{chapter}{扩展证明题776--780}
+
+\section*{例 776\quad Poisson计数奇偶概率的双曲指数闭式}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $N\sim\operatorname{Poisson}(\lambda)$，$\lambda>0$。证明
+\[
+P(N\text{为偶数})=\frac{1+e^{-2\lambda}}2,\quad
+P(N\text{为奇数})=\frac{1-e^{-2\lambda}}2.
+\]
+要求从概率质量函数直接推导，不套用二项分布的奇偶公式。
+\paragraph{证明}
+Poisson 分布的概率质量函数为
+$P(N=k)=e^{-\lambda}\lambda^k/k!$（$k=0,1,\ldots$）。因为指数级数绝对收敛，可以按奇偶指标分拆。记偶数概率 $p_e$、奇数概率 $p_o$，则
+\[
+p_e+p_o=\sum_{k=0}^\infty e^{-\lambda}\frac{\lambda^k}{k!}=1.
+\]
+另一方面两者之差为
+\[
+p_e-p_o
+=e^{-\lambda}\sum_{k=0}^\infty\frac{(-1)^k\lambda^k}{k!}
+=e^{-\lambda}e^{-\lambda}=e^{-2\lambda}.
+\]
+联立
+$p_e+p_o=1$、$p_e-p_o=e^{-2\lambda}$，解得
+$p_e=(1+e^{-2\lambda})/2$、
+$p_o=(1-e^{-2\lambda})/2$。
+当 $\lambda>0$，$0<e^{-2\lambda}<1$，故两个概率都严格介于0和1，并且偶数概率大于奇数概率。这里的闭式来自 Poisson 指数母函数的正负交替求和，而不是由固定次数 Bernoulli 试验的二项分布公式直接替代。
+
+\section*{例 777\quad 随机排列固定点数的一二阶矩与精确方差}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+在 $n\ge2$ 个元素的全部 $n!$ 种排列上等可能随机选择一个排列，令 $X$ 为固定点（映到自身的位置）个数。证明 $EX=1$、$\operatorname{Var}X=1$。
+\paragraph{证明}
+对每个位置 $i$ 定义
+$I_i=\mathbf1_{\{\pi(i)=i\}}$，则
+$X=\sum_{i=1}^nI_i$。在等可能随机排列中，位置 $i$ 的像在 $n$ 个元素中均匀分布，所以
+$P(I_i=1)=1/n$。由期望线性性，
+$EX=n\cdot(1/n)=1$。求第二矩时，
+\[
+X(X-1)=\sum_{i\ne j}I_iI_j,
+\]
+其中求和按有序不同指标计算。对任意 $i\ne j$，同时固定这两个位置的排列数量为 $(n-2)!$，所以
+$E(I_iI_j)=P(\pi(i)=i,\pi(j)=j)
+=(n-2)!/n!=1/[n(n-1)]$。
+共有 $n(n-1)$ 对有序不同指标，故
+$E[X(X-1)]=1$。因为 $X^2=X(X-1)+X$，于是
+$EX^2=1+1=2$，从而
+$\operatorname{Var}X=EX^2-(EX)^2=2-1=1$。
+指标 $I_i$ 并不相互独立，恰恰需要正确使用二点联合固定概率而不是将其错误相乘。
+
+\section*{例 778\quad 不放回抽取序列相邻双成功对的期望}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+袋中共有 $N\ge2$ 个有编号物品，其中恰有 $M$ 个标记物品，$0\le M\le N$。随机打乱后依次不放回抽出全部 $N$ 个。令 $C$ 为相邻两个位置都属于标记物品的相邻位置对数量。证明
+$EC=M(M-1)/N$。
+\paragraph{证明}
+对 $i=1,\ldots,N-1$ 定义指示变量
+$I_i=\mathbf1_{\{\text{第 }i\text{ 与第 }i+1\text{ 个位置都被标记}\}}$。每一个相邻成功对恰对应一个这样的 $i$，故逐样本
+$C=\sum_{i=1}^{N-1}I_i$，即便出现三个连续标记物品，也应正确计作两个相邻对。由于所有排列等可能，固定的第 $i$ 个位置标记概率为 $M/N$；在此前提下，第 $i+1$ 个位置标记的条件概率为 $(M-1)/(N-1)$（当 $M=0$ 时整体联合概率仍为0），所以
+\[
+E I_i=P(I_i=1)=\frac{M(M-1)}{N(N-1)}.
+\]
+由期望线性性，
+\[
+EC=\sum_{i=1}^{N-1}E I_i
+=(N-1)\frac{M(M-1)}{N(N-1)}
+=\frac{M(M-1)}N.
+\]
+公式在 $M=0,1$ 时给零，在 $M=N$ 时给 $N-1$，分别与无成功对及所有相邻对皆成功的极端情形一致。不需要各相邻对指标独立，事实上它们通常相关。
+
+\section*{例 779\quad 不同成功概率几何等待之和的分段显式分布}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X,Y$ 独立，分别服从正整数几何分布
+$P(X=k)=p(1-p)^{k-1}$、
+$P(Y=k)=q(1-q)^{k-1}$，其中 $0<p,q<1$ 且 $p\ne q$。证明对每个整数 $n\ge2$，
+\[
+P(X+Y=n)=\frac{pq[(1-q)^{n-1}-(1-p)^{n-1}]}{p-q}.
+\]
+并证明所得概率非负。
+\paragraph{证明}
+因为 $X,Y$ 独立且都是正整数值，事件 $X+Y=n$ 恰对应互斥的情况
+$X=k$、$Y=n-k$（$k=1,\ldots,n-1$）。所以离散卷积给
+\[
+P(X+Y=n)
+=\sum_{k=1}^{n-1}p(1-p)^{k-1}q(1-q)^{n-k-1}.
+\]
+令 $a=1-p$、$b=1-q$。因 $p\ne q$，有 $a\ne b$，用有限几何和恒等式
+$\sum_{j=0}^{n-2}a^jb^{n-2-j}
+=(b^{n-1}-a^{n-1})/(b-a)$，
+得到
+\[
+P(X+Y=n)
+=pq\,\frac{(1-q)^{n-1}-(1-p)^{n-1}}{(1-q)-(1-p)}
+=\frac{pq[(1-q)^{n-1}-(1-p)^{n-1}]}{p-q}.
+\]
+因 $0<a,b<1$ 且函数 $t\mapsto t^{n-1}$ 对 $t>0$ 严格递增，分子中幂差与底数差 $b-a=p-q$ 同号，所以其比值严格正；再乘 $pq>0$，概率严格正。该公式没有把两种不同参数的几何变量误当成同参数的负二项分布。
+
+\section*{例 780\quad 随机排列中首次标记位置的精确期望}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+在 $N$ 个位置中等可能选择 $M$ 个标记位置，$1\le M\le N$。令 $T$ 为最靠前的标记位置序号。证明
+$ET=(N+1)/(M+1)$。
+\paragraph{证明}
+因为恰有 $M$ 个不同标记位置且全部 $M$ 元子集等可能，对整数 $k$ 满足 $0\le k\le N-M$，事件 $T>k$ 表示前 $k$ 个位置没有标记，全部 $M$ 个标记都落在后面 $N-k$ 个位置，故
+\[
+P(T>k)=\frac{\binom{N-k}{M}}{\binom NM}.
+\]
+当 $k>N-M$，后面位置不足 $M$ 个，该概率为零。对取正整数值的 $T$，尾和公式
+$ET=\sum_{k=0}^\infty P(T>k)$ 成立，因为逐样本 $T=\sum_{k=0}^{T-1}1$，交换非负求和与期望即可。因此
+\[
+ET=\frac1{\binom NM}\sum_{k=0}^{N-M}\binom{N-k}{M}
+=\frac1{\binom NM}\sum_{j=M}^N\binom jM.
+\]
+应用组合数的“冰球杆”恒等式
+$\sum_{j=M}^N\binom jM=\binom{N+1}{M+1}$，它可由 Pascal 公式
+$\binom jM=\binom{j+1}{M+1}-\binom j{M+1}$ 逐项望远镜证明。故
+\[
+ET=\frac{\binom{N+1}{M+1}}{\binom NM}
+=\frac{N+1}{M+1}.
+\]
+当 $M=N$ 时结果为1，符合每个位置都标记的极端情形。
+% END PROOF BATCH: 049-新增776-780-离散概率与组合期望.tex
+% BEGIN PROOF BATCH: 050-新增781-785-连续变换与条件律.tex
+% 第六批概率781—785：连续变量变换及条件律。
+\chapter*{扩展证明题781--785：连续联合分布与条件密度}\addcontentsline{toc}{chapter}{扩展证明题781--785}
+
+\section*{例 781\quad 均匀角度正弦变换的边缘奇性密度}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $\Theta\sim U(0,\pi/2)$，令 $Y=\sin\Theta$。证明 $Y$ 的密度为
+$f_Y(y)=2/[\pi\sqrt{1-y^2}]$（$0<y<1$），并证明它在 $y\uparrow1$ 处虽无界但积分仍为1。
+\paragraph{证明}
+在 $\Theta\in(0,\pi/2)$ 上，正弦函数严格递增且从0映到1。对 $0<y<1$，分布函数
+\[
+F_Y(y)=P(\sin\Theta\le y)
+=P(\Theta\le\arcsin y)
+=\frac{\arcsin y}{\pi/2}
+=\frac2\pi\arcsin y.
+\]
+在 $y\le0$ 时分布函数为0，在 $y\ge1$ 时为1。对内点求导，链式法则给
+\[
+f_Y(y)=F_Y'(y)=\frac2{\pi\sqrt{1-y^2}},
+\qquad 0<y<1.
+\]
+当 $y\uparrow1$，分母趋零，因此密度无界；但它是可积的根式奇性，因为
+\[
+\int_0^1f_Y(y)dy
+=\frac2\pi[\arcsin y]_0^1
+=\frac2\pi\cdot\frac\pi2=1.
+\]
+不存在位于端点 $y=1$ 的原子概率，因为 $\Theta$ 具有连续均匀分布，恰等于 $\pi/2$ 的概率为0。这个例子说明变换后密度可以在边界发散而不影响其作为概率密度的合法性。
+
+\section*{例 782\quad 异率指数变量固定总和后的截断指数条件密度}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X\sim\operatorname{Exp}(\lambda)$、$Y\sim\operatorname{Exp}(\mu)$ 相互独立，$\lambda,\mu>0$ 且 $\lambda\ne\mu$，令 $S=X+Y$。证明给定 $S=s>0$ 时，$X$ 的条件密度为
+\[
+f_{X\mid S}(x\mid s)=
+\frac{(\lambda-\mu)e^{-(\lambda-\mu)x}}{1-e^{-(\lambda-\mu)s}}
+\quad (0<x<s).
+\]
+\paragraph{证明}
+独立性给原联合密度
+$f_{X,Y}(x,y)=\lambda\mu e^{-\lambda x-\mu y}$，支持在 $x,y>0$。作变量变换
+$(x,y)\mapsto(x,s=x+y)$，反变换为 $y=s-x$，Jacobi 绝对值为1。故
+\[
+f_{X,S}(x,s)=\lambda\mu e^{-\lambda x-\mu(s-x)}
+=\lambda\mu e^{-\mu s}e^{-(\lambda-\mu)x},
+\quad 0<x<s.
+\]
+对 $x$ 积分得到边缘密度
+\[
+f_S(s)=\lambda\mu e^{-\mu s}
+\int_0^se^{-(\lambda-\mu)u}du
+=\lambda\mu e^{-\mu s}
+\frac{1-e^{-(\lambda-\mu)s}}{\lambda-\mu},
+\]
+对 $s>0$ 严格正；当 $\lambda-\mu<0$ 时分子、分母同负，仍正。于是按连续条件密度定义，
+\[
+f_{X\mid S}(x\mid s)
+=\frac{f_{X,S}(x,s)}{f_S(s)}
+=\frac{(\lambda-\mu)e^{-(\lambda-\mu)x}}{1-e^{-(\lambda-\mu)s}},
+\quad 0<x<s.
+\]
+其积分为1由边缘密度归一化构造保证，也可直接计算。与同率情形的条件均匀分布不同，异率时条件密度随 $x$ 指数变化。
+
+\section*{例 783\quad 标准正态变量符号与绝对值的独立性}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $Z\sim N(0,1)$，定义 $R=|Z|$ 与 $S=\mathbf1_{\{Z\ge0\}}$。证明 $S$ 为 Bernoulli$(1/2)$，并证明 $R$ 与 $S$ 独立。
+\paragraph{证明}
+标准正态分布密度
+$\varphi(z)=(2\pi)^{-1/2}e^{-z^2/2}$ 关于原点对称，所以
+$P(Z\ge0)=P(Z\le0)=1/2$，且 $P(Z=0)=0$。故 $S$ 服从 Bernoulli$(1/2)$。
+为证独立，任取 $r\ge0$，有
+\[
+P(R\le r,S=1)=P(0\le Z\le r)
+=\int_0^r\varphi(z)dz.
+\]
+另一方面
+$P(R\le r)=P(-r\le Z\le r)=2\int_0^r\varphi(z)dz$，所以
+$P(R\le r,S=1)=\frac12P(R\le r)=P(S=1)P(R\le r)$。
+对 $S=0$，
+$P(R\le r,S=0)=P(-r\le Z<0)
+=\int_{-r}^0\varphi(z)dz
+=\int_0^r\varphi(z)dz$，同样等于
+$P(S=0)P(R\le r)$。当 $r<0$ 时各 $R\le r$ 事件均为空。由于所有半直线 $\{R\le r\}$ 生成 $R$ 的分布事件，而 $S$ 仅取0、1，上述分解足以证明二者独立。虽然 $Z$ 完全由其符号与绝对值确定，这两个组成变量本身仍可以独立。
+
+\section*{例 784\quad 曲线条件事件下均匀样本的条件密度与均值}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X,Y$ 相互独立且均服从 $U(0,1)$，令事件 $E=\{X+Y^2\le1\}$。证明
+$P(E)=2/3$，并求出 $X$ 在事件 $E$ 条件下的密度及条件均值。
+\paragraph{证明}
+$(X,Y)$ 在单位方形上联合密度为1。事件 $E$ 给出区域
+$0\le y\le\sqrt{1-x}$、$0\le x\le1$，所以
+\[
+P(E)=\int_0^1\int_0^{\sqrt{1-x}}dy\,dx
+=\int_0^1\sqrt{1-x}\,dx=\frac23.
+\]
+因 $P(E)>0$，条件分布有定义。对任意小区间 $[x,x+dx]$，事件同时满足 $E$ 的允许 $y$ 长度为 $\sqrt{1-x}$，所以其未归一化的 $X$ 边缘密度为 $\sqrt{1-x}$。除以事件概率得
+\[
+f_{X\mid E}(x)=\frac32\sqrt{1-x},\quad0<x<1,
+\]
+其他地方为0。核的积分确为
+$(3/2)\cdot(2/3)=1$。由条件密度，
+\[
+E(X\mid E)
+=\frac32\int_0^1x\sqrt{1-x}\,dx.
+\]
+令 $u=1-x$，得到
+$\int_0^1x\sqrt{1-x}dx
+=\int_0^1(1-u)u^{1/2}du
+=2/3-2/5=4/15$。
+所以
+$E(X\mid E)=(3/2)(4/15)=2/5$。这里条件事件由抛物线边界确定，并非直线三角形截断。
+
+\section*{例 785\quad 两独立均匀变量固定总和后的条件均匀区间}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X,Y$ 独立且均服从 $U(0,1)$，$S=X+Y$。证明对 $0<s<2$，$X\mid(S=s)$ 在区间
+$[\max(0,s-1),\min(1,s)]$ 上均匀分布；并证明
+$E(X\mid S=s)=s/2$。
+\paragraph{证明}
+原联合密度在单位正方形为1。令新变量 $S=X+Y$，保留 $X$，反变换 $y=s-x$ 的 Jacobi 绝对值为1，所以
+$f_{X,S}(x,s)=1$ 当且仅当
+$0<x<1$ 且 $0<s-x<1$，其他位置为零。
+固定 $0<s<2$ 时，上述条件等价于
+$a(s)<x<b(s)$，其中
+$a(s)=\max(0,s-1)$、
+$b(s)=\min(1,s)$，且区间长度
+$\ell(s)=b(s)-a(s)>0$。
+对 $x$ 积分得
+$f_S(s)=\ell(s)$，即熟知的三角形密度：$0<s\le1$ 时 $\ell(s)=s$，$1<s<2$ 时 $\ell(s)=2-s$。因此条件密度
+\[
+f_{X\mid S}(x\mid s)=\frac{f_{X,S}(x,s)}{f_S(s)}
+=\frac1{\ell(s)}\mathbf1_{(a(s),b(s))}(x),
+\]
+是给定区间上的均匀密度。其条件均值为区间中点
+$[a(s)+b(s)]/2$。当 $0<s\le1$，中点为 $s/2$；当 $1<s<2$，中点为 $(s-1+1)/2=s/2$。故全部 $0<s<2$ 都有
+$E(X\mid S=s)=s/2$。这与 $X,Y$ 的可交换对称性一致，但通过条件密度明确给出了全部条件分布。
+% END PROOF BATCH: 050-新增781-785-连续变换与条件律.tex
+% BEGIN PROOF BATCH: 051-新增786-790-参数估计与效率证明.tex
+% 第六批统计786—790：尺度与约束极大似然、线性估计。
+\chapter*{扩展证明题786--790：参数估计与效率证明}\addcontentsline{toc}{chapter}{扩展证明题786--790}
+
+\section*{例 786\quad Laplace尺度参数极大似然与无偏绝对矩估计}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布，密度
+$f_\theta(x)=(2\theta)^{-1}e^{-|x|/\theta}$，$x\in\mathbb R$，未知 $\theta>0$，$n\ge1$。证明在样本至少一个观测非零时唯一极大似然估计是
+$\widehat\theta=n^{-1}\sum_i|X_i|$，并证明它无偏且方差为 $\theta^2/n$。
+\paragraph{证明}
+令 $S=\sum_{i=1}^n|x_i|$。独立样本似然函数为
+$L(\theta)=(2\theta)^{-n}e^{-S/\theta}$，因此
+$\ell(\theta)=\ln L(\theta)=-n\ln2-n\ln\theta-S/\theta$。
+在样本至少一个观测非零时 $S>0$。求导得
+\[
+\ell'(\theta)=-\frac n\theta+\frac S{\theta^2}
+=\frac{S-n\theta}{\theta^2}.
+\]
+所以当 $0<\theta<S/n$ 时导数正，当 $\theta>S/n$ 时导数负，唯一全局极大点为
+$\widehat\theta=S/n$。由于原分布关于0对称，对 $Y=|X|$，其 $y>0$ 密度为
+$f_Y(y)=f_X(y)+f_X(-y)=\theta^{-1}e^{-y/\theta}$，故 $Y$ 是率 $1/\theta$ 的指数变量，具有均值 $\theta$、方差 $\theta^2$。独立性保留在 $|X_i|$ 上，因此
+\[
+E\widehat\theta=\frac1n\sum_iE|X_i|=\theta,
+\qquad
+\operatorname{Var}\widehat\theta
+=\frac1{n^2}\sum_i\theta^2=\frac{\theta^2}{n}.
+\]
+连续分布下所有观测同时为零的概率为零，故该退化样本不影响通常的极大似然结论；若真的 $S=0$，似然在 $\theta\downarrow0$ 无界而无正参数内极大点，需如题所述排除。
+
+\section*{例 787\quad 非负约束正态均值的截断极大似然唯一解}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_i$ 独立同分布于 $N(\mu,\sigma^2)$，已知 $\sigma^2>0$，但未知均值满足 $\mu\ge0$。证明约束参数空间上的极大似然估计为
+$\widehat\mu=\max(0,\bar X)$，并说明 $\bar X<0$ 时为什么不能直接采用无约束估计。
+\paragraph{证明}
+样本似然的对数除了与 $\mu$ 无关的常数外等于
+\[
+\ell(\mu)=-\frac1{2\sigma^2}\sum_{i=1}^n(X_i-\mu)^2.
+\]
+利用恒等式
+$\sum_i(X_i-\mu)^2
+=\sum_i(X_i-\bar X)^2+n(\mu-\bar X)^2$，
+可知最大化 $\ell$ 等价于在约束 $\mu\ge0$ 下最小化
+$(\mu-\bar X)^2$。如果 $\bar X\ge0$，点 $\mu=\bar X$ 位于合法参数空间，且平方距离唯一达到零，所以极大似然估计为 $\bar X$。如果 $\bar X<0$，任何合法 $\mu\ge0$ 都满足
+$\mu-\bar X>0$，并且 $(\mu-\bar X)^2$ 在该半轴随 $\mu$ 严格增大，因此唯一最小值在边界 $\mu=0$ 取得。两种情况合并为
+$\widehat\mu=\max(0,\bar X)$。若直接在 $\bar X<0$ 时使用无约束最优点 $\bar X$，会给出不属于允许参数空间的负估计，故不合法。
+
+\section*{例 788\quad 正态均值平方的方差修正无偏估计}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，其中 $\mu\in\mathbb R$、$\sigma^2>0$ 都未知，$n\ge2$。记样本均值 $\bar X$ 与无偏样本方差 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。证明
+$T=\bar X^2-S^2/n$ 是 $\mu^2$ 的无偏估计。
+\paragraph{证明}
+由于正态分布有有限二阶矩，
+$E\bar X=\mu$。利用样本独立性，样本均值的方差为
+$\operatorname{Var}\bar X=\sigma^2/n$。由恒等式
+$EZ^2=\operatorname{Var}Z+(EZ)^2$，得到
+\[
+E(\bar X^2)=\frac{\sigma^2}{n}+\mu^2.
+\]
+另一方面，证明通常的无偏样本方差 $S^2$ 的期望为 $\sigma^2$。因为逐样本恒等式
+$\sum_i(X_i-\bar X)^2
+=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2$
+成立，取期望得到
+\[
+E\sum_i(X_i-\bar X)^2
+=n\sigma^2-n\operatorname{Var}\bar X
+=n\sigma^2-\sigma^2=(n-1)\sigma^2.
+\]
+因此 $ES^2=\sigma^2$。用期望线性性，
+\[
+ET=E(\bar X^2)-\frac1nES^2
+=\left(\mu^2+\frac{\sigma^2}{n}\right)-\frac{\sigma^2}{n}
+=\mu^2.
+\]
+所以 $T$ 无偏估计的是总体均值的平方，而不是均值本身。该结论实际上只需要样本独立同分布、均值和方差有限，不依赖正态分布的特殊高阶矩；这里按正态抽样模型陈述更便于考研统计估计使用。
+\section*{例 789\quad 零截距线性回归斜率的最佳线性无偏估计}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设观测 $Y_i=\theta x_i+\varepsilon_i$，$i=1,\ldots,n$，其中已知实数 $x_i$ 不全为零，$E\varepsilon_i=0$，误差相互不相关且方差都为 $\sigma^2>0$。证明所有形如 $T=\sum_iw_iY_i$ 的线性无偏估计中，唯一最小方差者为
+$\widehat\theta=\sum_i x_iY_i/\sum_i x_i^2$，并求其方差。
+\paragraph{证明}
+由 $EY_i=\theta x_i$，要使 $T=\sum_iw_iY_i$ 对所有实数 $\theta$ 无偏，必须且只需
+$\sum_iw_ix_i=1$。因为各误差不相关，
+\[
+\operatorname{Var}T
+=\operatorname{Var}\sum_iw_i\varepsilon_i
+=\sigma^2\sum_iw_i^2.
+\]
+对两个实向量 $(w_i)$、$(x_i)$ 应用 Cauchy–Schwarz，
+\[
+1=\left(\sum_iw_ix_i\right)^2
+\le\left(\sum_iw_i^2\right)\left(\sum_i x_i^2\right).
+\]
+由于已知设计 $x_i$ 不全为零，有 $\sum_i x_i^2>0$，所以
+$\operatorname{Var}T\ge\sigma^2/\sum_i x_i^2$。等号当且仅当权重向量与设计向量成比例，即 $w_i=c x_i$。将无偏条件代入得
+$c\sum_i x_i^2=1$，所以唯一权重为
+$w_i=x_i/\sum_jx_j^2$。相应统计量是
+$\widehat\theta=\sum_i x_iY_i/\sum_i x_i^2$，方差恰为
+$\sigma^2/\sum_i x_i^2$。本题估计的是带不同已知设计系数的共同斜率，不是对同均值观测进行方差倒数加权。
+
+\section*{例 790\quad 对称均匀总体尺度矩估计的依概率相合性}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(-\theta,\theta)$，未知 $\theta>0$，定义矩估计
+$\widehat\theta_n=\sqrt{\frac3n\sum_{i=1}^nX_i^2}$。证明它依概率收敛于 $\theta$；允许使用 Chebyshev 不等式但不得仅凭“样本多就准确”解释。
+\paragraph{证明}
+对 $X\sim U(-\theta,\theta)$，其密度在该区间为 $1/(2\theta)$，故
+\[
+EX^2=\frac1{2\theta}\int_{-\theta}^{\theta}x^2dx=\frac{\theta^2}3,
+\qquad
+EX^4=\frac1{2\theta}\int_{-\theta}^{\theta}x^4dx=\frac{\theta^4}5.
+\]
+因此
+$\operatorname{Var}(X^2)=EX^4-(EX^2)^2
+=\theta^4(1/5-1/9)=4\theta^4/45<\infty$。
+令 $Z_n=\frac3n\sum_iX_i^2$，则由独立性，
+$EZ_n=3EX^2=\theta^2$，
+$\operatorname{Var}Z_n=\frac9n\operatorname{Var}(X^2)
+=4\theta^4/(5n)$。对任意 $\varepsilon>0$，Chebyshev 不等式给
+$P(|Z_n-\theta^2|\ge\varepsilon)
+\le4\theta^4/(5n\varepsilon^2)\to0$，
+故 $Z_n\overset{P}\to\theta^2$。因为 $Z_n\ge0$、$\theta>0$，用恒等式
+$|\sqrt{Z_n}-\theta|
+=|Z_n-\theta^2|/(\sqrt{Z_n}+\theta)
+\le|Z_n-\theta^2|/\theta$，
+可得任意 $\delta>0$ 下
+$P(|\widehat\theta_n-\theta|\ge\delta)
+\le P(|Z_n-\theta^2|\ge\theta\delta)\to0$。于是矩估计 $\widehat\theta_n=\sqrt{Z_n}$ 依概率相合。
+% END PROOF BATCH: 051-新增786-790-参数估计与效率证明.tex
+% BEGIN PROOF BATCH: 052-新增791-795-精确枢轴与MLE边界.tex
+% 第六批统计791—795：精确区间、零频率与非唯一MLE。
+\chapter*{扩展证明题791--795：抽样枢轴与有限样本推断}\addcontentsline{toc}{chapter}{扩展证明题791--795}
+
+\section*{例 791\quad 两独立正态总体样本方差比的精确F枢轴量}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设两组独立正态样本 $X_1,\ldots,X_n\sim N(\mu_1,\sigma_1^2)$、$Y_1,\ldots,Y_m\sim N(\mu_2,\sigma_2^2)$，其中 $n,m\ge2$。记无偏样本方差 $S_X^2,S_Y^2$。证明
+\[
+\frac{S_X^2/\sigma_1^2}{S_Y^2/\sigma_2^2}
+\sim F_{n-1,m-1}.
+\]
+并说明为什么两样本独立不可省略。
+\paragraph{证明}
+对正态总体的独立样本，经典抽样分布定理可由正交变换把标准正态样本向量分解成样本均值方向与其正交补，从而得到
+\[
+U=\frac{(n-1)S_X^2}{\sigma_1^2}\sim\chi^2_{n-1},
+\qquad
+V=\frac{(m-1)S_Y^2}{\sigma_2^2}\sim\chi^2_{m-1}.
+\]
+分别地，$U$ 是 $n-1$ 个独立标准正态的平方和，$V$ 是 $m-1$ 个独立标准正态的平方和。两组原始样本完全独立，故由各组样本函数构成的 $U,V$ 也相互独立。按 $F$ 分布的定义，若 $U\sim\chi^2_r$、$V\sim\chi^2_s$ 相互独立，则
+$(U/r)/(V/s)\sim F_{r,s}$。这里取 $r=n-1$、$s=m-1$，有
+\[
+\frac{U/(n-1)}{V/(m-1)}
+=\frac{S_X^2/\sigma_1^2}{S_Y^2/\sigma_2^2}
+\sim F_{n-1,m-1}.
+\]
+因此目标枢轴量成立。若两组样本相关，虽然两侧各自仍可能服从卡方型分布，但 $U,V$ 不一定独立，不能直接根据定义推出 $F$ 分布。
+
+\section*{例 792\quad 指数总体均值的Gamma枢轴精确双侧置信区间}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于均值参数 $\theta>0$ 的指数分布，密度
+$f_\theta(x)=\theta^{-1}e^{-x/\theta}$（$x>0$）。记 $S=\sum_iX_i$。若 $\chi^2_{2n,\gamma}$ 表示自由度 $2n$ 的卡方分布的 $\gamma$ 分位点，证明置信区间
+\[
+\left[\frac{2S}{\chi^2_{2n,1-\alpha/2}},\,
+\frac{2S}{\chi^2_{2n,\alpha/2}}\right]
+\]
+对任意 $\theta>0$ 具有精确覆盖概率 $1-\alpha$。
+\paragraph{证明}
+令 $Z_i=X_i/\theta$。每个 $Z_i$ 的密度为 $e^{-z}$（$z>0$），即率1指数变量。两倍指数变量 $W_i=2Z_i$ 的密度是
+$\frac12e^{-w/2}$（$w>0$），恰为自由度2的卡方密度；不同样本独立，所以 $W_i$ 相互独立。独立卡方变量相加的自由度相加性质给
+\[
+Q=\sum_{i=1}^nW_i=\frac{2S}{\theta}\sim\chi^2_{2n}.
+\]
+该分布与未知参数 $\theta$ 无关，因此是枢轴量。由分位点定义和卡方分布连续性，
+\[
+P_\theta\bigl(\chi^2_{2n,\alpha/2}\le Q\le
+\chi^2_{2n,1-\alpha/2}\bigr)=1-\alpha.
+\]
+因为全部分位点、$S$、$\theta$ 严格正，可对双边不等式分别乘除正量且注意倒数顺序：
+\[
+\chi^2_{2n,\alpha/2}\le \frac{2S}{\theta}
+\le\chi^2_{2n,1-\alpha/2}
+\quad\Longleftrightarrow\quad
+\frac{2S}{\chi^2_{2n,1-\alpha/2}}
+\le\theta\le
+\frac{2S}{\chi^2_{2n,\alpha/2}}.
+\]
+所以该随机区间包含真参数的概率恰为 $1-\alpha$。此结论针对指数总体的均值尺度参数 $\theta$，不是正态均值或正态方差的卡方区间。
+
+\section*{例 793\quad Poisson总体零频率对零概率函数的无偏估计}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 Poisson$(\lambda)$，$\lambda>0$。定义
+$T_n=n^{-1}\sum_i\mathbf1_{\{X_i=0\}}$。证明 $T_n$ 无偏估计 $e^{-\lambda}$，给出其精确方差，并证明它依概率收敛到 $e^{-\lambda}$。
+\paragraph{证明}
+对 Poisson$(\lambda)$ 随机变量，
+$P(X_i=0)=e^{-\lambda}\lambda^0/0!=e^{-\lambda}$。记
+$I_i=\mathbf1_{\{X_i=0\}}$，则 $I_i$ 服从 Bernoulli$(q)$，其中
+$q=e^{-\lambda}\in(0,1)$。原始样本独立，因而 $I_i$ 也相互独立。由期望线性性，
+\[
+ET_n=\frac1n\sum_iEI_i=\frac1n\cdot nq=q=e^{-\lambda},
+\]
+所以 $T_n$ 是对参数函数 $g(\lambda)=e^{-\lambda}$ 的无偏估计。由于
+$\operatorname{Var}I_i=q(1-q)$，独立性给
+\[
+\operatorname{Var}T_n=\frac1{n^2}\sum_i\operatorname{Var}I_i
+=\frac{e^{-\lambda}(1-e^{-\lambda})}{n}.
+\]
+对任意 $\varepsilon>0$，Chebyshev 不等式给
+$P(|T_n-e^{-\lambda}|\ge\varepsilon)
+\le e^{-\lambda}(1-e^{-\lambda})/(n\varepsilon^2)\to0$。
+因此 $T_n$ 依概率收敛到 $e^{-\lambda}$。注意 $T_n$ 估计的是零计数概率，而非直接无偏估计率参数 $\lambda$。
+
+\section*{例 794\quad 伯努利比例的有限样本统一保守置信区间}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_i$ 独立同分布于 Bernoulli$(p)$，$p\in[0,1]$，$n\ge1$，给定 $0<\alpha<1$。令
+$\bar X=n^{-1}\sum_iX_i$。证明随机区间
+\[
+\left[\bar X-\frac1{2\sqrt{n\alpha}},\,
+\bar X+\frac1{2\sqrt{n\alpha}}\right]\cap[0,1]
+\]
+对所有 $p\in[0,1]$ 的覆盖概率至少为 $1-\alpha$。
+\paragraph{证明}
+因为每个 Bernoulli 指标的期望为 $p$、方差为 $p(1-p)$，且样本相互独立，
+$E\bar X=p$，
+$\operatorname{Var}\bar X=p(1-p)/n$。
+对 $p\in[0,1]$，配方
+$p(1-p)=1/4-(p-1/2)^2\le1/4$，所以
+$\operatorname{Var}\bar X\le1/(4n)$，此界对未知的任意真参数一致成立。取
+$\delta=1/(2\sqrt{n\alpha})>0$。Chebyshev 不等式给
+\[
+P_p(|\bar X-p|\ge\delta)
+\le\frac{\operatorname{Var}\bar X}{\delta^2}
+\le\frac{1/(4n)}{1/(4n\alpha)}=\alpha.
+\]
+因此
+$P_p(|\bar X-p|<\delta)\ge1-\alpha$。这个事件恰意味着真参数 $p$ 落在以 $\bar X$ 为中心、半宽 $\delta$ 的随机区间内。又真实 $p$ 必属于 $[0,1]$，故将区间与 $[0,1]$ 相交不会排除任何原来包含的真实参数，于是截断后的区间覆盖概率仍至少为 $1-\alpha$。该区间是有限样本保证覆盖的保守区间，不需要正态近似，也不声称精确覆盖概率必等于 $1-\alpha$。
+
+\section*{例 795\quad 已知宽度均匀位置族极大似然估计的不唯一性}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(\theta,\theta+h)$，其中宽度 $h>0$ 已知、位置参数 $\theta\in\mathbb R$ 未知。记样本极小与极大值为 $m,M$。证明当 $M-m\le h$ 时，所有极大似然估计恰构成闭区间
+$[M-h,m]$；若 $M-m<h$，则极大似然估计并不唯一。
+\paragraph{证明}
+在标准闭支持约定下，均匀密度为
+$f_\theta(x)=h^{-1}$ 当 $\theta\le x\le\theta+h$，其他地方为零。独立样本似然为
+\[
+L(\theta)=h^{-n}
+\mathbf1_{\{\theta\le x_i\le\theta+h\text{ 对全部 }i\}}.
+\]
+全部样本同时落入区间的条件等价于
+$\theta\le m$ 且 $\theta+h\ge M$，即
+$M-h\le\theta\le m$。当 $M-m\le h$ 时该闭区间非空；在区间内 $L(\theta)=h^{-n}>0$，在区间外 $L(\theta)=0$。因此所有参数
+$\theta\in[M-h,m]$ 都达到相同的全局最大似然值 $h^{-n}$，区间之外的参数均无法达到最大值，故极大似然估计集合恰为这个区间。若 $M-m<h$，则 $M-h<m$，这个区间含无穷多个不同的参数，因此极大似然估计不唯一。若 $M-m=h$，区间退化为单点，此时唯一。对来自合法连续均匀总体的样本，通常 $M-m<h$ 几乎必然成立；该模型说明参数依赖支持可能导致极大似然的整段平坦最优集合。
+% END PROOF BATCH: 052-新增791-795-精确枢轴与MLE边界.tex
+% BEGIN PROOF BATCH: 053-新增796-800-条件估计与后验分析.tex
+% 第六批概率统计796—800：随机均值、Bayes和条件改进。
+\chapter*{扩展证明题796--800：条件估计与后验分析}\addcontentsline{toc}{chapter}{扩展证明题796--800}
+
+\section*{例 796\quad 独立随机样本量下样本均值的精确方差}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_m$ 独立同分布，均值 $\mu$、方差 $\sigma^2<\infty$。随机整数 $N$ 只取 $1,\ldots,m$ 且与整组 $X_i$ 独立。定义
+$T=\frac1N\sum_{i=1}^NX_i$。证明
+$ET=\mu$，$\operatorname{Var}T=\sigma^2E(1/N)$。
+\paragraph{证明}
+因为 $N$ 仅取有限个正整数，随机分母从不为零，且所有所需矩有限，条件期望与方差都合法。固定任意 $k\in\{1,\ldots,m\}$，在事件 $N=k$ 的条件下，由 $N$ 与整组样本独立，前 $k$ 个 $X_i$ 的联合分布不变。因此
+\[
+E(T\mid N=k)=\frac1k\sum_{i=1}^kEX_i=\mu,
+\]
+并且由于样本相互独立，
+\[
+\operatorname{Var}(T\mid N=k)
+=\frac1{k^2}\sum_{i=1}^k\operatorname{Var}X_i
+=\frac{\sigma^2}{k}.
+\]
+由全期望公式，
+$ET=E[E(T\mid N)]=E\mu=\mu$。再使用全方差分解，
+\[
+\operatorname{Var}T
+=E[\operatorname{Var}(T\mid N)]
++\operatorname{Var}[E(T\mid N)]
+=E(\sigma^2/N)+\operatorname{Var}(\mu)
+=\sigma^2E(1/N).
+\]
+特别是一般不能把这一结果错误写成 $\sigma^2/EN$，因为随机样本量的倒数期望通常不等于期望的倒数。本题与随机总和不同，随机样本均值引入了分母 $N$ 的倒数。
+
+\section*{例 797\quad Poisson正计数条件截断的均值与方差}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X\sim\operatorname{Poisson}(\lambda)$，$\lambda>0$。证明在条件 $X>0$ 下，
+\[
+E(X\mid X>0)=\frac{\lambda}{1-e^{-\lambda}},\qquad
+\operatorname{Var}(X\mid X>0)
+=\frac{\lambda+\lambda^2}{1-e^{-\lambda}}
+-\frac{\lambda^2}{(1-e^{-\lambda})^2}.
+\]
+\paragraph{证明}
+Poisson 质量函数为
+$P(X=k)=e^{-\lambda}\lambda^k/k!$（$k=0,1,\ldots$），所以
+$P(X>0)=1-P(X=0)=1-e^{-\lambda}>0$，条件概率合法。因为 $X=0$ 时 $X$ 与 $X^2$ 都为零，对 $j=1,2$ 有
+$E[X^j\mathbf1_{\{X>0\}}]=EX^j$。因此
+\[
+E(X\mid X>0)=\frac{EX}{P(X>0)},\qquad
+E(X^2\mid X>0)=\frac{EX^2}{P(X>0)}.
+\]
+由 Poisson 的阶乘矩可直接求出
+\[
+EX=\sum_{k=1}^\infty k e^{-\lambda}\frac{\lambda^k}{k!}
+=\lambda,
+\]
+以及
+$E[X(X-1)]
+=\sum_{k=2}^\infty k(k-1)e^{-\lambda}\lambda^k/k!
+=\lambda^2$。
+由 $X^2=X(X-1)+X$，得
+$EX^2=\lambda^2+\lambda$。代入上面两个条件矩的表达式，得到
+$E(X\mid X>0)=\lambda/(1-e^{-\lambda})$、
+$E(X^2\mid X>0)=(\lambda+\lambda^2)/(1-e^{-\lambda})$。
+再按条件方差定义
+$\operatorname{Var}(X\mid X>0)
+=E(X^2\mid X>0)-[E(X\mid X>0)]^2$，
+即题给公式。结论展示了删除零计数样本的条件化会提高均值并改变方差。
+\section*{例 798\quad Bernoulli样本方差为零的全部事件及其概率}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 Bernoulli$(p)$，其中 $n\ge2$、$0<p<1$。定义无偏样本方差
+$S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。证明
+\[
+P(S^2=0)=p^n+(1-p)^n,
+\]
+并证明这一概率在 $n\to\infty$ 时趋于零。
+\paragraph{证明}
+样本方差是非负数，因为分子为有限个平方和且 $n-1>0$。因此
+$S^2=0$ 当且仅当所有平方项都为零，即
+$X_i=\bar X$ 对全部 $i$ 成立，也就是所有样本观测完全相同。由于每个 $X_i$ 只能取0或1，这个事件恰为两个互斥事件的并集：
+$E_0=\{X_1=\cdots=X_n=0\}$ 和
+$E_1=\{X_1=\cdots=X_n=1\}$。
+由样本独立性，
+$P(E_0)=(1-p)^n$，
+$P(E_1)=p^n$。两事件互斥，所以
+\[
+P(S^2=0)=P(E_0)+P(E_1)=(1-p)^n+p^n.
+\]
+因为 $0<p<1$，有 $p^n\to0$ 且 $(1-p)^n\to0$，所以其和趋于零。这证明随样本量增加，完全退化为零样本方差的概率消失；它没有声称每个有限样本的方差必严格正。
+
+\section*{例 799\quad 两个均匀样本和与积的联合密度双根变换}
+\noindent\textbf{卷种：}仅数一/三·概率；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X,Y$ 独立且均服从 $U(0,1)$，令 $S=X+Y$、$P=XY$。证明它们的联合密度为
+\[
+f_{S,P}(s,p)=\frac2{\sqrt{s^2-4p}},
+\]
+其支持域为 $0<s<2$、
+$\max(0,s-1)<p<s^2/4$，其他处为零。
+\paragraph{证明}
+原始联合密度 $f_{X,Y}(x,y)=1$ 在单位开方形 $(0,1)^2$ 内成立，其他处为零。定义变换
+$s=x+y$、$p=xy$。Jacobi 行列式为
+\[
+\frac{\partial(s,p)}{\partial(x,y)}
+=\begin{vmatrix}1&1\\y&x\end{vmatrix}=x-y.
+\]
+当 $x\ne y$ 时可逆局部变换。给定 $(s,p)$，原变量是二次方程
+$t^2-st+p=0$ 的两个根：
+$x=(s+\sqrt{s^2-4p})/2$、$y=(s-\sqrt{s^2-4p})/2$，
+或者两根互换。只要 $0<x,y<1$ 且 $x\ne y$，有两个不同原像，每个原像的 Jacobi 绝对值为
+$|x-y|=\sqrt{s^2-4p}$。由多分支二维密度变换公式，
+\[
+f_{S,P}(s,p)=\frac1{\sqrt{s^2-4p}}+\frac1{\sqrt{s^2-4p}}
+=\frac2{\sqrt{s^2-4p}}.
+\]
+支持条件由 $x,y\in(0,1)$ 推出。显然 $0<s<2$；在固定 $s$ 下，$x\in(\max(0,s-1),\min(1,s))$ 且 $p=x(s-x)$。该抛物线在 $x=s/2$ 达到最大值 $s^2/4$；在允许区间两个端点处的下确界为0（若 $s\le1$）或 $s-1$（若 $s>1$），因此
+$\max(0,s-1)<p<s^2/4$。对角线 $x=y$ 的像是 $p=s^2/4$，概率为零，不影响密度。核在该边界虽无界却可积，因为对于固定 $s$，
+\[
+\int_{\max(0,s-1)}^{s^2/4}\frac{2\,dp}{\sqrt{s^2-4p}}
+=\begin{cases}s,&0<s\le1,\\2-s,&1<s<2,\end{cases}
+\]
+与 $S$ 的三角密度相符，说明多根计数和支持范围均正确。
+\section*{例 800\quad 两次指数寿命试验的单侧率检验功效严格单调性}
+\noindent\textbf{卷种：}仅数一/三·数理统计；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $X_1,X_2$ 独立同分布于率参数 $\lambda>0$ 的指数分布。为检验 $H_0:\lambda=\lambda_0$ 对 $H_1:\lambda>\lambda_0$（$\lambda_0>0$），规定在 $S=X_1+X_2\le c$ 时拒绝 $H_0$，其中 $c>0$ 固定。证明第一类错误概率为
+$1-e^{-\lambda_0c}(1+\lambda_0c)$，并证明功效函数随 $\lambda>0$ 严格递增。
+\paragraph{证明}
+独立指数变量的密度分别为
+$f_X(x)=\lambda e^{-\lambda x}$（$x>0$）。对 $s>0$，其和 $S=X_1+X_2$ 的密度由卷积为
+\[
+f_S(s)=\int_0^s\lambda e^{-\lambda t}
+\lambda e^{-\lambda(s-t)}dt
+=\lambda^2s e^{-\lambda s}.
+\]
+因此对任意 $c>0$，
+\[
+P_\lambda(S\le c)
+=\int_0^c\lambda^2s e^{-\lambda s}ds
+=\left[-(\lambda s+1)e^{-\lambda s}\right]_{0}^{c}
+=1-e^{-\lambda c}(1+\lambda c).
+\]
+按照拒绝域定义，功效函数就是
+$\beta(\lambda)=P_\lambda(S\le c)
+=1-e^{-\lambda c}(1+\lambda c)$。
+在零假设成立时 $\lambda=\lambda_0$，该拒绝概率正是第一类错误概率，因此为
+$1-e^{-\lambda_0c}(1+\lambda_0c)$。最后把 $c$ 视为固定正数，对率参数求导，
+\[
+\beta'(\lambda)
+=c e^{-\lambda c}(1+\lambda c)
+-c e^{-\lambda c}
+=\lambda c^2e^{-\lambda c}>0.
+\]
+所以功效函数在全部 $\lambda>0$ 上严格递增，特别是在备择区域 $\lambda>\lambda_0$ 内严格递增。这个结论针对所指定的和统计量拒绝域，不未经论证就声称它是所有同水平检验中最优的。
+% END PROOF BATCH: 053-新增796-800-条件估计与后验分析.tex
+% BEGIN PROOF BATCH: 054-新增801-805-矩阵结构与实谱约束.tex
+% 第七批线代801—805：双常和、正定扰动与递归符号矩阵。
+\chapter*{扩展证明题801--805：矩阵结构与实谱约束}\addcontentsline{toc}{chapter}{扩展证明题801--805}
+
+\section*{例 801\quad 行列双常和矩阵的常向量谱与零和不变子空间}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实 $n$ 阶矩阵 $A$ 的每一行元素和、每一列元素和均为同一个实数 $s$。证明 $\mathbf1=(1,\ldots,1)^{\mathsf T}$ 是特征值 $s$ 的特征向量，并证明零和子空间 $V=\{x:\sum_i x_i=0\}$ 在 $A$ 下不变。
+\paragraph{证明}
+由于第 $i$ 行元素和为 $s$，有
+$(A\mathbf1)_i=\sum_{j=1}^na_{ij}=s$，对每个 $i$ 成立，所以
+$A\mathbf1=s\mathbf1$。又 $\mathbf1\ne0$，因此 $s$ 是特征值。对任意 $x\in V$，其坐标和为零。计算 $Ax$ 的坐标和：
+\[
+\mathbf1^{\mathsf T}Ax
+=(\mathbf1^{\mathsf T}A)x.
+\]
+第 $j$ 列元素和为 $s$，意味着
+$\mathbf1^{\mathsf T}A=s\mathbf1^{\mathsf T}$，所以
+$\mathbf1^{\mathsf T}Ax=s\mathbf1^{\mathsf T}x=s\cdot0=0$。
+因此 $Ax\in V$，证明 $V$ 是 $A$ 的不变子空间。对于任意实向量 $z$，可以唯一写成
+$z=\alpha\mathbf1+v$，其中
+$\alpha=(\sum_i z_i)/n$、$v\in V$，所以
+$\mathbb R^n=\operatorname{span}\{\mathbf1\}\oplus V$。因此 $A$ 在这一分解下是块对角的：第一块为标量 $s$，第二块是 $A$ 在零和子空间的限制。仅有行和相同能给第一特征向量，而列和条件是零和子空间不变性的关键。
+
+\section*{例 802\quad 列支持两两不交矩阵的Gram谱和满列秩}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A\in\mathbb R^{m\times n}$，其每列非零，且任意两列的非零行指标集合互不相交。证明 $A$ 满列秩；证明 $A^{\mathsf T}A$ 为正对角矩阵，并求其行列式。
+\paragraph{证明}
+记 $A$ 的列向量为 $v_1,\ldots,v_n\in\mathbb R^m$。因为不同列的非零支持位置互不相交，对于 $i\ne j$，每个坐标乘积 $(v_i)_k(v_j)_k=0$，故
+$v_i^{\mathsf T}v_j=0$。而每列非零意味着
+$v_i^{\mathsf T}v_i=\|v_i\|^2>0$。因此
+\[
+A^{\mathsf T}A
+=\operatorname{diag}(\|v_1\|^2,\ldots,\|v_n\|^2).
+\]
+它是所有对角元严格正的正定对角矩阵，所以
+$\det(A^{\mathsf T}A)=\prod_{j=1}^n\|v_j\|^2>0$。为证明 $A$ 满列秩，若
+$Ax=\sum_j x_jv_j=0$，对任意固定 $i$ 左乘 $v_i^{\mathsf T}$，得到
+$x_i\|v_i\|^2=0$，从而 $x_i=0$。所有 $i$ 同理，故 $\ker A=\{0\}$，其列向量线性无关，$\operatorname{rank}A=n$。由列支持互不相交且均非零，也自动推出 $n\le m$，与满列秩的必要维数条件一致。
+
+\section*{例 803\quad 正定对称部与反对称部之和的可逆性及二次下界}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $S=S^{\mathsf T}$ 为实对称正定矩阵，$K^{\mathsf T}=-K$ 为同阶实反对称矩阵，令 $A=S+K$。证明 $A$ 可逆；并证明对任何实向量 $x$，
+$x^{\mathsf T}Ax=x^{\mathsf T}Sx$。
+\paragraph{证明}
+对任意实向量 $x$，标量 $x^{\mathsf T}Kx$ 的转置仍为它自己，而
+$(x^{\mathsf T}Kx)^{\mathsf T}=x^{\mathsf T}K^{\mathsf T}x=-x^{\mathsf T}Kx$。所以
+$x^{\mathsf T}Kx=0$。因此
+\[
+x^{\mathsf T}Ax=x^{\mathsf T}(S+K)x=x^{\mathsf T}Sx.
+\]
+因为 $S$ 正定，只要 $x\ne0$，右侧严格正。假设 $A$ 不可逆，则存在非零实向量 $v$ 使 $Av=0$。左乘 $v^{\mathsf T}$ 得
+$v^{\mathsf T}Av=0$，但由上述等式它等于
+$v^{\mathsf T}Sv>0$，矛盾。因此 $A$ 可逆。更精确地，若 $S$ 的最小特征值为 $\lambda_{\min}>0$，则
+$x^{\mathsf T}Ax=x^{\mathsf T}Sx\ge\lambda_{\min}\|x\|^2$，说明反对称扰动不改变二次型的正性。结论不要求 $S,K$ 可交换，也不需要声称 $A$ 本身对称正定。
+
+\section*{例 804\quad 递归Hadamard符号矩阵的正交性与行列式模}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $H_1=(1)$，递推
+$H_{2n}=\begin{pmatrix}H_n&H_n\\H_n&-H_n\end{pmatrix}$，仅令 $n$ 依次为 $1,2,4,\ldots$。证明对任意 $k\ge0$，阶数 $N=2^k$ 的矩阵满足
+$H_NH_N^{\mathsf T}=NI_N$；因此行列式绝对值为 $N^{N/2}$。
+\paragraph{证明}
+对 $N=1$，$H_1H_1^{\mathsf T}=(1)=1I_1$，命题成立。设对某个 $N=2^k$，已有
+$H_NH_N^{\mathsf T}=NI_N$。定义
+$H_{2N}=\begin{pmatrix}H_N&H_N\\H_N&-H_N\end{pmatrix}$。直接做块矩阵乘法：
+\[
+\begin{aligned}
+H_{2N}H_{2N}^{\mathsf T}
+&=\begin{pmatrix}H_N&H_N\\H_N&-H_N\end{pmatrix}
+\begin{pmatrix}H_N^{\mathsf T}&H_N^{\mathsf T}\\H_N^{\mathsf T}&-H_N^{\mathsf T}\end{pmatrix}\\
+&=\begin{pmatrix}2H_NH_N^{\mathsf T}&0\\0&2H_NH_N^{\mathsf T}\end{pmatrix}
+=\begin{pmatrix}2NI_N&0\\0&2NI_N\end{pmatrix}
+=2NI_{2N}.
+\end{aligned}
+\]
+所以归纳得 $H_NH_N^{\mathsf T}=NI_N$ 对每个二的幂阶都成立。两边取行列式，利用
+$\det(H_N^{\mathsf T})=\det H_N$，得
+$(\det H_N)^2=\det(NI_N)=N^N$。开平方得到
+$|\det H_N|=N^{N/2}$。特别地行列式非零，故全部这些矩阵都可逆。证明严格基于递归块符号结构，不等同于一般矩阵的Hadamard上界。
+
+\section*{例 805\quad 二阶零迹矩阵的平方与逆矩阵闭式}
+\noindent\textbf{卷种：}数一/二/三·线代；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $A$ 为实 $2\times2$ 矩阵，且 $\operatorname{tr}A=0$。证明
+$A^2=-(\det A)I_2$。若 $\det A\ne0$，进一步证明
+$A^{-1}=-A/\det A$；并讨论 $\det A=0$ 时的幂零性。
+\paragraph{证明}
+因为 $\operatorname{tr}A=0$，可以写
+$A=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$。直接平方，
+\[
+A^2=
+\begin{pmatrix}a^2+bc&ab-ba\\ca-ac&cb+a^2\end{pmatrix}
+=(a^2+bc)I_2.
+\]
+另一方面
+$\det A=-a^2-bc$，所以
+$A^2=-(\det A)I_2$。若 $\det A\ne0$，将等式两边除以 $-\det A$，得到
+$A[-A/\det A]=I_2$；因为 $A$ 与它自身可交换，也有
+$[-A/\det A]A=I_2$，因此
+$A^{-1}=-A/\det A$。
+若 $\det A=0$，上述平方等式变成 $A^2=0$，所以 $A$ 是幂零矩阵（也包含零矩阵）。反过来若 $A^2=0$，则取行列式得
+$(\det A)^2=0$，故 $\det A=0$。因此在零迹二阶矩阵类中，奇异性等价于平方为零，而非仅仅意味着存在零特征值。
+% END PROOF BATCH: 054-新增801-805-矩阵结构与实谱约束.tex

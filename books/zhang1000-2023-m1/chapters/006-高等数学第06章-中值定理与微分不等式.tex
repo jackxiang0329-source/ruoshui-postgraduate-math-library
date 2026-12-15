@@ -1,0 +1,877 @@
+% 依据原书章序与PDF物理页归并原主卷和补遗，原题及已有解答全文保留。
+\section{高等数学第06章：中值定理与微分不等式}
+
+\subsection{原书 PDF 物理第30页}
+% >>> SOURCE chapters/高等数学/22-第六章强化选择1至4填空5解答6至8物理30页.tex
+% !TeX encoding = UTF-8
+% 原始PDF物理30页（印刷22），第六章强化训练1—8；(6)拆为两个独立小问。
+% (8)(2)涉及原印公式条件复核，暂不计入本文件。
+% 历史原节标题：第六章 中值定理、微分等式与微分不等式：强化训练第1—8题
+\problem{第六章·强化训练·选择(1)}{30}
+设 \(f\) 在 \([0,4]\) 上一阶可导且 \(f'(x)\ge\frac14\)，
+\(f(2)\ge0\)，则下列区间上必有 \(f(x)\ge\frac14\) 成立的是（\quad）。
+(A) \([0,1]\)；(B) \([1,2]\)；(C) \([2,3]\)；(D) \([3,4]\)。
+\end{tcolorbox}
+\begin{solution}
+由微分中值定理，对于 \(x\ge2\)，
+\(f(x)-f(2)\ge(x-2)/4\)，故 \(x\in[3,4]\) 时
+\(f(x)\ge1/4\)。选 \(\boxed{\mathrm D}\)。
+例如 \(f(x)=(x-2)/4\) 满足全部条件，
+而在其余三个候选区间不恒满足该不等式。
+\end{solution}
+
+
+\problem{第六章·强化训练·选择(2)}{30}
+设函数
+\[
+f(x)=x e^{\frac{1}{1-x^2}},\qquad -1<x<1,
+\]
+则（\quad）。
+(A) \(f\) 在 \((-1,1)\) 内有一个零点；
+(B) \(f\) 在 \((-1,1)\) 内有两个零点；
+(C) \(f'\) 在 \((-1,1)\) 内有一个零点；
+(D) \(f'\) 在 \((-1,1)\) 内有两个零点。
+\end{tcolorbox}
+\begin{solution}
+指数因子严格为正，故 \(f(x)=0\iff x=0\)。
+并且
+\[
+f'(x)=e^{1/(1-x^2)}
+\left(1+\frac{2x^2}{(1-x^2)^2}\right)>0.
+\]
+函数严格递增，无内部极值点，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·选择(3)}{30}
+若可导函数 \(f\) 满足 \(f'(x)<2f(x)\)，
+且 \(b>a>0\)，必有（\quad）。
+(A) \(b^2f(a)>a^2f(b)\)；
+(B) \(b^2f(a)<a^2f(b)\)；
+(C) \(b^2f(\ln a)>a^2f(\ln b)\)；
+(D) \(b^2f(\ln a)<a^2f(\ln b)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(g(x)=e^{-2x}f(x)\)，则
+\(g'(x)=e^{-2x}[f'(x)-2f(x)]<0\)。
+因 \(\ln a<\ln b\)，
+\(g(\ln a)>g(\ln b)\)，
+即 \(f(\ln a)/a^2>f(\ln b)/b^2\)。
+整理为 \(\boxed{b^2f(\ln a)>a^2f(\ln b)}\)，排除(D)。
+取 \(a=1,b=2\) 与 \(f(x)=1\)，满足题设但使(B)失败。
+取 \(a=2,b=4\) 与 \(f(x)=e^x\)，也满足题设，并有
+\(b^2f(a)<a^2f(b)\)，因为 \(e^2>4\)，排除(A)。
+故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·选择(4)}{30}
+设 \(f\) 在 \([a,b]\) 可导，\(a<b\)，
+\(f(a)=f(b)=0\)，且 \(f'(a)f'(b)>0\)，
+那么方程 \(f'(x)=0\) 在 \((a,b)\) 内（\quad）。
+(A) 至少有一个实根；(B) 至多有一个实根；
+(C) 至少有两个实根；(D) 至多有两个实根。
+\end{tcolorbox}
+\begin{solution}
+若两端导数均正，则由端点差商，靠近 $a$ 的右侧有 $f>0$，靠近 $b$ 的左侧有 $f<0$；若两端导数均负，符号互换。
+因此介值定理给出 $c\in(a,b)$ 使 $f(c)=0$。对 $[a,c]$ 与 $[c,b]$ 分别使用 Rolle 定理，在两个互不相交的开区间内各得一个导数零点。
+
+下界 $2$ 可以达到。例如在 $[0,1]$ 取 $f(x)=x(x-1/2)(x-1)$，端点导数均为 $1/2$，且 $f'$ 是二次多项式，恰有两个内点零点。
+上界 $2$ 则不成立。例如 $f(x)=\sin(4\pi x)$ 两端导数均为 $4\pi$，内部有四个导数零点。
+故按单选题取最强结论，选 $\boxed{\mathrm C}$。按命题的字面真值，(C) 蕴含 (A)，因此 (A) 也成立。
+\end{solution}
+
+
+\problem{第六章·强化训练·填空(5)}{30}
+若方程 \(3x^4+4x^3-12x^2+k=0\)
+有四个不同实根，求参数 \(k\) 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+令 \(h(x)=3x^4+4x^3-12x^2\)，
+\(h'(x)=12x(x+2)(x-1)\)；
+驻点 \(-2,0,1\) 对应
+\(h(-2)=-32,\ h(0)=0,\ h(1)=-5\)。
+\(h\) 从两端 \(+\infty\) 下行至极小值 \(-32\)，
+升至局部极大值0，再降至极小值 \(-5\)，
+最终上升至 \(+\infty\)。
+水平线 \(y=-k\) 与曲线交于四个不同实点
+当且仅当 \(-5<-k<0\)，即
+\(\boxed{0<k<5}\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(6)(1)}{30}
+函数 \(f\) 在 \([0,2]\) 连续、\((0,2)\) 可导，
+且 \(f(0)=f(2)=1,\ f(1)=-1\)。
+证明存在 \(\xi\in(0,2)\)，使
+\(f'(\xi)=2023f(\xi)\)。
+\end{tcolorbox}
+\begin{solution}
+由介值定理，因 \(f(0)>0>f(1)\) 且
+\(f(1)<0<f(2)\)，存在 \(u\in(0,1)\)、
+\(v\in(1,2)\) 满足 \(f(u)=f(v)=0\)。
+令 \(g(x)=e^{-2023x}f(x)\)；
+\(g(u)=g(v)=0\)，所以由Rolle定理
+\(\exists\xi\in(u,v)\subset(0,2)\) 使
+\(g'(\xi)=e^{-2023\xi}[f'(\xi)-2023f(\xi)]=0\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(6)(2)}{30}
+承第(6)题，证明存在两个不同的点
+\(\xi_1,\xi_2\in(0,2)\)，使
+\(f'(\xi_1)+f'(\xi_2)=0\)。
+\end{tcolorbox}
+\begin{solution}
+在 \([0,1]\) 上应用Lagrange中值定理，得
+\(\xi_1\in(0,1)\) 使
+\(f'(\xi_1)=[f(1)-f(0)]/(1-0)=-2\)。
+同理在 \([1,2]\) 上有
+\(\xi_2\in(1,2)\) 使
+\(f'(\xi_2)=[f(2)-f(1)]/(2-1)=2\)。
+两点不同且 \(f'(\xi_1)+f'(\xi_2)=0\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(7)}{30}
+函数 \(f\) 在 \([0,2]\) 连续，在 \((0,2)\) 内二阶可导，
+且
+\[
+\lim_{x\to\frac12}\frac{f(x)}{\cos\pi x}=0,\qquad
+2\int_{\frac12}^1f(x)\,dx=f(2).
+\]
+证明存在 \(\xi\in(0,2)\)，使 \(f''(\xi)=0\)。
+\end{tcolorbox}
+\begin{solution}
+第一条件及 \(f\) 连续得 \(f(1/2)=0\)；
+又 \(\cos\pi x\sim-\pi(x-1/2)\)，故
+\[
+f'(1/2)=\lim_{x\to1/2}\frac{f(x)-f(1/2)}{x-1/2}=0.
+\]
+也可借助积分中值定理直接找出第二个等值点。
+在 \([1/2,1]\) 上 \(f\) 连续，故存在 \(c\in[1/2,1]\)
+使 \(f(c)=2\int_{1/2}^1 f(x)\,dx=f(2)\)。
+对 \([c,2]\) 用 Rolle 定理，得到 \(d\in(c,2)\) 满足 \(f'(d)=0\)。
+因为 \(d>c\ge1/2\)，可对 \([1/2,d]\) 上的 \(f'\) 再用 Rolle 定理，
+由 \(f'(1/2)=f'(d)=0\) 得所求 \(\xi\in(1/2,d)\)。
+
+
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(8)(1)}{30}
+设 \(f\) 在 \([0,2]\) 上二阶可导且 \(f(0)=f(2)\)。
+证明存在 \(\xi\in(0,2)\) 使
+\(f'(\xi)=\xi-1\)。
+\end{tcolorbox}
+\begin{solution}
+令
+\(g(x)=f(x)-\frac12(x-1)^2\)。
+则 \(g(0)=f(0)-1/2=f(2)-1/2=g(2)\)。
+由Rolle定理存在 \(\xi\in(0,2)\) 使
+\(g'(\xi)=f'(\xi)-(\xi-1)=0\)，即证。
+\end{solution}
+
+% 历史原节标题：第六章中值定理：强化题8第二问及巩固提高第5、9题
+% 源PDF物理30、32页按原印数学符号补录，所有证明题保留量词及定义域。
+% 8(2)公式中η f''(η)不可漏写系数η。该题框附独立证明。
+\problem{第六章·强化训练·解答(8)(2)}{30}
+设函数 $f(x)$ 在 $[0,2]$ 上二阶可导，且 $f(0)=f(2)$。
+证明：存在 $\eta\in(0,2)$，使得
+\[
+\eta f''(\eta)+f'(\eta)-2\eta+1=0.
+\]
+% PDF物理30页放大核实：f''(η)前有系数η；此前仅录8(1)，本批补第2问。
+
+\end{tcolorbox}
+\begin{solution}
+设
+\[
+G(x)=xf'(x)-x^2+x,\qquad x\in[0,2].
+\]
+由第（1）问，存在 $\xi\in(0,2)$ 使 $f'(\xi)=\xi-1$，故 $G(\xi)=G(0)=0$。
+$G$ 在 $[0,\xi]$ 上连续、在 $(0,\xi)$ 内可导。
+应用罗尔定理，存在 $\eta\in(0,\xi)$ 使 $G'(\eta)=0$，即
+$\boxed{\eta f''(\eta)+f'(\eta)-2\eta+1=0}$。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/22-第六章强化选择1至4填空5解答6至8物理30页.tex
+
+
+% >>> SOURCE chapters/高等数学/160-第六章中值定理强化解答9_10_17_22_23物理30至31页.tex
+% 历史原节标题：高等数学第六章：中值定理及微分不等式历史真漏录（原PDF物理30—31页）
+\noindent\textbf{核验说明：}七个原印独立小问分别计数，覆盖第9、10、17、22、23题五个原印主问题。第8题第(2)问见物理30页。
+\problem{第六章·强化训练·解答(9)(1)}{30}
+设函数$f(x)$在$[a,b]$上二阶可导，且$f(a)=f(b)=0$，其中$a<b$。证明：对任意$x\in(a,b)$，存在$\xi\in(a,b)$，使得
+\[
+f''(\xi)=\frac{2f(x)}{(x-a)(x-b)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+固定任意$x\in(a,b)$。定义
+$g(t)=f(t)-\frac{f(x)}{(x-a)(x-b)}(t-a)(t-b)$，$t\in[a,b]$。
+由$f(a)=f(b)=0$，以及定义式在$t=x$处恰好相减，得到$g(a)=g(x)=g(b)=0$。
+由Rolle定理，$g'$在$(a,x)$及$(x,b)$各有一零点，再对这两零点间的$g'$用Rolle定理，存在$\xi\in(a,b)$使$g''(\xi)=0$。
+因
+$g''(t)=f''(t)-2f(x)/[(x-a)(x-b)]$，立得
+$\boxed{f''(\xi)=\frac{2f(x)}{(x-a)(x-b)}}$。
+这里同时确认$x$为区间内点使分母非零。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第31页}
+
+
+% <<< SOURCE chapters/高等数学/23-第六章强化解答10至24严审选录物理31页.tex
+
+
+% >>> SOURCE chapters/高等数学/161-第六章巩固选择1及第十章强化解答14物理31与43页.tex
+% 历史原节标题：原PDF历史真漏录：第六章巩固选择1及第十章强化解答14（物理31、43页）
+\problem{第六章·巩固提高·选择(1)}{31}
+已知函数$f(x)$在$[a,b]$上二阶可导，且$f(a)=f(b)=0$，
+又$f(x)$满足方程
+\[
+f''(x)+\cos f'(x)=e^{f(x)}.
+\]
+则在$(a,b)$内$f(x)$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 不小于$0$；\item 不大于$0$；
+\item 恒为$0$；\item 恒不为$0$。
+\end{enumerate}
+原印选项(A)、(B)位于物理31页末，选项(C)、(D)续物理32页页首。
+\end{tcolorbox}
+\begin{solution}
+由于 \(f\) 连续且端点值均为零，若 \(f\) 在某处为正，它必在某个内点 \(c\) 取得正的最大值。
+此时 \(f'(c)=0,\ f''(c)\le0\)，但原方程给 \(f''(c)=e^{f(c)}-1>0\)，矛盾。
+若 \(f\) 在某处为负，它必在某个内点 \(d\) 取得负的最小值。
+此时 \(f'(d)=0,\ f''(d)\ge0\)，但原方程给 \(f''(d)=e^{f(d)}-1<0\)，也矛盾。
+因此 \(f\equiv0\)，且代入可验证零函数确实满足题设。
+若按单选题取刻画最精确的命题，应选 \(\boxed{\mathrm C}\)；
+按字面判断真值，(A) 与 (B) 也成立，三个选项都真。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(9)(2)}{31}
+设函数$f(x)$在$[a,b]$上二阶可导，且$f(a)=f(b)=0$，其中$a<b$。证明：存在两个不同的点$\eta_1,\eta_2\in(a,b)$，使得$f'(\eta_1)+f'(\eta_2)=0$。
+\end{tcolorbox}
+\begin{solution}
+若$f\equiv0$，任选两不同内点即可。否则，由$f(a)=f(b)=0$及连续性，$f$在内点某处不为零；从一个端点到该点、再到另一个端点分别应用Lagrange中值定理，说明$f'$在$(a,b)$既取严格正值也取严格负值。
+由于$f$二阶可导，$f'$连续（甚至仅需导数的Darboux介值性），可取$\varepsilon>0$充分小，使$f'$分别取得$+\varepsilon$与$-\varepsilon$两个值，对应点必不同。因此
+$\boxed{f'(\eta_1)+f'(\eta_2)=\varepsilon-\varepsilon=0}$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(10)(3)}{31}
+设函数$f(x)$在$[a,b]$上连续，在$(a,b)$内可导，且$f(a)=a$、$f(b)=b$，$a<b$。证明：存在两个不同的点$\eta_1,\eta_2\in(a,b)$，使$f'(\eta_1)f'(\eta_2)=1$。
+\end{tcolorbox}
+\begin{solution}
+令$g(x)=f(x)-x$，则$g(a)=g(b)=0$。若$g\equiv0$，则$f'\equiv1$，任取两个不同内点满足乘积为1。
+若$g$非恒零，由端点值与Lagrange中值定理，$g'$必在区间某处为正、另一处为负；否则$g$单调而端点等值只能恒为零。
+因此$f'=1+g'$在某处大于1、另处小于1。由导数的Darboux介值定理，取充分小$\varepsilon>0$，存在两个内点分别使
+$f'(\eta_1)=1+\varepsilon$、
+$f'(\eta_2)=1/(1+\varepsilon)$，它们一大于1、一小于1，位置必不同。
+故$\boxed{f'(\eta_1)f'(\eta_2)=1}$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(10)(4)}{31}
+设函数$f(x)$在$[a,b]$上连续，在$(a,b)$内可导，且$f(a)=a$、$f(b)=b$，$a<b$。证明：至少存在一点$\xi_1\in(a,b)$，使$f'(\xi_1)+f(\xi_1)-\xi_1=1$。
+\end{tcolorbox}
+\begin{solution}
+设$g(x)=e^x(f(x)-x)$。由$f(a)=a,f(b)=b$，有$g(a)=g(b)=0$。$g$在$[a,b]$连续、$(a,b)$可导，故Rolle定理保证存在$\xi_1\in(a,b)$使$g'(\xi_1)=0$。
+而
+\[
+g'(x)=e^x[f'(x)-1+f(x)-x].
+\]
+因为$e^{\xi_1}>0$，得
+$\boxed{f'(\xi_1)+f(\xi_1)-\xi_1=1}$。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/160-第六章中值定理强化解答9_10_17_22_23物理30至31页.tex
+
+
+% >>> SOURCE chapters/高等数学/23-第六章强化解答10至24严审选录物理31页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理31页（印刷23页）第六章强化训练。解答(18)的原印不等号为大于或等于。
+% 历史原节标题：第六章 中值定理与微分不等式：原书物理31页强化题
+\problem{第六章·强化训练·解答(10)(1)}{31}
+设 \(f\) 在 \([a,b]\) 连续、\((a,b)\) 可导，\(a<b\)，
+\(f(a)=a,\ f(b)=b\)。
+证明存在 \(\xi\in(a,b)\)，使 \(f(\xi)=a+b-\xi\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(g(x)=f(x)+x-a-b\)。
+因 \(g(a)=a-b<0,\ g(b)=b-a>0\)，
+由连续函数介值定理存在 \(\xi\in(a,b)\) 使
+\(g(\xi)=0\)，即结论。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(10)(2)}{31}
+承(10)，证明存在 \(\eta\in(a,b)\)，使 \(f'(\eta)=1\)。
+\end{tcolorbox}
+\begin{solution}
+由Lagrange中值定理，
+\(f'(\eta)=[f(b)-f(a)]/(b-a)=(b-a)/(b-a)=1\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(11)}{31}
+对 \(a>0\)，设 \(\xi_a\) 是函数 \(f(x)=\arctan x\)
+在 \([0,a]\) 上使用Lagrange中值定理得到的中值点，
+求 \(\lim_{a\to0^+}\xi_a/a\)。
+\end{tcolorbox}
+\begin{solution}
+由中值定理
+\[
+\frac1{1+\xi_a^2}=\frac{\arctan a}{a},
+\qquad 0<\xi_a<a.
+\]
+故
+\[
+\frac{\xi_a^2}{a^2}
+=\frac{a/\arctan a-1}{a^2}.
+\]
+由 \(\arctan a=a-a^3/3+O(a^5)\)，
+右端趋 \(1/3\)。因 \(\xi_a/a>0\)，
+\(\boxed{\lim\xi_a/a=1/\sqrt3}\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(12)}{31}
+讨论常数 \(a\) 的取值，确定曲线 \(y=ae^x\)
+与 \(y=1+x\) 的公共点个数。
+\end{tcolorbox}
+\begin{solution}
+公共点满足 \(a=h(x)=(1+x)e^{-x}\)。
+\(h'(x)=-xe^{-x}\)，在 \((-\infty,0)\) 递增、
+\((0,\infty)\) 递减，最大值 \(h(0)=1\)。
+又 \(h(-\infty)=-\infty,\ h(-1)=0,\ h(+\infty)=0^+\)。
+因此
+\[
+\boxed{\text{交点数}=
+\begin{cases}
+1,&a\le0,\\
+2,&0<a<1,\\
+1,&a=1,\\
+0,&a>1.
+\end{cases}}
+\]
+\(a=0\) 的唯一交点 \(x=-1\) 必须保留。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(13)}{31}
+讨论方程 \(axe^x+b=0\)（\(a>0\)）的实根情况。
+\end{tcolorbox}
+\begin{solution}
+设 $h(x)=xe^x$，则 $h'(x)=e^x(1+x)$。
+$h$ 在 $(-\infty,-1)$ 严格递减，值域为 $(-1/e,0)$；在 $[-1,+\infty)$ 严格递增，值域为 $[-1/e,+\infty)$。
+这些值域由端点值与两端极限 $h(-\infty)=0^-$、$h(+\infty)=+\infty$ 得到。
+求解 $h(x)=-b/a$，即得
+\[
+\boxed{\begin{array}{c|l}
+b>a/e&\text{无实根}\\
+b=a/e&\text{唯一实根 }x=-1\text{，是二重根}\\
+0<b<a/e&\text{两个不同实根}\\
+b\le0&\text{一个实根}
+\end{array}}
+\]
+在 $b=a/e$ 时，$h'(-1)=0$，而 $h''(-1)=1/e\ne0$，故重数恰为二。
+在 $b=0$ 时，唯一实根是 $x=0$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(14)}{31}
+证明当 \(\alpha<0\) 时，方程 \(x^\alpha=\ln x\)
+在 \((0,+\infty)\) 中有且仅有一个实根。
+\end{tcolorbox}
+\begin{solution}
+当 \(0<x\le1\)，左侧严格正而右侧非正，无解。
+当 \(x>1\)，令 \(g(x)=x^\alpha-\ln x\)，
+\(g'(x)=\alpha x^{\alpha-1}-1/x<0\)，
+严格递减；
+\(g(1)=1>0,\ \lim_{x\to+\infty}g(x)=-\infty\)。
+故由介值定理和严格单调性，存在唯一零点。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(15)}{31}
+设 \(\varphi(x)=x^x(1-x)^{1-x}\)（\(0<x<1\)），
+讨论方程 \(\varphi(x)=r\)，
+\(\frac12\le r<1\)，在 \((0,1)\) 内实根的个数。
+\end{tcolorbox}
+\begin{solution}
+取对数
+\(H(x)=x\ln x+(1-x)\ln(1-x)\)，
+\(H'(x)=\ln[x/(1-x)]\)。
+故 \(H\) 在 \((0,1/2)\) 递减、
+\((1/2,1)\) 递增，
+\(\varphi(1/2)=1/2\)，两端极限均为1
+（端点不在定义域）。
+所以 \(r=1/2\) 恰有一个根 \(x=1/2\)，
+而 \(1/2<r<1\) 恰有两个不同根。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(16)}{31}
+设函数 \(\varphi\) 可导，\(\varphi(0)=0\)，
+且 \(\varphi'(x)\) 单调减少。
+证明当 \(0<x<1\) 时
+\[
+\varphi(1)x<\varphi(x)<\varphi'(0)x.
+\]
+\end{tcolorbox}
+\begin{solution}
+由Lagrange中值定理，
+对 \(0<x<1\) 存在 \(\xi_1\in(0,x)\)，
+\(\xi_2\in(x,1)\) 使
+\[
+\frac{\varphi(x)}x=\varphi'(\xi_1),\qquad
+\frac{\varphi(1)-\varphi(x)}{1-x}=\varphi'(\xi_2).
+\]
+导数严格减少，故前者大于后者，
+整理得 \(\varphi(x)>x\varphi(1)\)。
+同时 \(\xi_1>0\) 给
+\(\varphi(x)/x=\varphi'(\xi_1)<\varphi'(0)\)。
+两边乘正数 \(x\) 即证。这里的严格不等号用到
+\(\varphi'\) 严格递减。若把「单调减少」解释为允许常值的单调不增，
+只能推出两边的非严格不等式，例如 \(\varphi(x)=x\) 时两边取等。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(17)}{31}
+证明：当$x\in(0,\frac\pi2)$时，
+\[
+\frac{\sin x}{x}>\sqrt[3]{\cos x}.
+\]
+\end{tcolorbox}
+\begin{solution}
+因为$\sin x,\cos x,x$均为正数，可取对数，令
+\[
+H(x)=3\ln\frac{\sin x}{x}-\ln(\cos x),\qquad 0<x<\frac\pi2.
+\]
+它满足$\lim_{x\downarrow0}H(x)=0$。
+直接求导，
+\[
+H'(x)=3\cot x-\frac3x+\tan x
+=\frac{x(1+2\cos^2x)-3\sin x\cos x}{x\sin x\cos x}.
+\]
+令分子$N(x)=x(1+2\cos^2x)-3\sin x\cos x$，则$N(0)=0$，
+\[
+N'(x)=4\sin x(\sin x-x\cos x).
+\]
+设$K(x)=\sin x-x\cos x$，$K(0)=0$且$K'(x)=x\sin x>0$，所以$K(x)>0$，进而$N'(x)>0$、$N(x)>0$。
+分母$x\sin x\cos x>0$，故$H'(x)>0$并得到$H(x)>0$。指数化即
+$\boxed{\frac{\sin x}{x}>(\cos x)^{1/3}}$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(18)}{31}
+证明 \(e^x+e^{-x}\ge2x^2+2\cos x\)，其中 \(x\in\mathbb R\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(H(x)=e^x+e^{-x}-2x^2-2\cos x\)。它是偶函数，
+且 \(H(0)=H'(0)=H''(0)=H'''(0)=0\)。
+对 \(x>0\)，
+\[
+H^{(4)}(x)=e^x+e^{-x}-2\cos x>0,
+\]
+因为 \(e^x+e^{-x}>2\) 且 \(\cos x\le1\)。
+从 \(0\) 起逐次积分可知 \(H(x)>0\) 对 \(x>0\) 成立。
+由偶性，\(x<0\) 时也严格大于零，等号仅在 \(x=0\) 取得。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(19)}{31}
+设 \(f\) 在 \([a,b]\) 上二阶可导，
+且 \(f'(a)=f'(b)=0\)，证明存在
+\(\xi\in(a,b)\)，使
+\[
+|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 $L=b-a>0$、$M=4|f(b)-f(a)|/L^2$。$M=0$ 时任取内点即可。
+设 $M>0$，并反设对每个内点有 $|f''(x)|<M$。依次对 $[a,x]$、$[x,b]$ 中的 $f'$ 使用中值定理，并利用端点导数为零，得到
+\[
+|f'(x)|<M\min(x-a,b-x),\qquad a<x<b.
+\]
+由于 $f'$ 在闭区间连续，右端减左端在每个内点都严格为正，因而其积分严格为正。
+由微积分基本定理，
+\[
+|f(b)-f(a)|\le\int_a^b|f'(x)|\,dx
+<M\int_a^b\min(x-a,b-x)\,dx=\frac{ML^2}{4}=|f(b)-f(a)|,
+\]
+矛盾。故至少有一个 $\xi\in(a,b)$ 满足 $|f''(\xi)|\ge M$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(20)}{31}
+证明当 \(0<a<b<1\) 或 \(1<a<b\) 时，
+\[
+\frac{b^a}{a^b}<\frac ba.
+\]
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$，令 $J(x)=\ln x-1+1/x$。由于 $J'(x)=(x-1)/x^2$，$J$ 在 $x=1$ 取严格最小值 $0$。
+于是函数 $H(x)=\ln x/(x-1)$ 在 $(0,1)$ 与 $(1,+\infty)$ 上均满足
+\[
+H'(x)=-\frac{J(x)}{(x-1)^2}<0.
+\]
+题设保证 $a,b$ 位于 $1$ 的同一侧，所以 $H(a)>H(b)$ 且 $(a-1)(b-1)>0$。
+乘以该正数得到 $(b-1)\ln a>(a-1)\ln b$，等价于
+$a\ln b-b\ln a<\ln b-\ln a$。取指数即得 $\boxed{b^a/a^b<b/a}$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(21)}{31}
+当 \(x\in[1,2]\) 时，用
+\(\dfrac{2(x-1)}{x+1}\) 近似 \(\ln x\)，
+证明绝对误差不超过 \(\dfrac1{12}(x-1)^3\)。
+\end{tcolorbox}
+\begin{solution}
+令
+\(E(x)=\ln x-\frac{2(x-1)}{x+1}\)。
+则 \(E(1)=0\)，且
+\[
+E'(x)=\frac1x-\frac4{(x+1)^2}
+=\frac{(x-1)^2}{x(x+1)^2}.
+\]
+对 \(x\in[1,2]\)，有
+\(0\le E'(x)\le(x-1)^2/4\)，
+故
+\[
+0\le E(x)=\int_1^xE'(t)\,dt
+\le\frac14\int_1^x(t-1)^2\,dt
+=\frac{(x-1)^3}{12}.
+\]
+这即为要求的绝对误差估计。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(22)(2)}{31}
+设函数$f(x)$在$[0,1]$上二阶可导，$f(0)=0$、$f(1)=1$。证明存在$\xi\in(0,1)$，使
+$\xi f''(\xi)+(1+\xi)f'(\xi)=1+\xi$。
+\end{tcolorbox}
+\begin{solution}
+由Lagrange中值定理，存在$x_0\in(0,1)$使$f'(x_0)=[f(1)-f(0)]/(1-0)=1$。
+定义$G(x)=xe^x(f'(x)-1)$。$G$在$[0,x_0]$连续且在$(0,x_0)$可导，并满足$G(0)=0$（因$x$因子）、$G(x_0)=0$（因$f'(x_0)=1$）。
+对$G$在$[0,x_0]$应用Rolle定理，存在$\xi\in(0,x_0)\subset(0,1)$，使
+\[
+0=G'(\xi)=e^\xi[\xi f''(\xi)+(1+\xi)(f'(\xi)-1)].
+\]
+因$e^\xi\ne0$，变形即
+$\boxed{\xi f''(\xi)+(1+\xi)f'(\xi)=1+\xi}$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(22)(1)}{31}
+设 \(f\) 在 \([0,1]\) 二阶可导，
+\(f(0)=0,\ f(1)=1\)。
+证明存在 \(x_0\in(0,1)\)，使 \(f'(x_0)=1\)。
+\end{tcolorbox}
+\begin{solution}
+直接对 \(f\) 在 \([0,1]\) 应用Lagrange中值定理，
+得到内点 \(x_0\) 满足
+\(f'(x_0)=[f(1)-f(0)]/(1-0)=1\)。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(23)}{31}
+设实数$\rho\ge1$，证明不等式
+\[
+\frac{\rho-1}{\rho}a+\frac1\rho a^{1-\rho}b^\rho\ge b
+\]
+对一切正实数$a,b$都成立。
+\end{tcolorbox}
+\begin{solution}
+令$\alpha=(\rho-1)/\rho$、$\beta=1/\rho$，则$\alpha,\beta\ge0$，$\alpha+\beta=1$。
+当$\rho>1$时，对正数$u=a$及$v=a^{1-\rho}b^\rho$应用加权算术—几何平均不等式：
+\[
+\begin{aligned}
+\alpha u+\beta v
+&\ge u^\alpha v^\beta
+=a^{(\rho-1)/\rho}
+(a^{1-\rho}b^\rho)^{1/\rho}\\
+&=a^{(\rho-1+1-\rho)/\rho}b=b.
+\end{aligned}
+\]
+当$\rho=1$时左端恰为$b$，故仍成立。
+因此所需不等式对全部$\rho\ge1$及$a,b>0$成立；$\rho>1$时由AM--GM的等号条件可知等号当且仅当$a=b$。
+\end{solution}
+
+
+\problem{第六章·强化训练·解答(24)}{31}
+若
+\[
+f(x_0+h)=f(x_0)+hf'(x_0)+\frac{h^2}{2!}f''(x_0)
++\frac{h^3}{3!}f'''(x_0+\theta h),
+\quad 0<\theta<1,
+\]
+其中 \(f^{(4)}\) 在 \(x_0\) 连续，且
+\(f^{(4)}(x_0)\ne0\)，求 \(\lim_{h\to0}\theta\)。
+\end{tcolorbox}
+\begin{solution}
+四阶Peano展开得
+\[
+f(x_0+h)=\sum_{j=0}^3\frac{h^j}{j!}f^{(j)}(x_0)
++\frac{h^4}{24}f^{(4)}(x_0)+o(h^4).
+\]
+另一方面三阶导数在 \(x_0\) 可导，且
+\(\theta=\theta(h)\in(0,1)\)，所以
+\[
+f'''(x_0+\theta h)=f'''(x_0)+\theta h f^{(4)}(x_0)+o(h).
+\]
+这里三阶导数的余项为 \(\theta h\varepsilon(\theta h)\)，其中
+\(\varepsilon(s)\to0\)。由于 \(|\theta h|\le|h|\)，
+即使 \(\theta\) 随 \(h\) 变化，该余项除以 \(h\) 仍趋于零。
+比较 \(h^4\) 项系数并用 \(f^{(4)}(x_0)\ne0\)，
+得 \(\theta/6\to1/24\)，故
+\(\boxed{\lim_{h\to0}\theta=1/4}\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第32页}
+
+
+
+
+% >>> SOURCE chapters/高等数学/24-第六章巩固证明2_3_4_6_7_8物理32页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理32页（印刷24），第六章巩固提高2,3,4,6,7,8。
+% 来源未能严格核对和独立完成的其他题不作新增。
+% 历史原节标题：第六章 中值定理：巩固提高第2、3、4、6、7、8题
+\problem{第六章·巩固提高·选择(2)}{32}
+设 \(f\) 在 \([0,+\infty)\) 上可导，\(f(0)=0\)，
+存在常数 \(k>0\)，使
+\(|f'(x)|\le k|f(x)|\) 在 \([0,+\infty)\) 上成立。
+则在 \((0,+\infty)\) 上（\quad）。
+(A) 仅当 \(0<k<1\) 时 \(f\) 恒为零；
+(B) 仅当 \(k>1\) 时 \(f\) 恒不为零；
+(C) 当 \(k=1\) 时 \(f\) 不恒为零；
+(D) \(k\) 取任意正常数时 \(f\) 均恒为零。
+\end{tcolorbox}
+\begin{solution}
+令 \(H(x)=e^{-2kx}f(x)^2\ge0\)。直接求导得
+\[
+H'(x)=2e^{-2kx}\bigl[f(x)f'(x)-kf(x)^2\bigr]\le0,
+\]
+因为 \(f(x)f'(x)\le |f(x)|\,|f'(x)|\le kf(x)^2\)。
+由中值定理，\(H\) 单调不增；又 \(H(0)=0\)，故 \(H\equiv0\)，从而 \(f\equiv0\)。
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(3)}{32}
+设 \(f\) 在 \([a,b]\) 二阶可导，
+\(f''(x)\) 在 \([a,b]\) 上恒大于零或恒小于零，
+且 \(f(a)=f(b)=0\)。
+证明存在两个不同的内点
+\(\xi_1,\xi_2\in(a,b)\)，使
+\[
+2[f'(\xi_i)]^2+f(\xi_i)f''(\xi_i)=0,\quad i=1,2.
+\]
+\end{tcolorbox}
+\begin{solution}
+若 $f''>0$，则由中值定理 $f'$ 严格递增。任取 $a<x<b$，再分别在 $[a,x]$、$[x,b]$ 应用中值定理，得
+$f(x)/(x-a)<-f(x)/(b-x)$，故 $f(x)<0$。
+若 $f''<0$，把 $f$ 换为 $-f$，可得 $f(x)>0$。所以无论哪种情形，所有内点均满足 $f(x)\ne0$。
+由 Rolle 定理取 $c\in(a,b)$ 使 $f'(c)=0$，并设 $G=f^2f'$；则 $G(a)=G(c)=G(b)=0$。
+$G$ 在闭区间连续、在内部可导，故分别在 $[a,c]$ 与 $[c,b]$ 应用 Rolle 定理，得两个不同内点 $\xi_1,\xi_2$，使
+\[
+0=G'(\xi_i)=f(\xi_i)\left(2[f'(\xi_i)]^2+f(\xi_i)f''(\xi_i)\right).
+\]
+除以非零的 $f(\xi_i)$ 即得结论。
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(4)}{32}
+设函数 \(f\) 在 \([0,+\infty)\) 具有二阶导数，
+且 \(|f(x)|\le1,\ 0<|f''(x)|\le2\)（\(x\ge0\)）。
+证明 \(|f'(x)|\le2\sqrt2\) 对任意 \(x\ge0\) 成立。
+\end{tcolorbox}
+\begin{solution}
+任取 \(x\ge0\)、\(h>0\)。
+由Taylor公式与 \(|f''|\le2\)，
+\(|f(x+h)-f(x)-hf'(x)|\le h^2\)。
+又 \(|f(x+h)-f(x)|\le2\)，
+于是
+\(h|f'(x)|\le2+h^2\)，
+即 \(|f'(x)|\le2/h+h\)。
+取 \(h=\sqrt2\)，便得
+\(\boxed{|f'(x)|\le2\sqrt2}\)。
+此证法只使用正方向差商，因而包括端点 \(x=0\)。
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(5)}{32}
+证明：
+\[
+\cos(\sqrt2\,x)<-x^2+\sqrt{1+x^4},
+\qquad 0<x<\frac{\sqrt2\,\pi}{4}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $t=\sqrt2\,x$，则 $0<t<\pi/2$。
+原不等式两侧移项并平方（此范围两边为正），
+等价于
+\[
+\sin^2t>t^2\cos t.
+\]
+设
+$H(t)=2\ln(\sin t/t)-\ln\cos t$，
+则 $H(0^+)=0$，且
+\[
+H'(t)=\frac{1+\cos^2t}{\sin t\cos t}-\frac2t
+=\frac{J(t)}{t\sin t\cos t},
+\quad J(t)=t(1+\cos^2t)-2\sin t\cos t.
+\]
+$J(0)=0$，直接求导得
+\[
+J'(t)=3\sin^2t-2t\sin t\cos t
+=\sin^2t\bigl(3-2t\cot t\bigr)>0,
+\]
+因为 $0<t<\pi/2$ 时 $\tan t>t$，所以 $t\cot t<1$。
+故 $J(t)>0$、$H'(t)>0$，于是 $H(t)>0$，
+即 $\sin^2t>t^2\cos t$。
+反向等价变形即证
+$\boxed{\cos(\sqrt2\,x)<\sqrt{1+x^4}-x^2}$。
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(6)}{32}
+当 \(0<x<\pi/2\) 时，
+比较 \((\sin x)^{\cos x}\)
+与 \((\cos x)^{\sin x}\) 的大小。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<t<1\) 上
+\(h(t)=\ln t/t\) 满足
+\(h'(t)=(1-\ln t)/t^2>0\)。
+两式取自然对数并除以
+\(\sin x\cos x>0\)，比较符号即等价于
+\(h(\sin x)\) 与 \(h(\cos x)\) 的大小。
+故
+\[
+\boxed{
+\begin{cases}
+(\sin x)^{\cos x}<(\cos x)^{\sin x},&0<x<\pi/4,\\
+(\sin x)^{\cos x}=(\cos x)^{\sin x},&x=\pi/4,\\
+(\sin x)^{\cos x}>(\cos x)^{\sin x},&\pi/4<x<\pi/2.
+\end{cases}}
+\]
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(7)}{32}
+设
+\[
+F(x)=\int_{-1}^{1}|x-t|e^{-t^2}\,dt
+-\frac12(e^{-1}+1).
+\]
+讨论 \(F\) 在 \([-1,1]\) 上的零点个数。
+\end{tcolorbox}
+\begin{solution}
+当 \(-1<x<1\)，分段积分并求导得
+\[
+F'(x)=\int_{-1}^xe^{-t^2}\,dt
+-\int_x^1e^{-t^2}\,dt,\qquad
+F''(x)=2e^{-x^2}>0.
+\]
+由对称性 \(F'(0)=0\)，故唯一极小点是0。
+在0处
+\[
+F(0)=2\int_0^1te^{-t^2}dt-\frac{1+e^{-1}}2
+=\frac{1-3/e}{2}<0
+\]
+（因为 \(e<3\)）。
+在两端，由奇偶对称性
+\[
+F(1)=F(-1)=\int_{-1}^1e^{-t^2}dt
+-\frac{1+e^{-1}}2
+>\frac2e-\frac{1+e^{-1}}2
+=\frac{3-e}{2e}>0.
+\]
+故在 \((-1,0)\)、\((0,1)\) 各有且仅有一个零点，
+\(\boxed{\text{共2个不同零点}}\)。
+\end{solution}
+
+
+\problem{第六章·巩固提高·解答(8)}{32}
+若函数 \(f\) 在区间 \(I\) 上有定义，
+且实数 \(x_0\in I\) 满足 \(f(x_0)=x_0\)，
+则称 \(x_0\) 为 \(f\) 的不动点。
+设
+\[
+f(x)=3x^2+\frac1{x^2}-\frac{18}{25},\qquad x>0.
+\]
+问 \(f\) 在 \((0,+\infty)\) 是否有不动点，并证明。
+\end{tcolorbox}
+\begin{solution}
+不动点要求
+\(3x^2-x+x^{-2}-18/25=0\)。
+若 \(0<x<1\)，有
+\(3x^2-x=3(x-1/6)^2-1/12\ge-1/12\)，
+且 \(x^{-2}>1\)，所以
+\[
+3x^2-x+x^{-2}-18/25
+>1-\frac1{12}-\frac{18}{25}>0.
+\]
+若 \(x\ge1\)，则
+\(3x^2-x\ge2x^2\ge2\)，
+再加 \(x^{-2}-18/25\) 仍严格为正。
+所以无任何正实数满足 \(f(x)=x\)，
+\(\boxed{\text{不存在不动点}}\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/24-第六章巩固证明2_3_4_6_7_8物理32页.tex
+
+\problem{第六章·巩固提高·解答(9)}{32}
+设函数 $f(x)$ 在 $[-2,2]$ 上二阶可导，
+且 $|f(x)|\le1$，又
+\[
+[f(0)]^2+[f'(0)]^2=4.
+\]
+证明：在 $(-2,2)$ 内至少存在一点 $\xi$，使得
+\[
+f(\xi)+f''(\xi)=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 $q(x)=f''(x)+f(x)$。令
+\[
+G(x)=f'(x)\cos x+f(x)\sin x,
+\]
+则 $G'(x)=q(x)\cos x$。由
+$|f(0)|\le1$ 及 $f(0)^2+f'(0)^2=4$ 得
+\[
+|f'(0)|\ge\sqrt3>1.
+\]
+反设 $q$ 在 $(-2,2)$ 内始终不为0。由于
+$q(x)$ 是函数
+$f'(x)+\int_0^x f(t)\,dt$ 的导数，所以 $q$ 具有
+Darboux 介值性，只能处处正或处处负。
+在 $[-\pi/2,\pi/2]\subset(-2,2)$ 上，$\cos x>0$
+（内点），所以 $G$ 按 $q$ 的符号严格单调。
+若 $q>0$ 且 $f'(0)>0$，
+\[
+f(\pi/2)=G(\pi/2)>G(0)=f'(0)>1,
+\]
+矛盾；若 $q>0$ 且 $f'(0)<0$，
+$-f(-\pi/2)=G(-\pi/2)<G(0)<-1$，
+亦矛盾。若 $q<0$，$G$ 严格递减；分别取
+$x=-\pi/2$（$f'(0)>0$）或 $x=\pi/2$
+（$f'(0)<0$），同样推出 $f$ 的某个值绝对值大于1。
+因此反设不成立，必存在
+\[
+\boxed{\xi\in(-2,2):\ f''(\xi)+f(\xi)=0}.
+\]
+本证仅需二阶可导，不曾暗自假设 $f''$ 连续。
+\end{solution}
+

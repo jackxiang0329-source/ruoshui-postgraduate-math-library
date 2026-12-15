@@ -1,0 +1,939 @@
+% 综合篇原书完整试卷合并；原题题面、公式与已有解析不改动。
+\section{综合篇测试卷四}
+
+\subsection{原书 PDF 物理第119页}
+% 原来源小节：综合篇测试卷四：选择题1—10
+% 原PDF物理119、120页；仅原题题干与选项，未录解答，公式为原生可编辑LaTeX。
+\problem{综合篇测试卷四1}{119}
+设 $f(x)$ 在 $x=0$ 处可导，且
+\[
+f\left(\frac1n\right)=\frac2n\qquad(n=1,2,3,\ldots),
+\]
+则 $f'(0)=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $0$\item $1$\item $2$\item $3$\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f\) 在零点可导，因而连续。
+\(f(1/n)=2/n\to0\)，所以 \(f(0)=0\)。
+沿趋于零的非零数列 \(h_n=1/n\)，
+导数定义的差商
+\[
+f'(0)=\lim_{n\to\infty}\frac{f(h_n)-f(0)}{h_n}
+=\lim_{n\to\infty}\frac{2/n}{1/n}
+=\boxed2.
+\]
+导数存在才可由这条特定数列的差商推出唯一值。
+选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四2}{119}
+设正项数列 $\{a_n\}$ 单调减少，
+$\lim_{n\to\infty}a_n=a$，则
+\[
+\lim_{n\to\infty}\left(a_1^n+a_2^n+\cdots+a_n^n\right)^{1/n}
+\]
+为（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $0$\item $a_1$\item $a$\item $+\infty$\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+正项单调减少数列满足
+\(0<a_n\le a_1\)，
+故对所有 \(n\)：
+\[
+a_1^n\le\sum_{i=1}^n a_i^n\le n a_1^n.
+\]
+取 \(n\) 次方根，
+\[
+a_1\le\left(\sum_{i=1}^n a_i^n\right)^{1/n}
+\le n^{1/n}a_1.
+\]
+因为 \(n^{1/n}\to1\)，夹逼得
+\(\boxed{a_1}\)，选 \(\boxed{\mathrm B}\)。
+无需额外假设极限 \(a>0\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四3}{119}
+设 $y=y(x)$ 满足条件
+\[
+y''+2y'+4y=0,\qquad y(0)=y'(0)=2,
+\]
+则 $\displaystyle\int_0^{+\infty}y(x)\,\mathrm dx$
+和 $\displaystyle\int_0^{+\infty}y^2(x)\,\mathrm dx$ 的值分别为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\frac32,\frac{13}4$
+\item $\frac23,\frac{13}4$
+\item $\frac32,\frac{13}2$
+\item $\frac23,\frac{13}2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+初值问题特征根为
+\(-1\pm i\sqrt3\)，所以
+\[
+y=e^{-x}\left(2\cos(\sqrt3x)+\frac4{\sqrt3}\sin(\sqrt3x)\right).
+\]
+指数衰减保证 \(y,y'\to0\)。
+对方程 \(y''+2y'+4y=0\)
+在 \([0,\infty)\) 上积分：
+\[
+-y'(0)-2y(0)+4\int_0^\infty y\,\mathrm dx=0,
+\]
+故 \(\int_0^\infty y\,\mathrm dx=3/2\)。
+第二项可用方程本身计算。分别乘 \(y'\)、\(y\) 后在 \([0,+\infty)\) 积分。
+因 \(y,y',y''\) 指数衰减，边界项在无穷处为零，相关积分均绝对收敛。
+按 \(y(0)=y'(0)=2\) 代入有限端点，得到
+\[
+\begin{aligned}
+-2+2\int_0^\infty (y')^2\,\mathrm dx-8&=0,\\
+-4-\int_0^\infty (y')^2\,\mathrm dx-4+4\int_0^\infty y^2\,\mathrm dx&=0.
+\end{aligned}
+\]
+故 \(\int_0^\infty (y')^2\,\mathrm dx=5\)，从而得到
+\[
+\boxed{\int_0^\infty y\,\mathrm dx=\frac32,\qquad
+\int_0^\infty y^2\,\mathrm dx=\frac{13}{4}}.
+\]
+两项已作独立符号积分核验，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四4}{119}
+已知 $f(x)$ 为连续函数，则
+\[
+\lim_{n\to\infty}\sum_{i=1}^{n}
+f\left(\frac{2n+i}{2n}\right)\frac1n
+\]
+等于（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle 2\int_{1/2}^1f(x)\,\mathrm dx$
+\item $\displaystyle 2\int_1^2f(x)\,\mathrm dx$
+\item $\displaystyle \int_{1/4}^{5/2}\frac{f(\sqrt x)}{\sqrt x}\,\mathrm dx$
+\item $\displaystyle \int_1^{9/4}\frac{f(\sqrt x)}{\sqrt x}\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原黎曼和为
+\[
+\frac1n\sum_{i=1}^n f\left(1+\frac{i}{2n}\right).
+\]
+网格步长是 \(1/(2n)\)，因而极限为
+\[
+2\int_1^{3/2}f(t)\,\mathrm dt.
+\]
+再取 \(x=t^2\)，则 \(\mathrm dt=\mathrm dx/(2\sqrt x)\)，
+于是
+\[
+2\int_1^{3/2}f(t)\,\mathrm dt
+=\boxed{\int_1^{9/4}\frac{f(\sqrt x)}{\sqrt x}\,\mathrm dx}.
+\]
+对应 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四5}{119}
+设 $f'(x)=[g(x)]^2$，且在 $(-\infty,+\infty)$ 内
+$g(x)<0$、$g''(x)<0$、$g'(0)=0$，
+则以下结论正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点
+\item $x=0$ 是函数 $y=f(x)$ 的极大值点
+\item 曲线 $y=f(x)$ 在 $(-\infty,+\infty)$ 上是凹的
+\item $f(0)$ 是 $f(x)$ 在 $(-\infty,+\infty)$ 上的最大值
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f'(x)=g(x)^2>0\)，故 \(f\) 在全实轴
+严格递增，没有极大值或全局最大值，
+(B)、(D)均错误。
+又 \(g''(x)<0\) 令 \(g'\) 严格递减，
+\(g'(0)=0\) 意味着 \(g'(x)>0\) 于 \(x<0\)，
+而 \(g'(x)<0\) 于 \(x>0\)。
+因
+\[
+f''(x)=2g(x)g'(x),\qquad g(x)<0,
+\]
+有 \(f''(x)<0\) 于 \(x<0\)，
+\(f''(x)>0\) 于 \(x>0\)。
+因此凹凸性在原点改变，
+\(\boxed{(0,f(0))\text{ 是拐点}}\)，选
+\(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第120页}
+
+\problem{综合篇测试卷四6}{120}
+若 $f(x,y)$ 在点 $(0,0)$ 的全微分 $\mathrm df=0$，
+则点 $(0,0)$ 处的全增量 $\Delta f$ 可以为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\sqrt{|\Delta x\Delta y|}$
+\item $\displaystyle\frac{\Delta x\Delta y}{\sqrt{(\Delta x)^2+(\Delta y)^2}}$
+\item $\displaystyle\frac{\sin[(\Delta x)^2-(\Delta y)^2]}
+{\sqrt{(\Delta x)^2+(\Delta y)^2}}$
+\item $\displaystyle[(\Delta x)^2+(\Delta y)^2]\,
+\sin\frac1{(\Delta x)^2+(\Delta y)^2}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(r=\sqrt{(\Delta x)^2+(\Delta y)^2}\)。
+在原点全微分为零意味着
+\(\Delta f=o(r)\)。
+(A) 沿 \(\Delta x=\Delta y=h\)，
+增量为 \(|h|\)，并非 \(o(r)\)。
+(B) 同路径给 \(h^2/(\sqrt2|h|)\asymp r\)。
+(C) 同路径恰为零，但沿 \(\Delta y=0\)
+有 \(\sin(h^2)/|h|\sim|h|\asymp r\)，
+仍不为 \(o(r)\)。
+(D) 由 \(|r^2\sin(1/r^2)|\le r^2=o(r)\)
+可知满足必要且充分的可微零线性主部条件；
+在原点定义增量0即可实现。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四7}{120}
+设 $p(x)$ 为正值连续函数，则方程
+\[
+y'+p(x)y=0
+\]
+的所有积分曲线上横坐标相同的点的切线（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 相交于一点
+\item 平行但不重合
+\item 或者相交于一点，或者互相平行
+\item 重合
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+齐次一阶方程任一积分曲线在固定横坐标 \(x_0\) 处
+满足 \(y'=-p(x_0)y\)。
+因此通过 \(P=(x_0,y_0)\) 的切线为
+\[
+Y-y_0=-p(x_0)y_0(X-x_0).
+\]
+在
+\(X=x_0+1/p(x_0)\)（题给 \(p(x_0)>0\)）
+时右式恰为 \(-y_0\)，所以 \(Y=0\)，
+与积分曲线的常数 \(y_0\) 无关。
+所有切线都经过
+\[
+\boxed{(x_0+1/p(x_0),0)}
+\]
+这一共同点，选 \(\boxed{\mathrm A}\)。
+零解的切线 \(Y=0\) 也通过此点。
+因为线性方程允许在 \(x_0\) 取任意初值，
+取 \(y_0=0,1\) 即得到两条斜率不同的切线，
+从而公共交点唯一。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四8}{120}
+已知 $\eta_1,\eta_2$ 是线性方程组
+\[
+\begin{cases}
+ax_1+x_2+2x_3=b,\\
+x_1+cx_2-x_3=1,\\
+2x_1+x_2-2x_3=-1
+\end{cases}
+\]
+的两个不同解，$k,k_1,k_2$ 为任意常数，
+则该线性方程组的通解是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $(k_1+1)\eta_1+k_2\eta_2$
+\item $(k_1-1)\eta_1+k_2\eta_2$
+\item $(k+1)\eta_1-k\eta_2$
+\item $(k-1)\eta_1-k\eta_2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记系数矩阵为 \(A\)。
+若 \(c=\tfrac12\)，第三行系数恰为第二行的两倍，但右端 \(-1\ne2\cdot1\)，
+方程组便无解，与题设相矛盾。因此 \(c\ne\tfrac12\)。
+\(A\) 的末两行前两列组成的二阶子式为 \(1-2c\ne0\)，故 \(r(A)\ge2\)。
+
+又因 \(\eta_1,\eta_2\) 是不同的解，\(A(\eta_1-\eta_2)=0\) 且
+\(\eta_1-\eta_2\ne0\)，故 \(r(A)\le2\)。
+于是 \(r(A)=2\)，零空间由 \(\eta_1-\eta_2\) 张成。
+加到特解 \(\eta_1\) 上得到全部解：
+\[
+\boxed{x=\eta_1+k(\eta_1-\eta_2)=(k+1)\eta_1-k\eta_2},\quad k\in\mathbb R.
+\]
+故选 \(\boxed{\mathrm C}\)。
+
+也可显式消元验证参数条件。以第三式减去第二式的两倍，消去 \(x_1,x_3\) 后，
+\[
+x_2=\frac{3}{2c-1},\qquad
+x_1=x_3-\frac{c+1}{2c-1}\quad(c\ne\tfrac12).
+\]
+代入第一式得
+\[
+(a+2)x_3+\frac{3-a(c+1)}{2c-1}=b.
+\]
+有两个不同解当且仅当 \(a=-2\) 且 \(b=(2c+5)/(2c-1)\)。
+此时 \(x_3\) 取任意实数，解集是一条方向为 \((1,0,1)^{\mathsf T}\) 的直线，
+与由两特解给出的通解一致。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四9}{120}
+若向量组
+\[
+\alpha_1=(1,1,a)^{\mathrm T},\quad
+\alpha_2=(1,a,1)^{\mathrm T},\quad
+\alpha_3=(a,1,1)^{\mathrm T}
+\]
+可由向量组
+\[
+\beta_1=(1,1,a)^{\mathrm T},\quad
+\beta_2=(-2,a,4)^{\mathrm T},\quad
+\beta_3=(-2,a,a)^{\mathrm T}
+\]
+线性表示，但 $\beta_1,\beta_2,\beta_3$ 不能由
+$\alpha_1,\alpha_2,\alpha_3$ 线性表示，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $-1$\item $1$\item $-2$\item $2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+将三根向量分别作为矩阵的列，记为
+\(A(a)\)、\(B(a)\)。
+直接计算行列式：
+\[
+\det A(a)=-(a-1)^2(a+2),\qquad
+\det B(a)=(a-4)(a+2).
+\]
+当备选 \(a=-1,2\) 时两矩阵均满秩，
+各自列空间均为 \(\mathbb R^3\)，不符
+「\(\beta\) 不能由 \(\alpha\) 表示」。
+当 \(a=-2\) 时，\(\beta_1,\beta_2,\beta_3\) 均满足第一坐标等于第二坐标，
+而 \(\alpha_2=(1,-2,1)^{\mathsf T}\) 不满足该条件，
+故 \(\alpha_2\) 不能由 \(\beta_1,\beta_2,\beta_3\) 表出。
+当 \(a=1\) 时 \(\operatorname{rank}A=1\)、
+\(\operatorname{rank}B=3\)，
+因此 \(\operatorname{im}A\subsetneq\operatorname{im}B\)。
+所以 \(\boxed{a=1}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四10}{120}
+若
+\[
+f(x_1,x_2,x_3)
+=(ax_1+2x_2-3x_3)^2
++(x_2-2x_3)^2+(x_1+ax_2-x_3)^2
+\]
+是正定二次型，则 $a$ 的取值范围是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a\ne1$
+\item $a\ne-\frac12$
+\item $a\ne1$ 或 $a\ne-\frac12$
+\item $a\ne1$ 且 $a\ne-\frac12$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题给
+\[
+f=(ax_1+2x_2-3x_3)^2+(x_2-2x_3)^2
++(x_1+ax_2-x_3)^2
+=\|Lx\|_2^2,
+\]
+其中
+\[
+L=\begin{pmatrix}a&2&-3\\0&1&-2\\1&a&-1\end{pmatrix}.
+\]
+该平方和严格正定当且仅当
+\(\ker L=\{0\}\)，即 \(\det L\ne0\)。
+直接展开
+\(\det L=(a-1)(2a+1)\)。
+因此
+\[
+\boxed{a\ne1\ \text{且}\ a\ne-\tfrac12},
+\]
+选 \(\boxed{\mathrm D}\)。
+
+由 \(Lx=0\) 的第二、三式，
+\(x_2=2x_3\)、\(x_1=(1-2a)x_3\)。
+第一式于是化为 \(-(a-1)(2a+1)x_3=0\)。
+在 \(a=1\) 与 \(a=-1/2\) 时，零空间分别由
+\((-1,2,1)^{\mathsf T}\) 与 \((2,2,1)^{\mathsf T}\) 张成。
+此时 \(L^{\mathsf T}L\) 的秩为 \(2\)，且平方和始终非负，
+故有两个正特征值和一个零特征值。
+\end{solution}
+
+
+% 原来源小节：综合篇测试卷四：填空题11—16
+% 原PDF物理120、121页；仅原题题干与选项，未录解答，公式为原生可编辑LaTeX。
+\problem{综合篇测试卷四11}{120--121}
+曲线
+\[
+\begin{cases}
+x=t-\ln(1+t^2),\\
+y=\arctan t
+\end{cases}
+\]
+在 $t=2$ 处的曲率为 $\underline{\hspace{2.5cm}}$。
+\emph{原题题干由 PDF 物理第120页跨至第121页。}
+\end{tcolorbox}
+
+\begin{solution}
+参数曲线
+\(x(t)=t-\ln(1+t^2)\)，\(y(t)=\arctan t\)。
+在 \(t=2\)，有
+\[
+x'=\frac15,\quad y'=\frac15,\quad
+x''=-\frac{2(1-t^2)}{(1+t^2)^2}\bigg|_{t=2}=\frac6{25},
+\quad y''=-\frac{2t}{(1+t^2)^2}\bigg|_{t=2}=-\frac4{25}.
+\]
+曲率公式
+\[
+\kappa=\frac{|x'y''-y'x''|}
+{[(x')^2+(y')^2]^{3/2}}
+=\frac{2/25}{(2/25)^{3/2}}
+=\boxed{\frac{5\sqrt2}{2}}.
+\]
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第121页}
+
+\problem{综合篇测试卷四12}{121}
+已知
+\[
+\int_5^{+\infty}\left(\frac{a}{x-3}-\frac1{x-1}\right)\,\mathrm dx=b,
+\]
+$a,b$ 为常数，则 $ab=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原反常积分在 \(+\infty\) 有
+\[
+\frac a{x-3}-\frac1{x-1}
+=\frac{a-1}{x}+O(x^{-2}).
+\]
+收敛必要求 \(a=1\)。
+此时
+\[
+b=\int_5^\infty\left(\frac1{x-3}-\frac1{x-1}\right)\mathrm dx
+=\left[\ln\frac{x-3}{x-1}\right]_5^\infty
+=\ln2.
+\]
+故 \(\boxed{ab=\ln2}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四13}{121}
+设 $f(x)=\dfrac1{2^x+1}$，$x\in\mathbb R$，
+则 $f^{(4)}(0)=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(c=\ln2\)，则
+\(f(x)=1/(1+e^{cx})\)，满足
+\[
+f(-x)=1-f(x).
+\]
+因此 \(f(x)-1/2\) 是关于原点的奇函数，
+它在零点邻域解析，只含奇次幂。
+故四阶导数在零点为零：
+\(\boxed{f^{(4)}(0)=0}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四14}{121}
+设平面区域
+\[
+D=\{(x,y)\mid y-3\le2x\le-y+3,\ 0\le y\le3\},
+\]
+平面薄板 $D$ 的面密度为 $\rho(x,y)=y$，
+则 $D$ 的质心为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+区域为
+\[
+0\le y\le3,\quad
+-\frac{3-y}{2}\le x\le\frac{3-y}{2},
+\]
+其横截长度 \(3-y\)，面密度 \(\rho=y\)。
+因对称性 \(x\) 坐标的质心为0。
+总质量及 \(x\) 轴一阶矩为
+\[
+m=\int_0^3y(3-y)\,\mathrm dy=\frac92,\qquad
+M_x=\int_0^3y^2(3-y)\,\mathrm dy=\frac{27}4.
+\]
+故
+\[
+\boxed{(\bar x,\bar y)=(0,\frac{M_x}m)
+=(0,\tfrac32)}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷四15}{121}
+设 $y=y(x)$ 及 $z=z(x)$ 由方程
+\[
+e^z-xyz=0,\qquad xz^2=\ln y
+\]
+所确定，则
+\[
+\left.\frac{\mathrm dz}{\mathrm dx}\right|_{x=\frac12}
+=\underline{\hspace{2.5cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+由 \(xz^2=\ln y\) 得 \(y=e^{xz^2}>0\)。
+在 \(x=\tfrac12\) 附近，\(x>0\)，再由 \(e^z=xyz>0\) 得 \(z>0\)。
+消去 \(y\) 并取对数：
+\[
+F(x,z)=\ln x+\ln z+xz^2-z=0.
+\]
+在 \(x=\tfrac12\) 时，\(z=2\) 满足原方程，此时 \(y=e^2\)。
+这是该点的唯一正实根，因为
+\[
+F_z(\tfrac12,z)=1/z+z-1\ge1\qquad(z>0).
+\]
+特别地 \(F_z(\tfrac12,2)=\tfrac32\ne0\)，
+隐函数定理保证通过该点的局部分支可导。
+由 \(F_x+F_z z'=0\) 得
+\[
+\left.z'\right|_{x=1/2}
+=-\left.\frac{1/x+z^2}{1/z+2xz-1}\right|_{(x,z)=(1/2,\,2)}
+=-\frac{6}{3/2}=\boxed{-4}.
+\]
+
+在包含 \(x=1/2\) 的整个区间 \(x>1/8\) 内，对任意 \(z>0\) 都有
+\[
+F_z(x,z)=1/z+2xz-1\ge2\sqrt{2x}-1>0.
+\]
+且 \(F(x,z)\) 在 \(z\to0^+\) 和 \(z\to+\infty\) 时分别趋于 \(-\infty\) 与 \(+\infty\)。
+所以每个这样的 \(x\) 都对应唯一正根 \(z\)，
+隐函数定理在每个根处适用，局部解确实连成一条可导分支。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四16}{121}
+设三阶实对称矩阵
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}&a_{13}\\
+a_{12}&a_{22}&a_{23}\\
+a_{13}&a_{23}&a_{33}
+\end{pmatrix},\quad
+f(x_1,x_2,x_3)=
+\begin{vmatrix}
+a_{11}-x_1&a_{12}&a_{13}\\
+a_{12}&a_{22}-x_2&a_{23}\\
+a_{13}&a_{23}&a_{33}-x_3
+\end{vmatrix}.
+\]
+若 $A$ 属于二重特征值 $-1$ 的特征向量为
+\[
+\alpha_1=(-1,-1,1)^{\mathrm T},\qquad
+\alpha_2=(1,-2,-1)^{\mathrm T},
+\]
+且 $f(1,1,1)=0$，则 $A=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+两个不共线向量
+\(\alpha_1=(-1,-1,1)^{\mathsf T}\) 与
+\(\alpha_2=(1,-2,-1)^{\mathsf T}\)
+是实对称矩阵 \(A\) 属于二重特征值 \(-1\)
+的特征向量。
+由 \(f(1,1,1)=\det(A-I)=0\)，
+余下第三个特征值为 \(1\)。
+二者张成的 \(-1\) 特征子空间
+的正交补由
+\(\alpha_1\times\alpha_2=(3,0,3)^{\mathsf T}\)
+张成，取单位向量 \(v=(1,0,1)^{\mathsf T}/\sqrt2\)。
+光谱分解给
+\[
+A=-I+2vv^{\mathsf T}
+=\boxed{\begin{pmatrix}
+0&0&1\\0&-1&0\\1&0&0
+\end{pmatrix}}.
+\]
+直接回代 \(A\alpha_i=-\alpha_i\)、
+\(\det(A-I)=0\) 可核对。
+\end{solution}
+
+
+% 原来源小节：综合篇测试卷四：解答题17—22
+% 原PDF物理121、122页；仅原题题干与选项，未录解答，公式为原生可编辑LaTeX。
+\problem{综合篇测试卷四17}{121}
+设 $f(x)$ 在 $x=0$ 的某邻域内连续，在 $x=0$ 处可导，
+且 $f(0)=0$。令
+\[
+g(x)=
+\begin{cases}
+\dfrac1{x^2}\displaystyle\int_0^x t f(t)\,\mathrm dt,&x\ne0,\\[6pt]
+0,&x=0.
+\end{cases}
+\]
+证明 $g(x)$ 在 $x=0$ 处可导，且 $g'(x)$ 在 $x=0$ 处连续。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(a=f'(0)\)，由 \(f(0)=0\) 得 \(f(t)=at+o(t)\)。
+任给 \(\varepsilon>0\)，当 \(|x|\) 足够小时，\(t\) 在 \(0\) 与 \(x\) 之间都满足
+\(|f(t)-at|\le\varepsilon |t|\)。对正负两侧的有向积分均有
+\[
+\left|\int_0^x t[f(t)-at]\,\mathrm dt\right|
+\le\varepsilon\frac{|x|^3}{3}.
+\]
+所以 \(\int_0^x tf(t)\,\mathrm dt=ax^3/3+o(|x|^3)\)，从而
+\(g(x)=ax/3+o(|x|)\)。
+由 \(g(0)=0\)，可知 \(\boxed{g'(0)=a/3}\)。
+
+对邻域内的 \(x\ne0\)，因 \(f\) 连续，微积分基本定理和商法则给出
+\[
+g'(x)=\frac{f(x)}x-\frac{2g(x)}x.
+\]
+由于 \(f(x)/x\to a\)、\(g(x)/x\to a/3\)，
+所以 \(g'(x)\to a-2a/3=g'(0)\)，即 \(g'\) 在零点连续。
+
+具体地，对足够小的 \(r>0\) 记
+\(\omega(r)=\sup_{0<|t|\le r}|f(t)/t-a|\)，则 \(\omega(r)\to0\)。
+令 \(t=xs\)（对负 \(x\) 仍按有向积分计算），可得
+\[
+\frac{g(x)}x=\int_0^1s^2\frac{f(xs)}{xs}\,\mathrm ds,\qquad x\ne0,
+\]
+其中 \(s=0\) 处的比值按极限取 \(a\)。
+从而
+\(\left|g(x)/x-a/3\right|\le\omega(|x|)/3\)，
+再代入 \(g'\) 的公式得
+\(\left|g'(x)-g'(0)\right|\le5\omega(|x|)/3\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四18（1）}{121}
+已知曲线段 $L:x=\ln y$（$1\le y\le\sqrt3$），
+有界区域 $D$ 由 $L$、$y$ 轴及直线 $y=\sqrt3$ 围成。
+求 $D$ 绕 $y$ 轴旋转一周形成的旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+旋转区域位于 \(1\le y\le\sqrt3\)、
+\(0\le x\le\ln y\)。
+绕 \(y\) 轴旋转后的横截圆盘半径为 \(\ln y\)，
+故体积
+\[
+V=\pi\int_1^{\sqrt3}(\ln y)^2\,\mathrm dy.
+\]
+原函数为
+\(y[(\ln y)^2-2\ln y+2]\)，于是
+\[
+\boxed{
+V=\pi\left\{\sqrt3\left[
+\frac{(\ln3)^2}{4}-\ln3+2
+\right]-2\right\}}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷四18（2）}{121}
+已知曲线段 $L:x=\ln y$（$1\le y\le\sqrt3$）。
+求曲线段 $L$ 的长度。
+\end{tcolorbox}
+
+\begin{solution}
+曲线 \(x=\ln y\)，\(1\le y\le\sqrt3\)
+的弧长为
+\[
+L=\int_1^{\sqrt3}\sqrt{1+\left(\frac{\mathrm dx}{\mathrm dy}\right)^2}
+\,\mathrm dy
+=\int_1^{\sqrt3}\frac{\sqrt{1+y^2}}y\,\mathrm dy.
+\]
+在 \(y>0\) 的原函数可写为
+\[
+\sqrt{1+y^2}
++\ln\frac{y}{1+\sqrt{1+y^2}}.
+\]
+取上下端点得
+\[
+\boxed{L=2-\sqrt2+
+\ln\frac{1+\sqrt2}{\sqrt3}}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷四19（1）}{121}
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，
+且
+\[
+f(0)=f(1)=0,\qquad
+M=\max_{0\le x\le1}|f(x)|>0.
+\]
+证明在 $(0,1)$ 内存在不同的 $\xi$ 和 $\eta$，使得
+\[
+\frac1{|f'(\xi)|}+\frac1{|f'(\eta)|}=\frac1M.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+设 \(|f|\) 在 \([0,1]\) 的最大值 \(M>0\)
+于 \(c\) 取到。
+因 \(f(0)=f(1)=0\)，可知 \(0<c<1\) 且
+\(f(c)=\pm M\)。
+分别对 \([0,c]\) 与 \([c,1]\)
+应用拉格朗日中值定理，
+存在不同点
+\(\xi\in(0,c)\)、\(\eta\in(c,1)\) 使
+\[
+|f'(\xi)|=\frac M c,\qquad
+|f'(\eta)|=\frac M{1-c}.
+\]
+所以
+\[
+\boxed{\frac1{|f'(\xi)|}+
+\frac1{|f'(\eta)|}=\frac cM+\frac{1-c}M=\frac1M}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷四19（2）}{121}
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，
+$f(0)=f(1)=0$，
+$M=\max_{0\le x\le1}|f(x)|>0$。
+对上问中的 $\xi,\eta$，证明
+\[
+\bigl(|f'(\xi)|-2M\bigr)
+\bigl(|f'(\eta)|-2M\bigr)\le0.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+对任何满足第（1）问等式的点对，记
+\(a=|f'(\xi)|\)、\(b=|f'(\eta)|\)。则 \(a,b>0\)，且
+\[
+\frac1a+\frac1b=\frac1M
+\quad\Longrightarrow\quad
+ab=M(a+b).
+\]
+于是
+\[
+(a-2M)(b-2M)=4M^2-ab
+=-\frac{ab(a-b)^2}{(a+b)^2}\le0.
+\]
+当且仅当 \(a=b=2M\) 时取等号。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四20（1）}{121}
+设函数 $f(x,y)$ 具有连续的一阶偏导数，
+$f(x,y)\,\mathrm dx+xy\,\mathrm dy$
+是二元函数 $u(x,y)$ 的全微分，$u(0,0)=1$，
+且对任意 $t$ 有
+\[
+1+\int_0^t f(x,1)\,\mathrm dx
+=\int_1^0 f(x,t)\,\mathrm dx.
+\]
+求 $\mathrm du$。
+\end{tcolorbox}
+
+\begin{solution}
+因为 \(u_x=f\)、\(u_y=xy\) 均有连续一阶偏导，
+可交换 \(u\) 的混合偏导，得 \(f_y=\partial_x(xy)=y\)。
+因此 \(f(x,y)=y^2/2+h(x)\)。将它代入题给的积分恒等式，
+\[
+1+\int_0^t\bigl(\tfrac12+h(x)\bigr)\,\mathrm dx
+=-\int_0^1\bigl(\tfrac12 t^2+h(x)\bigr)\,\mathrm dx.
+\]
+关于 \(t\) 求导得到 \(\tfrac12+h(t)=-t\)，即 \(h(x)=-x-\tfrac12\)。
+代回后，原式两边均为 \(1-t^2/2\)，所以此结果也充分满足积分恒等式。
+由此
+\[
+\boxed{\mathrm du=
+\left(\frac{y^2}{2}-x-\frac12\right)\mathrm dx+xy\,\mathrm dy}.
+\]
+此微分形式确为 \(xy^2/2-x^2/2-x/2\) 的全微分。
+按 \(u(0,0)=1\)，其势函数为 \(u=xy^2/2-x^2/2-x/2+1\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四20（2）}{121}
+设 $f(x,y)$ 具有连续的一阶偏导数，
+$f(x,y)\,\mathrm dx+xy\,\mathrm dy=\mathrm du$，
+$u(0,0)=1$，且对任意 $t$，
+\[
+1+\int_0^t f(x,1)\,\mathrm dx
+=\int_1^0f(x,t)\,\mathrm dx.
+\]
+求 $u(x,y)$ 的极值点。
+\end{tcolorbox}
+
+\begin{solution}
+由上一问积分得
+\[
+u(x,y)=\frac{xy^2}{2}-\frac{x^2}{2}
+-\frac x2+C.
+\]
+由 \(u(0,0)=1\) 得 \(C=1\)。
+驻点方程
+\(u_x=(y^2-1)/2-x=0\)、
+\(u_y=xy=0\)
+给出三点
+\((-\tfrac12,0),(0,1),(0,-1)\)。
+Hessian矩阵为
+\[
+H=\begin{pmatrix}-1&y\\y&x\end{pmatrix}.
+\]
+在 \((-\tfrac12,0)\) 严格负定，故是
+局部极大值点，其值
+\(\boxed{u(-\tfrac12,0)=9/8}\)。
+在 \((0,\pm1)\)，Hessian行列式为 \(-1\)，
+两点均为鞍点。
+所以唯一局部极值点是
+\(\boxed{(-\tfrac12,0)}\)（局部极大）。
+沿 $y=0$ 令 $x\to+\infty$，有 $u\to-\infty$；
+沿 $x=1$ 令 $|y|\to\infty$，有 $u\to+\infty$。
+因此不存在全局最大值或最小值。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第122页}
+
+\problem{综合篇测试卷四21}{122}
+设
+\[
+f(x)=\iint_{D(x)}
+\frac{v\ln\sqrt{u^2+v^2}}{u+v}\,\mathrm du\,\mathrm dv,
+\]
+其中
+\[
+D(x)=\left\{(u,v)\ \middle|\
+\frac14\le u^2+v^2\le x^2,\ u>0,\ v>0\right\},\quad x>\frac12.
+\]
+求曲线
+\[
+y(x)=\int_1^x f(t)\,\mathrm dt,\qquad x>\frac12
+\]
+的拐点。
+\end{tcolorbox}
+
+\begin{solution}
+在第一象限极坐标
+\(u=r\cos\theta,v=r\sin\theta\) 下，
+\(1/2\le r\le x\)、\(0<\theta<\pi/2\)，
+且原积分核乘Jacobian为
+\[
+\frac{\sin\theta}{\cos\theta+\sin\theta}
+\,r\ln r.
+\]
+用变换 \(\theta\mapsto\pi/2-\theta\)
+与分子分母对称，得
+\[
+\int_0^{\pi/2}\frac{\sin\theta}
+{\cos\theta+\sin\theta}\,\mathrm d\theta
+=\frac\pi4.
+\]
+所以
+\[
+f(x)=\frac\pi4\int_{1/2}^x r\ln r\,\mathrm dr.
+\]
+而题设 \(y(x)=\int_1^x f(t)\,\mathrm dt\)，
+故
+\[
+y''(x)=f'(x)=\frac\pi4x\ln x.
+\]
+在 \(1/2<x<1\) 为负，在 \(x>1\) 为正，
+凹凸性仅在 \(x=1\) 改变，
+且 \(y(1)=0\)。
+所以唯一拐点是 \(\boxed{(1,0)}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四22（1）}{122}
+设某产品当前市场占有率为 $80\%$。
+经调研，正在使用该产品的用户中有 $80\%$ 仍会继续购买，
+当前未使用该产品的用户中有 $20\%$ 将会购买。
+设第 $n$ 年购买的用户比例为 $x_n$，不购买的比例为 $y_n$。
+求列向量
+\[
+\begin{pmatrix}x_n\\y_n\end{pmatrix}
+\]
+的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+设当前年度记为 \(n=1\)，
+则 \(x_1=4/5,\ y_1=1/5\)。
+转移方程为
+\[
+\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix}
+=\begin{pmatrix}4/5&1/5\\1/5&4/5\end{pmatrix}
+\begin{pmatrix}x_n\\y_n\end{pmatrix}.
+\]
+从 \(x_n+y_n=1\)，得到
+\(x_{n+1}=\tfrac35x_n+\tfrac15\)，
+即
+\(x_{n+1}-1/2=\tfrac35(x_n-1/2)\)。
+所以对 \(n\ge1\)，
+\[
+\boxed{
+\begin{pmatrix}x_n\\y_n\end{pmatrix}
+=\begin{pmatrix}
+\frac12+\frac3{10}(\frac35)^{n-1}\\[2pt]
+\frac12-\frac3{10}(\frac35)^{n-1}
+\end{pmatrix}}.
+\]
+如把当前年度编号为0，指数相应改写为 \(n\)，
+实质完全相同。
+\end{solution}
+
+
+
+\problem{综合篇测试卷四22（2）}{122}
+某产品当前市场占有率为 $80\%$，
+已知使用者次年继续购买的比例为 $80\%$，
+未使用者次年购买的比例为 $20\%$。
+第 $n$ 年购买的用户比例为 $x_n$、不购买比例为 $y_n$。
+按照此趋势，求该产品最终的市场占有率。
+\end{tcolorbox}
+
+\begin{solution}
+由上一问可知
+\[
+x_n=\frac12+\frac3{10}\left(\frac35\right)^{n-1},
+\]
+且 \(0<3/5<1\)，故
+\(\lim_{n\to\infty}x_n=1/2\)。
+因此该产品按给定稳定转移概率发展时，
+最终市场占有率为 \(\boxed{50\%}\)。
+\end{solution}
+

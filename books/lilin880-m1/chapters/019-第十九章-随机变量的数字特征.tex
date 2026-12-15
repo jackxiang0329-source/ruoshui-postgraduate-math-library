@@ -1,0 +1,586 @@
+% 原书章节重排：第十九章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/概率统计/05-随机变量数字特征基础94-96.tex
+% !TeX encoding = UTF-8
+% 李林880数学一 PDF94--96页，数字特征基础与部分综合。
+\section{第十九章：随机变量的数字特征——基础与综合}
+
+\problem{第十九章·基础选择(1)}{94}
+\(X\sim\operatorname{Exp}(2)\)，令 \(Y=2X+e^{-2X}\)。求 \(EY\)。
+
+A. \(3/2\)；B. \(2/3\)；C. \(3/4\)；D. \(4/3\)。
+\end{tcolorbox}
+\begin{solution}
+\(EX=1/2\)，\(E(e^{-2X})=\int_0^\infty2e^{-4x}dx=1/2\)，所以 \(\boxed{EY=2(1/2)+1/2=3/2}\)，选 A。
+\end{solution}
+
+
+\problem{第十九章·基础选择(2)}{94}
+若 \(X\sim B(n,p)\)，\(EX=2.4,DX=1.44\)，求 \(n,p\)。
+
+A. \((n,p)=(8,0.6)\)；B. \((6,0.4)\)；
+C. \((4,0.5)\)；D. \((12,0.1)\)。
+\end{tcolorbox}
+\begin{solution}
+\(np=2.4,\ np(1-p)=1.44\)，故 \(1-p=0.6,p=0.4,n=2.4/0.4=6\)。选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第十九章·基础选择(3)}{94}
+\(EX,E(X^2)\) 均存在，比较 \(E(X^2)\) 与 \((EX)^2\)。
+
+\[
+\begin{aligned}
+\text{A. }&E(X^2)\ge(EX)^2,&\text{B. }&E(X^2)<(EX)^2,\\
+\text{C. }&E(X^2)<EX,&\text{D. }&E(X^2)>EX.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+由 \(DX=E(X^2)-(EX)^2\ge0\)，得 \(\boxed{E(X^2)\ge(EX)^2}\)，选 A；等号当且仅当 \(X\) 几乎处处为常数。
+\end{solution}
+
+
+\problem{第十九章·基础选择(4)}{94}
+设 \(EX=\mu,DX=\sigma^2\)，任意实常数 \(C\)。比较 \(E[(X-C)^2]\) 与 \(E[(X-\mu)^2]\)。
+
+\[
+\begin{aligned}
+\text{A. }&E[(X-C)^2]=E(X^2)-C^2,\\
+\text{B. }&E[(X-C)^2]=E[(X-\mu)^2],\\
+\text{C. }&E[(X-C)^2]<E[(X-\mu)^2],\\
+\text{D. }&E[(X-C)^2]\ge E[(X-\mu)^2].
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+分解
+\(E[(X-C)^2]=DX+(\mu-C)^2\ge DX=E[(X-\mu)^2]\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第十九章·基础选择(5)}{94}
+设 \((X,Y)\) 服从二维正态分布，判断 \(U=X+Y,V=X-Y\) 不相关的充要条件。
+
+\[
+\begin{aligned}
+\text{A. }&EX=EY,&\text{B. }&E(X^2)=E(Y^2),\\
+\text{C. }&E(X^2)+(EY)^2=E(Y^2)+(EX)^2,\\
+\text{D. }&E(X^2)+(EX)^2=E(Y^2)+(EY)^2.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+由协方差的双线性，
+\[
+\operatorname{Cov}(U,V)=DX-DY.
+\]
+两者方差为正时，不相关当且仅当上式为零，即 \(DX=DY\)。
+写出方差与二阶矩的关系，得到
+\[
+\boxed{E(X^2)+(EY)^2=E(Y^2)+(EX)^2},
+\]
+选 C。若允许退化二维正态且把“不相关”定义为协方差为零，仍得到同一判据。
+\end{solution}
+
+
+\problem{第十九章·基础选择(6)}{94}
+设 \(X\sim N(0,1),Y\sim N(1,4)\)，且 \(\rho_{XY}=1\)。求几乎必然成立的线性关系。
+
+A. \(P(Y=2X+1)=1\)；B. \(P(Y=-2X+1)=1\)；
+C. \(P(Y=-2X-1)=1\)；D. \(P(Y=2X-1)=1\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(U=X,\ V=(Y-1)/2\)，两者均有零均值和单位方差，且 \(E(UV)=\rho_{XY}=1\)。
+故 \(E[(U-V)^2]=1+1-2=0\)。平方非负，所以 \(U=V\) 几乎处处成立，即 \(\boxed{P(Y=2X+1)=1}\)，选 A。
+\end{solution}
+
+
+\problem{第十九章·基础选择(7)}{94}
+若 \(X\sim U[-1,1]\)，\(Y_1=\arcsin X,Y_2=\arccos X\)。求 \(\rho_{Y_1Y_2}\)。
+
+A. 1；B. \(-1\)；C. \(1/2\)；D. \(3/4\)。
+\end{tcolorbox}
+\begin{solution}
+恒等式 \(Y_2=\pi/2-Y_1\)，且 \(Y_1\) 方差严格正，因此 \(\boxed{\rho=-1}\)，选 B。
+\end{solution}
+
+
+\problem{第十九章·基础选择(8)}{94}
+袋中有6红球、4白球，放回摸球4次，\(X\) 为红球出现的次数。求 \(EX\)。
+
+A. \(2/5\)；B. \(8/5\)；C. \(12/5\)；D. \(48/5\)。
+\end{tcolorbox}
+\begin{solution}
+\(X\sim B(4,3/5)\)，所以 \(\boxed{EX=4\cdot3/5=12/5}\)，选 C。
+\end{solution}
+
+
+\problem{第十九章·基础填空(1)}{94}
+袋中有 \(N\) 个球，白球数 \(X\) 为随机变量且 \(EX=n\)。从袋中随机取一个球，求取出白球的概率。
+\end{tcolorbox}
+\begin{solution}
+由条件概率 \(P(W\mid X)=X/N\)，全期望给
+\(\boxed{P(W)=E(X/N)=n/N}\)。
+\end{solution}
+
+
+\problem{第十九章·基础填空(2)}{94--95}
+随机变量密度 \(f(x)=\pi^{-1/2}e^{-x^2+2x-1}\)（全实轴），求 \(E(X^2)\)。
+\end{tcolorbox}
+\begin{solution}
+写成 \(f(x)=\pi^{-1/2}e^{-(x-1)^2}\)，识别 \(X\sim N(1,1/2)\)。所以
+\[\boxed{E(X^2)=DX+(EX)^2=1/2+1=3/2}.\]
+\end{solution}
+
+
+\problem{第十九章·基础填空(3)}{95}
+先从 \(\{1,2,3,4,5\}\) 等概率取 \(X\)，再从 \(\{1,\dots,X\}\) 等概率取 \(Y\)。求 \(EY\)。
+\end{tcolorbox}
+\begin{solution}
+条件均值 \(E(Y\mid X=k)=(k+1)/2\)，所以 \(EY=(EX+1)/2=(3+1)/2=\boxed2\)。
+\end{solution}
+
+
+\problem{第十九章·基础填空(4)}{95}
+\(F_X(x)=0.3\Phi((x-4)/2)+0.7\Phi((x+1)/3)\)，求 \(EX\)。
+\end{tcolorbox}
+\begin{solution}
+这是 \(N(4,4)\) 权重0.3与 \(N(-1,9)\) 权重0.7的混合分布。因此
+\[\boxed{EX=0.3\cdot4+0.7\cdot(-1)=1/2}.\]
+\end{solution}
+
+
+\problem{第十九章·基础填空(5)}{95}
+\((X,Y)\) 为二维正态，\(\operatorname{Var}X=\operatorname{Var}Y=\sigma^2>0\)，相关系数 \(\rho\)。若 \((3X+Y)/2\) 与 \((X-2Y)/3\) 不相关，求 \(\rho\)。
+\end{tcolorbox}
+\begin{solution}
+协方差按系数计算为
+\[
+\operatorname{Cov}\!\left(\frac{3X+Y}{2},\frac{X-2Y}{3}\right)
+=\frac{3DX-5\operatorname{Cov}(X,Y)-2DY}{6}
+=\frac{\sigma^2(1-5\rho)}{6}.
+\]
+由 \(\sigma^2>0\)，令其为零得 \(\boxed{\rho=1/5}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(1)(I)}{95}
+\(P(X=0)=1/3,P(X=1)=2/3\)，\(P(Y=-1)=P(Y=0)=P(Y=1)=1/3\)，且 \(P(X^2=Y^2)=1\)。求 \((X,Y)\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+约束强制 \(X=0\) 当且仅当 \(Y=0\)，\(X=1\) 时 \(Y=\pm1\)。
+\[
+\boxed{P(X=0,Y=0)=P(X=1,Y=-1)=P(X=1,Y=1)=1/3},
+\]
+其他原子概率为0；边缘概率与题设完全一致。
+\end{solution}
+
+
+\problem{第十九章·基础解答(1)(II)}{95}
+沿用上一题的 \(X,Y\) 联合分布，求 \(\rho_{XY}\)。
+\end{tcolorbox}
+\begin{solution}
+\(EX=2/3,EY=0,E(XY)=(-1)/3+(+1)/3=0\)，故 \(\operatorname{Cov}(X,Y)=0\)。两者方差均正，所以 \(\boxed{\rho_{XY}=0}\)。注意此处并不独立。
+\end{solution}
+
+
+\problem{第十九章·基础解答(2)}{95}
+\(EX=EY=1,EZ=-1,DX=DY=DZ=1\)，且 \(\rho_{XY}=0,\rho_{XZ}=1/2,\rho_{YZ}=-1/2\)。求 \(E(X+Y-2Z),D(X+Y+Z)\)。
+\end{tcolorbox}
+\begin{solution}
+线性性得 \(\boxed{E(X+Y-2Z)=1+1+2=4}\)。
+方差为 \(1+1+1+2[0+1/2-1/2]=\boxed3\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(3)}{95}
+独立 \(X,Y\sim N(1,1/2)\)，求 \(D(|X-Y|)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(W=X-Y\)。独立正态相减得 \(W\sim N(0,1)\)。由密度的偶对称性，
+\[
+E|W|=\frac2{\sqrt{2\pi}}\int_0^\infty w e^{-w^2/2}\,\mathrm dw=\sqrt{2/\pi}.
+\]
+又 \(E(|W|^2)=E(W^2)=1\)，所以 \(\boxed{D(|X-Y|)=1-2/\pi}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(4)(I)}{95}
+\(X\) 的密度为 \(\frac12e^{-|x|}\)（全实轴）。求 \(EX,DX\)。
+\end{tcolorbox}
+\begin{solution}
+由对称性 \(EX=0\)。且 \(E(X^2)=\int_0^\infty x^2e^{-x}dx=\Gamma(3)=2\)，故 \(\boxed{DX=2}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(4)(II)}{95}
+沿用 Laplace 密度 \(f(x)=e^{-|x|}/2\)，求 \(\operatorname{Cov}(X,|X|)\)，判断是否不相关。
+\end{tcolorbox}
+\begin{solution}
+\(E(X|X|)=0\)，因为被积函数为奇函数，且 \(EX=0\)。因此 \(\boxed{\operatorname{Cov}(X,|X|)=0}\)，两变量不相关。
+\end{solution}
+
+
+\problem{第十九章·基础解答(4)(III)}{95}
+沿用 \(X\) 的 Laplace 密度，判断 \(X\) 与 \(|X|\) 是否相互独立。
+\end{tcolorbox}
+\begin{solution}
+不独立，因为 \(|X|\) 是 \(X\) 的非退化确定函数。例如 \(P(|X|\le1)>0\)，而 \(P(|X|\le1\mid X>2)=0\)，与独立条件不符。故 \(\boxed{\text{不独立}}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(5)(I)}{95}
+独立 \(X\sim N(0,1)\)，\(Y\in\{-1,1\}\)，\(P(Y=-1)=1/4,P(Y=1)=3/4\)。令 \(Z=XY\)，求 \(f_Z\)。
+\end{tcolorbox}
+\begin{solution}
+给定 \(Y=1\) 时 \(Z=X\)；给定 \(Y=-1\) 时 \(Z=-X\)，两者均服从标准正态。混合后依然 \(Z\sim N(0,1)\)，故
+\(\boxed{f_Z(z)=e^{-z^2/2}/\sqrt{2\pi}}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(5)(II)}{95}
+沿用 \(Z=XY\)，求 \(\operatorname{Cov}(Z,X)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=EZ=0\) 与独立性，
+\(\operatorname{Cov}(Z,X)=E(X^2Y)=EX^2\cdot EY=1\cdot(3/4-1/4)=\boxed{1/2}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(6)(I)}{95}
+独立 \(X\sim N(1,1),Y\sim N(-2,1)\)。令 \(Z=2X+Y\)，求密度。
+\end{tcolorbox}
+\begin{solution}
+正态线性组合 \(EZ=2\cdot1-2=0,DZ=4+1=5\)，故 \(Z\sim N(0,5)\)，
+\(\boxed{f_Z(z)=e^{-z^2/10}/\sqrt{10\pi}}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(6)(II)}{95}
+沿用 \(Z\sim N(0,5)\)，求 \(E|Z|,D(|Z|)\)。
+\end{tcolorbox}
+\begin{solution}
+由上一问，密度为偶函数，故
+\[
+E|Z|=\frac{2}{\sqrt{10\pi}}\int_0^\infty z e^{-z^2/10}\,dz
+=\boxed{\sqrt{10/\pi}}.
+\]
+又 \(E(|Z|^2)=E(Z^2)=5\)，所以 \(\boxed{D(|Z|)=5-10/\pi}\)。
+\end{solution}
+
+
+\problem{第十九章·基础解答(7)(I)}{95}
+\((X,Y)\) 在正方形 \(0\le x\le2,0\le y\le2\) 均匀。令 \(Z=X+Y\)，求密度。
+\end{tcolorbox}
+\begin{solution}
+联合均匀密度为 \(1/4\)。作变量变换 \((x,y)\mapsto(x,z=x+y)\)，雅可比绝对值为1。给定 \(z\)，两个约束 \(0<x<2\)、\(0<z-x<2\) 合并为
+\(\max(0,z-2)<x<\min(2,z)\)。
+将其区间长度乘以 \(1/4\)，可得
+\[
+\boxed{f_Z(z)=\begin{cases}z/4,&0<z<2,\\
+(4-z)/4,&2\le z<4,\\0,&\text{其他}.\end{cases}}
+\]
+\end{solution}
+
+
+\problem{第十九章·基础解答(7)(II)}{95}
+沿用独立 \(X,Y\sim U(0,2)\)，求 \(E[(X+Y)^2]\)。
+\end{tcolorbox}
+\begin{solution}
+\(EZ=2,DZ=DX+DY=2(4/12)=2/3\)。于是
+\[\boxed{E(Z^2)=DZ+(EZ)^2=2/3+4=14/3}.\]
+\end{solution}
+
+
+\problem{第十九章·综合选择(1)}{95}
+若 \(E(XY)=EX\cdot EY\)，在 A.“独立”、B.“不独立”、C.“\(D(X+Y)=DX+DY\)”和 D.“\(D(XY)=DX\cdot DY\)”中选必真命题。
+\end{tcolorbox}
+\begin{solution}
+按本节约定，所比较的方差存在。由 \(E(XY)=EX\cdot EY\)，有 \(\operatorname{Cov}(X,Y)=0\)，从而
+\(D(X+Y)=DX+DY+2\operatorname{Cov}(X,Y)=DX+DY\)，故选 \(\boxed{\mathrm C}\)。
+独立和不独立的情形都可以满足题设。比如两个独立的标准正态变量满足；而取标准正态 \(X\)、\(Y=X^2\)，也满足但不独立，且 \(D(XY)=E(X^6)=15\ne DX\cdot DY=2\)。
+\end{solution}
+
+
+\problem{第十九章·综合选择(2)}{95--96}
+\(X\sim N(0,1),Y=X^2+X+1\)。判断相关性与独立性。
+
+A. 相关且不独立；B. 相关且独立；
+C. 不相关且独立；D. 不相关且不独立。
+\end{tcolorbox}
+\begin{solution}
+\(EY=2\)，而
+\(\operatorname{Cov}(X,Y)=E[X(X^2+X+1)]-EX\cdot EY=EX^3+EX^2+EX=\boxed1\)。
+所以两者相关且不独立，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十九章·综合选择(3)}{96}
+\(X,Y\) 相关，\(Z=aX+b\)（\(a,b\) 常数）。使 \(\rho_{YZ}=\rho_{YX}\) 的充要条件是什么？
+
+A. \(a>0\)；B. \(a<0\)；C. \(a\ne0\)；D. \(a=1\)。
+\end{tcolorbox}
+\begin{solution}
+只要 \(a\ne0\)，\(\rho_{Y,aX+b}=\operatorname{sgn}(a)\rho_{YX}\)。又题设相关即 \(\rho_{YX}\ne0\)，故必要充分条件为 \(\boxed{a>0}\)，选 A。
+\end{solution}
+
+
+\problem{第十九章·综合选择(4)}{96}
+\(X\sim U(0,\pi/2)\)，\(U=\sin X,V=\cos X\)，判断 \(\rho_{UV}\) 的范围。
+
+A. \(\rho_{UV}=0\)；B. \(|\rho_{UV}|=1\)；C. \(0<\rho_{UV}<1\)；D. \(-1<\rho_{UV}<0\)。
+\end{tcolorbox}
+\begin{solution}
+直接积分得 \(EU=EV=2/\pi\)，且 \(E(UV)=1/\pi\)。
+所以 \(\operatorname{Cov}(U,V)=(\pi-4)/\pi^2<0\)。
+若相关系数等于 \(-1\)，则存在实数 \(c,d\) 使 \(V=cU+d\) 几乎必然成立。
+这条直线至多与 \(U^2+V^2=1\) 有两个交点；而 \(X\) 连续均匀分布，
+对应有限个交点的概率为零，矛盾。故 \(\boxed{-1<\rho_{UV}<0}\)，选 D。
+
+还可直接求出相关系数。用 \(\sin^2x+\cos^2x=1\) 和
+\(x\mapsto\pi/2-x\) 的对称性，有 \(EU^2=EV^2=1/2\)。
+所以两方差均为 \(1/2-4/\pi^2\)，从而
+\[
+\rho_{UV}=\frac{(\pi-4)/\pi^2}{1/2-4/\pi^2}
+=\frac{2(\pi-4)}{\pi^2-8}.
+\]
+\end{solution}
+
+
+\problem{第十九章·综合填空(1)}{96}
+\(P(X=k)=C/k!\ (k=0,1,2,\ldots)\)，求 \(E(X^2)\)。
+\end{tcolorbox}
+\begin{solution}
+归一化 \(C=e^{-1}\)，故 \(X\sim\operatorname{Poisson}(1)\)。
+\(E(X^2)=DX+(EX)^2=1+1=\boxed2\)。
+\end{solution}
+
+
+\problem{第十九章·综合填空(2)}{96}
+\(X\sim U(0,a)\)，\(0<a\le12\)。求 \(X\) 位于 \(EX\) 与 \(DX\) 之间的概率。
+\end{tcolorbox}
+\begin{solution}
+\(EX=a/2,DX=a^2/12\)，两端均在区间 \([0,a]\)。于是所求概率是区间长度除以 \(a\)：
+\[
+\boxed{\frac{|a/2-a^2/12|}{a}=\frac{|6-a|}{12}}.
+\]
+\end{solution}
+
+
+\problem{第十九章·综合填空(3)}{96}
+独立同分布且有相同连续密度的 \(X_1,\ldots,X_n\)，求 \(P(X_n>\min(X_1,\ldots,X_{n-1}))\)。
+\end{tcolorbox}
+\begin{solution}
+由于连续性排除并列最小值，\(n\) 个索引成为唯一最小值的概率均为 \(1/n\)。所求是第 \(n\) 个不是最小值的概率，故 \(\boxed{(n-1)/n}\)。
+\end{solution}
+
+
+\problem{第十九章·综合填空(4)}{96}
+标准 Cauchy 密度 \(f(x)=1/[\pi(1+x^2)]\)。求 \(E(\min(|X|,1))\)。
+\end{tcolorbox}
+\begin{solution}
+被积随机变量有界，可直接计算
+\[
+E=\frac2\pi\left[\int_0^1\frac{x}{1+x^2}dx+\int_1^\infty\frac{dx}{1+x^2}\right]
+=\boxed{\frac12+\frac{\ln2}{\pi}}.
+\]
+\end{solution}
+
+
+\problem{第十九章·综合填空(5)}{96}
+15000 件产品含1000件次品，任意不放回抽检150件。求次品件数 \(X\) 的期望。
+\end{tcolorbox}
+\begin{solution}
+令 \(I_j\) 表示第 \(j\) 个抽出的是次品，则 \(X=\sum_{j=1}^{150}I_j\)。均匀无放回抽样时，把所有产品随机排列后取前150项，与逐次抽取同分布。任意固定位置落在每个编号上的概率都是 \(1/15000\)，故 \(EI_j=1000/15000=1/15\)。
+期望的线性性不要求这些指示变量独立，因此 \(\boxed{EX=150/15=10}\)。
+\end{solution}
+
+
+\problem{第十九章·综合填空(6)}{96}
+二维正态 \((X,Y)\sim N(1,1,2,2;0)\)，两个标准差均为2、相关系数0。令 \(U=X+2Y,V=X-2Y\)，求 \(\rho_{UV}\)。
+\end{tcolorbox}
+\begin{solution}
+\(DX=DY=4,\operatorname{Cov}(X,Y)=0\)。
+\(\operatorname{Cov}(U,V)=DX-4DY=-12\)，\(DU=DV=20\)，所以 \(\boxed{\rho_{UV}=-12/20=-3/5}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(1)(I)}{96}
+从 \((0,1)\) 独立均匀取 \(n\) 个点，求最大数与最小数之距离的期望。
+\end{tcolorbox}
+\begin{solution}
+按独立均匀抽样理解。令 \(M=\max_i X_i\)，\(m=\min_i X_i\)。对 \(0\le x\le1\)，由独立性知
+\(P(M\le x)=x^n\)，\(P(m>x)=(1-x)^n\)。
+用非负变量的尾积分公式，
+\[
+EM=\int_0^1(1-x^n)\,\mathrm dx=\frac n{n+1},\qquad
+Em=\int_0^1(1-x)^n\,\mathrm dx=\frac1{n+1}.
+\]
+因而 \(\boxed{E(M-m)=(n-1)/(n+1)}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(1)(II)}{96}
+独立取 \(n\) 个 \(U(0,1)\) 点，\(Y\) 表示其中大于 \(2/3\) 的个数。求 \(EY,DY\)。
+\end{tcolorbox}
+\begin{solution}
+单点超出 \(2/3\) 的概率为 \(1/3\)，故 \(Y\sim B(n,1/3)\)，
+\(\boxed{EY=n/3,\ DY=2n/9}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(2)(I)}{96}
+\(X_1,\dots,X_n\) 独立同分布为 \(N(0,1)\)，记 \(\overline X=\sum_iX_i/n,\ Y_i=X_i-\overline X\)。求 \(DY_i\)。
+\end{tcolorbox}
+\begin{solution}
+\(DX_i=1,D\overline X=1/n,\operatorname{Cov}(X_i,\overline X)=1/n\)，故
+\(\boxed{DY_i=1+1/n-2/n=(n-1)/n}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(2)(II)}{96}
+沿用 \(Y_i=X_i-\overline X\)，求 \(\rho_{Y_1Y_n}\)（\(n>2\)）。
+\end{tcolorbox}
+\begin{solution}
+对 \(i\ne j\)，
+\(\operatorname{Cov}(Y_i,Y_j)=0-1/n-1/n+1/n=-1/n\)。
+每个 \(DY_i=(n-1)/n\)，故 \(\boxed{\rho_{Y_1Y_n}=-1/(n-1)}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(3)(I)}{96}
+两次独立试验，每次三种互斥结果 \(A_1,A_2,A_3\) 各概率 \(1/3\)。\(X\) 为 \(A_1\) 次数，\(Y\) 为 \(A_2\) 次数。求联合分布律。
+\end{tcolorbox}
+\begin{solution}
+\((X,Y,2-X-Y)\) 服从参数 \(2;(1/3,1/3,1/3)\) 的多项分布：
+\[
+\boxed{P(X=i,Y=j)=\frac{2!}{i!j!(2-i-j)!}\left(\frac13\right)^2}
+\]
+对非负整数 \(i,j\) 且 \(i+j\le2\)，其余为0。
+\end{solution}
+
+
+\problem{第十九章·综合解答(3)(II)}{96}
+沿用上题的两次三结果试验，求相关系数 \(\rho_{XY}\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(I_i,J_i\) 分别为第 \(i\) 次试验出现 \(A_1,A_2\) 的指示量。每个指示量的均值为 \(1/3\)，且同一次试验两事件互斥，故 \(E(I_iJ_i)=0\)，\(\operatorname{Cov}(I_i,J_i)=-1/9\)。不同次间独立，交叉协方差为0。
+因 \(X=I_1+I_2,\ Y=J_1+J_2\)，可得 \(DX=DY=2(1/3)(2/3)=4/9\)，\(\operatorname{Cov}(X,Y)=-2/9\)，所以 \(\boxed{\rho_{XY}=-1/2}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(4)(I)}{96}
+独立 \(X_1,X_2,X_3\sim\operatorname{Exp}(\lambda)\)，\(Y=\min(X_1,X_2),T=\max(Y,X_3)\)。求 \(Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+\(P(Y>y)=e^{-2\lambda y}\)（\(y\ge0\)），故 \(\boxed{f_Y(y)=2\lambda e^{-2\lambda y}\ (y>0)}\)，否则0。
+\end{solution}
+
+
+\problem{第十九章·综合解答(4)(II)}{96}
+沿用独立指数变量和 \(Y=\min(X_1,X_2),T=\max(Y,X_3)\)，求 \(ET\)。
+\end{tcolorbox}
+\begin{solution}
+\(Y\sim\operatorname{Exp}(2\lambda)\)，且与 \(X_3\) 独立。由 \(\max(Y,X_3)=Y+X_3-\min(Y,X_3)\)，而后一个最小值服从 \(\operatorname{Exp}(3\lambda)\)，
+\(\boxed{ET=\frac1{2\lambda}+\frac1\lambda-\frac1{3\lambda}=\frac7{6\lambda}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/05-随机变量数字特征基础94-96.tex
+
+% >>> SOURCE chapters/概率统计/06-数字特征余题与大数定律97-99.tex
+% !TeX encoding = UTF-8
+% 李林880数学一 PDF97--99页：第十九章尾题与第二十章大数定律/CLT。
+% CLT结果标注“近似”，与切比雪夫严格不等式区分。
+\section{第十九章：数字特征余题与拓展}
+
+\problem{第十九章·综合解答(5)}{97}
+\(X_1,\ldots,X_n\) 相互独立同分布，密度为 \(f(x)=2e^{-2(x-\theta)}\ (x>\theta)\)，其余为0。求 \(Z=\min_iX_i\) 的期望。
+\end{tcolorbox}
+\begin{solution}
+对 \(z\ge\theta\)，\(P(Z>z)=\prod_iP(X_i>z)=e^{-2n(z-\theta)}\)。因此 \(Z-\theta\sim\operatorname{Exp}(2n)\)，从而
+\(\boxed{EZ=\theta+\frac1{2n}}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(6)(I)}{97}
+\(X_1\sim B(1,p),X_2\sim B(2,p)\) 独立，\(0<p<1\)。令 \(Y_1=0\) 若 \(X_1+X_2=1\)，否则1；\(Y_2=0\) 若 \(X_2-X_1=2\)，否则1。求 \(\operatorname{Cov}(Y_1,Y_2)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(A=\{X_1+X_2=1\}\)，\(B=\{X_2-X_1=2\}\)。若二者同时成立，将推出 \(X_2=3/2\)，故 \(A,B\) 互斥。
+由于两变量独立，\(X_1+X_2\sim B(3,p)\)，故 \(P(A)=3p(1-p)^2\)。
+事件 \(B\) 只可能在 \(X_1=0,X_2=2\) 时出现，所以 \(P(B)=(1-p)p^2\)。
+由 \(Y_1=1-\mathbf 1_A,\ Y_2=1-\mathbf 1_B\)，得到
+\[
+\boxed{\operatorname{Cov}(Y_1,Y_2)=P(A\cap B)-P(A)P(B)=-3p^3(1-p)^3}.
+\]
+\end{solution}
+
+
+\problem{第十九章·综合解答(6)(II)}{97}
+沿用上一问，求使 \(\operatorname{Cov}(Y_1,Y_2)\) 最小的 \(p\)，并求最小协方差。
+\end{tcolorbox}
+\begin{solution}
+协方差是 \(-3[p(1-p)]^3\)。由 \(p(1-p)\le1/4\)，等号当且仅当 \(p=1/2\)，所以 \(\boxed{p=1/2,\quad\min\operatorname{Cov}=-3/64}\)。
+\end{solution}
+
+
+\problem{第十九章·综合解答(7)(I)}{97}
+独立 \(P(X=0)=P(X=1)=1/2\)，\(Y\sim U(0,1)\)。求 \(Z=X+Y\) 的分布函数和密度。
+\end{tcolorbox}
+\begin{solution}
+给定 \(X=0\)，\(Z\sim U(0,1)\)；给定 \(X=1\)，\(Z\sim U(1,2)\)。两者等权混合，所以 \(Z\sim U(0,2)\)。具体为
+\[
+F_Z(z)=\begin{cases}0,&z\le0,\\ z/2,&0<z<2,\\1,&z\ge2,\end{cases}
+\qquad
+f_Z(z)=\begin{cases}1/2,&0<z<2,\\0,&\text{其他}.\end{cases}
+\]
+\end{solution}
+
+
+\problem{第十九章·综合解答(7)(II)}{97}
+沿用独立 \(X\sim\operatorname{Bernoulli}(1/2),Y\sim U(0,1)\)，\(Z=X+Y\)。求 \(\rho_{ZX}\)。
+\end{tcolorbox}
+\begin{solution}
+\(\operatorname{Cov}(Z,X)=DX=1/4\)，\(DZ=DX+DY=1/4+1/12=1/3\)，\(DX=1/4\)。
+故 \(\boxed{\rho_{ZX}=(1/4)/\sqrt{(1/3)(1/4)}=\sqrt3/2}\)。
+\end{solution}
+
+
+\problem{第十九章·拓展解答(1)(I)}{97}
+独立 \(X_1\sim B(1,p),X_2\sim B(2,p)\)，\(0<p<1\)，令 \(Y_1=2X_1+X_2,Y_2=X_1-X_2\)。求 \(\rho_{Y_1Y_2}\)。
+\end{tcolorbox}
+\begin{solution}
+\(\operatorname{Cov}(Y_1,Y_2)=2DX_1-DX_2=2p(1-p)-2p(1-p)=0\)。两者方差在 \(0<p<1\) 时严格正，故 \(\boxed{\rho_{Y_1Y_2}=0}\)。
+\end{solution}
+
+
+\problem{第十九章·拓展解答(1)(II)}{97}
+沿用上一小题的 \(Y_1=2X_1+X_2,Y_2=X_1-X_2\)，判断 \(Y_1,Y_2\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+当 \(Y_1=0\) 时只能 \(X_1=X_2=0\)，故必有 \(Y_2=0\)。但对 \(0<p<1\)，\(P(Y_2=0)<1\)，而 \(P(Y_1=0)=(1-p)^3>0\)。因此 \(\boxed{Y_1,Y_2\text{ 不独立}}\)，虽协方差为零。
+\end{solution}
+
+
+\problem{第十九章·拓展解答(2)(I)}{97}
+连续随机变量 \(X\) 满足 \(P(X\le a)=P(X>b)=1/4\)，令 \(X_1=-1\) 若 \(X\le a\)，否则1；\(X_2=-1\) 若 \(X\le b\)，否则1。求联合及边缘分布律。
+\end{tcolorbox}
+\begin{solution}
+由题设 \(P(a<X\le b)=1/2\)，故
+\[
+\boxed{P(X_1=-1,X_2=-1)=1/4,\ P(1,-1)=1/2,\ P(1,1)=1/4},
+\]
+其余为0。边缘为 \(P(X_1=-1)=1/4,P(X_1=1)=3/4\)，\(P(X_2=-1)=3/4,P(X_2=1)=1/4\)。
+\end{solution}
+
+
+\problem{第十九章·拓展解答(2)(II)}{97}
+沿用上一小题的 \((X_1,X_2)\)，求 \(\operatorname{Cov}(X_1,X_2)\) 与 \(D(X_1-X_2)\)。
+\end{tcolorbox}
+\begin{solution}
+\(EX_1=1/2,EX_2=-1/2\)，直接按三原子求 \(E(X_1X_2)=1/4-1/2+1/4=0\)。
+故 \(\boxed{\operatorname{Cov}(X_1,X_2)=1/4}\)。
+而 \(DX_1=DX_2=3/4\)，所以 \(\boxed{D(X_1-X_2)=3/4+3/4-2(1/4)=1}\)。
+\end{solution}
+
+

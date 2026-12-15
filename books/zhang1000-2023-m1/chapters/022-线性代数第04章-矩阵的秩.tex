@@ -1,0 +1,267 @@
+% >>> SOURCE chapters/线性代数/102-第四章矩阵秩强化1至4物理102页.tex
+\section{线性代数第四章：矩阵的秩（强化训练，原PDF物理102页）}
+\problem{第四章·强化训练·选择(1)}{102}
+已知 $A$ 是 $m\times n$ 矩阵，$r(A)=r<\min\{m,n\}$，则 $A$ 中（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 没有等于零的 $r-1$ 阶子式，至少有一个不为零的 $r$ 阶子式
+\item 有不等于零的 $r$ 阶子式，所有 $r+1$ 阶子式全为零
+\item 有等于零的 $r$ 阶子式，没有不等于零的 $r+1$ 阶子式
+\item 所有 $r$ 阶子式不等于零，所有 $r+1$ 阶子式全为零
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+矩阵秩定义为非零子式的最大阶数。因此存在至少一个非零的 $r$ 阶子式，所有 $r+1$ 阶子式为零，选 B。其余选项均错误地对低阶或最高非零阶子式作全称断言。若 $r=0$，通常不定义负一阶子式；B 中的零阶子式按约定为 $1$，结论仍成立。
+\end{solution}
+\problem{第四章·强化训练·选择(2)}{102}
+已知 $Q=\begin{pmatrix}1&2&3\\2&4&t\\3&6&9\end{pmatrix}$，$P$ 为 $3$ 阶非零矩阵，且满足 $PQ=O$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 当 $t=6$ 时，$P$ 的秩必为 $1$
+\item 当 $t=6$ 时，$P$ 的秩必为 $2$
+\item 当 $t\ne6$ 时，$P$ 的秩必为 $1$
+\item 当 $t\ne6$ 时，$P$ 的秩必为 $2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 $q=(1,2,3)^{\mathsf T}$。$Q$ 的第二列是 $2q$，第三列是 $3q+(0,t-6,0)^{\mathsf T}$。
+因此 $t=6$ 时 $r(Q)=1$，否则 $r(Q)=2$。
+由 $PQ=O$，有 $\operatorname{im}Q\subseteq\ker P$，故
+$1\le r(P)\le3-r(Q)$。当 $t\ne6$，只能有 $r(P)=1$。
+当 $t=6$，只需 $Pq=0$。例如以 $(2,-1,0)$ 为唯一非零行时秩为一；
+将 $(3,0,-1)$ 作为第二个非零行时两行独立，秩为二。
+两者均满足原条件，故选 $\boxed{\mathrm C}$。
+\end{solution}
+\problem{第四章·强化训练·解答(3)}{102}
+求矩阵 $A=\begin{pmatrix}1&1&1&1\\0&1&-1&b\\2&3&a&4\\3&5&1&7\end{pmatrix}$ 的秩，其中 $a,b$ 为参数。
+\end{tcolorbox}
+\begin{solution}
+先用第三、四行分别减去第一行的 \(2,3\) 倍，
+再从这两行分别减去第二行的 \(1,2\) 倍，得到
+\[
+\begin{pmatrix}
+1&1&1&1\\
+0&1&-1&b\\
+0&0&a-1&2-b\\
+0&0&0&4-2b
+\end{pmatrix}.
+\]
+前两行在前两列已有独立的主元，故秩为 \(2\) 加上右下角二阶块的秩。
+若 \(a\ne1\) 且 \(b\ne2\)，该块可逆；若 \(a=1,b=2\)，该块为零；
+其余情形该块非零但行列式为零。故
+\[
+\boxed{r(A)=\begin{cases}
+4,&a\ne1,\ b\ne2,\\
+2,&a=1,\ b=2,\\
+3,&\text{其余情形}.
+\end{cases}}
+\]
+\end{solution}
+\problem{第四章·强化训练·解答(4)}{102}
+设 $A=\begin{pmatrix}a&b&-3\\2&0&2\\3&2&-1\end{pmatrix}$，
+$B=\begin{pmatrix}b-1&a&1\\-1&1&0\\0&2&1\end{pmatrix}$。
+已知 $r(AB)<r(A)$、$r(AB)<r(B)$，求 $a,b$ 的值与 $r(AB)$。
+\end{tcolorbox}
+\begin{solution}
+若 $A$ 可逆，则 $r(AB)=r(B)$，与严格不等式矛盾；同理 $B$ 不可逆。故
+\[
+\det A=-4(a-2b+3)=0,\qquad \det B=a+b-3=0,
+\]
+解得 $a=1,b=2$。此时
+\[
+AB=\begin{pmatrix}-1&-3&-2\\2&6&4\\1&3&2\end{pmatrix},
+\]
+非零且三行成比例，故 $r(AB)=1$。代入可验证 $r(A)=r(B)=2$，满足原题的两项严格不等式。因此 $\boxed{a=1,\ b=2,\ r(AB)=1}$。
+\end{solution}
+
+\problem{线性代数·第四章·强化训练·解答(5)}{102}
+设 \(A=(a_{ij})_{n\times n}\)，且各行元素之和均为零，即
+\(\sum_{j=1}^n a_{ij}=0\)（\(i=1,\ldots,n\)）。求伴随矩阵 \(A^*\) 的秩及其表示形式。
+\end{tcolorbox}
+\begin{solution}
+记 \(\boldsymbol1=(1,\ldots,1)^{\mathsf T}\)，则 \(A\boldsymbol1=0\)，所以 \(\det A=0\)。
+若 \(r(A)\le n-2\)，所有 \(n-1\) 阶子式均为零，故 \(A^*=O\) 且 \(r(A^*)=0\)。
+若 \(r(A)=n-1\)，至少一个代数余子式非零，且 \(\ker A=\operatorname{span}\{\boldsymbol1\}\)。
+由 \(AA^*=O\)，\(A^*\) 的每列都是 \(\boldsymbol1\) 的倍数，故
+\[
+\boxed{A^*=\boldsymbol1(c_1,\ldots,c_n),\qquad r(A^*)=1},
+\]
+其中 \(c_j=A_{j1}\) 为 \(a_{j1}\) 的代数余子式，且 \((c_1,\ldots,c_n)\ne0\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/102-第四章矩阵秩强化1至4物理102页.tex
+
+
+% >>> SOURCE chapters/线性代数/103-第四章矩阵秩巩固2至7物理103页.tex
+\section{线性代数第四章：矩阵的秩（巩固提高，原PDF物理103页）}
+% 原书第1题跨物理102--103页，暂缓，不计入。
+\problem{第四章·巩固提高·选择(2)}{103}
+设 $A,B,C,D$ 都是 $2\times2$ 矩阵，且
+$r\!\left(\begin{pmatrix}A&B\\C&D\end{pmatrix}\right)=2$，
+则行列式 $\begin{vmatrix}|A|&|B|\\|C|&|D|\end{vmatrix}=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $|A||D|$
+\item $-|B||C|$
+\item $1$
+\item $0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记大矩阵为 $M$。由 $r(M)=2$，选出两列线性无关的列组成 $U\in\mathbb R^{4\times2}$。
+$M$ 的每一列在这两列下的坐标组成 $V\in\mathbb R^{2\times4}$，于是 $M=UV$。
+将 $U$ 按上下两行分成 $U_1,U_2$，$V$ 按左右两列分成 $V_1,V_2$，
+有 $A=U_1V_1,B=U_1V_2,C=U_2V_1,D=U_2V_2$。
+所以
+\[
+|A||D|=|U_1||V_1||U_2||V_2|=|U_1||V_2||U_2||V_1|=|B||C|.
+\]
+此等式即为所求行列式为 $\boxed{0}$，选 (D)。
+\end{solution}
+\problem{第四章·巩固提高·选择(3)}{103}
+设有三条直线
+$l_1:a_1x+b_1y=c_1$，$l_2:a_2x+b_2y=c_2$，
+$l_3:a_3x+b_3y=c_3$，其中 $a_i,b_i,c_i\ne0$（$i=1,2,3$），
+记 $A=\begin{pmatrix}a_1&b_1\\a_2&b_2\\a_3&b_3\end{pmatrix}$，
+则 $r(A)=2$ 是三条直线相交于一点的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 充分必要条件
+\item 充分而非必要条件
+\item 必要而非充分条件
+\item 既非必要也非充分条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+三条直线若有唯一公共交点，则系数矩阵必须秩为 $2$；
+否则秩至多 $1$，一致方程组的解集不可能是唯一点。
+反之 $r(A)=2$ 并不能保证增广矩阵秩仍为 $2$。
+例如 $x+y=1$、$x+2y=1$、$x+3y=2$，系数矩阵秩为 $2$
+而三式无公共解。故为必要而非充分条件，选 C。
+若将“相交于一点”解释为三线具有至少一个公共点而不要求唯一，
+仍应区分重合直线的退化情形；此处按通常的唯一交点解释。
+\end{solution}
+\problem{第四章·巩固提高·选择(4)}{103}
+设矩阵
+$B=\begin{pmatrix}
+0&0&0&0\\0&3&0&0\\0&0&-1&2\\0&0&2&2
+\end{pmatrix}$，
+矩阵 $A\sim B$，则 $r(A-E)+r(A-3E)=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $6$\item $7$\item $5$\item $4$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+相似矩阵满足 $r(A-\lambda E)=r(B-\lambda E)$。
+右下角 $2\times2$ 块 $T=\begin{pmatrix}-1&2\\2&2\end{pmatrix}$
+的特征多项式为 $\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)$。
+故 $B$ 的特征值为 $0,3,3,-2$，且 $B$ 可对角化，
+所以 $r(B-E)=4$，$r(B-3E)=2$，总和为 $6$，选 A。
+\end{solution}
+\problem{第四章·巩固提高·选择(5)}{103}
+设 $A,B$ 都是 $3$ 阶矩阵，其中
+$A=\begin{pmatrix}1&2&1\\3&4&a\\1&2&2\end{pmatrix}$，
+$AB-A+B=E$，且 $B\ne E$，$r(A+B)=3$，
+则常数 $a=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $\dfrac72$\item $7$\item $\dfrac{13}{2}$\item $13$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原式等价于 \((A+E)(B-E)=O\)。因 \(B\ne E\)，矩阵 \(A+E\) 奇异。
+计算 \(\det(A+E)=13-2a\)，故 \(a=13/2\)，选 \(\boxed{\mathrm C}\)。
+为验证额外条件相容，取 \(v=(4,-5,2)^{\mathsf T}\)、\(e_1=(1,0,0)^{\mathsf T}\) 及 \(B=E+ve_1^{\mathsf T}\)。
+此时 \((A+E)v=0\)，且
+\[
+A+B=\begin{pmatrix}6&2&1\\-2&5&13/2\\3&2&3\end{pmatrix},
+\qquad \det(A+B)=44\ne0.
+\]
+因此这个 \(a\) 确能满足全部条件。
+\end{solution}
+\problem{第四章·巩固提高·填空(6)}{103}
+设 $A$ 是 $3$ 阶方阵，有 $3$ 个特征值为 $0,1,1$，
+且不相似于对角矩阵，则
+$r(E-A)+r(A)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由于零特征值代数重数为 $1$，其几何重数为 $1$，
+所以 $r(A)=2$。不相似于对角矩阵说明特征值 $1$
+的几何重数小于其代数重数 $2$，只能为 $1$，
+故 $r(E-A)=3-1=2$。答案为 $\boxed{4}$。
+\end{solution}
+\problem{第四章·巩固提高·解答(7)(1)}{103}
+设有两个 $n$ 维非零列向量
+$\alpha=(a_1,\ldots,a_n)^{\mathsf T}$，
+$\beta=(b_1,\ldots,b_n)^{\mathsf T}$。
+计算 $\alpha\beta^{\mathsf T}$ 与 $\alpha^{\mathsf T}\beta$。
+\end{tcolorbox}
+\begin{solution}
+矩阵乘法按对应行列相乘给出
+\[
+\boxed{\alpha\beta^{\mathsf T}=(a_i b_j)_{1\le i,j\le n}},
+\qquad
+\boxed{\alpha^{\mathsf T}\beta=\sum_{i=1}^n a_i b_i}.
+\]
+第一式是 $n\times n$ 矩阵，第二式是标量，并且
+$\operatorname{tr}(\alpha\beta^{\mathsf T})=\alpha^{\mathsf T}\beta$。
+\end{solution}
+\problem{第四章·巩固提高·解答(7)(2)}{103}
+在上题条件下，求矩阵 $\alpha\beta^{\mathsf T}$ 的秩
+$r(\alpha\beta^{\mathsf T})$。
+\end{tcolorbox}
+\begin{solution}
+各列均为 $\alpha$ 的数倍，故秩至多为 $1$。
+由于 $\beta\ne0$，存在 $b_j\ne0$，对应列 $b_j\alpha\ne0$，
+故 $\boxed{r(\alpha\beta^{\mathsf T})=1}$。
+\end{solution}
+\problem{第四章·巩固提高·解答(7)(3)}{103}
+设 $C=E-\alpha\beta^{\mathsf T}$，其中 $E$ 为 $n$ 阶单位矩阵。
+证明
+$C^{\mathsf T}C=E-\beta\alpha^{\mathsf T}
+-\alpha\beta^{\mathsf T}+\beta\beta^{\mathsf T}$
+的充分必要条件是 $\alpha^{\mathsf T}\alpha=1$。
+\end{tcolorbox}
+\begin{solution}
+直接展开
+\[
+C^{\mathsf T}C
+=(E-\beta\alpha^{\mathsf T})(E-\alpha\beta^{\mathsf T})
+=E-\beta\alpha^{\mathsf T}-\alpha\beta^{\mathsf T}
++(\alpha^{\mathsf T}\alpha)\beta\beta^{\mathsf T}.
+\]
+故所给等式等价于
+$(\alpha^{\mathsf T}\alpha-1)\beta\beta^{\mathsf T}=O$。
+因 $\beta\ne0$，有 $\beta\beta^{\mathsf T}\ne O$，
+因此当且仅当 $\alpha^{\mathsf T}\alpha=1$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/103-第四章矩阵秩巩固2至7物理103页.tex
+
+
+% >>> SOURCE chapters/线性代数与概率补漏/155-物理103页矩阵秩选择1及150页概率图形选择5.tex
+\section{历史漏录核销：物理103页矩阵秩选择1与150页数字特征图形选择5}
+\noindent\textbf{两题均按原PDF完整页图重核，属于此前隔离或未建立独立题框的真实原印题目。}
+
+\problem{线性代数·第四章·巩固提高·选择(1)}{103}
+设矩阵
+\[
+A=\begin{pmatrix}1&0&3\\1&4&5\\0&0&2\end{pmatrix},\qquad
+B=\begin{pmatrix}1&2&1\\3&5&a\\2&5&7\end{pmatrix}.
+\]
+矩阵$Q$满足$AQA^*=B$，且$r(Q)=2$，其中$A^*$是$A$的伴随矩阵，则$a=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $-1$；\item $1$；\item $-2$；\item $2$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+直接计算$\det A=8\ne0$，故$A$及伴随矩阵
+$A^*=(\det A)A^{-1}$都可逆。因此
+\[
+r(B)=r(AQA^*)=r(Q)=2.
+\]
+但
+\[
+\det B=\begin{vmatrix}1&2&1\\3&5&a\\2&5&7\end{vmatrix}=-a-2.
+\]
+由$r(B)=2$得$\det B=0$，所以$a=-2$。
+同时当$a=-2$时，$B$左上$2\times2$子式$\det\!\begin{pmatrix}1&2\\3&5\end{pmatrix}=-1\ne0$，
+从而$r(B)$确为2，不是仅由行列式为零得到的弱结论。
+故答案$\boxed{\mathrm C\ (a=-2)}$。
+\end{solution}
+

@@ -1,0 +1,508 @@
+% >>> SOURCE chapters/概率论与数理统计/135-第四章多维强化选择1至11填空12至13物理137至139页.tex
+\section{概率论与数理统计第四章：多维随机变量及其分布·强化选择1—11、填空12—13}
+\problem{概率论与数理统计·第四章·强化训练·选择(1)}{137}
+设随机变量 $X,Y$ 相互独立且均服从参数为1的指数分布，下列哪项正确？
+（A）$P(X=Y)=1$；（B）$P(X<Y)=0$；（C）$P(X=Y)=0$；（D）$P(X+Y<0)=\frac12$。
+\end{tcolorbox}
+\begin{solution}
+独立的连续随机变量$(X,Y)$有联合密度，直线$x=y$的二维面积为0，故$P(X=Y)=0$。又因$X,Y\ge0$，$P(X+Y<0)=0$；对称性给出$P(X<Y)=1/2$。故选$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(2)}{137}
+设随机变量 $X,Y$ 相互独立，分别服从参数为3和2的Poisson分布。求 $P(X+Y=0)$。
+（A）$e^{-5}$；（B）$e^{-3}$；（C）$e^{-2}$；（D）$e^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+$X,Y$为非负整数，$X+Y=0$当且仅当二者均为0，独立性得$P(X+Y=0)=e^{-3}e^{-2}=\boxed{e^{-5}}$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(3)}{137}
+设随机变量 $X,Y$ 相互独立，$X\sim N(0,\sigma_1^2)$、$Y\sim N(0,\sigma_2^2)$，求 $P(|X-Y|<1)$ 随 $\sigma_1,\sigma_2$ 的变化情况。
+（A）随$\sigma_1$增大而增大，随$\sigma_2$增大而减小；
+（B）随$\sigma_1$增大而减小，随$\sigma_2$减小而减小；
+（C）随$\sigma_1$增大而减小，随$\sigma_2$减小而增大；
+（D）随$\sigma_1$增大而增大，随$\sigma_2$减小而减小。
+\end{tcolorbox}
+\begin{solution}
+独立正态之差 $D=X-Y\sim N(0,\sigma_1^2+\sigma_2^2)$，故
+$P(|X-Y|<1)=2\Phi(1/\sqrt{\sigma_1^2+\sigma_2^2})-1$。任一标准差增大都会使概率减小，而$\sigma_2$减小则使概率增大，选$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(4)}{137}
+二维随机变量 $(X,Y)$ 的分布律为
+\[
+\begin{array}{c|cc}
+ &Y=0&Y=1\\\hline
+X=0&a&0.4\\
+X=1&0.1&b
+\end{array}.
+\]
+已知事件 $\{X=0\}$ 与 $\{X+Y=1\}$ 相互独立。令 $U=\max(X,Y)$、$V=\min(X,Y)$，求 $P(U+V=1)$。
+（A）0.1；（B）0.3；（C）0.5；（D）0.7。
+\end{tcolorbox}
+\begin{solution}
+$\{X+Y=1\}$ 包含 $(X,Y)=(0,1)$及$(1,0)$，概率$0.4+0.1=0.5$。独立性给出
+$0.4=P(X=0,X+Y=1)=P(X=0)\cdot0.5=(a+0.4)/2$，所以$a=0.4$，总概率1推出$b=0.1$。由于 $\max(X,Y)+\min(X,Y)=X+Y$，故所求为 $\boxed{0.5}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(5)}{137}
+设 $X,Y$ 相互独立，$X\sim N(\mu_1,\sigma_1^2)$、$Y\sim N(\mu_2,\sigma_2^2)$。若 $P(X>Y)<\frac12$，必有（　）。
+（A）$\mu_1<\mu_2$；（B）$\mu_1>\mu_2$；（C）$\sigma_1<\sigma_2$；（D）$\sigma_1>\sigma_2$。
+\end{tcolorbox}
+\begin{solution}
+$X-Y\sim N(\mu_1-\mu_2,\sigma_1^2+\sigma_2^2)$。因此
+$P(X>Y)=\Phi((\mu_1-\mu_2)/\sqrt{\sigma_1^2+\sigma_2^2})$。标准正态$\Phi$严格单调，概率小于1/2等价于均值差负，即$\boxed{\mu_1<\mu_2}$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(6)}{137}
+二维随机变量 $(X,Y)$ 联合概率表为
+\[
+\begin{array}{c|cc}
+&Y=-1&Y=1\\\hline
+X=0&1/15&p\\
+X=1&q&1/5\\
+X=2&1/5&3/10
+\end{array}.
+\]
+若 $X,Y$ 相互独立，求$(p,q)$：
+（A）$(\frac2{10},\frac1{15})$；（B）$(\frac1{15},\frac2{10})$；
+（C）$(\frac1{10},\frac2{15})$；（D）$(\frac2{15},\frac1{10})$。（选项续于原PDF物理138页。）
+\end{tcolorbox}
+\begin{solution}
+独立时，给定 $X=2$ 的 $Y$ 分布就是其边缘分布。
+由题表第 $X=2$ 行，$P(Y=-1):P(Y=1)=\tfrac15:\tfrac3{10}=2:3$。
+故 $P(Y=-1)=2/5$，$P(Y=1)=3/5$。
+每行两个联合概率均应按 $2:3$ 分配，从而
+$p=(1/15)(3/2)=1/10$，$q=(1/5)(2/3)=2/15$。
+代回后三行概率之和分别是 $1/6,1/3,1/2$，总和为 $1$。
+每行乘以 $(2/5,3/5)$ 可以复原该行，故所得确为独立分布。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(7)}{138}
+设随机变量 $(X,Y)$ 的联合分布律在 $X=x_1,x_2$、$Y=y_1,y_2$ 上的四个概率为
+$\begin{pmatrix}p_{11}&p_{12}\\p_{21}&p_{22}\end{pmatrix}$。
+问 $X,Y$ 相互独立的充分必要条件是（　）。
+（A）该矩阵行列式不为0；
+（B）该矩阵秩为1；
+（C）$p_{11}/p_{21}\ne p_{12}/p_{22}$；
+（D）所有$p_{ij}\ne0$。
+\end{tcolorbox}
+\begin{solution}
+记行和为 $r_1,r_2$、列和为 $c_1,c_2$，则 $r_1+r_2=c_1+c_2=1$。
+独立时 $p_{ij}=r_i c_j$，所以概率矩阵是非零外积，秩为 $1$。
+反之，秩为 $1$ 蕴含 $\Delta=p_{11}p_{22}-p_{12}p_{21}=0$。由总和为 $1$，
+\[
+p_{11}-r_1c_1=p_{11}-(p_{11}+p_{12})(p_{11}+p_{21})=\Delta .
+\]
+故 $p_{11}=r_1c_1$。从行和、列和分别减去此项得到 $p_{12}=r_1c_2$ 与 $p_{21}=r_2c_1$，
+最后 $p_{22}=r_2c_2$。所以所有格点都满足独立性条件，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(8)}{138}
+设 $X,Y$ 有相同的概率分布：取值 $-1,0,1$ 的概率依次为 $1/5,3/5,1/5$，且满足 $P(XY=0)=1$。求 $P(X=Y)$。
+（A）0；（B）$\frac15$；（C）$\frac12$；（D）1。
+\end{tcolorbox}
+\begin{solution}
+$XY=0$几乎必然意味着$P(X=0\ \text{或}\ Y=0)=1$。两边缘均有$P(X=0)=P(Y=0)=3/5$，由容斥
+$P(X=0,Y=0)=3/5+3/5-1=1/5$。若$X=Y=\pm1$则$XY=1$，概率为0，故$P(X=Y)=\boxed{1/5}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(9)}{138}
+设 $(X,Y)$ 在矩形 $D=\{(x,y):-1\le x\le1,\ 0\le y\le1\}$ 上均匀分布。求关于$t$的方程 $t^2+2Xt+Y=0$ 无实根的概率。
+（A）$\frac13$；（B）$\frac12$；（C）$\frac23$；（D）$\frac34$。
+\end{tcolorbox}
+\begin{solution}
+无实根当且仅当判别式$(2X)^2-4Y<0$，即$Y>X^2$。该区域的面积为
+$\int_{-1}^1(1-x^2)\,dx=4/3$，矩形总面积为2，故所求概率$\boxed{(4/3)/2=2/3}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(10)}{138}
+设 $X,Y$ 相互独立，均服从标准正态分布 $N(0,1)$，求方程 $t^2+2Xt+Y^2=0$ 有实根的概率。
+（A）1；（B）$\frac12$；（C）$\frac13$；（D）$\frac14$。
+\end{tcolorbox}
+\begin{solution}
+实根条件为$X^2\ge Y^2$。$X,Y$独立同分布且连续，按交换对称性$P(X^2>Y^2)=P(Y^2>X^2)=1/2$，相等事件概率0，故所求$\boxed{1/2}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·选择(11)}{138}
+设 $(X,Y)$ 服从二维正态分布 $N(0,1;1,1;0)$，$\Phi$ 为标准正态分布函数，求 $P(XY<0)$。（A）$\frac14$；（B）$\frac12$；（C）$\Phi(1)$；（D）$1-\Phi(1)$。
+\end{tcolorbox}
+\begin{solution}
+按 \(N(\mu_X,\mu_Y;\sigma_X^2,\sigma_Y^2;\rho)\) 的记号，
+\(X\sim N(0,1)\)、\(Y\sim N(1,1)\)。联合正态且 \(\rho=0\) 蕴含 \(X,Y\) 相互独立。
+又 \(P(X>0)=P(X<0)=1/2\)，且 \(Y\) 为连续型，有 \(P(Y=0)=0\)。
+所以
+\[
+P(XY<0)=\tfrac12 P(Y<0)+\tfrac12 P(Y>0)=\boxed{\tfrac12}.
+\]
+故选 B。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·填空(12)}{138}
+二维随机变量 $(X,Y)$ 在三角区域
+$G=\{(x,y):-\frac12<x<0,\ 0<y<2x+1\}$ 上均匀分布，求
+$P\!\left(-\frac14<X<0\,\middle|\,\frac12<Y<1\right)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+在三角形 \(G\) 内，若 \(1/2<Y<1\)，则由 \(Y<2X+1\) 得
+\(X>(Y-1)/2>-1/4\)，且 \(X<0\)。因此条件事件已经蕴含所求事件。
+条件事件在 \(G\) 中对应的面积为
+\(\int_{1/2}^1 (1-y)/2\,dy=1/16>0\)，所以
+\[
+\boxed{P\!\left(-\frac14<X<0\,\middle|\,\frac12<Y<1\right)=1}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·填空(13)}{138}
+$X,Y$ 的边缘分布分别为 $P(X=0)=1/4$、$P(X=1)=3/4$，$P(Y=0)=1/2$、$P(Y=1)=1/2$。若 $P(XY=1)=1/2$，求联合分布律。（原题末句跨物理138—139页。）
+\end{tcolorbox}
+\begin{solution}
+$X,Y$只取0、1，因此$P(XY=1)=P(X=1,Y=1)=1/2$。由$P(Y=1)=1/2$知$P(X=0,Y=1)=0$；由$P(X=0)=1/4$得$P(X=0,Y=0)=1/4$；最后$P(X=1,Y=0)=1/4$。故
+$\boxed{\begin{array}{c|cc}&Y=0&Y=1\\\hline X=0&1/4&0\\X=1&1/4&1/2\end{array}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/135-第四章多维强化选择1至11填空12至13物理137至139页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/136-第四章多维填空14至15解答16至21物理139至140页.tex
+\section{概率论与数理统计第四章：强化填空14—15、解答16—21（PDF物理139—140页）}
+\problem{概率论与数理统计·第四章·强化训练·填空(14)}{139}
+设 $X\sim U[-3,3]$、$Y=X^2$，$F(x,y)$ 是 $X,Y$ 的联合分布函数，求 $F(1,4)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+联合CDF$F(1,4)=P(X\le1,Y\le4)=P(X\le1,|X|\le2)=P(-2\le X\le1)$。$X$在$[-3,3]$上均匀，故$\boxed{F(1,4)=3/6=1/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·填空(15)}{139}
+随机变量 $X,Y,Z$ 相互独立且均服从参数为2的指数分布，令 $U=\max(X,Y,Z)$，求 $P(U<1)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+三个变量独立，因此
+$P(U<1)=P(X<1)P(Y<1)P(Z<1)=(1-e^{-2})^3$，故$\boxed{(1-e^{-2})^3}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(16)(1))}{139}
+设二维随机变量 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}\frac14(y-x)e^{-y},&|x|<y<+\infty,\\0,&\text{其他}.\end{cases}$求分别关于 $X,Y$ 的边缘概率密度。
+\end{tcolorbox}
+\begin{solution}
+给定 $y>0$，支持条件化为 $-y<x<y$，故
+\[
+f_Y(y)=\frac{e^{-y}}4\int_{-y}^{y}(y-x)\,dx
+=\frac12 y^2e^{-y}.
+\]
+其中奇函数项 $-x$ 在对称区间内积分为零。$y\le0$ 时 $f_Y(y)=0$。
+给定任意实数 $x$，支持条件化为 $y>|x|$，故
+\[
+f_X(x)=\frac14\int_{|x|}^{\infty}(y-x)e^{-y}\,dy
+=\frac14\left[-(y-x+1)e^{-y}\right]_{|x|}^{\infty}
+=\boxed{\frac14(|x|+1-x)e^{-|x|}} .
+\]
+这里固定 $x$ 后，原函数在 $y\to\infty$ 时趋于零。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(16)(2))}{139}
+设二维随机变量 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}\frac14(y-x)e^{-y},&|x|<y<+\infty,\\0,&\text{其他}.\end{cases}$在条件 $X=x$ 下，求随机变量 $Y$ 的条件概率密度。
+\end{tcolorbox}
+\begin{solution}
+由于$f_X(x)>0$对一切实数$x$成立，按条件密度公式
+\[
+\boxed{f_{Y\mid X}(y\mid x)
+=\begin{cases}
+\dfrac{(y-x)e^{-(y-|x|)}}{|x|+1-x},&y>|x|,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+该式由$f(x,y)/f_X(x)$所得，且对$y$积分为1。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(17)(1))}{139}
+设 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}6x,&0<x<y<1,\\0,&\text{其他}.\end{cases}$求 $P(X+Y<1)$。
+\end{tcolorbox}
+\begin{solution}
+积分区域是$0<x<1/2$且$x<y<1-x$，故
+\[
+P(X+Y<1)=\int_0^{1/2}\int_x^{1-x}6x\,dy\,dx
+=\int_0^{1/2}6x(1-2x)\,dx=\boxed{\frac14}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(17)(2))}{139}
+设 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}6x,&0<x<y<1,\\0,&\text{其他}.\end{cases}$求 $X$ 和 $Y$ 的边缘概率密度。
+\end{tcolorbox}
+\begin{solution}
+对$0<x<1$，$f_X(x)=\int_x^1 6x\,dy=6x(1-x)$；对$0<y<1$，$f_Y(y)=\int_0^y6x\,dx=3y^2$。其余处密度均0。故
+$\boxed{f_X(x)=6x(1-x),\,0<x<1;\quad f_Y(y)=3y^2,\,0<y<1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(17)(3))}{139}
+设 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}6x,&0<x<y<1,\\0,&\text{其他}.\end{cases}$在 $X=\frac13$ 的条件下，求 $P(0<Y<\frac12\mid X=\frac13)$。
+\end{tcolorbox}
+\begin{solution}
+由第（2）问，$f_X(x)=6x(1-x)>0$ 恰在 $0<x<1$。
+此时取条件密度 $f_{Y\mid X}(y\mid x)=1/(1-x)$（$x<y<1$），其他处为零。
+取 $x=1/3$ 后，目标区间 $(0,1/2)$ 与条件支持区间的交集为 $(1/3,1/2)$。
+所以
+\[
+\boxed{P(0<Y<1/2\mid X=1/3)
+=\int_{1/3}^{1/2}\frac{dy}{1-1/3}=\frac14}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(18)(1))}{139}
+袋中有5个球，其中2个红球、3个白球，连续不放回任取2球。$X=1$表示第一次取到红球，$X=0$表示第一次取到白球；$Y=1$表示第二次取到红球，$Y=0$表示第二次取到白球。求 $(X,Y)$ 的联合分布律和边缘分布律。
+\end{tcolorbox}
+\begin{solution}
+条件概率直接给出
+$P(X=1,Y=1)=\frac25\frac14=\frac1{10}$，
+$P(1,0)=\frac25\frac34=\frac3{10}$，
+$P(0,1)=\frac35\frac24=\frac3{10}$，
+$P(0,0)=\frac35\frac24=\frac3{10}$。
+故
+$\boxed{\begin{array}{c|cc}&Y=0&Y=1\\\hline X=0&3/10&3/10\\X=1&3/10&1/10\end{array}}$。
+边缘分布：$P(X=1)=P(Y=1)=2/5$，$P(X=0)=P(Y=0)=3/5$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(18)(2))}{139}
+袋中有5个球，其中2个红球、3个白球，连续不放回任取2球。$X=1$表示第一次取到红球，$X=0$表示第一次取到白球；$Y=1$表示第二次取到红球，$Y=0$表示第二次取到白球。求 $P(X\ge Y)$。
+\end{tcolorbox}
+\begin{solution}
+取值为0、1，事件$X\ge Y$是除$(X,Y)=(0,1)$以外的全部结果，所以
+$P(X\ge Y)=1-P(X=0,Y=1)=1-3/10=\boxed{7/10}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(19)(1))}{139}
+二维随机变量 $(X,Y)$ 的联合密度为
+$f(x,y)=\begin{cases}Ae^{-2x},&x\ge0,\ 0\le y\le1,\\0,&\text{其他}.\end{cases}$求常数 $A$。
+\end{tcolorbox}
+\begin{solution}
+由密度归一化，
+$1=A\int_0^\infty e^{-2x}dx\int_0^1dy=A/2$，故$\boxed{A=2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(19)(2))}{139}
+二维随机变量 $(X,Y)$ 的联合密度为
+$f(x,y)=\begin{cases}Ae^{-2x},&x\ge0,\ 0\le y\le1,\\0,&\text{其他}.\end{cases}$求 $(X,Y)$ 的联合分布函数。
+\end{tcolorbox}
+\begin{solution}
+由$A=2$，对$x\ge0,0\le y<1$，
+$F(x,y)=\int_0^x2e^{-2u}du\int_0^y dv=(1-e^{-2x})y$。
+对$y\ge1$，它等于$1-e^{-2x}$。因此
+\[
+\boxed{F(x,y)=\begin{cases}
+0,&x<0\text{ 或 }y<0,\\
+(1-e^{-2x})y,&x\ge0,\ 0\le y<1,\\
+1-e^{-2x},&x\ge0,\ y\ge1.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(20)}{139}
+给定二维随机变量的条件密度
+$f_{X\mid Y}(x\mid y)=\begin{cases}3x^2/y^3,&0<x<y,\\0,&\text{其他},\end{cases}$
+且 $Y$ 的边缘密度为
+$f_Y(y)=\begin{cases}5y^4,&0<y<1,\\0,&\text{其他}.\end{cases}$
+求 $P(X>\frac12)$。
+\end{tcolorbox}
+\begin{solution}
+当 $0<y\le1/2$ 时，条件支持 $0<X<y$ 使得 $P(X>1/2\mid Y=y)=0$。
+对 $1/2<y<1$，该概率为
+$\int_{1/2}^{y}3x^2/y^3\,dx=1-1/(8y^3)$。
+因此按 $Y$ 的边缘分布积分，
+\[
+P(X>1/2)=\int_{1/2}^1\left(5y^4-\frac58y\right)dy
+=\left[y^5-\frac5{16}y^2\right]_{1/2}^1
+=\boxed{\frac{47}{64}} .
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·强化训练·解答(21)}{140}
+设 $(X,Y)$ 在单位圆盘 $G=\{(x,y):x^2+y^2\le1\}$ 上均匀分布，求在 $Y=y$ 的条件下 $X$ 的条件概率密度 $f_{X\mid Y}(x\mid y)$。
+\end{tcolorbox}
+\begin{solution}
+联合密度在单位圆盘内为 \(1/\pi\)。当 \(|y|<1\) 时，
+\[
+f_Y(y)=\frac2\pi\sqrt{1-y^2}.
+\]
+令 \(r_y=\sqrt{1-y^2}\)，用联合密度除以边缘密度可取
+\[
+\boxed{f_{X\mid Y}(x\mid y)=
+\begin{cases}
+1/(2r_y),&-r_y<x<r_y,\\
+0,&\text{其他},
+\end{cases}\qquad |y|<1.}
+\]
+在 \(|y|\ge1\) 处边缘密度为零，密度比公式无定义。这些 \(y\) 对 \(Y\) 的分布构成零概率集。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/136-第四章多维填空14至15解答16至21物理139至140页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/137-第四章巩固选择1解答2至6物理140至141页.tex
+\section{概率论与数理统计第四章：巩固提高选择1、解答2—6（PDF物理140—141页）}
+\problem{概率论与数理统计·第四章·巩固提高·选择(1)}{140}
+设二维随机变量 $(X,Y)$ 的联合概率密度为
+$f(x,y)=\begin{cases}\frac{1+xy}{4},&|x|<1,\ |y|<1,\\0,&\text{其他}.\end{cases}$
+下列关系正确的是（　）：
+（A）$X,Y$ 相互独立，$X^2,Y^2$也相互独立；
+（B）$X,Y$ 相互独立，$X^2,Y^2$不相互独立；
+（C）$X,Y$ 不相互独立，$X^2,Y^2$相互独立；
+（D）$X,Y$ 不相互独立，$X^2,Y^2$也不相互独立。
+\end{tcolorbox}
+\begin{solution}
+在 $(-1,1)$ 上分别积分得 $f_X(x)=1/2$、$f_Y(y)=1/2$。
+联合密度在例如 $(0,1)^2$ 上严格大于 $1/4$，故 $X,Y$ 不独立。
+
+令 $U=X^2,V=Y^2$。对 $0\le u,v\le1$，有
+\[
+P(U\le u,V\le v)=
+\int_{-\sqrt u}^{\sqrt u}\int_{-\sqrt v}^{\sqrt v}\frac{1+xy}{4}\,dy\,dx
+=\sqrt u\,\sqrt v .
+\]
+其中 $xy$ 项在对称区间积分为零。分别取 $v=1$ 或 $u=1$ 得边缘分布
+$F_U(u)=\sqrt u$、$F_V(v)=\sqrt v$。
+因 $U,V$ 都在 $[0,1]$ 内取值，分布函数乘积关系也适用于区间外的阈值。
+所以 $U,V$ 独立，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(2)}{140}
+设随机变量 $X,Y$ 相互独立，证明随机变量 $X^2$ 与 $Y^2$ 也相互独立。
+\end{tcolorbox}
+\begin{solution}
+独立性指任何Borel集合$E,F$均满足$P(X\in E,Y\in F)=P(X\in E)P(Y\in F)$。任取Borel集合$C,D\subseteq\mathbb R$，映射$t\mapsto t^2$连续，逆像$E=\{t:t^2\in C\}$、$F=\{t:t^2\in D\}$仍是Borel集合。于是
+$P(X^2\in C,Y^2\in D)=P(X\in E,Y\in F)=P(X^2\in C)P(Y^2\in D)$，证明独立。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(3)(1))}{140}
+二维连续型随机变量 \((X,Y)\) 的联合分布函数为
+\[
+F(x,y)=\begin{cases}
+0,&x<0\text{ 或 }y<0,\\
+x^2y^2,&0\le x<1,\ 0\le y<1,\\
+x^2,&0\le x<1,\ y\ge1,\\
+y^2,&x\ge1,\ 0\le y<1,\\
+1,&x\ge1,\ y\ge1.
+\end{cases}
+\]
+求 \(P(0<X<\frac12,\frac14<Y<1)\) 和 \(P(0\le X<\frac12\mid\frac14<Y<1)\)。
+\end{tcolorbox}
+\begin{solution}
+从联合分布函数取边缘极限，得两边缘分布函数在 \([0,1]\) 上均为 \(t^2\)，
+在 \(t<0\) 时为 \(0\)，在 \(t>1\) 时为 \(1\)。
+逐段可见 \(F(x,y)=F_X(x)F_Y(y)\)，故 \(X,Y\) 独立。
+又 \(P(X=0)=P(X=1/2)=0\)，\(Y\) 在 \(1/4\) 与 \(1\) 处也无概率质量，
+所以
+\[
+\boxed{P(0<X<\tfrac12,\tfrac14<Y<1)=\tfrac14(1-\tfrac1{16})=\tfrac{15}{64}}.
+\]
+条件事件概率 \(15/16>0\)，独立性给出
+\(\boxed{P(0\le X<\tfrac12\mid\tfrac14<Y<1)=P(0\le X<\tfrac12)=1/4}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(3)(2))}{140}
+二维连续型随机变量 $(X,Y)$ 的联合分布函数
+$F(x,y)=\begin{cases}
+0,&x<0\text{ 或 }y<0,\\
+x^2y^2,&0\le x<1,\ 0\le y<1,\\
+x^2,&0\le x<1,\ y\ge1,\\
+y^2,&x\ge1,\ 0\le y<1,\\
+1,&x\ge1,\ y\ge1.
+\end{cases}$求 $P(X\le Y)$、$P(X=Y)$。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，$X,Y$ 独立同分布，边缘密度在 $(0,1)$ 上均为 $2t$，
+在区间外为零。因此联合分布有密度 $4xy$（$0<x,y<1$），
+而直线 $x=y$ 的二维面积为零，故 $\boxed{P(X=Y)=0}$。
+又因密度 $4xy$ 关于直线 $x=y$ 对称，$P(X<Y)=P(Y<X)$。
+两事件的概率之和为 $1$，所以 $\boxed{P(X\le Y)=1/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(4)(1))}{140}
+随机变量 $X$ 满足 $P(X=i)=1/4$（$i=1,2,3,4$）。在给定 $X=i$ 的条件下，随机变量 $Y$ 的条件分布为
+$P(Y=j\mid X=i)=1/(5-i)$（$j=i,i+1,\ldots,4$）。求 $(X,Y)$ 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+由联合概率公式，$P(X=i,Y=j)=P(X=i)P(Y=j\mid X=i)=1/[4(5-i)]$，其中$1\le i\le j\le4$，否则为0。因此
+\[
+\boxed{\begin{array}{c|cccc}
+ &Y=1&Y=2&Y=3&Y=4\\\hline
+X=1&1/16&1/16&1/16&1/16\\
+X=2&0&1/12&1/12&1/12\\
+X=3&0&0&1/8&1/8\\
+X=4&0&0&0&1/4
+\end{array}}
+\]
+各行和均为1/4，总和为1。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(4)(2))}{140}
+随机变量 $X$ 满足 $P(X=i)=1/4$（$i=1,2,3,4$）。在给定 $X=i$ 的条件下，随机变量 $Y$ 的条件分布为
+$P(Y=j\mid X=i)=1/(5-i)$（$j=i,i+1,\ldots,4$）。在 $Y=3$ 的条件下求 $X$ 的条件分布。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，
+$P(Y=3)=1/16+1/12+1/8=(3+4+6)/48=13/48$。所以
+$\boxed{P(X=1\mid Y=3)=3/13,\quad
+P(X=2\mid Y=3)=4/13,\quad
+P(X=3\mid Y=3)=6/13,\quad
+P(X=4\mid Y=3)=0}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(5)(1))}{140}
+二维连续型随机变量 $(X,Y)$ 的联合密度为
+$f(x,y)=\begin{cases}Ce^{-(x+y)},&x>0,\ y>0,\\0,&\text{其他}.\end{cases}$求常数 $C$。
+\end{tcolorbox}
+\begin{solution}
+归一化给出 $1=C(\int_0^\infty e^{-x}dx)(\int_0^\infty e^{-y}dy)=C$，故$\boxed{C=1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(5)(2))}{140}
+二维连续型随机变量 $(X,Y)$ 的联合密度为
+$f(x,y)=\begin{cases}Ce^{-(x+y)},&x>0,\ y>0,\\0,&\text{其他}.\end{cases}$求 $(X,Y)$ 的联合分布函数。
+\end{tcolorbox}
+\begin{solution}
+当$x\ge0,y\ge0$，两重积分可分离，
+$F(x,y)=\int_0^xe^{-u}du\int_0^ye^{-v}dv=(1-e^{-x})(1-e^{-y})$，其他位置CDF为0。因此
+$\boxed{F(x,y)=\begin{cases}(1-e^{-x})(1-e^{-y}),&x\ge0,\ y\ge0,\\0,&x<0\text{ 或 }y<0.\end{cases}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(5)(3))}{140}
+二维连续型随机变量 $(X,Y)$ 的联合密度为
+$f(x,y)=\begin{cases}Ce^{-(x+y)},&x>0,\ y>0,\\0,&\text{其他}.\end{cases}$求 $(X,Y)$ 落在 $G=\{(x,y):0\le x\le1,\ 0\le y\le2-2x\}$ 内的概率。
+\end{tcolorbox}
+\begin{solution}
+在$G$内直接积分：
+\[
+\begin{aligned}
+P((X,Y)\in G)&=\int_0^1 e^{-x}\!\int_0^{2-2x}e^{-y}\,dy\,dx\\
+&=\int_0^1(e^{-x}-e^{-2+x})\,dx\\
+&=(1-e^{-1})-(e^{-1}-e^{-2})
+=\boxed{(1-e^{-1})^2}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第四章·巩固提高·解答(6)}{140}
+已知二维连续型随机变量 $(X,Y)$ 的联合分布函数为
+$F(x,y)=\begin{cases}
+0,&x<0\text{ 或 }y<0,\\
+x^3y^2,&0\le x<1,\ 0\le y<1,\\
+x^3,&0\le x<1,\ y\ge1,\\
+y^2,&x\ge1,\ 0\le y<1,\\
+1,&x\ge1,\ y\ge1.
+\end{cases}$
+求 $X,Y$ 的边缘分布函数，并讨论独立性。（原题在物理140—141页跨页。）
+\end{tcolorbox}
+\begin{solution}
+令$y\to+\infty$得到
+$\boxed{F_X(x)=\begin{cases}0,&x<0,\\x^3,&0\le x<1,\\1,&x\ge1,\end{cases}}$；
+令$x\to+\infty$得到
+$\boxed{F_Y(y)=\begin{cases}0,&y<0,\\y^2,&0\le y<1,\\1,&y\ge1.\end{cases}}$。
+逐区域核对题给联合分布函数恒满足$F(x,y)=F_X(x)F_Y(y)$，由独立性的CDF判别准则，$\boxed{X,Y\text{相互独立}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/137-第四章巩固选择1解答2至6物理140至141页.tex

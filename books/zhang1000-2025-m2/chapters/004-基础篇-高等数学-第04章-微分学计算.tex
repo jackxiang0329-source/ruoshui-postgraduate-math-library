@@ -1,0 +1,209 @@
+% 按原书同章来源物理页归并主卷与历史补遗，原题/既有解答保持不变。
+\section{基础高等数学第4章：基础高数第4章-微分计算}
+
+\subsection{原书 PDF 物理第18页}
+% >>> SOURCE chapters/高等数学/04-微分学计算.tex
+% 原分段标题：第4章\quad 一元函数微分学的计算
+% 原PDF物理第18页。第9题保留原印并给出无解证明。
+\problem{1}{18}
+设 $f(x)=x^2$，$h(x)=f[1+g(x)]$，其中 $g$ 可导，
+且 $g'(1)=h'(1)=2$。求 $g(1)$。
+选项 (A) $-2$；(B) $-\frac12$；(C) $0$；(D) $2$。
+\end{tcolorbox}
+\begin{solution}
+$h(x)=[1+g(x)]^2$，故
+$h'(1)=2[1+g(1)]g'(1)=4[1+g(1)]=2$。
+所以 $\boxed{g(1)=-\frac12}$，选 $\boxed{\text{(B)}}$。
+\end{solution}
+
+
+\problem{2}{18}
+设
+$f(x)=(\ln x-1)(\ln^2x-2)\cdots(\ln^n x-n)$，
+$n\ge2$，求 $f'(e)$。
+\end{tcolorbox}
+\begin{solution}
+当 $x=e$ 时仅第一个因子 $\ln x-1$ 为零，
+其导数为 $1/e$，其余因子为 $1-k$（$2\le k\le n$）。
+乘积求导得到
+\[
+ \boxed{f'(e)=\frac1e\prod_{k=2}^{n}(1-k)
+ =\frac{(-1)^{n-1}(n-1)!}{e}}.
+\]
+\end{solution}
+
+
+\problem{3}{18}
+设 $f$ 可导，$f(0)=-1$，$f'(0)=1$，
+$y(x)=|f(x-1)|$，求 $y'(1)$。
+\end{tcolorbox}
+\begin{solution}
+$f(0)<0$ 且连续，故 $f(x-1)$ 在 $x=1$ 附近为负，
+$y(x)=-f(x-1)$，从而
+$\boxed{y'(1)=-f'(0)=-1}$。
+\end{solution}
+
+
+\problem{4}{18}
+设 $f$ 可导，$f(1)=f'(1)=\frac14$，
+$y(x)=e^{\sqrt{f(2x-1)}}$，求 $y'(1)$。
+选项 (A) $\sqrt e$；(B) $\frac14\sqrt e$；
+(C) $\frac12\sqrt e$；(D) $2\sqrt e$。
+\end{tcolorbox}
+\begin{solution}
+因为 \(f(1)=1/4>0\) 且 \(f\) 在 \(1\) 连续，\(f(2x-1)\) 在 \(x=1\) 的某个邻域内为正。
+在该邻域内可用链式法则：
+\[
+y'(x)=e^{\sqrt{f(2x-1)}}\,\frac{f'(2x-1)\cdot2}{2\sqrt{f(2x-1)}}.
+\]
+代入 \(x=1\) 得 \(\boxed{y'(1)=\tfrac12\sqrt e}\)，选 C。
+\end{solution}
+
+
+\problem{5}{18}
+已知函数 $y=y(x)$ 满足 $(x+y^2)y'=1$，
+$y(-1)=0$，求 $\left.\frac{\mathrm dx}{\mathrm dy}\right|_{y=0}$。
+\end{tcolorbox}
+\begin{solution}
+把 \(x=-1,y=0\) 代入方程可得 \(y'(-1)=-1\)。
+又 \(x+y(x)^2\) 连续且在该点等于 \(-1\)，故它在 \(-1\) 的邻域内为负。
+由方程，\(y'\) 在该邻域为负，所以 \(y(x)\) 严格递减，具有局部反函数。
+于是由反函数求导公式，
+\[
+\boxed{\left.\frac{dx}{dy}\right|_{y=0}=\frac1{y'(-1)}=-1.}
+\]
+\end{solution}
+
+
+\problem{6}{18}
+设 $y=f(x)$ 由方程 $|x|y^3+y-1=0$ 确定，
+求 $y=f(x)$ 的极大值。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=|x|\ge0\)，\(G_t(y)=ty^3+y-1\)。
+因为 \(G'_t(y)=3ty^2+1>0\) 对所有实数 \(y\) 成立，
+且 \(G_t(0)=-1<0\)、\(G_t(1)=t\ge0\)，
+方程恰有一个实根，且 \(0<f(x)\le1\)。
+当且仅当 \(t=0\) 时 \(G_t(1)=0\)，故 \(f(0)=1\)，
+在其余点 \(f(x)<1\)。因此极大值为 \(\boxed{1}\)，也是全局最大值。
+
+进一步，\(0\le t_1<t_2\) 时，设 \(y_i\) 为 \(G_{t_i}\) 的零点。
+有 \(G_{t_2}(y_1)=(t_2-t_1)y_1^3>0\)，故 \(y_2<y_1\)。
+由 \(0<f(x)\le1\) 及方程可知 \(1-f(x)=|x|f(x)^3\le |x|\)，
+于是 \(f(x)\to1\)（\(x\to0\)）。原点处的差商为
+\[
+\frac{f(x)-1}{x}=-\frac{|x|}{x}f(x)^3;
+\]
+左、右极限依次为 \(1,-1\)，故这个极大点也是不可导点。
+\end{solution}
+
+
+\problem{7}{18}
+设
+\[
+\begin{cases}
+x=t-t^2,\\
+t e^y+y+1=0,
+\end{cases}
+\]
+求 $\left.\frac{\mathrm dy}{\mathrm dx}\right|_{t=0}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(G(t,y)=te^y+y+1\)。当 \(t=0\) 时 \(y=-1\)，且
+\(G_y(0,-1)=1\ne0\)，故在该点附近由隐函数定理得到可导的 \(y(t)\)。
+由
+\[
+G_t+G_y\,y_t'=e^y+(te^y+1)y_t'=0
+\]
+得 \(y_t'(0)=-e^{-1}\)。因为 \(x_t'(0)=1\ne0\)，\(x(t)\) 也在 \(0\) 附近可逆。
+所以 \(\boxed{(dy/dx)|_{t=0}=y_t'(0)/x_t'(0)=-1/e}\)。
+\end{solution}
+
+
+\problem{8}{18}
+设 $y=f(x)$ 由
+\[
+\begin{cases}
+x=2t+|t|,\\
+y=|t|\tan t
+\end{cases}
+\]
+确定，则在 $(-\pi/2,\pi/2)$ 内（\quad）。
+选项 (A) $f$ 连续，$f'(0)$ 不存在；
+(B) $f'(0)$ 存在，$f'(x)$ 在 $0$ 处不连续；
+(C) $f'(x)$ 连续，$f''(0)$ 不存在；
+(D) $f''(0)$ 存在，$f''$ 在 $0$ 处不连续。
+\end{tcolorbox}
+\begin{solution}
+只在题给区间 $-\pi/2<x<\pi/2$ 内考察。由 $x=2t+|t|$，
+$x<0$ 时 $t=x$，$x\ge0$ 时 $t=x/3$，故
+\[
+f(x)=\begin{cases}
+-x\tan x,&-\pi/2<x<0,\\
+(x/3)\tan(x/3),&0\le x<\pi/2 .
+\end{cases}
+\]
+两支内部光滑；在 $0$，$f(0)=0$、$f(x)=O(x^2)$，故 $f'(0)=0$。
+精确求导并用 $\tan u=u+O(u^3)$、$\sec^2u=1+O(u^2)$ 得
+\[
+f'(x)=
+\begin{cases}
+-\tan x-x\sec^2x=-2x+O(x^3),&x<0,\\
+\tfrac13\tan(x/3)+\tfrac{x}{9}\sec^2(x/3)=2x/9+O(x^3),&x>0 .
+\end{cases}
+\]
+因此 $f'$ 在 $0$ 连续，但 $[f'(x)-f'(0)]/x$ 在两侧的极限分别为 $-2,2/9$。
+所以 $f''(0)$ 不存在，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+% 原分段标题：基础篇高数第4章原书补遗
+\problem{基础高数第4章·9}{18}
+设可导的奇函数 $f(x)$ 满足 $f'(x)=f^2(x)$，且 $f(-1)=1$，则 $f'''(1)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+奇函数有 $f(0)=0$。由 $f'=f^2\ge0$，$f$ 在 $[-1,0]$ 上单调不减，
+所以 $f(-1)\le0$，与 $f(-1)=1$ 矛盾。原条件下不存在这样的函数。
+也可令 $F(x)=\int_0^x f(t)\,\mathrm dt$。由于
+$(f e^{-F})'=e^{-F}(f'-f^2)=0$ 且 $f(0)=0$，
+任何包含 $0$ 的解区间上都只能有 $f\equiv0$。
+若只在 $1$ 附近保留微分方程与形式值 $f(1)=-1$，
+则 $f'''=6f^4$ 可给出数值 $6$，但该局部计算无法消除原题矛盾。
+\end{solution}
+
+
+
+\problem{10}{18}
+设可导函数 $f$ 满足 $f'(x)=f^2(x)$，$f(0)=-1$，
+求 $f'''(0)$。
+选项 (A) $-6$；(B) $-4$；(C) $4$；(D) $6$。
+\end{tcolorbox}
+\begin{solution}
+由于 $f$ 可导，等式 $f'=f^2$ 的右端也可导，所以 $f''$ 存在，
+且 $f''=2ff'=2f^3$。后式右端仍可导，因此
+$f'''=6f^2f'=6f^4$。代入 $f(0)=-1$，得 $\boxed{f'''(0)=6}$，选 D。
+例如 $f(x)=-1/(1+x)$ 在 $0$ 附近确满足微分方程与初值。
+\end{solution}
+
+
+\problem{11}{18}
+已知 $f(x)=x^2\ln(2-x)$，求 $n\ge3$ 时 $f^{(n)}(0)$。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<2$ 内展开：
+\[
+ f(x)=x^2\ln2+x^2\ln(1-x/2)
+ =x^2\ln2-\sum_{k=1}^{\infty}\frac{x^{k+2}}{k\,2^k}.
+\]
+故 $x^n$ 的系数（$n\ge3$）是 $-1/[(n-2)2^{n-2}]$，
+因此
+\[
+ \boxed{f^{(n)}(0)=-\frac{n!}{(n-2)2^{n-2}}},\qquad n\ge3.
+\]
+
+还可对乘积用高阶求导公式。在 \(x=0\)，\(x^2\) 的各阶导数只有二阶值 \(2\) 非零，
+而 \((\ln(2-x))^{(k)}|_{x=0}=-(k-1)!/2^k\)（\(k\ge1\)）。
+因此结果也等于 \(-2\binom n2 (n-3)!/2^{n-2}\)，化简即上式。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/04-微分学计算.tex

@@ -1,0 +1,234 @@
+% BEGIN ORIGINAL SOURCE: 023-数理统计的基本概念-题面.tex
+\begin{ProofSection}{1.6.1}{总体、样本和统计量}{205--207}
+
+\ProofProblem{1}{205}{设 \(F_n(x)=n^{-1}\sum_{i=1}^n\mathbf1_{\{X_i\le x\}}\) 是来自分布函数 \(F\) 的简单随机样本的经验分布函数。对固定 \(x\)，证明 \(F_n(x)\xrightarrow{P}F(x)\)、\(EF_n(x)=F(x)\)、\(DF_n(x)=F(x)[1-F(x)]/n\)。}
+
+\ProofProblem{2}{205}{设 \(\bar X_n,S_n^2\) 为前 \(n\) 个样本的均值与未修正样本方差。加上 \(X_{n+1}\) 后，证明 \[\bar X_{n+1}=\bar X_n+\frac{X_{n+1}-\bar X_n}{n+1},\qquad S_{n+1}^2=\frac n{n+1}\left[S_n^2+\frac{(X_{n+1}-\bar X_n)^2}{n+1}\right].\]}
+
+\ProofProblem{3}{205--206}{设 \(Y_i=aX_i+b\)，样本 \(X_i\) 的均值和未修正方差为 \(\bar X,S_X^2\)。证明 \(\bar Y=a\bar X+b\) 及 \(S_Y^2=a^2S_X^2\)。}
+
+\ProofProblem{4}{206}{证明 \(Q(C)=\sum_{i=1}^n(X_i-C)^2\) 当 \(C=\bar X\) 时达到最小值。}
+
+\ProofProblem{5}{206}{设总体 \(X\) 满足 \(E|X|^4<\infty\)，其均值为 \(\alpha_1\)，第 \(k\) 阶中心矩为 \(\mu_k\)（\(k\le4\)）。对容量 \(n\) 的简单随机样本，证明 \[E(\bar X-\alpha_1)^3=\frac{\mu_3}{n^2},\qquad E(\bar X-\alpha_1)^4=\frac{3\mu_2^2}{n^2}+\frac{\mu_4-3\mu_2^2}{n^3}.\]}
+
+\ProofProblem{6}{206}{设简单随机样本来自 \(B(m,p)\) 总体。证明 \(P(\bar X=k/n)=\binom{mn}k p^k(1-p)^{mn-k}\)，\(0\le k\le mn\)。}
+
+\ProofProblem{7}{206}{设简单随机样本来自 \(\operatorname{Pois}(\lambda)\) 总体。证明 \(P(\bar X=k/n)=(n\lambda)^ke^{-n\lambda}/k!\)，\(k=0,1,\ldots\)。}
+
+\ProofProblem{8}{206}{设 \((X_1,\ldots,X_n)\) 为简单随机样本，方差 \(\sigma^2>0\)，\(n\ge2\)。证明当 \(i\ne j\) 时，残差 \(X_i-\bar X\) 与 \(X_j-\bar X\) 的相关系数为 \(-1/(n-1)\)。}
+
+\ProofProblem{9}{206--207}{设分布函数连续的随机变量 \(X_1,\ldots,X_n\) 独立，各自分布函数为 \(F_i\)。证明 \[-2\sum_{i=1}^n\ln F_i(X_i)\sim\chi^2_{2n}.\]}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.6.2}{正态总体的常用抽样分布}{207--210}
+
+\ProofProblem{1}{207}{若 \(X\sim\chi_n^2\)，证明 \(EX=n,DX=2n\)。}
+
+\ProofProblem{2}{207}{设 \(X_1,\ldots,X_n\) 为 \(N(\mu,\sigma^2)\) 的简单随机样本，\(n\ge2\)、\(\sigma>0\)，\(S^2\) 为修正样本方差。证明 \(\bar X\sim N(\mu,\sigma^2/n)\)、\(\bar X\) 与 \(S^2\) 独立、\((n-1)S^2/\sigma^2\sim\chi^2_{n-1}\) 及 \(\sqrt n(\bar X-\mu)/S\sim t_{n-1}\)。}
+
+\ProofProblem{3}{207--208}{设两独立简单随机样本分别来自 \(N(a,\sigma_1^2)\)、\(N(b,\sigma_2^2)\)，总体方差均为正，容量为 \(m,n\ge2\)，修正方差为 \(S_X^2,S_Y^2\)。证明 \(\bar X-\bar Y\sim N(a-b,\sigma_1^2/m+\sigma_2^2/n)\)，且两均值与两方差四者相互独立。若 \(\sigma_1^2=\sigma_2^2=\sigma^2>0\)，再证明 \(\nu S_p^2/\sigma^2\sim\chi^2_\nu\) 及 \([\bar X-\bar Y-(a-b)]/[S_p\sqrt{1/m+1/n}]\sim t_\nu\)，其中 \(\nu=m+n-2\)，\(S_p^2=[(m-1)S_X^2+(n-1)S_Y^2]/\nu\)。}
+
+\ProofProblem{4}{208}{设两独立正态样本容量为 \(m,n\ge2\)，总体方差为 \(\sigma_1^2,\sigma_2^2>0\)，样本修正方差为 \(S_X^2,S_Y^2\)。证明 \((S_X^2/\sigma_1^2)/(S_Y^2/\sigma_2^2)\sim F(m-1,n-1)\)，且总体方差相等时 \(S_X^2/S_Y^2\sim F(m-1,n-1)\)。}
+
+\ProofProblem{5}{208}{设 \(X_1,\ldots,X_{10}\) 是来自同一个非退化正态总体的简单随机样本，\(\bar X,S^2\) 是前 9 项的均值及修正方差。证明 \(3(X_{10}-\bar X)/(S\sqrt{10})\sim t_8\)。}
+
+\ProofProblem{6}{209}{设 \(X_1,\ldots,X_{n+1}\) 是来自 \(N(\mu,\sigma^2)\) 的简单随机样本，\(n\ge2\)、\(\sigma>0\)，\(\bar X,S^2\) 只用前 \(n\) 项计算，\(S^2\) 为修正方差。证明 \(\sqrt{n/(n+1)}(X_{n+1}-\bar X)/S\sim t_{n-1}\)。}
+
+\ProofProblem{7}{209}{设 \(X_1,\ldots,X_9\) 是来自非退化正态总体的简单随机样本。令 \(Y_1=(X_1+\cdots+X_6)/6\)、\(Y_2=(X_7+X_8+X_9)/3\)、\(S^2=\frac12\sum_{i=7}^9(X_i-Y_2)^2\)。证明 \(\sqrt2(Y_1-Y_2)/S\sim t_2\)。}
+
+\ProofProblem{8}{209}{设两组独立正态样本的样本容量分别为 \(n_1,n_2\ge2\)，总体均值为 \(\mu_i\)、总体方差为 \(\sigma_i^2>0\)。样本均值及修正方差记为 \(\bar X_i,S_i^2\)。证明四个统计量相互独立。若 \(\mu_1=\mu_2=\mu\)，并令 \(\alpha_i=S_i^2/(S_1^2+S_2^2)\)，证明 \(E(\alpha_1\bar X_1+\alpha_2\bar X_2)=\mu\)。}
+
+\ProofProblem{9}{209--210}{设 \(X_1,\ldots,X_{15}\) 是 \(N(0,3^2)\) 的简单随机样本。证明 \[\frac{X_1+\cdots+X_4}{\sqrt{X_5^2+\cdots+X_8^2}}\sim t_4,\qquad \frac{\sum_{i=1}^{10}X_i^2}{2\sum_{i=11}^{15}X_i^2}\sim F(10,5).\]}
+
+\ProofProblem{10}{210}{若 \(X\sim F(f_1,f_2)\)，证明 \(1/X\sim F(f_2,f_1)\)。}
+
+\ProofProblem{11}{210}{若 \(X\sim F(n,n)\)，证明 \(P(X\le1)=P(X>1)\)。}
+
+\ProofProblem{12}{210}{若 \(X\sim t_\nu\)，证明 \(X^2\sim F(1,\nu)\)。}
+
+\ProofProblem{13}{210}{设 \(X,Y\) 为相互独立的标准正态变量。证明 \(X^2/Y^2\sim F(1,1)\)。}
+
+\ProofProblem{14}{210}{以 \(F_\alpha(f_1,f_2)\) 表示自由度 \((f_1,f_2)\) 的 \(F\) 分布上侧 \(\alpha\) 分位数，\(0<\alpha<1\)。证明 \(F_\alpha(f_1,f_2)F_{1-\alpha}(f_2,f_1)=1\)。}
+
+\ProofProblem{15*}{210}{设容量 \(n\ge2\) 的简单随机样本来自具有分布函数 \(F\)、密度 \(f\) 的总体。证明 \(X_{(1)},X_{(n)}\) 的联合密度在 \(x<y\) 时为 \(n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y)\)，其余处为零。证明样本极差 \(R\) 的密度在 \(r>0\) 时为 \[f_R(r)=n(n-1)\int_{-\infty}^{\infty}[F(s+r)-F(s)]^{n-2}f(s+r)f(s)\,\mathrm ds.\]}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.6.3}{极限抽样分布}{210--212}
+
+\ProofProblem{1}{210--211}{设 \((X_1,\ldots,X_n)\) 是具有有限方差 \(\sigma^2\) 的总体的简单随机样本。证明修正或未修正样本方差均依概率趋于 \(\sigma^2\)，对应样本标准差依概率趋于 \(\sigma\)。}
+
+\ProofProblem{2}{211}{设简单随机样本来自均值为 \(\mu\)、有限正方差为 \(\sigma^2\) 的总体，\(S_n\) 为修正或未修正样本标准差。证明 \(\sqrt n(\bar X_n-\mu)/\sigma\) 与 \(\sqrt n(\bar X_n-\mu)/S_n\) 均依分布趋于标准正态。
+\variant{} 两独立简单随机样本的总体均值、方差分别为 \((a,\sigma_X^2)\) 与 \((b,\sigma_Y^2)\)，方差均有限且为正。当 \(m,n\to\infty\) 时，证明 \(\bar X-\bar Y-(a-b)\) 除以理论标准误 \(\sqrt{\sigma_X^2/m+\sigma_Y^2/n}\) 或对应样本标准误，都依分布趋于标准正态。含样本标准差的比值在分母为零时取零。}
+
+\ProofProblem{3}{211}{设容量为 \(n\) 的简单随机样本来自 \(N(\mu,\sigma^2)\)，\(n\ge2\)、\(\sigma>0\)，\(S_n^2=n^{-1}\sum_i(X_i-\bar X)^2\)。求 \(ES_n^2\) 与 \(D(S_n^2)\) 的精确式与一阶渐近式。}
+
+\ProofProblem{4}{211--212}{设 \(\nu\) 为 \(n\) 次独立伯努利试验的成功次数，成功概率 \(p\in(0,1)\)。证明 \(K=(\nu-np)^2/[np(1-p)]\) 依分布趋于 \(\chi^2_1\)。}
+
+\ProofProblem{5}{212}{设一次试验有两个互斥且完备的结果，概率 \(p_1,p_2\) 均正，\(\nu_{ni}\) 是 \(n\) 次独立试验中结果 \(i\) 的出现次数。证明 \(K=\sum_{i=1}^2(\nu_{ni}-np_i)^2/(np_i)\) 依分布趋于 \(\chi^2_1\)。}
+
+\ProofProblem{6}{212}{设 \(X_1,\ldots,X_n\) 为来自 \(\operatorname{Pois}(\lambda)\) 的独立同分布样本，\(\lambda>0\)。证明标准化样本均值收敛到标准正态，并说明大样本的 \(N(\lambda,\lambda/n)\) 近似。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 023-数理统计的基本概念-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第六章 数理统计的基本概念（抽样分布）}
+\fi
+% BEGIN ORIGINAL SOURCE: 024-数理统计的基本概念-解析.tex
+\begin{SolutionSection}{1.6.1}{2.6.1}{总体、样本和统计量}{422--433}
+
+\noindent\textbf{第 422–423 页方法提示}\enspace 简单随机样本是从总体分布独立同分布抽出的观测。统计量是由样本构成且无需未知参数即可计算的函数。顺序统计量按观测值排序。样本的未修正方差是二阶中心矩，修正方差以 \(n-1\) 为分母。经验分布函数可写成 \(F_n(x)=n^{-1}\sum_i\mathbf1_{\{X_i\le x\}}\)。
+
+\ProofSolution{1}{固定 \(x\)，令 \(p=F(x)\)。各示性变量 \(\mathbf1_{\{X_i\le x\}}\) 独立且同服从参数为 \(p\) 的伯努利分布，因此 \(nF_n(x)\sim B(n,p)\)，两阶数字特征为 \(EF_n(x)=p\)、\(DF_n(x)=p(1-p)/n\)。由切比雪夫不等式得到所求的依概率收敛。\(p=0,1\) 时经验频率几乎必然等于 \(p\)。
+原印还指出，对给定样本，\(F_n\) 是非减、右连续的阶梯函数，且在两端的极限分别为 0 和 1。格里文科–坎泰利定理进一步给出 \(\sup_x|F_n(x)-F(x)|\to0\) 几乎必然成立。}
+
+\ProofSolution{2}{并入新观察值得 \(\bar X_{n+1}=\bar X_n+d/(n+1)\)，其中 \(d=X_{n+1}-\bar X_n\)。展开旧样本关于新均值的平方和时，交叉项因 \(\sum_{i=1}^n(X_i-\bar X_n)=0\) 消去。新样本的残差为 \(nd/(n+1)\)，所以
+\[
+(n+1)S_{n+1}^2=nS_n^2+n\left(\frac{d}{n+1}\right)^2
++\left(\frac{nd}{n+1}\right)^2=nS_n^2+\frac{nd^2}{n+1}.
+\]
+除以 \(n+1\) 即得。这个恒等式对每组观测值成立。
+\checknote{原印第 426 页倒数第二行平方差项前的减号应为加号。}}
+
+\ProofSolution{3}{第一式由平均值的线性性。因为 \(Y_i-\bar Y=a(X_i-\bar X)\)，平方求平均得第二式。样本 \(Y_i\) 由对应 \(X_i\) 逐项变换，\(a=0\) 时每个 \(Y_i=b\)，公式仍成立。}
+
+\ProofSolution{4}{由 \(\sum_i(X_i-\bar X)=0\)，有 \(Q(C)=Q(\bar X)+n(C-\bar X)^2\)，每个样本实现都在 \(\bar X\) 处取唯一最小值。}
+
+\ProofSolution{5}{令 \(Z_i=X_i-\alpha_1\)，则 \(EZ_i=0\)，且所用各阶积的期望有限。独立性使出现次数恰为一次的指标所在项期望为零。因此
+\[
+E\Bigl(\sum_i Z_i\Bigr)^3=n\mu_3,\qquad
+E\Bigl(\sum_i Z_i\Bigr)^4=n\mu_4+6\binom n2\mu_2^2.
+\]
+第二式的系数来自选一对不同指标，再在四个因子中选两个位置给其中一个指标。分别除以 \(n^3,n^4\) 得到待证公式。}
+
+\ProofSolution{6}{每个样本的概率生成函数为 \((1-p+pt)^m\)。独立性给出样本和的生成函数 \((1-p+pt)^{mn}\)，所以样本和服从 \(B(mn,p)\)，取值除以 \(n\) 即得样本均值的分布。\(p=0,1\) 均对应单点分布。
+\checknote{原印第 428–429 页卷积取值的上限多写了 1。以两项相加为例，取值是 \(0,1,\ldots,2m\)，共有 \(2m+1\) 个整数。}
+\par\smallskip\noindent\textbf{原印卷积法}\enspace 对两组大小 \(a,b\) 的伯努利计数，卷积的系数满足
+\[
+ \sum_j\binom a j\binom b{k-j}=\binom{a+b}k .
+\]
+从两组共 \(a+b\) 个对象中不放回选 \(k\) 个，按第一组选取数 \(j\) 分组计数，即得该式。组合数在有效范围外取 0。第 430 页首个超几何概率分母的下标应与抽取数同为 \(k\)。}
+
+\ProofSolution{7}{样本和的概率生成函数是 \(\exp[n\lambda(t-1)]\)，故服从参数 \(n\lambda\) 的泊松分布。样本均值就是样本和除以 \(n\)。
+\par\smallskip\noindent\textbf{原印卷积法}\enspace 对强度 \(a,b\) 的独立泊松变量卷积，某一非负整数 \(k\) 的质量为
+\[
+ e^{-a-b}\sum_{j=0}^k\frac{a^j b^{k-j}}{j!(k-j)!}
+ = e^{-a-b}\frac{(a+b)^k}{k!}.
+\]
+反复合并就得到总强度 \(n\lambda\)。}
+
+\ProofSolution{8}{令 \(R_i=X_i-\bar X\)。由样本独立同分布，\(D\bar X=\operatorname{Cov}(X_i,\bar X)=\sigma^2/n\)，且当 \(i\ne j\) 时 \(\operatorname{Cov}(X_i,X_j)=0\)。展开得
+\[
+DR_i=\sigma^2(1-1/n),\qquad
+\operatorname{Cov}(R_i,R_j)=-\sigma^2/n\quad(i\ne j).
+\]
+因 \(n\ge2\) 且 \(\sigma^2>0\)，除以残差的标准差之积，得 \(-1/(n-1)\)。\(n=2\) 时两残差互为相反数。
+\checknote{若总体方差为零，原印相关系数的分母也为零。}}
+
+\ProofSolution{9}{由各分布函数连续，\(U_i=F_i(X_i)\) 服从 \(U(0,1)\)。确实，对 \(0<u<1\)，取 \(b=\sup\{x:F_i(x)\le u\}\)。由连续性和分布函数的两端极限，\(b\) 有限且 \(F_i(b)=u\)，所以 \(P(F_i(X_i)\le u)=P(X_i\le b)=u\)。这也包含分布函数有平段的情形。
+各 \(U_i\) 作为对应 \(X_i\) 的函数相互独立。对 \(t\ge0\)，有 \(P(-2\ln U_i>t)=P(U_i<e^{-t/2})=e^{-t/2}\)，恰是自由度 2 的卡方上尾。独立相加得到自由度 \(2n\)。
+\checknote{原印已给各变量各自的分布函数，和式中漏写下标，应为 \(F_i(X_i)\)。}}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.6.2}{2.6.2}{正态总体的常用抽样分布}{433--446}
+
+\noindent\textbf{第 433–435 页方法提示}\enspace 标准正态平方的独立和给出卡方分布。标准正态变量除以独立的 \(\sqrt{\chi^2_\nu/\nu}\) 给出 \(t\) 分布。两个独立卡方变量各除以自己的自由度，再作比，给出 \(F\) 分布。第 2 至 4 题从正态样本明确构造这三类统计量。
+
+\ProofSolution{1}{依分布将 \(X\) 写成 \(n\) 个独立标准正态变量的平方和。对标准正态变量 \(Z\)，分部积分给出 \(EZ^4=3EZ^2=3\)，因此 \(E(Z^2)=1\)、\(D(Z^2)=3-1=2\)。用期望的线性性与独立平方项的方差可加性，得到 \(EX=n\)、\(DX=2n\)。
+按原印，也可先算 \(EX^2=3n+n(n-1)=n(n+2)\)，再减 \((EX)^2=n^2\)。}
+
+\ProofSolution{2}{令 \(Z_i=(X_i-\mu)/\sigma\)，取第一行为 \((1,\ldots,1)/\sqrt n\) 的正交矩阵 \(O\)，并令 \(Y=OZ\)。由于 \(Z\) 的联合密度正比于 \(e^{-\|Z\|^2/2}\)，正交变换保持该密度，故 \(Y_i\) 仍独立同服从 \(N(0,1)\)。第一坐标为 \(Y_1=\sqrt n(\bar X-\mu)/\sigma\)，从而得到 \(\bar X\) 的分布。又
+\[
+\sum_{j=2}^nY_j^2=\sum_{i=1}^n Z_i^2-Y_1^2=\frac{(n-1)S^2}{\sigma^2}.
+\]
+令 \(Q=(n-1)S^2/\sigma^2\)。它服从 \(\chi^2_{n-1}\)，且与 \(Y_1\) 独立。它几乎必然为正，所求的 \(t_{n-1}\) 变量就是 \(Y_1/\sqrt{Q/(n-1)}\)。
+\checknote{原解析对均值与方差的独立性和卡方分布给出文献指引。这里用正交分解直接证明。}}
+
+\ProofSolution{3}{两均值为独立正态，求差得第一式。每组内均值与方差独立，组间样本又独立，故四者相互独立。共同方差下，\(\nu S_p^2/\sigma^2\) 是独立 \(\chi^2_{m-1},\chi^2_{n-1}\) 变量之和。将标准正态的均值差除以独立的 \(\sqrt{(\nu S_p^2/\sigma^2)/\nu}\)，由定义得到 \(t_\nu\)。
+对一般的两总体方差，均值差除以 \(\sqrt{\sigma_1^2/m+\sigma_2^2/n}\) 前须先减去 \(a-b\)，这样得到标准正态变量。
+\checknote{第 433 页节首把联合方差与卡方统计量写成同一个量。后者为 \((m+n-2)S_p^2/\sigma^2\)，需乘自由度并除共同总体方差。}}
+
+\ProofSolution{4}{分子是 \(\chi^2_{m-1}\) 变量除以其自由度，分母是独立的 \(\chi^2_{n-1}\) 变量除以其自由度，故由 \(F\) 分布定义得结论。总体方差相等时约去该因子。}
+
+\ProofSolution{5}{若总体方差为 \(\sigma^2\)，则 \(X_{10}-\bar X\) 为均值零、方差 \(10\sigma^2/9\) 的正态变量，且独立于 \(S^2\)。再用 \(8S^2/\sigma^2\sim\chi^2_8\)，即可写成定义中的 \(t_8\) 比值。
+由新观察值与旧样本独立，可拆为 \(P(X_{10}\le a)P(\bar X\le b,S^2\le c)\)，再由正态抽样性质拆开第二项。故 \((X_{10},\bar X)\) 整体与 \(S^2\) 独立。}
+
+\ProofSolution{6}{由两组观察独立，\(X_{n+1}-\bar X\sim N(0,\sigma^2(1+1/n))\)。又 \(X_{n+1}\) 独立于 \((\bar X,S^2)\)，而 \(\bar X,S^2\) 独立，所以三者的联合分布等于各边缘分布的乘积。于是
+\[
+Z=\frac{X_{n+1}-\bar X}{\sigma\sqrt{1+1/n}},\qquad Q=\frac{(n-1)S^2}{\sigma^2}
+\]
+独立，分别服从 \(N(0,1)\) 和 \(\chi^2_{n-1}\)。题中的比值等于 \(Z/\sqrt{Q/(n-1)}\)。}
+
+\ProofSolution{7}{记总体方差为 \(\sigma^2\)。\(Y_1-Y_2\) 服从 \(N(0,\sigma^2/2)\)，其中 \(1/6+1/3=1/2\)。前六项与后三项独立，且后三项的均值与修正方差独立，故两均值的差与 \(S^2\) 独立。又 \(2S^2/\sigma^2\sim\chi_2^2\)，代入 \(t\) 分布定义即可。
+\checknote{原印题面漏定义 \(Y_1\)，解析第 441 页已补列。题面和解析中的残差中心 \(\bar X\) 应为 \(Y_2\)。若用全部九项的均值，令 \(d=Y_1-Y_2\) 和 \(A=\sum_{i=7}^9(X_i-Y_2)^2\)，则 \(2S^2=A+4d^2/3\)，统计量的平方至多为 3。\(t_2\) 分布在整个实轴上都有正密度。}}
+
+\ProofSolution{8}{组间独立，每组内由正态抽样性质知均值与方差独立，故联合分布为四个边缘的乘积。给定 \(S_1^2,S_2^2\) 时，两均值的期望仍为 \(\mu\)，而权重和为 1，条件期望为 \(\mu\)。再取期望。
+正方差和样本容量至少为 2 保证两个样本方差均几乎必然为正。权重取值于 \([0,1]\)，因而加权均值可积，条件期望的运算合法。}
+
+\ProofSolution{9}{第一式记 \(Z=(X_1+\cdots+X_4)/6\)、\(Q=\sum_{i=5}^8X_i^2/9\)。由两组指标不交，二者独立且 \(Z\sim N(0,1)\)、\(Q\sim\chi^2_4\)。题中第一比值等于 \(Z/\sqrt{Q/4}\)。第二式中，\(Q_1=\sum_{i=1}^{10}X_i^2/9\)、\(Q_2=\sum_{i=11}^{15}X_i^2/9\) 是相互独立的 \(\chi^2_{10}\)、\(\chi^2_5\) 变量，故第二比值为 \((Q_1/10)/(Q_2/5)\)。}
+
+\ProofSolution{10}{将 \(X\) 表为独立卡方变量按自由度归一化后的比。取倒数交换两个归一化卡方变量，故自由度顺序对调。}
+
+\ProofSolution{11}{由上一倒数性质，\(X\) 与 \(1/X\) 同分布。因 \(X\) 连续且正，\(P(X>1)=P(1/X>1)=P(X<1)=P(X\le1)\)。}
+
+\ProofSolution{12}{若 \(X=Z/\sqrt{Q/\nu}\)，其中 \(Z\sim N(0,1)\)、\(Q\sim\chi^2_\nu\) 且独立，则 \(Z^2\sim\chi^2_1\) 且与 \(Q\) 独立，平方后直接符合 \(F\) 分布定义。}
+
+\ProofSolution{13}{两个平方变量相互独立，各服从 \(\chi^2_1\)。各除以自由度 1 后作比，得到所求 \(F\) 分布。}
+
+\ProofSolution{14}{若 \(P(X>x)=\alpha\)，则由连续性 \(P(1/X>1/x)=P(X<x)=1-\alpha\)。交换自由度后由 \(F\) 分布的密度在 \((0,\infty)\) 严格为正，上侧分位数唯一，结论成立。}
+
+\ProofSolution{15*}{样本几乎必然无并列。任取实平面中的 Borel 集 \(B\)，按互斥的最小项与最大项下标分解事件。固定一对有序下标，设其观察值为 \(x<y\)。利用联合密度和独立性，积分消去其余观察值时，每一项贡献 \(\int_x^y f(t)\,\mathrm dt=F(y)-F(x)\)。故在 \(B\cap\{x<y\}\) 上积分
+\[
+n(n-1)[F(y)-F(x)]^{n-2}f(x)f(y)
+\]
+就得到所求事件概率。\(n=2\) 时空乘积为 1。令 \(s=x,r=y-x\)，绝对雅可比为 1，在 \(r>0\) 对 \(s\) 积分即得极差密度。
+\checknote{原印第 210 页联合密度的零分支应为 \(x\ge y\)，第 446 页已写对。直接变换联合密度可得到极差的密度，无需把导数移入积分。由于 \(R>0\) 几乎必然，密度可在 \(r\le0\) 取零。}
+原印的分布函数路线也可保留。对于 \(x<y\)，事件 \(\{X_{(1)}\le x,X_{(n)}\le y\}\) 的概率为
+\[
+ F(y)^n-[F(y)-F(x)]^n ,
+\]
+而 \(x\ge y\) 时为 \(F(y)^n\)。两个边缘分布函数依次为 \(1-[1-F(x)]^n\)、\(F(y)^n\)。
+在极差的分布函数中，先固定最小观察值 \(s\) 并按其下标分解。对 \(r>0\)，这给出
+\[
+ P(R_n\le r)=n\int_{\mathbb R} f(s)[F(s+r)-F(s)]^{n-1}\,\mathrm ds .
+\]
+第 446 页原印内积分下限应为 \(s\)；直接用变量变换求密度可避免另外验证积分下求导。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.6.3}{2.6.3}{极限抽样分布}{447--451}
+
+\ProofSolution{1}{未修正方差等于 \(n^{-1}\sum X_i^2-\bar X_n^2\)，由大数定律及连续映射，其概率极限为 \(EX_1^2-(EX_1)^2\)。修正方差只多因子 \(n/(n-1)\to1\)。再用平方根的连续性。}
+
+\ProofSolution{2}{记 \(Z_n=\sqrt n(\bar X_n-\mu)/\sigma\)。中心极限定理给出 \(Z_n\xrightarrow{d}N(0,1)\)，而第 1 题给出 \(S_n\xrightarrow{P}\sigma>0\)，故 \(P(S_n=0)\to0\)。将 \(\sigma/S_n\) 在 \(S_n=0\) 时定义为零，它仍依概率趋于 1。样本标准差归一化的统计量是 \(Z_n\) 与该比值的乘积，应用斯卢茨基定理即得。
+\variant{} 两组用各自总体标准误标准化的均值记为 \(Z_m,W_n\)。由两组独立和特征函数相乘，\((Z_m,W_n)\) 联合趋于一对独立标准正态。记 \(V=\sigma_X^2/m+\sigma_Y^2/n\)，理论标准化的差为 \(a_{m,n}Z_m-b_{m,n}W_n\)，其中 \(a_{m,n}=\sigma_X/\sqrt{mV}\)、\(b_{m,n}=\sigma_Y/\sqrt{nV}\)，且 \(a_{m,n}^2+b_{m,n}^2=1\)。沿任一子序列再取系数收敛的子序列，极限仍为标准正态，故整列收敛。记样本标准误的平方为 \(\widehat V\)，则
+\[
+\left|\frac{\widehat V}{V}-1\right|
+\le\max\left\{\left|S_X^2/\sigma_X^2-1\right|,
+                    \left|S_Y^2/\sigma_Y^2-1\right|\right\}\xrightarrow{P}0.
+\]
+因此 \(P(\widehat V=0)\to0\)，再用斯卢茨基定理即可换用样本标准误。此证明不限制 \(m,n\) 的相对增长速度。}
+
+\ProofSolution{3}{正态样本的抽样分布给出 \(nS_n^2/\sigma^2\sim\chi^2_{n-1}\)，自由度为 \(n-1\)。利用卡方分布的均值与方差，精确式为
+\[
+ES_n^2=\sigma^2-\frac{\sigma^2}{n},\qquad
+D(S_n^2)=\frac{2\sigma^4}{n}-\frac{2\sigma^4}{n^2}.
+\]
+两式分别给出偏差的一阶项 \(-\sigma^2/n\) 与方差的一阶项 \(2\sigma^4/n\)。
+\checknote{原印第 211、449 页将期望偏差误记为 \(o(1/n)\)。方差首项的 \(\sigma^2\) 应为 \(\sigma^4\)，第 449 页的余项实为 \(-2\sigma^4/n^2\)。}}
+
+\ProofSolution{4}{棣莫弗–拉普拉斯定理给出 \((\nu-np)/\sqrt{np(1-p)}\xrightarrow{d}N(0,1)\)。用连续映射定理将两边平方。}
+
+\ProofSolution{5}{因 \(\nu_{n2}-np_2=-(\nu_{n1}-np_1)\) 且 \(p_1+p_2=1\)，原式等于 \((\nu_{n1}-np_1)^2/(np_1p_2)\)。对标准化后的二项计数应用中心极限定理，再平方。
+分布收敛使用二项计数的中心极限定理，也就是棣莫弗–拉普拉斯积分定理，再用平方的连续性。}
+
+\ProofSolution{6}{由于单个变量均值、方差均为 \(\lambda\)，中心极限定理给出 \((\bar X-\lambda)/\sqrt{\lambda/n}\xrightarrow{d}N(0,1)\)。这给出题述正态近似。
+\checknote{原印称样本均值本身的极限分布为正态。由大数定律，未标准化的样本均值依概率趋于 \(\lambda\)，其极限是点质量。}
+等价地，\(\sup_x\big|P(\bar X\le x)-\Phi(\sqrt{n/\lambda}(x-\lambda))\big|\to0\)，这是标准化量依分布收敛到连续分布所蕴含的分布函数一致收敛。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 024-数理统计的基本概念-解析.tex

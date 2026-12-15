@@ -1,0 +1,658 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/87-随机事件概率-选择811至820.tex
+\section{概率论与数理统计：随机事件选择题811—820}
+
+\problem{选择811}{397}
+设 $A,B$ 为随机事件，求 $P(A\cup\overline B)$。选项：(A) $P(A)-P(B)$；(B) $1-[1-P(A)]P(B)$；(C) $1+P(A)-P(B)$；(D) $1+P(AB)-P(B)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案D。}按德摩根律，$(A\cup\bar B)^c=\bar A\cap B$，故
+\[P(A\cup\bar B)=1-P(\bar A B)=1-[P(B)-P(AB)]=\boxed{1+P(AB)-P(B)}.\]
+其余三个表达式均非无条件恒等式。
+\end{solution}
+
+\problem{选择812}{397}
+设 $A,B,C$ 是随机事件，$P(AB)>0$，$P(C\mid AB)=1$。判断：(A) $P(C)\le P(A)+P(B)-1$；(B) $P(C)\le P(A\cup B)$；(C) $P(C)\ge P(A)+P(B)-1$；(D) $P(C)\ge P(A\cup B)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}条件概率为1意味着 $P(ABC)=P(AB)$（允许在零概率集上不包含），因此
+\[P(C)\ge P(ABC)=P(AB)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1.\]
+其余不等式并非必然成立：取 $A=B=C$ 为非平凡事件，$P(C)>P(A)+P(B)-1$，即可否定(A)；对(B)，取 $A=B$ 为非平凡事件、$C=\Omega$。对(D)，在四个等可能样本点上取 $A=\{1,2\}$、$B=\{2,3\}$、$C=\{2\}$，则 $P(C)=1/4<3/4=P(A\cup B)$。两例均满足 $P(AB)>0$ 及 $P(C\mid AB)=1$。
+\end{solution}
+
+\problem{选择813}{397}
+设 $P(A),P(B),P(C),P(AC)\in(0,1)$，判断以下恒真命题：(A) $P(B\mid A)\ge P(B\mid AC)$；(B) $P(B\mid A)<P(B\mid AC)$；(C) $P(B\mid A)+P(B\mid\bar A)\ge P(B)$；(D) 该和小于 $P(B)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}令 $u=P(B\mid A)$、$v=P(B\mid\bar A)$。由 $0<P(A)<1$，两个条件概率都有定义。由全概率公式，
+\[
+P(B)=P(A)u+[1-P(A)]v\le u+v,
+\]
+故(C)成立，(D)不成立。再取四个等可能样本点，令 $A=\{1,2\}$、$C=\{1,3\}$，则 $AC=\{1\}$。取 $B=\{1\}$ 时，$P(B\mid A)=1/2<1=P(B\mid AC)$，排除(A)。取 $B=A$ 时两条件概率均为1，排除(B)。
+\end{solution}
+
+\problem{选择814}{397}
+设 $P(A)=P(AB)$ 且 $P(A),P(B)\in(0,1)$。判断（1）$A$ 与 $\bar B$ 互斥；（2）$A\subset B$；（3）$A,B$ 独立；（4）$\bar A\cup B=\Omega$ 的必然真命题数量。(A)0；(B)1；(C)2；(D)3。
+\end{tcolorbox}
+\begin{solution}
+由 $A=AB\,\dot\cup\,A\bar B$，得到 $P(A\bar B)=0$。
+这并不保证 $A\bar B$ 为空集。具体取 $[0,1]$ 上的均匀概率，
+令 $B=[0,1/2]$、$A=B\cup\{1\}$。则 $P(A)=P(B)=P(AB)=1/2$，
+但 $A\cap\bar B=\{1\}$，所以（1）、（2）不成立，
+且 $\bar A\cup B$ 不含 $1$，所以（4）也不成立。
+若 $A,B$ 独立，则 $P(A)=P(A)P(B)$；由 $P(A)>0$ 得 $P(B)=1$，
+与题设矛盾。所以（3）也不成立，必然正确的结论为 $\boxed{0\text{ 项}}$，选 A。
+\end{solution}
+
+\problem{选择815}{398}
+设 $A,B,C$ 两两独立，且 $P(A),P(B),P(C)\in(0,1)$。若使得 $A,B,C$ 不相互独立，下列需成立的是哪项？
+(A) $A$ 与 $BC$ 独立；
+(B) $C$ 与 $A\cup B$ 独立；
+(C) $B$ 与 $A\setminus C$ 独立；
+(D) $AB$ 与 $AC$ 独立。
+\end{tcolorbox}
+\begin{solution}
+记 $a=P(A),b=P(B),c=P(C),t=P(ABC)$。由于两两独立，
+三事件相互独立当且仅当 $t=abc$。
+(A) 恰要求 $t=aP(BC)=abc$。
+(B) 要求 $ac+bc-t=c(a+b-ab)$，也等价于 $t=abc$。
+(C) 要求 $ab-t=b(a-ac)$，仍等价于 $t=abc$。
+(D) 要求 $t=P(AB)P(AC)=a^2bc$；因 $0<a,b,c<1$，有 $a^2bc\ne abc$。
+因此按书后的充分条件理解，\textbf{选 D}。
+
+若将原印“需成立”理解为必要条件，则没有正确选项。
+例如取独立公平比特 $U,V$，令 $A=\{U=1\}$、$B=\{V=1\}$、$C=\{U\ne V\}$。
+每个事件的概率为 $1/2$，每对交集的概率为 $1/4$，但 $t=0$，
+既不等于 $abc=1/8$，也不等于 $a^2bc=1/16$。
+这同时说明三事件不相互独立时，(D) 也未必成立。
+\end{solution}
+
+\problem{选择816}{398}
+设 $A,B$ 独立且 $P(A),P(B)\in(0,1)$，$C$ 为任意事件。判断：(A)$AC,BC$ 独立；(B)$A\cup C,B\cup C$ 独立；(C)若 $C$ 分别独立于 $A\cup B$ 及 $AB$，则 $C$ 独立于 $A\bar B\cup\bar A B$；(D)若 $C$ 分别独立于 $A$、$B$，则 $C$ 独立于 $AB$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}记 $D=A\cup B$、$E=AB$、$S=D\setminus E=A\bar B\cup\bar A B$。因为 $E\subset D$，
+\[P(CS)=P(CD)-P(CE)=P(C)[P(D)-P(E)]=P(C)P(S).\]
+故(C)正确。对(A)(B)取 $C=A$、$P(A)=P(B)=1/2$。此时 $AC=A$、$BC=AB\subseteq A$，交概率为 $1/4$，乘积为 $1/8$，排除(A)。$A\cup C=A\subseteq B\cup C=A\cup B$，交概率为 $1/2$，乘积为 $3/8$，排除(B)。(D)只给两两独立，不能保证三重独立：取独立公平比特 $U,V$，令 $A=\{U=1\},B=\{V=1\},C=\{U\oplus V=0\}$，$C$ 分别独立于 $A,B$，但 $P(C\mid AB)=1$。
+\end{solution}
+
+\problem{选择817}{398}
+四次独立同分布试验中 $A$ 至少发生一次的概率为 $65/81$。三次独立试验中 $A$ 恰发生一次的概率：(A)$2/3$；(B)$4/9$；(C)$1/3$；(D)$1/9$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案B。}设每次成功率 $p$，则 $1-(1-p)^4=65/81$。由 $0\le p\le1$，解得 $1-p=2/3$，故 $p=1/3$。三次恰一次是二项分布：
+\[\boxed{\binom31\frac13\left(\frac23\right)^2=\frac49}.\]
+检验取值在 $[0,1]$ 且满足原四次条件。
+\end{solution}
+
+\problem{选择818}{399}
+甲掷两次硬币，乙掷一次。$A$ 表示甲正面次数多于乙，$B$ 表示甲反面次数多于乙。选：(A)$P(A)=P(B)=1/2$；(B)$P(A)>1/2,P(B)<1/2$；(C)反之；(D)$P(A)+P(B)<1$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{按常规公平且各次独立的硬币模型，答案A。}令 $X$ 为甲的正面数，$Y$ 为乙的正面数；则 $X\sim\mathrm{Bin}(2,1/2)$、$Y\sim\mathrm{Bernoulli}(1/2)$ 且独立。因此
+\[P(A)=P(Y=0)P(X\ge1)+P(Y=1)P(X=2)=\frac12\cdot\frac34+\frac12\cdot\frac14=\frac12.\]
+由正反面对称，$P(B)=1/2$。\textbf{原题条件备注：}印刷题面没有明确“公平硬币”“各次独立”，答案须依赖这两个通常默认的条件；若是偏硬币，选项结论不再保证。
+\end{solution}
+
+\problem{选择819}{399}
+在正方形 $D=\{(x,y):|x|\le1,|y|\le1\}$ 上均匀取点，$A_1=\{x\ge0\}$、$A_2=\{y\ge0\}$、$A_3=\{xy\ge0\}$、$A_4=\{|x|+|y|\le1\}$。哪组三事件两两独立而不相互独立：(A)$A_1,A_2,A_3$；(B)$A_1,A_2,A_4$；(C)$A_1,A_3,A_4$；(D)$A_2,A_3,A_4$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案A。}以面积比计，四事件各有概率 $1/2$，各对交集都有概率 $1/4$（对称性或分象限直接积分），故列出的每组三事件都两两独立。但
+\[P(A_1A_2A_3)=P(x\ge0,y\ge0)=\frac14\ne\frac18=\prod_{i=1}^3P(A_i).\]
+对于含 $A_4$ 的三组，各自三重交集都是菱形四分之一，概率为 $1/8$，故反而相互独立。边界直线面积为零，不改变结论。
+\end{solution}
+
+\problem{选择820}{399}
+若 $P(A)=0.6$，$P(B)=0.8$，求 $P(A\mid B)$ 的最大值、最小值：(A)$1,0$；(B)$1,1/2$；(C)$3/4,0$；(D)$3/4,1/2$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案D。}Fr\'{e}chet界给出
+\[\max\{0,P(A)+P(B)-1\}=0.4\le P(AB)\le0.6=\min\{P(A),P(B)\}.\]
+除以 $P(B)=0.8$，得 $\boxed{1/2\le P(A\mid B)\le3/4}$。下界可取 $P(A\cup B)=1$ 达到，上界可取 $A\subseteq B$ 达到；两个界都是可实现的。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/87-随机事件概率-选择811至820.tex
+
+% >>> SOURCE chapters/概率论/88-随机事件概率-填空821至828及解答829至830.tex
+\section{概率论与数理统计：填空821—828及解答829—830}
+
+\problem{填空821}{400}
+设 $A,B,C$ 为随机事件，写出“$A$ 发生，但 $B,C$ 不同时发生”所对应事件。
+\end{tcolorbox}
+\begin{solution}
+“$B,C$ 不同时发生”是 $\overline{BC}=\bar B\cup\bar C$，不是“$B,C$ 均不发生”。故
+\[\boxed{A\overline{BC}=A(\bar B\cup\bar C)=A\setminus(BC)}.\]
+由集合德摩根律，三个式子完全相等。
+\end{solution}
+
+\problem{填空822}{400}
+设 $P(A)=0.7,P(B)=0.5,P(A\bar B)=0.3$。求 $P(\bar A\cup\bar B\mid A\cup B)$。
+\end{tcolorbox}
+\begin{solution}
+先算 $P(AB)=P(A)-P(A\bar B)=0.4$，再得 $P(A\cup B)=0.7+0.5-0.4=0.8$。条件事件内 $\bar A\cup\bar B=(AB)^c$，所以
+\[P(\bar A\cup\bar B\mid A\cup B)=\frac{P(A\cup B)-P(AB)}{P(A\cup B)}=\boxed{\frac12}.\]
+\end{solution}
+
+\problem{填空823}{400}
+设 $A,B$ 独立，$P(A\bar B)=0.3$、$P(A\cup B)=0.7$。求 $P(\bar A B)$。
+\end{tcolorbox}
+\begin{solution}
+独立性给出 $P(\bar A\bar B)=1-P(A\cup B)=0.3$。记 $a=P(A),b=P(B)$，有 $a(1-b)=0.3$、$(1-a)(1-b)=0.3$，相加得 $1-b=0.6$，故 $a=0.5,b=0.4$。所以
+\[\boxed{P(\bar AB)=(1-a)b=0.2}.\]
+\end{solution}
+
+\problem{填空824}{400}
+设 $A,B,C$ 两两独立、各概率 $1/2$，且 $A,B$ 同时发生时 $C$ 不发生。求三者均不发生的概率。
+\end{tcolorbox}
+\begin{solution}
+题意给出 $P(ABC)=0$，两两独立给出三个两两交的概率各为 $1/4$。用容斥公式，
+\[P(A\cup B\cup C)=\frac32-\frac34+0=\frac34,\qquad
+\boxed{P(\bar A\bar B\bar C)=\frac14}.\]
+这里不能把“两两独立”误当“三者相互独立”，后者会与 $P(ABC)=0$ 矛盾。
+\end{solution}
+
+\problem{填空825}{401}
+编号1至10的十张卡片，有放回随机抽取4次。求四张卡片号码各不相同的概率。
+\end{tcolorbox}
+\begin{solution}
+总有序结果数为 $10^4$；不重复的有序选择数为 $10\cdot9\cdot8\cdot7$，故
+\[\boxed{P=\frac{10\cdot9\cdot8\cdot7}{10^4}=\frac{63}{125}}.\]
+假设每次十种号码等可能且各次独立，正是题述“有放回随机抽取”的通常模型。
+\end{solution}
+
+\problem{填空826}{401}
+200件产品中含10件次品，不放回任取50件。求至少有2件次品的概率。
+\end{tcolorbox}
+\begin{solution}
+用超几何分布 $X$ 表示样本次品数，则
+\[P(X=k)=\frac{\binom{10}{k}\binom{190}{50-k}}{\binom{200}{50}},\quad 0\le k\le10.\]
+由补事件，
+\[\boxed{P(X\ge2)=1-\frac{\binom{190}{50}+10\binom{190}{49}}{\binom{200}{50}}}.\]
+没有用二项分布近似，因为抽取不放回。
+\end{solution}
+
+\problem{填空827}{401}
+桌上语文书3本、英语书4本、数学书3本。不放回依次取3本，求按语文、英语、数学顺序出现的概率。
+\end{tcolorbox}
+\begin{solution}
+第一、第二、第三次对应的条件概率分别为 $3/10$、$4/9$、$3/8$。链式法则得到
+\[\boxed{P=\frac3{10}\cdot\frac49\cdot\frac38=\frac1{20}}.\]
+\end{solution}
+
+\problem{填空828}{401}
+10球中白球数只可能是3或4，先验概率比为 $2:1$；现等可能抽一球，求白球概率。
+\end{tcolorbox}
+\begin{solution}
+记 $N$ 为白球个数，则 $P(N=3)=2/3$、$P(N=4)=1/3$。依全概率公式，
+\[\boxed{P(\text{白})=\frac23\cdot\frac3{10}+\frac13\cdot\frac4{10}=\frac13}.\]
+先验比不是球数比，不能直接把 $3:4$ 当成概率权重。
+\end{solution}
+
+\problem{解答829}{401}
+证明：随机事件 $A,B$ 中恰有一个发生的概率为 $P(A)+P(B)-2P(AB)$。
+\end{tcolorbox}
+\begin{solution}
+恰有一个发生为互不相交的事件 $A\bar B$ 与 $\bar A B$ 的并。
+\[\begin{aligned}P(A\bar B\cup\bar AB)&=P(A\bar B)+P(\bar AB)\\
+&=[P(A)-P(AB)]+[P(B)-P(AB)]\\
+&=\boxed{P(A)+P(B)-2P(AB)}.\end{aligned}\]
+整个推导无需 $A,B$ 独立。
+\end{solution}
+
+\problem{解答830（I）}{402}
+若 $A_1A_2\subseteq A$，证明 $P(A)\ge P(A_1)+P(A_2)-1$。
+\end{tcolorbox}
+\begin{solution}
+由于 $P(A)\ge P(A_1A_2)$，而
+\[P(A_1A_2)=P(A_1)+P(A_2)-P(A_1\cup A_2)\ge P(A_1)+P(A_2)-1,\]
+传递即得结论。注意下界为负时仍自动成立。
+\end{solution}
+
+\problem{解答830（II）}{402}
+若 $A_1A_2A_3\subseteq A$，证明 $P(A)\ge P(A_1)+P(A_2)+P(A_3)-2$。
+\end{tcolorbox}
+\begin{solution}
+用补事件及并集上界，
+\[\begin{aligned}
+P(A)&\ge P(A_1A_2A_3)=1-P(\bar A_1\cup\bar A_2\cup\bar A_3)\\
+&\ge 1-\sum_{i=1}^3P(\bar A_i)=\boxed{\sum_{i=1}^3P(A_i)-2}.
+\end{aligned}\]
+这就是三事件Bonferroni下界，不要求三事件独立。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/88-随机事件概率-填空821至828及解答829至830.tex
+
+% >>> SOURCE chapters/概率论/89-随机事件概率-解答831至840.tex
+\section{概率论与数理统计：随机事件证明831—840}
+
+\problem{解答831}{402}
+证明任意两事件均有 $P(A)P(B)\ge P(AB)P(A\cup B)$。
+\end{tcolorbox}
+\begin{solution}
+记 $c=P(AB)$、$u=P(A\bar B)$、$v=P(\bar AB)$，均非负。此时 $P(A)=u+c$，$P(B)=v+c$，$P(A\cup B)=u+v+c$。所以
+\[P(A)P(B)-P(AB)P(A\cup B)=(u+c)(v+c)-c(u+v+c)=uv\ge0.\]
+等号当且仅当 $P(A\bar B)=0$ 或 $P(\bar AB)=0$，即两事件几乎处处包含。
+\end{solution}
+
+\problem{解答832}{402}
+设 $0<P(A),P(B)<1$ 且 $P(B)>P(B\mid A)$。证明 $P(B)<P(B\mid\bar A)$。
+\end{tcolorbox}
+\begin{solution}
+由全概率公式及 $0<P(A)<1$，
+\[P(B)=P(A)P(B\mid A)+[1-P(A)]P(B\mid\bar A).\]
+这是两个条件概率的严格凸组合。若第一个严格小于平均值，则第二个必须严格大于平均值。直接解出
+\[P(B\mid\bar A)-P(B)=\frac{P(A)}{1-P(A)}[P(B)-P(B\mid A)]>0.\]
+\end{solution}
+
+\problem{解答833}{402}
+设 $0<P(A),P(B),P(C)<1$，$B,C$ 互斥，且 $P(A\mid B)>P(A)$、$P(A\mid C)>P(A)$。证明 $P(A\mid B\cup C)>P(A)$。
+\end{tcolorbox}
+\begin{solution}
+因为 $B\cap C=\varnothing$，且 $P(B\cup C)=P(B)+P(C)>0$，
+\[\begin{aligned}P(A\mid B\cup C)&=\frac{P(AB)+P(AC)}{P(B)+P(C)}\\
+&=\frac{P(B)P(A\mid B)+P(C)P(A\mid C)}{P(B)+P(C)}>P(A).\end{aligned}\]
+严格不等式由两个正权重及两条严格前提保证。
+\end{solution}
+
+\problem{解答834}{403}
+已知 $A$ 分别与 $B,C$ 独立。证明 $A$ 与 $BC$ 独立，当且仅当 $A$ 与 $B\cup C$ 独立。
+\end{tcolorbox}
+\begin{solution}
+容斥恒等式
+\[P(A(B\cup C))=P(AB)+P(AC)-P(ABC)\]
+结合 $P(AB)=P(A)P(B)$、$P(AC)=P(A)P(C)$，得到
+\[P(A(B\cup C))-P(A)P(B\cup C)=P(A)P(BC)-P(ABC).\]
+左右两边分别为“$A$ 与 $B\cup C$ 独立”的差与“$A$ 与 $BC$ 独立”的负差，故二者同为零等价。
+\end{solution}
+
+\problem{解答835}{403}
+设 $A$ 分别与 $B,BC,B\cup C$ 独立。证明 $A$ 与 $C$ 独立。
+\end{tcolorbox}
+\begin{solution}
+直接按容斥恒等式
+\[P(AC)=P(A(B\cup C))-P(AB)+P(ABC).\]
+逐项代入独立条件，
+\[P(AC)=P(A)[P(B\cup C)-P(B)+P(BC)]=P(A)P(C).\]
+最后等式由容斥公式。无需假设 $B,C$ 独立。
+\end{solution}
+
+\problem{解答836}{403}
+事件 $A,B,C$ 两两独立且概率均为 $p>0$，同时 $C\subseteq(A\cup B)\setminus(AB)$。求 $p$。
+\end{tcolorbox}
+\begin{solution}
+$C$ 落在 $A,B$ 的对称差中，故 $ABC=\varnothing$ 且 $C=(CA\bar B)\dot\cup(C\bar AB)$。因两两独立，
+\[p=P(C)=P(AC)+P(BC)=p^2+p^2=2p^2.\]
+由 $p>0$ 得 $\boxed{p=1/2}$。这一值可实现：令 $A,B$ 为独立公平事件，$C=A\triangle B$，则三个事件两两独立且满足包含关系。
+\end{solution}
+
+\problem{解答837}{403}
+设 $A,B$ 独立、$P(A),P(B)\in(0,1)$，证明对任意 $C$ 有
+$P(C\mid B)=P(A)P(C\mid AB)+P(\bar A)P(C\mid\bar AB)$。
+\end{tcolorbox}
+\begin{solution}
+事件 $AB$、$\bar A B$ 不相交，合起来是 $B$。因 $A,B$ 独立，$P(AB)=P(A)P(B)>0$，且 $P(\bar AB)=P(\bar A)P(B)>0$，条件概率有定义。故
+\[\begin{aligned}P(C\mid B)&=\frac{P(ABC)+P(\bar ABC)}{P(B)}\\
+&=\frac{P(AB)}{P(B)}P(C\mid AB)+\frac{P(\bar AB)}{P(B)}P(C\mid\bar AB)\\
+&=P(A)P(C\mid AB)+P(\bar A)P(C\mid\bar AB).\end{aligned}\]
+\end{solution}
+
+\problem{解答838（I）}{404}
+在16个等可能样本点 $\Omega=\{1,\dots,16\}$ 上，设
+\[
+\begin{aligned}
+ A&=\{1,2,3,4,5,6,7,8\},\\
+ B&=\{1,2,3,4,13,14,15,16\},\\
+ C&=\{1,6,7,8,9,14,15,16\}.
+\end{aligned}
+\]
+分别检查 $A,B,C$ 与 $AB,AC,BC$ 是否两两独立，并说明理由。
+\end{tcolorbox}
+\begin{solution}
+三事件各含8点，$P(A)=P(B)=P(C)=1/2$。计算交集
+\[AB=\{1,2,3,4\},\quad AC=\{1,6,7,8\},\quad BC=\{1,14,15,16\},\quad ABC=\{1\}.\]
+故各对交集概率 $4/16=1/4$，$A,B,C$ 两两独立。令 $D=AB,E=AC,F=BC$，则 $P(D)=P(E)=P(F)=1/4$，而 $DE=DF=EF=ABC$ 的概率为 $1/16=(1/4)^2$，故 $D,E,F$ 也两两独立。\textbf{额外核查：}两组三事件皆不相互独立，因为 $P(ABC)=1/16\ne1/8$ 且 $P(DEF)=1/16\ne1/64$。
+\end{solution}
+
+\problem{解答838（II）}{404}
+若 $0<P(AB),P(AC),P(BC)<1$，证明事件 $AB,AC,BC$ 不可能相互独立。
+\end{tcolorbox}
+\begin{solution}
+反设三者相互独立，记 $u=P(AB),v=P(AC),w=P(BC)$，均在 $(0,1)$。由于它们的任意两重交集与三重交集都等于 $ABC$，独立性给出
+\[uv=uw=vw=P(ABC),\qquad uvw=P(ABC).\]
+由 $uvw=uv>0$ 得 $w=1$，直接与 $w<1$ 矛盾。故不相互独立；无需先验 $A,B,C$ 两两独立。
+\end{solution}
+
+\problem{解答839（I）}{404}
+编号1—10的十张卡片，不放回任选三张。求最大号码恰为5的概率。
+\end{tcolorbox}
+\begin{solution}
+总的三元子集有 $\binom{10}{3}$ 个。最大恰为5意味着必须含5，另外两张在1—4中选，数目 $\binom42$。故
+\[\boxed{P=\frac{\binom42}{\binom{10}{3}}=\frac1{20}}.\]
+\end{solution}
+
+\problem{解答839（II）}{404}
+编号1—10的卡片有放回抽3次。求最大号码恰为5的概率。
+\end{tcolorbox}
+\begin{solution}
+全部三个号码都不超过5的有 $5^3$ 个有序样本，其中全都不超过4的有 $4^3$ 个。相减恰是最大数等于5的样本：
+\[\boxed{P=\frac{5^3-4^3}{10^3}=\frac{61}{1000}}.\]
+\end{solution}
+
+\problem{解答840}{405}
+旅馆有5个空房间，每房10张床；6名旅客各以相同概率入住任意一间。求第1、2号房间都至少有一名旅客的概率。
+\end{tcolorbox}
+\begin{solution}
+因最多仅6人，每间10张床不施加容量限制。假设6位旅客独立且均匀地选5个房间，设 $E_i$ 表示第 $i$ 号房间无人，则 $P(E_1)=P(E_2)=(4/5)^6$，$P(E_1E_2)=(3/5)^6$。容斥公式给出
+\[\boxed{P(E_1^cE_2^c)=1-2\left(\frac45\right)^6+\left(\frac35\right)^6}.\]
+若“等可能住在任一房间里”只指各人边缘均匀而未保证相互独立，则联合分配的概率并不唯一；此式依赖独立选择模型。
+
+仅给出每位旅客的边缘均匀分布时，所求概率可以取 $[0,1]$ 中任意值。
+例如让六人同住一间均匀抽取的房间，此概率为 $0$。
+再如均匀选一个起始房号，让六人依次按房号循环入住，则每个人
+的房号仍均匀，而五间房必定都有人，故所求概率为 $1$。
+按任意比例混合这两种机制即可得到中间的概率。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/89-随机事件概率-解答831至840.tex
+
+% >>> SOURCE chapters/概率论/90-随机事件概率-解答841至855.tex
+\section{概率论与数理统计：随机试验计算841—855}
+
+\problem{解答841（I）}{405}
+袋中初有白球、黑球各1只。每次随机取球；取白即停止；取黑则放回且再添一只黑球。求前 $n$ 次均未取白球的概率。
+\end{tcolorbox}
+\begin{solution}
+前 $k-1$ 次均取黑之后，袋中有1白、$k$ 黑，故第 $k$ 次仍取黑的条件概率为 $k/(k+1)$。于是对正整数 $n$，
+\[\boxed{P(T>n)=\prod_{k=1}^n\frac{k}{k+1}=\frac1{n+1}}.\]
+其极限为0，说明试验几乎必然最终停止。
+\end{solution}
+
+\problem{解答841（II）}{405}
+同上，求恰在第 $n$ 次取球后终止的概率。
+\end{tcolorbox}
+\begin{solution}
+第 $n$ 次首次白球等于“前 $n-1$ 次全黑、随后取白”。此时前一事件概率为 $1/n$，第 $n$ 次取白条件概率为 $1/(n+1)$，故
+\[\boxed{P(T=n)=\frac1{n(n+1)}}.\]
+检验 $\sum_{n=1}^{\infty}1/[n(n+1)]=1$。
+
+由上一问的尾概率，
+\[
+ET=\sum_{n=0}^{\infty}P(T>n)=\sum_{n=0}^{\infty}\frac1{n+1}=\infty.
+\]
+因此取球几乎必然停止，但平均停止时间无穷。
+\end{solution}
+
+\problem{解答842（I）}{405}
+盒内8只正品、2只次品晶体管，随机不放回依次检验。求两只次品都在前三次中出现的概率。
+\end{tcolorbox}
+\begin{solution}
+次品在10个位置中的无序位置对等可能，共 $\binom{10}{2}$ 种。两位置都在1、2、3中则有 $\binom32$ 种，故
+\[\boxed{P=\frac{\binom32}{\binom{10}{2}}=\frac1{15}}.\]
+\end{solution}
+
+\problem{解答842（II）}{405}
+同上，求第十次检验的晶体管为次品的概率。
+\end{tcolorbox}
+\begin{solution}
+随机排列的对称性保证10个检验位置上次品概率相同。2个次品所占位置比例为 $2/10$，所以
+\[\boxed{P(\text{第10次为次品})=\frac15}.\]
+与前九次的检验结果无条件概率相同；这里并非说它和前九次的结果独立。
+\end{solution}
+
+\problem{解答843}{406}
+甲、乙厂材料合格率依次为0.9、0.8；I、II施工队优等工程率依次为0.7、0.6。只有材料合格才能成为优等工程；两厂及两队均须采用。比较两种配对，使两工程至少一项优等的概率尽量大。
+\end{tcolorbox}
+\begin{solution}
+按书后模型，$0.7,0.6$ 分别是材料合格时 I、II 队建成优等工程的条件概率。
+因为材料不合格时不能建成优等工程，材料合格率乘该条件概率即为单项优等率。
+若两项工程的优等事件相互独立，则两种配对的结果为
+\[
+\begin{aligned}
+ P(\text{甲配 I、乙配 II 至少一项优等})
+ &=1-(1-0.63)(1-0.48)=0.8076,\\
+ P(\text{甲配 II、乙配 I 至少一项优等})
+ &=1-(1-0.54)(1-0.56)=0.7976.
+\end{aligned}
+\]
+所以在这一模型下应选 $\boxed{\text{甲配 I、乙配 II}}$。
+
+即使保留上述条件优等率，只给边缘概率时，两项优等事件的并集概率范围也分别是
+$[0.63,1]$ 和 $[0.56,1]$。这是因为边缘概率为 $p,q$ 时，
+交集可在 $[\max(0,p+q-1),\min(p,q)]$ 内取值，四个互斥结果的概率
+为 $t,p-t,q-t,1-p-q+t$。例如第一种配对取两个优等事件嵌套，
+并集概率为 $0.63$，第二种配对取并集为全集，则概率为 $1$。
+这些优等事件还能扩充成具有指定概率的对应材料合格事件，所以单靠题给边缘率，
+两种配对的优劣没有确定顺序。
+\end{solution}
+
+\problem{解答844}{406}
+甲与乙进行独立对局，甲每局获胜概率为0.6。比较三局两胜制与五局三胜制，哪种赛制对甲更有利。
+\end{tcolorbox}
+\begin{solution}
+令 $p=0.6$、$q=0.4$。三局两胜最终获胜等价于前三局胜数至少2，故
+\[P_3=\binom32p^2q+p^3=3p^2-2p^3=\boxed{0.648}.\]
+五局三胜最终获胜等价于前五局胜数至少3，故
+\[P_5=\binom53p^3q^2+\binom54p^4q+p^5=\boxed{0.68256}.\]
+$P_5-P_3=0.03456>0$，五局三胜更有利。\emph{注：}将已决胜后的虚拟局也按同一成功率补全，并不改变“先胜足数”的赛果。
+
+一般地，五局三胜相对于三局两胜多赢的情形是前三局恰胜一局且
+后两局全胜，多输的情形是前三局恰胜两局且后两局全输。因此
+\[
+P_5-P_3=3pq^2p^2-3p^2q\,q^2=3p^2q^2(2p-1).
+\]
+这也直接给出了两种赛制随单局胜率变化的比较。
+\end{solution}
+
+\problem{解答845（I）}{406}
+危险时并联的 $n\ge2$ 个开关各自以概率0.96闭合，互相独立。只要至少一个闭合就发出警报。求系统可靠度。
+\end{tcolorbox}
+\begin{solution}
+设各开关失效概率 $q=1-0.96=0.04$。系统只有在所有开关都失效时才不报警，由独立性得
+\[\boxed{R_n=1-q^n=1-0.04^n},\qquad n\ge2.\]
+当 $n$ 增加时，可靠度单调严格增加。
+\end{solution}
+
+\problem{解答845（II）}{406}
+同上，若可靠度要求至少0.999，求最小并联开关数。
+\end{tcolorbox}
+\begin{solution}
+要求 $0.04^n\le0.001$。直接检查 $n=2$ 时 $0.04^2=0.0016>0.001$，而 $n=3$ 时 $0.04^3=0.000064<0.001$；又该幂单调递减，故
+\[\boxed{n_{\min}=3}.\]
+\end{solution}
+
+\problem{解答846（I）}{407}
+办理事务需6环节：第1必须通；第2、3至少一项通；第4、5、6至少两项通。记 $A_i$ 为第 $i$ 项成功，写出总完成事件 $B$。
+\end{tcolorbox}
+\begin{solution}
+第2、3环节条件为 $A_2\cup A_3$，后三项至少两项为 $A_4A_5\cup A_4A_6\cup A_5A_6$，且第1必须通，所以
+\[\boxed{B=A_1(A_2\cup A_3)(A_4A_5\cup A_4A_6\cup A_5A_6)}.\]
+事件乘积表示交，不要求后三个双交集合互斥。
+\end{solution}
+
+\problem{解答846（II）}{407}
+同上，各环节独立且成功概率均为 $2/3$。求 $P(B)$。
+\end{tcolorbox}
+\begin{solution}
+第1环节成功率 $2/3$；2、3至少一成功率 $1-(1/3)^2=8/9$；后三项至少两项成功率由二项式计算
+\[\binom32\left(\frac23\right)^2\frac13+\left(\frac23\right)^3=\frac{20}{27}.\]
+三组涉及互不重叠的独立环节，所以
+\[\boxed{P(B)=\frac23\cdot\frac89\cdot\frac{20}{27}=\frac{320}{729}}.\]
+\end{solution}
+
+\problem{解答847}{407}
+甲乙轮流射击，甲先射，各次互不影响；甲每次中靶率0.3、乙0.4，求甲首先击中目标的概率。
+\end{tcolorbox}
+\begin{solution}
+甲在第一轮即命中的概率为 $0.3$；双方首轮均不中（概率 $0.7\cdot0.6=0.42$）后，整个过程在甲再次先射时恢复原状。因此令所求概率为 $u$，得
+\[u=0.3+0.42u,\qquad\boxed{u=\frac{0.3}{0.58}=\frac{15}{29}}.\]
+亦可直接把无限级数 $0.3\sum_{j\ge0}(0.42)^j$ 求和；两种方法相互核验。
+\end{solution}
+
+\problem{解答848}{407}
+第一箱8白2黑，第二箱4白16黑；分别从两箱各取一球，再从这两个球中随机选一球。求最后取到白球的概率。
+\end{tcolorbox}
+\begin{solution}
+最后随机选择的球来自第1箱和第2箱的概率各为 $1/2$。由全概率公式
+\[\boxed{P(\text{白})=\frac12\cdot\frac8{10}+\frac12\cdot\frac4{20}=\frac12}.\]
+两箱所抽球颜色无须独立才能成立，因为只用最后来源的边缘条件概率。
+\end{solution}
+
+\problem{解答849}{408}
+四箱产品次品率分别0.1、0.2、0.3、0.4；均匀随机选一箱取一件，已知是合格品并放回，求仍从该箱取一件为次品的条件概率。
+\end{tcolorbox}
+\begin{solution}
+设 $I=i$ 表示首次所选箱号为 $i$，先验概率为 $\pi_i$，
+各箱次品率 $d_i$ 依次为 $0.1,0.2,0.3,0.4$。
+记 $G$ 为首次取到合格品，$D$ 为第二次取到次品。
+在给定箱号后，按放回独立抽取模型有
+$P(GD\mid I=i)=(1-d_i)d_i$，故
+\[
+ P(D\mid G)=\frac{\sum_i\pi_i(1-d_i)d_i}{\sum_i\pi_i(1-d_i)}.
+\]
+按书后各箱等概率的约定取 $\pi_i=1/4$，分子、分母同时约去 $1/4$，
+得 $\boxed{P(D\mid G)=0.70/3=7/30}$。
+原题仅写“从其中一箱中任取一件”。若初选箱号并非等概率，
+则应使用上式中的实际先验权重。
+\end{solution}
+
+\problem{解答850}{408}
+袋中有 $m$ 枚正常硬币、$n$ 枚两面均为国徽的次品硬币。随机取一枚掷 $r$ 次，均国徽面朝上，求选中正常硬币的后验概率。
+\end{tcolorbox}
+\begin{solution}
+假定正常硬币公平且每次投掷独立；给定正常硬币时全部国徽的概率为 $2^{-r}$，给定次品时为1。由Bayes公式，
+\[P(\text{正常}\mid r\text{次国徽})=\frac{\frac{m}{m+n}2^{-r}}{\frac{m}{m+n}2^{-r}+\frac{n}{m+n}}
+=\boxed{\frac{m}{m+2^r n}}.\]
+$0\le m,n$、$m+n>0$ 且条件事件概率非零。\textbf{原印未明确正常硬币公平，结论依赖常规模型。}
+\end{solution}
+
+\problem{解答851（I）}{408}
+连续考试三门：第一门及格率 $4/5$，后面每门在前一门及格/不及格时及格率分别 $4/5,2/5$。求三门都及格的概率。
+\end{tcolorbox}
+\begin{solution}
+记 $S_i$ 为第 $i$ 门及格。按书后采用的一阶转移模型，在已知前两门成绩时，第三门的及格概率只由第二门决定。因此
+\[
+P(S_1S_2S_3)=P(S_1)P(S_2\mid S_1)P(S_3\mid S_1S_2)
+=\frac45\cdot\frac45\cdot\frac45=\boxed{\frac{64}{125}}.
+\]
+若只给相邻条件概率，$P(S_2S_3)=(18/25)(4/5)=72/125$，而
+$P(\bar S_1S_2)=10/125$、$P(S_1S_2)=80/125$。因而
+\[
+\frac{62}{125}\le P(S_1S_2S_3)\le\frac{72}{125}.
+\]
+上下界可分别把 $S_2S_3$ 在 $\bar S_1S_2$ 内的质量取为 $10/125$ 和0来达到。
+\end{solution}
+
+\problem{解答851（II）}{408}
+同上，求恰有两门及格的概率。
+\end{tcolorbox}
+\begin{solution}
+沿用第（I）问的一阶转移模型。记 $S$ 为及格、$F$ 为不及格，恰有两门及格的三条路径互斥，且
+\[
+\begin{aligned}
+P(SSF)&=\frac45\cdot\frac45\cdot\frac15=\frac{16}{125},\\
+P(SFS)&=\frac45\cdot\frac15\cdot\frac25=\frac8{125},\\
+P(FSS)&=\frac15\cdot\frac25\cdot\frac45=\frac8{125}.
+\end{aligned}
+\]
+相加得 $\boxed{32/125}$。
+
+若只给相邻条件概率，令 $x=P(SSS)$、$y=P(SFS)$。第一、第二门的路径 $SS,SF,FS,FF$ 的概率依次为
+\[
+ \frac{80}{125},\quad\frac{20}{125},\quad\frac{10}{125},\quad\frac{15}{125}.
+\]
+又有 $P(S_2S_3)=72/125$、$P(\bar S_2S_3)=14/125$。
+所以 $62/125\le x\le72/125$，$0\le y\le14/125$。两个区间内可独立分配质量，因为对应第二门及格和不及格两个互斥事件。所求概率为
+\[
+(80/125-x)+y+(72/125-x)=152/125-2x+y,
+\]
+精确范围为 $[8/125,42/125]$。
+\end{solution}
+
+\problem{解答851（III）}{408}
+同上，求第三门及格的概率。
+\end{tcolorbox}
+\begin{solution}
+先用全概率算第二门及格率
+\[P(S_2)=\frac45\frac45+\frac15\frac25=\frac{18}{25}.\]
+再用给定转移概率算第三门：
+\[P(S_3)=\frac{18}{25}\cdot\frac45+\frac7{25}\cdot\frac25
+=\boxed{\frac{86}{125}}.\]
+\end{solution}
+
+\problem{解答852}{409}
+甲乙每人各投篮两次，每次命中率依次0.7和0.6，求甲命中数严格多于乙的概率。
+\end{tcolorbox}
+\begin{solution}
+按四次命中相互独立的模型，甲乙命中数分别为
+$X\sim B(2,0.7)$、$Y\sim B(2,0.6)$，且 $X,Y$ 独立。
+满足 $X>Y$ 的互斥情形为 $(1,0),(2,0),(2,1)$，因此
+\[
+ P(X>Y)=2(0.7)(0.3)(0.4)^2+(0.7)^2(0.4)^2
+       +(0.7)^2\,2(0.6)(0.4)
+       =\boxed{0.3808}.
+\]
+题面只给两人的单次命中率时，结果依赖联合分布。
+例如令甲的两投同中同失、乙的两投也同中同失，两人的结果彼此独立。
+这样每投命中率仍为 $0.7,0.6$，但只有“甲两中、乙两失”能使 $X>Y$，
+其概率为 $0.7\cdot0.4=0.28$。
+\end{solution}
+
+\problem{解答853（I）}{409}
+在 $n$ 次独立Bernoulli试验中，每次成功率为 $p$，求成功奇数次概率。
+\end{tcolorbox}
+\begin{solution}
+利用二项式定理
+\[(p+1-p)^n=1,\qquad [(1-p)-p]^n=\sum_{k=0}^n(-1)^k\binom nk p^k(1-p)^{n-k}.\]
+后一式等于“偶数次概率减奇数次概率”，故
+\[\boxed{P(\text{奇数})=\frac{1-(1-2p)^n}{2}}.\]
+允许 $n=0$ 时仍给奇数次概率0。
+\end{solution}
+
+\problem{解答853（II）}{409}
+同上，求成功偶数次（含0次）的概率。
+\end{tcolorbox}
+\begin{solution}
+由奇数、偶数次数构成分割且概率和为1，并用前问的交替二项式恒等式，得
+\[\boxed{P(\text{偶数})=\frac{1+(1-2p)^n}{2}}.\]
+例如 $n=1$ 时为 $1-p$，与直接计算一致。
+\end{solution}
+
+\problem{解答854}{409}
+十只母鸡在某日各以下蛋概率 $1/2$ 下蛋；每只蛋以概率 $1/2$ 孵出小鸡。求当天至少孵出一只小鸡的概率。
+\end{tcolorbox}
+\begin{solution}
+设 $H_i$ 为第 $i$ 只鸡当天产蛋且该蛋孵出小鸡。
+在按每只鸡最多产一枚蛋的模型下，
+$P(H_i)=P(\text{产蛋})P(\text{孵化}\mid\text{产蛋})=1/4$。
+若不同母鸡的产蛋与孵化链相互独立，则至少孵出一只小鸡的概率为
+\[
+ \boxed{P\left(\bigcup_{i=1}^{10}H_i\right)=1-(3/4)^{10}}.
+\]
+
+若只规定每只鸡的上述两个边缘条件，那么该概率最小可以为 $1/4$，
+最大可以为 $1$。下界来自包含 $H_1$，由全部母鸡同时产蛋或不产蛋，
+且产出的蛋同时孵化或不孵化来达到。上界的一个构造是令 $U$ 在 $[0,1)$ 上均匀，
+前四只鸡分别将一个不同的长 $1/4$ 的四分区间作为 $H_i$，
+再为每只鸡选一个长 $1/4$ 的不相交区间作为“产蛋但未孵化”事件。
+其余六只鸡可复制第一只的设定。每只鸡仍以 $1/2$ 概率产蛋，
+给定产蛋孵化概率仍为 $1/2$，而前四只至少有一只孵化。
+\end{solution}
+
+\problem{解答855}{410}
+在圆周上独立、均匀随机取三个点。求这三点可被某条半圆弧同时包含的概率。
+\end{tcolorbox}
+\begin{solution}
+按三点独立均匀分布在圆周上的模型，重合和两点恰好对径的概率均为零。
+对三个互异且互不对径的点，若它们位于某条半圆弧中，
+从弧的顺时针起点向前移到第一个取样点，所得半圆仍包含三点。
+因此只须考虑三个事件 $E_i$，即从第 $i$ 个点顺时针出发的半圆弧包含另外两点。
+
+除去零概率的边界情形，两个不同的点不能同时充当起点：
+若互相都位于以对方为起点的半圆弧中，两段相反方向的圆周间隔都须小于半圈，
+但它们的和正好是一整圈。故三事件两两互斥。
+给定第 $i$ 个点，另外两点各有 $1/2$ 的概率落入相应半圆，且相互独立，
+所以 $P(E_i)=1/4$，所求为 $\boxed{3/4}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/90-随机事件概率-解答841至855.tex

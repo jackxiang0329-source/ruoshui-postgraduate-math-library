@@ -1,0 +1,279 @@
+% 原书目录：提高篇 / 线性代数 / 第2章
+\section{提高篇·线性代数·第2章：矩阵（续录与历史补录）}
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页147
+\subsection{线性代数第二章：矩阵——填空1--4与选择1（物理147页）}
+
+\problem{线代·第二章·填空(1)}{147}
+设 \(A,B\) 都是三阶矩阵，\(A=\begin{pmatrix}1&2&0\\2&3&0\\1&2&3\end{pmatrix}\)，且 \((A^*)^{-1}B=ABA+2A^2\)，求 \(B\)。
+\end{tcolorbox}
+\begin{solution}
+计算 \(|A|=-3\ne0\)，所以 \(A^*=|A|A^{-1}=-3A^{-1}\)，\((A^*)^{-1}=-A/3\)。原式成为 \(-AB/3=ABA+2A^2\)。左乘 \(A^{-1}\) 后 \(B(-E/3-A)=2A\)，故 \(B=-6A(E+3A)^{-1}\)。因 \(|E+3A|\ne0\)，直接精确消元得到 \(\boxed{B=\begin{pmatrix}3&-3&0\\-3&0&0\\3/10&-3/10&-9/5\end{pmatrix}}\)。代回 \((A^*)^{-1}B-ABA-2A^2=O\)，三阶每个元素均为零。
+
+明确计算 $E+3A=\begin{pmatrix}4&6&0\\6&10&0\\3&6&10\end{pmatrix}$，
+其行列式为 $10(40-36)=40$。由于所求 $B$ 是乘在 $E+3A$ 左侧，解出 $B$ 时必须右乘逆矩阵。
+\end{solution}
+
+\problem{线代·第二章·填空(2)}{147}
+计算 \(\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}^{21}\begin{pmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{pmatrix}\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}^{20}\)。
+\end{tcolorbox}
+\begin{solution}
+左端置换矩阵 \(P\) 满足 \(P^2=E\)，所以 \(P^{21}=P\)；右端置换矩阵 \(Q^2=E\)，故 \(Q^{20}=E\)。左乘 \(P\) 交换原矩阵第一、第三行，答案为 \(\boxed{\begin{pmatrix}c_1&c_2&c_3\\b_1&b_2&b_3\\a_1&a_2&a_3\end{pmatrix}}\)。
+\end{solution}
+
+\problem{线代·第二章·填空(3)}{147}
+设 \(A=\begin{pmatrix}1&2&3\\2&4&6\\3&t&9\end{pmatrix}\)，\(B\) 为三阶矩阵，\(r(B^*)=1\)，且 \(AB=O\)，求 \(t\)。
+\end{tcolorbox}
+\begin{solution}
+对三阶矩阵，\(r(B^*)=1\) 当且仅当 \(r(B)=2\)。由 \(AB=O\)，\(B\) 的二维列空间包含于 \(\ker A\)，故 \(\dim\ker A\ge2\)，即 \(r(A)\le1\)。但 \(A\) 第一行非零，故 \(r(A)=1\)。第三行必须为第一行的三倍，即 \(t=6\)。反过来 \(t=6\) 时 \(r(A)=1\)，其二维零空间允许选取秩为2的 \(B\)，条件可实现。答案 \(\boxed{t=6}\)。
+
+当 $t=6$ 时可取 $B$ 的前两列为 $(-2,1,0)^{\mathsf T}$、$(-3,0,1)^{\mathsf T}$，第三列为零。两列都在 $\ker A$ 中且线性无关，故这个 $B$ 确实满足两项条件。
+\end{solution}
+
+\problem{线代·第二章·填空(4)}{147}
+设 \(A=\begin{pmatrix}1&1&-1\\2&a&-1\\4&2&a\end{pmatrix}\)，\(B\ne O\) 为三阶矩阵，且 \(BA=O\)，求 \(r(B)\)。
+\end{tcolorbox}
+\begin{solution}
+由于 \(B\ne O\) 且 \(BA=O\)，矩阵 \(A\) 必为奇异矩阵。直接展开 \(|A|=a^2+2a-6\)，故参数只能取 \(a=-1\pm\sqrt7\)。另一方面，\(A\) 的第一、第二行不可能成比例：若第二行是第一行两倍，其第三分量应为 \(-2\)，但实际为 \(-1\)。因此 \(r(A)\ge2\)，结合奇异性得 \(r(A)=2\)。\(BA=O\) 意味着 \(B\) 的每一行都在 \(A\) 的一维左零空间中，且 \(B\ne O\)，故 \(\boxed{r(B)=1}\)。
+\end{solution}
+
+\problem{线代·第二章·选择(1)}{147}
+设 \(A\) 是 \(m\times n\) 矩阵，\(B\) 是 \(n\times m\) 矩阵，判断：（A）当 \(m>n\) 时必有 \(|AB|\ne0\)；（B）当 \(m>n\) 时必有 \(|AB|=0\)；（C）当 \(n>m\) 时必有 \(|AB|\ne0\)；（D）当 \(n>m\) 时必有 \(|AB|=0\)。
+\end{tcolorbox}
+\begin{solution}
+\(AB\) 为 \(m\times m\) 方阵，且 \(r(AB)\le\min\{r(A),r(B)\}\le n\)。若 \(m>n\)，则 \(r(AB)<m\)，所以 \(|AB|=0\)，\(\boxed{\text{B}}\) 正确。若 \(n>m\)，可取 \(A=(E_m\ O)\)、\(B=\binom{E_m}{O}\) 得 \(AB=E_m\)，也可取零矩阵使行列式为零，故（C）、（D）都不必然成立。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/181-线性代数-矩阵填空1至4选择1物理147页.tex
+% >>> SOURCE chapters/线性代数/182-提高篇矩阵-选择2至9物理147至148页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页148
+\subsection{提高篇线性代数第二章：矩阵选择2--9（物理147--148页）}
+
+\problem{线代·第二章·选择(2)}{147--148}
+设 \(A,B,A+B,A^{-1}+B^{-1}\) 均为可逆矩阵，求 \((A^{-1}+B^{-1})^{-1}\) 对应的选项。\par
+(A) \(A+B\)；(B) \(A^{-1}+B^{-1}\)；(C) \(A(A+B)^{-1}B\)；(D) \((A+B)^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+分解
+\(A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}\)，故
+\[
+(A^{-1}+B^{-1})^{-1}=B(A+B)^{-1}A.
+\]
+又 \(B=(A+B)-A\)，所以
+\(B(A+B)^{-1}A=A-A(A+B)^{-1}A=A(A+B)^{-1}B\)。
+因此选 \(\boxed{\mathrm C}\)。推导未假设 \(AB=BA\)，故适用于不交换的可逆矩阵。
+\end{solution}
+
+\problem{线代·第二章·选择(3)}{148}
+设 \(A,B\) 均为 \(n\) 阶可逆矩阵，下列结论正确的是（　）。\par
+(A) \((A+B)^*=A^*+B^*\)；(B) \((AB)^*=B^*A^*\)；(C) \((A-B)^*=A^*-B^*\)；(D) \((A+B)^*\) 一定可逆。
+\end{tcolorbox}
+\begin{solution}
+因 \(A,B\) 可逆，
+\[
+(AB)^*=|AB|(AB)^{-1}
+=|B|B^{-1}|A|A^{-1}=B^*A^*,
+\]
+故 (B) 成立。当 \(n\ge2\) 时，取 \(B=-A\)，则 \((A+B)^*=O\)，
+排除 (D) 作为一般命题。
+(A) 的反例取三阶 \(A=B=E\)：左边是 \(4E\)，右边是 \(2E\)。
+(C) 可取三阶 \(A=E,\ B=2E\)：左边是 \(E\)，右边是 \(-3E\)。
+若单独限于二阶，伴随矩阵关于矩阵元素是线性的，(A)、(C) 也成立；
+若单独限于一阶，则任一矩阵的伴随矩阵为 \((1)\)，(D) 也成立。
+因此 (B) 是一般阶数下普遍成立的选项。
+\end{solution}
+
+\problem{线代·第二章·选择(4)}{148}
+设 \(A\) 为 \(n\) 阶矩阵，\(k\) 为常数，则 \((kA)^*\) 等于（　）。\par
+(A) \(kA^*\)；(B) \(k^nA^*\)；(C) \(k^{n-1}A^*\)；(D) \(k^{n(n-1)}A^*\)。
+\end{tcolorbox}
+\begin{solution}
+伴随矩阵每一元素是 \(n-1\) 阶代数余子式；把原矩阵每个元素乘 \(k\)，每个余子式便乘 \(k^{n-1}\)。故 \((kA)^*=k^{n-1}A^*\)，选 \(\boxed{\mathrm C}\)。该公式对 \(k=0\) 亦成立（\(n=1\) 时按 \(0\) 阶余子式的通常约定理解）。
+\end{solution}
+
+\problem{线代·第二章·选择(5)}{148}
+设 \(A\) 为 \(n\) 阶矩阵，\(A^2=A\)，下列结论必成立的是（　）。\par
+(A) \(A=O\)；(B) \(A=E\)；(C) 若 \(A\) 不可逆，则 \(A=O\)；(D) 若 \(A\) 可逆，则 \(A=E\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(A\) 可逆，在 \(A^2=A\) 左侧乘 \(A^{-1}\) 即得 \(A=E\)，所以选 \(\boxed{\mathrm D}\)。\(O,E\) 都满足幂等式，(A)、(B) 均不必然成立；当 \(n\ge2\) 时 \(\operatorname{diag}(1,0,\ldots,0)\) 是非零奇异幂等阵，否定 (C)。
+\end{solution}
+
+\problem{线代·第二章·选择(6)}{148}
+设 \(A\) 为 \(m\times n\) 矩阵，\(r(A)=m<n\)，则（　）。\par
+(A) \(A\) 的任意 \(m\) 个列向量均线性无关；(B) \(A\) 的任意 \(m\) 阶子式均非零；(C) 非齐次方程组 \(AX=b\) 一定有无穷多个解；(D) 只用初等行变换一定可将 \(A\) 化为 \((E_m\ \ O)\)。
+\end{tcolorbox}
+\begin{solution}
+满行秩意味着映射 \(x\mapsto Ax:\mathbb R^n\to\mathbb R^m\) 满射，任意 \(b\) 都有特解；齐次解空间维数 \(n-m>0\)，故非齐次方程有无穷多解，选 \(\boxed{\mathrm C}\)。\(A=(0\ \ 1)\)（\(m=1,n=2\)）即同时否定 (A)、(B)、(D)：行变换不能改变第一列为零这一事实。
+\end{solution}
+
+\problem{线代·第二章·选择(7)}{148}
+设 \(P_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\)，\(P_2=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\)，\(A=(a_{ij})_{3\times3}\)。若
+\(P_1^mAP_2^n=\begin{pmatrix}a_{23}&a_{22}&a_{21}\\a_{13}&a_{12}&a_{11}\\a_{33}&a_{32}&a_{31}\end{pmatrix}\)，则 \(m,n\) 可取（　）。\par
+(A) \(m=3,n=2\)；(B) \(m=3,n=5\)；(C) \(m=2,n=3\)；(D) \(m=2,n=2\)。
+\end{tcolorbox}
+\begin{solution}
+$P_1,P_2$ 均为对合。左乘 $P_1$ 交换前两行，右乘 $P_2$ 交换第一、第三列。
+所以奇数 $m$、奇数 $n$ 总能得到题示矩阵，在给出的选项中为 $\boxed{\mathrm B}$。
+对于任意矩阵均成立的交换规律，这两个奇偶性也是必要的，
+可取元素全异的矩阵核对各位置。若 $A$ 恰好具有交换不变性，个别矩阵还可能满足其他选项，
+例如 $A=O$ 时四组选项均成立。
+\end{solution}
+
+\problem{线代·第二章·选择(8)}{148}
+设 \(A=(a_{ij})_{4\times4}\)，\(B\) 由 \(A\) 的四列逆序排列得到。记
+\[
+P_1=\begin{pmatrix}0&0&0&1\\0&1&0&0\\0&0&1&0\\1&0&0&0\end{pmatrix},
+\qquad
+P_2=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.
+\]
+问 \(B^{-1}\) 等于哪一项？
+\par (A) \(A^{-1}P_1P_2\)；(B) \(P_1A^{-1}P_2\)；
+(C) \(P_1P_2A^{-1}\)；(D) \(P_2A^{-1}P_1\)。
+\end{tcolorbox}
+\begin{solution}
+右乘 \(P_1\) 交换第1、4列，右乘 \(P_2\) 交换第2、3列，故 \(B=AP_1P_2\)。
+\(B\) 可逆当且仅当 \(A\) 可逆。在逆矩阵存在时，\(P_i^{-1}=P_i\)，且两次交换作用于互不重叠的列，故 \(P_1P_2=P_2P_1\)。
+所以 \(B^{-1}=P_2P_1A^{-1}=P_1P_2A^{-1}\)，选 \(\boxed{\mathrm C}\)。
+若 \(A\) 奇异，则原题所问的逆矩阵不存在。
+\end{solution}
+
+\problem{线代·第二章·选择(9)}{148}
+设 \(P=\begin{pmatrix}1&2&3\\2&4&t\\3&6&9\end{pmatrix}\)，\(Q\) 为三阶非零矩阵，且 \(PQ=O\)，则（　）。\par
+(A) \(t=6\) 时 \(r(Q)=1\)；(B) \(t=6\) 时 \(r(Q)=2\)；(C) \(t\ne6\) 时 \(r(Q)=1\)；(D) \(t\ne6\) 时 \(r(Q)=2\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(t\ne6\) 时 \(r(P)=2\)，从而 \(\dim\ker P=1\)。\(PQ=O\) 表示 \(Q\) 的列空间包含于 \(\ker P\)，且 \(Q\ne O\)，故 \(r(Q)=1\)，选 \(\boxed{\mathrm C}\)。当 \(t=6\) 时 \(r(P)=1\)，\(\dim\ker P=2\)，\(Q\) 可取秩1或秩2，(A)、(B) 都不是必然结论。
+
+$t\ne6$ 时，第 $1,2$ 行与第 $1,3$ 列组成的子式为 $t-6\ne0$，而第三行是第一行的三倍，故秩恰为 $2$。$t=6$ 时用 $(-2,1,0)^{\mathsf T}$ 和 $(-3,0,1)^{\mathsf T}$ 作为 $Q$ 的一列或两列，再补零列，分别实现秩 $1$ 或 $2$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/182-提高篇矩阵-选择2至9物理147至148页.tex
+% >>> SOURCE chapters/线性代数/183-提高篇矩阵-解答1至10物理149页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页149
+\subsection{提高篇线性代数第二章：矩阵解答1--10（物理149页）}
+
+\problem{线代·第二章·解答(1)(1)}{149}
+设 \(A=E-\alpha\alpha^{\mathsf T}\)，其中 \(\alpha\) 为 \(n\) 维非零列向量。证明：\(A^2=A\) 的充分必要条件是 \(\alpha\) 为单位向量。
+\end{tcolorbox}
+\begin{solution}
+直接展开 \(A^2=E-2\alpha\alpha^{\mathsf T}+(\alpha^{\mathsf T}\alpha)\alpha\alpha^{\mathsf T}\)，故
+\(A^2-A=(\alpha^{\mathsf T}\alpha-1)\alpha\alpha^{\mathsf T}\)。
+因 \(\alpha\ne0\)，外积 \(\alpha\alpha^{\mathsf T}\ne O\)，所以 \(A^2=A\iff\alpha^{\mathsf T}\alpha=1\)，即 \(\|\alpha\|_2=1\)。
+\end{solution}
+
+\problem{线代·第二章·解答(1)(2)}{149}
+仍设 \(A=E-\alpha\alpha^{\mathsf T}\)，\(\alpha\) 为单位列向量。证明 \(A\) 不可逆。
+\end{tcolorbox}
+\begin{solution}
+\(A\alpha=\alpha-\alpha(\alpha^{\mathsf T}\alpha)=0\)，而 \(\alpha\ne0\)，故 \(A\) 有非零零空间，\(\det A=0\)，不可逆。实际上 \(A\) 是到 \(\alpha^\perp\) 的正交投影，\(r(A)=n-1\)。
+\end{solution}
+
+\problem{线代·第二章·解答(2)(1)}{149}
+设 \(A\) 为 \(n\) 阶非奇异矩阵，\(\alpha\) 为 \(n\) 维列向量，\(b\) 为常数，\(P=\begin{pmatrix}E&O\\-\alpha^{\mathsf T}A^*&|A|\end{pmatrix}\)，\(Q=\begin{pmatrix}A&\alpha\\\alpha^{\mathsf T}&b\end{pmatrix}\)。计算 \(PQ\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^*A=|A|E\)，分块相乘得
+\[
+PQ=\begin{pmatrix}A&\alpha\\-\alpha^{\mathsf T}A^*A+|A|\alpha^{\mathsf T}&-\alpha^{\mathsf T}A^*\alpha+|A|b\end{pmatrix}
+=\boxed{\begin{pmatrix}A&\alpha\\O&|A|(b-\alpha^{\mathsf T}A^{-1}\alpha)\end{pmatrix}}.
+\]
+其中最后一步用 \(A^*=|A|A^{-1}\)。
+\end{solution}
+
+\problem{线代·第二章·解答(2)(2)}{149}
+沿用解答(2)(1)中的 \(A,\alpha,b,P,Q\)。证明 \(PQ\) 可逆的充分必要条件是 \(\alpha^{\mathsf T}A^{-1}\alpha\ne b\)。
+\end{tcolorbox}
+\begin{solution}
+已知 \(PQ\) 是分块上三角矩阵，其对角块分别为可逆的 \(A\) 与标量 \(|A|(b-\alpha^{\mathsf T}A^{-1}\alpha)\)。因此
+\(\det(PQ)=|A|^2(b-\alpha^{\mathsf T}A^{-1}\alpha)\)。
+因 \(|A|\ne0\)，故 \(PQ\) 可逆当且仅当 \(b-\alpha^{\mathsf T}A^{-1}\alpha\ne0\)，即所证。
+\end{solution}
+
+\problem{线代·第二章·解答(3)}{149}
+设 \(A\) 满足 \((2E-C^{-1}B)A^{\mathsf T}=C^{-1}\)，其中
+\[
+B=\begin{pmatrix}1&2&-3&-2\\0&1&2&-3\\0&0&1&2\\0&0&0&1\end{pmatrix},\quad
+C=\begin{pmatrix}1&2&0&1\\0&1&2&0\\0&0&1&2\\0&0&0&1\end{pmatrix}.
+\]
+求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+两边左乘 \(C\)，得 \((2C-B)A^{\mathsf T}=E\)。精确计算
+\(2C-B=\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix}\)，其行列式为1，故
+\[
+\boxed{A=(2C-B)^{-\mathsf T}
+=\begin{pmatrix}1&0&0&0\\-2&1&0&0\\1&-2&1&0\\0&1&-2&1\end{pmatrix}}.
+\]
+直接相乘核验 \((2C-B)A^{\mathsf T}=E\)。
+\end{solution}
+
+\problem{线代·第二章·解答(4)}{149}
+设 \(\alpha,\beta\) 为 \(n\) 维非零列向量，\(A=\alpha\beta^{\mathsf T}+\beta\alpha^{\mathsf T}\)。证明 \(r(A)\le2\)。
+\end{tcolorbox}
+\begin{solution}
+对任意 \(x\in\mathbb R^n\)，有
+\(Ax=\alpha(\beta^{\mathsf T}x)+\beta(\alpha^{\mathsf T}x)\in\operatorname{span}\{\alpha,\beta\}\)。
+所以 \(\operatorname{Im}A\subseteq\operatorname{span}\{\alpha,\beta\}\)，故 \(r(A)\le\dim\operatorname{span}\{\alpha,\beta\}\le2\)。
+\end{solution}
+
+\problem{线代·第二章·解答(5)}{149}
+设 \(\alpha\) 为 \(n\) 维单位列向量，\(A=E-\alpha\alpha^{\mathsf T}\)。证明 \(r(A)<n\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\alpha^{\mathsf T}\alpha=1\)，得 \(A\alpha=0\) 且 \(\alpha\ne0\)。故 \(A\) 存在非零零向量，\(r(A)<n\)。进一步，若 \(x\perp\alpha\) 则 \(Ax=x\)，故其像恰为 \(\alpha^\perp\)，从而 \(r(A)=n-1\)。
+\end{solution}
+
+\problem{线代·第二章·解答(6)}{149}
+设 \(A\) 为 \(n\) 阶矩阵，\(n\ge2\)。证明
+\[
+r(A^*)=\begin{cases}n,&r(A)=n,\\1,&r(A)=n-1,\\0,&r(A)<n-1.\end{cases}
+\]
+\end{tcolorbox}
+\begin{solution}
+若 \(r(A)=n\)，则 \(A^*=|A|A^{-1}\) 可逆，秩为 \(n\)。若 \(r(A)\le n-2\)，全部 \(n-1\) 阶子式为零，故 \(A^*=O\)。若 \(r(A)=n-1\)，至少一个 \(n-1\) 阶子式非零，故 \(A^*\ne O\)；又 \(AA^*=|A|E=O\)，故 \(A^*\) 的每一列都在一维零空间 \(\ker A\) 中，于是 \(r(A^*)\le1\)，结合非零得秩为1。
+\end{solution}
+
+\problem{线代·第二章·解答(7)}{149}
+设 \(A\) 为 \(n\) 阶矩阵。证明 \(r(A)=1\) 当且仅当存在 \(n\) 维非零列向量 \(\alpha,\beta\)，使 \(A=\alpha\beta^{\mathsf T}\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(r(A)=1\)，任选一非零列 \(\alpha\)，其余每列均为 \(\alpha\) 的标量倍数；把各列系数排成行向量 \(\beta^{\mathsf T}\)，则 \(A=\alpha\beta^{\mathsf T}\)，且 \(\beta\ne0\)。反之若 \(A=\alpha\beta^{\mathsf T}\) 且两向量均非零，至少一列非零且所有列均在 \(\operatorname{span}\{\alpha\}\)，故 \(r(A)=1\)。
+\end{solution}
+
+\problem{线代·第二章·解答(8)}{149}
+设 \(A\) 为 \(n\) 阶矩阵，且 \(r(A)=n-1\)。证明存在常数 \(k\)，使 \((A^*)^2=kA^*\)。
+\end{tcolorbox}
+\begin{solution}
+由上一题的伴随矩阵秩公式，\(r(A^*)=1\)，故可写 \(A^*=uv^{\mathsf T}\)（\(u,v\ne0\)）。于是
+\((A^*)^2=u(v^{\mathsf T}u)v^{\mathsf T}=(v^{\mathsf T}u)A^*\)。
+取 \(\boxed{k=v^{\mathsf T}u=\operatorname{tr}(A^*)}\) 即得；\(k\) 可以为零。
+
+若 $n=1$，题设即 $A=(0)$，其伴随矩阵为 $(1)$，仍有 $(A^*)^2=A^*$。当 $n\ge2$ 时，秩公式的条件正好适用。
+\end{solution}
+
+\problem{线代·第二章·解答(9)}{149}
+设 \(A\) 为 \(n\ge3\) 阶矩阵，证明 \((A^*)^*=|A|^{n-2}A\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(A\) 可逆时，\(A^*=|A|A^{-1}\)，且 \(|A^*|=|A|^{n-1}\)，所以
+\((A^*)^*=|A^*|(A^*)^{-1}=|A|^{n-1}(|A|^{-1}A)=|A|^{n-2}A\)。
+等式两端的每个元素都是 \(A\) 元素的多项式，而可逆矩阵在全体实矩阵中稠密；多项式恒等式遂对奇异矩阵亦成立。
+
+对奇异 $A$ 也可直接核验：若 $r(A)\le n-2$ 则 $A^*=O$；若 $r(A)=n-1$ 则 $r(A^*)=1$。这两种情况下，由 $n\ge3$ 都有 $r(A^*)\le n-2$，所以 $(A^*)^*=O$，恰与 $|A|^{n-2}A$ 相同。
+\end{solution}
+
+\problem{线代·第二章·解答(10)}{149}
+设 \(A,B\) 分别为 \(m\times n\) 与 \(n\times s\) 矩阵，且 \(AB=O\)。证明 \(r(A)+r(B)\le n\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=O\) 得 \(\operatorname{Im}B\subseteq\ker A\)。秩--零度定理给出
+\(r(B)\le\dim\ker A=n-r(A)\)，移项即 \(r(A)+r(B)\le n\)。该证明不要求两矩阵方阵或可逆。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/183-提高篇矩阵-解答1至10物理149页.tex
+% >>> SOURCE chapters/线性代数/184-提高篇向量-填空选择物理149至151页.tex
+% !TeX encoding = UTF-8

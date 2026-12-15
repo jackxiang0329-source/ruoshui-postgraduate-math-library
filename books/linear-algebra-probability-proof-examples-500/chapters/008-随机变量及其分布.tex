@@ -1,0 +1,388 @@
+% BEGIN ORIGINAL SOURCE: 015-随机变量及其分布-题面.tex
+\begin{ProofSection}{1.2.1}{随机变量的分布函数}{174--176}
+
+\ProofProblem{1}{174}{设 \(F\) 是随机变量 \(X\) 的分布函数，\(a<b\)。证明 \[\begin{aligned}P(a<X\le b)&=F(b)-F(a),&P(X=a)&=F(a)-F(a-),\\P(X<a)&=F(a-),&P(a\le X\le b)&=F(b)-F(a-),\\P(X\ge a)&=1-F(a-).&&\end{aligned}\]}
+
+\ProofProblem{2}{174}{设 \(F(x)=P(X\le x)\)。证明 \(0\le F\le1\)，\(F\) 单调不减、右连续，且 \(F(-\infty)=0,F(+\infty)=1\)。
+\variant{} 反之，证明满足这些性质的函数是某随机变量的分布函数。}
+
+\ProofProblem{3}{174}{证明 \(G(x)=P(X<x)\) 左连续。
+\variant{} 证明 \(G\) 单调不减、左连续，且 \(G(-\infty)=0,G(+\infty)=1\)，并用 \(G\) 表示 \(P(X\le a),P(X=a),P(a<X<b)\)。}
+
+\ProofProblem{4}{174--175}{若 \(F_1,F_2\) 都是分布函数，\(a,b\ge0\) 且 \(a+b=1\)，证明 \(F=aF_1+bF_2\) 也是分布函数。}
+
+\ProofProblem{5}{175}{设 \(X\) 服从参数 \(\lambda>0\) 的指数分布，\(F\) 为其分布函数。证明 \(Y=F(X)\) 在 \((0,1)\) 上服从均匀分布。}
+
+\ProofProblem{6}{175}{若 \(X\) 的密度 \(f\) 关于 \(x=a\) 对称，证明 \(F(a-x)+F(a+x)=1\)。}
+
+\ProofProblem{7}{175}{设 \(F\) 是 \(X\) 的分布函数。证明 \(X\) 与 \(-X\) 同分布当且仅当 \(F(x)=1-F(-x-)\)。}
+
+\ProofProblem{8}{175}{设 \(F\) 为 \(X\) 的分布函数。证明 \(Y=F(X)\) 服从 \([0,1]\) 上的均匀分布，条件是（1）\(F\) 连续且严格单调，（2）\textsuperscript{*}\(F\) 连续。}
+
+\ProofProblem{9}{175}{设 \(X\) 服从指数分布，\(G\) 是 \([0,1]\) 上均匀分布的分布函数。证明 \(Y=G(X)\) 不服从 \([0,1]\) 上的均匀分布。}
+
+\ProofProblem{10}{175}{将点均匀投至正方形 \([0,a]^2\)，其坐标为 \((X,Y)\)，其中 \(a>0\)。证明 \(U=|X-Y|\) 与 \(V=\min\{X,Y\}\) 同分布。}
+
+\ProofProblem{11}{175}{设 \(F_1,F_2\) 为分布函数，密度分别为 \(f_1,f_2\)。证明 \(F_1F_2\) 也是分布函数，并求其密度。}
+
+\ProofProblem{12}{175}{设 \(X\) 为连续型随机变量，\(C\) 为常数。证明 \(Y=X+C\) 仍为连续型随机变量。}
+
+\ProofProblem{13}{175--176}{设 \(F\) 是分布函数且 \(F(0)=0\)。令 \(G(x)=F(x)-F(1/x)\)（\(x\ge1\)），\(G(x)=0\)（\(x<1\)）。判定 \(G\) 成为分布函数的充要条件，并修正原印在仅有 \(F(0)=0\) 时的结论。}
+
+\ProofProblem{14}{176}{设 \(F\) 为分布函数。对任意 \(h>0\)，证明 \(G(x)=h^{-1}\int_x^{x+h}F(u)\,\mathrm du\) 也是分布函数。}
+
+\ProofProblem{15}{176}{证明 \(P(X=a)>0\) 当且仅当 \(X\) 的分布函数在 \(a\) 处不连续。}
+
+\ProofProblem{16}{176}{设 \(X\) 的密度 \(f\) 关于原点对称。对 \(a>0\)，证明 \(F(-a)=1-F(a)=\frac12-\int_0^a f(x)\,\mathrm dx\)，\(P(|X|<a)=2F(a)-1\)，\(P(|X|>a)=2[1-F(a)]\)。}
+
+\ProofProblem{17}{176}{设 \(F\) 为分布函数。证明 \(x\int_x^{+\infty}t^{-1}\,\mathrm dF(t)\) 在 \(x\to0+\) 与 \(x\to+\infty\) 时均趋于零。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.2.2}{离散型随机变量}{176--178}
+
+\ProofProblem{1}{176}{设 \(n\le N_1\le N\)，\(N_2=N-N_1\)。证明超几何分布的归一化恒等式 \(\sum_{k=0}^n\binom{N_1}{k}\binom{N_2}{n-k}/\binom Nn=1\)。}
+
+\ProofProblem{2}{176--177}{设 \(X\sim B(n,p)\)，\(0<p<1\)。证明当 \((n+1)p\) 非整数时众数为 \(\lfloor(n+1)p\rfloor\)，当它为整数时众数为 \((n+1)p-1\) 与 \((n+1)p\)。}
+
+\ProofProblem{3}{177}{设 \(X\) 服从参数 \(\lambda>0\) 的泊松分布。证明 \(\lambda\) 非整数时众数为 \(\lfloor\lambda\rfloor\)，\(\lambda\) 为整数时众数为 \(\lambda-1\) 与 \(\lambda\)。}
+
+\ProofProblem{4}{177}{固定正整数 \(n\)，设 \(0<M<N\) 且当 \(N\to\infty\) 时 \(M/N\to p\in(0,1)\)。证明对 \(0\le k\le n\)，\[\frac{\binom Mk\binom{N-M}{n-k}}{\binom Nn}\longrightarrow\binom nk p^k(1-p)^{n-k}.\]}
+
+\ProofProblem{5*}{177}{设 \(np_n\to\lambda>0\) 且 \(0\le p_n\le1\)。证明对每个固定非负整数 \(k\)，二项概率 \(\binom nk p_n^k(1-p_n)^{n-k}\) 趋于 \(e^{-\lambda}\lambda^k/k!\)。}
+
+\ProofProblem{6}{177}{设大暴雨次数 \(X\) 与一般暴雨次数 \(Y\) 独立，分别服从参数 \(\lambda_1,\lambda_2>0\) 的泊松分布。证明给定 \(X+Y=n\) 时 \(X\) 服从二项分布。}
+
+\ProofProblem{7}{177--178}{一日到店顾客总数服从参数 \(\lambda\) 的泊松分布，给定总人数后，每名顾客以相同概率 \(p\) 独立决定是否购物。设购物、不购物的人数为 \(X,Y\)。证明二者分别服从泊松分布。}
+
+\ProofProblem{8}{178}{设 \(X\sim B(n,p)\)，\(n\ge1\)、\(0<p<1\)。证明 \(P(X\text{ 为奇数})=1/2\) 当且仅当 \(p=1/2\)。}
+
+\ProofProblem{9*}{178}{设 \(X\) 取正整数值。证明 \(X\) 服从参数 \(p\in(0,1)\) 的几何分布，当且仅当各尾概率 \(P(X>n)>0\)，且 \(P(X=m+n\mid X>n)=P(X=m)\) 对正整数 \(m,n\) 成立。}
+
+\ProofProblem{10}{178}{箱中有 \(a+b\) 个球，其中 \(a\) 个红球，\(a\ge1,b\ge0\)，\(r\) 为正整数。逐次有放回抽取，至第 \(r\) 个红球出现为止。证明抽取总数 \(X\) 服从参数 \((r,p)\) 的负二项分布，其中 \(p=a/(a+b)>0\)。}
+
+\ProofProblem{11}{178}{记 \(b(m,n,p)=\binom nm p^m(1-p)^{n-m}\)、\(\lambda=np\)。对正整数 \(n\)、整数 \(0\le m\le n\) 和 \(0<p<1\)（零次幂取 1），证明 \[\frac{\lambda^m}{m!}\left(1-\frac mn\right)^m\left(1-\frac\lambda n\right)^n\le b(m,n,p)\le\frac{\lambda^m}{m!}\left(1-\frac\lambda n\right)^{n-m}.\]}
+
+\ProofProblem{12*}{178}{设 \(\nu(t)\) 是强度 \(\lambda>0\) 的泊松事件流在长度 \(t\) 内的计数，记 \(p_m(t)=P(\nu(t)=m)\)。证明 \(p_m'=-\lambda p_m+\lambda p_{m-1}\)，令 \(p_{-1}=0\)，初值为 \(p_0(0)=1\)、\(p_m(0)=0\)（\(m\ge1\)），并求解。}
+
+\end{ProofSection}
+
+\par\penalty0\relax
+\begin{ProofSection}{1.2.3}{连续型随机变量}{178--181}
+
+\ProofProblem{1}{178--179}{证明连续型随机变量取任意给定值的概率为零；两个连续型随机变量之和未必仍为连续型。}
+
+\ProofProblem{2}{179}{设 \(f,g\) 均为区间 \([a,b]\) 上的概率密度。证明 \(f+g\) 不是概率密度；若 \(0<\alpha<1\)，则 \(\alpha f+(1-\alpha)g\) 是该区间上的概率密度。}
+
+\ProofProblem{3}{179}{证明 \(\varphi(x)=e^{-x^2/2}/\sqrt{2\pi}\) 可作概率密度。
+\variant{} 对 \(\sigma>0,\mu\in\mathbb R\)，证明 \(e^{-(x-\mu)^2/(2\sigma^2)}/(\sqrt{2\pi}\,\sigma)\) 也可作概率密度。}
+
+\ProofProblem{4}{179}{设 \(X\sim N(0,1)\)。若 \(|X|\le1\) 时 \(Y=X\)，而 \(|X|>1\) 时 \(Y=-X\)，证明 \(Y\sim N(0,1)\)。}
+
+\ProofProblem{5}{179}{设 \(a<b\)，\(X\sim N(\mu,\sigma^2)\)，固定 \(a,b,\mu\) 并令 \(\sigma>0\) 变化。证明 \(a,b\) 在 \(\mu\) 严格同侧时 \(P(a<X<b)\) 有最大值，\(a<\mu<b\) 时没有最大值。}
+
+\ProofProblem{6}{179}{设 \(\Phi\) 为标准正态分布函数，\(\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,\mathrm dt\)。证明 \(\operatorname{erf}(x)=2\Phi(\sqrt2 x)-1\)，并用 \(\operatorname{erf}\) 表示 \(\Phi\)。}
+
+\ProofProblem{7}{179}{设 \(\Phi\) 为标准正态分布函数。证明对实数 \(a>0\)，\[\lim_{x\to\infty}\frac{1-\Phi(x+a/x)}{1-\Phi(x)}=e^{-a}.\]}
+
+\ProofProblem{8}{180}{设 \(X\sim N(0,\sigma^2)\)。证明对 \(x>0\)，\[\frac{e^{-x^2/(2\sigma^2)}}{\sqrt{2\pi}}\left(\frac\sigma x-\frac{\sigma^3}{x^3}\right)<P(X\ge x)<\frac{e^{-x^2/(2\sigma^2)}}{\sqrt{2\pi}}\frac\sigma x.\]}
+
+\ProofProblem{9}{180}{设 \(X\sim N(\mu,\sigma^2)\)，\(F\) 为其分布函数。证明对任意常数 \(a>0\)，\(P(F(X)\le a)\) 与 \(\mu,\sigma^2\) 无关。}
+
+\ProofProblem{10}{180}{证明对任意 \(\sigma>0,\mu\in\mathbb R\)，函数 \(\varphi(x)=e^{-(x-\mu)^2/(2\sigma^2)}/(\sqrt{2\pi}\,\sigma)\) 可作为概率密度。}
+
+\ProofProblem{11}{180}{设设备故障构成强度 \(\lambda>0\) 的齐次泊松过程。证明相继两次故障的时间间隔服从参数 \(\lambda\) 的指数分布。}
+
+\ProofProblem{12}{180}{在强度 \(\lambda\) 的泊松点流中，证明从一个质点到随后第 \(n\) 个质点（\(n\ge1\)）的时间 \(T_n\) 服从 \(n\) 阶厄兰分布。}
+
+\ProofProblem{13}{180}{设 \(X\) 服从指数分布。证明 \(Y=\min\{X,2\}\) 的分布函数恰有一个间断点。}
+
+\ProofProblem{14}{180}{设 \(X\) 只取正值且对任意 \(t>0\) 有 \(P(X>t)>0\)。证明 \(P(X\le x+t\mid X>t)=P(X\le x)\) 对任意 \(x,t>0\) 成立，当且仅当 \(X\) 服从指数分布。}
+
+\ProofProblem{15}{180}{设电池寿命 \(X\) 服从平均寿命为 \(200\) 小时的指数分布。证明使用 \(80\) 小时后，再至少使用 \(80\) 小时的条件概率等于从新电池开始至少使用 \(80\) 小时的概率。}
+
+\ProofProblem{16}{180}{设 \(X\) 服从对数正态分布。证明 \(Y=1/X\) 也服从对数正态分布。}
+
+\ProofProblem{17}{180}{若 \(\ln X\sim N(\mu,\sigma^2)\)，求 \(X\) 的密度，并证明其服从参数为 \((\mu,\sigma^2)\) 的对数正态分布。}
+
+\ProofProblem{18}{180--181}{设 \(X\) 服从密度为 \(1/[\pi(1+x^2)]\) 的柯西分布，证明 \(Y=\arctan X\) 服从均匀分布。}
+
+\ProofProblem{19*}{181}{设装置在 0 时启动，首次故障时刻 \(X>0\) 几乎必然。设 \(S(t)=P(X>t)\) 在每个有限时间区间上绝对连续，且对所有有限 \(t\ge0\) 有 \(S(t)>0\)。在极限存在的点，将风险率 \(\lambda(t)\) 定义为 \(h\downarrow0\) 时 \(P(t<X\le t+h\mid X>t)/h\) 的极限。证明在 \(x>0\) 处，密度几乎处处为 \(\lambda(x)\exp[-\int_0^x\lambda(t)\,\mathrm dt]\)，在 \(x\le0\) 处取零。}
+
+\ProofProblem{20}{181}{设 \(X\sim N(0,1)\)。证明 \(Y=X^2\) 服从自由度为 1 的 \(\chi^2\) 分布。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 015-随机变量及其分布-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第二章 随机变量及其分布}
+\fi
+% BEGIN ORIGINAL SOURCE: 016-随机变量及其分布-解析.tex
+\begin{SolutionSection}{1.2.1}{2.2.1}{随机变量的分布函数}{261--275}
+
+\ProofSolution{1}{取 \(a_n\uparrow a\) 且 \(a_n<a\)。事件 \(\{X\le a_n\}\) 递增到 \(\{X<a\}\)，由概率的下连续性得 \(P(X<a)=F(a-)\)。其余各式由嵌套事件相减或取补集得到。
+\par 原印另从点质量出发：\(\{a-1/n<X\le a\}\downarrow\{X=a\}\)，所以其概率收敛到 \(P(X=a)\)。再用区间差得到 \(F(a)-F(a-)\)。}
+
+\ProofSolution{2}{单调性来自事件的包含关系。若 \(x_n\downarrow x\)，则 \(\{X\le x_n\}\downarrow\{X\le x\}\)，故右连续。两个无穷端分别由事件递减到空集和递增到全集得到。
+\variant{} 对 \(0<u<1\)，令 \(q(u)=\inf\{t:F(t)\ge u\}\)。由两个端点极限，可知该集合非空且有下界。取集合中的点从右趋于 \(q(u)\)，由右连续性得 \(F(q(u))\ge u\)。故 \(q(u)\le x\) 当且仅当 \(u\le F(x)\)。取 \(U\sim U(0,1)\)，则 \(X=q(U)\) 可测，且 \(P(X\le x)=P(U\le F(x))=F(x)\)。
+\par 第 263 页交事件应为 \(\bigcap_n\{X\le x_n\}=\{X\le x\}\)（\(x_n\downarrow x\)）。按第 261 页节首的离散情形，若 \(X\) 的可能值为 \(x_k\)，则 \(F(x)=\sum_{x_k\le x}P(X=x_k)\)。求和项是单点质量；把它写成第 261 页的 \(P(X\le x_k)\) 会重复累计。}
+
+\ProofSolution{3}{若 \(x_n\uparrow x\)，则 \(\{X<x_n\}\uparrow\{X<x\}\)，故左连续。
+\variant{} 单调性及端点极限来自事件的包含关系和概率连续性。令 \(G(a+)=\lim_{x\downarrow a}G(x)\)，则 \(\{X<x\}\downarrow\{X\le a\}\)。所求依次为 \(G(a+)\)、\(G(a+)-G(a)\)、\(G(b)-G(a+)\)（\(a<b\)）。
+\par 两种记法满足 \(G(a)=F(a-)\)、\(G(a+)=F(a)\)。例如在 \(X\equiv a\) 时，\(G(a)=0\) 而 \(G(a+)=1\)，因此变式所求的点质量必须用右极限。}
+
+\ProofSolution{4}{非负加权保留单调性和右连续性。因权重和为 1，\(F\) 的两个端点极限分别为 0 和 1。由分布函数判别法即得。
+\par 也可构造混合分布：令 \(X_i\) 的分布函数为 \(F_i\)，以独立的伯努利变量按概率 \(a,b\) 选择 \(X_1,X_2\)。全概率公式给出所选变量的分布函数，某个权重为零或一时仍成立。}
+
+\ProofSolution{5}{对 \(0<y<1\)，\(F(X)\le y\) 等价于 \(X\le-\ln(1-y)/\lambda\)，其概率为 \(1-e^{\ln(1-y)}=y\)。又 \(Y\) 几乎必然在 \((0,1)\) 内。
+\par 第 265 页把指数分布函数的值域写成 \([0,1]\)，但有限 \(x\) 时 \(F(x)<1\)；同时 \(F(X)=0\) 仅在 \(X=0\) 的零概率事件上发生。这解释了变换后的分布在 0 与 1 均无点质量。}
+
+\ProofSolution{6}{在 \(F(a-x)=\int_{-\infty}^{a-x} f(t)\,\mathrm dt\) 中置 \(u=2a-t\)，得到 \(\int_{a+x}^\infty f(u)\,\mathrm du=1-F(a+x)\)。}
+
+\ProofSolution{7}{\(-X\) 在 \(x\) 处的分布函数值为 \(P(X\ge-x)=1-F(-x-)\)。比较两分布函数即得充要条件。左极限不能省略。例如 \(X=\pm1\) 各以概率 \(1/2\) 取值，在 \(x=1\) 有 \(F(1)=1\)，而 \(1-F(-1)=1/2\)。}
+
+\ProofSolution{8}{（1）对 \(0<y<1\)，\(P(F(X)\le y)=P(X\le F^{-1}(y))=y\)。\par
+（2）对 \(0<y<1\)，取 \(b=\sup\{t:F(t)\le y\}\)。端点极限和连续性保证 \(b\) 有限且 \(F(b)=y\)。由单调性，\(\{t:F(t)\le y\}=(-\infty,b]\)，故同样得到概率 \(y\)。对于两问，令 \(y\downarrow0\) 得 \(P(F(X)\le0)=0\)，而 \(F(X)\le1\) 几乎必然。
+\checknote{原印第 266–267 页在 \(y=0,1\) 也使用逆函数或最大根，这两个端点不一定有原像。}
+\par 原印第 267 页第（2）问应使用水平集的右端点。即便 \(F\) 在一段区间上等于 \(y\)，该平段也没有概率质量，所以求得的仍是 \(y\)。反过来，若 \(F\) 有跳跃 \(P(X=a)>0\)，则 \(Y=F(X)\) 至少有同样大的 \(F(a)\) 点质量，不能是均匀分布。}
+
+\ProofSolution{9}{若指数参数为 \(\lambda>0\)，则 \(P(Y=1)=P(X\ge1)=e^{-\lambda}>0\)。均匀分布在端点没有点质量。完整分布函数在 \(y<0\) 时为 0，在 \(0\le y<1\) 时为 \(1-e^{-\lambda y}\)，在 \(y\ge1\) 时为 1。
+\checknote{原印第 268 页把 \(y=1\) 划入中间一段，遗漏了 \(Y\) 在此处的跳跃。}
+\par 原印评注所说的混合型可写成概率测度
+\[
+ \lambda e^{-\lambda y}\mathbf1_{(0,1)}(y)\,\mathrm dy
+ + e^{-\lambda}\delta_1(\mathrm dy).
+\]
+前一部分的总质量为 \(1-e^{-\lambda}\)，后一部分集中在 1。}
+
+\ProofSolution{10}{对 \(0\le t\le a\)，事件 \(U>t\) 的区域为两块直角边长 \(a-t\) 的三角形，总面积 \((a-t)^2\)。事件 \(V>t\) 的区域是边长 \(a-t\) 的正方形。除以总面积 \(a^2\)，两尾概率相同；区间外的尾概率也相同。
+\checknote{原印第 269 页分布函数的零值分支应为 \(t<0\)。}
+\par 下图分别阴影表示 \(U\le t\) 与 \(V\le t\)（\(0<t<a\)）。公共的分布函数在 \(0\le t<a\) 等于 \(1-(a-t)^2/a^2\)，在 \(t<0\) 为零，在 \(t\ge a\) 为一。
+\begin{center}
+\begin{tikzpicture}[x=21mm,y=21mm]
+\begin{scope}
+\fill[gray!35] (0,0)--(.4,0)--(1,.6)--(1,1)--(.6,1)--(0,.4)--cycle;
+\draw (0,0) rectangle (1,1);
+\draw (0,.4)--(.6,1) (.4,0)--(1,.6);
+\draw[->] (0,0)--(1.24,0) node[right]{\(x\)};
+\draw[->] (0,0)--(0,1.22) node[above]{\(y\)};
+\node[below left] at (0,0){\(0\)};
+\node[below] at (.4,0){\(t\)};
+\node[left] at (0,.4){\(t\)};
+\node[below] at (1,0){\(a\)};
+\node[left] at (0,1){\(a\)};
+\end{scope}
+\begin{scope}[xshift=43mm]
+\fill[gray!35] (0,0)--(1,0)--(1,.4)--(.4,.4)--(.4,1)--(0,1)--cycle;
+\draw (0,0) rectangle (1,1);
+\draw (.4,0)--(.4,1) (0,.4)--(1,.4);
+\draw[->] (0,0)--(1.24,0) node[right]{\(x\)};
+\draw[->] (0,0)--(0,1.22) node[above]{\(y\)};
+\node[below left] at (0,0){\(0\)};
+\node[below] at (.4,0){\(t\)};
+\node[left] at (0,.4){\(t\)};
+\node[below] at (1,0){\(a\)};
+\node[left] at (0,1){\(a\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\ProofSolution{11}{由非负性、单调性、连续性及端点极限，\(F_1F_2\) 满足分布函数判别条件。两个绝对连续函数之积在每个闭区间绝对连续，故对几乎处处的 \(x\)，密度为 \(f_1F_2+F_1f_2\)，一般不等于 \(f_1f_2\)。
+\par 原印第 270 页的两个例子分别说明：若 \(f_1=f_2=\mathbf1_{(0,1)}\)，则 \(f_1f_2\) 虽是密度，却与 \(F_1F_2\) 的密度 \(2x\mathbf1_{(0,1)}(x)\) 不同；若两密度分别为 \(\mathbf1_{(0,1)}\) 与 \(\mathbf1_{(-1,0)}\)，乘积恒为零。另可将 \(F_1F_2\) 实现为两个独立变量的最大值的分布函数。}
+
+\ProofSolution{12}{若 \(f_X\) 为 \(X\) 的密度，则 \(P(Y\le y)=P(X\le y-C)=\int_{-\infty}^y f_X(t-C)\,\mathrm dt\)，故 \(f_Y(y)=f_X(y-C)\)。}
+
+\ProofSolution{13}{取 \(X\) 的分布函数为 \(F\)。由于 \(F(0)=0\)，有 \(X>0\) 几乎必然。\(G\) 非负且单调不减，两个无穷端的极限是 0 和 1。对 \(x\ge1\)，当自变量从右趋于 \(x\) 时，倒数从左趋于 \(1/x\)。因此
+\[
+ G(x+)=F(x)-F((1/x)-),\qquad G(x+)-G(x)=P(X=1/x).
+\]
+故 \(G\) 是分布函数当且仅当 \(X\) 在 \((0,1]\) 无点质量。对任意符合题意的 \(F\)，把第二项改成 \(F((1/x)-)\)，就得到 \(\max\{X,1/X\}\) 的分布函数，因为 \(x\ge1\) 时事件等价于 \(1/x\le X\le x\)。
+\checknote{原印第 272 页把左极限写成了函数值。取 \(X\equiv1\)，可见原式在 \(1\) 处取值为 0，右极限却是 1。}
+\par 原式在 \(x\ge1\) 实际计算的是 \(P(1/x<X\le x)\)，漏去的边界质量是 \(P(X=1/x)\)。其中 \(x=1\) 时原式恒为零，而修正式在 1 处可以有跳跃。第 272 页计算负无穷极限时也应直接用 \(x<1\) 的零值分支。}
+
+\ProofSolution{14}{改写为 \(h^{-1}\int_0^h F(x+t)\,\mathrm dt\)，可见单调不减。改变 \(x\) 时，两个积分区间的对称差长度至多为位移的两倍，且 \(0\le F\le1\)，故 \(G\) 连续。由 \(F(x)\le G(x)\le F(x+h)\) 得端点极限。若 \(X\) 的分布函数为 \(F\)，另有与 \(X\) 独立的 \(U\sim U(0,h)\)，按 \(U\) 取条件期望亦得 \(G(x)=P(X-U\le x)\)。
+\checknote{原印第 272 页漏减一段积分，第 273 页对可能不连续的 \(F\) 使用了积分中值定理。}
+\par 令 \(d>0\)。正确的平移差公式是
+\[
+ G(x+d)-G(x)=\frac1h\int_x^{x+d}[F(u+h)-F(u)]\,\mathrm du .
+\]
+这既补上了原印漏减的项，也给出 \(0\le G(x+d)-G(x)\le d/h\)。由绝对连续性，\(G\) 的密度可取 \([F(x+h)-F(x)]/h\)（几乎处处）。}
+
+\ProofSolution{15}{分布函数右连续，且跳跃量 \(F(a)-F(a-)=P(X=a)\)，故不连续等价于跳跃量为正。}
+
+\ProofSolution{16}{密度对称给出 \(F(0)=1/2\) 和 \(F(-a)=1-F(a)\)。代入 \(F(a)=1/2+\int_0^a f(t)\,\mathrm dt\) 得第一式。由于端点无点质量，\(P(-a<X<a)=F(a)-F(-a)\)，并可用补集得到最后一式。}
+
+\ProofSolution{17}{把式子写成 \(\mathbb E[g_x(X)]\)，其中 \(g_x(t)=x/t\)（\(t\ge x>0\)）且其余点为零。对所有 \(x>0\) 有 \(0\le g_x\le1\)，在两种极限下对每个固定 \(t\) 都趋于零。由控制收敛定理即得。若按 \((x,+\infty)\) 解释积分，只需把 \(g_x(t)\) 的条件改为 \(t>x\)，同一论证仍适用。
+\par 原印的分段估计也可保留。若下限包含端点且 \(0<x<1\)，分为 \([x,\sqrt x]\) 与 \((\sqrt x,\infty)\)，得到上界
+\(F(\sqrt x)-F(x-)+\sqrt x[1-F(\sqrt x)]\)。因 \(F(0)\le F(x-)\le F(x)\)，该界趋于零；即便 \(X\) 在 0 处有点质量也成立。趋于无穷时，直接用上界 \(1-F(x-)\)。排除下限端点时，才可把两个界中的 \(F(x-)\) 换成 \(F(x)\)。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.2.2}{2.2.2}{离散型随机变量}{275--286}
+
+\ProofSolution{1}{把从两组共 \(N\) 个对象中选 \(n\) 个的方案按第一组所选数 \(k\) 分类，得到范德蒙德恒等式。组合数下标超范围时取零。
+\checknote{原印和式从 \(k=1\) 起，漏掉 \(k=0\) 项。仅当 \(N_2<n\) 时该项为零。取 \(N_1=N_2=n=1\) 时，原印和式仅等于 \(1/2\)。}
+\par 原印的代数法比较 \((1+z)^{N_1}(1+z)^{N_2}\) 与 \((1+z)^N\) 的 \(z^n\) 系数，得到同一恒等式。第 275 页节首表格若不额外假设 \(M\ge n\)，超几何分布的实际支持为
+\(\max(0,n-N+M)\le k\le \min(n,M)\)，其中 \(0\le M\le N,\ 0\le n\le N\)。}
+
+\ProofSolution{2}{相邻概率之比 \(P(X=k)/P(X=k-1)=(n-k+1)p/[k(1-p)]\) 大于、等于或小于 1，分别对应 \(k\) 小于、等于或大于 \((n+1)p\)。由此确定峰值。若 \(p=0,1\)，分布分别在 0、\(n\) 处集中。
+\par 将原印的比值写成 \(1+[(n+1)p-k]/[k(1-p)]\)，适用范围为 \(1\le k\le n\)。当 \(0<(n+1)p<1\) 时从 \(k=0\) 起下降；当 \(n<(n+1)p<n+1\) 时直到 \(n\) 都上升。这两端的众数分别为 0、\(n\)。}
+
+\ProofSolution{3}{记概率质量为 \(p_k\)，则 \(p_k/p_{k-1}=\lambda/k\)（\(k\ge1\)）。概率质量先增后减，只有 \(k=\lambda\) 时相邻两项持平。
+\par 若 \(0<\lambda<1\)，所有相邻比值都小于 1，众数为 0。若 \(\lambda\) 是正整数，则比值恰在 \(k=\lambda\) 取 1，因而并列的项正好是 \(\lambda-1\) 和 \(\lambda\)。}
+
+\ProofSolution{4}{记降阶乘为 \((a)_j=a(a-1)\cdots(a-j+1)\)。左边为 \(\binom nk(M)_k(N-M)_{n-k}/(N)_n\)。将分子分母同除以 \(N^n\)，有限乘积中的三类因子分别趋于 \(p,1-p,1\)。
+\par 原印还将降阶乘写为 \((M)_k=M^k\prod_{j=0}^{k-1}(1-j/M)\)，对 \(N-M\) 与 \(N\) 同样处理。因 \(p\in(0,1)\)，\(M,N-M,N\) 都趋于无穷，有限个纠正因子趋于 1。\(k=0,n\) 时相应空积取 1。}
+
+\ProofSolution{5*}{有 \(\binom nk p_n^k=(np_n)^k\prod_{j=0}^{k-1}(1-j/n)/k!\to\lambda^k/k!\)。又 \(p_n\to0\) 且 \(np_n^2=(np_n)p_n\to0\)。由 \(\ln(1-p_n)=-p_n+O(p_n^2)\) 得 \((1-p_n)^{n-k}\to e^{-\lambda}\)。
+\par 按原印记 \(\alpha_n=np_n-\lambda\)，将 \( (1-p_n)^{n-k}\) 写成
+\([1-(\lambda+\alpha_n)/n]^n/[1-(\lambda+\alpha_n)/n]^k\)。分子趋于 \(e^{-\lambda}\)，分母趋于 1。两处都以 \(k\) 固定、\(n\) 充分大为前提。}
+
+\ProofSolution{6}{卷积及二项式定理给出 \(P(X+Y=n)=e^{-(\lambda_1+\lambda_2)}(\lambda_1+\lambda_2)^n/n!\)。用 \(P(X=k)P(Y=n-k)\) 除以上式得 \(\binom nk p^k(1-p)^{n-k}\)，其中 \(p=\lambda_1/(\lambda_1+\lambda_2)\)。
+\par 在 \(n=0\) 的条件事件上，\(X=0\) 的概率为一，二项式也给出同一退化分布。对所有 \(n\ge0\)，条件事件的概率严格为正，因而上面的相除有定义。}
+
+\ProofSolution{7}{给定总人数 \(i+j\)，购物人数服从二项分布。因此 \(P(X=i,Y=j)=e^{-\lambda}(\lambda p)^i(\lambda(1-p))^j/(i!j!)\)。该式可分解为参数分别为 \(\lambda p,\lambda(1-p)\) 的泊松概率之积，故 \(X,Y\) 还相互独立。
+\checknote{题意按独立分流理解。若所有顾客的购物决定共用一个独立于总人数的伯努利变量，人人仍有购物概率 \(p\)，但购物人数为 1 的概率变为 \(p\lambda e^{-\lambda}\)，当 \(0<p<1\) 时不同于参数 \(\lambda p\) 的泊松概率。}
+\par 可独立复核原印第 280–281 页的边缘求和。固定 \(X=i\)，将条件二项式乘总人数的泊松概率后，对其余人数 \(j\ge0\) 求和，留下因子
+\(e^{-\lambda}\sum_{j\ge0}[\lambda(1-p)]^j/j!=e^{-\lambda p}\)。
+交换 \(p,1-p\) 得另一边缘。若 \(p=0\) 或 \(1\)，对应的一类顾客数恒为零。}
+
+\ProofSolution{8}{由二项式定理，\(P(X\text{ 为偶数})-P(X\text{ 为奇数})=\mathbb E[(-1)^X]=(1-2p)^n\)。两概率和为 1，故所求等价于 \((1-2p)^n=0\)。}
+
+\ProofSolution{9*}{几何分布尾概率为 \((1-p)^n\)，代入即得条件等式。反之，令 \(m=1\)，置 \(p=P(X=1)\)、\(S_n=P(X>n)\)，得 \(S_{n+1}=(1-p)S_n\)。又 \(S_0=1,S_1=1-p\)，遂得 \(S_n=(1-p)^n\)。因所有尾概率为正且趋于零，\(0<p<1\)。再用 \(P(X=k)=S_{k-1}-S_k\)。
+\par 原印从 \(n=1\) 归纳概率质量。令 \(p_m=P(X=m)\)，由条件等式直接有 \(p_{m+1}=p_mP(X>1)\)，这也给出 \(p_m=p_1(1-p_1)^{m-1}\)。若 \(p_1=0\)，所有质量都为零；若 \(p_1=1\)，则 \(P(X>1)=0\)，不能定义所需条件概率。}
+
+\ProofSolution{10}{事件 \(X=k\) 要求前 \(k-1\) 次恰有 \(r-1\) 次抽中红球，且第 \(k\) 次抽中红球。独立性给出 \(P(X=k)=\binom{k-1}{r-1}p^r(1-p)^{k-r}\)，其中 \(k\ge r\)，\(k<r\) 时概率为零。把抽取分成长度为 \(r\) 的独立组，每组全红的概率为 \(p^r>0\)，故几乎必然停止。若 \(p=1\)，则 \(X=r\) 几乎必然。
+\par 按原印评注，\(r=1\) 就是首次抽到红球的等待时间，此时 \(0<p<1\) 下得到参数 \(p\) 的几何分布。一般的 \(r\) 可解释为连续 \(r\) 段独立的首次成功等待时间之和。}
+
+\ProofSolution{11}{将 \(\binom nm p^m\) 写成 \(\lambda^m/m!\) 乘 \(\prod_{j=0}^{m-1}(1-j/n)\)。乘积各因子在 \([1-m/n,1]\) 内。再用 \((1-p)^n\le(1-p)^{n-m}\)；当 \(m=0\) 时用空乘积等于 1。
+\par 第 284 页的组合数比较在 \(m=0\) 时均应允许取等；右侧比较在 \(m=1\) 也取等。对 \(0<p<1\)，左界仅在 \(m=0\) 取等，右界当且仅当 \(m=0\) 或 \(m=1\) 取等。}
+
+\ProofSolution{12*}{由平稳独立增量，
+\[
+ p_m(t+h)=\sum_{j=0}^m p_{m-j}(t)p_j(h).
+\]
+短时计数为零、为一、至少为二的概率分别为 \(1-\lambda h+o(h)\)、\(\lambda h+o(h)\)、\(o(h)\)。代入得
+\[
+ \frac{p_m(t+h)-p_m(t)}h
+ =-\lambda p_m(t)+\lambda p_{m-1}(t)+o(1).
+\]
+两时刻计数不同的概率至多是 \(1-p_0(h)\)，所以各 \(p_m\) 连续。将上式的 \(t\) 换成 \(t-h\) 并令 \(h\downarrow0\)，由连续性得相同的左导数，故内部时刻满足微分方程，零时刻取右导数。由初值先得 \(p_0=e^{-\lambda t}\)。令 \(q_m=e^{\lambda t}p_m\)，则 \(q_m'=\lambda q_{m-1}\)，逐项积分得 \(p_m(t)=e^{-\lambda t}(\lambda t)^m/m!\)。
+\checknote{原印第 286 页在求 \(p_2\) 时误重复了 \(p_1\) 的方程。}
+\par 原印先从不相交区间的计数独立推出 \(p_0(s+t)=p_0(s)p_0(t)\)。若只从事件流条件出发，记 \(\theta=p_0(1)\in(0,1)\)，得 \(p_0(k/n)=\theta^{k/n}\)。用
+\(\lfloor nt\rfloor/n\le t\le(\lfloor nt\rfloor+1)/n\) 与单调性夹逼，得 \(p_0(t)=\theta^t\)，并令 \(\lambda=-\ln\theta>0\)。第 285 页的有理夹逼要允许一端与 \(t\) 相等。第 286 页求 \(p_2\) 的方程应为 \(p_2'=\lambda(p_1-p_2)\)。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.2.3}{2.2.3}{连续型随机变量}{286--303}
+
+\par 原书第 286 页列出三种常见的连续分布。若 \(f\) 为密度，则 \(P(a\le X\le b)=\int_a^b f(x)\,\mathrm dx\)。表中密度在所列区间外取零。
+\[
+\begin{array}{c|c|c|c|c}
+ \text{分布}&\text{区间}& f(x)&\mathbb E X&\operatorname{Var}X\\[2pt]\hline
+ U(a,b),\ a<b &[a,b]&1/(b-a)&(a+b)/2&(b-a)^2/12\\[2pt]
+ N(\mu,\sigma^2),\ \sigma>0 &\mathbb R &
+ e^{-(x-\mu)^2/(2\sigma^2)}/(\sqrt{2\pi}\,\sigma)&\mu&\sigma^2\\[2pt]
+ \operatorname{Exp}(\lambda),\ \lambda>0 &(0,\infty)&\lambda e^{-\lambda x}&1/\lambda&1/\lambda^2
+\end{array}
+\]
+
+
+\ProofSolution{1}{第一问对单点积分，因单点的长度为零，概率为零。原印第 287 页使用积分中值定理，但密度未必连续。第二问取标准正态随机变量 \(X\)，令 \(Y=-X\)。二者均为连续型，而 \(X+Y=0\) 几乎必然成立。
+\par 原书评注：若 \((X,Y)\) 有联合密度 \(p(x,y)\)，令 \(U=X+Y\)，对 \((x,y)\mapsto(x,u=x+y)\) 换元，绝对雅可比为 1。再对第一个坐标积分得
+\[
+ f_U(u)=\int_{\mathbb R}p(x,u-x)\,\mathrm dx
+       =\int_{\mathbb R}p(u-y,y)\,\mathrm dy
+ \quad\text{（几乎处处）}.
+\]
+若 \(X,Y\) 独立且各有密度，则联合密度是两者密度的乘积，上式就是卷积。例如 \(f(x)=1/(2\sqrt x)\)（\(0<x<1\)）在零点附近无界，仍有 \(P(X=0)=0\)。}
+
+\ProofSolution{2}{第一个函数的总积分为 2。第二个函数非负，且总积分为 \(\alpha+(1-\alpha)=1\)。
+\par 若令一个独立的伯努利变量以概率 \(\alpha\) 选择抽取密度 \(f\) 的样本，以概率 \(1-\alpha\) 选择抽取密度 \(g\) 的样本，全概率公式直接给出这个混合密度。端点 \(\alpha=0,1\) 也满足结论。}
+
+\ProofSolution{3}{令 \(I=\int_{\mathbb R}e^{-x^2/2}\,\mathrm dx\)。由非负积分换序及极坐标，\(I^2=2\pi\int_0^\infty r e^{-r^2/2}\,\mathrm dr=2\pi\)，故标准化后总积分为 1。
+\variant{} 令 \(u=(x-\mu)/\sigma\)，归结为标准正态密度的积分。
+\par 原书第 289 页另取 \(K=\int_0^\infty e^{-s^2}\,\mathrm ds\)。对每个 \(s>0\)，用 \(r=st\) 得 \(K=s\int_0^\infty e^{-s^2t^2}\,\mathrm dt\)，乘以 \(e^{-s^2}\) 再积分。由非负积分换序，
+\[
+ K^2=\int_0^\infty\!\int_0^\infty s e^{-(1+t^2)s^2}\,\mathrm ds\,\mathrm dt
+     =\frac12\int_0^\infty\frac{\mathrm dt}{1+t^2}=\frac\pi4 .
+\]
+故 \(K=\sqrt\pi/2\)。偶性与线性代换给出标准密度及变式的积分皆为 1。}
+
+\ProofSolution{4}{对任意 Borel 集 \(A\)，分别在 \(|X|\le1\) 与 \(|X|>1\) 上求概率。因外区间关于原点对称且 \(-X\) 与 \(X\) 同分布，第二项等于 \(P(X\in A,|X|>1)\)，两项之和为 \(P(X\in A)\)。
+\par 按原书对分布函数分段计算。若 \(y<-1\)，事件 \(Y\le y\) 等价于 \(X\ge-y\)；若 \(-1\le y\le1\)，它为 \(\{X>1\}\cup\{-1\le X\le y\}\)；若 \(y>1\)，其补事件为 \(X<-y\)。由对称性和端点无点质量，三个分支都给出 \(\Phi(y)\)。}
+
+\ProofSolution{5}{设概率为 \(G(\sigma)=\Phi((b-\mu)/\sigma)-\Phi((a-\mu)/\sigma)\)。若两端点与 \(\mu\) 严格同侧，记较近、较远的距离为 \(0<d_1<d_2\)。由对称性有 \(G=\Phi(d_2/\sigma)-\Phi(d_1/\sigma)\)，其导数为
+\[
+ G'(\sigma)=\frac{d_1\varphi(d_1/\sigma)-d_2\varphi(d_2/\sigma)}{\sigma^2}.
+\]
+比较两项的比值 \((d_1/d_2)\exp((d_2^2-d_1^2)/(2\sigma^2))\)，可知导数由正转负，唯一最大点满足
+\(\sigma^2=(d_2^2-d_1^2)/(2\log(d_2/d_1))\)。
+若 \(a<\mu<b\)，两个标准化端点间的区间随 \(\sigma\) 增大而严格缩小，故 \(G\) 严格递减，上确界 1 只在 \(\sigma\downarrow0\) 时趋近。若 \(\mu\) 是端点，上确界为 \(1/2\) 且也不取到。
+\checknote{原印第 290 页的方差公式有误，第 291 页把区间跨越均值时的单调方向写反了。}}
+
+\ProofSolution{6}{由正态密度对称，\(2\Phi(\sqrt2 x)-1=\frac2{\sqrt{2\pi}}\int_0^{\sqrt2 x}e^{-u^2/2}\,\mathrm du\)。令 \(u=\sqrt2 t\) 即得，再以 \(x/\sqrt2\) 代入得 \(\Phi(x)=[1+\operatorname{erf}(x/\sqrt2)]/2\)。
+\checknote{原印第一式的分布函数自变量印为 \(\sqrt{2\pi}\)，应为 \(\sqrt2 x\)。}}
+
+\ProofSolution{7}{分子、分母均趋于零。洛必达法则给出导数之比为 \((1-a/x^2)\exp[-a-a^2/(2x^2)]\)，其极限是 \(e^{-a}\)。
+\par 也可用下一题的尾界。标准正态尾概率在 \(z\to\infty\) 时等价于 \(\varphi(z)/z\)，分别令 \(z=x+a/x\) 和 \(z=x\)，比值趋于 \(e^{-a}\)。洛必达证明同样适用于固定的 \(a\in\mathbb R\)。}
+
+\ProofSolution{8}{令 \(z=x/\sigma>0\)，\(\varphi\) 为标准正态密度。分部积分给出 \(1-\Phi(z)=\varphi(z)/z-\int_z^\infty\varphi(t)t^{-2}\,\mathrm dt\)，从而得上界。余积分小于 \(z^{-2}(1-\Phi(z))<\varphi(z)/z^3\)，得下界。
+\par 原书还对余积分作第二次分部积分，得到
+\[
+ 1-\Phi(z)=\varphi(z)(1/z-1/z^3)+3\int_z^\infty\frac{\varphi(t)}{t^4}\,\mathrm dt .
+\]
+余项严格为正。换回 \(x,\sigma\)，余项为 \(\frac{3\sigma^3}{\sqrt{2\pi}}\int_x^\infty t^{-4}e^{-t^2/(2\sigma^2)}\,\mathrm dt\)。原书第 293 页在该余项中漏写了 \(\sigma^3\)。}
+
+\ProofSolution{9}{由连续分布函数的概率积分变换，\(F(X)\sim U(0,1)\)。所求在 \(0<a<1\) 时为 \(a\)，在 \(a\ge1\) 时为 1。
+\checknote{原印第 294 页把 \(a\ge1\) 时的概率写成 0，并用 \(\Phi(X)\) 代替 \(F(X)=\Phi((X-\mu)/\sigma)\)。}
+\par 直接令 \(Z=(X-\mu)/\sigma\)，则 \(Z\sim N(0,1)\)。对 \(0<a<1\)，有 \(\{F(X)\le a\}=\{Z\le\Phi^{-1}(a)\}\)，取概率即为 \(a\)。}
+
+\ProofSolution{10}{函数非负，且作 \(u=(x-\mu)/\sigma\) 后总积分变为 \(\int_{\mathbb R}e^{-u^2/2}\,\mathrm du/\sqrt{2\pi}=1\)。
+\par 原书在第 294--295 页分别用伸缩换元后的 \(K^2\) 和极坐标法计算高斯积分。两条计算均见第 3 题；其极坐标计算确定的是待求积分的平方，因积分为正，开方得到 1。}
+
+\ProofSolution{11}{在一次到达后，过程由强马尔可夫性质从零重新开始。间隔 \(T>t\) 等价于随后长度 \(t\) 的时段无故障，故 \(P(T>t)=e^{-\lambda t}\)。
+\checknote{原印只写各固定长度时段的计数边缘分布。这里按泊松过程处理，使用了到达时刻后的独立更新性质。}
+\par 原书把相邻两个质点之间的时间称为等待时间。对齐次泊松过程，强度 \(\lambda=\mathbb E[N(1)]\)，指数等待时间的均值为 \(1/\lambda\)。独立更新也能从独立平稳增量推出：把到达时刻向上取整到二进网格，在每个网格点按当时的历史条件化，后续固定长度的计数仍服从 \(\mathrm{Pois}(\lambda t)\)。随网格步长趋于零，计数由路径右连续性收敛到到达时刻之后的计数。}
+
+\ProofSolution{12}{由前题所用的独立更新性质，到达之后重新开始计数，故 \(P(T_n>t)=P(N(t)\le n-1)=e^{-\lambda t}\sum_{k=0}^{n-1}(\lambda t)^k/k!\)。求负导数得到 \(f_{T_n}(t)=\lambda^n t^{n-1}e^{-\lambda t}/(n-1)!\)（\(t>0\)）。
+\par 也可把 \(T_n\) 写成 \(n\) 个独立、同参数的指数间隔之和。若 \(n\) 阶密度为 \(\lambda^n t^{n-1}e^{-\lambda t}/(n-1)!\)，与指数密度的卷积为
+\[
+ \frac{\lambda^{n+1}e^{-\lambda t}}{(n-1)!}\int_0^t u^{n-1}\,\mathrm du
+ =\frac{\lambda^{n+1}t^n e^{-\lambda t}}{n!}.
+\]
+这说明第 11 题是 \(n=1\) 的情形。用原书的直接求导路线时，可对有限补和求导；第 297 页导数式内所写的尾和幂次 \((\lambda t)^{k-1}\) 应为 \((\lambda t)^k\)。}
+
+\ProofSolution{13}{对 \(y<2\)，\(P(Y\le y)=P(X\le y)\)，为连续函数。对 \(y\ge2\) 该概率为 1。在 \(y=2\) 处跳跃量是 \(P(X\ge2)=e^{-2\lambda}>0\)。
+\checknote{第 297 页把 \(G(2)=1\) 写成 \(F(2)=1\)。若 \(\lambda\) 为指数分布参数，原变量的 \(F(2)=1-e^{-2\lambda}\)。新变量在 \((0,2)\) 上保留原密度，并把其余质量集结在点 2。}}
+
+\ProofSolution{14}{令 \(S(t)=P(X>t)\)。条件等式等价于 \(S(x+t)=S(x)S(t)\)。令 \(H=-\ln S\)，则 \(H\) 在正半轴可加且单调。先对正有理数求得 \(H(t)=tH(1)\)，再由有理数从两侧逼近推广到实数。因 \(S(t)\to0\)，故 \(H(1)>0\)。反向代入指数尾概率即得。
+\par 原书评注称这一等式为无记忆性。对任意已用时间 \(t\)，给定 \(X>t\) 后，剩余寿命 \(X-t\) 的分布与初始寿命相同。第 298 页正向验证时的条件概率分母应为 \(S(t)\)，最后化简为 \(S(x)\)。}
+
+\ProofSolution{15}{指数参数为 \(1/200\)，且寿命无点质量。由无记忆性，\(P(X\ge160\mid X\ge80)=P(X\ge80)=e^{-80/200}\)。}
+
+\ProofSolution{16}{若 \(\ln X\sim N(\mu,\sigma^2)\)，则 \(\ln Y=-\ln X\sim N(-\mu,\sigma^2)\)，因此 \(Y\) 为对数正态变量。
+\par 原书还用倒数换元。由于 \(X\) 无点质量，对 \(y>0\) 有 \(F_Y(y)=1-F_X(1/y)\)，故 \(f_Y(y)=f_X(1/y)/y^2\)。代入 \(f_X\) 后，
+\[
+ f_Y(y)=\frac{1}{y\sqrt{2\pi}\,\sigma}
+          e^{-(\ln y+\mu)^2/(2\sigma^2)},\qquad y>0,
+\]
+与对数变换所得参数一致。}
+
+\ProofSolution{17}{对 \(x>0\)，\(F_X(x)=\Phi((\ln x-\mu)/\sigma)\)。求导得 \(f_X(x)=e^{-(\ln x-\mu)^2/(2\sigma^2)}/(x\sqrt{2\pi}\,\sigma)\)，在 \(x\le0\) 处密度取零。}
+
+\ProofSolution{18}{对 \(-\pi/2<y<\pi/2\)，\(P(Y\le y)=\int_{-\infty}^{\tan y}\mathrm dx/[\pi(1+x^2)]=(y+\pi/2)/\pi\)。在 \(y\le-\pi/2\) 时分布函数取 0，在 \(y\ge\pi/2\) 时取 1，故 \(Y\sim U(-\pi/2,\pi/2)\)。
+\checknote{原印第 301 页结论的右端点误印为 \(-\pi/2\)。}
+\par 也可对 \(-\pi/2<y<\pi/2\) 直接换元，逆函数为 \(x=\tan y\)，密度因子
+\(\sec^2 y/[\pi(1+\tan^2 y)]\) 等于 \(1/\pi\)。端点密度可任意赋值，分布函数在两端连续。}
+
+\ProofSolution{19*}{由条件概率的定义，风险率在 \(S\) 可微的点等于 \(-S'(t)/S(t)\)。在每个 \([0,T]\) 上有 \(S(t)\ge S(T)>0\)，故 \(\log S\) 也绝对连续，且其导数几乎处处为 \(-\lambda\)。因 \(S(0)=1\)，积分得 \(S(x)=\exp[-\int_0^x\lambda(t)\,\mathrm dt]\)。于是 \(f_X=-S'\) 给出所列密度。
+\checknote{原印题面把风险率写作区间条件概率，并误写了条件时刻。风险率是单位时间的条件概率极限。若 \(X\) 几乎必然有限，则累计风险 \(\int_0^\infty\lambda(t)\,\mathrm dt\) 必为无穷；若允许永不故障，有限的累计风险对应 \(\lim_{x\to\infty}S(x)>0\)。}
+\par 原书给出两个例子。恒定风险率 \(\lambda(t)=c>0\) 给出指数分布；幂函数风险率 \(\lambda(t)=c\alpha t^{\alpha-1}\) 给出 \(S(x)=e^{-cx^\alpha}\) 和 Weibull 密度 \(c\alpha x^{\alpha-1}e^{-cx^\alpha}\)（\(x>0\)）。原书取 \(\alpha>1\)；对任意 \(\alpha>0\)，该风险率在有限区间上可积，公式仍成立。}
+
+\ProofSolution{20}{对 \(y>0\)，\(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=2\Phi(\sqrt y)-1\)。求导得 \(f_Y(y)=e^{-y/2}/\sqrt{2\pi y}\)，即自由度为 1 的卡方密度。
+\par 若按变换公式独立验证，对 \(y>0\) 需要合并 \(x=\sqrt y\) 和 \(x=-\sqrt y\) 两支，各乘 \(1/(2\sqrt y)\)。\(P(Y=0)=0\)，所以零点附近的密度无界也不产生点质量。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 016-随机变量及其分布-解析.tex

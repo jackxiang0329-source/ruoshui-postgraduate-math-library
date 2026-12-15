@@ -1,0 +1,159 @@
+% >>> SOURCE chapters/线性代数/96-提高篇行列式填空选择解答物理110页.tex
+% 2023汤家凤1800题 数学二 原扫描PDF物理110页；逐原题编号录入与独立推导。
+\section{提高篇·线性代数原书物理110页}
+\problem{提高篇行列式填空1}{110}
+设 $D=\begin{vmatrix}1&2&3&4&5\\7&7&7&3&3\\3&2&4&5&2\\3&3&3&2&2\\4&6&5&2&3\end{vmatrix}$，$A_{ij}$ 为相应代数余子式，求 $A_{31}+A_{32}+A_{33}$。
+\end{tcolorbox}
+\begin{solution}
+按第3行展开，把第3行替换为 $(1,1,1,0,0)$ 后所得行列式即为所求。替换后的第2、3、4行分别为 $(7,7,7,3,3)$、$(1,1,1,0,0)$、$(3,3,3,2,2)$，三行线性相关：它们都属于向量 $(1,1,1,0,0)$ 与 $(0,0,0,1,1)$ 张成的二维子空间。故行列式为零，答案 $\boxed{0}$。
+
+记替换后的第 \(2,3,4\) 行为 \(R_2,R_3,R_4\)。
+直接逐项可验 \(2R_2-5R_3-3R_4=0\)。
+另外，沿新第 \(3\) 行展开时各余子式均删去该行，
+故所用的确是原行列式的代数余子式。
+\end{solution}
+
+\problem{提高篇行列式填空2}{110}
+设 $A,B$ 均为三阶矩阵，$A\sim B$，且 $\det(E-A)=\det(E-2A)=\det(E-3A)=0$，求 $\det(B^{-1}+2E)$。
+\end{tcolorbox}
+\begin{solution}
+三个等式说明 $A$ 的特征值依次为 $1,\frac12,\frac13$；由于 \(A\sim B\)，\(B\) 也有这三个特征值，且全非零，因此 \(B\) 可逆。
+三个特征值互异，对应特征向量可组成一组基。若 \(Bv=\lambda v\)，
+则 \((B^{-1}+2E)v=(\lambda^{-1}+2)v\)，故这三个新特征值是 \(3,4,5\)。因而 $\boxed{\det(B^{-1}+2E)=60}$。
+\end{solution}
+
+\problem{提高篇行列式填空3}{110}
+设 $A$ 为三阶正交矩阵、$\det A<0$，且 $\det(B-A)=-4$，求 $\det(E-AB^{\mathsf T})$。
+\end{tcolorbox}
+\begin{solution}
+三阶正交阵 $\det A=-1$。利用行列式转置不变及 $A^{\mathsf T}A=E$，
+有 \((E-AB^{\mathsf T})^{\mathsf T}=E-BA^{\mathsf T}=(A-B)A^{\mathsf T}\)，
+所以
+\[
+\det(E-AB^{\mathsf T})=\det(A-B)\det A.
+\]
+因为三阶 $\det(A-B)=-\det(B-A)=4$，故 $\boxed{-4}$。
+\end{solution}
+
+\problem{提高篇行列式填空4}{110}
+设 $A$ 为 $n$ 阶矩阵，$\det A=a\ne0$，求 $\det[(kA)^*]$（$*$ 表示伴随矩阵）。
+\end{tcolorbox}
+\begin{solution}
+伴随矩阵的元素是 $(n-1)$ 阶代数余子式，故
+$(kA)^*=k^{n-1}A^*$。又 $A$ 可逆，$A^*=aA^{-1}$，因此
+$\det A^*=a^n/a=a^{n-1}$。当 $n\ge2$，对任意实数 $k$ 有
+\[
+\boxed{\det[(kA)^*]=k^{n(n-1)}a^{n-1}}.
+\]
+若 $n=1$，伴随矩阵是由空余子式给出的 $(1)$，行列式恒为 $1$，包括 $k=0$。
+\end{solution}
+
+\problem{提高篇行列式选择1}{110}
+设 $A,B$ 为 $n$ 阶矩阵，下列结论正确的是（\quad）。（A）$|A+B|=|A|+|B|$；（B）若 $|AB|=0$，则 $A=O$ 或 $B=O$；（C）$|A-B|=|A|-|B|$；（D）$|AB|=|A||B|$。
+\end{tcolorbox}
+\begin{solution}
+行列式的乘法公式给出 $|AB|=|A||B|$，故选 $\boxed{\mathrm D}$。
+当 $n\ge2$，同取 $A=B=E_n$ 可否定（A）；取 $A=E_n$、
+$B=\operatorname{diag}(2,0,\ldots,0)$，则 $|AB|=0$ 而 $A,B$ 均非零，
+且 $|A-B|=-1\ne1=|A|-|B|$，同时否定（B）、（C）。
+若单独固定 $n=1$，四项都是标量恒等式或性质；这里按一般阶数的矩阵命题选择。
+\end{solution}
+
+\problem{提高篇行列式选择2}{110}
+四维列向量 $\alpha_1,\alpha_2,\alpha_3,\beta_1,\beta_2$ 满足 $\det(\alpha_1,\alpha_2,\alpha_3,\beta_1)=m$、$\det(\alpha_1,\alpha_2,\beta_2,\alpha_3)=n$。求 $\det(\alpha_3,\alpha_2,\alpha_1,\beta_1+\beta_2)$。（A）$m+n$；（B）$m-n$；（C）$-(m+n)$；（D）$n-m$。
+\end{tcolorbox}
+\begin{solution}
+按最后一列线性展开。倒序排列前三列只交换第 \(1\)、第 \(3\) 列，行列式变号。
+因此
+\[
+\begin{aligned}
+\det(\alpha_3,\alpha_2,\alpha_1,\beta_1)&=-m,\\
+\det(\alpha_3,\alpha_2,\alpha_1,\beta_2)
+&=-\det(\alpha_1,\alpha_2,\alpha_3,\beta_2)=n.
+\end{aligned}
+\]
+第二式最后一步用到 \(\det(\alpha_1,\alpha_2,\beta_2,\alpha_3)=n\)。
+两项相加得 \(\boxed{n-m}\)，选（D）。
+\end{solution}
+
+\problem{提高篇行列式解答1}{110}
+设 $A$ 为正交矩阵且 $|A|<0$。证明 $|E+A|=0$。
+\end{tcolorbox}
+\begin{solution}
+因 $AA^{\mathsf T}=E$，$|A|^2=1$，题设给出 $|A|=-1$。
+又 $E+A=A(E+A^{\mathsf T})$，且行列式在转置下不变，故
+\[
+|E+A|=|A|\,|E+A^{\mathsf T}|=-|E+A|.
+\]
+因此 $\boxed{|E+A|=0}$。
+\end{solution}
+
+\problem{提高篇行列式解答2}{110}
+设 $A=(a_{ij})_{n\times n}$ 是非零矩阵，且行列式 $|A|$ 每个元素 $a_{ij}$ 等于其代数余子式 $A_{ij}$。证明 $|A|\ne0$。
+\end{tcolorbox}
+\begin{solution}
+由 $a_{ij}=A_{ij}$ 得 $A^*=A^{\mathsf T}$，
+故 $AA^{\mathsf T}=AA^*=|A|E$。
+若 $|A|=0$，则左边各对角元 $\sum_j a_{ij}^2$ 全为零。
+在实数域上这迫使每一行均为零，与 $A\ne O$ 矛盾，故 $|A|\ne0$。
+实数域是必要的。例如复矩阵
+$A=\begin{pmatrix}1&i\\-i&1\end{pmatrix}$
+的代数余子式矩阵与自身相同，但 $|A|=0$。
+\end{solution}
+
+\problem{提高篇行列式解答3}{110}
+计算 $2n$ 阶行列式 $D_{2n}$：主对角线元素全为 $a$，副对角线元素全为 $b$，其余元素为零。
+\end{tcolorbox}
+\begin{solution}
+将行和列同时按 $(1,2n,2,2n-1,\ldots,n,n+1)$ 重排。两次置换的
+行列式符号相乘为 $1$，重排后的矩阵为 $n$ 个
+$\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 组成的分块对角矩阵。
+故 $\boxed{D_{2n}=(a^2-b^2)^n}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/96-提高篇行列式填空选择解答物理110页.tex
+
+\section{提高篇·线性代数第一章：行列式原书物理111页解答末题}
+% 来自后卷027；原书PDF物理第111页
+\problem{提高篇行列式解答4}{111}
+计算 $n$ 阶行列式 $D=\det\!\begin{pmatrix}1+a_1&1&\cdots&1\\1&1+a_2&\cdots&1\\\vdots&\vdots&\ddots&\vdots\\1&1&\cdots&1+a_n\end{pmatrix}$，其中 $a_i\ne0$。
+\end{tcolorbox}
+\begin{solution}
+第 $j$ 列为 $a_je_j+\boldsymbol e$，其中 $e_j$ 是第 $j$ 个标准基向量，
+$\boldsymbol e=(1,\ldots,1)^{\mathsf T}$。按列的多线性展开。
+含两列或更多 $\boldsymbol e$ 的项为零；不含 $\boldsymbol e$ 的项为 $\prod_i a_i$。
+若仅第 $j$ 列取 $\boldsymbol e$，将其展开为 $\sum_i e_i$，只有 $e_j$ 项没有重复列，
+所以这一项为 $\prod_{i\ne j}a_i$。相加得到
+\[
+\boxed{D=\prod_{i=1}^n a_i+\sum_{j=1}^n\prod_{i\ne j}a_i
+=\left(\prod_{i=1}^na_i\right)\left(1+\sum_{j=1}^n\frac1{a_j}\right)}.
+\]
+
+上式第一种写法是多项式，不含除法，所以即使允许某些 \(a_i=0\) 仍成立。
+当恰有一个 \(a_j=0\) 时，只剩 \(\prod_{i\ne j}a_i\)；
+若至少两个 \(a_i=0\)，每一项都为零。
+题设 \(a_i\ne0\) 仅用于最后的因式形式。
+\end{solution}
+
+% 来自后卷027；原书PDF物理第111页
+\problem{提高篇行列式解答5}{111}
+设 $n$ 阶行列式 $D$ 的非零元素为 $d_{i,i+1}=i$（$i=1,\ldots,n-1$）和 $d_{n,1}=n$，其余元素为零。求第 $k$ 行所有代数余子式之和 $A_{k1}+\cdots+A_{kn}$。
+\end{tcolorbox}
+\begin{solution}
+设 \(\sigma=(1\,2\,\ldots\,n)\)，令 \(P\) 的第 \(i\) 行在第 \(\sigma(i)\) 列取 \(1\)，其余元素为零。
+原行列式的矩阵是 \(\operatorname{diag}(1,2,\ldots,n)P\)，所以
+\(D=(-1)^{n-1}n!\)，其中 \((-1)^{n-1}\) 是该循环置换的符号。
+沿第 \(k\) 行展开，得 \(kA_{k,\sigma(k)}=D\)。
+若 \(j\ne\sigma(k)\)，删去第 \(j\) 列后，第 \(\sigma^{-1}(j)\ne k\) 行失去唯一非零元素，
+而该行在删去第 \(k\) 行后仍存在，故 \(A_{kj}=0\)。故
+$\boxed{\sum_{j=1}^nA_{kj}=(-1)^{n-1}\frac{n!}{k}}$。
+\end{solution}
+
+% 来自后卷027；原书PDF物理第111页
+\problem{提高篇行列式解答6}{111}
+设 $A,B$ 是三阶相似矩阵，$1,2$ 是 $A$ 的两个特征值，且 $|B|=2$。求分块对角矩阵 $\det\!\begin{pmatrix}(A+E)^{-1}&O\\O&(2B)^*\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+因 $A\sim B$，$\det A=2$，第三个特征值按代数重数计为 \(1\)。由特征多项式平移可知，
+\(A+E\) 的特征值按重数为 \(2,3,2\)，所以 \(\det(A+E)=12\ne0\)，逆矩阵存在。而 $2B$ 为三阶阵，$\det[(2B)^*]=[\det(2B)]^2=(2^3\cdot2)^2=256$。分块对角阵行列式为两块之积，等于 $\boxed{\frac{64}{3}}$。
+\end{solution}

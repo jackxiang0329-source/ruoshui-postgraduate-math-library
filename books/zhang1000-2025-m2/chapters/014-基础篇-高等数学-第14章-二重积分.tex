@@ -1,0 +1,433 @@
+% 本章主卷与后补题已按原书页码归并；已录题干与既有解答保留。
+\section{基础高等数学第14章：基础高数第14章-二重积分}
+
+\subsection{原书 PDF 物理第35页}
+% >>> SOURCE chapters/高等数学/15-二重积分原书物理35页精选.tex
+% 原始PDF：2025《张宇1000题》数学二，物理第35页、印刷第24页。
+% 对照原PDF页面图逐题录入：第14章1、2、4—12题；第3题暂缓复核。
+% 原来源分节标题：第14章二重积分：原书第35页
+\problem{第14章·1}{35}
+计算 $\displaystyle \int_0^2\mathrm dy\int_2^y\frac{y}{\sqrt{1+x^3}}\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+原积分内层上限小于下限，先反向后交换积分次序，切勿遗漏负号：
+\[
+I=-\int_0^2\mathrm dx\int_0^x\frac{y}{\sqrt{1+x^3}}\,\mathrm dy
+=-\frac12\int_0^2\frac{x^2}{\sqrt{1+x^3}}\,\mathrm dx.
+\]
+以 $u=1+x^3$ 代换，$\mathrm du=3x^2\mathrm dx$，得到
+\[
+\boxed{I=-\frac13\bigl[\sqrt{1+x^3}\bigr]_0^2=-\frac23}.
+\]
+\end{solution}
+
+
+\problem{第14章·2}{35}
+设 $t>0$，计算
+$\displaystyle I(t)=\int_0^t\mathrm dy\int_{\sqrt y}^{\sqrt t}\sqrt{1+x^3}\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+积分区域等价于 $0\le x\le\sqrt t,\ 0\le y\le x^2$。
+\[
+I(t)=\int_0^{\sqrt t}\sqrt{1+x^3}\,\mathrm dx\int_0^{x^2}\mathrm dy
+=\int_0^{\sqrt t}x^2\sqrt{1+x^3}\,\mathrm dx.
+\]
+令 $u=1+x^3$，则
+\[
+\boxed{I(t)=\frac29\left[(1+t^{3/2})^{3/2}-1\right]}.
+\]
+$t=0$ 时同式亦成立。
+\end{solution}
+
+% 原来源分节标题：基础篇二重积分第3、13—15题查漏
+% 源2025版PDF物理35—36、40页（印刷24—25、29页）。保留原印积分区域/条件、全部小问与选项。
+% 线代矩阵题原书C为错位方阵分块，零块尺寸按原书上下文；不补外部答案，出版QA后置。
+\problem{基础高数第14章·3}{35}
+设 $x\ge0,\ y\ge0$，曲线
+\[
+l_1:x^2+y^2-xy=1,\quad l_2:x^2+y^2-xy=2,
+\]
+直线 $l_3:y=\frac{\sqrt3}{3}x,\quad l_4:y=\sqrt3x$。区域 $D_1$ 由 $l_1,l_2,x=0,y=0$ 围成；$D_2$ 由 $l_1,l_2,l_3,y=0$ 围成；$D_3$ 由 $l_1,l_2,l_4,x=0$ 围成。对
+\[
+I_i=\iint_{D_i}\sqrt[3]{\,y-x\,}\,\mathrm d\sigma\quad (i=1,2,3),
+\]
+有（\quad）。
+\par (A) $I_1<I_2<I_3$\qquad (B) $I_3<I_1<I_2$
+\par (C) $I_2<I_3<I_1$\qquad (D) $I_2<I_1<I_3$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(q(x,y)=x^2+y^2-xy\)。
+第一象限内由 \(q=1\) 与 \(q=2\) 围成的
+环形区域 \(D_1\) 在坐标交换
+\((x,y)\mapsto(y,x)\) 下不变，
+而实立方根 \(\sqrt[3]{y-x}\) 变号。
+故
+\[
+I_1=\iint_{D_1}\sqrt[3]{y-x}\,\mathrm dA=0.
+\]
+\(D_2\) 是其中两条射线
+\(y=0\)、\(y=x/\sqrt3\) 之间的扇区，
+在其正面积内部有 \(y<x\)，所以 \(I_2<0\)。
+\(D_3\) 是
+\(y=\sqrt3x\) 与 \(x=0\) 之间的扇区，
+正面积内部有 \(y>x\)，所以 \(I_3>0\)。
+因此
+\[
+\boxed{I_2<I_1<I_3},\qquad\text{选 }\boxed{\mathrm D}.
+\]
+坐标交换还把 $D_2$ 双射到 $D_3$，Jacobi 行列式的绝对值为 $1$，
+因此 $I_3=-I_2$。
+\end{solution}
+
+
+
+\problem{第14章·4}{35}
+已知
+$\displaystyle f(t)=\int_1^{t^2}\mathrm dx\int_t^{\sqrt x}\sin\frac{x}{y}\,\mathrm dy$，
+求 $f'(\pi/2)$。
+\end{tcolorbox}
+\begin{solution}
+在 \(t=\pi/2>1\) 附近，内层积分区域中的 \(y\) 远离 \(0\)，可应用 Leibniz 公式。
+上端 \(x=t^2\) 处的内积分区间退化为 \([t,t]\)，故外层变上限项为零，
+只余内层下限贡献：
+\[
+f'(t)=-\int_1^{t^2}\sin(x/t)\,\mathrm dx
+=t\bigl[\cos t-\cos(1/t)\bigr].
+\]
+因此 \(\boxed{f'(\pi/2)=-\pi\cos(2/\pi)/2}\)。
+
+独立验算时，在 \(t>1\) 先反向内层有向积分。有效区域
+\(1\le x\le t^2,\ \sqrt x\le y\le t\) 改写为
+\(1\le y\le t,\ 1\le x\le y^2\)。于是
+\[
+f(t)=-\int_1^t\mathrm dy\int_1^{y^2}\sin(x/y)\,\mathrm dx,
+\]
+直接对外层上限求导，得到同一个 \(f'(t)\)。
+\end{solution}
+
+
+\problem{第14章·5}{35}
+曲线 $L$ 的极坐标方程为 $r=\sin 3\theta$，
+$0\le\theta\le\pi/3$。$D$ 为曲线围成的区域，求
+$\displaystyle\iint_D\sqrt{x^2+y^2}\,\mathrm dx\,\mathrm dy$。
+\end{tcolorbox}
+\begin{solution}
+该角度内 $\sin3\theta\ge0$，故
+\[
+I=\int_0^{\pi/3}\mathrm d\theta\int_0^{\sin3\theta}r^2\,\mathrm dr
+=\frac13\int_0^{\pi/3}\sin^3(3\theta)\,\mathrm d\theta
+=\frac19\int_0^\pi\sin^3u\,\mathrm du
+=\boxed{\frac4{27}}.
+\]
+\end{solution}
+
+
+\problem{第14章·6}{35}
+区域 $D=\{(x,y):|x|\le y,\ (x^2+y^2)^3\le y^4\}$，计算
+$\displaystyle\iint_D\frac{|x|}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy$。
+\end{tcolorbox}
+\begin{solution}
+极坐标下，$|x|\le y$ 给 $\pi/4\le\theta\le3\pi/4$；
+$r^6\le r^4\sin^4\theta$ 给 $0\le r\le\sin^2\theta$。
+在原点处被积函数可任意定义，不影响二重积分。由对称性
+\[
+\begin{aligned}
+I&=\int_{\pi/4}^{3\pi/4}\int_0^{\sin^2\theta}
+|\cos\theta|\,r\,\mathrm dr\,\mathrm d\theta\\
+&=\int_{\pi/4}^{\pi/2}\cos\theta\sin^4\theta\,\mathrm d\theta
+=\left[\frac{\sin^5\theta}{5}\right]_{\pi/4}^{\pi/2}.
+\end{aligned}
+\]
+因此 $\boxed{I=\dfrac15-\dfrac{\sqrt2}{40}}$。
+\end{solution}
+
+
+\problem{第14章·7}{35}
+$D$ 由曲线 $y=\sqrt{3(1-x^2)}$、直线 $y=\sqrt3 x$ 及 $y$ 轴围成，
+计算 $\displaystyle\iint_D(x^2+y^2)\,\mathrm dx\,\mathrm dy$。
+\end{tcolorbox}
+\begin{solution}
+两曲线第一象限交于 $x=1/\sqrt2$，故
+\[
+I=\int_0^{1/\sqrt2}
+\int_{\sqrt3 x}^{\sqrt{3(1-x^2)}}(x^2+y^2)\,\mathrm dy\,\mathrm dx.
+\]
+先积去 $y$ 得
+\[
+I=\sqrt3\int_0^{1/\sqrt2}
+\left(\sqrt{1-x^2}-2x^3\right)\,\mathrm dx.
+\]
+使用 $\int\sqrt{1-x^2}\,\mathrm dx
+=\tfrac12(x\sqrt{1-x^2}+\arcsin x)$，得到
+$\boxed{I=\dfrac{\sqrt3(\pi+1)}8}$。
+
+另取 \(x=r\cos\theta,\ y=\sqrt3\,r\sin\theta\)。椭圆内有 \(r\le1\)，
+直线与 \(y\) 轴给 \(\pi/4\le\theta\le\pi/2\)，面积元为
+\(\sqrt3 r\,\mathrm dr\,\mathrm d\theta\)。
+于是
+\[
+I=\frac{\sqrt3}{4}\int_{\pi/4}^{\pi/2}(1+2\sin^2\theta)\,\mathrm d\theta
+=\frac{\sqrt3}{4}[2\theta-\tfrac12\sin2\theta]_{\pi/4}^{\pi/2}
+=\frac{\sqrt3(\pi+1)}8.
+\]
+\end{solution}
+
+
+\problem{第14章·8}{35}
+计算 $\displaystyle\iint_D\frac{x\cos\sqrt{x^2+y^2}}{x+y}
+\,\mathrm dx\,\mathrm dy$，
+其中 $D=\{(x,y):1\le x^2+y^2\le4,\ x\ge0,\ y\ge0\}$。
+\end{tcolorbox}
+\begin{solution}
+令 $x=r\cos\theta,y=r\sin\theta$，则 $1\le r\le2$，
+$0\le\theta\le\pi/2$，于是
+\[
+I=\left(\int_1^2r\cos r\,\mathrm dr\right)
+\left(\int_0^{\pi/2}
+\frac{\cos\theta}{\cos\theta+\sin\theta}\,\mathrm d\theta\right).
+\]
+后者与把余弦换为正弦的积分相等，两者之和为 $\pi/2$，
+故角积分为 $\pi/4$。径向积分为 $[r\sin r+\cos r]_1^2$，
+所以
+\[
+\boxed{I=\frac\pi4(2\sin2+\cos2-\sin1-\cos1)}.
+\]
+\end{solution}
+
+
+\problem{第14章·9}{35}
+$D$ 由 $y=|x|$ 与 $y=1$ 围成，计算
+$\displaystyle\iint_D\frac{x^2-x\cos y-y^2}{x^2+y^2}
+\,\mathrm dx\,\mathrm dy$。
+\end{tcolorbox}
+\begin{solution}
+在 \(D=\{(x,y):|x|\le y\le1\}\) 内，唯一奇点在原点。
+奇项 \(-x\cos y/(x^2+y^2)\) 的绝对值至多为 \(1/r\)，
+乘极坐标面积元 \(r\,\mathrm dr\,\mathrm d\theta\) 后可积。
+故其积分依 \(x\mapsto-x\) 的对称性为零。
+其余部分化为
+\[
+\int_{\pi/4}^{3\pi/4}\!\!\int_0^{1/\sin\theta}
+\cos2\theta\,r\,\mathrm dr\,\mathrm d\theta
+=\frac12\int_{\pi/4}^{3\pi/4}(\csc^2\theta-2)\,\mathrm d\theta
+=\boxed{1-\frac\pi2}.
+\]
+\end{solution}
+
+
+\problem{第14章·10}{35}
+求 $\displaystyle\iint_D\sqrt{1-x^2-y^2}\,\mathrm d\sigma$，
+其中 $D=\{(x,y):x^2+y^2\le y\}$。
+\end{tcolorbox}
+\begin{solution}
+取极坐标，$0\le\theta\le\pi,\ 0\le r\le\sin\theta$，
+故
+\[
+I=\int_0^\pi\int_0^{\sin\theta}r\sqrt{1-r^2}\,\mathrm dr\,\mathrm d\theta
+=\frac13\int_0^\pi(1-|\cos\theta|^3)\,\mathrm d\theta.
+\]
+因为 $\int_0^\pi|\cos\theta|^3\,\mathrm d\theta=4/3$，
+得到 $\boxed{I=\frac\pi3-\frac49}$。
+\end{solution}
+
+
+\problem{第14章·11}{35}
+设 $D=\{(x,y):x^3\le y\le1,\ -1\le x\le1\}$，
+$f$ 为 $[-a,a]\ (a\ge1)$ 上的任意连续函数，计算
+\[
+I=\iint_D\big[(x+1)f(x)+(x-1)f(-x)\big]\sin y\,
+\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+先关于 $y$ 积分，得到
+\[
+I=\int_{-1}^1\big[(x+1)f(x)+(x-1)f(-x)\big]
+[\cos(x^3)-\cos1]\,\mathrm dx.
+\]
+记偶函数 $g(x)=\cos(x^3)-\cos1$。对含 $f(-x)$ 的积分
+作代换 $u=-x$，因 $g(-u)=g(u)$，它变成
+$-\int_{-1}^1(u+1)f(u)g(u)\,\mathrm du$，与第一项完全抵消。
+所以 $\boxed{I=0}$，不必知道 $f$ 的具体表达式。
+\end{solution}
+
+
+\problem{第14章·12}{35}
+计算
+$\displaystyle I=\int_0^1\mathrm dy\int_y^{\sqrt{2y-y^2}}
+\frac{\mathrm dx}{\sqrt{x^2+y^2}\sqrt{4-x^2-y^2}}$。
+\end{tcolorbox}
+\begin{solution}
+将区域写成 \(x\ge y\ge0,\ x^2+(y-1)^2\le1\)，再取极坐标，
+得 \(0\le\theta\le\pi/4\)、\(0\le r\le2\sin\theta\)。
+在整个区域内 \(r\le\sqrt2\)，所以除原点外被积函数至多为 \(1/(\sqrt2 r)\)。
+乘极坐标面积元 \(r\,\mathrm dr\,\mathrm d\theta\) 后可积，故可先避开原点换元再取极限。
+于是
+\[
+I=\int_0^{\pi/4}\mathrm d\theta\int_0^{2\sin\theta}
+\frac{\mathrm dr}{\sqrt{4-r^2}}
+=\int_0^{\pi/4}\arcsin(\sin\theta)\,\mathrm d\theta
+=\boxed{\pi^2/32}.
+\]
+最后利用了 \(\theta\in[0,\pi/4]\) 落在反正弦的主值范围。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/15-二重积分原书物理35页精选.tex
+
+\subsection{原书 PDF 物理第36页}
+
+\problem{基础高数第14章·13}{36}
+计算
+\[
+\iint_D f(x,y)\,\mathrm d\sigma,\qquad
+D=\{(x,y)\mid x^2+y^2\ge2x\},
+\]
+其中
+\[
+f(x,y)=\begin{cases}
+y,&1\le x\le2,\ 0\le y\le x,\\
+0,&\text{其他}.
+\end{cases}
+\]
+\end{tcolorbox}
+
+\begin{solution}
+被积函数仅在
+\(1\le x\le2,\ 0\le y\le x\) 时为 \(y\)，
+且原域 \(x^2+y^2\ge2x\) 要求
+\(y\ge\sqrt{2x-x^2}\)。
+对 \(1\le x\le2\)，
+\(\sqrt{2x-x^2}\le x\)，故有效积分域
+\[
+1\le x\le2,\quad
+\sqrt{2x-x^2}\le y\le x.
+\]
+于是
+\[
+\begin{aligned}
+I&=\int_1^2\!\mathrm dx
+\int_{\sqrt{2x-x^2}}^x y\,\mathrm dy\\
+&=\frac12\int_1^2[x^2-(2x-x^2)]\,\mathrm dx\\
+&=\int_1^2(x^2-x)\,\mathrm dx
+=\boxed{\frac56}.
+\end{aligned}
+\]
+没有误将域外被积函数取值零的部分积分进去。
+\end{solution}
+
+
+
+\problem{基础高数第14章·14}{36}
+设平面区域 $D=\{(x,y)\mid x+y\le1,\ x\ge0,\ y\ge0\}$，计算
+\[
+\iint_D\frac{e^{-(x+y)}}{\sqrt{xy}}\,\mathrm d\sigma.
+\]
+\end{tcolorbox}
+\begin{solution}
+在三角形内部取 $u=x+y$、$v=x/(x+y)$。反解
+$x=uv,\ y=u(1-v)$，Jacobi 行列式的绝对值是 $u$，
+换元将内部一一映到 $0<u<1,\ 0<v<1$。
+原被积函数非负，先在 $\varepsilon\le u,v\le1-\varepsilon$
+对应的紧子域换元，再令 $\varepsilon\downarrow0$。
+由单调收敛，其积分等于
+\[
+\left(\int_0^1e^{-u}\,\mathrm du\right)
+\left(\int_0^1\frac{\mathrm dv}{\sqrt{v(1-v)}}\right).
+\]
+因 $v=\sin^2\theta$ 将第二个积分化为
+$2\int_0^{\pi/2}\mathrm d\theta=\pi$，两因子都有限。
+故 $\boxed{I=\pi(1-e^{-1})}$。
+\end{solution}
+
+
+\problem{基础高数第14章·15（1）}{36}
+设平面区域
+\[
+D=\{(x,y)\mid 2x^2+y^2\le2\sqrt{x^2+y^2},\quad y\ge x\ge0\},
+\]
+若 $\displaystyle\iint_D\frac{f(x,y)}{\sqrt{1-x^2}}\,\mathrm d\sigma=a>0$，且 $f(x,y)$ 是 $D$ 上的连续函数。计算
+\[
+\iint_D\frac{1}{\sqrt{1-x^2}}\,\mathrm d\sigma.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+置
+\(x=r\cos\theta,\ y=r\sin\theta\)。
+题给 \(y\ge x\ge0\) 等价于
+\(\pi/4\le\theta\le\pi/2\)，
+而
+\(2x^2+y^2\le2\sqrt{x^2+y^2}\)
+在 \(r>0\) 时化为
+\[
+0\le r\le\frac2{1+\cos^2\theta}.
+\]
+函数 \(2c/(1+c^2)\) 在 \(0\le c\le 1/\sqrt2\) 上递增，
+故 \(r\cos\theta\le 2\sqrt2/3<1\)，权函数在整个 \(D\) 上连续。
+所求
+\[
+J=\iint_D\frac{\mathrm dA}{\sqrt{1-x^2}}
+=\int_{\pi/4}^{\pi/2}\!\mathrm d\theta
+\int_0^{2/(1+\cos^2\theta)}
+\frac{r\,\mathrm dr}{\sqrt{1-r^2\cos^2\theta}}.
+\]
+径向积分为
+\[
+\frac{1-\sqrt{1-[2\cos\theta/(1+\cos^2\theta)]^2}}
+{\cos^2\theta}
+=\frac2{1+\cos^2\theta},
+\]
+最后一步利用 \(0\le\cos^2\theta\le1\)
+取正确的非负平方根；在 \(\cos\theta=0\)
+按连续极限理解。
+令 \(t=\tan\theta\)，则
+\[
+J=\int_1^\infty\frac{2\,\mathrm dt}{t^2+2}
+=\boxed{\sqrt2\,\arctan\sqrt2}.
+\]
+\end{solution}
+
+
+
+\problem{基础高数第14章·15（2）}{36}
+设平面区域
+\[
+D=\{(x,y)\mid 2x^2+y^2\le2\sqrt{x^2+y^2},\quad y\ge x\ge0\},
+\]
+若 $\displaystyle\iint_D\frac{f(x,y)}{\sqrt{1-x^2}}\,\mathrm d\sigma=a>0$，且 $f(x,y)$ 是 $D$ 上的连续函数。证明：存在 $(\xi,\eta)\in D$，使得
+\[
+|f(\xi,\eta)|\ge\frac{\sqrt2}{\pi}\,a.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+记 \(w(x,y)=1/\sqrt{1-x^2}>0\)，
+由上一问
+\[
+J=\iint_Dw\,\mathrm dA
+=\sqrt2\,\arctan\sqrt2
+<\frac\pi{\sqrt2},
+\]
+因为 \(\arctan\sqrt2<\pi/2\)。
+设 \(M=\max_{(x,y)\in D}|f(x,y)|\)。
+\(D\) 为紧集，\(f\) 连续，
+所以最大值在某点 \((\xi,\eta)\in D\) 达到。
+由题给
+\(a=\iint_Dfw\,\mathrm dA>0\)，
+\[
+a\le\iint_D|f|w\,\mathrm dA
+\le M\iint_Dw\,\mathrm dA=MJ.
+\]
+所以
+\[
+|f(\xi,\eta)|=M
+\ge\frac aJ>
+\boxed{\frac{\sqrt2}{\pi}\,a}.
+\]
+也可直接令 $M_+=\max_D f$。因 $a\le M_+J$，必有某点
+$f(\xi,\eta)\ge a/J>0$。系数 $1/J$ 已最优：当 $f\equiv a/J$ 时，
+题设积分仍为 $a$，并且 $D$ 上所有点都恰好取等。
+\end{solution}
+

@@ -1,0 +1,1858 @@
+% 原书目录：基础篇 / 高等数学 / 第10章
+\section{基础篇·第10章：无穷级数}
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页62
+% >>> SOURCE chapters/高等数学/86-无穷级数-入门填空1至11物理62至63页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理62-63页，第十章无穷级数入门填空1-11，逐题对照原印。
+\subsection{第十章无穷级数：入门填空1—11（PDF物理62—63页）}
+
+\problem{第十章·入门填空(1)}{62}
+求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{(2n-1)(2n+1)}\)。
+\end{tcolorbox}
+\begin{solution}
+部分分式
+\(\frac1{(2n-1)(2n+1)}
+=\frac12(\frac1{2n-1}-\frac1{2n+1})\)，
+前 \(N\) 项和为
+\(\frac12(1-\frac1{2N+1})\)，极限
+\(\boxed{\frac12}\)。
+\end{solution}
+
+\problem{第十章·入门填空(2)}{62}
+计算 \(\displaystyle\sum_{n=1}^{\infty}\frac n{2^n}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|<1\)，由几何级数逐项求导
+\(\sum_{n\ge1}nx^n=x/(1-x)^2\)。
+令 \(x=1/2\)，得 \(\boxed2\)。
+\end{solution}
+
+\problem{第十章·入门填空(3)}{62}
+计算 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n(2n-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+\(\frac1{n(2n-1)}=\frac2{2n-1}-\frac1n\)，
+故前 \(N\) 项和为
+\(2H_{2N}-2H_N\)。
+利用 \(H_{2N}-H_N\to\ln2\) 得
+\(\boxed{2\ln2}\)。
+
+其中 $H_m=\sum_{j=1}^m1/j$。具体地，
+\[
+ H_{2N}-H_N=\frac1N\sum_{k=1}^{N}\frac1{1+k/N}
+ \longrightarrow\int_0^1\frac{\mathrm dt}{1+t}=\ln2 .
+\]
+在同一个有限部分和内拆分，可以避免分别对两个发散级数求和。
+
+\end{solution}
+
+\problem{第十章·入门填空(4)}{62}
+级数 \(\displaystyle\sum_{n=1}^{\infty}
+\frac{\sqrt{n+1}-\sqrt n}{n^p}\) 收敛，求实数 \(p\) 的范围。
+\end{tcolorbox}
+\begin{solution}
+有理化后
+\[
+\frac{\sqrt{n+1}-\sqrt n}{n^p}
+=\frac1{n^p(\sqrt{n+1}+\sqrt n)}
+\sim\frac1{2n^{p+1/2}}.
+\]
+各项均正，由正项比较判别法，
+\(\boxed{p>\frac12}\)，端点 \(p=1/2\) 为调和级数型，发散。
+\end{solution}
+
+\problem{第十章·入门填空(5)}{63}
+求 \(\displaystyle \sum_{n=0}^\infty n^2x^n\) 的和函数 \(S(x)\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|<1\)，两次对几何级数求导得
+\(\sum_{n\ge0}n^2x^n=x(1+x)/(1-x)^3\)，
+所以
+\[
+\boxed{S(x)=\frac{x(1+x)}{(1-x)^3}},\quad |x|<1.
+\]
+两端 \(x=\pm1\) 通项不趋零，均发散。
+
+使用 $\sum_{n=1}^\infty n x^n=x/(1-x)^2$ 后，
+再对它求导并乘 $x$，所得为 $x(1+x)/(1-x)^3$。
+所有求导都在 $|x|<1$ 内进行；若 $|x|\ge1$，通项不趋于零。
+
+\end{solution}
+
+\problem{第十章·入门填空(6)}{63}
+求 \(\displaystyle\sum_{n=0}^\infty\frac{2n+1}{n!}x^n\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+指数级数及其导数对所有实数乃至复数 \(x\) 收敛，
+故
+\[
+\sum_{n\ge0}\frac{2n+1}{n!}x^n
+=2x\sum_{n\ge1}\frac{x^{n-1}}{(n-1)!}
++\sum_{n\ge0}\frac{x^n}{n!}
+=\boxed{(2x+1)e^x}.
+\]
+\end{solution}
+
+\problem{第十章·入门填空(7)}{63}
+级数 \(\displaystyle\sum_{n=0}^\infty
+\frac{(-1)^n}{2n+1}x^{2n+1}\) 的收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<1$，将 $1/(1+t^2)=\sum_{n\ge0}(-1)^nt^{2n}$ 逐项积分，得到 $\arctan x$。
+在 $[-1,1]$ 上，随 $n$ 增大，交错级数项的绝对值
+$|x|^{2n+1}/(2n+1)$ 单调递减，且截断误差的绝对值不超过首个略去项，
+这一上界在整个闭区间上一致趋于零。因此和函数在端点连续，取值分别为 $\pm\pi/4$。
+当 $|x|>1$，通项不趋于零。故 $\boxed{D=[-1,1],\quad S(x)=\arctan x}$。
+\end{solution}
+
+\problem{第十章·入门填空(8)}{63}
+将 \(f(x)=1/(x^2-x)\) 展开为 \((x+1)\) 的幂级数，
+并给出实收敛域。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x+1\)，则
+\[
+f=\frac1{(t-1)(t-2)}
+=\frac1{1-t}-\frac1{2}\frac1{1-t/2}
+=\sum_{n=0}^{\infty}\left(1-\frac1{2^{n+1}}\right)t^n.
+\]
+最近奇点 \(t=1\)，半径1。因系数趋1，
+端点 \(t=\pm1\) 通项不趋零，所以
+\[
+\boxed{f(x)=\sum_{n=0}^\infty
+(1-2^{-n-1})(x+1)^n,\qquad -2<x<0}.
+\]
+\end{solution}
+
+\problem{第十章·入门填空(9)}{63}
+求幂级数
+\(\displaystyle\sum_{n=1}^{\infty}
+\frac{[2+(-1)^n]^n}{n}x^n\) 的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+偶数 \(n=2k\) 的项系数为 \(3^{2k}/(2k)\)，
+奇数 \(n=2k+1\) 的项系数为 \(1/(2k+1)\)。
+由偶数子列确定半径 \(R=1/3\)。
+在 \(x=\pm1/3\) 时，偶数项总和为
+\(\sum_{k\ge1}1/(2k)\) 发散，奇数项绝对收敛，
+故无法相消，端点均发散。
+\[
+\boxed{-\frac13<x<\frac13}.
+\]
+
+还可求和函数。拆成偶数项与奇数项，在 \(|x|<1/3\) 内两者绝对收敛。
+由 \(\sum_{k\ge1}z^k/k=-\ln(1-z)\) 和
+\(\int_0^x(1-t^2)^{-1}\,dt=\tfrac12\ln[(1+x)/(1-x)]\)，得到
+\[
+S(x)=-\tfrac12\ln(1-9x^2)+\tfrac12\ln\frac{1+x}{1-x}.
+\]
+
+对 $x\ne0$，偶数项与奇数项分别是
+$\sum_{k=1}^\infty (9x^2)^k/(2k)$ 和 $\sum_{k=0}^\infty x^{2k+1}/(2k+1)$。
+在 $|x|>1/3$ 时偶数项的大小不趋零；当 $|x|\le1/3$，
+奇数项绝对值级数由几何级数控制。
+
+\end{solution}
+
+\problem{第十章·入门填空(10)}{63}
+设 \(\sum_{n=0}^\infty a_n(2x-1)^n\)
+在 \(x=-2\) 收敛、在 \(x=3\) 发散，
+求 \(\sum_{n=0}^\infty a_nx^{2n}\) 的收敛半径。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=2x-1\)。已知 \(\sum a_n(-5)^n\) 收敛，
+而 \(\sum a_n5^n\) 发散，所以以 \(t\) 为变量的幂级数
+收敛半径恰为5（可在边界出现一端收敛另一端发散）。
+对 \(\sum a_nx^{2n}\)，令 \(t=x^2\)，当 \(|x|^2<5\) 时绝对收敛，当 \(|x|^2>5\) 时发散，
+因此所求 \(\boxed{R=\sqrt5}\)。
+
+在 $x=\pm\sqrt5$ 处都得到题设中发散的 $\sum_{n=0}^\infty a_n5^n$，
+故新级数的实收敛域也可确定为 $(-\sqrt5,\sqrt5)$。
+
+\end{solution}
+
+\problem{第十章·入门填空(11)}{63}
+\(f(x)\) 以4为周期，\(-2\le x<2\) 上有
+\[
+f(x)=\begin{cases}
+0,&-2\le x<0,\\
+2-x,&0\le x<1,\\
+x-1,&1\le x<2.
+\end{cases}
+\]
+设其傅里叶级数的和函数为 \(S(x)\)，求 \(S(9)\)。
+\end{tcolorbox}
+\begin{solution}
+由周期性 \(9\equiv1\pmod4\)。
+在 \(x=1\) 处左右极限分别为 \(1,0\)，
+分段光滑周期函数的傅里叶级数在跳跃点取左右极限平均值，
+故
+\(\boxed{S(9)=S(1)=\frac{1+0}2=\frac12}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/86-无穷级数-入门填空1至11物理62至63页.tex
+% >>> SOURCE chapters/高等数学/87-无穷级数-入门选择解答1至3物理63至64页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理63页入门选择1-3及解答1-2；第64页解答3两个原印小问。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页63
+\subsection{第十章：入门选择与收敛判别、幂级数解答（PDF第63—64页）}
+
+\problem{第十章·入门选择(1)}{63}
+设 \(\sum_{n=1}^\infty a_n\)、\(\sum_{n=1}^\infty b_n\) 均发散，
+判断必然成立者：
+(A) \(\sum(a_n+b_n)\) 发散；
+(B) \(\sum a_nb_n\) 发散；
+(C) \(\sum(-1)^na_n\) 发散；
+(D) \(\sum|a_n|\) 发散。
+\end{tcolorbox}
+\begin{solution}
+绝对收敛必推出原级数收敛，所以 $\sum a_n$ 发散时 $\sum |a_n|$ 必发散，选 $\boxed{\mathrm D}$。
+其余各项分别取下列反例：
+（A）$a_n=1/n,\ b_n=-1/n$，逐项和为零；
+（B）$a_n=b_n=1/n$，逐项积是收敛的 $\sum 1/n^2$；
+（C）$a_n=b_n=1/n$，乘 $(-1)^n$ 后得到收敛的交错调和级数。
+\end{solution}
+
+\problem{第十章·入门选择(2)}{63}
+判断
+\(\displaystyle\sum_{n=1}^\infty
+\frac{\sin(\pi\sqrt{n^2+1})}{\sqrt n}\) 的敛散性。
+原选项：(A) 绝对收敛；(B) 条件收敛；
+(C) 发散；(D) 敛散性不确定。
+\end{tcolorbox}
+\begin{solution}
+记
+\[
+\delta_n=\sqrt{n^2+1}-n
+=\frac1{\sqrt{n^2+1}+n}\sim\frac1{2n}.
+\]
+由于 \(n\) 是整数，
+\(\sin(\pi\sqrt{n^2+1})=(-1)^n\sin(\pi\delta_n)\)。
+故绝对项
+\[
+\frac{|\sin(\pi\sqrt{n^2+1})|}{\sqrt n}
+\sim\frac{\pi}{2n^{3/2}},
+\]
+与收敛 \(p\)-级数比较可知
+\(\boxed{\text{绝对收敛，选(A)}}\)。
+\end{solution}
+
+\problem{第十章·入门选择(3)}{63}
+幂级数 \(\sum_{n=0}^\infty a_n(x-2)^n\)
+在 \(x=-1\) 收敛，问其在 \(x=4\) 的敛散性：
+(A) 不确定；(B) 发散；(C) 条件收敛；(D) 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+中心为2，在 \(x=-1\) 处收敛，说明收敛半径
+至少为3。点 \(x=4\) 距中心2，严格位于保证的
+开收敛圆内，幂级数必绝对收敛。
+故 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{第十章·入门解答(1)}{63}
+判断
+\[
+\sum_{n=1}^{\infty}
+\frac1{\displaystyle\int_0^n\frac{\mathrm dx}{\sqrt[4]{1+x^4}}}
+\]
+的敛散性。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\ge1\) 时，
+\(\frac1{\sqrt[4]{1+x^4}}\le1/x\)，因此
+\[
+0<\int_0^n\frac{\mathrm dx}{\sqrt[4]{1+x^4}}
+\le1+\int_1^n\frac{\mathrm dx}{x}=1+\ln n.
+\]
+故对 \(n\ge2\)，原级数的第 \(n\) 项至少为
+\(1/(1+\ln n)\)。而当 \(n\) 足够大时
+\(1+\ln n\le n\)，所以该下界不小于 \(1/n\)，
+由比较判别法，\(\boxed{\text{原级数发散}}\)。
+此外，$1+\ln n\le n$ 对所有 $n\ge1$ 成立，
+因为 $n-1-\ln n$ 从 $n=1$ 起单调递增。
+\end{solution}
+
+\problem{第十章·入门解答(2)}{63}
+判断
+\(\displaystyle\sum_{n=1}^\infty
+\left(\frac1n-\ln\frac{n+1}{n}\right)\)
+的敛散性。
+\end{tcolorbox}
+\begin{solution}
+令 $a_n=1/n-\ln(1+1/n)$。对 $u\ge0$，
+$u-\ln(1+u)=\int_0^u t/(1+t)\,\mathrm dt$，故
+\[
+0\le a_n\le\frac1{2n^2}.
+\]
+由比较判别，原级数收敛。其前 $N$ 项和为
+$S_N=H_N-\ln(N+1)$，极限也是欧拉常数 $\boxed{\gamma}$。
+\end{solution}
+
+\problem{第十章·入门解答(3)(1)}{63--64}
+求 \(\displaystyle\sum_{n=1}^\infty x^n/n\) 的收敛半径及实收敛域。
+\end{tcolorbox}
+\begin{solution}
+幂级数比值/根值判别得到半径
+\(\boxed{R=1}\)。在 \(|x|<1\) 内和函数为
+\(-\ln(1-x)\)。在 \(x=1\) 时调和级数发散，
+在 \(x=-1\) 时交错调和级数收敛，其和为 \(-\ln2\)。
+因此 \(\boxed{\text{实收敛域 }[-1,1)}\)。
+\end{solution}
+
+\problem{第十章·入门解答(3)(2)}{63--64}
+求 \(\displaystyle\sum_{n=1}^\infty
+\frac{(2x-1)^n}{n^2\,2^n}\) 的收敛半径及实收敛域。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=(2x-1)/2=x-\frac12\)，
+所给级数就是 \(\sum_{n\ge1}u^n/n^2\)。
+以 \(x=\frac12\) 为中心的幂级数半径
+\(\boxed{R=1}\)。
+当 \(|u|<1\) 绝对收敛，且在 \(u=\pm1\)
+均因 \(\sum1/n^2\) 绝对收敛，因此
+\(\boxed{\text{实收敛域 }[-\frac12,\frac32]}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/87-无穷级数-入门选择解答1至3物理63至64页.tex
+% >>> SOURCE chapters/高等数学/88-无穷级数-入门解答4至8物理64页.tex
+% !TeX encoding = UTF-8
+% 2023汤家凤1800 数学一，原PDF物理第64页，印刷第058页。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页64
+\subsection{第十章：入门解答4—8的和函数与局部展开（PDF第64页）}
+
+\problem{第十章·入门解答(4)}{64}
+求 \(\displaystyle\sum_{n=1}^\infty(n^2+1)x^n\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+对 \(|x|<1\)，有
+\[
+\sum_{n\ge1}n^2x^n=\frac{x(1+x)}{(1-x)^3},
+\qquad \sum_{n\ge1}x^n=\frac{x}{1-x}.
+\]
+所以
+\[
+\boxed{S(x)=\frac{x(2-x+x^2)}{(1-x)^3}},\quad |x|<1.
+\]
+端点 \(x=\pm1\) 的通项不趋零，均发散。
+\end{solution}
+
+\problem{第十章·入门解答(5)}{64}
+求
+\(\displaystyle\sum_{n=0}^\infty
+\frac{(-1)^n x^{2n}}{2n+1}\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+利用
+\(\arctan x=\sum_{n=0}^\infty
+(-1)^nx^{2n+1}/(2n+1)\) 得
+\[
+\boxed{S(x)=\begin{cases}
+\dfrac{\arctan x}{x},&x\ne0,\\
+1,&x=0.
+\end{cases}}
+\]
+幂级数半径1；在 \(x=\pm1\) 时都转为收敛的
+交错级数，故实收敛域是 \(\boxed{[-1,1]}\)。
+
+端点绝对值级数为奇数项调和级数，故只条件收敛。
+在 $[-1,1]$ 上，交错余项有一致界 $1/(2N+3)$（第 $0$ 至 $N$ 项之后），
+故和函数在端点连续，得到 $S(-1)=S(1)=\pi/4$。
+
+\end{solution}
+
+\problem{第十章·入门解答(6)}{64}
+求 \(\displaystyle\sum_{n=1}^\infty\frac{x^n}{n(n+1)}\)
+的和函数。
+\end{tcolorbox}
+\begin{solution}
+拆为 \(1/[n(n+1)]=1/n-1/(n+1)\)。
+在 \(0<|x|<1\) 利用 \(\sum x^n/n=-\ln(1-x)\) 得
+\[
+\boxed{S(x)=1+\frac{1-x}{x}\ln(1-x)}.
+\]
+在 \(x=0\) 时 \(S=0\)，上式可连续延拓。
+由于 \(\sum 1/[n(n+1)]\) 绝对收敛，
+在 \(x=\pm1\) 两端也绝对收敛，并有
+\(\boxed{S(1)=1,\quad S(-1)=1-2\ln2}\)。
+实收敛域为 \([-1,1]\)。
+
+由 $|x^n/[n(n+1)]|\le1/[n(n+1)]$ 知在整个闭区间上一致收敛。
+所以在 $x=-1$ 可对公式直接取连续极限；
+在 $x=1$ 也可直接以 $\sum_{n=1}^N(1/n-1/(n+1))$ 核对和为 1。
+
+\end{solution}
+
+\problem{第十章·入门解答(7)}{64}
+求
+\(\displaystyle\sum_{n=0}^\infty
+\frac{4n^2+6n+3}{2n+1}x^{2n}\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+长除法得
+\(\frac{4n^2+6n+3}{2n+1}=2(n+1)+\frac1{2n+1}\)。
+因此 \(|x|<1\) 时
+\[
+\begin{aligned}
+S(x)&=2\sum_{n=0}^\infty(n+1)x^{2n}
++\sum_{n=0}^\infty\frac{x^{2n}}{2n+1}\\
+&=\boxed{\frac2{(1-x^2)^2}+
+\frac1{2x}\ln\frac{1+x}{1-x}},\quad x\ne0.
+\end{aligned}
+\]
+在 \(x=0\) 取极限为 \(S(0)=3\)。
+由于系数约为 \(2n\)，两端 \(x=\pm1\)
+通项不趋零，实收敛域为 \((-1,1)\)。
+\end{solution}
+
+\problem{第十章·入门解答(8)}{64}
+将 \(f(x)=1/(x^2-1)\) 展开成 \((x-2)\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x-2\)，则
+\[
+\frac1{x^2-1}=\frac1{(1+t)(3+t)}
+=\frac12\left(\frac1{1+t}-\frac1{3+t}\right).
+\]
+由几何级数
+\[
+\boxed{f(x)=\frac12\sum_{n=0}^\infty
+(-1)^n\left(1-\frac1{3^{n+1}}\right)(x-2)^n}.
+\]
+最近奇点 \(x=1\) 到中心 \(2\) 距离1，
+收敛半径 \(\boxed{R=1}\)；实收敛域为 \(1<x<3\)。
+在 \(t=\pm1\) 时通项不趋零，两个端点均发散。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/88-无穷级数-入门解答4至8物理64页.tex
+% >>> SOURCE chapters/高等数学/89-无穷级数-基础填空1至10物理64页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第64页，印刷第058页，第十章基础练习填空1—10。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页64
+\subsection{第十章：基础填空1—10（PDF物理第64页）}
+
+\problem{第十章·基础填空(1)}{64}
+若
+\(\sum_{n=1}^{\infty}(-1)^{n-1}a_n=2\)，
+\(\sum_{n=1}^{\infty}a_{2n-1}=5\)，求
+\(\sum_{n=1}^{\infty}a_n\)。
+\end{tcolorbox}
+\begin{solution}
+记收敛的奇数项和 \(O=5\)，交错号组合
+\(O-E=2\)，故偶数项和 \(E=3\)。
+两子级数分别收敛，原级数也收敛，且
+\(\boxed{O+E=8}\)。
+
+若 $A_m=\sum_{n=1}^m(-1)^{n-1}a_n$，则
+$\sum_{k=1}^N a_{2k}=\sum_{k=1}^N a_{2k-1}-A_{2N}\to3$。
+因此原级数的偶数部分和趋于 $8$；奇数部分和与相邻偶数部分和只差
+$a_{2N+1}$，而奇数子级数收敛保证 $a_{2N+1}\to0$。
+
+\end{solution}
+
+\problem{第十章·基础填空(2)}{64}
+求
+\(\displaystyle\sum_{n=1}^\infty\frac{x^n}{n\,2^n}\)
+的实收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x/2\)，由对数幂级数得
+\(S(x)=-\ln(1-x/2)\)（\(|x|<2\)）。
+在 \(x=-2\) 处是交错调和级数，收敛且值 \(-\ln2\)；
+在 \(x=2\) 处为调和级数，发散。
+\[
+\boxed{\text{收敛域 }[-2,2),\qquad S(x)=-\ln(1-x/2)}.
+\]
+
+当 $x\in[-2,0]$ 时，写 $t=-x/2$，级数成为
+$\sum_{n=1}^\infty(-1)^nt^n/n$。交错余项绝对值不超过 $1/(N+1)$，
+故在 $[-2,0]$ 上一致收敛，端点和确为内部公式的连续极限。
+
+\end{solution}
+
+\problem{第十章·基础填空(3)}{64}
+设
+\(f(x)=1/(x^2-4x+3)\)，求 \(f^{(n)}(0)\)
+（\(n=0,1,2,\ldots\)）。
+\end{tcolorbox}
+\begin{solution}
+部分分式与几何级数展开为
+\[
+f(x)=\frac1{2(1-x)}-\frac1{6(1-x/3)}
+=\sum_{n=0}^\infty
+\left(\frac12-\frac1{2\cdot3^{n+1}}\right)x^n,\quad |x|<1.
+\]
+对照泰勒系数，得到
+\[
+\boxed{f^{(n)}(0)=\frac{n!}{2}\left(1-\frac1{3^{n+1}}\right)}.
+\]
+\end{solution}
+
+\problem{第十章·基础填空(4)}{64}
+将
+\(\displaystyle f(x)=\frac{x^3}{(1-x)^2}\)
+展开成 \(x\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+\((1-x)^{-2}=\sum_{n=0}^\infty(n+1)x^n\)（\(|x|<1\)），
+故
+\[
+\boxed{\frac{x^3}{(1-x)^2}
+=\sum_{n=0}^\infty(n+1)x^{n+3}
+=\sum_{k=3}^\infty(k-2)x^k,\quad |x|<1}.
+\]
+\end{solution}
+
+\problem{第十章·基础填空(5)}{64}
+求
+\(\displaystyle\sum_{n=1}^\infty
+\frac{x^{2n+3}}{n(n+1)}\) 在 \(-1<x<1\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+由
+\(\sum_{n=1}^\infty t^n/[n(n+1)]
+=1+\frac{1-t}{t}\ln(1-t)\)
+（\(0<|t|<1\)），取 \(t=x^2\) 并乘 \(x^3\)，得
+\[
+\boxed{S(x)=x^3+x(1-x^2)\ln(1-x^2)},\quad |x|<1.
+\]
+在 \(x=0\) 两边均为0，连续延拓成立。
+\end{solution}
+
+\problem{第十章·基础填空(6)}{64}
+求幂级数
+\(\displaystyle\sum_{n=1}^{\infty}
+\frac{n}{2^n+(-3)^n}\,x^{2n-1}\)
+关于实变量 \(x\) 的收敛半径。
+\end{tcolorbox}
+\begin{solution}
+当 \(n\to\infty\)，分母由 \((-3)^n\) 主导，
+所以项的绝对值与 \(n|x|^{2n-1}/3^n\) 同阶。
+由根值判别可知
+\(|x|^2/3<1\) 时绝对收敛，
+大于1时不满足通项趋零条件；
+在 \(|x|=\sqrt3\) 时项的大小渐近于
+\(n/\sqrt3\)，亦不趋零。
+故
+\[
+\boxed{R=\sqrt3,\qquad\text{实收敛域 }(-\sqrt3,\sqrt3)}.
+\]
+\end{solution}
+
+\problem{第十章·基础填空(7)}{64}
+求
+\(\displaystyle\sum_{n=1}^\infty\frac{(x-2)^{2n}}{n\,4^n}\)
+的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=(x-2)^2/4\ge0\)。
+级数成为 \(\sum_{n\ge1}t^n/n\)，
+当 \(0\le t<1\) 收敛，在 \(t=1\) 发散。
+因此
+\[
+\boxed{0<x<4}.
+\]
+区间内和函数还可写为
+\(-\ln[1-(x-2)^2/4]\)。
+\end{solution}
+
+\problem{第十章·基础填空(8)}{64}
+计算
+\(\displaystyle\sum_{n=1}^\infty\frac{n^2+2n}{2^n}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=1/2\)，利用
+\(\sum n^2r^n=r(1+r)/(1-r)^3\) 及
+\(\sum nr^n=r/(1-r)^2\)，得
+\[
+\boxed{6+2\cdot2=10}.
+\]
+\end{solution}
+
+\problem{第十章·基础填空(9)}{64}
+设 \(f(x)=\pi x+x^2\)（\(-\pi<x<\pi\)）的
+傅里叶级数为 \(a_0/2+\sum_{n=1}^\infty
+(a_n\cos nx+b_n\sin nx)\)，求 \(b_3\)。
+\end{tcolorbox}
+\begin{solution}
+\(x^2\sin nx\) 是奇函数，
+\(b_n=\frac1\pi\int_{-\pi}^{\pi}\pi x\sin nx\,\mathrm dx
+=\int_{-\pi}^{\pi}x\sin nx\,\mathrm dx\)。
+分部积分：
+\[
+b_n=2\left[-\frac{x\cos nx}{n}
++\frac{\sin nx}{n^2}\right]_0^\pi
+=-\frac{2\pi(-1)^n}{n}.
+\]
+故 \(\boxed{b_3=\frac{2\pi}{3}}\)。
+\end{solution}
+
+\problem{第十章·基础填空(10)}{64}
+函数 \(f\) 以 \(2\pi\) 为周期，\(-\pi\le x<\pi\) 上
+\[
+f(x)=\begin{cases}
+0,&-\pi\le x<0,\\
+x,&0\le x<\pi.
+\end{cases}
+\]
+设其傅里叶级数和函数 \(S(x)\)，求 \(S(11\pi)\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(11\pi\equiv\pi\pmod{2\pi}\)，在周期拼接处
+左极限为 \(\pi\)，右极限为0。
+傅里叶级数在跳跃点取左右极限平均值，
+所以 \(\boxed{S(11\pi)=\pi/2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/89-无穷级数-基础填空1至10物理64页.tex
+% >>> SOURCE chapters/高等数学/90-无穷级数-基础选择1至8物理65至66页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第65页（印刷059），基础选择1—8；第8题选项续印于第66页。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页65
+\subsection{第十章：基础选择1—8的收敛性判定（PDF第65—66页）}
+
+\problem{第十章·基础选择(1)}{65}
+设级数 \(\sum_{n=1}^\infty a_n\) 收敛，判断必然成立者：
+(A) \(\sum(-1)^{n-1}a_n\) 收敛；
+(B) \(\sum a_n^2\) 收敛；
+(C) \(\sum(a_{2n-1}-a_{2n})\) 收敛；
+(D) \(\sum(a_n+a_{n+1})\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+原级数收敛则去掉首项后的尾级数
+\(\sum_{n\ge1}a_{n+1}\) 也收敛，
+二者和收敛，故 \(\boxed{\mathrm D}\)。
+(A)、(C) 可取收敛的交错级数
+\(a_n=(-1)^n/\sqrt n\) 使所改级数发散；
+(B) 同样以此例使 \(\sum a_n^2=\sum1/n\) 发散。
+
+上述例子中，选项（A）的通项为 $-1/\sqrt n$；
+选项（C）的通项为 $-1/\sqrt{2n-1}-1/\sqrt{2n}$，
+二者都可用正项比较判别验证发散。
+
+\end{solution}
+
+\problem{第十章·基础选择(2)}{65}
+设正项级数 \(\sum a_n\) 收敛，判断
+\(\displaystyle\sum_{n=1}^\infty
+\frac{(-1)^na_n}{\ln(n+1)}\) 的敛散性：
+(A)条件收敛；(B)绝对收敛；
+(C)发散；(D)不确定。
+\end{tcolorbox}
+\begin{solution}
+对于 \(n\ge1\)，
+\(0<a_n/\ln(n+1)\le a_n/\ln2\)。
+右边和有限，故绝对值级数收敛，
+\(\boxed{\text{绝对收敛，选(B)}}\)。
+\end{solution}
+
+\problem{第十章·基础选择(3)}{65}
+设 \(a>0\)，判断级数
+\(\displaystyle\sum_{n=1}^\infty
+\frac{(-1)^n(n+a)}{n^2}\)：
+(A)条件收敛；(B)绝对收敛；
+(C)发散；(D)不确定。
+\end{tcolorbox}
+\begin{solution}
+拆为
+\(\sum(-1)^n/n+a\sum(-1)^n/n^2\)，两部分都收敛；
+而绝对项 \((n+a)/n^2\ge1/n\)，绝对值级数发散。
+故 \(\boxed{\text{条件收敛，选(A)}}\)。
+\end{solution}
+
+\problem{第十章·基础选择(4)}{65}
+设 \(\alpha\ne0\)，判断
+\(\displaystyle\sum_{n=1}^\infty
+(-1)^n(1-\cos(\alpha/n))\)：
+(A)发散；(B)与 \(\alpha\) 有关；
+(C)条件收敛；(D)绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+由 \(0\le1-\cos t\le t^2/2\)，
+\[
+|(-1)^n(1-\cos(\alpha/n))|
+\le\frac{\alpha^2}{2n^2}.
+\]
+故 \(\boxed{\text{绝对收敛，选(D)}}\)。
+\end{solution}
+
+\problem{第十章·基础选择(5)}{65}
+设正项级数 \(\sum a_n\) 发散，
+\(S_n=a_1+\cdots+a_n\)，判断
+\(\displaystyle\sum_{n=1}^\infty
+(\frac1{S_n}-\frac1{S_{n+1}})\)：
+(A)发散；(B)收敛于 \(1/a_1\)；
+(C)收敛于0；(D)不确定。
+\end{tcolorbox}
+\begin{solution}
+因 \(S_n\uparrow+\infty\)，前 \(N\) 项望远镜求和：
+\[
+\sum_{n=1}^N\left(\frac1{S_n}-\frac1{S_{n+1}}\right)
+=\frac1{S_1}-\frac1{S_{N+1}}
+\longrightarrow\frac1{a_1}.
+\]
+故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第十章·基础选择(6)}{65}
+若正项级数 \(\sum u_n\) 收敛，则必真者：
+(A) \(\lim u_{n+1}/u_n=\rho<1\)；
+(B) \(\lim\sqrt[n]{u_n}=\rho<1\)；
+(C) \(\sum(u_n+u_{n+1})\) 收敛；
+(D) \(\sum\sqrt{u_n}\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+正项级数收敛，其去首项的尾级数收敛，故
+\(\sum(u_n+u_{n+1})\) 必收敛，选 \(\boxed{\mathrm C}\)。
+取 \(u_n=1/n^2\)，可排除(A)、(B)
+所写的严格小于1结论；
+又 \(\sum\sqrt{u_n}=\sum1/n\) 发散，排除(D)。
+\end{solution}
+
+\problem{第十章·基础选择(7)}{65}
+设 \(\sum u_n\) 收敛，判断必真者：
+(A) \(\sum u_n^2\) 收敛；
+(B) \(\sum u_n^2\) 发散；
+(C) \(\sum u_n\) 绝对收敛；
+(D) 若 \(\sum u_n\) 为正项级数，则 \(\sum u_n^2\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+若 \(u_n>0,\ \sum u_n\) 收敛，则 \(u_n\to0\)。
+足够大的 \(n\) 有 \(u_n^2\le u_n\)，所以
+由比较判别法 \(\sum u_n^2\) 收敛。
+故必真的是 \(\boxed{\mathrm D}\)。
+反例：\(u_n=(-1)^n/\sqrt n\)，级数收敛但平方级数发散；
+而 \(u_n=(-1)^n/n\) 的平方级数收敛却非绝对收敛。
+\end{solution}
+
+\problem{第十章·基础选择(8)}{65--66}
+设 \(u_n=(-1)^n\ln(1+1/\sqrt n)\)，判断
+\(\sum u_n\) 与 \(\sum u_n^2\) 的收敛性。
+选项：(A)两者都收敛；(B)两者都发散；
+(C)\(\sum u_n\) 收敛、\(\sum u_n^2\) 发散；
+(D)\(\sum u_n\) 发散、\(\sum u_n^2\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+\(b_n=\ln(1+1/\sqrt n)>0\) 单调下降至0，
+故 \(\sum(-1)^nb_n\) 由莱布尼茨判别法收敛。
+又 \(b_n\sim1/\sqrt n\)，所以
+\(u_n^2=b_n^2\sim1/n\)，平方级数发散。
+因此 \(\boxed{\mathrm C}\)；
+原级数还属于条件收敛，因为 \(\sum b_n\) 发散。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/90-无穷级数-基础选择1至8物理65至66页.tex
+% >>> SOURCE chapters/高等数学/91-无穷级数-基础选择9至20物理66至67页.tex
+% !TeX encoding = UTF-8
+% 2023汤家凤1800数学一，原PDF物理66-67页、印刷060—061。
+% 第十章基础选择(9)—(20)，题面逐图核对，选项判别保留反例与先决条件。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页66
+\subsection{第十章：基础选择9—20（原PDF第66—67页）}
+
+\problem{第十章·基础选择(9)}{66}
+设 $a_n>0$、$\sum_{n=1}^\infty a_n$ 收敛，且 $0<k<\pi/2$。判断
+$\displaystyle\sum_{n=1}^\infty (-1)^n\bigl(n\tan(k/n)\bigr)a_{2n}$ 的敛散性。
+（A）绝对收敛；（B）条件收敛；（C）发散；（D）敛散性与 $k$ 有关。
+\end{tcolorbox}
+\begin{solution}
+$n\tan(k/n)\to k$，故该正因子列有界。又 $\sum a_{2n}\le\sum a_n<\infty$，由比较判别法，原级数绝对收敛，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第十章·基础选择(10)}{66}
+若 \(\sum_{n\ge1}u_n\) 收敛，下列必收敛者：
+(A) \(\sum(-1)^nu_n/n\)；
+(B) \(\sum u_n^2\)；
+(C) \(\sum(u_{2n-1}-u_{2n})\)；
+(D) \(\sum(u_n+u_{n+1})\)。
+\end{tcolorbox}
+\begin{solution}
+收敛级数去掉首项的尾级数仍收敛，故
+\(\sum(u_n+u_{n+1})\) 必收敛，选 \(\boxed{\mathrm D}\)。
+(B)和(C)可取 \(u_n=(-1)^n/\sqrt n\) 反驳：
+原级数收敛，而平方级数和交错配对差级数均发散。
+特别需要仔细排除(A)：取
+\[
+u_n=\frac{(-1)^n}{\ln(n+1)},\qquad n\ge1.
+\]
+原级数由莱布尼茨判别法收敛，
+但(A)成为
+\(\sum_{n\ge1}1/[n\ln(n+1)]\)，
+与发散的 \(\sum1/(n\ln n)\)（自 \(n=2\) 起）
+同阶，故(A)亦可发散。
+因此原题仅有\(\boxed{\mathrm D}\)为必真选项。
+\textbf{不可以误用Dirichlet判别法：}
+权重 \((-1)^n/n\) 的总变差发散，
+不能直接从 \(\sum u_n\) 收敛推出乘积级数收敛。
+
+反例（A）的比较级数可用积分判别，
+因为 $\int_2^T\mathrm dt/(t\ln t)=\ln\ln T-\ln\ln2\to+\infty$。
+在（C）的反例中，配对后的项为
+$-(2n-1)^{-1/2}-(2n)^{-1/2}$，其绝对值不小于 $(2n)^{-1/2}$。
+
+\end{solution}
+
+\problem{第十章·基础选择(11)}{66}
+下列必真者：
+(A) 两发散级数的逐项和必发散；
+(B) 两发散级数的逐项积必发散；
+(C) \(\sum u_n\) 收敛，则 \(\sum u_n^2\) 必收敛；
+(D) 两级数一个收敛一个发散，则逐项和级数必发散。
+\end{tcolorbox}
+\begin{solution}
+若 \(\sum u_n\) 收敛而 \(\sum v_n\) 发散，
+假如 \(\sum(u_n+v_n)\) 也收敛，
+则作差 \(\sum v_n=\sum(u_n+v_n)-\sum u_n\)
+必收敛，矛盾。故 \(\boxed{\mathrm D}\)。
+(A)取相反的两个发散级数；
+(B)取 \(u_n=v_n=1/n\)；
+(C)取 \(u_n=(-1)^n/\sqrt n\)，都能排除。
+\end{solution}
+
+\problem{第十章·基础选择(12)}{66}
+下列必真者：
+(A) \(\sum u_n^2,\sum v_n^2\) 都收敛，则
+\(\sum(u_n\pm v_n)^2\) 收敛；
+(B) \(\sum u_nv_n\) 收敛，则 \(\sum u_n^2\) 或
+\(\sum v_n^2\) 收敛；
+(C) \(\sum|u_n|\) 发散，则 \(\sum u_n\) 发散；
+(D) \(u_n\le v_n,\sum v_n\) 收敛，则 \(\sum u_n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+由 $(u_n\pm v_n)^2\le2u_n^2+2v_n^2$ 和正项比较判别法，（A）成立。
+其余各项可由以下例子排除：
+（B）取 $u_n=1/\sqrt n$、$v_n=(-1)^n/\sqrt n$，积级数收敛而两个平方级数均发散；
+（C）取 $u_n=(-1)^n/n$，其绝对值级数发散而原级数收敛；
+（D）取 $u_n=-1/n$、$v_n=0$，有 $u_n\le v_n$ 且 $\sum v_n$ 收敛，而 $\sum u_n$ 发散。
+故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第十章·基础选择(13)}{66}
+两级数 \(\sum u_n\)、\(\sum v_n\) 都发散，必成立者：
+(A) \(\sum(u_n+v_n)\) 发散；
+(B) \(\sum u_nv_n\) 发散；
+(C) \(\sum u_n^2\) 与 \(\sum v_n^2\) 都发散；
+(D) \(\sum(|u_n|+|v_n|)\) 发散。
+\end{tcolorbox}
+\begin{solution}
+若 \(\sum|u_n|\) 收敛则 \(\sum u_n\) 必收敛，
+与已知矛盾。因此 \(\sum|u_n|\) 发散，
+加上非负项 \(|v_n|\) 仍发散，
+选 \(\boxed{\mathrm D}\)。
+(A)相反的两发散级数相加可得0；
+(B)取 \(u_n=v_n=1/n\)；
+(C)同例的平方级数均收敛。
+\end{solution}
+
+\problem{第十章·基础选择(14)}{66--67}
+下列必真者：
+(A) \(\sum u_n\) 收敛而 \(\sum v_n\) 发散，
+则 \(\sum u_nv_n\) 必发散；
+(B) 两者都发散，则积级数必发散；
+(C) 两者都收敛，则积级数必收敛；
+(D) \(\sum u_n\) 收敛且正项级数 \(\sum v_n\) 收敛，
+则 \(\sum u_nv_n\) 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+$\sum u_n$ 收敛蕴含 $u_n$ 有界，故存在 $M$ 使 $|u_n|\le M$。
+若 $\sum v_n$ 为收敛的正项级数，则
+$\sum |u_nv_n|\le M\sum v_n<\infty$，所以（D）成立。
+（A）取 $u_n=1/n^2$、$v_n=1/n$；
+（B）取 $u_n=v_n=1/n$；这两种情形的积级数均收敛。
+（C）取 $u_n=v_n=(-1)^n/\sqrt n$，两级数均收敛而积级数为调和级数。
+故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第十章·基础选择(15)}{67}
+设 \(a\) 为任意实常数，判断
+\[
+\sum_{n=1}^\infty\left[
+\frac{\sin(an\pi)}{n^2}
++(-1)^n\ln\frac{1+\sqrt n}{\sqrt n}
+\right].
+\]
+(A)发散；(B)条件收敛；(C)绝对收敛；(D)依赖 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+第一部分因绝对值不超过 \(1/n^2\) 而绝对收敛。
+第二部分的正量
+\(b_n=\ln(1+1/\sqrt n)\) 单调趋0，
+交错部分按莱布尼茨判别法收敛；
+但 \(b_n\sim n^{-1/2}\)，故不绝对收敛。
+给收敛但不绝对收敛的级数加一个绝对收敛级数，
+结果仍为条件收敛，且与 \(a\) 无关。
+\(\boxed{\mathrm B}\)。
+
+也可用反三角不等式直接检验绝对值级数：
+原通项的绝对值 $\ge b_n-1/n^2$，后者的部分和趋于 $+\infty$。
+此下界对所有实常数 $a$ 有效。
+
+\end{solution}
+
+\problem{第十章·基础选择(16)}{67}
+下列必真者：
+(A) \(\lim u_{n+1}/u_n<1\) 则 \(\sum u_n\) 收敛；
+(B) \(\sum u_n\) 收敛则 \(\sum(-1)^nu_n\) 收敛；
+(C) 正项级数 \(\sum u_n\) 收敛则 \(\sum u_n^2\) 收敛；
+(D) 若 \(u_n/v_n\to1\) 且 \(\sum u_n\) 收敛，
+则 \(\sum v_n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+正项级数 $\sum u_n$ 收敛时 $u_n\to0$，故充分大的 $n$ 有 $0\le u_n^2\le u_n$，由比较判别法知（C）成立。
+（A）取 $u_n=(-2)^n$，比值为 $-2$ 但通项不趋零。（B）取 $u_n=(-1)^n/n$，加上因子 $(-1)^n$ 后成为调和级数。
+（D）仍取 $u_n=(-1)^n/n$，令 $v_n=u_n+1/[n\ln(n+1)]$。有 $u_n/v_n\to1$，而 $\sum v_n$ 是收敛的交错级数与发散级数 $\sum1/[n\ln(n+1)]$ 之和，故发散。因此选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第十章·基础选择(17)}{67}
+设 \(k>0,\sum_{n\ge1}a_n^2\) 收敛，
+判断
+\(\displaystyle\sum_{n=1}^\infty
+\frac{(-1)^n|a_n|}{\sqrt{n^2+k}}\)：
+(A)发散；(B)条件收敛；(C)绝对收敛；(D)依赖于 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+由柯西—施瓦茨不等式
+\[
+\sum_{n=1}^\infty\frac{|a_n|}{\sqrt{n^2+k}}
+\le\left(\sum a_n^2\right)^{1/2}
+\left(\sum\frac1{n^2+k}\right)^{1/2}<\infty.
+\]
+故 \(\boxed{\text{绝对收敛，选(C)}}\)。
+
+上式先对 $1\le n\le N$ 的有限和应用，然后取 $N\to\infty$。
+右侧第二个因子的平方和由 $\sum_{n=1}^\infty n^{-2}$ 控制，
+从而给出对全部绝对值部分和的统一上界。
+
+\end{solution}
+
+\problem{第十章·基础选择(18)}{67}
+幂级数 \(\sum a_nx^n\)、\(\sum b_nx^n\)
+半径分别为 \(R_1,R_2\)，且 \(R_1<R_2\)。
+求 \(\sum(a_n+b_n)x^n\) 的收敛半径 \(R_0\)。
+(A) \(R_0=R_2\)；(B) \(R_0=R_1\)；
+(C) \(R_0<R_1\)；(D) \(R_0>R_2\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(|x|<R_1\)，两级数都绝对收敛；
+若 \(R_1<|x|<R_2\)，第二级数绝对收敛，
+第一级数发散，故二者之和不可能收敛
+（否则两收敛级数作差会推出第一级数收敛）。
+故
+\(\boxed{R_0=R_1}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第十章·基础选择(19)}{67}
+已知
+\(\displaystyle\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=2\)，
+求 \(\sum_{n=1}^\infty a_nx^{2n+1}\) 的收敛半径。
+(A)1；(B)\(1/2\)；(C)\(\sqrt2\)；(D)\(1/\sqrt2\)。
+\end{tcolorbox}
+\begin{solution}
+把相邻非零项比值取绝对值：
+\[
+\left|\frac{a_{n+1}x^{2n+3}}{a_nx^{2n+1}}\right|
+\longrightarrow2|x|^2.
+\]
+当 \(2|x|^2<1\) 绝对收敛，
+当 \(2|x|^2>1\) 通项不趋零；
+半径 \(\boxed{1/\sqrt2}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{第十章·基础选择(20)}{67}
+幂级数 \(\sum_{n=1}^\infty a_n(x-1)^n\)
+在 \(x=-1\) 处收敛，问在 \(x=2\)：
+(A)条件收敛；(B)绝对收敛；
+(C)发散；(D)不确定。
+\end{tcolorbox}
+\begin{solution}
+已知 \(x=-1\) 离中心1的距离为2，
+所以幂级数半径至少是2；
+\(x=2\) 离中心的距离仅为1，严格在收敛圆内，
+因此 \(\boxed{\text{绝对收敛，选(B)}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/91-无穷级数-基础选择9至20物理66至67页.tex
+% >>> SOURCE chapters/高等数学/92-无穷级数-基础选择21与解答1至8物理68页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理68页，印刷062页。基础选择21、基础解答1—8。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页68
+\subsection{第十章：基础选择21及解答1—8（原PDF第68页）}
+
+\problem{第十章·基础选择(21)}{68}
+设 \(f(x)\) 以2为周期，且 \(-1\le x<1\) 上
+\[
+ f(x)=\begin{cases}
+ -1-x,&-1\le x<0,\\
+ 2x,&0\le x<\tfrac12,\\
+ 1-x,&\tfrac12\le x<1.
+ \end{cases}
+\]
+设 \(S(x)\) 是其傅里叶级数的和函数，求
+\(S(-7/2)\)（原书选项为 \(0,3/4,1/2,1\)）。
+\end{tcolorbox}
+\begin{solution}
+由2周期，\(-7/2\equiv 1/2\pmod2\)。
+在 \(x=1/2\) 处，左极限为1，右极限为 \(1/2\)。
+分段光滑函数的傅里叶级数在跳点取左右极限平均：
+\[
+\boxed{S(-7/2)=\frac{1+\frac12}{2}=\frac34}
+\]
+对应 \(\boxed{\mathrm B}\)。这与原函数在跳点指定的值不同。
+\end{solution}
+
+\problem{第十章·基础解答(1)}{68}
+设
+\[
+f(x)=\begin{cases}x,&0\le x\le1,\\2-x,&1<x\le2,\end{cases}
+\]
+且
+\[
+S_n=\int_{2n}^{2n+2}f(x-2n)e^{-x}\,\mathrm dx
+\quad(n=0,1,\ldots).
+\]
+求 \(\displaystyle\sum_{n=0}^{\infty}S_n\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x-2n\)，则
+\(S_n=e^{-2n}A\)，其中
+\[
+A=\int_0^1ue^{-u}\,\mathrm du+
+\int_1^2(2-u)e^{-u}\,\mathrm du
+=1-\frac2e+\frac1{e^2}=(1-e^{-1})^2.
+\]
+于是原级数是公比 \(e^{-2}<1\) 的几何级数，
+\[
+\boxed{\sum_{n=0}^\infty S_n
+=\frac{(1-e^{-1})^2}{1-e^{-2}}
+=\frac{e-1}{e+1}}.
+\]
+\end{solution}
+
+\problem{第十章·基础解答(2)}{68}
+判断级数
+\(\displaystyle\sum_{n=1}^\infty
+(\sqrt{n+2}-2\sqrt{n+1}+\sqrt n)\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+令 \(d_n=\sqrt{n+1}-\sqrt n\)，则原项是
+\(d_{n+1}-d_n\)。前 \(N\) 项和
+\(d_{N+1}-d_1\)。
+由于 \(d_{N+1}=1/(\sqrt{N+2}+\sqrt{N+1})\to0\)，
+级数收敛，且
+\(\boxed{\sum_{n=1}^\infty(\cdots)=1-\sqrt2}\)。
+
+有理化得 $d_n=1/(\sqrt{n+1}+\sqrt n)$，故 $d_n$ 递减。
+因此每项 $d_{n+1}-d_n\le0$，绝对值部分和等于 $d_1-d_{N+1}$，
+由此还知原级数绝对收敛。
+
+\end{solution}
+
+\problem{第十章·基础解答(3)}{68}
+判断 \(\displaystyle\sum_{n=1}^\infty
+\ln(1+2/n^2)\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+各项为正，且
+\(0<\ln(1+2/n^2)\le2/n^2\)。
+由收敛的 \(p\)-级数 \(\sum1/n^2\) 比较，
+\(\boxed{\text{收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(4)}{68}
+判断 \(\displaystyle\sum_{n=1}^\infty
+\frac{(n+1)!}{n^{n+1}}\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+设 \(a_n=(n+1)!/n^{n+1}>0\)，则
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{n+2}{n+1}\left(\frac n{n+1}\right)^{n+1}
+\longrightarrow e^{-1}<1.
+\]
+由比值判别法，\(\boxed{\text{绝对收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(5)}{68}
+判断 $\displaystyle\sum_{n=1}^\infty n^{-(1+2/n)}$ 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+与调和级数作极限比较。由于
+\[
+\frac{n^{-(1+2/n)}}{1/n}=n^{-2/n}=\exp(-2\ln n/n)\longrightarrow1,
+\]
+所以该正项级数 $\boxed{\text{发散}}$。
+\end{solution}
+
+\problem{第十章·基础解答(6)}{68}
+判断 \(\displaystyle\sum_{n=1}^\infty
+\frac{2^n n!}{n^n}\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+设正项 \(a_n=2^nn!/n^n\)，
+\[
+\frac{a_{n+1}}{a_n}
+=2\left(\frac n{n+1}\right)^n
+\longrightarrow\frac2e<1.
+\]
+故 \(\boxed{\text{收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(7)}{68}
+判断 \(\displaystyle\sum_{n=1}^\infty
+\left(\frac{n}{2n+1}\right)^n\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+根值判别：
+\(\sqrt[n]{a_n}=n/(2n+1)\to1/2<1\)，
+故 \(\boxed{\text{收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(8)}{68}
+判断 \(\displaystyle\sum_{n=1}^\infty
+\left(1-\frac1{2n+1}\right)^{n^2}\) 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+正项 \(a_n\) 满足
+\[
+\ln\sqrt[n]{a_n}
+=n\ln\left(1-\frac1{2n+1}\right)
+\longrightarrow-\frac12.
+\]
+因此 \(\sqrt[n]{a_n}\to e^{-1/2}<1\)；
+由根值判别法，\(\boxed{\text{收敛}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/92-无穷级数-基础选择21与解答1至8物理68页.tex
+% >>> SOURCE chapters/高等数学/93-无穷级数-基础解答9至19物理68至69页.tex
+% !TeX encoding = UTF-8
+% 原书2023汤家凤1800数一，PDF物理68页及69页，印刷062—063页。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页68
+\subsection{第十章：基础解答9—19（原PDF第68—69页）}
+
+\problem{第十章·基础解答(9)}{68}
+判断 $\displaystyle\sum_{n=1}^\infty\left(\frac1{2n}-\ln\sqrt{\frac{n+1}{n}}\right)$ 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+令 $u=1/n$。原通项为
+$\tfrac12[u-\ln(1+u)]$，对 $u>0$ 为正。由
+$\ln(1+u)=u-u^2/2+O(u^3)$，通项与 $1/(4n^2)$ 等价，故按极限比较判别法 $\boxed{\text{收敛}}$。
+
+亦可直接利用 $\tfrac12(u-\ln(1+u))
+=\tfrac12\int_0^u t/(1+t)\,\mathrm dt\le u^2/4$（$u\ge0$）。
+由此得到对所有 $n\ge1$ 有效的比较上界 $1/(4n^2)$。
+
+\end{solution}
+
+\problem{第十章·基础解答(10)}{68}
+判断
+\(\displaystyle\sum_{n=1}^\infty
+(-1)^n(n^{1/n}-1)\) 的敛散性；
+若收敛，是绝对收敛还是条件收敛？
+\end{tcolorbox}
+\begin{solution}
+设 \(b_n=n^{1/n}-1>0\)（\(n>1\)）。
+函数 \(h(x)=\exp((\ln x)/x)\) 在 \(x>e\)
+上严格递减，且趋于1，故 \(b_n\) 最终单调降至0。
+原级数由莱布尼茨判别法收敛。
+另一方面
+\[
+b_n=e^{(\ln n)/n}-1\sim\frac{\ln n}{n},
+\]
+而 \(\sum_{n\ge2}(\ln n)/n\) 发散（积分判别），
+因此 \(\boxed{\text{条件收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(11)}{68}
+设 \(a\ne0\)，判断
+\(\displaystyle\sum_{n=1}^\infty
+\sin\bigl(\pi\sqrt{n^2+a^2}\bigr)\) 的敛散性；
+若收敛，是绝对收敛还是条件收敛？
+\end{tcolorbox}
+\begin{solution}
+令
+\(\delta_n=\sqrt{n^2+a^2}-n
+=a^2/(\sqrt{n^2+a^2}+n)\sim a^2/(2n)>0\)。
+则
+\[
+\sin\bigl(\pi\sqrt{n^2+a^2}\bigr)
+=(-1)^n\sin(\pi\delta_n)
+=(-1)^n\left(\frac{\pi a^2}{2n}+O(n^{-3})\right).
+\]
+原级数是交错调和级数的常数倍加上绝对可和的余项，
+故收敛；而其绝对项渐近于 \(\pi a^2/(2n)\)，
+故不绝对收敛。
+\(\boxed{\text{条件收敛}}\)。
+
+余项可由恒等式精确控制：
+\[
+ \delta_n-\frac{a^2}{2n}
+ =-\frac{a^2\delta_n}{2n(\sqrt{n^2+a^2}+n)}=O(n^{-3}) .
+\]
+再用 $\sin(\pi\delta_n)=\pi\delta_n+O(\delta_n^3)$ 即得
+所用的可绝对求和的误差估计。
+
+\end{solution}
+
+\problem{第十章·基础解答(12)}{68}
+设 \(\sum a_n\)、\(\sum c_n\) 收敛，且
+\(a_n\le b_n\le c_n\)（\(n=1,2,\ldots\)）。
+证明 \(\sum b_n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+令 \(d_n=b_n-a_n\)。由于
+\(0\le d_n\le c_n-a_n\)，且右端逐项非负，
+\(\sum(c_n-a_n)=\sum c_n-\sum a_n\) 收敛。
+由正项级数比较判别法，\(\sum d_n\) 收敛。
+从而 \(\sum b_n=\sum a_n+\sum d_n\) 收敛。
+\end{solution}
+
+\problem{第十章·基础解答(13)}{68}
+设正项级数 \(\sum_{n\ge1}u_n\) 收敛。
+证明 \(\sum_{n\ge1}\sqrt{u_nu_{n+1}}\) 收敛，
+并说明反之不成立。
+\end{tcolorbox}
+\begin{solution}
+由算术—几何平均不等式，
+\(\sqrt{u_nu_{n+1}}\le(u_n+u_{n+1})/2\)，
+其右侧可和，所以所求级数收敛。
+反例：令 \(u_{2k-1}=1/k,\ u_{2k}=1/k^3\)，
+则 \(\sum u_n\) 包含发散的奇数项调和级数；
+但每项 \(\sqrt{u_nu_{n+1}}\) 都是 \(O(k^{-2})\)
+（相邻奇偶配对均如此），故其和收敛。
+
+反例中，两个相邻配对依次为
+$\sqrt{u_{2k-1}u_{2k}}=1/k^2$ 和
+$\sqrt{u_{2k}u_{2k+1}}=1/\sqrt{k^3(k+1)}\le1/k^2$。
+故该正项积级数的全部部分和均受 $2\sum_{k=1}^\infty k^{-2}$ 控制。
+
+\end{solution}
+
+\problem{第十章·基础解答(14)}{68}
+设 \(\sum a_n\) 是发散的正项级数，
+\(S_n=\sum_{k=1}^na_k\)。证明
+\(\displaystyle\sum_{n=1}^\infty(-1)^n/S_n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+因为 \(a_n>0\)，故 \(S_n\) 严格递增；
+又正项级数发散即 \(S_n\to+\infty\)。
+因此 \(1/S_n>0\) 单调递减至0，
+由莱布尼茨判别法
+\(\boxed{\sum(-1)^n/S_n\text{ 收敛}}\)。
+绝对收敛性依赖于 $S_n$ 的增长速度。例如 $a_n=1$ 时绝对值级数是
+调和级数；$a_n=2n-1$ 时 $S_n=n^2$，绝对值级数收敛。
+\end{solution}
+
+\problem{第十章·基础解答(15)(1)}{69}
+已知 \(a_1=2\)，
+\(a_{n+1}=\tfrac12(a_n+1/a_n)\)。
+证明 \(\lim_{n\to\infty}a_n\) 存在并求极限。
+\end{tcolorbox}
+\begin{solution}
+由算术—几何平均 \(a_{n+1}\ge1\)，
+且对 \(a_n>1\) 有
+\(a_{n+1}-a_n=(1-a_n^2)/(2a_n)<0\)。
+数列自 \(n=1\) 起有下界1且递减，故极限 \(L\ge1\) 存在。
+代入连续递推关系 \(L=(L+1/L)/2\)
+得 \(L^2=1\)，故 \(\boxed{L=1}\)。
+\end{solution}
+
+\problem{第十章·基础解答(15)(2)}{69}
+同上 \(a_1=2\)，
+\(a_{n+1}=\tfrac12(a_n+1/a_n)\)。
+证明级数
+\(\displaystyle\sum_{n=1}^\infty
+(a_n/a_{n+1}-1)\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+由上一问 $a_n\ge a_{n+1}\ge1$、$a_n\to1$，故逐项有
+\[
+0\le\frac{a_n}{a_{n+1}}-1
+=\frac{a_n-a_{n+1}}{a_{n+1}}
+\le a_n-a_{n+1}.
+\]
+右端从 $n=1$ 到 $N$ 望远镜求和为 $2-a_{N+1}$，趋于1。
+所以原级数收敛，且其和不大于1。
+\end{solution}
+
+\problem{第十章·基础解答(16)}{69}
+设 \(u_n>0\)，\(S_n=u_1+\cdots+u_n\)。
+证明 \(\displaystyle\sum_{n=1}^\infty u_n/S_n^2\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+\(S_n\ge S_{n-1}>0\)（\(n\ge2\)），从而
+\[
+0\le\frac{u_n}{S_n^2}
+\le\frac{u_n}{S_{n-1}S_n}
+=\frac1{S_{n-1}}-\frac1{S_n}.
+\]
+右侧从 \(n=2\) 起望远镜求和
+不超过 \(1/S_1\)。
+再补有限首项 \(u_1/S_1^2\)，故收敛。
+\end{solution}
+
+\problem{第十章·基础解答(17)(1)}{69}
+设正项级数 \(\sum a_n\)、\(\sum b_n\) 均收敛。
+证明 \(\displaystyle\sum_{n=1}^\infty\sqrt{a_nb_n}\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+由 \(2\sqrt{a_nb_n}\le a_n+b_n\)，
+右侧对应两个正项收敛级数，原级数收敛。
+\end{solution}
+
+\problem{第十章·基础解答(17)(2)}{69}
+设正项级数 \(\sum a_n\) 收敛。
+证明 \(\displaystyle\sum_{n=1}^\infty\sqrt{a_n}/n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+对前 \(N\) 项用柯西—施瓦茨不等式，
+\[
+\sum_{n=1}^N\frac{\sqrt{a_n}}n
+\le\left(\sum_{n=1}^Na_n\right)^{1/2}
+\left(\sum_{n=1}^N\frac1{n^2}\right)^{1/2}.
+\]
+右侧独立于 \(N\) 有统一上界，且左侧正项部分和单调，
+故原级数收敛。
+\end{solution}
+
+\problem{第十章·基础解答(18)}{69}
+判断
+\(\displaystyle\sum_{n=2}^\infty
+\sin(n\pi+1/\ln n)\) 的敛散性；
+若收敛，是绝对还是条件收敛？
+\end{tcolorbox}
+\begin{solution}
+令 \(b_n=\sin(1/\ln n)\)。对充分大的 \(n\)，
+\(1/\ln n\in(0,\pi/2)\) 单调减至0，
+故 \(b_n>0\) 最终单调趋零。
+\(\sin(n\pi+1/\ln n)=(-1)^nb_n\)，
+原级数由莱布尼茨判别法收敛。
+但 \(b_n\sim1/\ln n\)，且
+\(\sum_{n\ge2}1/\ln n\) 发散（充分大时 \(1/\ln n\ge1/n\)），
+所以 \(\boxed{\text{条件收敛}}\)。
+\end{solution}
+
+\problem{第十章·基础解答(19)(1)}{69}
+设 \(\sum a_n,\sum b_n\) 为正项级数，
+\(a_n/b_n\to0\)。
+若 \(\sum b_n\) 收敛，证明 \(\sum a_n\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+对于充分大的 \(n\)，\(a_n/b_n\le1\)，
+即 \(0<a_n\le b_n\)。
+由正项比较判别法，\(\sum a_n\) 收敛。
+\end{solution}
+
+\problem{第十章·基础解答(19)(2)}{69}
+同上 \(a_n,b_n>0\)、\(a_n/b_n\to0\)。
+若 \(\sum a_n\) 发散，证明 \(\sum b_n\) 发散。
+\end{tcolorbox}
+\begin{solution}
+若 \(\sum b_n\) 收敛，则由(1)知
+\(\sum a_n\) 必收敛，与题设矛盾。
+所以 \(\boxed{\sum b_n\text{ 发散}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/93-无穷级数-基础解答9至19物理68至69页.tex
+% >>> SOURCE chapters/高等数学/94-无穷级数-基础解答20至30物理69页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第69页（原书印刷063页），第十章基础解答20—30。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页69
+\subsection{第十章：基础解答20—30（原PDF第69页）}
+
+\problem{第十章·基础解答(20)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty(-1)^{n+1}\frac{x^n}{n}\)
+的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+幂级数的收敛半径是1。
+在 \(x=1\) 时成为交错调和级数，收敛；
+在 \(x=-1\) 时成为 \(-\sum1/n\)，发散。
+因此 \(\boxed{(-1,1]}\)，且在 \(|x|<1\)
+和函数是 \(\ln(1+x)\)。
+\end{solution}
+
+\problem{第十章·基础解答(21)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty
+\frac{2n-1}{2^n}x^{2n-2}\) 的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x^2/2\)，原级数等于
+\(\frac12\sum_{n=1}^\infty(2n-1)t^{n-1}\)。
+对 \(t<1\) 绝对收敛，其和为
+\[
+\frac12\left(\frac{2}{(1-t)^2}
+-\frac1{1-t}\right)
+=\frac{1+t}{2(1-t)^2}.
+\]
+由于 \(t\ge0\)，条件 \(t<1\) 等价于 \(|x|<\sqrt2\)；
+当 \(|x|=\sqrt2\) 时项为 \((2n-1)/2\)，不趋零。
+故实收敛域为 \(\boxed{(-\sqrt2,\sqrt2)}\)。
+\end{solution}
+
+\problem{第十章·基础解答(22)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty
+(-1)^{n+1}\frac{(x-1)^n}{n^2}\)
+的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+中心为 \(x=1\)，收敛半径1。
+当 \(|x-1|=1\) 时，绝对值级数
+均为 \(\sum1/n^2\)，因此两端都绝对收敛。
+所以 \(\boxed{[0,2]}\)。
+\end{solution}
+
+\problem{第十章·基础解答(23)}{69}
+求
+\(\displaystyle\sum_{n=1}^\infty
+\frac{(2^n+3^n)x^n}{n}\)
+的实收敛域。
+\end{tcolorbox}
+\begin{solution}
+可拆为 \(\sum(2x)^n/n+\sum(3x)^n/n\)；
+其收敛半径取较小者 \(R=1/3\)。
+在 \(x=1/3\) 处第二项成为调和级数而发散；
+在 \(x=-1/3\) 处第一项绝对收敛，
+第二项为交错调和级数，故收敛。
+因此实收敛域
+\(\boxed{[-1/3,1/3)}\)。
+
+直接看系数可得 $\sqrt[n]{(2^n+3^n)/n}=3[(1+(2/3)^n)/n]^{1/n}\to3$，
+也就排除了半径外的所有点。左端点的绝对值级数仍含调和级数，
+所以左端点为条件收敛。
+
+\end{solution}
+
+\problem{第十章·基础解答(24)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty
+(-1)^{n-1}\frac{2^{2n-1}}{2n-1}x^{2n-1}\)
+的和函数。
+\end{tcolorbox}
+\begin{solution}
+令 \(m=n-1\)，原级数就是
+\[
+\sum_{m=0}^\infty\frac{(-1)^m(2x)^{2m+1}}{2m+1}
+=\boxed{\arctan(2x)}.
+\]
+在 \(|x|<1/2\) 可由几何级数逐项积分；
+在端点 \(x=\pm1/2\) 为交错级数，仍收敛，
+和可由Abel连续性取极限为 \(\pm\pi/4\)。
+实收敛域为 \(\boxed{[-1/2,1/2]}\)。
+\end{solution}
+
+\problem{第十章·基础解答(25)}{69}
+求 \(\displaystyle\sum_{n=1}^\infty
+\frac n{4^n}x^{n-1}\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|<4\) 内由
+\(\sum_{n=1}^\infty n t^{n-1}=(1-t)^{-2}\) 得
+\[
+\boxed{S(x)=\frac1{4(1-x/4)^2}
+=\frac4{(4-x)^2}}.
+\]
+在 \(x=\pm4\) 时通项大小 \(n/4\) 不趋零，
+两端均发散。
+\end{solution}
+
+\problem{第十章·基础解答(26)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty n x^{n+1}\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+因 \(\sum_{n\ge1}nx^n=x/(1-x)^2\)（\(|x|<1\)），
+故
+\[
+\boxed{\sum_{n=1}^\infty n x^{n+1}=\frac{x^2}{(1-x)^2}},
+\qquad |x|<1.
+\]
+在 \(x=\pm1\) 时通项不趋零。
+\end{solution}
+
+\problem{第十章·基础解答(27)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty n(n+1)x^n\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+对 \(|x|<1\) 的几何级数连续求导，
+\[
+\sum_{n\ge1}n(n+1)x^n
+=\sum n(n-1)x^n+2\sum nx^n
+=\frac{2x^2}{(1-x)^3}+\frac{2x}{(1-x)^2}
+=\boxed{\frac{2x}{(1-x)^3}}.
+\]
+
+若 $|x|\ge1$，第 $n$ 项的绝对值至少为 $n(n+1)$，
+因而通项不趋于零。实收敛域是 $\boxed{(-1,1)}$。
+
+\end{solution}
+
+\problem{第十章·基础解答(28)}{69}
+求幂级数
+\(\displaystyle\sum_{n=0}^\infty\frac{n+1}{n!}x^n\)
+的和函数。
+\end{tcolorbox}
+\begin{solution}
+指数级数对任意实数或复数绝对收敛，
+\[
+\sum_{n\ge0}\frac{n+1}{n!}x^n
+=x\sum_{n\ge1}\frac{x^{n-1}}{(n-1)!}
++\sum_{n\ge0}\frac{x^n}{n!}
+=\boxed{(x+1)e^x}.
+\]
+\end{solution}
+
+\problem{第十章·基础解答(29)}{69}
+求幂级数
+\(\displaystyle\sum_{n=1}^\infty
+\frac n{n+1}(x+1)^n\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+置 \(t=x+1\)，在 \(|t|<1\) 时，
+\[
+\begin{aligned}
+\sum_{n\ge1}\frac n{n+1}t^n
+&=\sum_{n\ge1}t^n-\sum_{n\ge1}\frac{t^n}{n+1}\\
+&=\frac{t}{1-t}-\left(-\frac{\ln(1-t)}{t}-1\right)\\
+&=\boxed{\frac1{1-t}+\frac{\ln(1-t)}{t}}.
+\end{aligned}
+\]
+在 \(t=0\) 按原级数和为0，右式取连续极限也为0。
+当 \(t=\pm1\) 时，通项大小趋1而不趋零，
+实收敛域 \(\boxed{-2<x<0}\)。
+\end{solution}
+
+\problem{第十章·基础解答(30)}{69}
+求幂级数
+\(\displaystyle\sum_{n=0}^\infty(2n+1)x^n\)
+的收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|<1\)：
+\[
+S(x)=2\sum_{n\ge1}nx^n+\sum_{n\ge0}x^n
+=\frac{2x}{(1-x)^2}+\frac1{1-x}
+=\boxed{\frac{1+x}{(1-x)^2}}.
+\]
+在 \(x=1\) 或 \(-1\)，通项不趋零，均发散，
+故实收敛域 \(\boxed{(-1,1)}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/94-无穷级数-基础解答20至30物理69页.tex
+% >>> SOURCE chapters/高等数学/95-无穷级数-基础解答31至38物理70页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理70页、原印064页。第十章基础解答31—38。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页70
+\subsection{第十章：基础解答31—38（原PDF第70页）}
+
+\problem{第十章·基础解答(31)}{70}
+求
+\(\displaystyle\sum_{n=1}^\infty\frac{x^{n-1}}{2^n n}\)
+的实收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+对 \(0<|x|<2\)，
+\[
+S(x)=\frac1x\sum_{n\ge1}\frac{(x/2)^n}{n}
+=\boxed{-\frac{\ln(1-x/2)}{x}}.
+\]
+当 \(x=0\) 时原级数只有 \(n=1\) 项不为零，
+\(S(0)=1/2\)，与右式的可去奇点极限一致。
+在 \(x=-2\) 时，
+\(\sum (-1)^{n-1}/(2n)\) 条件收敛，且
+\(S(-2)=\ln2/2\)；在 \(x=2\) 时成为
+\(\sum1/(2n)\)，发散。
+所以 \(\boxed{\text{实收敛域 }[-2,2)}\)。
+
+令 $t=-x/2$。在 $x\in[-2,0]$ 上原级数变为
+$\tfrac12\sum_{n=1}^\infty(-1)^{n-1}t^{n-1}/n$。
+交错余项统一受 $1/[2(N+1)]$ 控制，故和函数在 $x=-2$ 连续，
+将内部公式取极限得到 $S(-2)=\ln2/2$。
+
+\end{solution}
+
+\problem{第十章·基础解答(32)}{70}
+求
+\(\displaystyle\sum_{n=1}^\infty
+\frac{(x^2+x+1)^n}{n(n+1)}\) 的收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+置 \(t=x^2+x+1=(x+\tfrac12)^2+\tfrac34>0\)。
+原级数相当于 \(\sum t^n/[n(n+1)]\)，
+在 \(0<t\le1\) 收敛（\(t=1\) 绝对收敛），
+在 \(t>1\) 通项不趋零。
+不等式 \(t\le1\iff x(x+1)\le0\)，故
+\(\boxed{\text{实收敛域 }[-1,0]}\)。
+在 \(-1<x<0\) 时，
+\[
+\boxed{S(x)=1+\frac{1-t}{t}\ln(1-t)},
+\quad t=x^2+x+1.
+\]
+端点 \(x=0,-1\) 均有 \(t=1\)，
+和为 \(\sum_{n\ge1}1/[n(n+1)]=1\)；
+公式中的 \((1-t)\ln(1-t)\) 取极限为零。
+\end{solution}
+
+\problem{第十章·基础解答(33)}{70}
+设 \(|x|<1\)，求
+\[
+S(x)=1+\sum_{n=1}^\infty(-1)^n\frac{x^{2n}}{2n}
+\]
+的和函数及其极值。
+\end{tcolorbox}
+\begin{solution}
+由对数幂级数
+\[
+\boxed{S(x)=1-\tfrac12\ln(1+x^2)},\quad -1<x<1.
+\]
+求导
+\(S'(x)=-x/(1+x^2)\)，
+故 \(S\) 在 \((-1,0)\) 递增，在 \((0,1)\) 递减，
+唯一极大值是 \(\boxed{S(0)=1}\)。
+若问\textbf{整个开区间的最小值}，由于
+\(\lim_{x\to\pm1}S(x)=1-\frac12\ln2\)，
+但 \(\pm1\) 不属于题定区间，故只存在下确界
+\(\boxed{1-\frac12\ln2}\)，并\textbf{不取到最小值}。
+\end{solution}
+
+\problem{第十章·基础解答(34)(1)}{70}
+验证
+\[
+y=x+\sum_{n=0}^\infty
+\frac{x^{n+2}}{(n+1)(n+2)}
+\]
+满足微分方程 \((1-x)y'+y=1+x\)。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<1$ 可逐项求导，得
+\[
+y'=1+\sum_{n=0}^\infty\frac{x^{n+1}}{n+1},
+\qquad
+y''=\sum_{n=0}^\infty x^n=\frac1{1-x}.
+\]
+所以 $\bigl[(1-x)y'+y\bigr]'=(1-x)y''=1$。
+又 $y(0)=0$、$y'(0)=1$，于是 $\boxed{(1-x)y'+y=1+x}$。
+
+上述验证在开区间 $(-1,1)$ 上成立。虽然原幂级数在 $x=1$ 也收敛，
+但 $y'(x)=1-\ln(1-x)$ 在 $x\uparrow1$ 时趋于无穷，
+由中值定理，$y$ 在 $x=1$ 的左差商也趋于无穷，
+故此处无有限左导数，不能在该点按通常意义代入微分方程。
+
+\end{solution}
+
+\problem{第十章·基础解答(34)(2)}{70}
+求上题幂级数
+\(\displaystyle y=x+\sum_{n=0}^\infty
+\frac{x^{n+2}}{(n+1)(n+2)}\) 的和函数。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<1$ 内逐项积分 $y'=1-\ln(1-x)$，并用 $y(0)=0$，得
+\[
+y=2x+(1-x)\ln(1-x).
+\]
+当 $|x|\le1$ 时，级数的各项绝对值由可求和的 $1/[(n+1)(n+2)]$ 控制，所以在闭区间上一致收敛。由连续性，$y(-1)=-2+2\ln2$，$y(1)=2$。若 $|x|>1$，通项不趋零。综上，收敛域为 $\boxed{[-1,1]}$，在 $x=1$ 处将上式按极限延拓。
+\end{solution}
+
+\problem{第十章·基础解答(35)}{70}
+将 \(f(x)=\arctan x\) 展开成 \(x\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|<1\)，
+\((\arctan x)'=1/(1+x^2)=\sum_{n\ge0}(-1)^nx^{2n}\)。
+由 \(f(0)=0\) 逐项积分，
+\[
+\boxed{\arctan x=\sum_{n=0}^\infty
+\frac{(-1)^n x^{2n+1}}{2n+1}},\quad |x|<1.
+\]
+在 \(x=\pm1\) 时分别为收敛交错级数，
+和为 \(\pm\pi/4\)，实收敛域可扩大为 \([-1,1]\)。
+\end{solution}
+
+\problem{第十章·基础解答(36)}{70}
+将 \(f(x)=1/x^2\) 展开成 \((x-2)\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x-2\)，则
+\[
+\frac1{x^2}=\frac1{4}(1+t/2)^{-2}
+=\boxed{\frac14\sum_{n=0}^\infty
+(-1)^n(n+1)\left(\frac{x-2}{2}\right)^n}.
+\]
+收敛半径 \(2\)，实收敛域 \(0<x<4\)；
+两个边界点上通项不趋零，均发散。
+\end{solution}
+
+\problem{第十章·基础解答(37)}{70}
+将 \(f(x)=\ln x\) 展开成 \((x-2)\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=(x-2)/2\)，则
+\[
+\boxed{\ln x=\ln2+\sum_{n=1}^\infty
+\frac{(-1)^{n-1}}n\left(\frac{x-2}{2}\right)^n}.
+\]
+在 \(|t|<1\) 逐项成立；
+在 \(t=1\)（\(x=4\)）交错级数收敛且和为 \(\ln4\)；
+在 \(t=-1\)（\(x=0\)）成为负调和级数而发散。
+因此实收敛域为 \(\boxed{0<x\le4}\)。
+
+在 $0\le t\le1$ 上，交错级数的余项绝对值至多为 $1/(N+1)$，
+所以其和在 $t=1$ 连续；取 $t\uparrow1$，有
+$\ln2+\ln(1+t)\to\ln4$。
+
+\end{solution}
+
+\problem{第十章·基础解答(38)}{70}
+将
+\(\displaystyle f(x)=\frac14\ln\frac{1+x}{1-x}
++\frac12\arctan x-x\)
+展开成 \(x\) 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+对 \(|x|<1\)，
+\[
+\frac14\ln\frac{1+x}{1-x}
+=\frac12\sum_{n\ge0}\frac{x^{2n+1}}{2n+1},
+\qquad
+\frac12\arctan x
+=\frac12\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}.
+\]
+相加后奇数 \(n\) 项抵消、偶数 \(n=2k\) 项保留，
+再去掉 \(k=0\) 的 \(x\)，得到
+\[
+\boxed{f(x)=\sum_{k=1}^\infty\frac{x^{4k+1}}{4k+1}},
+\quad |x|<1.
+\]
+当 \(x=\pm1\) 时，该级数分别与正/负调和子级数同阶，
+都发散，故实收敛域是 \((-1,1)\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/95-无穷级数-基础解答31至38物理70页.tex
+% >>> SOURCE chapters/高等数学/96-无穷级数-基础解答39至41傅里叶物理70页.tex
+% !TeX encoding = UTF-8
+% 2023汤家凤1800题数学一，原PDF物理70页，印刷064页。
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页70
+\subsection{第十章：微分方程和傅里叶级数基础解答39—41（PDF第70页）}
+
+\problem{第十章·基础解答(39)(1)}{70}
+设幂级数 \(y=2+\sum_{n=1}^\infty x^{2n}/(2n)!\)。
+求其收敛域。
+\end{tcolorbox}
+\begin{solution}
+由相邻非零偶数项之比
+\[
+\left|\frac{x^{2n+2}/(2n+2)!}{x^{2n}/(2n)!}\right|
+=\frac{|x|^2}{(2n+2)(2n+1)}\longrightarrow0
+\]
+对任意实数 \(x\ne0\) 成立，且 \(x=0\) 时级数显然收敛，故收敛域
+\(\boxed{\mathbb R}\)（复平面内则整函数）。
+\end{solution}
+
+\problem{第十章·基础解答(39)(2)}{70}
+证明上述幂级数满足 \(y''-y=-1\)。
+\end{tcolorbox}
+\begin{solution}
+该幂级数的收敛半径为无穷，由幂级数逐项求导定理，可在整个实轴上逐项两次求导：
+\[
+y''=\sum_{n=1}^\infty\frac{x^{2n-2}}{(2n-2)!}
+=1+\sum_{m=1}^\infty\frac{x^{2m}}{(2m)!}
+=y-1.
+\]
+故 \(\boxed{y''-y=-1}\)。
+\end{solution}
+
+\problem{第十章·基础解答(39)(3)}{70}
+求上述幂级数的和函数。
+\end{tcolorbox}
+\begin{solution}
+由双曲余弦的泰勒级数
+\(\cosh x=1+\sum_{n\ge1}x^{2n}/(2n)!\)，
+故 \(\boxed{y=1+\cosh x}\)，适用于所有 \(x\in\mathbb R\)。
+它也满足(2)的微分方程且初值为 \(y(0)=2,y'(0)=0\)。
+\end{solution}
+
+\problem{第十章·基础解答(40)}{70}
+设 \(f(x)\) 以 \(2\pi\) 为周期，且
+\(f(x)=|x|\)（\(-\pi\le x<\pi\)）。
+求傅里叶级数，并据此计算
+\(\displaystyle\sum_{n=1}^\infty1/n^2\)。
+\end{tcolorbox}
+\begin{solution}
+函数为偶函数，\(b_n=0\)；
+\[
+\frac{a_0}2=\frac1\pi\int_0^\pi x\,\mathrm dx=\frac\pi2,
+\quad
+a_n=\frac2\pi\int_0^\pi x\cos nx\,\mathrm dx
+=\frac{2[(-1)^n-1]}{\pi n^2}.
+\]
+因此
+\[
+\boxed{|x|=\frac\pi2-\frac4\pi
+\sum_{k=0}^\infty\frac{\cos\bigl((2k+1)x\bigr)}{(2k+1)^2}},
+\quad -\pi\le x\le\pi
+\]
+（此处端点以连续的周期延拓值理解）。
+令 \(x=0\) 得
+\(\sum_{k\ge0}(2k+1)^{-2}=\pi^2/8\)。
+若 \(T=\sum_{n\ge1}1/n^2\)，偶数项和为 \(T/4\)，
+故 \(3T/4=\pi^2/8\)，
+\(\boxed{T=\pi^2/6}\)。
+
+周期延拓在 $\pm\pi$ 处左右极限均为 $\pi$，在 $x=0$ 处也连续。
+由分段光滑函数的傅里叶收敛定理，级数在这些点同样收敛到函数值，
+因此在 $x=0$ 代入级数求和有效。
+
+\end{solution}
+
+\problem{第十章·基础解答(41)}{70}
+设 \(f(x)=|x|\)（\(|x|<\pi/2\)），而
+\(f(x)=0\)（\(\pi/2\le|x|\le\pi\)），
+将其作 \(2\pi\) 周期延拓并求傅里叶级数。
+\end{tcolorbox}
+\begin{solution}
+该函数是偶函数，\(b_n=0\)，且
+\[
+\frac{a_0}2=\frac1\pi\int_0^{\pi/2}x\,\mathrm dx
+=\frac\pi8.
+\]
+分部积分得
+\[
+a_n=\frac2\pi\int_0^{\pi/2}x\cos nx\,\mathrm dx
+=\frac{\sin(n\pi/2)}{n}
++\frac{2[\cos(n\pi/2)-1]}{\pi n^2}.
+\]
+所以其傅里叶级数为
+\[
+\boxed{S(x)=\frac\pi8+
+\sum_{n=1}^\infty\left[
+\frac{\sin(n\pi/2)}n+
+\frac{2(\cos(n\pi/2)-1)}{\pi n^2}
+\right]\cos nx}.
+\]
+在连续点，\(S(x)\) 等于原周期函数；
+在 \(x=\pm\pi/2\) 的跳点，按左右极限取平均，
+\(\boxed{S(\pm\pi/2)=\pi/4}\)，
+不得误将原函数赋值0当成傅里叶级数之和。
+
+在 $x=\pi/2$ 处左、右极限依次为 $\pi/2,0$；
+在 $x=-\pi/2$ 处依次为 $0,\pi/2$。由 $2\pi$ 周期性，
+所有跳点为 $x=\pm\pi/2+2k\pi$（$k\in\mathbb Z$），和函数在这些点均为 $\pi/4$。
+周期拼接点两侧极限均为零。
+
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/96-无穷级数-基础解答39至41傅里叶物理70页.tex
+% >>> SOURCE chapters/高等数学/97-向量与空间解析几何-入门填空1至10物理70至71页.tex
+% !TeX encoding = UTF-8
+% 2023汤家凤1800数学一原书PDF物理70—71页（印刷064—065页）。

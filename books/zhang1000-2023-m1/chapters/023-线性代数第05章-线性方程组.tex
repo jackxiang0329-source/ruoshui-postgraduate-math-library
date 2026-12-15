@@ -1,0 +1,1016 @@
+% >>> SOURCE chapters/线性代数/104-第五章线性方程组强化选择1至5物理104页.tex
+\section{线性代数第五章：线性方程组（强化训练，原PDF物理104页）}
+% 原扫描物理104页，书内98页；第6题跨页，隔离待续。
+\problem{线性代数·第五章·强化训练·选择(1)}{104}
+设 $\alpha_1,\alpha_2,\alpha_3$ 均为线性方程组 $Ax=b$ 的解，则向量
+$\alpha_1-\alpha_2,\ \alpha_1-2\alpha_2+\alpha_3,\
+\frac14(\alpha_1-\alpha_3),\ \alpha_1+3\alpha_2-4\alpha_3$
+中，是相应齐次线性方程组 $Ax=0$ 的解向量的个数为（\quad）。
+(A) $4$\quad (B) $3$\quad (C) $2$\quad (D) $1$。
+\end{tcolorbox}
+\begin{solution}
+对任意线性组合 $\sum_i c_i\alpha_i$，有
+$A\sum_i c_i\alpha_i=(\sum_i c_i)b$。
+上述四个组合的系数和依次为 $0,0,0,0$，故四个都是齐次方程组的解，选 A。
+注意即使 $b=0$，结论仍成立。
+\end{solution}
+\problem{线性代数·第五章·强化训练·选择(2)}{104}
+设 $\xi_1=(1,-2,3,2)^{\mathsf T}$，
+$\xi_2=(2,0,5,-2)^{\mathsf T}$ 是齐次线性方程组 $Ax=0$ 的基础解系，
+则下列向量中是 $Ax=0$ 的解向量的是（\quad）。
+(A) $(1,-3,3,3)^{\mathsf T}$\quad
+(B) $(0,0,5,-2)^{\mathsf T}$\quad
+(C) $(-1,-6,-1,10)^{\mathsf T}$\quad
+(D) $(1,6,1,0)^{\mathsf T}$。
+\end{tcolorbox}
+\begin{solution}
+通解可写成 $s\xi_1+t\xi_2$，其四个坐标为 $(s+2t,-2s,3s+5t,2s-2t)$。
+用各选项的前两坐标求出 $s,t$ 后，逐项比较：
+\[
+\begin{array}{c|cc|c|c}
+ &s&t&3s+5t&\text{题给第三坐标}\\\hline
+(A)&3/2&-1/4&13/4&3\\
+(B)&0&0&0&5\\
+(C)&3&-2&-1&-1\\
+(D)&-3&2&1&1
+\end{array}
+\]
+(C) 的第四坐标算得 $10$，满足题意。(D) 的第四坐标算得 $-10$，而题给为 $0$。
+故唯一正确的是 $\boxed{\mathrm C}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·选择(3)}{104}
+设 $n(n\ge2)$ 为正整数，$A$ 是 $(n-1)\times n$ 矩阵，
+划去 $A$ 的第 $j$ 列后构成的 $n-1$ 阶行列式记为 $a_j$，
+令 $b_j=(-1)^{j-1}a_j$（$j=1,\ldots,n$）。
+对于 $n$ 元齐次线性方程组 $Ax=0$，下列结论一定正确的是（\quad）。
+(A) $(a_1,\ldots,a_n)^{\mathsf T}$ 是一个解；
+(B) $(b_1,\ldots,b_n)^{\mathsf T}$ 是一个解；
+(C) $(a_1,\ldots,a_n)^{\mathsf T}$ 是一个基础解系；
+(D) $(b_1,\ldots,b_n)^{\mathsf T}$ 是一个基础解系。
+\end{tcolorbox}
+\begin{solution}
+记 \(a=(a_1,\ldots,a_n)^{\mathsf T}\)、\(b=(b_1,\ldots,b_n)^{\mathsf T}\)。
+将 \(A\) 的第 \(i\) 行复制为首行，下面依次保留 \(A\) 的全部行。
+所得行列式有两个相同行，沿首行展开得
+\[
+0=\sum_{j=1}^n A_{ij}(-1)^{j-1}a_j=(Ab)_i.
+\]
+对每一行都成立，故选 \(\boxed{\mathrm B}\)。
+例如 \(A=(1,1)\) 时 \(a=(1,1)^{\mathsf T}\)，\(Aa=2\)，排除 A、C。
+若 \(r(A)=n-1\)，则至少一个 \(a_j\ne0\)，故 \(b\) 是一维核空间的一组基。
+若 \(r(A)<n-1\)，则所有 \(a_j=0\)，此时 \(b=0\)，所以 D 并非必然成立。
+\end{solution}
+\problem{线性代数·第五章·强化训练·选择(4)}{104}
+设 $\alpha_1,\ldots,\alpha_5$ 均为 $4$ 维列向量，记
+$A=[\alpha_1,\alpha_2,\alpha_3,\alpha_4]$，
+$B=[\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5]$。
+已知方程组 $Ax=\alpha_5$ 有通解
+$k(1,-1,2,0)^{\mathsf T}+(2,1,0,1)^{\mathsf T}$，
+其中 $k$ 为任意常数，则下列向量不是方程组 $Bx=0$ 的解的是（\quad）。
+(A) $(1,-2,-2,0,-1)^{\mathsf T}$\quad
+(B) $(0,3,-4,1,-1)^{\mathsf T}$\quad
+(C) $(2,1,0,1,-1)^{\mathsf T}$\quad
+(D) $(3,0,2,1,-1)^{\mathsf T}$。
+\end{tcolorbox}
+\begin{solution}
+记 $v=(1,-1,2,0)^{\mathsf T}$，$w=(2,1,0,1)^{\mathsf T}$，
+由通解可知 $Av=0$、$Aw=\alpha_5$。
+因此 $B(x,t)=0$ 当且仅当 $Ax+t\alpha_5=0$；
+在 $t=-1$ 时必有 $x=w+kv$。
+选项 B、C、D 的前四个坐标分别为
+$w-2v,w,w+v$；A 的前四个坐标与 $w+kv$ 不符
+（第四坐标应恒为 $1$，但 A 为 $0$），故选 A。
+\end{solution}
+\problem{线性代数·第五章·强化训练·选择(5)}{104}
+设 $A$ 是 $m\times n$ 实矩阵，则对任意 $m$ 维列向量 $b$，
+线性方程组 $A^{\mathsf T}Ax=A^{\mathsf T}b$（\quad）。
+(A) 无解\quad (B) 有解\quad (C) 必有唯一解\quad (D) 必有无穷多解。
+\end{tcolorbox}
+\begin{solution}
+由于 \(A\) 是实矩阵，\(A^{\mathsf T}Ax=0\) 蕴含
+\(0=x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2\)，故 \(Ax=0\)。
+反向蕴含直接成立，因此 \(\ker(A^{\mathsf T}A)=\ker A\)。
+由秩与零化度关系，
+\(r(A^{\mathsf T}A)=r(A)=r(A^{\mathsf T})\)。
+又 \(\operatorname{im}(A^{\mathsf T}A)\subseteq\operatorname{im}A^{\mathsf T}\)，
+二者维数相等，故像空间相等。于是每个 \(A^{\mathsf T}b\) 都在左端系数矩阵的像空间中，
+方程必有解，选 \(\boxed{\mathrm B}\)。
+若 \(x_0\) 是任一特解，则解集为 \(x_0+\ker A\)。
+当 \(r(A)=n\) 时解唯一，当 \(r(A)<n\) 时解有无穷多个。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/104-第五章线性方程组强化选择1至5物理104页.tex
+
+
+% >>> SOURCE chapters/线性代数/157-第五章强化选择6及填空13物理104至105页.tex
+\section{线性代数第五章历史漏题：强化选择6、填空13（原PDF物理104—105页）}
+\noindent\textbf{计数说明：}原印选择6历史已经登记但缺少完整跨页源文件，属回填；填空13在原登记中尚未出现，属真实净新增。
+
+\problem{线性代数·第五章·强化训练·选择(6)}{104}
+齐次线性方程组
+\[
+\begin{cases}
+\lambda x_1+x_2+\lambda^2 x_3=0,\\
+x_1+\lambda x_2+x_3=0,\\
+x_1+x_2+\lambda x_3=0
+\end{cases}
+\]
+的系数矩阵为$A$。若存在三阶非零矩阵$B\ne0$使得$AB=0$，则（\quad）。
+原题选项从PDF物理104页续至105页：
+\begin{enumerate}[label=(\Alph*)]
+\item $\lambda=-2$且$|B|=0$；
+\item $\lambda=-2$且$|B|\ne0$；
+\item $\lambda=1$且$|B|=0$；
+\item $\lambda=1$且$|B|\ne0$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+因为$AB=0$且$B\ne0$，$B$至少一列非零且在$\ker A$中，故$A$奇异。
+\[
+\det A=
+\begin{vmatrix}\lambda&1&\lambda^2\\1&\lambda&1\\1&1&\lambda\end{vmatrix}
+=(\lambda-1)^2,
+\]
+故$\lambda=1$。此时$A$是全部元素均为1的三阶矩阵，$r(A)=1$，从$AB=0$得$B$的每列均在二维零空间$\ker A$内，因而$r(B)\le2$，于是$|B|=0$。
+确可取一个非零且列和皆0的$B$满足题设，例如第一列$(1,-1,0)^T$而另两列均零。因此$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·填空(13)}{105}
+若方程组（I）
+\[
+\begin{cases}
+ax_1+x_2+x_3=a^3,\\
+(1+a)x_1+(1+a)x_2+2x_3=a(a^2+1)
+\end{cases}
+\]
+与方程组（II）
+\[
+\begin{cases}
+x_1+x_2+ax_3=a^2,\\
+(1+a)x_1+2x_2+(1+a)x_3=1+a^2,\\
+(1+a)x_1+(1+a)x_2+2x_3=1+a
+\end{cases}
+\]
+同解，求$a$。
+\end{tcolorbox}
+\begin{solution}
+先看（I）的系数矩阵。若 $a\ne1$，取第 $2,3$ 列所得子式为
+$2-(1+a)=1-a\ne0$，故系数矩阵满行秩，对题给右端必有解。
+若 $a=1$，（I）的第二式等于第一式的两倍，也有解。
+因此（I）始终非空。同解时可取一个公共解代入两组中左端相同的方程，
+得到 $a(a^2+1)=1+a$，即 $a^3=1$。在实数域上必有 $a=1$。
+反之，$a=1$ 时两组都等价于 $x_1+x_2+x_3=1$。
+所以所求为 $\boxed{a=1}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/157-第五章强化选择6及填空13物理104至105页.tex
+
+
+% >>> SOURCE chapters/线性代数/105-第五章强化选择7物理105页.tex
+\section{线性代数第五章：线性方程组（强化训练，原PDF物理105页）}
+% 原扫描物理105页、书内99页；2026-11-03复核修正原有严重矩阵漏行漏列。
+\problem{线性代数·第五章·强化训练·选择(7)}{105}
+设
+\[
+A=\begin{pmatrix}
+1&1&1&1\\
+2&0&2&0\\
+0&a&0&a\\
+1&-1&-1&1
+\end{pmatrix},
+\]
+则线性方程组 $Ax=0$ 的解空间的维数是（\quad）。
+\par (A) $3$\qquad (B) $2$\qquad (C) $1$\qquad (D) 与常数 $a$ 的取值有关。
+\end{tcolorbox}
+\begin{solution}
+记 $A$ 的四列为 $c_1,c_2,c_3,c_4$，直接验证
+$-c_1-c_2+c_3+c_4=0$，故 $\operatorname{rank}(A)\le3$。
+取第1、2、3列及第1、2、4行，得三阶子式
+\[
+\det\begin{pmatrix}1&1&1\\2&0&2\\1&-1&-1\end{pmatrix}=4\ne0.
+\]
+故对任意实数 $a$，$\operatorname{rank}(A)=3$，从而
+$\dim\ker A=4-3=1$。其全部解为
+$x=t(-1,-1,1,1)^{\mathsf T}$，选 (C)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/105-第五章强化选择7物理105页.tex
+
+
+% >>> SOURCE chapters/线性代数/106-第五章强化填空8-11及解答14物理105页.tex
+% 原PDF物理105页，书内99页；强化训练填空8、11与解答14。
+% 三题原印均完整位于本页，逐式复核；不将原有选择7重复计数。
+\problem{线性代数·第五章·强化训练·填空(8)}{105}
+设 $A=(a_{ij})_{3\times3}$ 为实矩阵，且 $A_{ij}=-a_{ij}$
+（$A_{ij}$ 为 $a_{ij}$ 的代数余子式），$a_{22}=-1$，
+$|A|=-1$，则方程组
+\[
+A\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=\begin{pmatrix}0\\2\\0\end{pmatrix}
+\]
+的解为 \underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+代数余子式矩阵为 $-A$，故 $\operatorname{adj}(A)=-A^{\mathsf T}$。
+由 $A\operatorname{adj}(A)=|A|I=-I$ 得 $AA^{\mathsf T}=I$。
+故 $A^{-1}=A^{\mathsf T}$。由于 $a_{22}=-1$ 且第二行的
+欧氏长度为1，必有 $a_{21}=a_{23}=0$；又各行正交，第二列
+其余元素为零。因此
+\[
+x=A^{\mathsf T}(0,2,0)^{\mathsf T}
+=2(a_{21},a_{22},a_{23})^{\mathsf T}
+=\boxed{(0,-2,0)^{\mathsf T}}.
+\]
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·填空(11)}{105}
+已知 $\alpha_1,\alpha_2,\alpha_3$ 是线性方程组 $Ax=0$
+的一个基础解系，若向量组
+\[
+\beta_1=2\alpha_2-\alpha_3,\quad
+\beta_2=\alpha_1-\alpha_2+\alpha_3,\quad
+\beta_3=\alpha_1+t\alpha_2
+\]
+同为该方程组的一个基础解系，则 $t$ \underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+三向量均为原基础解系的线性组合，故均属于 $\ker A$。
+它们构成基础解系当且仅当相对原基的系数矩阵可逆：
+\[
+\det\begin{pmatrix}
+0&1&1\\2&-1&t\\-1&1&0
+\end{pmatrix}=1-t\ne0.
+\]
+所以 $\boxed{t\ne1}$。
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·解答(14)}{105}
+求下述线性方程组的解空间的维数，并判断 \(\xi_1=(9,-1,2,-1,1)^{\mathsf T}\) 是否属于该解空间。
+\[
+\begin{cases}
+x_1+2x_2-2x_3+2x_4-x_5=0,\\
+x_1+2x_2-x_3+3x_4-2x_5=0,\\
+2x_1+4x_2-7x_3+x_4+x_5=0.
+\end{cases}
+\]
+\end{tcolorbox}
+\begin{solution}
+设系数矩阵为 \(M\)。其行向量满足 \(R_3=5R_1-3R_2\)，且 \(R_1,R_2\) 线性无关，
+故 \(r(M)=2\)。由秩—零度定理，\(\boxed{\dim\ker M=3}\)。
+代入得 \(M\xi_1=(0,0,0)^{\mathsf T}\)，所以 \(\boxed{\xi_1\in\ker M}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/106-第五章强化填空8-11及解答14物理105页.tex
+
+
+% >>> SOURCE chapters/线性代数/107-第五章强化填空9-10-12物理105页.tex
+\section{第五章线性方程组：强化填空第9、10、12题（PDF物理105页，书内99页）}
+\problem{线性代数·第五章·强化训练·填空(9)}{105}
+已知非齐次线性方程组 $A_{3\times4}x=b$ 有通解
+$k_1(1,2,0,-2)^{\mathsf T}+k_2(4,-1,-1,-1)^{\mathsf T}+(1,0,-1,1)^{\mathsf T}$，
+则满足 $x_1=x_2,\ x_3=x_4$ 的解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+四个分量依次为 \(1+k_1+4k_2,\ 2k_1-k_2,\ -1-k_2,\ 1-2k_1-k_2\)。
+由 \(x_3=x_4\) 得 \(k_1=1\)，再由 \(x_1=x_2\) 得 \(k_2=0\)。
+故唯一符合条件的解为 \(\boxed{(2,2,-1,-1)^{\mathsf T}}\)。
+\end{solution}
+\problem{线性代数·第五章·强化训练·填空(10)}{105}
+已知四阶方阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，
+$\alpha_1,\alpha_2$ 线性无关，若
+$\beta=\alpha_1+2\alpha_2-\alpha_3
+=\alpha_1+\alpha_2+\alpha_3+\alpha_4
+=\alpha_1+3\alpha_2+\alpha_3+2\alpha_4$，
+则 $Ax=\beta$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+比较第一、第二表达式得 $\alpha_2-2\alpha_3-\alpha_4=0$；
+比较第二、第三表达式得 $-2\alpha_2-\alpha_4=0$。
+因此 $\alpha_4=-2\alpha_2,\ \alpha_3=\frac32\alpha_2$，
+且 $\beta=\alpha_1+\frac12\alpha_2$。
+利用 $\alpha_1,\alpha_2$ 线性无关，$Ax=\beta$ 等价于
+$x_1=1,\ x_2+\frac32x_3-2x_4=\frac12$。
+所以
+$\boxed{x=(1,\frac12-\frac32s+2t,s,t)^{\mathsf T},\ s,t\in\mathbb R}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·填空(12)}{105}
+设 $A=\begin{pmatrix}1&1&2\\-1&1&0\\1&0&1\end{pmatrix}$，
+$B=\begin{pmatrix}1&4&0\\-1&0&-2\\a&b&c\end{pmatrix}$，
+且矩阵方程 $AX=B$ 有无穷多解，则 $X=$\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+$r(A)=2$，左零向量取 $(-1,1,2)^{\mathsf T}$。
+可解条件 $(-1,1,2)B=0$ 给出 $a=1,b=2,c=1$。
+$A$ 的零空间由 $(-1,-1,1)^{\mathsf T}$ 张成。
+逐列求特解，得到全部解
+\[
+\boxed{X=\begin{pmatrix}1&2&1\\0&2&-1\\0&0&0\end{pmatrix}
++\begin{pmatrix}-1\\-1\\1\end{pmatrix}(s,t,u),\quad s,t,u\in\mathbb R.}
+\]
+直接相乘验证 $AX=B$，且每列具有一个自由参数。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/107-第五章强化填空9-10-12物理105页.tex
+
+
+% >>> SOURCE chapters/线性代数/108-第五章强化解答15至18及20至21物理106页.tex
+\section{线性代数第五章：强化解答15—18、20—21（物理106页，书内100页）}
+\problem{线性代数·第五章·强化训练·解答(15)(1)}{106}
+设 $A$ 为三阶方阵，$A^*$ 为其伴随矩阵，且
+$A^*=\begin{pmatrix}1&2&-2\\-1&-2&2\\3&6&-6\end{pmatrix}$。
+确定矩阵 $A^*$ 和 $A$ 的秩。
+\end{tcolorbox}
+\begin{solution}
+$A^*=(1,-1,3)^{\mathsf T}(1,2,-2)$，故 $r(A^*)=1$。
+三阶方阵的伴随矩阵秩为1当且仅当原矩阵秩为2（其二阶子式不全为零且行列式为零），故 $\boxed{r(A^*)=1,\ r(A)=2}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(15)(2)}{106}
+沿用第15题的 $A,A^*$，讨论齐次方程组 $Ax=0$ 的基础解系由多少个线性无关解向量构成，并给出通解。
+\end{tcolorbox}
+\begin{solution}
+由上一问 $r(A)=2$，零空间维数为1。又 $AA^*=(\det A)I=0$，故 $A^*$ 的每列都是 $Ax=0$ 的解；第一列 $(1,-1,3)^{\mathsf T}\ne0$。
+因此基础解系含 $\boxed{1}$ 个向量，通解为 $\boxed{x=t(1,-1,3)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(16)}{106}
+设三元非齐次线性方程组 $Ax=b$ 的系数矩阵 $A$ 的秩为1，已知 $\eta_1,\eta_2,\eta_3$ 是它的三个解向量，且
+$\eta_1+\eta_2=(1,2,3)^{\mathsf T}$，
+$\eta_2+\eta_3=(2,-1,1)^{\mathsf T}$，
+$\eta_3+\eta_1=(0,2,0)^{\mathsf T}$。求该方程组的通解。
+\end{tcolorbox}
+\begin{solution}
+设三组已知和分别为 $u,v,w$。则
+$\eta_1=(u+w-v)/2=(-\frac12,\frac52,1)^{\mathsf T}$，
+$\eta_2=(u+v-w)/2=(\frac32,-\frac12,2)^{\mathsf T}$，
+$\eta_3=(v+w-u)/2=(\frac12,-\frac12,-1)^{\mathsf T}$。
+解向量之差属于 $\ker A$；$r(A)=1$ 故 $\dim\ker A=2$。
+差向量 $\eta_2-\eta_1=(2,-3,1)^{\mathsf T}$、
+$\eta_3-\eta_1=(1,-3,-2)^{\mathsf T}$ 线性无关，构成基础解系。
+通解为 $\boxed{x=(-\frac12,\frac52,1)^{\mathsf T}
++s(2,-3,1)^{\mathsf T}+t(1,-3,-2)^{\mathsf T}}$，$s,t\in\mathbb R$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(17)}{106}
+已知四阶方阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，其中四列均为四维列向量，$\alpha_2,\alpha_3,\alpha_4$ 线性无关，$\alpha_1=2\alpha_2-\alpha_3$。若 $\beta=\alpha_1+\alpha_2+\alpha_3+\alpha_4$，求 $Ax=\beta$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+$\beta=3\alpha_2+\alpha_4$，且
+$Ax=(2x_1+x_2)\alpha_2+(-x_1+x_3)\alpha_3+x_4\alpha_4$。
+由三列线性无关得 $2x_1+x_2=3,\ -x_1+x_3=0,\ x_4=1$。
+故 $\boxed{x=(t,3-2t,t,1)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(18)(1)}{106}
+设 $A=\begin{pmatrix}2&-1&3\\a&1&b\\4&c&6\end{pmatrix}$，
+$B$ 为三阶方阵，$r(B)>1$，且 $BA=O$。求 $A^n$（$n\ge1$）。
+\end{tcolorbox}
+\begin{solution}
+$BA=0$ 意味着 $\operatorname{im}A\subseteq\ker B$，所以
+$r(A)\le3-r(B)\le1$。因 $A$ 第一行非零，$r(A)=1$。
+其余两行必须与第一行成比例；第二行的中间元素为1，比例为$-1$，故 $a=-2,b=-3$；第三行首元素4，比例为2，故 $c=-2$。
+于是 $A=uv^{\mathsf T}$，$u=(1,-1,2)^{\mathsf T}$，$v=(2,-1,3)^{\mathsf T}$，$v^{\mathsf T}u=9$。
+由 $(uv^{\mathsf T})^2=(v^{\mathsf T}u)uv^{\mathsf T}$，归纳得
+$\boxed{A^n=9^{n-1}\begin{pmatrix}2&-1&3\\-2&1&-3\\4&-2&6\end{pmatrix}}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(18)(2)}{106}
+沿用第18题条件，求齐次线性方程组 $Bx=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+$BA=0$ 且 $r(A)=1$，故 $\operatorname{im}A\subseteq\ker B$ 为一维非零子空间。
+由 $r(B)>1$，$\dim\ker B<2$，故恰为1维，$\ker B=\operatorname{im}A=\operatorname{span}\{(1,-1,2)^{\mathsf T}\}$。
+因此 $\boxed{x=t(1,-1,2)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(20)}{106}
+设 $n\ge3$，$A$ 为 $n$ 阶方阵，对角元素均为1，其余元素均为 $a$。
+若 $A$ 的伴随矩阵 $A^*$ 的秩为1，求 $a$，并求此时齐次线性方程组 $Ax=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+写成 $A=(1-a)I+a\mathbf1\mathbf1^{\mathsf T}$。
+在 $\mathbf1$ 方向特征值为 $1+(n-1)a$，在 $\sum x_i=0$ 的 $(n-1)$ 维子空间特征值为 $1-a$。
+由 $r(A^*)=1$ 知 $r(A)=n-1$。若 $a=1$，则 $r(A)=1<n-1$（$n\ge3$），不合要求；因此 $1+(n-1)a=0$。
+$\boxed{a=-1/(n-1)}$，此时 $\ker A=\operatorname{span}\{\mathbf1\}$，通解为
+$\boxed{x=t(1,\ldots,1)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(21)}{106}
+已知 $\eta_1=(-3,2,0)^{\mathsf T}$、$\eta_2=(-1,0,-2)^{\mathsf T}$ 是线性方程组
+$\begin{cases}ax_1+bx_2+cx_3=2,\\x_1+2x_2-x_3=1,\\2x_1+x_2+x_3=-4\end{cases}$
+的两个解向量。求方程组的通解，并确定参数 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+将题给的两个解向量代入第一式，得
+\[
+-3a+2b=2,\qquad -a-2c=2.
+\]
+因此全部候选参数为
+\[
+\boxed{(a,b,c)=\left(s,\,1+\tfrac32s,\,-1-\tfrac12s\right),\qquad s\in\mathbb R.}
+\]
+两式相减得到 \(a-b-c=0\)，该等式是前两式的线性推论。
+后两式的系数行 \((1,2,-1)\)、\((2,1,1)\) 线性无关，故对应齐次方程组的核空间为一维。
+方向向量 \(\tfrac12(\eta_2-\eta_1)=(1,-1,-1)^{\mathsf T}\) 非零，且 \(\eta_1\) 是后两式的一个特解。
+所以后两式的通解为
+\[
+\boxed{x=(-3,2,0)^{\mathsf T}+t(1,-1,-1)^{\mathsf T},\qquad t\in\mathbb R.}
+\]
+在这条直线上，第一式的左端恒为 \(-3a+2b+t(a-b-c)=2\)，
+故每组候选参数均满足题设，且全部三式的通解也正是上式。
+原题的条件无法唯一确定 \(a,b,c\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/108-第五章强化解答15至18及20至21物理106页.tex
+
+
+% >>> SOURCE chapters/线性代数/110-第五章强化解答19及22物理106至107页.tex
+\section{线性代数第五章：强化解答19、22（PDF物理106—107页，书内100—101页）}
+\noindent\textbf{来源说明：}第19题原印三个小问分别计框；第22题跨页，方程组（I）在物理106页，方程组（II）及所求条件在107页。
+
+\problem{线性代数·第五章·强化训练·解答(19)(1)}{106}
+已知线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=a,\\
+3x_1+2x_2+x_3+x_4-3x_5=0,\\
+x_2+2x_3+2x_4+6x_5=b,\\
+5x_1+4x_2+3x_3+3x_4-x_5=2.
+\end{cases}
+\]
+求该方程组的导出组（相应齐次方程组）的基础解系。
+\end{tcolorbox}
+\begin{solution}
+设系数矩阵为 $M$。行变换得到
+\[
+M\sim\begin{pmatrix}
+1&0&-1&-1&-5\\
+0&1&2&2&6\\
+0&0&0&0&0\\
+0&0&0&0&0
+\end{pmatrix}.
+\]
+故 $\operatorname{rank}M=2$，自由元取 $x_3=s,x_4=t,x_5=u$，
+则 $x_1=s+t+5u,\ x_2=-2s-2t-6u$。
+一组基础解系为
+\[
+\boxed{\eta_1=(1,-2,1,0,0)^{\mathsf T},\
+\eta_2=(1,-2,0,1,0)^{\mathsf T},\
+\eta_3=(5,-6,0,0,1)^{\mathsf T}.}
+\]
+三向量的末三个坐标组成单位阵，故线性无关；逐行代入 $M\eta_i=0$。
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·解答(19)(2)}{106}
+沿用第19题方程组，求 $a,b$ 为何值时方程组有解。
+\end{tcolorbox}
+\begin{solution}
+系数矩阵各行满足 $-3R_1+R_2+R_3=0$ 及
+$-2R_1-R_2+R_4=0$。
+因此增广列也必须满足
+$-3a+0+b=0$、$-2a-0+2=0$，即
+\[
+\boxed{a=1,\qquad b=3.}
+\]
+反之，此时 $x=(-2,3,0,0,0)^{\mathsf T}$ 逐行满足四式，
+故条件亦充分。
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·解答(19)(3)}{106}
+沿用第19题方程组，当方程组有解时，求全部解。
+\end{tcolorbox}
+\begin{solution}
+由第（2）问，$a=1,b=3$，特解
+$x_0=(-2,3,0,0,0)^{\mathsf T}$。
+加上第（1）问齐次基础解系的任意线性组合，得
+\[
+\boxed{x=(-2,3,0,0,0)^{\mathsf T}
++s(1,-2,1,0,0)^{\mathsf T}
++t(1,-2,0,1,0)^{\mathsf T}
++u(5,-6,0,0,1)^{\mathsf T},\quad s,t,u\in\mathbb R.}
+\]
+因秩为2，零空间维数为3，故此式无遗漏。
+\end{solution}
+
+\problem{线性代数·第五章·强化训练·解答(22)}{106--107}
+已知方程组（I）
+\[
+\begin{cases}
+x_1+x_4=1,\\
+x_2-2x_4=2,\\
+x_3+x_4=-1,
+\end{cases}
+\]
+与方程组（II）
+\[
+\begin{cases}
+-2x_1+x_2+ax_3-5x_4=1,\\
+x_1+x_2-x_3+bx_4=4,\\
+3x_1+x_2+x_3+2x_4=c
+\end{cases}
+\]
+是同解方程组，求参数 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+方程组（I）的全部解为 $x=(1-t,2+2t,-1-t,t)^{\mathsf T}$（$t\in\mathbb R$）。
+将它代入（II）的三个左端，分别为 $-a-(a+1)t$、$4+(b+2)t$、$4$。
+对一切 $t$ 分别等于 $1,4,c$，当且仅当 $a=-1,b=-2,c=4$。
+此时（II）的前三列构成的子式为
+\[
+\det\begin{pmatrix}-2&1&-1\\1&1&-1\\3&1&1\end{pmatrix}=-6\ne0.
+\]
+（II）已有解且系数秩为 $3$，解集是一条仿射直线。
+它包含（I）的整条直线，故两者相等。因此
+\[\boxed{a=-1,\ b=-2,\ c=4}.\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/110-第五章强化解答19及22物理106至107页.tex
+
+
+% >>> SOURCE chapters/线性代数/109-第五章强化解答23至24物理107页.tex
+\section{线性代数第五章：强化解答23—24（PDF物理107页，书内101页）}
+\problem{线性代数·第五章·强化训练·解答(23)(1)}{107}
+已知齐次线性方程组（I）
+\[
+\begin{cases}
+x_1+x_2-x_3=0,\\
+x_2+x_3-x_4=0,
+\end{cases}
+\]
+以及齐次线性方程组（II）的基础解系
+$\xi_1=(-1,1,2,4)^{\mathsf T}$，
+$\xi_2=(1,0,1,1)^{\mathsf T}$。
+求方程组（I）的基础解系。
+\end{tcolorbox}
+\begin{solution}
+令 $x_2=s,x_3=t$，则由两式分别得到
+$x_1=t-s,\ x_4=s+t$。故
+\[
+x=s(-1,1,0,1)^{\mathsf T}+t(1,0,1,1)^{\mathsf T}.
+\]
+这两个向量线性无关（其第二、第三分量构成单位矩阵），所以
+$\boxed{\{(-1,1,0,1)^{\mathsf T},(1,0,1,1)^{\mathsf T}\}}$
+为一组基础解系。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(23)(2)}{107}
+沿用第23题的方程组（I）、（II），求二者全部非零公共解，
+并分别用（I）与（II）的基础解系线性表示这些解。
+\end{tcolorbox}
+\begin{solution}
+（II）的任意解写成 $x=u\xi_1+v\xi_2$。代入（I）的第一式，
+$\xi_1$ 的左端为 $-1+1-2=-2$，$\xi_2$ 的左端为 $1+0-1=0$，
+故 $-2u=0$，即 $u=0$；第二式对 $\xi_2$ 亦为 $0+1-1=0$。
+因此所有非零公共解为
+\[
+\boxed{x=v(1,0,1,1)^{\mathsf T},\quad v\in\mathbb R\setminus\{0\}.}
+\]
+以（I）的基础解系
+$\eta_1=(-1,1,0,1)^{\mathsf T},\eta_2=(1,0,1,1)^{\mathsf T}$
+表示为 $x=0\eta_1+v\eta_2$；
+以（II）的基础解系表示为 $x=0\xi_1+v\xi_2$。
+\end{solution}
+\problem{线性代数·第五章·强化训练·解答(24)}{107}
+求方程组（I）
+\[
+\begin{cases}
+x_1+x_2+x_3=0,\\
+x_1+3x_2+ax_3=0,\\
+x_1+3x_2+a^2x_3=0
+\end{cases}
+\]
+与方程组（II）
+\[
+\begin{cases}
+x_1+3x_2+x_3=a-1,\\
+x_1+x_2+x_3=a^2-a
+\end{cases}
+\]
+的公共解。
+\end{tcolorbox}
+\begin{solution}
+任一公共解满足（I）的第一式及（II）的第二式，故
+$a^2-a=0$，即 $a=0$ 或 $a=1$；其他参数无公共解。
+当 $a=0$ 时，（I）第二、三式均为 $x_1+3x_2=0$，
+（II）第一式为 $x_1+3x_2+x_3=-1$，从而 $x_3=-1$。
+再由 $x_1+x_2=1$ 和 $x_1+3x_2=0$ 得
+$\boxed{x=(\frac32,-\frac12,-1)^{\mathsf T}}$。
+当 $a=1$ 时，（I）第二、三式与（II）第一式均为
+$x_1+3x_2+x_3=0$，并且 $x_1+x_2+x_3=0$，
+两式相减得 $x_2=0$，于是
+$\boxed{x=t(-1,0,1)^{\mathsf T},\ t\in\mathbb R}$。
+两种情形均逐式反代满足原方程组。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/109-第五章强化解答23至24物理107页.tex
+
+
+% >>> SOURCE chapters/线性代数/158-第五章巩固选择1至6物理107至108页历史登记补齐.tex
+\section{第五章线性方程组·巩固提高选择1—6（原PDF物理107—108页）}
+\noindent\textbf{历史登记源码修复：}六题早已登记，仅补齐真实原印全部题干、选项和独立证明，不虚增题框或主问题总数。
+
+\problem{线性代数·第五章·巩固提高·选择(1)}{107}
+已知三阶矩阵$A$的秩$r(A)=2$，其伴随矩阵$A^*$可经初等行变换化为矩阵$B$，又设$b$是$B$的一个非零列向量，则下列说法正确的是（\quad）。
+(A)方程组$Ax=0$与$Bx=0$同解；
+(B)方程组$A^*x=0$与$Bx=0$同解；
+(C)方程组$Ax=b$与$Bx=b$同解；
+(D)方程组$A^*x=b$与$Bx=b$同解。
+\end{tcolorbox}
+\begin{solution}
+设 \(B=PA^*\)，其中 \(P\) 可逆，则 \(Bx=0\iff A^*x=0\)，选 \(\boxed{\mathrm B}\)。
+三阶矩阵 \(A\) 秩为 \(2\)，故 \(A^*\) 秩为 \(1\)，从而 \(\dim\ker A=1\)、\(\dim\ker B=2\)，排除 A。
+取
+\[
+A=\operatorname{diag}(1,1,0),\quad A^*=\operatorname{diag}(0,0,1),\quad
+B=\operatorname{diag}(0,0,2),\quad b=(0,0,2)^{\mathsf T}.
+\]
+此时 \(B\) 由 \(A^*\) 第三行乘 \(2\) 得到，\(b\) 是 \(B\) 的非零列。
+\(Ax=b\) 无解，\(Bx=b\) 等价于 \(x_3=1\)，\(A^*x=b\) 等价于 \(x_3=2\)，
+故 C、D 均不能保证同解。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·选择(2)}{107}
+设$A$为四阶矩阵，$\alpha,\beta$是齐次方程组$(A-E)x=0$的一个基础解系，$\gamma$是齐次方程组$(A+E)x=0$的一个基础解系。求齐次方程组$(A^2-E)x=0$的通解：
+(A)$C_1\alpha+C_2\beta$；
+(B)$C_1\alpha+C_2\gamma$；
+(C)$C_1\beta+C_2\gamma$；
+(D)$C_1\alpha+C_2\beta+C_3\gamma$，其中系数均为任意常数。
+\end{tcolorbox}
+\begin{solution}
+$A^2-E=(A-E)(A+E)$，两个因子可交换。对$\ker(A-E)$和$\ker(A+E)$中的向量，$A^2-E$皆为零。两空间交集为$\{0\}$：若$Av=v$且$Av=-v$则$v=0$。
+再设$(A^2-E)v=0$，利用恒等式
+\[
+v=\frac12(v+Av)+\frac12(v-Av),
+\]
+其中$\frac12(v+Av)\in\ker(A-E)$、$\frac12(v-Av)\in\ker(A+E)$。
+故$\ker(A^2-E)=\ker(A-E)\oplus\ker(A+E)$，基础解系合并即$\alpha,\beta,\gamma$，通解为$\boxed{C_1\alpha+C_2\beta+C_3\gamma}$，选D。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·选择(3)}{107}
+设$A$与$B$均为$n$阶方阵，则方程组$Ax=0$与$Bx=0$有非零公共解的一个充分条件是（\quad）。
+(A)$r(A)=r(B)$；
+(B)$r(A)+r(B)\le n$；
+(C)$r(A)+r(B)<n$；
+(D)$n<r(A)+r(B)<2n$。
+\end{tcolorbox}
+\begin{solution}
+公共解恰为 \(\begin{pmatrix}A\\B\end{pmatrix}x=0\) 的解。
+叠放后的行空间为两行空间之和，维数至多为 \(r(A)+r(B)\)。
+若 \(r(A)+r(B)<n\)，零化度为正，必有非零公共解，选 \(\boxed{\mathrm C}\)。
+反例取 \(n=2\)、\(A=\operatorname{diag}(1,0)\)、\(B=\operatorname{diag}(0,1)\)，
+二者均秩 \(1\)，却只有零公共解，同时排除 A、B。
+取 \(n=3\)、\(A=\operatorname{diag}(1,1,0)\)、\(B=\operatorname{diag}(0,1,1)\)，
+秩之和为 \(4\in(3,6)\)，仍只有零公共解，排除 D。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·选择(4)}{107}
+设$A$为$n$阶矩阵，对于齐次线性方程组（I）$A^nx=0$和（II）$A^{n+1}x=0$，考虑以下命题：
+①（I）的解必是（II）的解；
+②（II）的解必是（I）的解；
+③（I）的解不一定是（II）的解；
+④（II）的解不一定是（I）的解。
+其中正确的是（\quad）。
+(A)①④；(B)①②；(C)②③；(D)③④。
+\end{tcolorbox}
+\begin{solution}
+记 $K_j=\ker A^j$，包括 $K_0=\{0\}$。有 $K_j\subseteq K_{j+1}$。
+若 $K_j=K_{j+1}$，对 $x\in K_{j+2}$，有 $Ax\in K_{j+1}=K_j$，
+从而 $A^{j+1}x=0$，即 $x\in K_{j+1}$。故此后各空间相等。
+若前 $n$ 次包含关系全为严格包含，则 $\dim K_n\ge n$，所以 $K_n=\mathbb R^n$，同样稳定。
+由此总有 $K_n=K_{n+1}$，两方程组同解，正确的是①②，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·选择(5)}{107}
+设$A$是秩为$n-1$的$n$阶矩阵，$\alpha_1,\alpha_2$为齐次线性方程组$Ax=0$的两个不同解向量，$k$为任意常数。则$Ax=0$的通解必定是（\quad）。
+(A)$\alpha_1+\alpha_2$；
+(B)$k\alpha_1$；
+(C)$k(\alpha_1+\alpha_2)$；
+(D)$k(\alpha_1-\alpha_2)$。
+\end{tcolorbox}
+\begin{solution}
+秩—零度定理给出$\dim\ker A=n-(n-1)=1$。
+因$\alpha_1,\alpha_2$是不同的解，$\alpha_1-\alpha_2\ne0$且
+$A(\alpha_1-\alpha_2)=0$。因此这个非零解向量自动张成整个一维零空间，全部解为
+$\boxed{x=k(\alpha_1-\alpha_2),\quad k\in\mathbb R}$，选D。
+注意$\alpha_1$自身有可能是零解，$\alpha_1+\alpha_2$也可能为零，故(B)(C)不一定能张成零空间。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·选择(6)}{107}
+已知$r(A)=r_1$，且方程组$Ax=\alpha$有解；$r(B)=r_2$，且$By=\beta$无解。设
+$A=[\alpha_1,\alpha_2,\ldots,\alpha_n]$，
+$B=[\beta_1,\beta_2,\ldots,\beta_n]$，且
+\[
+r(\alpha_1,\ldots,\alpha_n,\alpha,\beta_1,\ldots,\beta_n,\beta)=r.
+\]
+则$r$必满足（\quad）：
+(A)$r=r_1+r_2$；
+(B)$r>r_1+r_2$；
+(C)$r=r_1+r_2+1$；
+(D)$r\le r_1+r_2+1$。
+题目最后公式及选项见PDF物理108页。
+\end{tcolorbox}
+\begin{solution}
+由于$Ax=\alpha$有解，$\alpha\in\operatorname{col}A$，因此$r(A,\alpha)=r_1$。由于$By=\beta$无解，$\beta\notin\operatorname{col}B$，于是$r(B,\beta)=r_2+1$。对拼接矩阵应用秩的次可加性，
+\[
+r=r(A,\alpha,B,\beta)\le r(A,\alpha)+r(B,\beta)
+=r_1+r_2+1.
+\]
+等号并不必然成立，因为$(A,\alpha)$与$(B,\beta)$的列空间可能相交；也没有$r>r_1+r_2$的必然下界。故选$\boxed{\mathrm D}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/158-第五章巩固选择1至6物理107至108页历史登记补齐.tex
+
+
+% >>> SOURCE chapters/线性代数/111-第五章巩固选择7及解答15物理108页.tex
+\section{线性代数第五章：巩固提高选择7、解答15（PDF物理108页，书内102页）}
+\noindent\textbf{来源：}《2023张宇1000题·数学一》习题分册，169页原扫描，物理第108页，书内第102页；两道主问题各计一框。
+
+\problem{线性代数·第五章·巩固提高·选择(7)}{108}
+设 $A$ 是 $4\times5$ 矩阵，且 $A$ 的行向量组线性无关，则下列说法不正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A^{\mathsf T}x=0$ 只有零解；
+\item $A^{\mathsf T}Ax=0$ 必有无穷多解；
+\item 对任意的 $b$，$A^{\mathsf T}x=b$ 有唯一解；
+\item 对任意的 $b$，$Ax=b$ 有无穷多解。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+四行线性无关，故 $\operatorname{rank}A=4$，$\operatorname{rank}A^{\mathsf T}=4$。
+$A^{\mathsf T}$ 是 $5\times4$ 矩阵，列满秩，故其零空间只有零向量，(A)正确；
+$\ker(A^{\mathsf T}A)=\ker A$，因 $A$ 有5列、秩4，零空间维数1，故(B)正确。
+但 $A^{\mathsf T}:\mathbb R^4\to\mathbb R^5$ 的像空间维数仅4，并非满射，存在 $b\in\mathbb R^5$ 使方程无解，故(C)错误。
+$A:\mathbb R^5\to\mathbb R^4$ 满射，任意 $b\in\mathbb R^4$ 均有解，且解空间为一维仿射空间，故(D)正确。
+因此\boxed{\text{C}}。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(15)}{108}
+设 $B$ 是秩为 $2$ 的 $5\times4$ 矩阵，
+$\alpha_1=(1,1,2,3)^{\mathsf T}$，
+$\alpha_2=(-1,1,4,-1)^{\mathsf T}$，
+$\alpha_3=(5,-1,-8,9)^{\mathsf T}$
+是齐次线性方程组 $Bx=0$ 的解向量，求 $Bx=0$ 的解空间的一个标准正交基。
+\end{tcolorbox}
+\begin{solution}
+由秩—零度定理，$\dim\ker B=4-2=2$。
+直接计算 $\alpha_3=2\alpha_1-3\alpha_2$；而
+$\alpha_1,\alpha_2$ 线性无关（其前两个坐标构成的行列式为 $2\ne0$），故两者构成零空间的一组基。
+计算
+$\alpha_1^{\mathsf T}\alpha_1=15$，
+$\alpha_1^{\mathsf T}\alpha_2=5$。
+Gram--Schmidt 正交化给出
+\[
+u_1=\alpha_1,\qquad
+u_2=\alpha_2-\frac{5}{15}\alpha_1
+=\frac13(-4,2,10,-6)^{\mathsf T}.
+\]
+取 $v_2=(-2,1,5,-3)^{\mathsf T}$，则
+$u_1^{\mathsf T}v_2=-2+1+10-9=0$，
+$\|v_2\|^2=4+1+25+9=39$。
+故所求标准正交基为
+\[
+\boxed{\left\{
+\frac1{\sqrt{15}}(1,1,2,3)^{\mathsf T},
+\frac1{\sqrt{39}}(-2,1,5,-3)^{\mathsf T}
+\right\}.}
+\]
+两向量均为原有解向量的线性组合，故均在 $\ker B$ 中；相互正交且范数为1，结合零空间维数2即证完备。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/111-第五章巩固选择7及解答15物理108页.tex
+
+
+% >>> SOURCE chapters/线性代数/156-第五章巩固选择8解答9至14及16至17物理108至109页.tex
+\section{线性代数第五章：巩固提高选择8，解答9—14、16—17（原PDF物理108—109页）}
+\noindent\textbf{历史登记清理：}这12个新建的完整独立TeX题框属于已登记原题的源码补齐；按原印题型及全部小问重新核对，不重复将历史登记全部算作净新增。
+
+\problem{线性代数·第五章·巩固提高·选择(8)}{108}
+设$P_i(x_i,y_i,z_i)$（$i=1,2,\ldots,n$，$n>3$）是互不重合的点，
+\[
+A=\begin{pmatrix}
+x_1&x_2&\cdots&x_n\\
+y_1&y_2&\cdots&y_n\\
+z_1&z_2&\cdots&z_n\\
+1&1&\cdots&1
+\end{pmatrix}.
+\]
+若$P_1,P_2,\ldots,P_n$共面，则$r(A)$为（\quad）。
+(A)必为2；(B)为1或2；(C)为2或3；(D)必为3。
+\end{tcolorbox}
+\begin{solution}
+共面意味着存在非零向量$(u,v,w)$和常数$d$，使对每个$i$均有$ux_i+vy_i+wz_i=d$。因此$A$的四行线性相关，故$r(A)\le3$。又$P_i$互不重合，存在两列$(x_i,y_i,z_i,1)^T$与$(x_j,y_j,z_j,1)^T$不相等。由于末坐标都为1，这两列不可能成比例，从而$r(A)\ge2$。若各点共线（而不重合），$r(A)=2$；若三点不共线但所有点在一平面，$r(A)=3$。故$\boxed{r(A)=2\text{或}3}$，选C。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(9)}{108}
+设
+\[
+A=\begin{pmatrix}
+1&1&a\\
+1&a&1\\
+a&1&1\\
+2&a+1&a+3
+\end{pmatrix},
+\]
+$B$是三阶非零矩阵且$AB=0$，求$Ax=0$的通解。
+\end{tcolorbox}
+\begin{solution}
+$B\ne0$且$AB=0$表明$A$存在非零零空间向量，因此$r(A)<3$。考察前3行组成的三阶子式和第1、2、4行的子式：
+\[
+\det A_{\{1,2,3\}}=-(a-1)^2(a+2),\qquad
+\det A_{\{1,2,4\}}=2(a-1).
+\]
+二者必须同时为0，所以$a=1$。代入得
+$A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\\2&2&4\end{pmatrix}$，
+齐次方程组等价于$x_1+x_2+x_3=0$及$2x_1+2x_2+4x_3=0$，故$x_3=0$、$x_1=-x_2$。
+\[
+\boxed{x=t(1,-1,0)^T,\quad t\in\mathbb R}.
+\]
+$r(A)=2$时可取非零$B$的列落在此零空间，所以条件相容。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(10)}{108}
+设平面$\pi_1:x+ay=a$，$\pi_2:ax+z=1$，$\pi_3:ay+z=1$。已知这三个平面没有公共交点，求$a$。
+\end{tcolorbox}
+\begin{solution}
+联立方程的系数矩阵
+$M=\begin{pmatrix}1&a&0\\a&0&1\\0&a&1\end{pmatrix}$，其行列式为$\det M=-a(a+1)$。若$a\notin\{0,-1\}$，则矩阵可逆，必有唯一公共交点。$a=0$时方程变成$x=0,\ z=1,\ z=1$，存在无穷多公共点。$a=-1$时第二、三式为$-x+z=1$与$-y+z=1$，推出$x=y$；第一式则给$x-y=-1$，矛盾。因此$\boxed{a=-1}$。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(11)}{108}
+设
+\[
+A=\begin{pmatrix}
+1&-2&3&-4\\
+0&1&-1&1\\
+1&2&0&-3\\
+2&1&2&-6
+\end{pmatrix},\qquad
+B=\begin{pmatrix}
+1&7&4\\
+0&-2&-1\\
+a&2&1\\
+3&7&b
+\end{pmatrix}.
+\]
+若矩阵方程$AX=B$有解，求$a,b$及全部解。
+\end{tcolorbox}
+\begin{solution}
+$A$第4行等于前三行之和，且前三行线性无关（$r(A)=3$）。方程组相容的充要条件是$B$的第4行也等于前三行之和。逐列检查可得
+$3=1+0+a$及$b=4-1+1$，即$\boxed{a=2,b=4}$（第二列$7=7-2+2$自动成立）。另一方面，
+$A(-1,2,3,1)^T=0$，构成一维零空间的一组基。
+由直接代回可取特解矩阵
+\[
+X_0=\begin{pmatrix}0&0&1\\1&1&0\\1&3&1\\0&0&0\end{pmatrix}.
+\]
+故全部矩阵解为
+\[
+\boxed{X=X_0+(-1,2,3,1)^T(t_1,t_2,t_3),\quad t_j\in\mathbb R}.
+\]
+该表达式包含全部自由参数，因为$\dim\ker A=4-3=1$，每一列可独立加零空间向量。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(12)(1)}{108}
+设$\alpha_1,\alpha_2,\alpha_3,\alpha_4$均为四维列向量，
+$A=[\alpha_1,\alpha_2,\alpha_3,\alpha_4]$，
+$B=[\alpha_1,\alpha_2,\alpha_3]$。
+已知非齐次线性方程组$Ax=\beta$的通解为
+\[
+x=(1,-1,2,1)^T+k_1(1,2,0,1)^T+k_2(-1,1,1,0)^T,
+\quad k_1,k_2\in\mathbb R.
+\]证明$\alpha_1,\alpha_2$线性无关。
+\end{tcolorbox}
+\begin{solution}
+已给两个自由参数，故$\dim\ker A=2$，从而$r(A)=4-2=2$。两组齐次基础解向量给出列关系
+$\alpha_1+2\alpha_2+\alpha_4=0$及$-\alpha_1+\alpha_2+\alpha_3=0$，
+即$\alpha_4=-\alpha_1-2\alpha_2$、$\alpha_3=\alpha_1-\alpha_2$。于是$A$的所有列均属于$\operatorname{span}(\alpha_1,\alpha_2)$，而$r(A)=2$，故$\boxed{\alpha_1,\alpha_2\text{线性无关}}$。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(12)(2)}{108}
+设$\alpha_1,\alpha_2,\alpha_3,\alpha_4$均为四维列向量，
+$A=[\alpha_1,\alpha_2,\alpha_3,\alpha_4]$，
+$B=[\alpha_1,\alpha_2,\alpha_3]$。
+已知非齐次线性方程组$Ax=\beta$的通解为
+\[
+x=(1,-1,2,1)^T+k_1(1,2,0,1)^T+k_2(-1,1,1,0)^T,
+\quad k_1,k_2\in\mathbb R.
+\]求方程组$Bx=\beta$的通解。
+\end{tcolorbox}
+\begin{solution}
+由给定非齐次特解，
+$\beta=\alpha_1-\alpha_2+2\alpha_3+\alpha_4$。
+代入$\alpha_3=\alpha_1-\alpha_2$、$\alpha_4=-\alpha_1-2\alpha_2$，得$\beta=2\alpha_1-5\alpha_2$。
+令$x=(x_1,x_2,x_3)^T$，则
+$Bx=(x_1+x_3)\alpha_1+(x_2-x_3)\alpha_2$。
+利用$\alpha_1,\alpha_2$独立，必须有$x_1+x_3=2$、$x_2-x_3=-5$，故
+\[
+\boxed{x=(2-t,-5+t,t)^T,\quad t\in\mathbb R}.
+\]
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(13)(1)}{108}
+设$\alpha_1,\alpha_2,\alpha_3,\alpha_4$为四维列向量，
+$\alpha_1,\alpha_2,\alpha_3$线性无关，且
+$\alpha_4=\alpha_1+\alpha_2+2\alpha_3$。
+记
+\[
+A=[\,\alpha_1-\alpha_2,\ \alpha_2+\alpha_3,\ -\alpha_1+a\alpha_2+\alpha_3\,].
+\]
+已知方程组$Ax=\alpha_4$有无穷多解。求常数$a$。
+\end{tcolorbox}
+\begin{solution}
+相对于线性无关的基$\{\alpha_1,\alpha_2,\alpha_3\}$，方程等价于
+\[
+\begin{pmatrix}
+1&0&-1\\
+-1&1&a\\
+0&1&1
+\end{pmatrix}x=\begin{pmatrix}1\\1\\2\end{pmatrix}.
+\]
+系数矩阵行列式$2-a$。无穷多解要求秩小于3，故$a=2$。此时秩为2且增广矩阵秩亦为2（见第（2）问的通解），条件相容，所以$\boxed{a=2}$。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(13)(2)}{108}
+设$\alpha_1,\alpha_2,\alpha_3,\alpha_4$为四维列向量，
+$\alpha_1,\alpha_2,\alpha_3$线性无关，且
+$\alpha_4=\alpha_1+\alpha_2+2\alpha_3$。
+记
+\[
+A=[\,\alpha_1-\alpha_2,\ \alpha_2+\alpha_3,\ -\alpha_1+a\alpha_2+\alpha_3\,].
+\]
+已知方程组$Ax=\alpha_4$有无穷多解。求方程组$Ax=\alpha_4$的通解。
+\end{tcolorbox}
+\begin{solution}
+代入$a=2$，独立基下的系数方程为$x_1-x_3=1$、$-x_1+x_2+2x_3=1$、$x_2+x_3=2$。令$x_3=t$，可得$x_1=1+t$、$x_2=2-t$。因此
+$\boxed{x=(1+t,2-t,t)^T,\quad t\in\mathbb R}$，并由自由参数确认有无穷多解。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(14)}{108}
+设三元线性方程有通解
+\[
+x=k_1(-1,3,2)^T+k_2(2,-3,1)^T+(1,-1,3)^T,
+\]
+求原方程。
+\end{tcolorbox}
+\begin{solution}
+给定解集为 $x_0+\operatorname{span}\{u,v\}$，其中
+$x_0=(1,-1,3)^{\mathsf T}$、$u=(-1,3,2)^{\mathsf T}$、$v=(2,-3,1)^{\mathsf T}$。
+因为 $u\times v=(9,5,-3)^{\mathsf T}\ne0$，$u,v$ 张成一个平面。
+若单方程 $a^{\mathsf T}x=d$ 有此解集，$a$ 必非零并同时垂直于 $u,v$，
+所以 $a=c(9,5,-3)^{\mathsf T}$（$c\ne0$），且
+$d=a^{\mathsf T}x_0=-5c$。因此可取代表式
+$\boxed{9x_1+5x_2-3x_3=-5}$。
+其全部非零倍数给出同一个解集。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(16)}{108}
+已知齐次线性方程组（I）的基础解系为
+$\xi_1=(1,0,1,1)^T$、$\xi_2=(2,1,0,-1)^T$、
+$\xi_3=(0,2,1,-1)^T$，
+在原方程组中添加两个方程
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4=0,\\
+x_1+2x_2+2x_4=0
+\end{cases}
+\]
+得到齐次线性方程组（II），求方程组（II）的基础解系。
+原印第16题从PDF物理108页续至109页，\textbf{全题只有一个“求基础解系”的要求，并未印有(1)(2)小问}。
+\end{tcolorbox}
+\begin{solution}
+因为$\xi_1,\xi_2,\xi_3$是（I）的基础解系，其全部解为
+$x=c_1\xi_1+c_2\xi_2+c_3\xi_3$。分别将三个基础解向量代入两个新方程，\emph{两式对系数的限制完全相同}，均为
+$3c_1+2c_2+2c_3=0$。
+故三个自由系数中只有一个独立线性约束，方程组（II）零空间维数为2。
+取系数$(c_1,c_2,c_3)=(-2/3,1,0)$与$(-2/3,0,1)$，得到两个互不成比例且均满足全部方程的向量。将分母清除，所求基础解系可取
+\[
+\boxed{\eta_1=(4,3,-2,-5)^T,\qquad
+\eta_2=(-2,6,1,-5)^T}.
+\]
+直接核验$\eta_1,\eta_2$与原三向量的线性组合关系、两条新方程及线性无关性，证明完备。历史QA曾把此题错拆成“16(1)”与“16(2)”两框；本次按原扫描将它合并为一原印题框，不虚增。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(17)(1)}{109}
+设$n$阶矩阵$A,B$乘积可交换，$\xi_1,\ldots,\xi_r$与
+$\eta_1,\ldots,\eta_s$分别是齐次线性方程组$Ax=0$和$Bx=0$的一个基础解系。
+又$n$阶矩阵$C,D$满足$r(CA+DB)=n$。证明$r\begin{pmatrix}A\\B\end{pmatrix}=n$，且
+$\xi_1,\ldots,\xi_r,\eta_1,\ldots,\eta_s$线性无关。
+\end{tcolorbox}
+\begin{solution}
+$r(CA+DB)=n$表示$n\times n$矩阵$CA+DB$可逆。
+若$v\in\ker A\cap\ker B$，则$(CA+DB)v=0$，于是$v=0$。
+所以
+$\ker\begin{pmatrix}A\\B\end{pmatrix}=\ker A\cap\ker B=\{0\}$，
+由秩—零度定理得到$\boxed{r\begin{pmatrix}A\\B\end{pmatrix}=n}$。
+两个基础解系分别在$\ker A$、$\ker B$内线性无关，又这两个子空间交集仅为零，故并集
+$\boxed{\xi_1,\ldots,\xi_r,\eta_1,\ldots,\eta_s\text{线性无关}}$。
+\end{solution}
+
+\problem{线性代数·第五章·巩固提高·解答(17)(2)}{109}
+设$n$阶矩阵$A,B$乘积可交换，$\xi_1,\ldots,\xi_r$与
+$\eta_1,\ldots,\eta_s$分别是齐次线性方程组$Ax=0$和$Bx=0$的一个基础解系。
+又$n$阶矩阵$C,D$满足$r(CA+DB)=n$。证明$\xi_1,\ldots,\xi_r,\eta_1,\ldots,\eta_s$是方程组$ABx=0$的一个基础解系。
+\end{tcolorbox}
+\begin{solution}
+由$AB=BA$，若$x\in\ker A$则$ABx=BAx=0$，故$\ker A\subseteq\ker(AB)$；若$x\in\ker B$则$ABx=0$，故$\ker B\subseteq\ker(AB)$。上一问已知$\ker A\cap\ker B=\{0\}$，因此直和$\ker A\oplus\ker B$包含于$\ker(AB)$且维数为$r+s$。
+反过来，考虑线性映射
+$B|_{\ker(AB)}:\ker(AB)\to\ker A$，
+其核是$\ker B$，像包含于$\ker A$（因为$ABx=0$）。
+由秩—零度定理，
+$\dim\ker(AB)\le\dim\ker B+\dim\ker A=s+r$。
+两向不等式合并得到
+$\dim\ker(AB)=r+s$且$\ker(AB)=\ker A\oplus\ker B$。
+前一问已经证明$\xi_1,\ldots,\xi_r,\eta_1,\ldots,\eta_s$线性无关，数目恰为零空间维数，故$\boxed{\text{它们构成}\ ABx=0\text{的基础解系}}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/156-第五章巩固选择8解答9至14及16至17物理108至109页.tex

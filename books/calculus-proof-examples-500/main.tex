@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\makeatletter
+\def\input@path{{../../tools/latex/}}
+\makeatother
+\documentclass[lang=cn,color=cyan,openany,oneside,11pt,bibtex,math=cm,chinesefont=nofont]{elegantbook}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{pdftitle={高等数学证明题500例解析},pdfauthor={徐兵}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+% 各篇的题号都从 1 起编，同篇各节的编号也独立。
+\newcommand{\sourcevolume}{calculus}
+\newcommand{\proofkey}[1]{\sourcevolume:\sourcesection:#1}
+\newcommand{\sourcepages}[1]{\par\noindent{\small\color{gray}原书第~#1~页}\par\medskip}
+\newcommand{\variant}[1]{\par\smallskip\noindent\textbf{变式\if\relax\detokenize{#1}\relax\else~#1\fi}\enspace\ignorespaces}
+\newcommand{\checknote}{\textcolor{structurecolor}{\textbf{校订注}}\enspace\ignorespaces}
+% 星号在原印题号之前，链接键则使用同一题号字符串。
+\newcommand{\prooflabel}[1]{\prooflabelaux#1*\relax}
+\def\prooflabelaux#1*#2\relax{%
+  \if\relax\detokenize{#2}\relax\else\textsuperscript{*}\fi 第~#1~题%
+}
+\newcommand{\SourceChapter}[2]{%
+  \chapter*{#1｜#2}\markboth{#1｜#2}{}%
+  \phantomsection\addcontentsline{toc}{chapter}{#1｜#2}%
+}
+\newcommand{\proofsectionspace}{%
+  \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip
+    \newpage
+  \fi
+}
+\newenvironment{ProofSection}[3]{%
+  \proofsectionspace\def\sourcesection{#1}\section*{#1\quad #2}%
+  \phantomsection\addcontentsline{toc}{section}{#1 #2}\sourcepages{#3}%
+}{}
+\newenvironment{SolutionSection}[4]{%
+  \proofsectionspace\def\sourcesection{#1}\section*{#2\quad #3}%
+  \phantomsection\addcontentsline{toc}{section}{#2 #3}\sourcepages{#4}%
+}{}
+\newcommand{\ProofProblem}[3]{%
+  \par\addvspace{.75em}\begingroup
+  \clubpenalty=10000 \widowpenalty=10000
+  \noindent\hypertarget{q:\proofkey{#1}}{}%
+  \hyperlink{a:\proofkey{#1}}{\mbox{\textbf{\prooflabel{#1}}}}%
+  \enspace{\footnotesize\color{gray}（原书 #2 页）}\enspace #3\par
+  \endgroup
+}
+\newcommand{\ProofSolution}[2]{%
+  \par\addvspace{.9em}\begingroup
+  \clubpenalty=10000 \widowpenalty=10000
+  \noindent\hypertarget{a:\proofkey{#1}}{}%
+  \textcolor{structurecolor}{\textbf{\prooflabel{#1}}}\enspace #2\par
+  \nopagebreak[4]\noindent\hfill{\footnotesize\hyperlink{q:\proofkey{#1}}{返回原题}}\par
+  \endgroup
+}
+
+\newenvironment{ProofChapterItems}[2]{%
+  \def\sourcesection{#1}\sourcepages{#2}%
+}{}
+
+\ifdefined\ExpandedBook
+\hypersetup{pdftitle={高等数学证明题1000题扩展版},pdfauthor={}}
+\fi
+\begin{document}
+\input{frontmatter.tex}
+\tableofcontents
+\mainmatter
+\SourceChapter{题面}{第一章 极限与连续性}
+\input{chapters/001-极限.tex}
+\SourceChapter{题面}{第二章 一元函数微分学}
+\input{chapters/002-一元函数微分学.tex}
+\SourceChapter{题面}{第三章 一元函数积分学}
+\input{chapters/003-一元函数积分学.tex}
+\SourceChapter{题面}{第四章 多元函数微分学}
+\input{chapters/004-多元函数微分学.tex}
+\SourceChapter{题面}{第五章 多元函数积分学}
+\input{chapters/005-多元函数积分学.tex}
+\SourceChapter{题面}{第六章 无穷级数}
+\input{chapters/006-无穷级数.tex}
+\SourceChapter{题面}{第七章 常微分方程初步}
+\input{chapters/007-常微分方程初步.tex}
+\ifdefined\ExpandedBook\input{expansion-contents.tex}\fi
+\end{document}

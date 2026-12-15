@@ -1,0 +1,467 @@
+% 原书章节重排：第十六章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/概率统计/01-随机事件与概率84-86.tex
+% !TeX encoding = UTF-8
+% 李林880题·数学一，第十六章概率基础及综合，原PDF物理84--86页（书页77--79）。
+% 物理84页基础选择(4)与85页综合填空(1)已据源图恢复；基础选择(4)缺 P(A)>0，详见解析与QA。
+\section{第十六章：随机事件与概率基础及综合}
+
+\problem{第十六章·基础选择(1)}{84}
+设事件 \(A,B\) 同时发生时事件 \(C\) 必发生。判断下列哪一项必成立。
+\[
+\begin{aligned}
+\text{A. }&P(C)=P(AB),&\text{B. }&P(C)=P(A\cup B),\\
+\text{C. }&P(C)\le P(A)+P(B)-1,&\text{D. }&P(C)\ge P(A)+P(B)-1.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+题意等价于 \(A\cap B\subseteq C\)。故
+\[
+P(C)\ge P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1.
+\]
+因此选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{第十六章·基础选择(2)}{84}
+对任意事件 \(A,B\)，若 \(P(A\cap B)=0\)，判断哪一式必真。
+\[
+\begin{aligned}
+\text{A. }&P(A)P(B)=0,&\text{B. }&P(A-B)=P(A),\\
+\text{C. }&\overline A\,\overline B=\varnothing,&\text{D. }&AB=\varnothing.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+集合差 \(A-B=A\cap\overline B\)，为不交分解 \(A=(A-B)\,\dot\cup\,(A\cap B)\)，所以
+\(P(A-B)=P(A)-P(AB)=P(A)\)。
+故选 \(\boxed{\mathrm B}\)。
+例如取 \([0,1]\) 上均匀分布，令 \(A=[0,1/3]\)、\(B=[1/3,2/3]\)；
+交集含 \(1/3\) 但概率为零，而两事件各有正概率且均不发生的事件含 \((2/3,1]\)，因此 A、C、D 均非必然。
+\end{solution}
+
+\problem{第十六章·基础选择(3)}{84}
+设 \(P(A)>0,P(B)>0,P(A\mid B)=P(A)\)，判断不正确的命题。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(A,B\) 互不相容；
+\item \(A,B\) 相容；
+\item \(P(B\mid A)=P(B)\)；
+\item \(P(\overline A\mid\overline B)=P(\overline A)\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 \(P(A\mid B)=P(A)\) 得 \(P(AB)=P(A)P(B)>0\)，故 \(A,B\) 独立且相容。
+A 错、B 对，由 \(P(A)>0\) 也知 C 对。
+独立性可传递给补事件；若 \(P(B)<1\)，D 有定义且成立，此时选 \(\boxed{\mathrm A}\)。
+但原印允许 \(P(B)=1\)，例如取 \(B=\Omega\)，此时 D 的左端无定义，需补 \(P(B)<1\) 才能作为严格的单选题。
+\end{solution}
+
+\problem{第十六章·基础选择(4)}{84}
+设 \(A,B,C\) 为三个相互独立的随机事件，且 \(0<P(C)<1\)。原书问下列哪一对事件不相互独立：
+\begin{enumerate}[label=\Alph*.]
+\item \(\overline{A\cup B}\) 与 \(C\)；
+\item \(\overline{AC}\) 与 \(\overline C\)；
+\item \(\overline{A-B}\) 与 \(\overline C\)；
+\item \(\overline{AB}\) 与 \(\overline C\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+A、C、D 中的第一个事件均只由 \(A,B\) 构成，因 \(A,B,C\) 相互独立，它们分别与 \(C\) 或 \(\overline C\) 独立。
+对 B，因 \(\overline C\subseteq\overline{AC}\)，有
+\[
+P(\overline{AC}\cap\overline C)=1-P(C),\quad
+P(\overline{AC})P(\overline C)=(1-P(A)P(C))(1-P(C)).
+\]
+由于 \(0<P(C)<1\)，二者相等当且仅当 \(P(A)=0\)。
+若补 \(P(A)>0\)，答案为 B；原印允许 \(P(A)=0\)，此时 B 也独立，四项均独立。
+
+因此，如果题目改问“哪一对事件的独立性不能由题设保证”，答案为 \(\boxed{\mathrm B}\)。
+例如取 \(A,B\) 均为全集、\(C\) 为概率 \(1/2\) 的事件，
+三事件相互独立，此时B 项的两个事件为同一事件 \(\overline C\)，该事件与自身不独立。
+\end{solution}
+
+\problem{第十六章·基础选择(5)}{84}
+设 \(0<P(A)<1,0<P(B)<1\)，且
+\(P(A\mid B)+P(\overline A\mid\overline B)=1\)。判断 \(A,B\) 的关系。
+
+A. 互不相容；B. 相互独立；C. 对立；D. 不相互独立。
+\end{tcolorbox}
+\begin{solution}
+由 \(P(\overline A\mid\overline B)=1-P(A\mid\overline B)\)，得
+\(P(A\mid B)=P(A\mid\overline B)=c\)。
+由全概率公式 \(P(A)=cP(B)+cP(\overline B)=c\)，所以
+\(P(A\mid B)=P(A)\)，即 \(\boxed{A,B\text{ 相互独立}}\)，选 B。
+\end{solution}
+
+\problem{第十六章·基础选择(6)}{84}
+若 \(A\subset B\) 且 \(P(B)>0\)，选出必成立的关系。
+\[
+\begin{aligned}
+\text{A. }&P(A)<P(A\mid B),&\text{B. }&P(A)\le P(A\mid B),\\
+\text{C. }&P(A)>P(A\mid B),&\text{D. }&P(A)\ge P(A\mid B).
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+因 \(A\cap B=A\)，有 \(P(A\mid B)=P(A)/P(B)\ge P(A)\)。
+当 \(P(A)=0\) 或 \(P(B)=1\) 时取等号，严格不等式 A 不恒真；
+当 \(0<P(A)<P(B)<1\) 时左边严格小于右边，排除 C、D。
+所以选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第十六章·基础选择(7)}{84}
+若 \(0<P(A)<1,P(B)>0\)，且 \(P(B\mid A)=P(B\mid\overline A)\)，判断哪项必真。
+\[
+\begin{aligned}
+\text{A. }&P(A\mid B)=P(\overline A\mid B),&
+\text{B. }&P(A\mid B)\ne P(\overline A\mid B),\\
+\text{C. }&P(AB)=P(A)P(B),&
+\text{D. }&P(AB)\ne P(A)P(B).
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+令共同条件概率为 \(c\)。全概率公式给
+\(P(B)=cP(A)+cP(\overline A)=c\)，因此 \(P(B\mid A)=P(B)\)，故事件独立且
+\(\boxed{P(AB)=P(A)P(B)}\)，选 C。
+\end{solution}
+
+\problem{第十六章·基础填空(1)}{84}
+设 \(P(A\mid B)=P(B\mid A)=1/2,\ P(A)=1/3\)，求 \(P(A\cup B)\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(AB)=P(B\mid A)P(A)=1/6\)；
+\(P(B)=P(AB)/P(A\mid B)=1/3\)。
+所以
+\(\boxed{P(A\cup B)=1/3+1/3-1/6=1/2}\)。
+\end{solution}
+
+\problem{第十六章·基础填空(2)}{84}
+事件 \(A,B\) 相互独立且互不相容，求 \(\min\{P(A),P(B)\}\)。
+\end{tcolorbox}
+\begin{solution}
+互不相容意味着 \(A\cap B=\varnothing\)，故 \(P(A\cap B)=0\)；独立性又给 \(P(A\cap B)=P(A)P(B)\)。两个因子非负，乘积为零，所以 \(\boxed{\min\{P(A),P(B)\}=0}\)。
+\end{solution}
+
+\problem{第十六章·基础填空(3)}{84}
+设 \(P(A)=P(B)=P(C)=1/4,\ P(AB)=P(BC)=0,\ P(AC)=1/8\)。求至少发生一个事件的概率。
+\end{tcolorbox}
+\begin{solution}
+因 \(ABC\subseteq AB\)，有 \(P(ABC)=0\)。容斥公式给
+\[
+P(A\cup B\cup C)=3/4-P(AB)-P(AC)-P(BC)+P(ABC)
+=\boxed{5/8}.
+\]
+\end{solution}
+
+\problem{第十六章·基础填空(4)}{84}
+设 \(P(A)=0.1,P(B\mid A)=0.9,P(B\mid\overline A)=0.2\)，求 \(P(A\mid B)\)。
+\end{tcolorbox}
+\begin{solution}
+由全概率公式
+\(P(B)=0.9(0.1)+0.2(0.9)=0.27\)。
+故
+\[\boxed{P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}=\frac{0.09}{0.27}=\frac13}.\]
+\end{solution}
+
+\problem{第十六章·基础填空(5)}{84--85}
+设 \(P(\overline A)=0.3,\ P(B)=0.4,\ P(A-B)=0.5\)。求 \(P(B\mid A\cup\overline B)\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(A)=0.7\)，故 \(P(AB)=P(A)-P(A-B)=0.2\)。
+分母
+\(P(A\cup\overline B)=P(A)+P(\overline B)-P(A\overline B)=0.7+0.6-0.5=0.8\)；
+分子 \(P(B\cap(A\cup\overline B))=P(AB)=0.2\)。
+所以 \(\boxed{P(B\mid A\cup\overline B)=1/4}\)。
+\end{solution}
+
+\problem{第十六章·基础填空(6)}{85}
+在三次独立重复试验中事件 \(A\) 每次发生概率相同，已知 \(A\) 至少出现一次的概率为 \(19/27\)，求单次概率 \(p\)。
+\end{tcolorbox}
+\begin{solution}
+\(1-(1-p)^3=19/27\)，所以
+\((1-p)^3=8/27\)，解得 \(\boxed{p=1/3}\)。
+\end{solution}
+
+\problem{第十六章·基础填空(7)}{85}
+在单位正方形 \((0,1)^2\) 中均匀随机取点 \((x,y)\)，求 \(xy\le2/9\) 的概率。
+\end{tcolorbox}
+\begin{solution}
+按两次独立均匀取数理解，\((x,y)\) 在单位正方形上的联合密度为1。令 \(c=2/9\)。固定 \(x\) 后，\(0<x\le c\) 时整个 \(0<y<1\) 都符合条件；\(c<x<1\) 时符合条件的区间长度为 \(c/x\)。
+所以
+\[
+P(xy\le c)=\int_0^c1\,\mathrm dx+\int_c^1\frac c x\,\mathrm dx
+=\boxed{\tfrac29(1+\ln\tfrac92)}.
+\]
+\end{solution}
+
+\problem{第十六章·基础填空(8)}{85}
+独立重复射击，每次命中率为 \(p\ (0<p<1)\)，求第六次射击恰好是第二次命中的概率。
+\end{tcolorbox}
+\begin{solution}
+第六次必须命中，而前五次恰有一次命中。
+可选这次命中的位置有 \(\binom51=5\) 种，所以
+\(\boxed{P=\binom51p^2(1-p)^4=5p^2(1-p)^4}\)。
+\end{solution}
+
+\problem{第十六章·基础解答(1)(I)}{85}
+事件 \(A,B\) 相互独立，\(A,C\) 互不相容，且
+\(P(A)=0.4,P(B)=0.3,P(C)=0.4,P(B\mid C)=0.2\)。
+求 \(P(A\cup B)\)。
+\end{tcolorbox}
+\begin{solution}
+独立性给 \(P(AB)=0.4\cdot0.3=0.12\)，
+于是
+\[\boxed{P(A\cup B)=0.4+0.3-0.12=0.58=29/50}.\]
+\end{solution}
+
+\problem{第十六章·基础解答(1)(II)}{85}
+沿用 \(A,B\) 独立、\(A,C\) 不相容及 \(P(A)=0.4,P(B)=0.3,P(C)=0.4,P(B\mid C)=0.2\)，求 \(P(C\mid A\cup B)\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(CB)=P(B\mid C)P(C)=0.08\)，而 \(CA=\varnothing\)。
+故
+\[
+\boxed{P(C\mid A\cup B)=\frac{P(C(A\cup B))}{P(A\cup B)}
+=\frac{0.08}{0.58}=\frac4{29}}.
+\]
+\end{solution}
+
+\problem{第十六章·基础解答(1)(III)}{85}
+沿用上一题的 \(A,B,C\)，求 \(P(AB\mid\overline C)\)。
+\end{tcolorbox}
+\begin{solution}
+由于 \(A\cap C=\varnothing\)，有 \(AB\subseteq\overline C\)。
+故
+\(\boxed{P(AB\mid\overline C)=P(AB)/P(\overline C)=0.12/0.6=1/5}\)。
+\end{solution}
+
+\problem{第十六章·基础解答(2)(I)}{85}
+\(A_1,\ldots,A_n\) 相互独立，且 \(P(A_k)=p_k\)。求这 \(n\) 个事件全不发生的概率。
+\end{tcolorbox}
+\begin{solution}
+令 \(I_k=\mathbf 1_{A_k}\)。事件 \(A_k\) 共同独立，所以这些指示变量共同独立，取各个值 \(0\) 的联合概率为各边缘概率的乘积。于是
+\[
+\boxed{P(\text{全部不发生})=P(I_1=0,\ldots,I_n=0)=\prod_{k=1}^n(1-p_k)}.
+\]
+\end{solution}
+
+\problem{第十六章·基础解答(2)(II)}{85}
+沿用相互独立事件 \(A_1,\ldots,A_n\)，求它们不全发生的概率。
+\end{tcolorbox}
+\begin{solution}
+“不全发生”是“全部发生”的补事件，所以
+\(\boxed{1-\prod_{k=1}^np_k}\)。
+\end{solution}
+
+\problem{第十六章·基础解答(2)(III)}{85}
+沿用相互独立事件 \(A_1,\ldots,A_n\)，求至少一个发生的概率。
+\end{tcolorbox}
+\begin{solution}
+“至少一个发生”是“一个都不发生”的补事件，故
+\(\boxed{1-\prod_{k=1}^n(1-p_k)}\)。
+\end{solution}
+
+\problem{第十六章·基础解答(3)(I)}{85}
+对某目标依次进行三次独立射击，命中率分别为 0.4、0.5、0.7，求恰好命中一次的概率。
+\end{tcolorbox}
+\begin{solution}
+按三个互斥情形相加：
+\[
+P=0.4(1-0.5)(1-0.7)+(1-0.4)0.5(1-0.7)
++(1-0.4)(1-0.5)0.7
+=0.06+0.09+0.21=\boxed{0.36}.
+\]
+\end{solution}
+
+\problem{第十六章·基础解答(3)(II)}{85}
+沿用三次独立射击的命中率 0.4、0.5、0.7，求至少命中一次的概率。
+\end{tcolorbox}
+\begin{solution}
+用补事件：
+\(P=1-(1-0.4)(1-0.5)(1-0.7)=1-0.6\cdot0.5\cdot0.3=\boxed{0.91}\)。
+\end{solution}
+
+\problem{第十六章·基础解答(4)}{85}
+对任意两事件 \(A,B\)，证明
+\[
+1-P(\overline A)-P(\overline B)\le P(AB)\le
+P(A\cup B)\le P(A)+P(B).
+\]
+\end{tcolorbox}
+\begin{solution}
+最左端为 \(P(A)+P(B)-1\)。
+由容斥 \(P(AB)=P(A)+P(B)-P(A\cup B)\)，且 \(P(A\cup B)\le1\)，得最左不等式。由 \(AB\subseteq A\cup B\) 得中间不等式。最后由容斥和 \(P(AB)\ge0\) 得
+\(P(A\cup B)=P(A)+P(B)-P(AB)\le P(A)+P(B)\)。故三式均成立。
+\end{solution}
+
+\problem{第十六章·综合选择(1)}{85}
+某人毫无准备地参加一次有五道判断题的测验，每题随机独立猜“是”或“非”，求至少答对一题的概率。
+
+A. \(1/5\)；B. \(1/32\)；C. \(5/32\)；D. \(31/32\)。
+\end{tcolorbox}
+\begin{solution}
+全部五题猜错的概率为 \((1/2)^5=1/32\)，故
+\(\boxed{P(\text{至少一题答对})=1-1/32=31/32}\)，选 D。
+\end{solution}
+
+\problem{第十六章·综合选择(2)}{85}
+有一根长为 \(L\) 的木棒，将其任意折成三段，记事件
+\(A=\{\text{中间一段为三段中的最长者}\}\)，求 \(P(A)\)。
+原书选项：A.\(\frac12\)；B.\(\frac13\)；C.\(\frac14\)；D.\(\frac23\)。
+\end{tcolorbox}
+\begin{solution}
+若按常见的\textbf{两断点独立、均匀落在木棒上}的折断模型，
+将断点排序为 \(0<U<V<L\)，其联合密度在该三角形内为 \(2/L^2\)。
+令前两段长度为 \(s=U,t=V-U\)，则变换的 Jacobi 行列式为 1，
+所以 \((s,t)\) 在 \(s,t>0,\ s+t<L\) 上均匀。
+交换 \(s,t,L-s-t\) 对应面积保持的线性或仿射变换，故三段地位对称。
+并列最长只发生在有限条线段上，概率为零，故 \(\boxed{P(A)=1/3}\)，选 \(\boxed{\mathrm B}\)。
+\textbf{原书条件不足：}“任意折成三段”未规定断点概率机制，
+若不采用独立均匀断点模型，则这一概率未必为 \(1/3\)；
+例如总在 \(L/4,3L/4\) 两处折断，中间段总是最长的。
+
+又如，第一个断点固定在 \(L/2\)，第二个断点在左半段内均匀选取。
+除零概率的端点外，最右段 \(L/2\) 严格最长，此模型的 \(P(A)=0\)。
+\end{solution}
+
+\problem{第十六章·综合填空(1)}{85}
+甲、乙两人独立地对同一目标各射击一次，命中率分别为 \(0.5\) 和 \(0.4\)。已知目标被命中，求乙射中目标的条件概率。
+\end{tcolorbox}
+\begin{solution}
+记甲、乙命中事件分别为 \(A,B\)。由独立性，
+\(P(A\cup B)=0.5+0.4-0.5\cdot0.4=0.7\)。又 \(B\subseteq A\cup B\)，故
+\[
+\boxed{P(B\mid A\cup B)=\frac{P(B)}{P(A\cup B)}=\frac{0.4}{0.7}=\frac47}.
+\]
+这里“乙射中”允许甲同时射中；若要求“仅乙射中”，则是另一事件。
+\end{solution}
+
+\problem{第十六章·综合填空(2)}{85}
+设 \(P(A)=0.5,P(B)=0.7\)。求 \(P(A\cup B)\) 的最大值和最小值。
+\end{tcolorbox}
+\begin{solution}
+由 \(P(A\cup B)\ge P(B)=0.7\) 及概率不超过1，\(0.7\le P(A\cup B)\le1\)。
+两端都可达到：取 \(\Omega=[0,1]\) 上均匀分布，令 \(A=[0,0.5]\)。若 \(B=[0,0.7]\)，则 \(A\subseteq B\)，并集概率为 \(0.7\)；若 \(B=[0.3,1]\)，则并集为全集，概率为1。因此最大值、最小值依次为 \(\boxed{1,\ 0.7}\)。
+\end{solution}
+
+\problem{第十六章·综合填空(3)}{85}
+设 \(0<P(B)<1\) 且 \(AB=\overline A\,\overline B\)（事件相等）。求 \(P(\overline A\mid B)+P(A\mid\overline B)\)。
+\end{tcolorbox}
+\begin{solution}
+事件 \(AB\) 与 \(\overline A\,\overline B\) 互斥，而题设两者相等，所以两者都是空集。这说明恰好发生 \(A,B\) 之一，即 \(B=\overline A\)。由 \(0<P(B)<1\)，两个条件概率均有定义，且均为1，因此 \(\boxed{2}\)。
+\end{solution}
+
+\problem{第十六章·综合填空(4)}{85}
+进行一系列独立试验，每次成功的概率均为 \(p\)。求在试验成功2次之前已经失败3次的概率。
+\end{tcolorbox}
+\begin{solution}
+令 \(q=1-p\)。此处“已经失败3次”须区分\textbf{恰好3次}
+与\textbf{至少3次}：
+\[
+\begin{aligned}
+P(\text{第2次成功前恰有3次失败})
+ &=\binom41p^2q^3=\boxed{4p^2(1-p)^3},\\
+P(\text{第3次失败先于第2次成功})
+ &=q^3+3pq^3=\boxed{(1-p)^3(1+3p)}.
+\end{aligned}
+\]
+前者是负二项分布的恰好三次失败事件：第5次为第2次成功，
+前4次恰有一次成功；后者包含第3次失败前成功0或1次。
+原书没有写“恰好”或“至少”，不能混同这两个不同的事件。
+若按“第2次成功前失败次数等于3”的通常解释，应采用第一式。
+\end{solution}
+
+\problem{第十六章·综合填空(5)}{86}
+十部手机中有7部合格、3部次品，随机逐部不放回测试，直到找到全部3部次品为止。求恰需测试7次的概率。
+\end{tcolorbox}
+\begin{solution}
+三部次品在10个位置上出现的三元位置组合等可能，共 \(\binom{10}3\) 个。恰需7次表示第7位是最后一部次品，另两部次品落在前6位，共 \(\binom62\) 种。
+所以
+\(\boxed{P=\binom62/\binom{10}3=15/120=1/8}\)。
+\end{solution}
+
+\problem{第十六章·综合填空(6)}{86}
+进行 \(n\) 次独立 Bernoulli 试验，每次事件 \(A\) 发生概率为 \(p\)，求 \(A\) 发生奇数次的概率。
+\end{tcolorbox}
+\begin{solution}
+令 \(X\) 计数，已知 \(X\sim\operatorname{Bin}(n,p)\)。对 \((-1)^X\) 求期望：偶数取值贡献 \(+1\)，奇数贡献 \(-1\)，故 \(E[(-1)^X]=P(X\text{ 偶})-P(X\text{ 奇})\)。
+另一方面，二项式定理给
+\[
+E[(-1)^X]=\sum_{j=0}^n(-1)^j\binom njp^j(1-p)^{n-j}=(1-2p)^n .
+\]
+两类概率之和为1，故 \(\boxed{P(X\text{ 奇})=[1-(1-2p)^n]/2}\)。
+\end{solution}
+
+\problem{第十六章·综合解答(1)(I)}{86}
+甲盒中有4红球2白球，乙盒中有2红球4白球。抛一枚均匀硬币，正面从甲盒、反面从乙盒任取一球，观察颜色后放回原盒。若前两次都为红球，求第三次也是红球的条件概率。
+\end{tcolorbox}
+\begin{solution}
+前两次红球的概率是
+\(\tfrac12(\tfrac46)^2+\tfrac12(\tfrac26)^2=5/18\)。
+前三次都是红球的概率是
+\(\tfrac12(\tfrac46)^3+\tfrac12(\tfrac26)^3=1/6\)。
+故
+\(\boxed{P(\text{第三次红}\mid\text{前两次红})=(1/6)/(5/18)=3/5}\)。
+这里按抛一次硬币决定盒子、以后在同一盒独立有放回抽取解释。
+若每次抽球前都重新独立抛硬币，则每次取红的概率为
+\((2/3+1/3)/2=1/2\)，彼此独立，第 (I) 问改为 \(1/2\)。
+\end{solution}
+
+\problem{第十六章·综合解答(1)(II)}{86}
+沿用前题两盒及抽取方案。已知前两次都取红球，求这两球都来自甲盒的概率。
+\end{tcolorbox}
+\begin{solution}
+设 \(H\) 为选甲盒，\(R_2\) 为前两次均红。Bayes 公式给
+\[
+\boxed{P(H\mid R_2)=
+\frac{\frac12(\frac46)^2}{\frac12(\frac46)^2+\frac12(\frac26)^2}
+=\frac45}.
+\]
+若每次均重新独立抛硬币，则单次在已知取红的条件下来自甲盒的概率为 \(2/3\)，
+两次条件独立，第 (II) 问改为 \((2/3)^2=4/9\)。
+原印只写一次抛币规则，未明确每次是否重新抛币。
+\end{solution}
+
+\problem{第十六章·综合解答(2)}{86}
+某批产品每件有15%的次品概率，独立有放回随机抽检20件。求20件中最可能出现的次品件数及其概率。
+\end{tcolorbox}
+\begin{solution}
+令 \(X\sim\operatorname{Bin}(20,3/20)\)。对 \(j=0,\ldots,19\)，
+\[
+\frac{P(X=j+1)}{P(X=j)}
+=\frac{20-j}{j+1}\cdot\frac{3}{17}.
+\]
+该比值大于1等价于 \(3(20-j)>17(j+1)\)，即 \(20j<43\)。\(j=0,1,2\) 时成立，\(j\ge3\) 时不成立，且无等号情形。
+因此概率严格增至 \(j=3\) 后严格下降。最可能有 \(\boxed{3}\) 个次品，对应概率为
+\(\boxed{\binom{20}{3}(3/20)^3(17/20)^{17}}\)。
+\end{solution}
+
+\problem{第十六章·拓展解答(1)(I)}{86}
+三个盒子分别装有：①3黑1白、②2黑3白、③3黑2白。等概率选一盒，再随机取出一球，求取到白球的概率。
+\end{tcolorbox}
+\begin{solution}
+三盒白球比例依次为 \(1/4,3/5,2/5\)，由全概率公式
+\[
+\boxed{P(W)=\frac13\left(\frac14+\frac35+\frac25\right)=\frac5{12}}.
+\]
+\end{solution}
+
+\problem{第十六章·拓展解答(1)(II)}{86}
+沿用上一题三盒及等概率选盒方法，已知取出的是白球，求该白球来自第三盒的概率。
+\end{tcolorbox}
+\begin{solution}
+由 Bayes 公式
+\[
+\boxed{P(H_3\mid W)=\frac{(1/3)(2/5)}{5/12}=\frac8{25}}.
+\]
+\end{solution}
+
+\problem{第十六章·拓展解答(2)}{86}
+从 \(1,2,\ldots,n\)（\(n\ge2\)）中相继不放回随机抽取两个数，求第二个数大于第一个数的概率。
+\end{tcolorbox}
+\begin{solution}
+所有有序且不同的两数对共 \(n(n-1)\) 个。将每对 \((i,j)\) 与 \((j,i)\) 配对，恰有一个满足第二个大于第一个，因此有利数对为 \(n(n-1)/2\)。
+故 \(\boxed{P=1/2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/01-随机事件与概率84-86.tex

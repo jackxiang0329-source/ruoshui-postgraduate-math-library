@@ -1,0 +1,325 @@
+% 原书章节合稿：历史分段与解析原文按既有引用顺序内嵌，标记仅用于来源核验。
+% 旧分卷各自的 section 标题降为 subsection，避免目录结构把录入批次误当原书章节。
+\section{提高篇·概率论与数理统计·第7章　参数估计}
+\begingroup
+\let\section\subsection
+% BEGIN MERGED: parts/129-提高篇概率统计第七章-参数估计1-9.tex
+% 2021汤家凤接力题典1800（数学一）题目册原PDF物理165—167页，题干/原印小问优先，答案与数学、编译终审后置。
+\section{提高篇概率统计·参数估计（1—9）}
+\problem{提高参数估计1}{165}
+设总体 $X\sim N(\mu,\sigma^2)$，其中 $\sigma^2$ 已知，$\mu$ 为未知参数。从总体中抽取容量为 $16$ 的简单随机样本，且 $\mu$ 的置信度为 $0.95$ 的置信区间的最小长度为 $0.588$，求 $\sigma^2$。
+\end{tcolorbox}
+
+\problem{提高参数估计2}{166}
+从正态总体 $X\sim N(0,\sigma^2)$ 中抽取简单随机样本 $X_1,\ldots,X_n$，可作为参数 $\sigma^2$ 的无偏估计量的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\dfrac1n\sum_{i=1}^nX_i^2$
+\item $\dfrac1{n-1}\sum_{i=1}^nX_i^2$
+\item $\dfrac1n\sum_{i=1}^nX_i$
+\item $\dfrac1{n-1}\sum_{i=1}^nX_i$
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高参数估计3}{166}
+设总体 $X$ 的概率分布为
+\[
+\begin{array}{c|cccc}
+X&0&1&2&3\\\hline
+p&\theta^2&2\theta(1-\theta)&\theta^2&1-2\theta
+\end{array}
+\]
+其中 $\theta$（$0<\theta<\frac12$）是未知参数。利用样本观测值
+$3,1,3,0,3,1,2,3$，
+求 $\theta$ 的矩估计值和最大似然估计值。
+\end{tcolorbox}
+
+\problem{提高参数估计4}{166}
+设总体 $X$ 的分布函数为
+\[
+F(x;\theta)=\begin{cases}
+0,&x<1,\\
+\theta,&1\le x<2,\\
+2\theta,&2\le x<3,\\
+1,&x\ge3,
+\end{cases}\qquad 0<\theta<\tfrac12.
+\]
+样本观测值为 $1,1,3,2,1,2,3,3$，求 $\theta$ 的矩估计值和最大似然估计值。
+\end{tcolorbox}
+
+\problem{提高参数估计5}{166}
+设总体 $X\sim U[0,\theta]$，其中 $\theta>0$。求 $\theta$ 的极大似然估计量，并判断其是否为 $\theta$ 的无偏估计量。
+\end{tcolorbox}
+
+\problem{提高参数估计6}{166}
+设总体 $X$ 的密度函数为
+\[
+f(x)=\begin{cases}
+\theta a x^{a-1}e^{-\theta x^a},&x>0,\\
+0,&x\le0,
+\end{cases}
+\]
+其中 $\theta>0$ 为未知参数，$a>0$ 为已知参数。求 $\theta$ 的极大似然估计量。
+\end{tcolorbox}
+
+\problem{提高参数估计7}{166}
+设总体 $X\sim U(\theta_1,\theta_2)$，
+$X_1,\ldots,X_n$ 为来自总体的简单随机样本。求参数 $\theta_1,\theta_2$ 的矩估计量和最大似然估计量。
+\end{tcolorbox}
+
+\problem{提高参数估计8}{166}
+设总体 $X$ 在区间 $(0,\theta)$ 内服从均匀分布，$X_1,X_2,X_3$ 为来自总体的简单随机样本。证明
+\[
+\widehat\theta_1=\frac43\max_{1\le i\le3}\{X_i\},
+\qquad
+\widehat\theta_2=4\min_{1\le i\le3}\{X_i\}
+\]
+都是参数 $\theta$ 的无偏估计量，并比较它们的有效性。
+\end{tcolorbox}
+
+\problem{提高参数估计9}{166}
+设总体 $X,Y$ 相互独立且均服从 $N(\mu,\sigma^2)$，
+$(X_1,\ldots,X_m)$ 与 $(Y_1,\ldots,Y_n)$ 分别为来自总体 $X,Y$ 的简单随机样本。记各自样本均值为 $\overline X,\overline Y$。证明
+\[
+S^2=\frac1{m+n-2}\left[
+\sum_{i=1}^m(X_i-\overline X)^2+
+\sum_{i=1}^n(Y_i-\overline Y)^2
+\right]
+\]
+是参数 $\sigma^2$ 的无偏估计量。
+\end{tcolorbox}
+% END MERGED: parts/129-提高篇概率统计第七章-参数估计1-9.tex
+\endgroup
+% BEGIN MERGED: solutions/提高篇-概率统计-第07章-参数估计1至9独立解析.tex
+% 汤家凤2021数一提高篇概率统计第7章：原PDF物理165—166页。
+% 既有提高参数估计1—9共9框，独立数学解析；未计入新原题。
+% 第3题按PDF物理166页高清复核，原印有8个观测值，其中3出现4次。
+\begin{solution}\textbf{提高参数估计1.}
+总体标准差已知时，固定样本容量\(n=16\)下
+按正态枢轴量构造固定长度的双侧置信区间。
+标准正态密度对称且随 \(|z|\) 递减，固定长度的区间在以零为中心时覆盖概率最大。
+因此置信度 \(0.95\) 所需的最短枢轴区间为等尾区间，其对应的均值区间长度为\(\ell=2z_{0.025}\sigma/\sqrt{16}\)。
+由 \(\ell=0.588\)，记标准正态分布函数为 \(\Phi\)，则
+\[
+\sigma=\frac{0.588\cdot4}{2\Phi^{-1}(0.975)}
+\approx0.6.
+\]
+故 \(\boxed{\sigma^2\approx0.36}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计2.}
+已知均值恰为零，
+\(E(X_i^2)=D(X_i)+[E(X_i)]^2=\sigma^2\)。
+所以
+\[
+E\left(\frac1n\sum_{i=1}^nX_i^2\right)=\sigma^2.
+\]
+其余选项的期望分别是
+\(n\sigma^2/(n-1),\,0,\,0\)，
+对非退化方差不符合无偏条件。
+\(\boxed{\text{选(A)}}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计3.}
+原印8个观测值为 \(3,1,3,0,3,1,2,3\)，样本均值为 \(2\)。
+总体均值为
+\[
+E(X)=2\theta(1-\theta)+2\theta^2+3(1-2\theta)=3-4\theta.
+\]
+因此矩估计值为 \(\boxed{\widehat\theta_{\mathrm M}=1/4}\)。
+
+观测值 \(0,1,2,3\) 的频数分别为 \(1,2,1,4\)，故似然为
+\[
+L(\theta)=4\theta^6(1-\theta)^2(1-2\theta)^4,\quad 0<\theta<\tfrac12.
+\]
+对数似然的导数满足
+\[
+\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}=0
+\quad\Longleftrightarrow\quad 12\theta^2-14\theta+3=0.
+\]
+在 \(0<\theta<1/2\) 上，
+\[
+(\log L)''=-\frac6{\theta^2}
+-\frac2{(1-\theta)^2}-\frac{16}{(1-2\theta)^2}<0.
+\]
+故内点驻点至多一个，且似然在两端趋于零。
+唯一落入参数区间的根为
+\[
+\boxed{\widehat\theta_{\mathrm{ML}}=\frac{7-\sqrt{13}}{12}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计4.}
+分布函数跃变给出
+\(P(X=1)=\theta,\ P(X=2)=\theta,\ P(X=3)=1-2\theta\)。
+所以
+\[
+E(X)=\theta+2\theta+3(1-2\theta)=3-3\theta.
+\]
+所给8个观测值之和为16，\(\overline x=2\)，
+故\(\boxed{\widehat\theta_{\mathrm M}=1/3}\)。
+三个点的观测频数依次为3、2、3，
+\[
+L(\theta)=\theta^5(1-2\theta)^3,\quad
+\frac{d\log L}{d\theta}
+=\frac5\theta-\frac6{1-2\theta}.
+\]
+内部驻点为\(\theta=5/16\)，边界似然趋零，
+故\(\boxed{\widehat\theta_{\mathrm{ML}}=5/16}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计5.}
+当\(X_i\sim U[0,\theta]\)时，
+样本似然
+\(L(\theta)=\theta^{-n}\mathbf1_{\{\theta\ge X_{(n)}\}}\)，
+其中\(X_{(n)}=\max_iX_i\)。
+在可行域内随\(\theta\)递减，故
+\[
+\boxed{\widehat\theta_{\mathrm{ML}}=X_{(n)}}.
+\]
+其分布函数
+\(P(X_{(n)}\le x)=(x/\theta)^n\ (0\le x\le\theta)\)，
+从而
+\[
+E(X_{(n)})=\int_0^\theta x\frac{nx^{n-1}}{\theta^n}\,dx
+=\frac n{n+1}\theta\ne\theta.
+\]
+因此此极大似然估计量有向下偏差，
+\(\boxed{\frac{n+1}nX_{(n)}}\)才是相应的无偏修正。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计6.}
+对于正样本，
+\[
+L(\theta)=
+\prod_{i=1}^n\left(\theta aX_i^{a-1}
+e^{-\theta X_i^a}\right),
+\]
+其中\(a>0\)已知。
+\[
+\log L=n\log\theta+n\log a
++(a-1)\sum_i\log X_i-\theta\sum_iX_i^a.
+\]
+于是
+\[
+\frac{d\log L}{d\theta}
+=\frac n\theta-\sum_iX_i^a,\qquad
+\frac{d^2\log L}{d\theta^2}=-\frac n{\theta^2}<0,
+\]
+所以
+\[
+\boxed{\widehat\theta_{\mathrm{ML}}
+=\frac n{\sum_{i=1}^nX_i^a}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计7（样本量、零方差与开端点的严格讨论）.}
+总体为 \(X\sim U(\theta_1,\theta_2)\)，参数空间
+\(\theta_1<\theta_2\)。
+记
+\[
+\overline X=\frac1n\sum_{i=1}^nX_i,\qquad
+V_n=\frac1n\sum_{i=1}^n(X_i-\overline X)^2.
+\]
+因为
+\[
+E(X)=\frac{\theta_1+\theta_2}{2},\qquad
+D(X)=\frac{(\theta_2-\theta_1)^2}{12},
+\]
+把总体均值、方差分别与样本对应矩相等，在
+\emph{样本并非全相同}（\(V_n>0\)）时解得
+\[
+\boxed{\widehat\theta_{1,\mathrm M}
+=\overline X-\sqrt{3V_n}},\qquad
+\boxed{\widehat\theta_{2,\mathrm M}
+=\overline X+\sqrt{3V_n}}.
+\]
+注意 \(V_n\) 采用分母 \(n\)，不是无偏样本方差
+\(\frac1{n-1}\sum(X_i-\overline X)^2\)。
+若 \(n=1\) 或所有观察值恰好相等，
+则 \(V_n=0\)，上述两个候选值相等，
+不满足 \(\theta_1<\theta_2\)，
+所以\emph{在参数空间内没有这组矩方程的解}。
+
+记样本极值为 \(X_{(1)}\le X_{(n)}\)。
+若采用\emph{闭端点}版本 \(U[\theta_1,\theta_2]\)，
+且 \(n\ge2\) 并有 \(X_{(1)}<X_{(n)}\)，
+似然为
+\[
+L(\theta_1,\theta_2)
+=(\theta_2-\theta_1)^{-n}
+\mathbf1_{\{\theta_1\le X_{(1)},\ \theta_2\ge X_{(n)}\}}.
+\]
+允许的区间越短，似然越大；因此唯一的
+最短包络区间端点是
+\[
+\boxed{\widehat\theta_{1,\mathrm{ML}}=X_{(1)}},
+\qquad
+\boxed{\widehat\theta_{2,\mathrm{ML}}=X_{(n)}}.
+\]
+如果原印 \(U(\theta_1,\theta_2)\)
+严格约定\emph{开端点}上密度为零，
+则最大值只在 \(\theta_1\uparrow X_{(1)}\)、
+\(\theta_2\downarrow X_{(n)}\) 的极限处达到上确界，
+该逐点密度版本\emph{没有严格取得最大值}；
+标准教材所报次序统计量解是闭端点或广义MLE约定。
+尤其 \(n=1\) 或所有观察值相同，
+即便在闭端点模型中仍可令
+\(\theta_2-\theta_1\downarrow0\) 包围共同观测值，
+使似然无界；此时\emph{根本不存在有限MLE}。
+对于连续非退化总体、\(n\ge2\) 时，
+样本全部相同的情况发生概率为零，
+但原题未规定 \(n\ge2\)，故有必要单独说明。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计8.}
+\(X_1,X_2,X_3\)独立且均匀分布于\((0,\theta)\)。
+最大与最小次序统计量满足
+\[
+E(X_{(3)})=\frac34\theta,\qquad
+E(X_{(1)})=\frac14\theta.
+\]
+所以
+\(E(\frac43X_{(3)})=E(4X_{(1)})=\theta\)，
+二者均无偏。
+在 \(0<x<\theta\) 上，最大值的密度为 \(3x^2/\theta^3\)。
+积分给出 \(E(X_{(3)}^2)=3\theta^2/5\)。
+由样本关于区间中点的对称性，\(X_{(1)}\) 与 \(\theta-X_{(3)}\) 同分布，
+因而二者的方差计算可归结为
+\[
+D(X_{(3)})=D(X_{(1)})=\frac35\theta^2-\frac9{16}\theta^2
+=\frac{3\theta^2}{80}.
+\]
+于是
+\[
+D(\widehat\theta_1)
+=\frac{16}{9}\frac{3\theta^2}{80}
+=\boxed{\frac{\theta^2}{15}},
+\qquad
+D(\widehat\theta_2)=16\frac{3\theta^2}{80}
+=\boxed{\frac{3\theta^2}{5}}.
+\]
+两者同为无偏，前者方差更小，故
+\(\boxed{\widehat\theta_1\text{更有效}}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高参数估计9.}
+设 \(m,n\ge1,\ m+n>2\)，两组样本的共同方差为 \(\sigma^2\)。
+分别使用恒等式
+\[
+E\sum_{i=1}^m(X_i-\overline X)^2
+=(m-1)\sigma^2,
+\]
+\[
+E\sum_{j=1}^n(Y_j-\overline Y)^2
+=(n-1)\sigma^2.
+\]
+则题给合并平方和的期望为
+\[
+E(S^2)
+=\frac{(m-1)\sigma^2+(n-1)\sigma^2}{m+n-2}
+=\sigma^2.
+\]
+故\(\boxed{S^2\text{为}\sigma^2\text{的无偏估计量}}\)。
+这一期望结论只需各组内部为同方差的独立样本且有有限二阶矩。对两组平方和使用期望的线性性，无需两组之间独立。
+\end{solution}
+% END MERGED: solutions/提高篇-概率统计-第07章-参数估计1至9独立解析.tex

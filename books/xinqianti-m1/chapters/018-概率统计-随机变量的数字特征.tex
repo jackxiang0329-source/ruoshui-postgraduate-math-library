@@ -1,0 +1,1037 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/100-数字特征-选择923至934.tex
+\section{随机变量的数字特征：选择题923—934}
+
+\problem{选择923}{459}
+设随机变量 $X,Y,Z$ 相互独立，且 $X\sim\mathrm N(1,2)$、$Y\sim\mathrm N(2,3)$、$Z\sim\mathrm N(3,5)$。记 $a=P(X<Y)$，$b=P(Y<Z)$，比较其大小。
+\par\noindent (A) $a>b$\quad (B) $a<b$\quad (C) $a=b$\quad (D) 不能确定。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A。}由独立正态变量相减仍为正态分布，
+$Y-X\sim\mathrm N(1,5)$、$Z-Y\sim\mathrm N(1,8)$。设 $\Phi$ 为标准正态分布函数，则
+\[
+ a=P(Y-X>0)=\Phi\!\left(\frac1{\sqrt5}\right),\qquad
+ b=P(Z-Y>0)=\Phi\!\left(\frac1{\sqrt8}\right).
+\]
+因为 $1/\sqrt5>1/\sqrt8$，且 $\Phi$ 严格递增，所以 $\boxed{a>b}$。不需要 $Y-X$ 与 $Z-Y$ 彼此独立；这里只用各自的边缘分布。
+\end{solution}
+
+\problem{选择924}{459}
+$X_1,X_2,X_3$ 相互独立，分别服从 $\mathrm U[0,6]$、参数 $\lambda=\frac12$ 的指数分布、参数为 $3$ 的泊松分布。求 $D(X_1-2X_2-3X_3+1)$。
+\par\noindent (A) $4$\quad (B) $14$\quad (C) $46$\quad (D) $47$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}分别有 $DX_1=(6-0)^2/12=3$，$DX_2=\lambda^{-2}=4$，$DX_3=3$。利用独立性，所有交叉协方差为零，故
+\[
+ \boxed{D(X_1-2X_2-3X_3+1)=3+(-2)^2\cdot4+(-3)^2\cdot3=46}.
+\]
+常数 $+1$ 不改变方差，负系数在方差公式中必须平方。
+\end{solution}
+
+\problem{选择925}{459}
+设连续型随机变量 $X$ 的分布函数为
+\[
+ F(x)=\begin{cases}1-\dfrac{k}{x^2},&x\ge1,\\0,&x<1,\end{cases}
+\]
+求 $EX$。\par\noindent (A) $1$\quad (B) $k$\quad (C) $\frac23$\quad (D) $2$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}题设特别限定连续型，因而 $F$ 在 $x=1$ 连续。由 $F(1-)=0=F(1)=1-k$ 得 $k=1$。于是 $x>1$ 时 $f(x)=F'(x)=2x^{-3}$，且没有 $x=1$ 处原子。积分
+\[
+ \boxed{EX=\int_1^\infty x\frac2{x^3}\,\mathrm dx
+ =2\int_1^\infty x^{-2}\,\mathrm dx=2}.
+\]
+若删去“连续型”限定，则 $0\le k\le1$ 也可能给出 $x=1$ 的点质量 $1-k$。其余概率来自 $x>1$ 上的密度 $2k/x^3$，于是
+\[
+ EX=(1-k)\cdot1+\int_1^\infty x\frac{2k}{x^3}\,\mathrm dx=1+k.
+\]
+连续性恰好排除点质量，把期望唯一确定为2。
+\end{solution}
+
+\problem{选择926}{460}
+设 $X$ 的密度为 $f(x)=\sqrt{\frac3\pi}\exp(-3x^2+6x-3)$，$x\in\mathbb R$，求 $E(X^2)$。
+\par\noindent (A) $\frac76$\quad (B) $1$\quad (C) $\frac56$\quad (D) $\frac23$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A。}配方得 $-3x^2+6x-3=-3(x-1)^2$，与密度 $\mathrm N(\mu,\sigma^2)$ 对照得 $\mu=1$、$\sigma^2=1/6$。恒等式 $E(X^2)=DX+(EX)^2$ 给出
+\[\boxed{E(X^2)=\frac16+1=\frac76}.\]
+前置系数 $\sqrt{3/\pi}=1/\sqrt{2\pi\cdot(1/6)}$ 与归一化一致。
+\end{solution}
+
+\problem{选择927}{460}
+以下四种概率密度中，\textbf{不能}使 $EX=0$ 的是哪一种？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(x)=\frac1{\sqrt\pi}e^{-x^2}$（$x\in\mathbb R$）；
+\item $f(x)=\frac1{\pi(1+x^2)}$（$x\in\mathbb R$）；
+\item $f(x)=\begin{cases}\frac3{2x^4},&|x|\ge1,\\0,&|x|<1;\end{cases}$
+\item $f(x)=\begin{cases}\frac1{\pi\sqrt{1-x^2}},&|x|<1,\\0,&|x|\ge1.\end{cases}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}四密度均为偶函数。然而只有在 $E|X|<\infty$ 时，才可利用奇函数 $xf(x)$ 的对称性断言 $EX=0$。
+(A) 高斯尾保证 $E|X|<\infty$；(C) 有
+$E|X|=3\int_1^\infty x^{-3}\,\mathrm dx=\frac32<\infty$；(D) 的支持集有界。这三项均有 $EX=0$。
+(B) 为柯西密度，
+\[
+ E|X|=\frac2\pi\int_0^\infty\frac{x}{1+x^2}\,\mathrm dx=\infty.
+\]
+因此 $EX$ \emph{不存在}，其对称截断柯西主值虽然是0，却不能充当期望。故选B。
+\end{solution}
+
+\problem{选择928}{460}
+设随机变量 $X$ 仅取非负整数，且 $EX$ 存在。下列哪一恒等式正确？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $EX=\sum_{k=1}^\infty P(X\ge k)$；
+\item $EX=\sum_{k=1}^\infty P(X\le k)$；
+\item $EX=\sum_{k=1}^\infty P(X>k)$；
+\item $EX=\sum_{k=1}^\infty P(X<k)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A。}对任意非负整数 $n$，恒有 $n=\sum_{k=1}^\infty\mathbf1_{\{n\ge k\}}$。代入随机变量并用非负项的Tonelli求和定理，
+\[
+ \boxed{EX=\sum_{k=1}^\infty E\mathbf1_{\{X\ge k\}}
+ =\sum_{k=1}^\infty P(X\ge k)}.
+\]
+(C) 少了 $P(X\ge1)$；(B)、(D) 的求和项都趋于1，级数发散，故不可能成为普遍公式。
+\end{solution}
+
+\problem{选择929}{461}
+设 $X$ 为非负连续型随机变量，分布函数为 $F(x)$ 且 $EX$ 有限。下列恒等式正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $EX=\int_0^\infty F(x)\,\mathrm dx$；
+\item $EX=\int_0^\infty[1-F(x)]\,\mathrm dx$；
+\item $EX=1-\int_0^\infty F(x)\,\mathrm dx$；
+\item $EX=1-\int_0^\infty[1-F(x)]\,\mathrm dx$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}因 $X\ge0$，有逐点非负层蛋糕公式
+$X=\int_0^\infty\mathbf1_{\{X>x\}}\,\mathrm dx$。利用Tonelli定理交换积分与期望，得
+\[
+ \boxed{EX=\int_0^\infty P(X>x)\,\mathrm dx
+ =\int_0^\infty[1-F(x)]\,\mathrm dx}.
+\]
+该结论事实上对任意非负随机变量均成立，不依赖连续型假设；有限期望保证右边有限。
+\end{solution}
+
+\problem{选择930}{461}
+设 $\operatorname{Cov}(X,Y)$ 存在。四个联合密度条件中，足以推出 $X,Y$ 不相关的条件有几个？
+\[
+\begin{aligned}
+\mathrm{(1)}\quad &f(x,y)=f(y,x),\\
+\mathrm{(2)}\quad &f(-x,y)=f(x,y),\\
+\mathrm{(3)}\quad &f(x,-y)=f(x,y),\\
+\mathrm{(4)}\quad &f(-x,-y)=f(x,y).
+\end{aligned}
+\]
+(A) $1$\quad (B) $2$\quad (C) $3$\quad (D) $4$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B（(2)(3)）。}条件(2)表示 $(X,Y)$ 与 $(-X,Y)$ 同分布。因所用期望有限，这给出 $EX=-EX$、$E(XY)=-E(XY)$，从而 $EX=E(XY)=0$，协方差为0。条件(3)同理给出 $EY=E(XY)=0$。
+(1)仅交换坐标，不能强迫协方差为0。例如取相关系数 $1/2$、边缘均为标准正态的二维正态密度，它在交换 $(x,y)$ 后不变，但 $\operatorname{Cov}(X,Y)=1/2$。该密度还同时满足(4)的中心对称，因此(4)也不足以推出零协方差。恰有两条充分条件。
+\end{solution}
+
+\problem{选择931}{462}
+$(X,Y)$ 在单位圆盘 $D:\ x^2+y^2\le1$ 上均匀分布，则 $X,Y$（\quad）。
+\par\noindent (A) 独立且不相关\quad (B) 不独立且不相关\par\noindent
+(C) 独立且相关\quad (D) 不独立且相关。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}联合密度为 $1/\pi$（圆盘内），于是由对称性 $EX=EY=E(XY)=0$，故 $\operatorname{Cov}(X,Y)=0$。
+然而若 $X,Y$ 独立，两个边缘密度在 $(-1,1)$ 内严格正，其乘积在小矩形
+$0.8<x<0.9,\ 0.8<y<0.9$ 上为正；该矩形位于圆盘之外，联合密度却为0。这一正面积反例证明不独立。\textbf{不相关不等于独立}。
+\end{solution}
+
+\problem{选择932}{462}
+$X,Y$ 不相关且 $DX>0,DY>0$。下列哪个结论\textbf{不正确}？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $D(X-Y)=DX+DY$；
+\item $\frac X{\sqrt{DX}}+\frac Y{\sqrt{DY}}$ 与 $\frac X{\sqrt{DX}}-\frac Y{\sqrt{DY}}$ 不相关；
+\item $X+1$ 与 $2-Y$ 不相关；
+\item $X^2$ 与 $Y^2$ 不相关。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}因 $\operatorname{Cov}(X,Y)=0$，线性变换公式推出(A)、(C)。令 $A=X/\sqrt{DX}$、$B=Y/\sqrt{DY}$，则
+$\operatorname{Cov}(A+B,A-B)=DA-DB=1-1=0$，故(B)正确。
+反例：令 $Z$ 以概率 $1/3$ 取 $-1,0,1$，取 $X=Z,Y=Z^2$。由对称性 $EX=0$ 且 $E(XY)=EZ^3=0$，从而 $X,Y$ 不相关，且方差都正。然而 $X^2=Z^2=Y$、$Y^2=Y$，故 $\operatorname{Cov}(X^2,Y^2)=DY=2/9>0$，(D)错误。
+\end{solution}
+
+\problem{选择933}{463}
+设 $\Theta\sim\mathrm U[0,2\pi]$，$X=\cos\Theta$，$Y=\sin\Theta$。下列何者正确？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $X,Y$ 独立；\item $X^2,Y^2$ 独立；
+\item $X,Y$ 不相关；\item $X^2,Y^2$ 不相关。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}周期积分给 $EX=EY=0$ 且
+$E(XY)=\frac1{2\pi}\int_0^{2\pi}\cos\theta\sin\theta\,\mathrm d\theta=0$，故 $X,Y$ 不相关。
+另一方面 $X^2+Y^2=1$ 恒成立；若两者独立则
+$0=D(X^2+Y^2)=D(X^2)+D(Y^2)>0$，矛盾，故(B)错误；
+由 $\cos^2\theta=(1+\cos2\theta)/2$，有 $E(X^2)=1/2$、$E(X^4)=3/8$，故
+\[
+\operatorname{Cov}(X^2,Y^2)=-D(X^2)
+=-\left(\frac38-\frac14\right)=-\frac18,
+\]
+排除(D)。
+而 $X,Y$ 也不独立：如 $|X|>0.9$ 与 $|Y|>0.9$ 各有正概率，却不能同时发生。
+\end{solution}
+
+\problem{选择934}{463}
+设二维联合密度 $f=\frac12(f_1+f_2)$，其中 $f_1,f_2$ 分别是均值均为0、方差均为1、相关系数分别为 $1/3$ 与 $-1/3$ 的二维正态密度。下列\textbf{不正确}的是（\quad）。
+\par\noindent (A) $X,Y\sim\mathrm N(0,1)$\quad (B) $X+Y$ 与 $X-Y$ 不相关\par\noindent
+(C) $X,Y$ 不相关\quad (D) $X,Y$ 独立。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}两个分量的两个边缘均为 $\mathrm N(0,1)$，混合后的边缘仍为标准正态，(A)正确。分量协方差分别为 $\pm\frac13$，按混合期望线性性，$\operatorname{Cov}(X,Y)=0$，故(C)正确；
+$\operatorname{Cov}(X+Y,X-Y)=DX-DY=1-1=0$，故(B)正确。
+但对相关系数为 $\rho$ 的零均值标准二维正态，有 $E(X^2Y^2)=1+2\rho^2$。具体地，在一个分量内写成 $Y=\rho X+\sqrt{1-\rho^2}Z$，其中 $X,Z$ 独立且均为标准正态，则
+\[
+E(X^2Y^2)=\rho^2E(X^4)+2\rho\sqrt{1-\rho^2}E(X^3)E(Z)
+ +(1-\rho^2)E(X^2)E(Z^2)=3\rho^2+1-\rho^2
+\]。混合后
+\[
+ E(X^2Y^2)=\frac12\left(1+2/9\right)+\frac12\left(1+2/9\right)=\frac{11}{9}
+ \ne EX^2\,EY^2=1.
+\]
+故不独立。\textbf{这是边缘正态且不相关、但联合并非正态的反例。}
+\end{solution}
+
+% <<< SOURCE chapters/概率论/100-数字特征-选择923至934.tex
+
+% >>> SOURCE chapters/概率论/101-数字特征-填空935至944.tex
+\section{随机变量的数字特征：填空题935—944}
+
+\problem{填空935}{464}
+10只同类产品中有2只次品，逐只不放回随机抽取；抽到次品就丢掉，直到首次抽到正品为止。令 $X$ 表示此前抽到的次品数。求 $EX$ 与 $DX$。
+\end{tcolorbox}
+\begin{solution}
+显然 $X\in\{0,1,2\}$。首次就是正品的概率 $P(X=0)=8/10=4/5$；恰先一只次品再一只正品，
+$P(X=1)=(2/10)(8/9)=8/45$；先两只都为次品，$P(X=2)=(2/10)(1/9)=1/45$。三项相加为1。
+故
+\[
+ EX=0\cdot\frac45+\frac8{45}+2\cdot\frac1{45}=\boxed{\frac29},\qquad
+ EX^2=\frac8{45}+4\cdot\frac1{45}=\frac4{15}.
+\]
+继而
+\[
+ \boxed{DX=EX^2-(EX)^2=\frac4{15}-\frac4{81}=\frac{88}{405}}.
+\]
+不放回抽取不能误当相互独立的伯努利试验。
+\end{solution}
+
+\problem{填空936}{464}
+若 $X$ 具有标准柯西密度 $f(x)=1/[\pi(1+x^2)]$，求 $E\min\{|X|,1\}$。
+\end{tcolorbox}
+\begin{solution}
+虽然 $E|X|=\infty$，截断函数 $\min\{|X|,1\}$ 有界，故此期望存在。偶对称积分为
+\[
+\begin{aligned}
+E\min\{|X|,1\}
+ &=\frac2\pi\int_0^1\frac{x}{1+x^2}\,\mathrm dx
+ +\frac2\pi\int_1^\infty\frac1{1+x^2}\,\mathrm dx\\
+ &=\frac{\ln2}{\pi}+\frac2\pi\Bigl(\frac\pi2-\frac\pi4\Bigr)
+ =\boxed{\frac{\ln2}{\pi}+\frac12}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{填空937}{464}
+$X\sim\mathrm P(2)$、$Y\sim\mathrm U(0,2)$。求行列式 $\begin{vmatrix}EX&DX\\EY&DY\end{vmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+泊松分布有 $EX=DX=2$；均匀分布有 $EY=1$、$DY=(2-0)^2/12=1/3$。因此
+\[
+\boxed{\begin{vmatrix}2&2\\1&1/3\end{vmatrix}
+=\frac23-2=-\frac43}.
+\]
+此处无需 $X,Y$ 独立，因为只使用两个变量的边缘矩。
+\end{solution}
+
+\problem{填空938}{465}
+设 $X\sim\mathrm B(4,0.5)$、$Y\sim\mathrm P(\lambda)$，且
+\[
+ E[(X+1)(X-1)]=2E[(Y-1)(Y-2)].
+\]
+求 $\lambda$。
+\end{tcolorbox}
+\begin{solution}
+$EX=2,DX=1$，故 $EX^2=5$、左端为4。泊松矩 $EY=\lambda$、$EY^2=\lambda+\lambda^2$，故右端为
+$2[\lambda^2+\lambda-3\lambda+2]=2(\lambda^2-2\lambda+2)$。
+整理得
+\[
+ 4=2(\lambda^2-2\lambda+2),\qquad \lambda(\lambda-2)=0.
+\]
+通常泊松分布要求\emph{参数严格正} $\lambda>0$，故 $\boxed{\lambda=2}$。
+\textbf{条件界限：}若允许退化泊松 $\mathrm P(0)$，则 $\lambda=0$ 也满足原等式，此时题干并未排除；原书仅给2需依赖通常 $\lambda>0$ 约定。
+\end{solution}
+
+\problem{填空939}{465}
+设 $X\sim\mathrm U[a,b]$，且 $EX=1,DX=1/3$，求 $E|X-1|$。
+\end{tcolorbox}
+\begin{solution}
+由 $(a+b)/2=1$、$(b-a)^2/12=1/3$ 及 $a<b$，有 $b-a=2$、$a=0,b=2$。故
+\[
+\boxed{E|X-1|=\frac12\int_0^2|x-1|\,\mathrm dx
+=\frac12\left(\int_0^1(1-x)\,\mathrm dx+\int_1^2(x-1)\,\mathrm dx\right)=\frac12}.
+\]
+\end{solution}
+
+\problem{填空940}{465}
+$X,Y$ 相互独立，且 $EX=EY=1,DX=2,DY=4$。求 $E(X-Y)^2$。
+\end{tcolorbox}
+\begin{solution}
+由独立性得 $\operatorname{Cov}(X,Y)=0$。利用二阶矩的方差分解，
+\[
+ E(X-Y)^2=D(X-Y)+[E(X-Y)]^2
+ =DX+DY+(EX-EY)^2
+ =\boxed{6}.
+\]
+\end{solution}
+
+\problem{填空941}{466}
+设 $X\sim\mathrm N(1,4)$，并定义
+\[
+ Y=\begin{cases}-2,&X\le0,\\0,&0<X\le2,\\2,&X\ge2.\end{cases}
+\]
+求 $EY$。
+\end{tcolorbox}
+\begin{solution}
+由于 $X$ 的正态密度关于均值1对称，$P(X\le0)=P(X\ge2)$。原题的后两段都包含 $X=2$。为使定义逐点明确，可把末段改作 $X>2$。由于 $P(X=2)=0$，两种端点归属给出相同分布。于是
+\[
+ EY=-2P(X\le0)+2P(X\ge2)=\boxed{0}.
+\]
+更精确地，若 $\Phi$ 为标准正态CDF，两尾概率均为 $\Phi(-1/2)$。
+\end{solution}
+
+\problem{填空942}{466}
+设 $\rho_{XY}=0.6$，$X^*=(X-EX)/\sqrt{DX}$、$Y^*=(Y-EY)/\sqrt{DY}$。求 $E(X^*Y^*)$。
+\end{tcolorbox}
+\begin{solution}
+由相关系数有定义可知两方差均有限且严格正。直接代入，
+\[
+ E(X^*Y^*)=\frac{E[(X-EX)(Y-EY)]}{\sqrt{DX}\sqrt{DY}}
+ =\frac{\operatorname{Cov}(X,Y)}{\sqrt{DX\,DY}}
+ =\boxed{0.6}.
+\]
+\end{solution}
+
+\problem{填空943}{466}
+若 $DX=1,DY=4,D(X+Y)=6$，分别求 $\operatorname{Cov}(X,Y)$、$D(X-Y)$、$\rho_{XY}$。
+\end{tcolorbox}
+\begin{solution}
+方差的双线性恒等式给
+\[
+ 6=1+4+2\operatorname{Cov}(X,Y)
+ \quad\Longrightarrow\quad \boxed{\operatorname{Cov}(X,Y)=\frac12}.
+\]
+同理
+\[
+\boxed{D(X-Y)=1+4-2\cdot\frac12=4},\qquad
+\boxed{\rho_{XY}=\frac{1/2}{\sqrt1\sqrt4}=\frac14}.
+\]
+核查 $|\rho|\le1$，结果符合柯西—施瓦茨界。
+\end{solution}
+
+\problem{填空944}{467}
+设 $X,Y\sim\mathrm P(\lambda)$，其相关系数为 $\rho_{XY}=\frac12$。令 $U=2X+Y,V=X+2Y$，求 $\rho_{UV}$。
+\end{tcolorbox}
+\begin{solution}
+因相关系数存在，$\lambda>0$。边缘方差各为 $\lambda$，从而
+$\operatorname{Cov}(X,Y)=\lambda/2$。于是
+\[
+ DU=4\lambda+\lambda+4\frac\lambda2=7\lambda,
+ \qquad DV=\lambda+4\lambda+4\frac\lambda2=7\lambda,
+\]
+且
+\[
+ \operatorname{Cov}(U,V)=2DX+2DY+5\operatorname{Cov}(X,Y)
+ =4\lambda+\frac52\lambda=\frac{13}{2}\lambda.
+\]
+所以
+\[
+ \boxed{\rho_{UV}=\frac{13\lambda/2}{7\lambda}=\frac{13}{14}}.
+\]
+不允许凭两个边缘均为泊松分布便推断独立；题中相关系数已明确非零。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/101-数字特征-填空935至944.tex
+
+% >>> SOURCE chapters/概率论/102-数字特征-解答945至950.tex
+\section{随机变量的数字特征：解答题945—950}
+
+\problem{解答945}{467}
+甲、乙各自独立地向同一目标射击一次，命中概率分别为 $p_1,p_2$。令 $X$ 表示命中次数，求 $EX,DX$。
+\end{tcolorbox}
+\begin{solution}
+令 $I_1,I_2$ 为两人各自是否命中的指示变量，均取0或1，且由题意相互独立。$X=I_1+I_2$。因 $EI_j=p_j$、$DI_j=p_j(1-p_j)$，故
+\[
+\boxed{EX=p_1+p_2},\qquad
+\boxed{DX=p_1(1-p_1)+p_2(1-p_2)}.
+\]
+亦可核对 $P(X=0)=(1-p_1)(1-p_2)$、$P(X=1)=p_1(1-p_2)+(1-p_1)p_2$、$P(X=2)=p_1p_2$，将其代入定义得相同结果。
+\end{solution}
+
+\problem{解答946（I）}{467}
+设 $X$ 的密度 $f(x)$ 是偶函数，$g(x)$ 是处处连续的奇函数，并且 $\int_{-\infty}^{\infty}|g(x)|f(x)\,\mathrm dx<\infty$。证明 $Eg(X)=0$。
+\end{tcolorbox}
+\begin{solution}
+题设绝对可积保证 $Eg(X)$ 是良定义的有限实数。令
+$I=\int_{-\infty}^{\infty}g(x)f(x)\,\mathrm dx$，换元 $u=-x$，利用 $g(-u)=-g(u)$、$f(-u)=f(u)$，有
+\[
+ I=\int_{-\infty}^{\infty}g(-u)f(-u)\,\mathrm du
+ =-\int_{-\infty}^{\infty}g(u)f(u)\,\mathrm du=-I.
+\]
+所以 $\boxed{Eg(X)=I=0}$。绝对可积前提不可删：柯西分布配 $g(x)=x$ 即会出现积分主值为0而期望不存在。
+\end{solution}
+
+\problem{解答946（II）}{467}
+设 $X\sim\mathrm N(0,1)$，$Y=e^X-e^{-X}+X^2$，求 $EY$。
+\end{tcolorbox}
+\begin{solution}
+标准正态矩母函数 $M_X(t)=Ee^{tX}=e^{t^2/2}$ 对所有实数 $t$ 都有限，故
+$Ee^X=e^{1/2}=Ee^{-X}$。又 $EX=0,DX=1$，故 $EX^2=1$。所以
+\[
+ \boxed{EY=e^{1/2}-e^{1/2}+1=1}.
+\]
+亦可由偶密度下 $e^x-e^{-x}$ 为绝对可积奇函数，应用上一问直接消去该项。
+\end{solution}
+
+\problem{解答947}{468}
+设 $X$ 的概率密度 $f$ 关于 $c$ 对称，即 $f(c+x)=f(c-x)$ 对全部 $x\in\mathbb R$ 成立，并已知 $EX$ 存在。证明 $EX=c$。
+\end{tcolorbox}
+\begin{solution}
+令 $Z=X-c$，则其密度 $h(z)=f(c+z)$ 是偶函数。由于 $EX$ 存在（作为有限数学期望），有 $E|X|<\infty$，从而 $E|Z|\le E|X|+|c|<\infty$。因此
+\[
+ EZ=\int_{\mathbb R}z h(z)\,\mathrm dz
+ =-\int_{\mathbb R}z h(z)\,\mathrm dz=0,
+\]
+第二个等号由可合法换元及奇偶性得到。所以
+$\boxed{EX=EZ+c=c}$。若去掉期望存在条件，密度对称（例如中心为$c$的柯西密度）不足以保证结论有意义。
+\end{solution}
+
+\problem{解答948}{468}
+汽车站每日8:30与9:30各发一辆客车，一乘客在8:00至9:00间随机到站。求平均候车时间。
+\end{tcolorbox}
+\begin{solution}
+沿用书后均匀到站模型，以8:00后的分钟数表示到站时刻 $T\sim\mathrm U[0,60]$。若 $0\le T<30$，乘8:30班车，候车 $W=30-T$；若 $30\le T\le60$，错过8:30班车而乘9:30班车，候车 $W=90-T$。因此
+\[
+ EW=\frac1{60}\left[\int_0^{30}(30-t)\,\mathrm dt+
+ \int_{30}^{60}(90-t)\,\mathrm dt\right]
+ =\frac{450+1350}{60}=\boxed{30\text{分钟}}.
+\]
+8:30 前后到站的概率各为 $1/2$。对应的候车时间分别均匀分布在 $[0,30]$ 与 $[30,60]$，合起来即 $W\sim U[0,60]$。8:30 恰好到站的情形概率为0。若两段到站概率改为 $3/4$ 与 $1/4$，各段内仍均匀，则平均候车时间是 $(3/4)\cdot15+(1/4)\cdot45=22.5$ 分钟。即使整个时段都可能到站，期望仍随到站分布改变。\textbf{书后原印实质勘误：}原PDF物理第484页把上面两个积分之和误算为$0.25$小时（15分钟）；实际两项分别为$0.125$小时和$0.375$小时，总和为$0.5$小时（30分钟），本答案按原题班次修正。
+\end{solution}
+
+\problem{解答949}{468}
+零件内径 $X$（毫米）服从 $\mathrm N(\mu,1)$，单件利润为
+\[
+ L=\begin{cases}-1,&X<10,\\20,&10\le X\le12,\\-5,&X>12.\end{cases}
+\]
+求平均内径 $\mu$ 取何值时，平均利润最大。
+\end{tcolorbox}
+\begin{solution}
+记标准正态分布函数为 $\Phi$，密度为 $\varphi$。有
+$P(X<10)=\Phi(10-\mu)$，$P(X>12)=1-\Phi(12-\mu)$，
+$P(10\le X\le12)=\Phi(12-\mu)-\Phi(10-\mu)$。故期望利润
+\[
+ H(\mu)=EL=25\Phi(12-\mu)-21\Phi(10-\mu)-5.
+\]
+求导得 $H'(\mu)=21\varphi(10-\mu)-25\varphi(12-\mu)$。因 $\varphi$ 严格正，驻点方程等价于
+\[
+ \frac{\varphi(10-\mu)}{\varphi(12-\mu)}=\frac{25}{21}
+ \iff \exp\!\left(\frac{(12-\mu)^2-(10-\mu)^2}{2}\right)
+ =\frac{25}{21}
+ \iff e^{22-2\mu}=\frac{25}{21}.
+\]
+唯一驻点为
+\[
+\boxed{\mu_*=11-\frac12\ln\frac{25}{21}\ \text{毫米}}.
+\]
+又 $e^{22-2\mu}$ 随 $\mu$ 严格下降，因此 $\mu<\mu_*$ 时 $H'>0$，$\mu>\mu_*$ 时 $H'<0$，故为\emph{全局唯一最大值点}。两端 $\mu\to\pm\infty$ 时利润分别趋于 $-1$、$-5$，进一步符合最优性的结论。
+\end{solution}
+
+\problem{解答950（I）}{469}
+随机变量 $X$ 的密度为 $f(x)=\frac12e^{-|x-1|}$（$x\in\mathbb R$）。求 $EX$ 和 $DX$。
+\end{tcolorbox}
+\begin{solution}
+令 $Z=X-1$，则 $f_Z(z)=\frac12e^{-|z|}$，为关于0对称的拉普拉斯分布。由指数尾保证绝对可积，奇偶性给 $EZ=0$，故
+$EX=1$。直接积分求方差：
+\[
+ DX=DZ=EZ^2=2\cdot\frac12\int_0^\infty z^2e^{-z}\,\mathrm dz
+ =\Gamma(3)=2.
+\]
+也可两次分部积分，得 $\int_0^\infty z^2e^{-z}\,\mathrm dz=2$。结论
+$\boxed{EX=1,\quad DX=2}$。
+\end{solution}
+
+\problem{解答950（II）}{469}
+承上，求使 $E[(X-a)^2]$ 最小的常数 $a$ 及最小值。
+\end{tcolorbox}
+\begin{solution}
+平方展开并加减 $EX$：
+\[
+ E[(X-a)^2]=E[(X-EX)+(EX-a)]^2
+ =DX+(EX-a)^2=2+(1-a)^2.
+\]
+该严格凸二次函数唯一在 $\boxed{a=1}$ 处取得最小值
+$\boxed{\min_a E[(X-a)^2]=2}$。此法适用于一切具有有限二阶矩的随机变量，而不依赖拉普拉斯分布特殊形式。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/102-数字特征-解答945至950.tex
+
+% >>> SOURCE chapters/概率论/103-数字特征-解答951至953.tex
+\section{随机变量的数字特征：解答题951—953}
+
+\Needspace{8\baselineskip}
+\problem{解答951}{469}
+设 $X\sim\mathrm E(\lambda)$（$\lambda>0$），$g(c)=E|X-c|$，$c>0$。证明当 $c=(\ln2)/\lambda$ 时 $g(c)$ 最小，并且 $P(X\ge c)=P(X\le c)=1/2$。
+\end{tcolorbox}
+\begin{solution}
+指数密度 $f(x)=\lambda e^{-\lambda x}$（$x>0$），$F(c)=1-e^{-\lambda c}$。直接对两个积分分段，
+\[
+ g(c)=\int_0^c(c-x)\lambda e^{-\lambda x}\,\mathrm dx
+ +\int_c^\infty(x-c)\lambda e^{-\lambda x}\,\mathrm dx.
+\]
+因指数尾保证积分可微且有限，按Leibniz法则
+\[
+ g'(c)=F(c)-[1-F(c)]=1-2e^{-\lambda c},\qquad
+ g''(c)=2\lambda e^{-\lambda c}>0.
+\]
+故唯一极小（即全局最小）点满足 $e^{-\lambda c}=1/2$，即
+\[
+ \boxed{c_*=\frac{\ln2}{\lambda}}.
+\]
+此时 $P(X\ge c_*)=e^{-\lambda c_*}=1/2$；指数分布无原子，$P(X\le c_*)=F(c_*)=1/2$。这说明绝对偏差的最优中心是中位数，不一定是均值。
+\end{solution}
+
+\problem{解答952（I）}{470}
+设连续型随机变量 $X$ 的密度 $f$ 连续，分布函数为 $F$，且 $g(t)=E|X-t|$（$t\in\mathbb R$）。证明存在 $t_0$ 使 $F(t_0)=1/2$。
+\end{tcolorbox}
+\begin{solution}
+由 $f$ 是概率密度，$F$ 作为积分 $F(x)=\int_{-\infty}^x f(u)\,\mathrm du$ 连续、非递减，满足
+$\lim_{x\to-\infty}F(x)=0$，$\lim_{x\to+\infty}F(x)=1$。
+于是存在实数 $a<b$ 使 $F(a)<1/2<F(b)$；应用介值定理，存在 $t_0\in(a,b)$ 满足 $\boxed{F(t_0)=1/2}$。
+该存在性不要求 $E|X|<\infty$，也不保证这样的 $t_0$ 唯一；若密度在跨越中位数的一个区间为0，则整个区间都可能是中位数。
+\end{solution}
+
+\problem{解答952（II）}{470}
+沿用上一问，证明 $t=t_0$ 时 $g(t)=E|X-t|$ 取最小值。
+\end{tcolorbox}
+\begin{solution}
+要得到有限的最小值，需要 $E|X|<\infty$。对固定 $t$，三角不等式
+$|X|-|t|\le |X-t|\le |X|+|t|$ 说明这是 $g(t)$ 有限的充要条件。仅有连续密度时，标准柯西分布就是 $g(t)$ 对所有 $t$ 均为无穷的例子。
+
+以下假定 $E|X|<\infty$。对 $s<t$，把绝对值函数沿参数 $u$ 分段积分，逐点得到
+\[
+ |x-t|-|x-s|=\int_s^t(2\mathbf1_{\{x\le u\}}-1)\,\mathrm du.
+\]
+被积函数绝对值至多为1，故由 Fubini 定理取期望得
+\[
+ g(t)-g(s)=\int_s^t(2F(u)-1)\,\mathrm du.
+\]
+若 $F(t_0)=1/2$，则 $u<t_0$ 时被积函数不大于0，$u>t_0$ 时不小于0。由此 $g(t_0)\le g(t)$ 对所有 $t$ 成立。反过来，因 $F$ 连续，此公式给出 $g'(t)=2F(t)-1$，所以每个最小点都必须满足 $F(t)=1/2$。因此所有且仅有中位数是最小点，最小点可以是一个区间。
+
+若 $E|X|=\infty$，则 $g(t)\equiv\infty$，各点在扩展实数意义下并列。此时仍可求有界差值 $E[|X-t|-|X-s|]$，但不能将它写为两个无穷期望的差。
+\end{solution}
+
+\problem{解答953}{470}
+设 $X,Y$ 相互独立，且均服从 $\mathrm N(\mu,\sigma^2)$，令 $U=\max\{X,Y\}$、$V=\min\{X,Y\}$，求 $EU,EV$。
+\end{tcolorbox}
+\begin{solution}
+由恒等式
+\[
+ U=\frac{X+Y+|X-Y|}{2},\qquad
+ V=\frac{X+Y-|X-Y|}{2}
+\]
+可知只需计算 $E|X-Y|$。由独立性，$D=X-Y\sim\mathrm N(0,2\sigma^2)$。对标准正态 $Z$，
+\[
+ E|Z|=\frac2{\sqrt{2\pi}}\int_0^\infty z e^{-z^2/2}\,\mathrm dz
+ =\sqrt{\frac2\pi}.
+\]
+所以 $E|D|=\sqrt2\sigma\sqrt{2/\pi}=2\sigma/\sqrt\pi$（通常约定 $\sigma>0$）。代入 $EX+EY=2\mu$，得
+\[
+ \boxed{EU=\mu+\frac\sigma{\sqrt\pi},\qquad
+ EV=\mu-\frac\sigma{\sqrt\pi}}.
+\]
+检验 $EU+EV=2\mu$、$EU\ge EV$，均符合 $U+V=X+Y$ 及 $U\ge V$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/103-数字特征-解答951至953.tex
+
+% >>> SOURCE chapters/概率论/104-数字特征-解答954至960.tex
+\section{随机变量的数字特征：解答954—960}
+
+\problem{解答954}{471}
+系统由 $n$ 个电子元件 $D_1,\ldots,D_n$ 组成，先使用 $D_1$，损坏后立即启用下一元件，直至全部损坏。各元件寿命相互独立，均服从参数 $\lambda=0.1$ 的指数分布。求系统寿命 $T$ 的数学期望与方差。
+\end{tcolorbox}
+\begin{solution}
+设 $T_i$ 为第 $i$ 个元件从启用到损坏的实际工作时间。元件依次投入工作，前一元件损坏后才开始计算下一元件的工作时长，故 $T=\sum_{i=1}^nT_i$。指数分布以\textbf{率参数} $\lambda$ 表示时，$ET_i=1/\lambda=10$，$DT_i=1/\lambda^2=100$。由期望线性性及各寿命独立性，
+\[
+ \boxed{ET=10n},\qquad \boxed{DT=100n}.
+\]
+特别地，只有方差相加用到独立性；系统寿命并不是 $\max_iT_i$。
+\end{solution}
+
+\Needspace{13\baselineskip}
+\problem{解答955（附图3.4.1）}{471}
+图示系统 $L$ 有两条\textbf{并联}支路：上支路 $L_1,L_2$ \textbf{串联}，下支路 $L_3,L_4$ \textbf{串联}；四个子系统独立工作，其寿命分别为 $X_1,X_2,Y_1,Y_2$，均具有密度 $f(t)=e^{-t}$（$t>0$，其余为0）。求系统 $L$ 的平均寿命。
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.80cm,>=stealth,thick]
+ \coordinate (left) at (0,0); \coordinate (right) at (6.4,0);
+ \draw (-.65,0)--(0,0)--(0,1)--(.55,1);
+ \draw (0,0)--(0,-1)--(.55,-1);
+ \draw (5.85,1)--(6.4,1)--(6.4,0)--(7.05,0);
+ \draw (5.85,-1)--(6.4,-1)--(6.4,0);
+ \foreach \y/\a/\b/\c/\d in {1/{L_1}/{X_1}/{L_2}/{X_2},-1/{L_3}/{Y_1}/{L_4}/{Y_2}} {
+   \draw (.55,\y-.28) rectangle (1.65,\y+.28);
+   \node at (1.10,\y) {$\b$};
+   \draw (1.65,\y)--(3.45,\y);
+   \draw (3.45,\y-.28) rectangle (4.55,\y+.28);
+   \node at (4.00,\y) {$\d$};
+   \draw (4.55,\y)--(5.85,\y);
+   \node[above] at (1.10,\y+.30) {$\a$};
+   \node[above] at (4.00,\y+.30) {$\c$};
+ }
+ \node[left] at (-.65,0) {$L$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+原扫描第471物理页图3.4.1已核对：两条并联支路各含两个串联元件；图中上下支路及 $L_i,X_i,Y_i$ 的位置均按原图重绘。串联支路寿命
+$A=\min(X_1,X_2)$、$B=\min(Y_1,Y_2)$；由四元件独立，$A,B$ 独立，且
+$P(A>t)=P(X_1>t)P(X_2>t)=e^{-2t}$（$t\ge0$），$B$ 同分布。
+并联系统只在两支路都失效时失效，故 $T=\max(A,B)$，对 $t\ge0$，
+\[
+ P(T>t)=1-(1-e^{-2t})^2=2e^{-2t}-e^{-4t}.
+\]
+由非负随机变量的尾积分恒等式，
+\[
+ \boxed{ET=\int_0^\infty P(T>t)\,dt
+ =2\cdot\frac12-\frac14=\frac34}.
+\]
+\end{solution}
+
+\problem{解答956}{471}
+把编号 $1,\ldots,n$（$n>1$）的 $n$ 只球随机放入同样编号的 $n$ 个盒子，每盒恰好一球；球与盒同号称为一个配对。求总配对数的期望。
+\end{tcolorbox}
+\begin{solution}
+按题目“随机放入”的通常含义，$n!$ 个双射等可能。设 $I_i=\mathbf1_{\{\text{第 }i\text{ 号球进入第 }i\text{ 号盒}\}}$，则 $P(I_i=1)=(n-1)!/n!=1/n$。总配对数 $N=\sum_{i=1}^nI_i$，由线性性
+\[\boxed{EN=\sum_{i=1}^nEI_i=n\cdot\frac1n=1}.\]
+指示变量不独立，但此处不需要独立。若“随机”不表示所有排列等可能，答案不能唯一确定，故已明确所用等可能模型。
+\end{solution}
+
+\problem{解答957（I）}{472}
+甲乙逐盘围棋比赛，甲每盘胜率 $2/3$，各盘相互独立；某方累计得分领先对方\textbf{恰达到2分}时比赛终止。求甲最终获胜的概率。
+\end{tcolorbox}
+\begin{solution}
+记 $p=2/3,q=1/3$。从比分相等开始，连续两盘甲胜则甲胜（概率 $p^2=4/9$），连续两盘乙胜则乙胜（概率 $q^2=1/9$），一胜一负则重回平局（概率 $2pq=4/9$）。设甲最终获胜概率为 $h$，利用两盘后独立更新
+\[h=p^2+2pqh=\frac49+\frac49h,
+ \qquad \boxed{h=\frac45}.\]
+因为每两盘以概率 $5/9>0$ 结束，未终止概率 $(4/9)^k\to0$，故递推概率没有遗漏永不结束的路径。
+\end{solution}
+
+\problem{解答957（II）}{472}
+承上，设 $N$ 为比赛结束时所进行的总盘数，求 $EN$。
+\end{tcolorbox}
+\begin{solution}
+比赛仅可能在偶数盘结束。每个两盘区块使比分重新归零的概率 $r=2pq=4/9$，使比赛结束的概率 $1-r=5/9$。于是
+\[P(N=2k)=r^{k-1}(1-r),\qquad k=1,2,\ldots .\]
+由几何分布期望或对几何级数求导，
+\[\boxed{EN=2\sum_{k\ge1}k(1-r)r^{k-1}
+ =\frac2{1-r}=\frac{18}{5}}.\]
+检验 $P(N<\infty)=\sum_{k\ge1}(1-r)r^{k-1}=1$。
+\end{solution}
+
+\problem{解答958}{473}
+$X,Y$ 相互独立且均服从标准正态，令 $U=\lfloor X^2+Y^2\rfloor$（$\lfloor\cdot\rfloor$ 为向下取整），求 $EU$。
+\end{tcolorbox}
+\begin{solution}
+$S=X^2+Y^2\sim\chi^2(2)$，其密度为 $\frac12e^{-s/2}$（$s>0$），故 $P(S\ge k)=e^{-k/2}$。非负整数尾和公式给
+\[
+ EU=\sum_{k=1}^\infty P(U\ge k)
+ =\sum_{k=1}^\infty P(S\ge k)
+ =\sum_{k=1}^\infty e^{-k/2}
+ =\boxed{\frac1{e^{1/2}-1}}.
+\]
+因 $S$ 连续，整数边界取等不影响结果。尾和求和合法性由Tonelli定理保证。
+\end{solution}
+
+\problem{解答959（I）}{473}
+$X_1,\ldots,X_n$（$n>1$）独立同分布，密度 $f(x)=e^{-x}$（$x\ge0$，否则为0）。按原题实际涉及的前十个变量，求 $P(X_1\le X_2,\ldots,X_1\le X_{10})$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原题边界：}题面仅写 $n>1$，但使用 $X_{10}$，故至少需要 $n\ge10$；本问在这一必要补充条件下求解。指数分布连续且同分布，前十个变量的最小值几乎必然唯一，交换对称性给每一个变量成为最小值的概率相同，十个互斥事件概率之和为1，因此
+\[\boxed{P(X_1\le X_2,\ldots,X_1\le X_{10})=\frac1{10}}.\]
+直接积分也给出 $\int_0^\infty e^{-x}(e^{-x})^9\,\mathrm dx=1/10$。若将比较对象改为全部 $n$ 个变量，同理得 $P(X_1=\min_{1\le j\le n}X_j)=1/n$。
+\end{solution}
+
+\problem{解答959（II）}{473}
+承上，令 $Z=X_1$ 当 $X_1\le X_2,\ldots,X_1\le X_{10}$，否则 $Z=0$。求 $EZ$。
+\end{tcolorbox}
+\begin{solution}
+在 $X_1=x\ge0$ 条件下，其余九个变量都不小于 $x$ 的概率为 $e^{-9x}$，故由独立性与非负积分的Tonelli定理，
+\[
+ EZ=\int_0^\infty x\,f_{X_1}(x)P(X_2\ge x,\ldots,X_{10}\ge x)\,dx
+ =\int_0^\infty xe^{-10x}\,dx=\boxed{\frac1{100}}.
+\]
+若把比较对象改为全部 $n$ 个变量，则条件尾概率为 $e^{-(n-1)x}$，相应地 $EZ=\int_0^\infty xe^{-nx}\,\mathrm dx=1/n^2$。
+\end{solution}
+
+\problem{解答960（I）}{474}
+袋中四球的编号为 $1,2,2,3$，不放回依次随机取两球，以 $X,Y$ 表示第一次、第二次的编号。求联合分布律。
+\end{tcolorbox}
+\begin{solution}
+把两个编号为2的球看作不同实物，则有 $4\cdot3=12$ 种等可能有序抽取。按行表示 $X$、列表示 $Y$，逐格计数，得
+\[
+\begin{array}{c|ccc|c}
+ X\backslash Y&1&2&3&P_X\\\hline
+ 1&0&\frac16&\frac1{12}&\frac14\\
+ 2&\frac16&\frac16&\frac16&\frac12\\
+ 3&\frac1{12}&\frac16&0&\frac14\\\hline
+ P_Y&\frac14&\frac12&\frac14&1
+\end{array}
+\]
+例如 $P(X=2,Y=2)=2\cdot1/12=1/6$；九格相加为1。该表亦给出两个相同的边缘分布律。
+\end{solution}
+
+\problem{解答960（II）}{474}
+承上，求 $\rho_{XY}$。
+\end{tcolorbox}
+\begin{solution}
+由上表，$EX=EY=1\cdot\frac14+2\cdot\frac12+3\cdot\frac14=2$，
+$EX^2=EY^2=\frac14+4\cdot\frac12+9\cdot\frac14=\frac92$，故 $DX=DY=1/2$。利用不放回抽样的直接计算，
+\[
+ E(XY)=\sum_{x,y}xyP(X=x,Y=y)=\frac{23}{6},\quad
+ \operatorname{Cov}(X,Y)=\frac{23}{6}-4=-\frac16.
+\]
+所以 $\boxed{\rho_{XY}=\frac{-1/6}{\sqrt{1/2}\sqrt{1/2}}=-\frac13}$。负相关与不放回抽样的直觉相符。
+
+也可将四次不放回抽取写成一个随机排列。设四次结果为
+$Z_1,\ldots,Z_4$，它们可交换，且和恒为 $8$。因此
+\[
+0=D\Bigl(\sum_{i=1}^4Z_i\Bigr)=4D Z_1+12\operatorname{Cov}(Z_1,Z_2),
+\]
+直接得到 $\rho_{XY}=-1/3$。一般地，这一方法对含 $N>1$ 个数值且
+方差非零的有限总体给出 $\rho=-1/(N-1)$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/104-数字特征-解答954至960.tex
+
+% >>> SOURCE chapters/概率论/105-数字特征-解答961至966.tex
+\section{随机变量的数字特征：解答961—966}
+
+\problem{解答961}{474}
+二维随机变量 $(X,Y)$ 在三角区域 $D=\{x\ge0,y\ge0,x+2y\le2\}$ 上均匀分布，求相关系数 $\rho_{XY}$。
+\end{tcolorbox}
+\begin{solution}
+区域顶点为 $(0,0),(2,0),(0,1)$，面积1，故联合密度在 $D$ 上为1。按 $0\le x\le2$、$0\le y\le1-x/2$ 积分，
+\[
+\begin{aligned}
+ EX&=\int_0^2x(1-x/2)\,dx=\frac23,&
+ EX^2&=\int_0^2x^2(1-x/2)\,dx=\frac23,\\
+ EY&=\frac12\int_0^2(1-x/2)^2\,dx=\frac13,&
+ EY^2&=\frac13\int_0^2(1-x/2)^3\,dx=\frac16,\\
+ E(XY)&=\frac12\int_0^2x(1-x/2)^2\,dx=\frac16.
+\end{aligned}
+\]
+因此 $DX=\frac23-(\frac23)^2=\frac29$，$DY=\frac16-(\frac13)^2=\frac1{18}$，
+$\operatorname{Cov}(X,Y)=\frac16-\frac23\cdot\frac13=-\frac1{18}$。故
+\[\boxed{\rho_{XY}=\frac{-1/18}{\sqrt{(2/9)(1/18)}}=-\frac12}.\]
+\end{solution}
+
+\problem{解答962}{475}
+$X,Y$ 均服从 $N(0,1)$，且 $\rho_{XY}=1/2$；令 $Z_1=aX,Z_2=bX+cY$。求满足 $DZ_1=DZ_2=1$、$Z_1,Z_2$ 不相关且 $a>0,b>0$ 的 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+由 $DX=DY=1$、$\operatorname{Cov}(X,Y)=1/2$，条件等价于
+\[
+ a^2=1,\qquad b^2+c^2+bc=1,\qquad a\left(b+\frac c2\right)=0.
+\]
+由 $a>0$ 得 $a=1$；协方差为零给 $c=-2b$。代入方差式得 $3b^2=1$，由 $b>0$ 得
+\[\boxed{(a,b,c)=\left(1,\frac1{\sqrt3},-\frac2{\sqrt3}\right)}.\]
+回代验证 $DZ_2=\frac13+\frac43-\frac23=1$、$\operatorname{Cov}(Z_1,Z_2)=0$。这里只能保证\textbf{不相关}；题干未给联合正态，不能无根据地宣称独立。
+\end{solution}
+
+\problem{解答963}{475}
+$(X,Y)$ 的联合分布律如下（行是 $Y$，列是 $X$）：
+\[
+\begin{array}{c|ccc}
+ Y\backslash X&-1&0&1\\\hline
+ -1&\frac18&a&\frac16\\
+ 0&\frac1{12}&b&\frac18\\
+ 1&c&\frac16&\frac1{12}
+\end{array}
+\]
+已知 $F(1/2,1/2)=1/3$、$\operatorname{Cov}(X,Y)=-1/12$，求 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+按表格的列变量 $X$、行变量 $Y$ 计算。概率和为1给出
+$a+b+c=1/4$；事件 $X\le1/2,Y\le1/2$ 对应左上 $2\times2$ 子表，其概率为 $1/8+a+1/12+b=1/3$，故 $a+b=1/8$，$c=1/8$。
+利用表格直接求矩：
+\[
+ EX=\frac16-c,\quad EY=-a+c-\frac1{24},\quad
+ E(XY)=\frac1{24}-c=-\frac1{12}.
+\]
+已知协方差也为 $-1/12$，故 $EX\,EY=0$。此时 $EX=1/24\ne0$，所以 $EY=0$，从而 $-a+c-1/24=0$，即 $a=1/12$；再由 $a+b=1/8$ 得 $b=1/24$。综上
+\[\boxed{a=\frac1{12},\quad b=\frac1{24},\quad c=\frac18}.\]
+三参数均非负且与其他表格项相加为1，符合概率分布约束。
+\end{solution}
+
+\problem{解答964（I）}{475}
+$X\sim U[-1,1]$，$Y=X^2$。问 $X,Y$ 是否独立，并证明。
+\end{tcolorbox}
+\begin{solution}
+\textbf{不独立。}因为 $Y$ 是 $X$ 的确定函数，取事件 $A=\{|X|<1/2\}$ 与 $B=\{Y<1/4\}$，几乎处处有 $A=B$，且 $P(A)=1/2$。故
+\[P(A\cap B)=\frac12\ne\frac14=P(A)P(B).\]
+两个事件分别由 $X$、$Y$ 决定，已构成独立性反例；不能仅以“函数关系”代替概率证明。
+\end{solution}
+
+\problem{解答964（II）}{475}
+承上，问 $X,Y$ 是否不相关，并证明。
+\end{tcolorbox}
+\begin{solution}
+均匀分布关于0对称，$EX=0$，且 $E(XY)=EX^3=\frac12\int_{-1}^1x^3dx=0$。所以
+\[\boxed{\operatorname{Cov}(X,Y)=E(XY)-EX\,EY=0}.\]
+$DX=1/3>0$、$DY=EX^4-(EX^2)^2=1/5-1/9=4/45>0$，相关系数确有定义且为0。这是\textbf{不相关但不独立}的严格实例。
+\end{solution}
+
+\problem{解答965（I）}{476}
+$X\sim N(2\mu,\sigma^2)$、$Y\sim N(\mu,\sigma^2)$，相互独立；$U=X+Y,V=X-Y$。分别求 $f_U,f_V$。
+\end{tcolorbox}
+\begin{solution}
+假设正态分布通常参数约定 $\sigma>0$。由独立正态的线性组合公式，
+$U\sim N(3\mu,2\sigma^2)$，$V\sim N(\mu,2\sigma^2)$。因此对所有实数 $u,v$，
+\[
+ \boxed{f_U(u)=\frac1{2\sqrt\pi\sigma}\exp\!\left[-\frac{(u-3\mu)^2}{4\sigma^2}\right]},
+ \quad
+ \boxed{f_V(v)=\frac1{2\sqrt\pi\sigma}\exp\!\left[-\frac{(v-\mu)^2}{4\sigma^2}\right]}.
+\]
+\textbf{OCR纠错（非原印勘误）：}书后MinerU文本把 $f_U$ 指数中的 $(u-3\mu)^2$ 误识别成 $(u-3u)^2$；已直接核对原PDF物理489页，原扫描实际印为正确的 $3\mu$。本版忠实恢复原印，不应把这一OCR错误归咎于原书。
+\end{solution}
+
+\problem{解答965（II）}{476}
+承上，求 $\rho_{UV}$。
+\end{tcolorbox}
+\begin{solution}
+\[
+\operatorname{Cov}(U,V)=\operatorname{Cov}(X+Y,X-Y)
+=DX-DY=\sigma^2-\sigma^2=0.
+\]
+又 $DU=DV=2\sigma^2>0$，所以 $\boxed{\rho_{UV}=0}$。由于 $X,Y$ 独立正态，$(U,V)$ 联合正态，此处进一步可断言 $U,V$ 独立，但该断言依赖联合正态而非单纯零相关。
+\end{solution}
+
+\problem{解答965（III）}{476}
+承上，求 $(U,V)$ 的联合密度 $f_{UV}(u,v)$。
+\end{tcolorbox}
+\begin{solution}
+由上一问联合正态且零相关，$U,V$ 独立，故密度等于两个边缘密度之积：
+\[
+\boxed{f_{UV}(u,v)=\frac1{4\pi\sigma^2}
+\exp\!\left[-\frac{(u-3\mu)^2+(v-\mu)^2}{4\sigma^2}\right]},\qquad(u,v)\in\mathbb R^2.
+\]
+独立性还可用逆变换 $x=(u+v)/2,y=(u-v)/2$ 及雅可比绝对值 $1/2$ 直接代入 $f_Xf_Y$ 核实。
+\end{solution}
+
+\problem{解答966（I）}{476}
+$X\sim U[1/2,5/2]$，$[X]=\lfloor X\rfloor$。求 $D([X])$。
+\end{tcolorbox}
+\begin{solution}
+$[X]$ 取 $0,1,2$ 的概率分别为 $1/4,1/2,1/4$（各区间长度除以总长度2）。于是
+\[
+ E(\lfloor X\rfloor)=0\cdot\frac14+1\cdot\frac12+2\cdot\frac14=1,
+ \quad E([X]^2)=\frac12+4\cdot\frac14=\frac32,
+\]
+这里 $E(\lfloor X\rfloor)$ 是\textbf{取整后随机变量}的期望而非 $EX$；故
+\[\boxed{D([X])=\frac32-1^2=\frac12}.\]
+\end{solution}
+
+\problem{解答966（II）}{476}
+承上，求 $D(X-[X])$。
+\end{tcolorbox}
+\begin{solution}
+记 $R=X-\lfloor X\rfloor$。对 $0\le r<1/2$，$\{R\le r\}$ 在 $X$ 的支撑区间上由 $[1,1+r]$ 与 $[2,2+r]$ 构成，总长度为 $2r$。对 $1/2\le r\le1$，它由
+$[1/2,r]$、$[1,1+r]$ 与 $[2,5/2]$ 构成（可忽略端点），总长度仍为 $2r$。因为 $X$ 的密度为 $1/2$，所以 $P(R\le r)=r$（$0\le r\le1$），即 $R\sim U[0,1]$。于是
+\[\boxed{D(X-[X])=DR=\frac1{12}}.\]
+\end{solution}
+
+\problem{解答966（III）}{476}
+承上，求 $X$ 与 $[X]$ 的相关系数 $\rho$。
+\end{tcolorbox}
+\begin{solution}
+$EX=3/2$、$DX=(5/2-1/2)^2/12=1/3$，且 $E(\lfloor X\rfloor)=1$、$D([X])=1/2$。按取整区间分段积分，
+\[
+ E(X[X])=\frac12\left(\int_1^2x\,dx+2\int_2^{5/2}x\,dx\right)
+ =\frac34+\frac98=\frac{15}{8}.
+\]
+于是 $\operatorname{Cov}(X,[X])=15/8-(3/2)\cdot1=3/8$，故
+\[\boxed{\rho=\frac{3/8}{\sqrt{1/3}\sqrt{1/2}}=\frac{3\sqrt6}{8}}.\]
+检验 $3\sqrt6/8<1$，符合相关系数界。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/105-数字特征-解答961至966.tex
+
+% >>> SOURCE chapters/概率论/106-数字特征-解答967至972.tex
+\section{随机变量的数字特征：解答967—972}
+
+\problem{解答967（I）}{477}
+$X\sim U[0,1]$，$a\in[0,1]$ 固定，$Y=|X-a|$ 表示 $X$ 到点 $a$ 的距离。求 $\operatorname{Cov}(X,Y)$。
+\end{tcolorbox}
+\begin{solution}
+$EX=1/2$。把绝对值在 $x=a$ 处分段，
+\[
+ EY=\int_0^a(a-x)\,dx+\int_a^1(x-a)\,dx
+ =\frac{a^2+(1-a)^2}{2}=a^2-a+\frac12.
+\]
+同理，
+\[
+ E(XY)=\int_0^ax(a-x)\,dx+\int_a^1x(x-a)\,dx
+ =\frac13-\frac a2+\frac{a^3}{3}.
+\]
+于是
+\[
+\boxed{\operatorname{Cov}(X,Y)=E(XY)-EX\,EY
+=\frac{a^3}{3}-\frac{a^2}{2}+\frac1{12}}
+=\frac{(2a-1)(2a^2-2a-1)}{12}.
+\]
+可核对 $a=0$ 时 $Y=X$，协方差 $1/12$；$a=1$ 时 $Y=1-X$，协方差 $-1/12$。
+\end{solution}
+
+\problem{解答967（II）}{477}
+承上，问 $a$ 取何值时 $X,Y$ 不相关？
+\end{tcolorbox}
+\begin{solution}
+由上一问，协方差为零等价于 $(2a-1)(2a^2-2a-1)=0$。二次方程的根为 $a=(1\pm\sqrt3)/2$，均不在 $[0,1]$ 内；唯一可行值为
+\[\boxed{a=\frac12}.\]
+此时 $DX=1/12>0$，而 $Y=|X-1/2|$ 在 $[0,1/2]$ 上均匀分布，$DY=1/48>0$，故零协方差等价于不相关。
+\end{solution}
+
+\problem{解答968（I）}{477}
+$X_1,\ldots,X_n$（$n>1$）独立同分布，均值0、方差1；记 $\bar X=n^{-1}\sum_{i=1}^nX_i$。求 $D(X_1X_n)$。
+\end{tcolorbox}
+\begin{solution}
+因为 $n>1$，$X_1,X_n$ 是两个不同且独立的变量。由 $EX_i=0$、$EX_i^2=1$，
+\[
+ E(X_1X_n)=EX_1EX_n=0,
+ \quad E(X_1^2X_n^2)=EX_1^2EX_n^2=1.
+\]
+故 $\boxed{D(X_1X_n)=1-0^2=1}$。二阶矩已足够，无需假设四阶矩存在。
+\end{solution}
+
+\problem{解答968（II）}{477}
+承上，求 $E(X_1\bar X)$。
+\end{tcolorbox}
+\begin{solution}
+利用期望线性性，
+\[
+ E(X_1\bar X)=\frac1n\sum_{i=1}^nE(X_1X_i)
+ =\frac1n\left(EX_1^2+\sum_{i=2}^nEX_1EX_i\right)
+ =\boxed{\frac1n}.
+\]
+其中 $i=1$ 的对角项不能当作独立项处理。
+\end{solution}
+
+\problem{解答968（III）}{477}
+承上，求 $\operatorname{Cov}(X_1-\bar X,\bar X)$。
+\end{tcolorbox}
+\begin{solution}
+$E\bar X=0$，故由上一问
+$\operatorname{Cov}(X_1,\bar X)=E(X_1\bar X)=1/n$。
+独立性又给
+\[D\bar X=\frac1{n^2}\sum_{i=1}^nDX_i=\frac1n.\]
+因此
+\[
+\boxed{\operatorname{Cov}(X_1-\bar X,\bar X)
+=\operatorname{Cov}(X_1,\bar X)-D\bar X=0}.
+\]
+该结论仅为不相关，非正态总体时不能自动推出独立。
+
+例如取 $n=2$，令 $X_1,X_2$ 独立且各以概率 $1/2$ 取 $\pm1$。
+此时 $\{\bar X=0\}=\{|X_1-\bar X|=1\}$，该事件概率为 $1/2$。
+若两个统计量独立，这两个事件的交集概率应为 $1/4$，矛盾。
+\end{solution}
+
+\problem{解答969（I）}{478}
+袋中两白一黑共三球，不放回逐一取出；令 $\xi$ 为首次取到黑球的取球次数，$X=\xi-2,Y=X^2$。问 $X,Y$ 是否不相关？
+\end{tcolorbox}
+\begin{solution}
+黑球在三次抽取中所处位置等可能，故 $\xi$ 均匀取 $1,2,3$，进而 $X$ 均匀取 $-1,0,1$，$Y$ 相应取 $1,0,1$。因此
+\[
+ EX=\frac{-1+0+1}{3}=0,
+ \quad EY=\frac23,
+ \quad E(XY)=EX^3=\frac{-1+0+1}{3}=0.
+\]
+于是 $\boxed{\operatorname{Cov}(X,Y)=0}$，且 $DX=2/3>0$、$DY=2/9>0$，故 $X,Y$ \textbf{不相关}。
+\end{solution}
+
+\problem{解答969（II）}{478}
+承上，问 $X,Y$ 是否独立？
+\end{tcolorbox}
+\begin{solution}
+\textbf{不独立。}由 $Y=X^2$，事件 $\{X=-1,Y=0\}$ 不可能发生，故其概率为0；但
+\[
+ P(X=-1)P(Y=0)=\frac13\cdot\frac13=\frac19>0.
+\]
+联合概率不等于边缘概率之积，故 $X,Y$ 不独立。与上一问合并得到不相关而依赖的具体反例。
+\end{solution}
+
+\problem{解答970}{478}
+设 $EX^2,EY^2$ 均有限，证明 Cauchy--Schwarz 不等式 $[E(XY)]^2\le EX^2\,EY^2$。
+\end{tcolorbox}
+\begin{solution}
+首先由 $2|XY|\le X^2+Y^2$，知 $E|XY|<\infty$，故 $E(XY)$ 存在。若 $EY^2=0$，则 $Y=0$ 几乎处处，结论显然成立。若 $EY^2>0$，对任意实数 $t$，非负性给
+\[
+ 0\le E(X-tY)^2=EX^2-2tE(XY)+t^2EY^2.
+\]
+取 $t=E(XY)/EY^2$，得到
+$0\le EX^2-[E(XY)]^2/EY^2$，故
+\[\boxed{[E(XY)]^2\le EX^2\,EY^2}.\]
+补充退化情形及严格的等号条件：若 $EY^2=0$，则 $Y=0$ 几乎处处，两边恒为零，\emph{对任意 $X$ 均取等号}，不必有 $X=tY$。若 $EY^2>0$，令 $t=E(XY)/EY^2$，则
+\[
+EX^2\,EY^2-[E(XY)]^2=EY^2\,E[(X-tY)^2],
+\]
+故等号成立当且仅当 $X=tY$ 几乎处处。这里 $t$ 为固定实常数，两个分支不可混为一谈。
+\end{solution}
+
+\problem{解答971（I）}{478}
+$X,Y$ 独立同分布，且几乎处处取正值；$EX$ 与 $E(1/X)$ 均有限。证明 $E(1/X)\ge1/EX$。
+\end{tcolorbox}
+\begin{solution}
+因 $X>0$，可写 $1=E(\sqrt X\cdot1/\sqrt X)$。对这两个平方可积变量应用Cauchy--Schwarz不等式，
+\[
+ 1=[E(\sqrt X\cdot1/\sqrt X)]^2
+ \le E[(\sqrt X)^2]\,E[(1/\sqrt X)^2]
+ =EX\,E(1/X).
+\]
+于是 $\boxed{E(1/X)\ge1/EX}$。为避免把平方放错位置，关键恒等式是 $[E(\sqrt X\cdot1/\sqrt X)]^2\le E(X)E(1/X)$；等号当且仅当 $X$ 几乎处处为正常数。
+\end{solution}
+
+\problem{解答971（II）}{478}
+承上，证明 $E(Y/X)\ge1$。
+\end{tcolorbox}
+\begin{solution}
+由 $Y$ 与 $X$ 独立，$Y$ 与 $1/X$ 也独立；两者非负且期望有限，故
+\[
+ E\left(\frac YX\right)=EY\,E\left(\frac1X\right)
+ =EX\,E\left(\frac1X\right)\ge\boxed{1}.
+\]
+第一步使用独立性，第二步使用同分布，最后一步使用上一问。等号仅当共同分布退化为一个正的常数。
+\end{solution}
+
+\problem{解答972}{479}
+事件 $A,B$ 满足 $P(A)=p$、$P(B)=q$、$P(A\cap B)=r$，$0<p,q<1$。利用相关系数证明 $|r-pq|\le1/4$。
+\end{tcolorbox}
+\begin{solution}
+令 $I_A=\mathbf1_A,I_B=\mathbf1_B$，则 $EI_A=p$、$EI_B=q$、$D I_A=p(1-p)>0$、$D I_B=q(1-q)>0$，并且
+\[\operatorname{Cov}(I_A,I_B)=E(I_AI_B)-EI_AEI_B=r-pq.\]
+相关系数的界 $|\rho_{I_AI_B}|\le1$（由Cauchy--Schwarz不等式）给
+\[
+ |r-pq|\le\sqrt{p(1-p)q(1-q)}
+ \le\sqrt{\frac14\cdot\frac14}=\boxed{\frac14},
+\]
+最后一步来自 $(p-1/2)^2\ge0$、$(q-1/2)^2\ge0$。等号要求 $p=q=1/2$ 且 $|\rho_{I_AI_B}|=1$。此时 $|r-1/4|=1/4$ 等价于 $r=1/2$ 或 $r=0$，分别对应 $A=B$ 或 $A=B^c$ 在概率1意义下成立。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/106-数字特征-解答967至972.tex

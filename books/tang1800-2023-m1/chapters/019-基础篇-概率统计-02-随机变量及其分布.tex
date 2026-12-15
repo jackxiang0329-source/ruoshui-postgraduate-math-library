@@ -1,0 +1,598 @@
+% 原书目录：基础篇 / 概率统计 / 第2章
+\section{基础篇·概率统计·第2章：随机变量及其分布（续录与历史补录）}
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页94
+\subsection{随机变量及其分布：基础填空1—12（PDF第94页）}
+\problem{概率·第二章·基础填空(1)}{94}
+随机变量的分布律为
+\[
+P(X=0)=c-c^2,\quad P(X=1)=c,\quad P(X=2)=\frac14.
+\]
+求 \(c\)。
+\end{tcolorbox}
+\begin{solution}
+归一化要求 \(2c-c^2+\frac14=1\)，
+即 \(c^2-2c+\frac34=0\)，故 \(c=\frac12\) 或 \(\frac32\)。
+但 \(P(X=0)=c-c^2\ge0\) 迫使 \(0\le c\le1\)，
+故 \(\boxed{c=\frac12}\)。
+不能仅解归一化方程而漏验非负性。
+\end{solution}
+
+\problem{概率·第二章·基础填空(2)}{94}
+设 \(X\sim N(\mu,\sigma^2)\)，
+方程 \(x^2+4x+X=0\) 无实根的概率为 \(1/2\)。
+求 \(\mu\)。
+\end{tcolorbox}
+\begin{solution}
+判别式 \(\Delta=16-4X<0\iff X>4\)。
+正态分布连续且关于均值对称，因此
+\(P(X>4)=1/2\iff\boxed{\mu=4}\)（\(\sigma>0\)）。
+设标准正态的分布函数为 $\Phi$。已知
+ $\Phi((4-\mu)/\sigma)=1/2=\Phi(0)$。因标准正态密度处处为正，
+ $\Phi$ 严格递增，故只能有 $(4-\mu)/\sigma=0$。
+\end{solution}
+
+\problem{概率·第二章·基础填空(3)}{94}
+设 \(X\sim B(2,p)\)，\(Y\sim B(3,p)\)，且
+\(P(X\ge1)=5/9\)。求 \(P(Y\ge1)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(1-(1-p)^2=5/9\) 及 \(0\le p\le1\)，
+得 \(1-p=2/3\)。
+故 \(\boxed{P(Y\ge1)=1-(2/3)^3=19/27}\)。
+不需要假设 \(X,Y\) 相互独立。
+\end{solution}
+
+\problem{概率·第二章·基础填空(4)}{94}
+设 \(X\sim N(2,\sigma^2)\)，且
+\(P(2\le X\le4)=0.4\)，求 \(P(X<0)\)。
+\end{tcolorbox}
+\begin{solution}
+正态分布以2为对称中心，
+\(P(X\ge2)=1/2\)，所以 \(P(X>4)=1/2-0.4=0.1\)。
+点0与4关于2对称，因此
+\(\boxed{P(X<0)=0.1}\)。
+\end{solution}
+
+\problem{概率·第二章·基础填空(5)}{94}
+设 \(X\) 服从参数为 \(\lambda\) 的泊松分布，
+且 \(P(X=0)=\frac12P(X=1)\)。
+求 \(P(X\ge1)\)。
+\end{tcolorbox}
+\begin{solution}
+泊松概率为 \(P(X=k)=e^{-\lambda}\lambda^k/k!\)。
+故 \(1=\lambda/2\)，\(\lambda=2\)，
+\(\boxed{P(X\ge1)=1-e^{-2}}\)。
+\end{solution}
+
+\problem{概率·第二章·基础填空(6)}{94}
+设 \(X\) 服从参数为 \(\lambda\) 的指数分布，
+且 \(E[(X-1)(X+2)]=8\)，求 \(\lambda\)。
+\end{tcolorbox}
+\begin{solution}
+按原书指数分布的\emph{率参数}约定：
+\(E X=1/\lambda,\ E X^2=2/\lambda^2\)。
+于是 \(2/\lambda^2+1/\lambda-2=8\)，
+即 \(10\lambda^2-\lambda-2=0\)。
+解为 \(1/2,-2/5\)，舍弃负率，
+\(\boxed{\lambda=\frac12}\)。
+对 $j=1,2$，令 $t=\lambda x$，有
+ $EX^j=\lambda^{-j}\int_0^\infty t^j e^{-t}\,\mathrm dt$。
+ 分部积分给这两个积分依次为1和2，且无穷端的 $t^j e^{-t}$ 趋于零。
+\end{solution}
+
+\problem{概率·第二章·基础填空(7)}{94}
+随机变量 \(X\) 的密度
+\(f(x)=3x^2/a^3\)（\(0<x<a\)），其余为0。
+已知 \(P(X>1)=7/8\)，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(P(X>1)>0\)，必有 \(a>1\)。
+由 \(P(X\le1)=\int_0^1 3x^2/a^3\,dx=1/a^3=1/8\)，
+故 \(\boxed{a=2}\)。
+\end{solution}
+
+\problem{概率·第二章·基础填空(8)}{94}
+一工人独立制造三个零件，第 \(k\) 个零件不合格概率为
+\(1/(k+1)\)（\(k=1,2,3\)）。
+以 \(X\) 表示不合格零件数，求 \(P(X=2)\)。
+\end{tcolorbox}
+\begin{solution}
+三次不合格概率为 \(1/2,1/3,1/4\)，
+恰有两件不合格的三种排列对应概率
+\[
+\frac12\frac13\frac34+
+\frac12\frac23\frac14+
+\frac12\frac13\frac14
+=\boxed{\frac14}.
+\]
+\end{solution}
+
+\problem{概率·第二章·基础填空(9)}{94}
+设 \(X\) 取值 \(-2,-1,0,2\)，概率依次为
+\(\frac18,\frac14,\frac12,\frac18\)，
+求 \(Y=X^2+2\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+由变换可知
+\(X=0\Rightarrow Y=2\)，\(X=-1\Rightarrow Y=3\)，
+\(X=\pm2\Rightarrow Y=6\)。
+因此
+\[
+\boxed{P(Y=2)=\frac12,\quad P(Y=3)=\frac14,\quad
+P(Y=6)=\frac14}.
+\]
+\end{solution}
+
+\problem{概率·第二章·基础填空(10)}{94}
+设 \(X\sim N(0,1)\)，\(Y=9X^2\)。
+求 \(Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(y>0\) 逆像为 \(x_\pm=\pm\sqrt y/3\)，
+且 \(|dx_\pm/dy|=1/(6\sqrt y)\)。
+按多值变换公式
+\[
+\boxed{f_Y(y)=\frac1{3\sqrt{2\pi y}}e^{-y/18},\quad y>0},
+\]
+其余为0。对 \(y=0\) 的值不影响密度定义。
+设 $\Phi$ 为标准正态分布函数。$y\ge0$ 时
+ $F_Y(y)=P(-\sqrt y/3\le X\le\sqrt y/3)=2\Phi(\sqrt y/3)-1$，
+ 而 $y<0$ 时为0。在 $y>0$ 求导即得上述密度，且 $F_Y(0)=0$。
+\end{solution}
+
+\problem{概率·第二章·基础填空(11)}{94}
+设 \(X\) 的密度为
+\(f_X(x)=1/[\pi(1+x^2)]\)，\(Y=2X\)。
+求 \(f_Y(y)\)。
+\end{tcolorbox}
+\begin{solution}
+单调变换 \(x=y/2\)，雅可比 \(1/2\)，
+\[
+\boxed{f_Y(y)=\frac12f_X(y/2)
+=\frac{2}{\pi(y^2+4)}},\quad y\in\mathbb R.
+\]
+\end{solution}
+
+\problem{概率·第二章·基础填空(12)}{94}
+离散型随机变量 \(X\) 的分布函数为
+\[
+F_X(x)=\begin{cases}
+0,&x<0,\\
+1/4,&0\le x<1,\\
+1/2,&1\le x<3,\\
+1,&x\ge3.
+\end{cases}
+\]
+求 \(Y=X^2+1\) 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+按分布函数跳跃计算
+\(P(X=0)=1/4,\ P(X=1)=1/4,\ P(X=3)=1/2\)。
+对应的 \(Y\) 取值依次为 \(1,2,10\)。
+故
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y<1,\\1/4,&1\le y<2,\\
+1/2,&2\le y<10,\\1,&y\ge10.
+\end{cases}}
+\]
+注意分布函数右连续，端点用闭区间表示跳跃后值。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/122-随机变量分布-基础填空1至12物理94页.tex
+% >>> SOURCE chapters/概率统计/123-随机变量分布-基础选择解答物理95页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第95页（原印089页）：基础选择1-7与解答1-3(1)，第三题第二问续于96页另录
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页95
+\subsection{随机变量及其分布：基础选择1—7及解答1—3（PDF第95页）}
+\problem{概率·第二章·选择(1)}{95}
+设 \(X,Y\) 是相互独立的连续型随机变量，密度函数分别为 \(f_1,f_2\)，分布函数分别为 \(F_1,F_2\)。判断下列结论何者成立。
+\begin{enumerate}
+\item[(A)] \(f_1+f_2\) 为某一随机变量的密度函数。
+\item[(B)] \(f_1f_2\) 为某一随机变量的密度函数。
+\item[(C)] \(F_1+F_2\) 为某一随机变量的分布函数。
+\item[(D)] \(F_1F_2\) 为某一随机变量的分布函数。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由独立性，
+\[
+P(\max\{X,Y\}\le x)=P(X\le x,Y\le x)=F_1(x)F_2(x),
+\]
+故选 \(\boxed{\mathrm D}\)。
+（A）的积分恒为2，（C）在 \(+\infty\) 的极限恒为2。
+例如令 \(X,Y\) 独立且均服从 \(U(0,2)\)，则 \(f_1f_2\) 的积分是 \(2\cdot(1/2)^2=1/2\)，排除（B）。
+所给独立性使这两个原变量的最大值拥有该分布函数。
+ 也可以直接检验两个非负非减右连续函数的乘积：乘积仍非减、右连续，
+ 且在 $-\infty,+\infty$ 两端的极限为0、1。
+\end{solution}
+
+\problem{概率·第二章·选择(2)}{95}
+设连续型 \(X\) 的密度为 \(f\)、分布函数为 \(F\)；
+若 \(X\) 和 \(-X\) 的分布函数相同，何者必真？
+(A) \(F(x)=F(-x)\)；
+(B) \(F(x)=-F(-x)\)；
+(C) \(f(x)=f(-x)\)；
+(D) \(f(x)=-f(-x)\)。
+\end{tcolorbox}
+\begin{solution}
+$X$ 与 $-X$ 同分布，且二者的分布函数连续，故
+$F(x)=P(-X\le x)=1-F(-x)$。对等式几乎处处求导即得 $f(x)=f(-x)$，
+因此在密度按几乎处处相等识别的通常约定下选 $\boxed{\mathrm C}$。
+若要求对任意选定的密度版本逐点相等，则原选项（C）也不必成立：
+将标准正态密度只在 $x=1$ 处改成其原值的两倍，同一分布仍关于零对称，此版本却不满足 $f(1)=f(-1)$。
+无论原密度版本如何，均可取
+ $g(x)=[f(x)+f(-x)]/2$。这是处处偶的同一分布密度，
+ 因为两项分别是 $X$ 和 $-X$ 的密度，而两者同分布。
+ 若原密度连续，则原版本也处处为偶函数：连续函数 $f(x)-f(-x)$
+ 若有非零点，必在一段区间内非零，与几乎处处相等矛盾。
+\end{solution}
+
+\problem{概率·第二章·选择(3)}{95}
+\(a>0\)，密度
+\(f(x)=Ae^{-x}\)（\(x\ge a\)），其余为0，
+\(A\) 为常数。问 \(P(a<X<a+b)\) 的变化。
+(A)与 \(b\) 无关随 \(a\) 增加；
+(B)与 \(b\) 无关随 \(a\) 减少；
+(C)与 \(a\) 无关随 \(b\) 增加；
+(D)与 \(a\) 无关随 \(b\) 减少。
+\end{tcolorbox}
+\begin{solution}
+归一化给 \(Ae^{-a}=1\)，故 \(A=e^a\)。
+当 \(b>0\)，
+\[
+P(a<X<a+b)=\int_a^{a+b}e^{a-x}\,dx=1-e^{-b}.
+\]
+与 \(a\) 无关，且在 \(b>0\) 上严格递增，选 \(\boxed{\mathrm C}\)。原印未明写 \(b>0\)。若允许 \(b\le0\)，区间为空，概率恒为0，因此全实数范围内为非减函数。
+\end{solution}
+
+\problem{概率·第二章·选择(4)}{95}
+若 \(X\sim N(\mu,\sigma^2)\)，
+问 \(P(|X-\mu|<2\sigma)\) 与参数有何关系：
+(A)与 \(\mu,\sigma^2\) 都无关；
+(B)只与 \(\mu\) 有关；
+(C)只与 \(\sigma^2\) 有关；
+(D)与二者都有关。
+\end{tcolorbox}
+\begin{solution}
+标准化 \(Z=(X-\mu)/\sigma\sim N(0,1)\)，
+所得概率为 \(P(|Z|<2)=2\Phi(2)-1\)，只为常数。
+故 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{概率·第二章·选择(5)}{95}
+设 \(X\sim N(\mu,4^2)\)、\(Y\sim N(\mu,5^2)\)，
+令 \(p=P(X\le\mu-4)\)、\(q=P(Y\ge\mu+5)\)。
+比较 \(p,q\)：
+（A）\(p>q\)；
+（B）\(p<q\)；
+（C）\(p=q\)；
+（D）\(p,q\) 的大小由 \(\mu\) 的取值确定。
+\end{tcolorbox}
+\begin{solution}
+两个标准化分别给
+\(p=\Phi(-1)\)、\(q=1-\Phi(1)=\Phi(-1)\)。
+故 \(\boxed{p=q}\)，选（C）。
+\end{solution}
+
+\problem{概率·第二章·选择(6)}{95}
+设 \(X\sim N(\mu,\sigma^2)\) 的分布函数为 \(F\)。
+对任意实数 \(a\)，何者成立？
+(A) \(F(a+\mu)+F(a-\mu)=1\)；
+(B) \(F(\mu+a)+F(\mu-a)=1\)；
+(C) \(F(a)+F(-a)=1\)；
+(D) \(F(a-\mu)+F(\mu-a)=1\)。
+\end{tcolorbox}
+\begin{solution}
+正态分布关于中心 \(\mu\) 对称，
+\(F(\mu+a)=1-F(\mu-a)\)（连续型没有点原子）。
+故 \(\boxed{\mathrm B}\)。
+具体有 $F(\mu\pm a)=\Phi(\pm a/\sigma)$，
+ 由标准正态的对称性两值相加为1。
+ 对（A）取 $\mu=0,a>0$，左边为 $2\Phi(a/\sigma)>1$；
+ 对（C）、（D）取 $\mu>0,a=0$，两个左边分别为
+ $2\Phi(-\mu/\sigma)$ 与 $\Phi(-2\mu/\sigma)+1/2$，均小于1。
+\end{solution}
+
+\problem{概率·第二章·选择(7)}{95}
+设 \(X\sim U[1,7]\)，求二次方程
+\(x^2+2Xx+9=0\) 有实根的概率。
+原书选项为 \(1/2,1/3,2/3,0\)。
+\end{tcolorbox}
+\begin{solution}
+判别式
+\(4X^2-36\ge0\iff |X|\ge3\)；
+但 \(X\in[1,7]\)，即 \(X\ge3\)。
+因此 \(\boxed{P=(7-3)/(7-1)=2/3}\)，选（C）。
+\end{solution}
+
+\problem{概率·第二章·解答(1)}{95}
+一辆车依次经过3个红绿灯路口，
+各路口红绿灯独立且红、绿显示时间相等。
+设 \(X\) 为汽车首次遇到红灯前已通过的路口数，
+求 \(X\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+记 $q_i$ 为汽车到达第 $i$ 个路口时遇到绿灯的概率。
+若三次遇灯结果相互独立，则 $X$ 分别取 $0,1,2,3$ 的概率依次为
+\[
+1-q_1,\quad q_1(1-q_2),\quad q_1q_2(1-q_3),\quad q_1q_2q_3.
+\]
+最后一项对应三个路口全是绿灯。按常用模型，汽车在各灯周期中的到达相位均匀，
+红、绿时长相等给出 $q_i=1/2$，故四项依次为
+$\boxed{1/2,\ 1/4,\ 1/8,\ 1/8}$。
+仅有红、绿显示时长相等，并不能推出偏向某些相位的到达过程也满足 $q_i=1/2$。
+例如三个灯的相位变量相互独立，但每个灯在汽车到达时
+ 的相位均仅取绿灯区间内的值；灯的正常红绿时长仍相同，
+ 而三次都遇到绿灯，$X=3$ 几乎必然。可见得到上述常用答案
+ 所需的是到达时刻的遇灯概率和独立性。
+\end{solution}
+
+\problem{概率·第二章·解答(2)}{95}
+袋中有5只球：3新球、2旧球。
+随机取3只，设 \(X\) 为其中新球数。
+求 \(X\) 的分布律和分布函数。
+\end{tcolorbox}
+\begin{solution}
+超几何分布：
+\[
+P(X=k)=\frac{\binom3k\binom2{3-k}}{\binom53},
+\quad k=1,2,3,
+\]
+所以 \(P(X=1)=3/10,\ P(X=2)=3/5,\ P(X=3)=1/10\)。
+右连续分布函数为
+\[
+\boxed{F_X(x)=\begin{cases}
+0,&x<1,\\
+3/10,&1\le x<2,\\
+9/10,&2\le x<3,\\
+1,&x\ge3.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率·第二章·解答(3)(1)}{95}
+设随机变量 \(X\) 的密度为
+\(f(x)=1-|x|\)（\(|x|<1\)），其他处为0。
+求 \(X\) 的分布函数 \(F(x)\)。
+\end{tcolorbox}
+\begin{solution}
+在 \((-1,0)\) 密度为 \(1+x\)，
+在 \((0,1)\) 为 \(1-x\)，分段积分：
+\[
+\boxed{F(x)=\begin{cases}
+0,&x\le-1,\\
+(1+x)^2/2,&-1<x<0,\\
+1-(1-x)^2/2,&0\le x<1,\\
+1,&x\ge1.
+\end{cases}}
+\]
+在拼接点0两边都给 \(1/2\)，分布函数连续。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/123-随机变量分布-基础选择解答物理95页.tex
+% >>> SOURCE chapters/概率统计/124-随机变量及二维分布-基础解答与填空物理96页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第96页（印刷090页）；第二章解答(3)(2)、4—11，第三章填空1—3。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页96
+\subsection{概率：分段分布、变量变换及二维分布初步（PDF第96页）}
+\problem{概率·第二章·解答(3)(2)}{95--96}
+密度 \(f(x)=1-|x|\)（\(|x|<1\)），其余为0。
+求 \(P(-2<X<1/4)\)。
+\end{tcolorbox}
+\begin{solution}
+由前问求出的 \(F_X(1/4)=1-(1-1/4)^2/2\)，
+且 \(-2<-1\) 时 \(F_X(-2)=0\)，故
+\[
+\boxed{P(-2<X<1/4)=1-\frac{(3/4)^2}{2}=\frac{23}{32}}.
+\]
+\end{solution}
+
+\problem{概率·第二章·解答(4)}{96}
+设 \(X\) 的密度
+\[
+f(x)=\begin{cases}1/3,&0\le x\le1,\\
+2/9,&3\le x\le6,\\0,&\text{其他}.
+\end{cases}
+\]
+求使 \(P(X\ge k)=2/3\) 的实数 \(k\) 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+区间 \([0,1]\) 的总质量为 \(1/3\)，
+\([3,6]\) 的质量为 \(2/3\)。连续型在端点无质量，
+对任何 \(1\le k\le3\)，都有
+\(P(X\ge k)=P(3\le X\le6)=2/3\)。
+若 \(k<1\) 则还含正的前段质量；
+若 \(k>3\) 则少了后段的部分质量，故
+\(\boxed{1\le k\le3}\)。
+\end{solution}
+
+\problem{概率·第二章·解答(5)(1)}{96}
+三个盒子等概率选一个，分别装有
+(4红1黑)、(3红2黑)、(2红3黑)，从所选盒子一次随机取3球。
+以 \(X\) 表示所取红球数，写出 \(X\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+条件于盒号 \(j\)，红球数服从超几何分布。
+令三个箱子红球数为 \(r=4,3,2\)，则
+\[
+P(X=k)=\frac13\sum_{r\in\{4,3,2\}}
+\frac{\binom rk\binom{5-r}{3-k}}{\binom53},
+\qquad k=0,1,2,3,
+\]
+采用非法组合数为0的约定。
+化简得
+\[
+\boxed{P(X=0,1,2,3)=
+\left(\frac1{30},\frac3{10},\frac12,\frac16\right)}.
+\]
+四项相加为1。
+依 $k=0,1,2,3$ 的顺序，三个盒子的计数行分别为
+ $(0,0,6,4)$、$(0,3,6,1)$、$(1,6,3,0)$。
+ 每行总数为 $\binom53=10$；三个盒子等概率，因此各列相加后除以30。
+\end{solution}
+
+\problem{概率·第二章·解答(5)(2)}{96}
+承上题，求从所选箱子取出的红球不少于2个的概率。
+\end{tcolorbox}
+\begin{solution}
+由上题分布律
+\(\boxed{P(X\ge2)=\frac12+\frac16=\frac23}\)。
+\end{solution}
+
+\problem{概率·第二章·解答(6)(1)}{96}
+连续型随机变量的分布函数
+\[
+F(x)=\begin{cases}
+Ae^x,&x<0,\\
+B,&0\le x<1,\\
+1-Ae^{-(x-1)},&x\ge1.
+\end{cases}
+\]
+求常数 \(A,B\)。
+\end{tcolorbox}
+\begin{solution}
+连续型分布函数必须连续。
+在 \(x=0\) 接合点：\(A=B\)；
+在 \(x=1\) 接合点：\(B=1-A\)。
+因此 \(\boxed{A=B=1/2}\)。
+该取值使两尾分布单调、非负且极限为0和1。
+代入 $A=B=1/2$ 后，左尾从0单调升到 $1/2$，
+ 中段恒为 $1/2$，右尾从 $1/2$ 单调升到1。两个接合点连续，
+ 故这两个常数既必要也足以给出题设的连续分布。
+\end{solution}
+
+\problem{概率·第二章·解答(6)(2)}{96}
+承前，求随机变量 \(X\) 的密度函数。
+\end{tcolorbox}
+\begin{solution}
+取 \(A=B=1/2\)，分别对连续段求导，
+\[
+\boxed{f_X(x)=\begin{cases}
+\tfrac12e^x,&x<0,\\
+0,&0<x<1,\\
+\tfrac12e^{-(x-1)},&x>1.
+\end{cases}}
+\]
+连接点的密度值任取，不影响概率。
+两尾积分各为 \(1/2\)。
+\end{solution}
+
+\problem{概率·第二章·解答(6)(3)}{96}
+承前，求 \(P(X>1/3)\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(0<1/3<1\)，中间分布函数恒为 \(1/2\)，
+故 \(\boxed{P(X>1/3)=1-F(1/3)=1/2}\)。
+\end{solution}
+
+\problem{概率·第二章·解答(7)(1)}{96}
+设
+\(f(x)=A\cos x\)（\(|x|\le\pi/2\)），
+其他处为0，是随机变量 \(X\) 的密度。
+求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+归一化积分
+\(\int_{-\pi/2}^{\pi/2}A\cos x\,dx=2A=1\)，
+所以 \(\boxed{A=1/2}\)。
+\end{solution}
+
+\problem{概率·第二章·解答(7)(2)}{96}
+承前，求 \(P(0<X<\pi/4)\)。
+\end{tcolorbox}
+\begin{solution}
+\(\displaystyle
+P(0<X<\pi/4)=\tfrac12\int_0^{\pi/4}\cos x\,dx
+=\boxed{\frac{\sqrt2}{4}}.\)
+\end{solution}
+
+\problem{概率·第二章·解答(7)(3)}{96}
+承前，求 \(X\) 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+分段积分给
+\[
+\boxed{F_X(x)=\begin{cases}
+0,&x\le-\pi/2,\\
+(1+\sin x)/2,&-\pi/2<x<\pi/2,\\
+1,&x\ge\pi/2.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率·第二章·解答(8)}{96}
+设 \(X\sim N(\mu,\sigma^2)\)，分布函数为 \(F\)。
+对任意 \(a\in\mathbb R\)，比较 \(F(-a)+F(a)\) 与1。
+\end{tcolorbox}
+\begin{solution}
+利用标准正态分布函数的对称性
+\(F(-a)=\Phi((-a-\mu)/\sigma)\)，
+\(1-F(a)=\Phi((-a+\mu)/\sigma)\)。
+因此
+\[
+F(-a)+F(a)-1
+=\Phi\left(\frac{-a-\mu}{\sigma}\right)
+-\Phi\left(\frac{-a+\mu}{\sigma}\right).
+\]
+\(\Phi\) 严格递增，故当 \(\mu>0\) 时小于0，
+\(\mu=0\) 时等于0，\(\mu<0\) 时大于0。
+因此
+\[
+\boxed{\operatorname{sgn}[F(-a)+F(a)-1]=-\operatorname{sgn}(\mu)}.
+\]
+\end{solution}
+
+\problem{概率·第二章·解答(9)}{96}
+设 \(X\sim N(0,1)\)，\(Y=X^2\)，求 \(f_Y(y)\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(y>0\)，两逆像为 \(\pm\sqrt y\)，
+\(|dx/dy|=1/(2\sqrt y)\)，所以
+\[
+\boxed{f_Y(y)=\frac{1}{\sqrt{2\pi y}}e^{-y/2}},
+\qquad y>0,
+\]
+其余为0；这是自由度1的卡方密度。
+对 $y\ge0$，$F_Y(y)=2\Phi(\sqrt y)-1$，对 $y<0$ 为0，
+ 因而 $F_Y$ 在0处连续。虽然 $f_Y(y)$ 当 $y\downarrow0$ 发散，
+ 但它在0附近可积，且 $P(Y=0)=P(X=0)=0$。
+\end{solution}
+
+\problem{概率·第二章·解答(10)}{96}
+设 \(X\sim U(0,2)\)，\(Y=X^2\)，求 \(f_Y(y)\)。
+\end{tcolorbox}
+\begin{solution}
+由于 \(X>0\)，变换单调；
+\(F_Y(y)=P(X\le\sqrt y)=\sqrt y/2\)（\(0<y<4\)），
+故
+\[
+\boxed{f_Y(y)=\frac1{4\sqrt y}},\qquad 0<y<4,
+\]
+其他处为0。
+完整分布函数在 $y\le0$ 时为0，在 $y\ge4$ 时为1，
+ 两端与中间公式连续相接。密度积分
+ $\int_0^4(4\sqrt y)^{-1}\,\mathrm dy=1$，与端点概率吻合。
+\end{solution}
+
+\problem{概率·第二章·解答(11)}{96}
+设 \(X\sim E(2)\)（率为2的指数分布），
+其分布函数为 \(F\)，令 \(Y=F(X)\)，求 \(f_Y(y)\)。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ge0$ 上，$F(x)=1-e^{-2x}$，其值域为 $[0,1)$。
+对 $0<y<1$，
+\[
+P(Y\le y)=P\!\left(X\le-\tfrac12\ln(1-y)\right)=y.
+\]
+又 $P(Y\le0)=0$、$P(Y\le1)=1$。故 $Y\sim U(0,1)$，
+密度可取 $\boxed{f_Y(y)=\mathbf1_{\{0<y<1\}}}$。
+由于 $F(X)=0$ 仅当 $X=0$（在 $X\ge0$ 上），
+ 而连续指数分布在0点的概率为0，所以 $P(Y\le0)=0$。
+ 又 $F(X)<1$ 几乎必然，故在 $y=1$ 及以上的分布函数值为1。
+\end{solution}
+

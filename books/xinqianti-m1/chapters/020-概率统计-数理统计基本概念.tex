@@ -1,0 +1,723 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/110-统计基础-选择991至997.tex
+\section{数理统计基本概念：选择题991—997}
+
+\problem{选择991}{503}
+总体 $X\sim\mathrm N(\mu,\sigma^2)$，容量 $n>1$ 的简单随机样本无偏样本方差为 $S^2$，求 $D(S^2)$。
+(A) $\sigma^4/(n-1)$；(B) $2\sigma^4/(n-1)$；
+(C) $\sigma^4/n$；(D) $2\sigma^4/n$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}正态样本满足
+$Q=(n-1)S^2/\sigma^2\sim\chi^2(n-1)$。
+自由度为 $k$ 的卡方分布方差是 $2k$，故
+\[
+ D(S^2)=\left(\frac{\sigma^2}{n-1}\right)^2DQ
+ =\frac{\sigma^4}{(n-1)^2}\,2(n-1)
+ =\boxed{\frac{2\sigma^4}{n-1}}.
+\]
+切勿混淆 $D(S^2)$ 与 $(DS)^2$。
+\end{solution}
+
+\problem{选择992}{503}
+正态总体容量 $n>1$ 的简单随机样本，设无偏方差
+$S^2=\frac1{n-1}\sum(X_i-\bar X)^2$，
+$S_n^2=\frac1n\sum(X_i-\bar X)^2$。
+下列哪项服从 $t(n-1)$？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(\bar X-\mu)/(S/\sqrt{n-1})$；
+\item $|\bar X-\mu|/(S/\sqrt n)$；
+\item $(\bar X-\mu)/(S_n/\sqrt n)$；
+\item $(\bar X-\mu)/(S_n/\sqrt{n-1})$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}标准学生化统计量是
+$T=(\bar X-\mu)/(S/\sqrt n)\sim t(n-1)$。
+而 $S_n^2=(n-1)S^2/n$，故
+\[
+ \frac{S_n}{\sqrt{n-1}}=\frac S{\sqrt n},
+\]
+(D)恰等于 $T$。(A) 是 $\sqrt{(n-1)/n}\,T$，(C) 是 $\sqrt{n/(n-1)}\,T$。对正数 $c\ne1$，$P(cT\le1)=P(T\le1/c)\ne P(T\le1)$，因为 $t(n-1)$ 的分布函数严格递增。因此这两项均不服从所求分布。(B) 恒非负，而 $t(n-1)$ 在负半轴有正概率。
+\end{solution}
+
+\problem{选择993}{503}
+从同一正态总体独立抽取容量10与15的样本，样本均值记 $\bar X_1,\bar X_2$。令
+$p_1=P(|\bar X_1-\mu|>\sigma)$、
+$p_2=P(|\bar X_2-\mu|>\sigma)$。
+比较二者：（A）相等；（B）$p_1<p_2$；（C）$p_1>p_2$；
+（D）依赖于 $\mu,\sigma$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}设 $\sigma>0$，则
+$\bar X_1\sim N(\mu,\sigma^2/10)$、
+$\bar X_2\sim N(\mu,\sigma^2/15)$。标准化得
+\[
+ p_1=2[1-\Phi(\sqrt{10})],\quad
+ p_2=2[1-\Phi(\sqrt{15})].
+\]
+由于 $\Phi$ 严格递增且 $\sqrt{10}<\sqrt{15}$，
+$\boxed{p_1>p_2}$。均值和正的标准差在标准化后约去，不影响大小关系。
+\end{solution}
+
+\problem{选择994}{504}
+$X,Y$ 相互独立，判断下列哪种“分布可加性”不正确。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 正态$(\mu_1,\sigma_1^2)$加正态$(\mu_2,\sigma_2^2)$仍正态，参数相加；
+\item 泊松$(\lambda_1)$加泊松$(\lambda_2)$仍泊松，参数相加；
+\item $\chi^2(n_1)$加$\chi^2(n_2)$仍$\chi^2(n_1+n_2)$；
+\item $t(n_1)$加$t(n_2)$仍$t(n_1+n_2)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}前三项分别由独立正态变量的特征函数、泊松概率生成函数和独立卡方变量的矩母函数验证。
+(D)不成立：取 $n_1=n_2=1$，则 $t(1)$ 即标准柯西分布。两个独立标准柯西之和服从尺度为2的柯西分布，
+其特征函数为 $e^{-2|t|}$，并非 $t(2)$（$t(2)$有有限均值，而柯西均值不存在）。因此不能把$t$分布的自由度按变量求和。
+\end{solution}
+
+\problem{选择995}{504}
+两独立正态样本分别来自 $N(-1,4)$（容量8）与
+$N(2,5)$（容量10），无偏方差为 $S_1^2,S_2^2$。
+哪项服从 $F(9,7)$？
+(A) $4S_2^2/(5S_1^2)$；
+(B) $5S_1^2/(4S_2^2)$；
+(C) $4S_1^2/(5S_2^2)$；
+(D) $5S_2^2/(4S_1^2)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A。}由正态样本卡方性质
+\[
+ U=\frac{9S_2^2}{5}\sim\chi^2(9),\qquad
+ V=\frac{7S_1^2}{4}\sim\chi^2(7).
+\]
+两份样本独立，故 $U,V$ 独立，定义
+\[
+ \frac{U/9}{V/7}
+ =\boxed{\frac{4S_2^2}{5S_1^2}\sim F(9,7)}.
+\]
+$F$分布的两个自由度顺序不可互换。
+\end{solution}
+
+\problem{选择996}{504}
+设 $(X_1,X_2,X_3)$ 为来自总体 $X\sim N(0,1)$ 的一个简单随机样本，
+则下列统计量中，服从 $t$ 分布的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\dfrac{X_1-X_2}{X_1+X_2}$；
+\item $\dfrac{X_1-X_2}{|X_1+X_2|}$；
+\item $\dfrac{X_1+X_2}{X_1+X_3}$；
+\item $\dfrac{X_1+X_2}{|X_1+X_3|}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{选项(A)、(B)均正确。}令
+\[
+ U=\frac{X_1-X_2}{\sqrt2},\quad
+ V=\frac{X_1+X_2}{\sqrt2}.
+\]
+$(U,V)$ 联合正态，$EU=EV=0$，$DU=DV=1$，
+$\operatorname{Cov}(U,V)=\frac12(E X_1^2-E X_2^2)=0$，
+故$U,V$独立同分布为$N(0,1)$。于是
+\[
+ \textup{(A)}=\frac U V\sim t(1),\qquad
+ \textup{(B)}=\frac U{|V|}
+ =\frac U{\sqrt{V^2/1}}\sim t(1).
+\]
+具体地，对任意 $v\ne0$，
+$U/v$ 与 $U/|v|$ 的条件分布相同，因为 $U$ 独立于 $V$ 且关于零对称。对 $V$ 的分布取平均即可得到 (A) 与 (B) 同分布，而 (B) 直接符合标准 $t(1)$ 的构造。
+
+\textbf{另外两项并非标准$t$分布。}
+记$U_1=(X_1+X_2)/\sqrt2$、$V_1=(X_1+X_3)/\sqrt2$，
+二者都是标准正态但相关系数为$\rho=1/2$。
+按联合正态回归分解
+$U_1=\rho V_1+\sqrt{1-\rho^2}\,Z$，
+其中$Z\sim N(0,1)$独立于$V_1$，所以
+\[
+ \textup{(C)}
+ =\frac12+\frac{\sqrt3}{2}\frac Z{V_1}
+\]
+是位置$1/2$、尺度$\sqrt3/2$的\emph{非标准}柯西分布，
+而不是标准的$t(\nu)$分布。
+同时
+\[
+ \textup{(D)}
+ =\frac12\operatorname{sgn}(V_1)
+ +\frac{\sqrt3}{2}\frac Z{|V_1|}.
+\]
+$S=\operatorname{sgn}(V_1)$等概率取$\pm1$，
+且独立于$C=Z/|V_1|\sim t(1)$。
+故(D)是两支位置$\pm1/2$、公共尺度$\sqrt3/2$的柯西混合，
+其特征函数为
+$\varphi_D(t)=e^{-\sqrt3|t|/2}\cos(t/2)$，
+例如在$t=2\pi$时为负；
+而标准 $t(\nu)$ 可写为 $Z_0/\sqrt{Q_0/\nu}$，其中 $Z_0\sim N(0,1)$ 与 $Q_0\sim\chi^2(\nu)$ 独立。给定 $Q_0$ 后取正态特征函数并平均，得
+$E\exp[-\nu t^2/(2Q_0)]>0$，故(D)不服从任何标准 $t(\nu)$。
+
+\textbf{原书参考答案勘误：}原PDF物理504页选项(A)和(B)均按原印逐式核查，
+书后只选(B)，并说(A)不正确，是原参考解错误而非OCR误差。
+\[
+ \boxed{\text{原题按单选作答时无唯一正确答案；(A)、(B)均为 }t(1).}
+\]
+\end{solution}
+
+\problem{选择997}{505}
+$X_1,\ldots,X_5$ 为标准正态简单随机样本，$\bar X,S$ 为样本均值和标准差。判断哪一结论正确。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\bar X\sim N(0,1)$；
+\item $\sum_{i=1}^5(X_i-\bar X)^2\sim\chi^2(5)$；
+\item $\sqrt{\frac32}\frac{X_1+X_2}{\sqrt{X_3^2+X_4^2+X_5^2}}\sim t(3)$；
+\item $\frac{X_1^2+2X_2^2}{X_3^2+X_4^2+X_5^2}\sim F(3,3)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}
+$\bar X\sim N(0,1/5)$，排除(A)。
+由正态样本残差卡方性质，
+$\sum_{i=1}^5(X_i-\bar X)^2\sim\chi^2(4)$，排除(B)。
+令 $Z=(X_1+X_2)/\sqrt2\sim N(0,1)$、
+$Q=X_3^2+X_4^2+X_5^2\sim\chi^2(3)$；
+由于涉及的两组变量互不重合，$Z$ 与 $Q$ 独立，故
+$Z/\sqrt{Q/3}=\sqrt{3/2}(X_1+X_2)/\sqrt Q\sim t(3)$。
+为排除(D)，记其比值为 $R=(X_1^2+2X_2^2)/Q$。对 $0<t<1$，
+\[
+ P(R\le t)\ge P(Q\ge1)P\bigl(|X_1|\le\sqrt{t/3},\ |X_2|\le\sqrt{t/3}\bigr).
+\]
+右侧至少为 $ct$，其中 $c>0$，因为标准正态密度在 $[-1,1]$ 上有正下界。
+而 $F(3,3)$ 的密度在零点附近是常数乘 $x^{1/2}(1+x)^{-3}$，其分布函数为 $O(t^{3/2})$，不可能满足这个线性下界。因此(D)错误。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/110-统计基础-选择991至997.tex
+
+% >>> SOURCE chapters/概率论/111-统计基础-填空998至1003.tex
+\section{数理统计基本概念：填空题998—1003}
+
+\Needspace{10\baselineskip}
+\problem{填空998}{505}
+$X_1,\dots,X_n$（$n\ge3$）为 $N(\mu,\sigma^2)$ 简单随机样本，
+其中 $\mu$ 未知、$\sigma^2$ 已知。记 $\bar X,S^2$ 分别为样本均值与样本方差。以下哪些是统计量？
+\[
+ \begin{aligned}
+ g_1&=(X_1+2X_2+2X_3)/5,\\
+ g_2&=(\bar X-\mu)/(\sigma/n),\\
+ g_3&=\frac1n\sum_{i=1}^n(X_i-\mu)^2/\sigma^2,\\
+ g_4&=(n-1)S^2/\sigma^2.
+ \end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：$g_1,g_4$。}统计量只能由观测样本和已知常数计算，不能含未知总体参数。
+$g_1$ 是样本线性组合，不含未知参数，因此是统计量；
+$g_4$ 使用样本方差、已知 $n,\sigma^2$，也是统计量。
+$g_2$ 与 $g_3$ 都显含未知 $\mu$，不满足统计量的定义。
+注意 $g_2$ 的分母原印为 $\sigma/n$（不是标准学生化的 $\sigma/\sqrt n$），但这不影响判断：仍因 $\mu$ 未知而不是统计量。
+\end{solution}
+
+\problem{填空999}{505}
+$(X_1,X_2)$ 是来自泊松分布 $\mathrm P(2)$ 的容量2简单随机样本，求
+$P(X_1+2X_2\le1)$。
+\end{tcolorbox}
+\begin{solution}
+由于 $X_i$ 均为非负整数，要使 $X_1+2X_2\le1$，只能 $X_2=0$，并且 $X_1\in\{0,1\}$。
+两个样本独立，所以
+\[
+ \begin{aligned}
+ P(X_1+2X_2\le1)
+ &=P(X_2=0)\,[P(X_1=0)+P(X_1=1)]\\
+ &=e^{-2}\left(e^{-2}+2e^{-2}\right)
+ =\boxed{3e^{-4}}.
+ \end{aligned}
+\]
+\end{solution}
+
+\problem{填空1000}{506}
+$X_1,X_2,X_3$ 为标准正态总体的简单随机样本，
+$Y=aX_1^2+b(X_2-2X_3)^2$。求使 $Y\sim\chi^2(2)$ 的常数 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$X_1\sim N(0,1)$，而 $X_2-2X_3\sim N(0,1+4)=N(0,5)$。
+这两个变量分别依赖互不重叠的样本，因而独立。于是
+\[
+ X_1^2\sim\chi^2(1),\qquad
+ \left(\frac{X_2-2X_3}{\sqrt5}\right)^2\sim\chi^2(1).
+\]
+选
+\[
+ \boxed{a=1,\quad b=\frac15},
+\]
+两独立卡方变量相加即为 $\chi^2(2)$。再证唯一性。令 $c=5b$，$Y$ 是两个独立 $\chi^2(1)$ 变量分别乘以 $a,c$ 后的和。若 $Y\sim\chi^2(2)$，比较均值和方差得
+$a+c=2$、$2(a^2+c^2)=4$，因而 $(a-c)^2=0$，即 $a=c=1$。
+\end{solution}
+
+\problem{填空1001（I）}{506}
+$(X_1,\ldots,X_9)$ 与 $(Y_1,\ldots,Y_9)$ 为来自
+$N(\mu,\sigma^2)$ 的两个独立简单随机样本，均值为 $\bar X,\bar Y$，
+无偏样本方差为 $S_X^2,S_Y^2$。求 $\bar X-\bar Y$ 的分布。
+\end{tcolorbox}
+\begin{solution}
+各样本均值分别服从 $N(\mu,\sigma^2/9)$，
+且两份样本相互独立，故
+\[
+ E(\bar X-\bar Y)=0,\quad
+ D(\bar X-\bar Y)=\frac{\sigma^2}9+\frac{\sigma^2}9=\frac{2\sigma^2}9.
+\]
+独立正态变量的差仍正态，得到
+$\boxed{\bar X-\bar Y\sim N(0,2\sigma^2/9)}$。
+\end{solution}
+
+\problem{填空1001（II）}{506}
+沿用上题，求 $3(\bar X-\mu)/S_Y$ 的分布。
+\end{tcolorbox}
+\begin{solution}
+$Z=(\bar X-\mu)/(\sigma/3)\sim N(0,1)$；
+由于 $Y$ 样本独立，
+$Q=8S_Y^2/\sigma^2\sim\chi^2(8)$ 与 $Z$ 独立。
+故按 $t$ 分布定义
+\[
+ \boxed{\frac{3(\bar X-\mu)}{S_Y}=\frac{Z}{\sqrt{Q/8}}\sim t(8)}.
+\]
+\end{solution}
+
+\problem{填空1001（III）}{506}
+沿用上题，求 $8(S_X^2+S_Y^2)/\sigma^2$ 的分布。
+\end{tcolorbox}
+\begin{solution}
+由两个相互独立正态样本，
+$Q_X=8S_X^2/\sigma^2\sim\chi^2(8)$，
+$Q_Y=8S_Y^2/\sigma^2\sim\chi^2(8)$，二者相互独立。
+卡方分布自由度可加，所以
+\[
+ \boxed{\frac{8(S_X^2+S_Y^2)}{\sigma^2}
+ =Q_X+Q_Y\sim\chi^2(16)}.
+\]
+\end{solution}
+
+\problem{填空1001（IV）}{506}
+沿用上题，求 $S_X^2/S_Y^2$ 的分布。
+\end{tcolorbox}
+\begin{solution}
+仍记 $Q_X=8S_X^2/\sigma^2$、
+$Q_Y=8S_Y^2/\sigma^2$，则两个卡方变量自由度均为8并相互独立。
+所以
+\[
+ \boxed{\frac{S_X^2}{S_Y^2}
+ =\frac{Q_X/8}{Q_Y/8}\sim F(8,8)}.
+\]
+此处两总体方差相同，故归一化系数在比值中抵消。
+\end{solution}
+
+\problem{填空1002}{506}
+$Q\sim\chi^2(200)$，用中心极限定理近似计算
+$P(Q\le240)$。
+\end{tcolorbox}
+\begin{solution}
+$Q$ 可写成200个独立标准正态变量平方之和。
+每个平方项均值1、方差2，故
+$EQ=200,\ DQ=400$。
+利用中心极限定理的正态近似
+\[
+ P(Q\le240)\approx
+ \Phi\left(\frac{240-200}{20}\right)
+ =\boxed{\Phi(2)\approx0.97725}.
+\]
+还可以检验近似误差：$Q/2$ 服从形状为100、率为1的 Gamma 分布。由整数形状的 Gamma 尾概率公式，
+\[
+ P(Q\le240)=1-e^{-120}\sum_{j=0}^{99}\frac{120^j}{j!}\approx0.97214.
+\]
+前一个数值是题目指定的正态近似，这里给出精确分布下的概率计算式。
+\end{solution}
+
+\problem{填空1003}{507}
+总体密度 $f(x)=2x$（$0<x<1$），其他为0；$X_1,\dots,X_4$ 为简单随机样本。求最大次序统计量
+$M=\max\{X_1,X_2,X_3,X_4\}$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+总体分布函数
+$F(x)=0$（$x\le0$）、$x^2$（$0<x<1$）、
+$1$（$x\ge1$）。独立性推出
+\[
+ F_M(x)=P(X_1\le x,\dots,X_4\le x)=F(x)^4
+ =\begin{cases}0,&x\le0,\\x^8,&0<x<1,\\1,&x\ge1.\end{cases}
+\]
+因此
+\[
+ \boxed{f_M(x)=\begin{cases}8x^7,&0<x<1,\\0,&\text{其他}.\end{cases}}
+\]
+检验 $\int_0^18x^7\,\mathrm dx=1$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/111-统计基础-填空998至1003.tex
+
+% >>> SOURCE chapters/概率论/112-统计基础-解答1004至1010.tex
+\section{数理统计基本概念：解答1004—1010}
+
+\problem{解答1004}{507}
+$X_1,\dots,X_n$ 是来自 $N(60,100)$ 的简单随机样本。
+要求 $P(\bar X<62)\ge0.90$，求最小正整数 $n$。
+\end{tcolorbox}
+\begin{solution}
+正态总体的样本均值精确服从
+$\bar X\sim N(60,100/n)$。因此
+\[
+ P(\bar X<62)
+ =\Phi\left(\frac{62-60}{10/\sqrt n}\right)
+ =\Phi\left(\frac{\sqrt n}{5}\right).
+\]
+$\Phi$ 严格递增，要求
+$\sqrt n/5\ge z_{0.90}=\Phi^{-1}(0.9)\approx1.2815515655$，
+即
+\[
+ n\ge25z_{0.90}^2\approx41.060\ldots .
+\]
+故严格按准确分位数计算，最小整数应为
+\[
+ \boxed{n_{\min}=42}.
+\]
+\textbf{重大书后勘误：}原参考解使用粗略表值 $z_{0.90}\approx1.28$，
+得到 $25(1.28)^2=40.96$，于是误写最小 $n=41$。但
+$\Phi(\sqrt{41}/5)\approx\Phi(1.28062485)<0.9$，
+其值约为 $0.8998373$；而 $\Phi(\sqrt{42}/5)\approx0.9025378$。两者分别低于和高于 $0.90$。
+\end{solution}
+
+\problem{解答1005}{507}
+正态总体灯泡寿命 $X\sim N(1000,\sigma^2)$（小时），随机抽样9件，已测得样本标准差 $s=100$。
+原题要求 $P(\bar X<923)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原题不足以确定唯一概率。}
+$\bar X\sim N(1000,\sigma^2/9)$，所以总体参数为任意 $\sigma>0$ 时
+\[
+ \boxed{P(\bar X<923)=
+ \Phi\left(\frac{923-1000}{\sigma/3}\right)
+ =\Phi\left(-\frac{231}{\sigma}\right)}.
+\]
+样本测得一次 $s=100$ 并不等于已知总体参数 $\sigma=100$，
+也不能把 $\sigma$ 无条件替换成这个随机统计量。
+
+确有学生化统计量
+$T=(\bar X-1000)/(S/\sqrt9)\sim t(8)$（作为\emph{未条件化}的随机统计量），但
+$P(T<-2.31)\approx0.025$ 是另一事件的概率；
+不能用观测到 $S=100$ 就把事件 $\{\bar X<923\}$ 与
+$\{T<-2.31\}$ 作为总体随机事件相等。
+事实上正态样本的 $\bar X$ 与 $S$ 独立，条件在 $S=100$ 这一连续零概率事件时采用自然正则条件版本，$\bar X$ 仍服从上述依赖 $\sigma$ 的正态分布。书后 $0.025$ 对应的是可用 $t(8)$ 算出的概率
+\[
+ P(T<-2.31)=P(\bar X<1000-0.77 S).
+\]
+这个概率的阈值随样本变化。题中固定阈值 $923$ 恒定，所求概率仍依赖 $\sigma$。
+\end{solution}
+
+\problem{解答1006（I）}{508}
+总体密度 $f(x)=|x|$（$|x|\le1$），其他为0。
+从总体抽取容量50的简单随机样本，求 $\bar X$ 的期望与方差。
+\end{tcolorbox}
+\begin{solution}
+密度非负，且
+$\int_{-1}^1|x|\,\mathrm dx=1$。
+由奇偶性
+$EX=\int_{-1}^1x|x|\,\mathrm dx=0$；
+\[
+ EX^2=\int_{-1}^1x^2|x|\,\mathrm dx
+ =2\int_0^1x^3\,\mathrm dx=\frac12.
+\]
+于是 $DX=1/2$。样本独立且同分布，所以
+\[
+ \boxed{E\bar X=0,\qquad
+ D\bar X=\frac{DX}{50}=\frac1{100}}.
+\]
+\end{solution}
+
+\problem{解答1006（II）}{508}
+沿用上一问，利用中心极限定理近似计算
+$P(|\bar X|>0.02)$。
+\end{tcolorbox}
+\begin{solution}
+由上一问，样本均值标准差为 $1/10$。经典中心极限定理给出
+$\bar X$ 近似服从 $N(0,1/100)$，故
+\[
+ \begin{aligned}
+ P(|\bar X|>0.02)
+ &\approx P\left(|Z|>\frac{0.02}{0.1}\right)\\
+ &=2[1-\Phi(0.2)]
+ \approx\boxed{0.8415}.
+ \end{aligned}
+\]
+这是有限50样本的正态\emph{近似}而非精确相等，精确计算需用 $f(x)=|x|$ 的50次卷积。
+\end{solution}
+
+\problem{解答1007}{508}
+$X_1,\ldots,X_8$ 来自 $N(\mu,4)$ 的简单随机样本，求
+\[
+ P\left(\sum_{i=1}^8X_i^2-\frac18(\sum_{i=1}^8X_i)^2>6.76\right).
+\]
+\end{tcolorbox}
+\begin{solution}
+由恒等式
+$\sum X_i^2-n\bar X^2=\sum(X_i-\bar X)^2$，
+括号中统计量等于 $\sum(X_i-\bar X)^2=7S^2$。
+正态样本方差定理给
+\[
+ \frac{7S^2}{4}\sim\chi^2(7).
+\]
+因而所求精确地为
+\[
+ \boxed{P(\chi^2(7)>6.76/4)
+ =P(\chi^2(7)>1.69)}.
+\]
+按照原书上侧分位表 $F_{\chi^2(7)}(1.69)\approx0.025$，
+得到数值约 $\boxed{0.975}$。进一步，由 $\chi^2(7)/2$ 服从形状 $7/2$、率1的 Gamma 分布，
+\[
+ P(\chi^2(7)>1.69)
+ =\frac{\int_{0.845}^\infty t^{5/2}e^{-t}\,\mathrm dt}{\Gamma(7/2)}
+ \approx0.97499445.
+\]
+因此查表值准确到三位小数。
+\end{solution}
+
+\problem{解答1008}{508}
+$X_1,\ldots,X_4$ 独立同分布 $N(0,\sigma^2)$，求
+\[
+ P\left(9\le\frac{X_1^2+X_2^2}{X_3^2+X_4^2}\le19\right).
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $U=(X_1^2+X_2^2)/\sigma^2$、
+$V=(X_3^2+X_4^2)/\sigma^2$。两者依赖互不重叠的独立样本，
+故 $U,V$ 相互独立且均服从 $\chi^2(2)$。因此
+\[
+ R=\frac{U/2}{V/2}=\frac{X_1^2+X_2^2}{X_3^2+X_4^2}
+ \sim F(2,2).
+\]
+由于 $U,V$ 都是率为 $1/2$ 的指数变量，对 $r\ge0$ 有
+\[
+ P(R>r)=P(U>rV)=\int_0^\infty e^{-rv/2}\frac12 e^{-v/2}\,\mathrm dv
+ =\frac1{1+r}.
+\]
+故 $F_R(r)=r/(1+r)$，所求精确概率为
+\[
+ \boxed{P(9\le R\le19)
+ =\frac{19}{20}-\frac9{10}=\frac1{20}=0.05}.
+\]
+\end{solution}
+
+\problem{解答1009}{509}
+$\xi_1,\dots,\xi_{n+1}$ 相互独立同分布 $N(\mu,\sigma^2)$（$n>1$）。
+$\bar\xi$ 与 $S^2$ 分别为前$n$个观测的样本均值、无偏样本方差。
+证明
+\[
+ T=\frac{\xi_{n+1}-\bar\xi}{S}\sqrt{\frac n{n+1}}\sim t(n-1).
+\]
+\end{tcolorbox}
+\begin{solution}
+$\bar\xi\sim N(\mu,\sigma^2/n)$，
+而 $\xi_{n+1}\sim N(\mu,\sigma^2)$ 且与前$n$个样本独立。
+因此 $D=\xi_{n+1}-\bar\xi\sim
+N(0,\sigma^2(1+1/n))$，
+标准化
+\[
+ Z=\frac{D}{\sigma\sqrt{(n+1)/n}}\sim N(0,1).
+\]
+正态样本给 $Q=(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，
+且 $\bar\xi$ 与 $S^2$ 独立，$\xi_{n+1}$ 与前$n$个样本独立，
+故 $Z$ 与 $Q$ 独立。因此
+\[
+ \frac Z{\sqrt{Q/(n-1)}}
+ =\frac{\xi_{n+1}-\bar\xi}{S}\sqrt{\frac n{n+1}}
+ =T\sim\boxed{t(n-1)}.
+\]
+这是真正的预测性学生化统计量，不能缺少因子 $\sqrt{n/(n+1)}$。
+
+相应地，设 $t_{1-\alpha/2,n-1}$ 是 $t(n-1)$ 分布的
+$1-\alpha/2$ 分位数，则下一次观测的 $1-\alpha$ 预测区间为
+\[
+\bar\xi\ \pm\ t_{1-\alpha/2,n-1}\,S\sqrt{1+\frac1n}.
+\]
+这里的覆盖概率针对原样本及下一次观测联合计算。
+\end{solution}
+
+\problem{解答1010}{509}
+$X_1,\ldots,X_9$ 为独立同分布的正态样本。记
+$Y_1=(X_1+\cdots+X_6)/6$，
+$Y_2=(X_7+X_8+X_9)/3$，
+$S^2=\frac12\sum_{i=7}^{9}(X_i-Y_2)^2$。
+证明 $\sqrt2(Y_1-Y_2)/S\sim t(2)$。
+\end{tcolorbox}
+\begin{solution}
+设总体 $N(\mu,\sigma^2)$。由互不重叠的两组正态样本，
+\[
+ Y_1\sim N(\mu,\sigma^2/6),\quad
+ Y_2\sim N(\mu,\sigma^2/3),\quad
+ Y_1-Y_2\sim N(0,\sigma^2/2).
+\]
+因此 $Z=\sqrt2(Y_1-Y_2)/\sigma\sim N(0,1)$。
+后3个样本的无偏样本方差满足
+$Q=2S^2/\sigma^2\sim\chi^2(2)$，
+且 $S^2$ 与 $Y_2$ 独立、与前6个样本也独立，故与 $Z$ 独立。
+因此
+\[
+ \boxed{\frac{Z}{\sqrt{Q/2}}
+ =\frac{\sqrt2(Y_1-Y_2)}{S}\sim t(2)}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率论/112-统计基础-解答1004至1010.tex
+
+% >>> SOURCE chapters/概率论/113-统计基础-解答1011至1014.tex
+\section{数理统计基本概念：解答1011—1014}
+
+\problem{解答1011}{510}
+从总体 $N(20,4)$ 独立抽取两份容量各为72的样本，均值为
+$\bar X,\bar Y$，无偏方差为 $S_X^2,S_Y^2$。求
+\[
+ R=\frac{72[(\bar X-20)^2+(\bar Y-20)^2]}{S_X^2+S_Y^2}
+\]
+的分布。
+\end{tcolorbox}
+\begin{solution}
+因为总体方差为4且各样本容量72，
+$\bar X,\bar Y$ 独立并均为 $N(20,4/72)=N(20,1/18)$。
+所以
+\[
+ U=18[(\bar X-20)^2+(\bar Y-20)^2]\sim\chi^2(2).
+\]
+两组独立样本的方差分别满足
+$71S_X^2/4\sim\chi^2(71)$、
+$71S_Y^2/4\sim\chi^2(71)$，二者相互独立，故
+\[
+ V=\frac{71(S_X^2+S_Y^2)}4\sim\chi^2(142).
+\]
+正态总体下同一组的均值与方差独立，两组也独立，故 $U,V$ 独立。
+由 $F$ 分布定义
+\[
+ \frac{U/2}{V/142}
+ =\frac{9[(\bar X-20)^2+(\bar Y-20)^2]}
+ {(S_X^2+S_Y^2)/8}
+ =R.
+\]
+所以 $\boxed{R\sim F(2,142)}$。分母自由度是两份样本的
+$71+71=142$，不是144。
+\end{solution}
+
+\problem{解答1012}{510}
+$X_1,\ldots,X_n$（$n>1$）是来自 $N(0,\sigma^2)$ 的简单随机样本。
+求
+$D\!\left[\bar X^2+(1-\frac1n)S^2\right]$，其中 $S^2$ 为无偏样本方差。
+\end{tcolorbox}
+\begin{solution}
+利用平方和恒等式
+$\sum_{i=1}^nX_i^2
+ =\sum_{i=1}^n(X_i-\bar X)^2+n\bar X^2
+ =(n-1)S^2+n\bar X^2$，
+故
+\[
+ H=\bar X^2+\left(1-\frac1n\right)S^2
+ =\frac1n\sum_{i=1}^nX_i^2.
+\]
+正态变量 $X_i/\sigma$ 为标准正态，因此
+$EX_i^2=\sigma^2$、$DX_i^2=2\sigma^4$；
+各样本平方仍相互独立。于是
+\[
+ \boxed{DH=\frac1{n^2}\sum_{i=1}^nD(X_i^2)
+ =\frac{2\sigma^4}{n}}.
+\]
+该证明还避免重复使用样本均值和方差的独立性，且清楚区分 $D(H)$ 与 $E(H)$。
+\end{solution}
+
+\problem{解答1013（I）}{511}
+$X_1,\ldots,X_5$ 为来自 $N(0,\sigma^2)$ 的简单随机样本。
+求常数 $a$，使
+$Z=a(X_1^2+X_2^2)/(X_3^2+X_4^2+X_5^2)$ 服从标准$F$分布，并指出自由度。
+\end{tcolorbox}
+\begin{solution}
+由正态样本的独立平方和，
+\[
+ U=\frac{X_1^2+X_2^2}{\sigma^2}\sim\chi^2(2),\qquad
+ V=\frac{X_3^2+X_4^2+X_5^2}{\sigma^2}\sim\chi^2(3),
+\]
+且 $U,V$ 相互独立。
+按 $F$ 分布定义
+\[
+ \frac{U/2}{V/3}
+ =\frac32\frac{X_1^2+X_2^2}{X_3^2+X_4^2+X_5^2}
+ \sim F(2,3).
+\]
+故 $\boxed{a=\frac32,\quad Z\sim F(2,3)}$。
+\end{solution}
+
+\problem{解答1013（II）}{511}
+沿用上题，求 $b$，使
+\[
+ P\!\left(\frac{X_1^2+X_2^2}{X_1^2+X_2^2+X_3^2+X_4^2+X_5^2}<b\right)=0.05.
+\]
+\end{tcolorbox}
+\begin{solution}
+仍记独立的 $U\sim\chi^2(2)$、$V\sim\chi^2(3)$。对 $0<b<1$，
+\[
+ P\left(\frac U{U+V}<b\right)
+ =P\left(U<\frac{b}{1-b}V\right)
+ =1-E\left[\exp\left(-\frac{bV}{2(1-b)}\right)\right],
+\]
+因为给定 $V=v$，$U$ 的分布函数为 $1-e^{-u/2}$（$u\ge0$）。
+由卡方变量的矩母函数 $E(e^{tV})=(1-2t)^{-3/2}$（$t<1/2$），该期望为 $(1-b)^{3/2}$。故
+\[
+ 1-(1-b)^{3/2}=0.05
+ \quad\Longrightarrow\quad
+ \boxed{b=1-0.95^{2/3}\approx0.033617}.
+\]
+左侧在 $(0,1)$ 上严格递增，故解唯一。书后查表值约为0.034。
+\end{solution}
+
+\problem{解答1014（I）}{511}
+设 $T\sim t(n)$，$F\sim F(n_1,n_2)$，
+上侧临界值定义为
+$P(T>t_\alpha(n))=\alpha$、
+$P(F>F_\alpha(n_1,n_2))=\alpha$。
+证明 $t_{\alpha/2}(n)^2=F_\alpha(1,n)$。
+\end{tcolorbox}
+\begin{solution}
+由学生$t$分布构造，$T=Z/\sqrt{V/n}$，
+其中 $Z\sim N(0,1)$、
+$V\sim\chi^2(n)$ 相互独立。故
+\[
+ T^2=\frac{Z^2/1}{V/n}\sim F(1,n).
+\]
+$t$分布连续并关于零对称，且 $t_{\alpha/2}(n)>0$（$0<\alpha<1$）。于是
+\[
+ P(T^2>t_{\alpha/2}(n)^2)
+ =P(|T|>t_{\alpha/2}(n))
+ =2\cdot\frac\alpha2=\alpha.
+\]
+由连续$F(1,n)$上侧分位点的唯一性，
+$\boxed{t_{\alpha/2}(n)^2=F_\alpha(1,n)}$。
+\end{solution}
+
+\problem{解答1014（II）}{511}
+沿用上题，证明
+$F_{1-\alpha}(n_1,n_2)=1/F_\alpha(n_2,n_1)$。
+\end{tcolorbox}
+\begin{solution}
+若 $W\sim F(n_1,n_2)$，则由独立卡方比的定义
+$W^{-1}\sim F(n_2,n_1)$。令
+$c=F_\alpha(n_2,n_1)>0$，则
+$P(W^{-1}>c)=\alpha$，即（连续分布可忽略等号）
+\[
+ P(W<1/c)=\alpha,\qquad P(W>1/c)=1-\alpha.
+\]
+右边是 $W$ 的上侧概率 $1-\alpha$，由分位数唯一性
+\[
+ \boxed{F_{1-\alpha}(n_1,n_2)=\frac1{F_\alpha(n_2,n_1)}}.
+\]
+自由度在取倒数时必须交换次序。
+\end{solution}
+
+\problem{解答1014（III）}{511}
+已知 $t_{0.05}(6)=1.943$，求 $F_{0.90}(6,1)$。
+\end{tcolorbox}
+\begin{solution}
+由(I)，$F_{0.10}(1,6)=t_{0.05}(6)^2=(1.943)^2$；再由(II)，
+\[
+ \boxed{F_{0.90}(6,1)
+ =\frac1{F_{0.10}(1,6)}
+ =\frac1{(1.943)^2}\approx0.2649}.
+\]
+该数值由已给$t$临界值三位小数得到，只能报相应精度的近似值。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/113-统计基础-解答1011至1014.tex

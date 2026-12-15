@@ -1,0 +1,2579 @@
+% 题目按原书顺序，原题与独立解析相邻。
+
+\section{线性代数·第3章　向量与线性方程组}
+
+\subsection{选择题}
+
+\problem{选择811}{376}
+设 $A=(\alpha_1,\alpha_2,\ldots,\alpha_n)$，
+$B=(\alpha_1,\alpha_2,\ldots,\alpha_{n-1})$，
+则 $r(A)=r(B)$ 是 $\alpha_n$ 能用 $B$ 的列向量线性表示的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 充分但非必要条件
+\item 必要但非充分条件
+\item 充分必要条件
+\item 既非充分也非必要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+向量组 \(A=(\alpha_1,\ldots,\alpha_{n-1},\alpha_n)\) 比
+\(B=(\alpha_1,\ldots,\alpha_{n-1})\) 多一列，因此
+\(\operatorname{span}(B)\subseteq\operatorname{span}(A)\)。
+由有限维子空间的包含关系，\(\operatorname{rank}A=\operatorname{rank}B\)
+当且仅当两个列空间相同，即
+\[
+\alpha_n\in\operatorname{span}\{\alpha_1,\ldots,\alpha_{n-1}\}.
+\]
+故是充分必要条件，\(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择812}{376}
+已知 $n$ 维向量组（I）$\alpha_1,\alpha_2,\ldots,\alpha_s$；
+（II）$\beta_1,\beta_2,\ldots,\beta_s$ 的秩均为 $r$，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r(\alpha_1+\beta_1,\alpha_2+\beta_2,\ldots,\alpha_s+\beta_s)\ge r$
+\item 若 $r(\alpha_1+\beta_1,\ldots,\alpha_s+\beta_s)=r$，则（I）与（II）等价
+\item 若 $r(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s)=r$，则（I）与（II）等价
+\item 若 $r(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s)=r+1$，则（I）中仅有一个向量不能由（II）线性表示
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(U=\operatorname{span}(\alpha_1,\ldots,\alpha_s)\)、
+\(V=\operatorname{span}(\beta_1,\ldots,\beta_s)\)，
+其维数均为 \(r\)。
+若合并向量组的秩也为 \(r\)，则
+\(\dim(U+V)=r=\dim U=\dim V\)，
+从而 \(U=V\)，两向量组等价，故 \(\boxed{\mathrm C}\)。
+(A) 对 \(r>0\) 可取 \(\beta_i=-\alpha_i\)，
+原两组秩均为 \(r\)，而和向量组秩为零。
+(B)取 \(s=r=1\)、\(\alpha_1=e_1\)、\(\beta_1=e_2\)，
+和向量组秩为1，两组张成的直线不同。
+(D) 取 \((\alpha_1,\alpha_2)=(e_1,2e_1)\)、
+\((\beta_1,\beta_2)=(e_2,2e_2)\)，此时 \(r=1\)，
+合并组秩为2，两个 \(\alpha_i\) 都不能由 \(\beta\) 组表示。
+\end{solution}
+
+\problem{选择813}{376}
+向量组（I）$\alpha_1,\ldots,\alpha_s$，其秩为 $r_1$；
+向量组（II）$\beta_1,\ldots,\beta_s$，其秩为 $r_2$，
+且 $\beta_i$（$i=1,\ldots,s$）均可由向量组（I）线性表示出，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\alpha_1+\beta_1,\ldots,\alpha_s+\beta_s$ 的秩为 $r_1+r_2$
+\item $\alpha_1-\beta_1,\ldots,\alpha_s-\beta_s$ 的秩为 $r_1-r_2$
+\item $\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s$ 的秩为 $r_1+r_2$
+\item $\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s$ 的秩为 $r_1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+所有 \(\beta_i\) 均可由 \(\alpha_i\) 所在向量组表示，
+所以加上全部 \(\beta_i\) 不改变原向量组的张成空间：
+\[
+\operatorname{span}(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s)
+=\operatorname{span}(\alpha_1,\ldots,\alpha_s).
+\]
+故合并组秩是 \(r_1\)，\(\boxed{\mathrm D}\)。
+例如 \(s=1\)、\(\alpha_1=e_1\)、\(\beta_1=2e_1\) 时，
+\(r_1=r_2=1\)，和向量与差向量各自的秩都是 \(1\)，
+合并后的秩也为 \(1\)，所以 (A)、(B)、(C) 均不普遍成立。
+\end{solution}
+
+\problem{选择814}{377}
+若向量组 $\alpha,\beta,\gamma$ 线性无关；
+$\alpha,\beta,\delta$ 线性相关，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\alpha$ 必可由 $\beta,\gamma,\delta$ 线性表示
+\item $\beta$ 必可由 $\alpha,\gamma,\delta$ 线性表示
+\item $\gamma$ 必可由 $\alpha,\beta,\delta$ 线性表示
+\item $\delta$ 必可由 $\alpha,\beta,\gamma$ 线性表示
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 \(\alpha,\beta,\gamma\) 线性无关，
+可知 \(\alpha,\beta\) 两向量也线性无关。
+又 \(\alpha,\beta,\delta\) 线性相关，
+故在依次加入 \(\delta\) 时秩并未上升，得到
+\(\delta=u\alpha+v\beta\)。
+所以 \(\delta\) 必能由 \(\alpha,\beta,\gamma\) 表示，
+故 \(\boxed{\mathrm D}\)。
+\(\operatorname{span}\{\alpha,\beta,\delta\}=\operatorname{span}\{\alpha,\beta\}\)，
+而 \(\gamma\) 必在该平面之外，排除 (C)。
+取 \((\alpha,\beta,\gamma)=(e_1,e_2,e_3)\) 及 \(\delta=0\)，
+可同时排除 (A)、(B)。
+\end{solution}
+
+\problem{选择815}{377}
+设 $xOy$ 平面上 $n$ 个不同的点
+$M_i(x_i,y_i)$，$i=1,2,\ldots,n$（$n\ge3$），记
+\[
+A=\begin{pmatrix}
+x_1&y_1&1\\x_2&y_2&1\\
+\vdots&\vdots&\vdots\\x_n&y_n&1
+\end{pmatrix}.
+\]
+则 $M_1,M_2,\ldots,M_n$ 共线的充要条件是 $r(A)=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $1$\item $2$\item $3$\item $4$\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若所有点共线，存在不同时为零的 \(a,b\)，
+及常数 \(c\)，使 \(ax_i+by_i+c=0\) 对全部 \(i\) 成立。
+于是 \(A(a,b,c)^\mathsf T=0\) 有非零解，故 \(\operatorname{rank}A\le2\)。
+由于最后一列均为 \(1\)，两个不同点对应的两行不可能成比例，
+故 \(\operatorname{rank}A\ge2\)，得到 \(\operatorname{rank}A=2\)。
+
+反过来，若 \(\operatorname{rank}A=2\)，则存在非零向量 \((a,b,c)^\mathsf T\)
+使 \(A(a,b,c)^\mathsf T=0\)。若 \(a=b=0\)，
+最后一列全为 \(1\) 将推出 \(c=0\)，矛盾。
+故 \(ax+by+c=0\) 确实是一条包含所有 \(M_i\) 的直线。
+所以选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择816}{377}
+设点 $P_i(x_i,y_i,z_i)$（$i=1,2,\ldots,s$，$s\ge4$），矩阵
+\[
+A=\begin{pmatrix}
+x_1&y_1&z_1&1\\
+x_2&y_2&z_2&1\\
+\vdots&\vdots&\vdots&\vdots\\
+x_s&y_s&z_s&1
+\end{pmatrix}.
+\]
+则 $s$ 点共面的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r(A)=1$\item $r(A)=2$\item $r(A)=3$\item $1\le r(A)\le3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在三维空间中共面意味着存在非零向量
+\((a,b,c)\) 和 \(d\)，使全部点满足
+\(ax_i+by_i+cz_i+d=0\)。
+这等价于 \(s\times4\) 增广坐标矩阵 \(A\) 列相关，
+即 \(\operatorname{rank}A\le3\)。
+其最后一列全为1，故 \(\operatorname{rank}A\ge1\)。
+反向若秩不超过3，则存在非零四元组给出某线性关系；
+若前三个系数皆为零，则 \(d=0\)，矛盾，
+故确实是某个平面方程。
+因此充要条件为
+\[
+\boxed{1\le\operatorname{rank}A\le3},\qquad \boxed{\mathrm D}.
+\]
+题目并未规定这些点互不相同；全部重合时秩可以为1。
+\end{solution}
+
+\problem{选择817}{378}
+设 $\alpha_1=(a_1,a_2,a_3)^{\mathrm T}$、
+$\alpha_2=(b_1,b_2,b_3)^{\mathrm T}$、
+$\alpha_3=(c_1,c_2,c_3)^{\mathrm T}$、
+$\alpha_4=(d_1,d_2,d_3)^{\mathrm T}$。
+则三个平面
+\[
+\begin{cases}
+a_1x+b_1y+c_1z=d_1,\\
+a_2x+b_2y+c_2z=d_2,\\
+a_3x+b_3y+c_3z=d_3
+\end{cases}
+\]
+相交成一条直线的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r(\alpha_1,\alpha_2,\alpha_3)=1$，$r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=2$
+\item $r(\alpha_1,\alpha_2,\alpha_3)=r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=2$
+\item $r(\alpha_1,\alpha_2,\alpha_3)=2$，$r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=3$
+\item $r(\alpha_1,\alpha_2,\alpha_3)=r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+把三个平面方程写成 \(Cx=\alpha_4\)，
+其中 \(C=(\alpha_1,\alpha_2,\alpha_3)\)。
+解集是一条仿射直线当且仅当方程组相容且
+自由变量数为1，即
+\[
+\operatorname{rank}C
+=\operatorname{rank}(C,\alpha_4)=3-1=2.
+\]
+所以 \(\boxed{\mathrm B}\)。
+若增广矩阵的秩严格大于 \(\operatorname{rank}C\)，则无公共点；
+若两者的秩均为 \(3\)，则交于唯一点。
+\end{solution}
+
+\problem{选择818}{378}
+已知向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 线性无关，
+则下列向量组中线性无关的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4+\alpha_1$
+\item $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$
+\item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4-\alpha_1$
+\item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+以 \(\alpha_1,\ldots,\alpha_4\) 为独立基，
+检验每项所给四个新向量在这组基下的系数矩阵。
+选项(C)系数矩阵（按列排列）可取
+\[
+T_C=\begin{pmatrix}
+1&0&0&-1\\
+1&1&0&0\\
+0&1&1&0\\
+0&0&1&1
+\end{pmatrix},
+\qquad \det T_C=2\ne0.
+\]
+因原向量组线性无关，系数映射在其张成空间内单射，
+所以(C)的新向量组线性无关。
+故选 \(\boxed{\mathrm C}\)。
+对其余各项，将四个新向量依次记为 \(v_1,\ldots,v_4\)。
+A 有 \(v_1-v_2+v_3-v_4=0\)，B 有 \(v_1+v_2+v_3+v_4=0\)，
+D 有 \(v_1-v_2+v_3+v_4=0\)，三者都线性相关。
+\end{solution}
+
+\problem{选择819}{379}
+已知向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 线性无关，
+则向量组
+\[
+2\alpha_1+\alpha_2+\alpha_4,\quad
+\alpha_2-\alpha_4,\quad
+\alpha_3+\alpha_4,\quad
+\alpha_2+\alpha_3,\quad
+2\alpha_1+\alpha_2+\alpha_3
+\]
+的秩是（\quad）。
+\begin{enumerate}[label=(\Alph*)]\item $1$\item $2$\item $3$\item $4$\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+以已知的四个线性无关向量为基，
+题中五向量的坐标列组成
+\[
+T=\begin{pmatrix}
+2&0&0&0&2\\
+1&1&0&1&1\\
+0&0&1&1&1\\
+1&-1&1&0&0
+\end{pmatrix}.
+\]
+取第1、2、3、5列，得到一个四阶子式，
+其行列式为 \(-4\ne0\)。
+故 \(\operatorname{rank}T\ge4\)。
+又 \(T\) 仅有4行，故秩恰为4，
+原向量组的秩亦为4，\(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{选择820}{379}
+向量组
+\[
+\begin{aligned}
+\alpha_1&=(1,-1,2,4)^{\mathrm T},&
+\alpha_2&=(0,3,1,2)^{\mathrm T},\\
+\alpha_3&=(3,0,7,14)^{\mathrm T},&
+\alpha_4&=(1,-2,2,0)^{\mathrm T},\\
+\alpha_5&=(2,1,5,10)^{\mathrm T}
+\end{aligned}
+\]
+的极大无关组是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\alpha_1,\alpha_2,\alpha_3$
+\item $\alpha_1,\alpha_2,\alpha_4$
+\item $\alpha_1,\alpha_2,\alpha_5$
+\item $\alpha_1,\alpha_2,\alpha_4,\alpha_5$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由题给五个向量直接验证
+\[
+\alpha_3=3\alpha_1+\alpha_2,\qquad
+\alpha_5=2\alpha_1+\alpha_2.
+\]
+而 \(\alpha_1,\alpha_2,\alpha_4\) 的前三个分量组成
+\[
+\begin{pmatrix}1&0&1\\-1&3&-2\\2&1&2\end{pmatrix},
+\]
+行列式为1，因而三向量线性无关。
+由于全部五个向量均可由这三向量表示，
+它们是极大无关组，故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择821}{379}
+设 $A$ 为 $m\times n$ 矩阵，齐次线性方程组 $Ax=0$
+仅有零解的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 的列向量组线性无关
+\item $A$ 的列向量组线性相关
+\item $A$ 的行向量组线性无关
+\item $A$ 的行向量组线性相关
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+方程 \(Ax=0\) 仅有零解当且仅当
+\(\ker A=\{0\}\)。
+由线性映射的零空间判别，
+这等价于 \(A\) 的 \(n\) 个列向量线性无关，
+即 \(\operatorname{rank}A=n\)。
+故 \(\boxed{\mathrm A}\)；不必要求行向量组独立。
+\end{solution}
+
+\problem{选择822}{380}
+设 $A$ 是 $m\times n$ 矩阵，则 $m<n$ 是齐次线性方程组
+$A^{\mathrm T}Ax=0$ 有非零解的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 充分非必要条件
+\item 必要非充分条件
+\item 充分必要条件
+\item 既非充分也非必要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在实数域，\(x^\mathsf TA^\mathsf TAx=\|Ax\|^2\)。
+故 \(\ker(A^\mathsf TA)=\ker A\)，
+从而 \(A^\mathsf TAx=0\) 有非零解当且仅当
+\(\operatorname{rank}A<n\)。
+如果 \(m<n\)，则 \(\operatorname{rank}A\le m<n\)，
+必有非零解，所以是充分条件。
+例如 \(A=\operatorname{diag}(1,0)\) 时 \(m=n=2\)，
+而 \(A^\mathsf TA(0,1)^\mathsf T=0\)，仍有非零解。
+故该条件并非必要，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{选择823}{380}
+设 $A$ 是 $m\times s$ 矩阵，$B$ 是 $s\times n$ 矩阵，
+则方程组 $Bx=0$ 和 $ABx=0$ 是同解方程组的一个充分条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r(A)=m$
+\item $r(A)=s$
+\item $r(B)=s$
+\item $r(B)=n$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若 \(r(A)=s\)，则 \(A\) 的 \(s\) 个列向量线性无关，
+即 \(\ker A=\{0\}\)。
+于是对于任意向量 \(x\)，
+\[
+ABx=0\iff Bx\in\ker A\iff Bx=0.
+\]
+因此两齐次方程组有完全相同的解集，选择
+\(\boxed{\mathrm B}\)。
+仅 \(r(A)=m\) 不保证单射；
+\(r(B)=n\) 也不能保证 \(AB\) 不存在新的零空间。
+更一般地，两个齐次系统同解当且仅当
+\(\operatorname{im}B\cap\ker A=\{0\}\)。
+若交空间含非零向量 \(v=Bx\)，则 \(ABx=0\) 而 \(Bx\ne0\)；
+反之交空间为零时，\(ABx=0\) 必推出 \(Bx=0\)。
+例如取 \(A=(1,0),\ B=I_2\)，则 A、C、D 的秩条件均满足，
+但 \(ABx=0\) 允许 \(x=(0,1)^\mathsf T\)，故三项都不足以保证同解。
+\end{solution}
+
+\problem{选择824}{380}
+线性方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\vdots\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n
+\end{cases}
+\]
+则有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若方程组无解，则必有系数行列式 $|A|=0$
+\item 若方程组无解，则必有系数行列式 $|A|\ne0$
+\item 系数行列式 $|A|=0$，则方程组必无解
+\item 系数行列式 $|A|\ne0$ 是方程组有解的充要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+如果 \(n\) 元方程组 \(Ax=b\) 无解，
+则 \(A\) 不可能可逆；否则必有唯一解
+\(x=A^{-1}b\)。
+因此无解必推出 \(\det A=0\)，选择
+\(\boxed{\mathrm A}\)。
+\(\det A=0\) 并不推出必无解：
+例如 \(A=0,b=0\) 时有无穷多解。
+\end{solution}
+
+\problem{选择825}{381}
+设 $A$ 是 $m\times n$ 矩阵，则方程组 $Ax=b$
+有唯一解的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $m=n$，且 $|A|\ne0$
+\item $Ax=0$ 只有唯一零解
+\item $A$ 的列向量组 $\alpha_1,\ldots,\alpha_n$ 和
+$\alpha_1,\ldots,\alpha_n,b$ 是等价向量组
+\item $r(A)=n$，且 $b$ 可由 $A$ 的列向量组线性表示出
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(Ax=b\) 有唯一解当且仅当两个条件同时成立：
+\(b\in\operatorname{im}A\)（存在解），
+以及 \(\ker A=\{0\}\)（解唯一）。
+后一条件等价于 \(r(A)=n\)。
+故其充要条件为 \(r(A)=n\)
+且 \(b\) 可由 \(A\) 的列向量表示，\(\boxed{\mathrm D}\)。
+取 \(A=(1,0)^\mathsf T,\ b=(1,0)^\mathsf T\) 时，
+原方程组只有 \(x=1\) 一个解，却有 \(m\ne n\)，故 (A) 并非必要。
+将该例的 \(b\) 改为 \((0,1)^\mathsf T\)，则齐次组只有零解，
+但 \(Ax=b\) 无解，故 (B) 并非充分。取 \(A=(1,0),\ b=0\)，
+两列组等价却有无穷多解，故 (C) 并非充分。
+\end{solution}
+
+\problem{选择826}{381}
+要使 $\xi_1=(1,0,2)^{\mathrm T}$、
+$\xi_2=(0,1,-1)^{\mathrm T}$ 都是线性方程组
+$Ax=0$ 的解，只要该方程组的系数矩阵 $A$ 为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{pmatrix}-2&1&1\end{pmatrix}$
+\item $\begin{pmatrix}2&0&-1\\0&1&1\end{pmatrix}$
+\item $\begin{pmatrix}-1&0&2\\0&1&-1\end{pmatrix}$
+\item $\begin{pmatrix}0&1&-1\\4&-2&-2\\0&1&1\end{pmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+解向量 \(\xi_1=(1,0,2)^\mathsf T\)、
+\(\xi_2=(0,1,-1)^\mathsf T\) 都属于 \(\ker A\)，
+则 \(A\) 的每一行须与这两向量正交。
+记任一行为 \(r=(u,v,w)\)，有 \(u+2w=0,\ v-w=0\)，
+所以该行必须是 \(r=w(-2,1,1)\)，这一条件也充分。
+(A) 唯一一行符合条件。
+(B)、(C)、(D) 的第一行分别在第一个内积或第二个内积上失败：
+(B) 的第一行与 \(\xi_2\) 的内积为 \(1\)，
+(C) 的第一行与 \(\xi_1\) 的内积为 \(3\)，
+(D) 的第一行与 \(\xi_1\) 的内积为 \(-2\)。
+故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{选择827}{381}
+设 $\xi_1,\xi_2,\xi_3$ 是 $Ax=0$ 的基础解系，
+则该方程的基础解系还可以表示成（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\xi_1,\xi_2,\xi_3$ 的一个等价向量组
+\item $\xi_1,\xi_2,\xi_3$ 的一个等秩向量组
+\item $\xi_1+\xi_2,\ \xi_2+\xi_3,\ \xi_3+\xi_1$
+\item $\xi_1-\xi_2,\ \xi_2-\xi_3,\ \xi_3-\xi_1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+基础解系 \(\xi_1,\xi_2,\xi_3\)
+是齐次方程解空间的一组基。
+(C)所列新向量的坐标矩阵为
+\[
+T=\begin{pmatrix}
+1&0&1\\1&1&0\\0&1&1
+\end{pmatrix},
+\qquad \det T=2\ne0.
+\]
+因此三个新向量仍是一组基，选
+\(\boxed{\mathrm C}\)。
+(A)中等价向量组可能含有冗余向量，例如在原基础解系中添入零向量。
+(B)等秩只保证维数相同，例如 \((e_1,e_2,e_4)\) 与 \((e_1,e_2,e_3)\)
+均为秩3的向量组，但它们张成的空间不同。
+(D)三差向量之和为零，必线性相关。
+如果额外规定 A 中的等价向量组也恰有三个向量，
+其秩为 \(3\)，所以也构成基础解系。原选项没有这个数量限制。
+\end{solution}
+
+\problem{选择828}{381}
+若
+\[
+\alpha_1=(1,-1,a,4)^{\mathrm T},\quad
+\alpha_2=(-2,1,5,a-7)^{\mathrm T},\quad
+\alpha_3=(a,2,-10,-2)^{\mathrm T}
+\]
+是齐次方程组 $Ax=0$ 的基础解系，则 $a$ 的取值范围是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a\ne0$
+\item $a\ne1$
+\item $a\ne1$ 且 $a\ne-9$
+\item $a\ne-9$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+把三个给定四维列向量作为矩阵的三列。
+其中取第1、2、3行的三阶子式为
+\(-a(a+9)\)，取第1、2、4行的三阶子式为
+\(-a(a-1)\)。
+当 \(a\ne0\) 时，这两个子式不可能同时为0
+（因 \(a=-9\) 与 \(a=1\) 不可同时满足），
+故三个向量线性无关。
+当 \(a=0\) 时，\(\alpha_3=-4\alpha_1-2\alpha_2\)，
+而前两列的前两行构成的二阶子式为 \(-1\)，故秩为2。
+所以构成基础解系所需的线性无关条件为
+\[
+\boxed{a\ne0},\qquad\boxed{\mathrm A}.
+\]
+由于题设已假设它们是某齐次方程的基础解系，
+这里检验的是所列向量是否可能充当一组独立的基。
+对任意 \(a\ne0\)，将这三个独立向量张成的空间记为 \(S\)。
+取非零行向量 \(w^\mathsf T\) 使它在 \(S\) 上恒为零，
+则 \(wx=0\) 的解空间正是 \(S\)（维数均为 \(3\)）。
+因此每个 \(a\ne0\) 都存在以这三个向量为基础解系的齐次组。
+\end{solution}
+
+\problem{选择829}{382}
+已知 $\beta_1,\beta_2$ 是 $Ax=b$ 的两个不同的解，
+$\alpha_1,\alpha_2$ 是相应的齐次方程组 $Ax=0$ 的基础解系，
+$k_1,k_2$ 是任意常数，则 $Ax=b$ 的通解是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $k_1\alpha_1+k_2(\alpha_1+\alpha_2)+\frac12(\beta_1-\beta_2)$
+\item $k_1\alpha_1+k_2(\alpha_1-\alpha_2)+\frac12(\beta_1+\beta_2)$
+\item $k_1\alpha_1+k_2(\beta_1-\beta_2)+\frac12(\beta_1-\beta_2)$
+\item $k_1\alpha_1+k_2(\beta_1-\beta_2)+\frac12(\beta_1+\beta_2)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(\alpha_1,\alpha_2\) 为对应齐次组的一组基，
+故其任意可逆线性组合仍是基础解系。
+同时因 \(A\beta_1=A\beta_2=b\)，
+\[
+A\left(\frac{\beta_1+\beta_2}{2}\right)=b.
+\]
+(B)的齐次部分
+\(k_1\alpha_1+k_2(\alpha_1-\alpha_2)\)
+确由两个线性无关的齐次向量张成，
+加上上述特解得到全部非齐次解，故
+\(\boxed{\mathrm B}\)。
+(A)、(C)以 \((\beta_1-\beta_2)/2\) 作特解，
+该向量属于齐次解空间，当 \(b\ne0\) 时无法作特解。
+(D)中允许取 \(\beta_2=\beta_1+\alpha_1\)，
+此时 \(\beta_1-\beta_2=-\alpha_1\)，其齐次部分只能张成一维子空间。
+若 \(b=0\)，(A)也能给出通解；在原题所给条件下，只有(B)普遍成立。
+\end{solution}
+
+\problem{选择830}{382}
+$n$ 元线性方程组 $Ax=b$ 有无穷多解的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 增广矩阵的秩 $r(\overline A)<n$
+\item 导出组 $Ax=0$ 有非零解
+\item $A$ 的列向量组线性相关
+\item 方程组有两个不同的解
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若 \(Ax=b\) 有两个不同解 \(x_1\ne x_2\)，
+则 \(h=x_1-x_2\ne0\) 且 \(Ah=0\)。
+于是 \(x_1+th\) 对任意实数 \(t\) 均为解，
+所以有无穷多解。
+反之若有无穷多解，自然至少有两个不同解。
+故充要条件是(D)，\(\boxed{\mathrm D}\)。
+完整的秩判据是
+\(r(A)=r(A\mid b)<n\)。例如 \(A=0_{2\times2}\)、\(b=(1,0)^\mathsf T\) 时，
+增广矩阵的秩为 \(1<2\)，齐次组有非零解，\(A\) 的列向量也相关，
+但原方程组不相容。这个例子同时排除 (A)、(B)、(C)。
+\end{solution}
+
+\problem{选择831}{382}
+设 $A$ 是 $n$ 阶矩阵，$\alpha$ 是 $n$ 维列向量，
+若
+\[
+r\!\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}=r(A),
+\]
+则线性方程组（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $Ax=\alpha$ 必有无穷多解
+\item $Ax=\alpha$ 必有唯一解
+\item $\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}=0$ 仅有零解
+\item $\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}=0$ 必有非零解
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设增广分块方阵
+\[
+M=\begin{pmatrix}A&\alpha\\
+\alpha^\mathsf T&0\end{pmatrix}.
+\]
+其阶数为 \(n+1\)，题设
+\(r(M)=r(A)\le n<n+1\)。
+因此 \(M\) 不满秩，
+齐次方程 \(M(x^\mathsf T,y)^\mathsf T=0\)
+必有非零解，选择 \(\boxed{\mathrm D}\)。
+另有 \(r(A)\le r(A\mid\alpha)\le r(M)=r(A)\)，所以
+\(Ax=\alpha\) 相容。取 \(\alpha=0\)，
+\(A=I_n\) 时只有零解，\(A=0\) 时有无穷多解。
+\end{solution}
+
+\problem{选择832}{382}
+以下说法中正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若矩阵 $A,B$ 等价，则它们的列向量组等价
+\item 若两个向量组等价，则它们对应的矩阵等价
+\item $\alpha_1,\alpha_2,\ldots,\alpha_s$ 线性相关，则
+$\alpha_s$ 一定可由 $\alpha_1,\ldots,\alpha_{s-1}$ 线性表示
+\item 设 $\alpha_1,\ldots,\alpha_s$ 线性无关，则
+$\alpha_1,\ldots,\alpha_{s-1}$ 也线性无关
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若向量组 \(\alpha_1,\ldots,\alpha_s\) 线性无关，
+则它的每个子组仍线性无关：
+否则子组的非平凡线性关系补零系数后
+会给出原组的非平凡线性关系，矛盾。
+因此选 \(\boxed{\mathrm D}\)。
+(A) 可取两个 \(2\times1\) 矩阵 \(A=e_1,B=e_2\)。
+两者同型同秩，因而等价，但列空间不同。
+(B) 可取向量组 \((e_1)\) 与 \((e_1,e_1)\)。
+它们张成同一直线，而对应矩阵列数不同，不能矩阵等价；
+(C)取 \(\alpha_1=e_1\)、\(\alpha_2=2e_1\)、\(\alpha_3=e_2\)，
+三向量相关，但 \(\alpha_3\notin\operatorname{span}(\alpha_1,\alpha_2)\)。
+书后答案标题将 D 误印为 C，该页对 C 的反例与对 D 的证明支持 D。
+\end{solution}
+
+\problem{选择833}{383}
+设方程组 $Ax=b$，且 $r(A)=r(A,b)=r$，
+则与之同解的方程组为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A^{\mathrm T}x=b$
+\item $QAx=b$（$Q$ 为初等矩阵）
+\item $PAx=Pb$（$P$ 为可逆矩阵）
+\item $Ax=b$ 的前 $r$ 个方程
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若 \(P\) 是可逆矩阵，
+\[
+Ax=b\iff PAx=Pb
+\]
+（正向左乘 \(P\)，反向左乘 \(P^{-1}\)）。
+故变换不会改变解集，选择
+\(\boxed{\mathrm C}\)。
+(B)只把方程左端乘 \(Q\)，
+不把右端 \(b\) 同时乘 \(Q\)；
+(D)原方程中前 \(r\) 个方程未必是全部独立方程。
+A、B 可取 \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\)、
+\(b=(1,0)^\mathsf T\)。原解为 \((1,0)^\mathsf T\)，
+但既不满足 \(A^\mathsf T x=b\)，也不满足 \(QAx=b\)，
+其中 \(Q\) 交换两行。D 可取
+\(A=\operatorname{diag}(0,1),\ b=0\)，此时 \(r=1\)，
+只取首行会遗漏 \(x_2=0\) 这一约束。
+\end{solution}
+
+\subsection{填空题}
+
+\problem{填空834}{383}
+若向量组
+\[
+\alpha_1=(1,-1,-1)^{\mathrm T},\qquad
+\alpha_2=(-2,t+1,2t)^{\mathrm T},\qquad
+\alpha_3=(3,2,7)^{\mathrm T}
+\]
+线性相关，则 $t$ 的取值范围为 $\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+\begin{solution}
+把题给三个三维列向量组成矩阵
+\[
+M=\begin{pmatrix}
+1&-2&3\\
+-1&t+1&2\\
+-1&2t&7
+\end{pmatrix}.
+\]
+对任意实数 \(t\)，直接展开得
+\[
+\det M=(7t+7-4t)+2(-7+2)+3(-2t+t+1)=0.
+\]
+更直接地，对任意 \(t\) 都有
+\[
+\alpha_2=-\frac{3t+7}{5}\alpha_1+
+\frac{t-1}{5}\alpha_3,
+\]
+三向量因此必线性相关。
+故题目所求取值范围为
+\[
+\boxed{t\in\mathbb R}.
+\]
+\end{solution}
+
+\problem{填空835}{383}
+已知 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，
+若 $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ 
+\alpha_3+k\alpha_1$ 线性相关，则
+$k=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由于 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，
+新向量组是否相关等价于其系数矩阵是否奇异。
+以原三个向量为基，得到
+\[
+T=\begin{pmatrix}
+1&0&k\\1&1&0\\0&1&1
+\end{pmatrix}.
+\]
+计算 \(\det T=1+k\)，故
+\[
+\boxed{k=-1}.
+\]
+\end{solution}
+
+\problem{填空836}{384}
+设
+\[
+\alpha_1=(1,0,-1,2)^{\mathrm T},\quad
+\alpha_2=(2,-1,-2,6)^{\mathrm T},\quad
+\alpha_3=(3,1,t,4)^{\mathrm T},\quad
+\beta=(4,-1,-5,10)^{\mathrm T}.
+\]
+已知 $\beta$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，则
+$t=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+\begin{solution}
+记 \(e_3=(0,0,1,0)^\mathsf T\)。将题给列向量逐项相加可得
+\[
+\alpha_3=5\alpha_1-\alpha_2+(t+3)e_3,\qquad
+\beta=2\alpha_1+\alpha_2-e_3 .
+\]
+若 \(t\ne-3\)，第一式给出 \(e_3\) 是前三个向量的线性组合，
+第二式随即给出 \(\beta\) 的表示。
+若 \(t=-3\)，前三向量张成的空间就是
+\(\operatorname{span}\{\alpha_1,\alpha_2\}\)。
+其每个向量的第 1、3 坐标之和均为零，但 \(\beta\) 的坐标和
+为 \(4-5=-1\)。因此无法表示的参数恰为 \(\boxed{t=-3}\)。
+\end{solution}
+
+\problem{填空837}{384}
+已知向量组
+\[
+\begin{aligned}
+\alpha_1&=(1,2,3,4)^{\mathrm T},&
+\alpha_2&=(2,3,4,5)^{\mathrm T},\\
+\alpha_3&=(3,4,5,6)^{\mathrm T},&
+\alpha_4&=(4,5,\lambda,7)^{\mathrm T}.
+\end{aligned}
+\]
+且向量组 $\alpha_1,\alpha_2,\alpha_3$ 与
+$\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 等价，则
+$\lambda=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原向量满足 \(\alpha_3=2\alpha_2-\alpha_1\)，
+且 \(\alpha_1,\alpha_2\) 线性无关，
+故前三向量秩为2。
+题设两向量组等价当且仅当
+\(\alpha_4\in\operatorname{span}\{\alpha_1,\alpha_2\}\)。
+其坐标 \(\alpha_4=(4,5,\lambda,7)^\mathsf T\)；
+从第1、2坐标建立方程组，
+\[
+c_1+2c_2=4,\qquad 2c_1+3c_2=5
+\]
+得到 \(c_1=-2,c_2=3\)。
+于是第三坐标
+\(-2\cdot3+3\cdot4=6\)，第四坐标
+\(-2\cdot4+3\cdot5=7\) 也成立，
+所以
+\[
+\boxed{\lambda=6}.
+\]
+\end{solution}
+
+\problem{填空838}{384}
+设矩阵 $A_{4\times3}$ 的秩为 $2$，
+\[
+B=\begin{pmatrix}1&0&2\\0&2&0\\-1&0&3\end{pmatrix},
+\]
+则 $AB$ 的秩 $r(AB)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题给三阶矩阵
+\(B=\begin{pmatrix}1&0&2\\0&2&0\\-1&0&3\end{pmatrix}\)
+的行列式为 \(2(3+2)=10\ne0\)，
+故 \(B\) 可逆。
+右乘可逆矩阵不改变矩阵秩：
+\[
+\operatorname{rank}(AB)=\operatorname{rank}A=2.
+\]
+因此
+\[
+\boxed{2}.
+\]
+\end{solution}
+
+\problem{填空839}{385}
+设 $n$（$n\ge3$）阶矩阵
+\[
+A=\begin{pmatrix}
+1&a&a&\cdots&a\\
+a&1&a&\cdots&a\\
+a&a&1&\cdots&a\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+a&a&a&\cdots&1
+\end{pmatrix}
+\]
+的秩为 $n-1$，则 $a$ 必为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题给 \(n\ge3\) 阶矩阵可写成
+\(A=(1-a)I_n+aJ_n\)，其中 \(J_n\) 为全1矩阵。
+在全1向量方向，特征值为 \(1+(n-1)a\)；
+在各分量和为零的 \(n-1\) 维子空间，
+特征值为 \(1-a\)。
+上述一维空间与 \(n-1\) 维子空间构成全空间的直和。
+当 \(a=1\) 时，前者的特征值为 \(n\)，后者的特征值为零，
+故秩为 \(1<n-1\)。
+当 \(a\ne1\) 时，后者恰贡献 \(n-1\) 维像空间，
+要使秩等于 \(n-1\)，前者的特征值必须且只需等于零。
+即 \(1+(n-1)a=0\)，且所得 \(a\) 自动满足 \(a\ne1\)。
+故
+\[
+\boxed{a=-\frac1{n-1}}.
+\]
+\end{solution}
+
+\problem{填空840}{385}
+已知
+$r(\alpha_1,\alpha_2,\ldots,\alpha_s)=r$，则
+\[
+r(\alpha_1,\alpha_1+\alpha_2,\ldots,
+\alpha_1+\alpha_2+\cdots+\alpha_s)
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+新向量组依次由旧向量组作可逆的累加型列变换：
+\[
+(\alpha_1,\alpha_1+\alpha_2,\ldots,\alpha_1+\cdots+\alpha_s)
+=(\alpha_1,\ldots,\alpha_s)T,
+\]
+其中 \(T\) 为上三角矩阵且对角元全为1，
+故 \(\det T=1\ne0\)。
+右乘可逆矩阵保持秩，得到
+\[
+\boxed{r}.
+\]
+\end{solution}
+
+\problem{填空841}{385}
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times m$ 矩阵，
+$E$ 是 $n$ 阶单位矩阵（$m>n$），已知 $BA=E$，则 $A$
+的列向量组 $\underline{\hspace{3cm}}$。
+（填线性相关、线性无关）
+\end{tcolorbox}
+\begin{solution}
+假设 \(A=(\alpha_1,\ldots,\alpha_n)\)；
+已知 \(BA=I_n\)。
+若有 \(Ax=0\)，左乘 \(B\) 得
+\(x=BAx=0\)，所以 \(A\) 的列向量线性无关。
+故应填写
+\[
+\boxed{\text{线性无关}}.
+\]
+注意 \(m>n\) 表示它是高矩阵，仍可列满秩。
+\end{solution}
+
+\problem{填空842}{385}
+设
+\[
+A=\begin{pmatrix}
+1&2&-2\\
+2&-1&\lambda\\
+3&1&-1
+\end{pmatrix},
+\]
+$B$ 为三阶非零方阵，且满足 $AB=O$，则
+$\lambda=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题设 \(B\ne0\) 且 \(AB=0\)。
+\(B\) 至少有一个非零列向量，因此
+\(\ker A\ne\{0\}\)，必须 \(\det A=0\)。
+对给定矩阵，
+\[
+\det\begin{pmatrix}
+1&2&-2\\2&-1&\lambda\\3&1&-1
+\end{pmatrix}
+=5(\lambda-1).
+\]
+所以必要 \(\lambda=1\)。
+当 \(\lambda=1\) 时 \(A\) 奇异，
+存在非零列向量 \(v\) 使 \(Av=0\)，
+以 \(v\) 为 \(B\) 的一列，其余列取0，
+便得到非零矩阵 \(B\) 满足 \(AB=0\)；
+充分性成立。
+故
+\[
+\boxed{\lambda=1}.
+\]
+当 \(\lambda=1\) 时，前两行独立，且第三行是它们的和。
+直接算得 \(\ker A=\operatorname{span}\{(0,1,1)^\mathsf T\}\)。
+所以全部符合题意的 \(B\) 都可写成
+\((0,1,1)^\mathsf T c^\mathsf T\)，其中 \(c\in\mathbb R^3\) 且 \(c\ne0\)。
+\end{solution}
+
+\problem{填空843}{386}
+设
+\[
+A=\begin{pmatrix}
+1&2&1&2\\
+0&1&c&c\\
+1&c&0&1
+\end{pmatrix},
+\]
+且齐次线性方程组 $Ax=0$ 的基础解系含有 $2$ 个解向量，
+则 $c=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+基础解系有 \(2\) 个向量，等价于 \(4-r(A)=2\)，即 \(r(A)=2\)。
+\(A\) 的前 3 列的三阶子式等于 \(-(c-1)^2\)，所以必须 \(c=1\)。
+当 \(c=1\) 时，第三行等于第一行减第二行，
+且前两行的前两列小行列式为 \(1\)，故秩恰为 \(2\)。
+因此 \(\boxed{c=1}\)。
+\end{solution}
+
+\problem{填空844}{386}
+设
+\[
+A=\begin{pmatrix}
+1&1&\cdots&1\\
+1&a_2&\cdots&a_n\\
+1&a_2^2&\cdots&a_n^2\\
+\vdots&\vdots&&\vdots\\
+1&a_2^{n-1}&\cdots&a_n^{n-1}
+\end{pmatrix},\qquad
+x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},\qquad
+\beta=\begin{pmatrix}1\\1\\\vdots\\1\end{pmatrix},
+\]
+其中 $a_i\ne a_j,\ a_i\ne1$（$i\ne j$，$i,j=2,\ldots,n$），
+则线性方程组 $A^{\mathrm T}x=\beta$ 的解是
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+记所求未知向量为 \(x=(x_1,\ldots,x_n)^\mathsf T\)，
+并定义次数不超过 \(n-1\) 的多项式
+\[
+p(z)=x_1+x_2z+\cdots+x_n z^{n-1}.
+\]
+题中 \(A\) 是以 \(1,a_2,\ldots,a_n\)
+为互异节点的Vandermonde矩阵，
+方程 \(A^\mathsf Tx=\mathbf1\) 等价于
+\[
+p(1)=p(a_2)=\cdots=p(a_n)=1.
+\]
+多项式 \(p(z)-1\) 的次数最多为 \(n-1\)，
+却有 \(n\) 个互不相同的零点，因此恒为零。
+所以
+\[
+\boxed{x=(1,0,\ldots,0)^\mathsf T}.
+\]
+这也同时说明解的唯一性。
+\end{solution}
+
+\problem{填空845}{386}
+设 $A=(a_{ij})_{n\times n}$，$r(A)=n-1$，
+$A$ 的各行元素之和为零，则方程组 $Ax=0$ 的通解为
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因为 \(A\) 每行元素之和均为零，
+全1向量 \(\mathbf1=(1,\ldots,1)^\mathsf T\)
+满足 \(A\mathbf1=0\)。
+又 \(\operatorname{rank}A=n-1\)，
+由秩-零度定理 \(\dim\ker A=1\)。
+故零空间恰为全1向量张成的一维空间，
+所以齐次方程组的通解是
+\[
+\boxed{x=c(1,\ldots,1)^\mathsf T,\quad c\in\mathbb R}.
+\]
+\end{solution}
+
+\problem{填空846}{387}
+设 $A=(a_{ij})_{n\times n}$ 是 $n$ 阶不可逆矩阵，
+已知 $|A|$ 中元素 $a_{ij}$ 的代数余子式 $A_{ij}\ne0$，
+则 $Ax=0$ 的通解是 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因为 \(\det A=0\)，且某个代数余子式 \(A_{ij}\ne0\)，
+故 \(A\) 至少有一个非零的 \((n-1)\) 阶子式，
+从而 \(\operatorname{rank}A=n-1\)，
+\(\dim\ker A=1\)。
+利用伴随矩阵恒等式
+\(A\operatorname{adj}(A)=\det A\,I=0\)，
+伴随矩阵的第 \(i\) 列
+\[
+v=(A_{i1},A_{i2},\ldots,A_{in})^\mathsf T
+\]
+满足 \(Av=0\)。
+该列的第 \(j\) 个分量 \(A_{ij}\ne0\)，故 \(v\ne0\)。
+因零空间一维，全部解为
+\[
+\boxed{x=c(A_{i1},\ldots,A_{in})^\mathsf T,\quad c\in\mathbb R}.
+\]
+\end{solution}
+
+\problem{填空847}{387}
+已知方程组
+\[
+\begin{pmatrix}
+a&1&1\\
+1&a&1\\
+1&1&a
+\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=\begin{pmatrix}1\\1\\-2\end{pmatrix}
+\]
+有无穷多个解，则 $a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+给定方程组的系数矩阵
+\(M=(a-1)I_3+J_3\)，
+特征值为 \(a+2\)（对应全1向量）和
+\(a-1\)（重数2）。
+右端向量 \(b=(1,1,-2)^\mathsf T\) 满足
+\(\mathbf1^\mathsf Tb=0\)。
+当 \(a=-2\) 时，
+\(M=-3I+J\) 的秩为2，
+像空间恰为各分量和为零的二维子空间，
+因此 \(b\) 属于像空间，解存在且自由变量数为1，
+即无穷多解。
+当 \(a=1\) 时，\(M=J\) 的像空间是全1向量张成的一维空间，
+\(b\) 不在其中，方程无解；
+其他 \(a\) 时矩阵可逆，解唯一。
+故
+\[
+\boxed{a=-2}.
+\]
+在 \(a=-2\) 时，\(x_0=-b/3\) 的分量和为0，
+故 \((-3I+J)x_0=b\)。同时 \(\ker(-3I+J)=\operatorname{span}\{\mathbf1\}\)，
+所以这时的全部解就是 \(-b/3+t\mathbf1\)，\(t\in\mathbb R\)。
+\end{solution}
+
+\problem{填空848}{387}
+若线性方程组
+\[
+\begin{cases}
+x_1+x_2=-a_1,\\
+x_2+x_3=a_2,\\
+x_3+x_4=-a_3,\\
+x_4+x_1=a_4
+\end{cases}
+\]
+有解，则常数 $a_1,a_2,a_3,a_4$ 应满足条件
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+第一式与第三式相加，左端为 \(x_1+x_2+x_3+x_4\)。
+第二式与第四式相加也得到同一左端，
+故有解时必有 \(-a_1-a_3=a_2+a_4\)。
+反过来，令 \(x_1=t\)，由第一、二、四式依次得
+\[
+x_2=-a_1-t,\qquad x_3=a_1+a_2+t,\qquad x_4=a_4-t.
+\]
+代入第三式后恰得 \(a_1+a_2+a_4=-a_3\)，
+因此所求充要条件为
+\[
+\boxed{a_1+a_2+a_3+a_4=0}.
+\]
+此时上式中 \(t\) 任取实数，给出全部解。
+\end{solution}
+
+\problem{填空849}{388}
+设齐次线性方程组
+\[
+\begin{cases}
+x_1+kx_2+x_3=0,\\
+2x_1+x_2+x_3=0,\\
+kx_2+3x_3=0
+\end{cases}
+\]
+只有零解，则 $k$ 应满足条件
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+齐次方程组只有零解当且仅当系数方阵可逆。
+题给系数矩阵的行列式为
+\[
+\det\begin{pmatrix}1&k&1\\2&1&1\\0&k&3\end{pmatrix}
+=3-5k.
+\]
+因此只有零解的充要条件为
+\[
+\boxed{k\ne\frac35}.
+\]
+\end{solution}
+
+\problem{填空850}{388}
+设 $\alpha_1,\alpha_2,\ldots,\alpha_{n-1}$
+为 $n$ 阶方阵 $A$ 的列向量组的极大无关组，
+$A^*$ 为 $A$ 的伴随矩阵，则线性方程组
+$A^*x=0$ 的通解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由于 \(\alpha_1,\ldots,\alpha_{n-1}\) 是 \(A\) 列组的
+极大无关组，
+\(\operatorname{rank}A=n-1\)，故 \(\det A=0\)，
+且至少有一个非零的 \(n-1\) 阶子式，所以 \(A^*\ne0\)。
+由恒等式 \(A^*A=\det A\,I=0\)，
+有 \(\operatorname{im}A\subseteq\ker A^*\)，从而 \(\dim\ker A^*\ge n-1\)。
+又 \(A^*\ne0\)，故 \(\dim\ker A^*\le n-1\)。
+所以 \(\ker A^*=\operatorname{im}A\)，题给的 \(n-1\) 个独立列向量构成 \(A^*x=0\)
+的基础解系。
+所以
+\[
+\boxed{x=c_1\alpha_1+\cdots+c_{n-1}\alpha_{n-1}}.
+\]
+当 \(n=1\) 时零和约定亦符合零维解空间情形。
+\end{solution}
+
+\problem{填空851}{388}
+已知两线性方程组
+\[
+\text{（I）}\quad
+\begin{cases}
+x_1+2x_2+3x_3=0,\\
+2x_1+3x_2+5x_3=0,\\
+x_1+x_2+ax_3=0
+\end{cases}
+\quad
+\text{（II）}\quad
+\begin{cases}
+b_{11}x_1+b_{12}x_2+b_{13}x_3=0,\\
+b_{21}x_1+b_{22}x_2+b_{23}x_3=0
+\end{cases}
+\]
+同解，则 $a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+同解的两个齐次方程组有相同零空间，
+由秩-零度定理，其系数矩阵秩相同。
+（II）仅有两行，故秩至多为2；
+因而（I）的三阶系数矩阵必须奇异。
+直接展开
+\[
+\det\begin{pmatrix}
+1&2&3\\2&3&5\\1&1&a
+\end{pmatrix}=2-a.
+\]
+所以必有 \(a=2\)。
+此时（I）第三行等于第二行减第一行，
+其解集由前两行决定，确能用某个两行组（II）表示。
+故
+\[
+\boxed{a=2}.
+\]
+\end{solution}
+
+\problem{填空852}{388}
+若方程组
+\[
+\text{（I）}\ \begin{cases}
+x_1+2x_2+3x_3=0,\\
+2x_1+3x_2+5x_3=0
+\end{cases}
+\]
+的解都是
+\[
+\text{（II）}\ \begin{cases}
+x_1+bx_2+cx_3=0,\\
+2x_1+b^2x_2+(c+1)x_3=0
+\end{cases}
+\]
+的解，而（II）的解不全为（I）的解，则
+$(b,c)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+（I）的系数矩阵是
+\(\begin{pmatrix}1&2&3\\2&3&5\end{pmatrix}\)，
+行秩为2，零空间由
+\(v=(-1,-1,1)^\mathsf T\) 张成。
+题设（I）的所有解都满足（II），等价于（II）两行
+\((1,b,c)\)、\((2,b^2,c+1)\)
+均与 \(v\) 正交：
+\[
+-1-b+c=0,\qquad -2-b^2+(c+1)=0.
+\]
+于是
+\(c=b+1\)，\(c=b^2+1\)，
+得到 \(b=b^2\)，即候选
+\((b,c)=(0,1)\) 或 \((1,2)\)。
+当 \((1,2)\) 时（II）秩为2，
+其零空间与（I）同为 \(\operatorname{span}(v)\)，
+与「（II）的解不全为（I）的解」矛盾。
+当 \((0,1)\) 时（II）两行成比例、秩为1，
+零空间维数为2，严格包含（I）的零空间。
+因此
+\[
+\boxed{(b,c)=(0,1)}.
+\]
+当 \((b,c)=(0,1)\) 时，\(x=(0,1,0)^\mathsf T\) 满足（II），
+但（I）的第一行代入得 \(2\)，确实不满足（I）。
+\end{solution}
+
+\problem{填空853}{389}
+设 $A$ 为 $5\times4$ 的矩阵，
+$B$ 为 $4\times5$ 的非零矩阵，已知
+$AB=O$，$r(A)=3$，则
+$B^{\mathrm T}x=0$ 的基础解系中向量个数为
+$\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题设 \(A\) 为 \(5\times4\) 且秩为3，
+故 \(\dim\ker A=4-3=1\)。
+由 \(AB=0\)，矩阵 \(B\) 的每个列向量都属于
+这个一维核空间，因此 \(\operatorname{rank}B\le1\)。
+又 \(B\ne0\)，故 \(\operatorname{rank}B=1\)。
+转置不改变秩，\(\operatorname{rank}B^\mathsf T=1\)。
+\(B^\mathsf T\) 为 \(5\times4\) 矩阵，
+齐次方程 \(B^\mathsf Tx=0\) 的未知量是4个，
+其零空间维数为 \(4-1=3\)，所以基础解系有
+\[
+\boxed{3\text{个向量}}.
+\]
+\end{solution}
+
+\problem{填空854}{389}
+齐次线性方程组 $Ax=0$ 的系数矩阵
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n-1,1}&a_{n-1,2}&\cdots&a_{n-1,n}
+\end{pmatrix}.
+\]
+$M_j$（$j=1,2,\ldots,n$）为矩阵 $A$ 中去掉第 $j$ 列剩下元素构成的行列式，
+$r(A)=n-1$，则 $Ax=0$ 的基础解系为
+$\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+设 \(A\) 是题给满行秩 \((n-1)\times n\) 矩阵，
+记 \(M_j\) 为删去第 \(j\) 列后的 \((n-1)\) 阶子式。
+定义
+\[
+v=(M_1,-M_2,M_3,\ldots,(-1)^{n+1}M_n)^\mathsf T.
+\]
+因为 \(\operatorname{rank}A=n-1\)，
+至少有一个 \(M_j\ne0\)，故 \(v\ne0\)。
+对任意一行 \(r_i\)，
+\(\sum_{j=1}^n a_{ij}(-1)^{j+1}M_j=0\)：
+把 \(r_i\) 添加到 \(A\) 的上方作为新方阵的第一行，
+沿第一行展开它的行列式，恰得上述带符号的和。
+因为方阵有两行相同，其行列式为零。
+故 \(Av=0\)。
+又 \(\dim\ker A=n-(n-1)=1\)，
+所以基础解系就是
+\[
+\boxed{\{(M_1,-M_2,\ldots,(-1)^{n+1}M_n)^\mathsf T\}}.
+\]
+\end{solution}
+
+\subsection{解答题}
+
+\problem{解答855}{390}
+已知向量组 $\alpha_1,\alpha_2,\ldots,\alpha_{m+1}$（$m\ge1$）
+线性无关，向量组 $\beta_1,\beta_2,\ldots,\beta_m$ 可表示为
+$\beta_i=\alpha_i+t_i\alpha_{m+1}$（$i=1,2,\ldots,m$），
+其中 $t_i$（$i=1,2,\ldots,m$）是数，证明向量组
+$\beta_1,\beta_2,\ldots,\beta_m$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+设标量 \(c_1,\ldots,c_m\) 满足
+\(\sum_{i=1}^m c_i\beta_i=0\)。
+利用原题的
+\(\beta_i=\alpha_i+t_i\alpha_{m+1}\)，
+可整理为
+\[
+\sum_{i=1}^m c_i\alpha_i+
+\left(\sum_{i=1}^m c_it_i\right)\alpha_{m+1}=0.
+\]
+题设
+\(\alpha_1,\ldots,\alpha_m,\alpha_{m+1}\)
+线性无关，因此各系数均须为0，
+特别是 \(c_1=\cdots=c_m=0\)。
+故向量组
+\(\boxed{\beta_1,\ldots,\beta_m\text{ 线性无关}}\)。
+\end{solution}
+
+\problem{解答856}{390}
+设 $n$ 维向量组 $\alpha_1,\alpha_2,\alpha_3$
+满足 $2\alpha_1-\alpha_2+3\alpha_3=0$，
+对任意的 $n$ 维向量 $\beta$，向量组
+$l_1\beta+\alpha_1,\ l_2\beta+\alpha_2,\ l_3\beta+\alpha_3$
+都线性相关，则参数 $l_1,l_2,l_3$ 应满足何种关系？
+\end{tcolorbox}
+\begin{solution}
+令 \(A=[\alpha_1\ \alpha_2\ \alpha_3]\)，\(\ell=(l_1,l_2,l_3)^{\mathsf T}\)。原条件给出 \(A(2,-1,3)^{\mathsf T}=0\)，故 \(\operatorname{rank}A\le2\)。新向量组的矩阵为 \(A+\beta\ell^{\mathsf T}\)。
+若 \(n\le2\)，三列必然相关。若 \(\operatorname{rank}A\le1\)，由秩的次可加性也有 \(\operatorname{rank}(A+\beta\ell^{\mathsf T})\le2\)。这两类情形对 \(\ell\) 无额外限制。
+若 \(n\ge3\) 且 \(\operatorname{rank}A=2\)，由秩与零度定理，
+\(\ker A=\operatorname{span}\{q\}\)，其中 \(q=(2,-1,3)^\mathsf T\)。
+取 \(\beta\notin\operatorname{im}A\)。若 \((A+\beta\ell^\mathsf T)c=0\)，
+则 \(Ac=-\beta(\ell^\mathsf T c)\)。两边所在空间
+\(\operatorname{im}A\) 与 \(\operatorname{span}\{\beta\}\) 的交为零，
+所以 \(Ac=0\) 且 \(\ell^\mathsf Tc=0\)。
+此时存在非零 \(c\) 当且仅当 \(\ell^\mathsf Tq=0\)，即
+\(\boxed{2l_1-l_2+3l_3=0}\)。
+若此式成立，则 \((A+\beta\ell^\mathsf T)q=0\) 对任意 \(\beta\) 均成立，
+从而条件也充分。
+书后直接给出的关系在后一种情形下才是必要的。两种秩都符合原题：
+例如取 $(\alpha_1,\alpha_2,\alpha_3)=(e_1,2e_1,0)$，任意 $\ell$ 都满足要求；
+当 $n\ge3$，取 $(e_1,2e_1+3e_2,e_2)$，再取 $\beta=e_3$，
+以 $e_1,e_2,e_3$ 为坐标计算三列的三阶行列式，结果为 $2l_1-l_2+3l_3$。
+所以若要求对所有满足已知关系的 $n$ 维向量组统一成立，
+$n\ge3$ 时书后关系是充要条件，$n\le2$ 时参数任意。
+\end{solution}
+
+\problem{解答857}{390}
+设向量 $\alpha_1,\alpha_2,\ldots,\alpha_t$
+是齐次线性方程组 $Ax=0$ 的一个基础解系，
+向量 $\beta$ 不是方程组 $Ax=0$ 的解，证明：
+向量组
+\[
+\beta,\ \beta+\alpha_1,\ \beta+\alpha_2,\ldots,\beta+\alpha_t
+\]
+线性无关。
+\end{tcolorbox}
+\begin{solution}
+设
+\[
+c_0\beta+\sum_{i=1}^tc_i(\beta+\alpha_i)=0.
+\]
+整理得
+\[
+\left(c_0+\sum_{i=1}^tc_i\right)\beta
++\sum_{i=1}^tc_i\alpha_i=0.
+\]
+对上式左乘系数矩阵 \(A\)。
+由于 \(A\alpha_i=0\) 而题设 \(\beta\notin\ker A\)，
+故 \(A\beta\ne0\)，所以
+\(c_0+\sum_{i=1}^tc_i=0\)。
+代回得到
+\(\sum_{i=1}^tc_i\alpha_i=0\)。
+因 \(\alpha_1,\ldots,\alpha_t\)
+是基础解系，线性无关，故所有 \(c_i=0\)
+（\(i\ge1\)），进而 \(c_0=0\)。
+因此
+\[
+\boxed{\beta,\ \beta+\alpha_1,\ldots,\beta+\alpha_t
+\text{ 线性无关}}.
+\]
+\end{solution}
+
+\problem{解答858}{391}
+设 $A$ 是 $n$ 阶矩阵，$\alpha_1,\alpha_2,\alpha_3$ 是 $n$ 维列向量，且
+\[
+\alpha_1\ne0,\qquad
+A\alpha_1=\alpha_1,\quad A\alpha_2=\alpha_1+\alpha_2,\quad
+A\alpha_3=\alpha_2+\alpha_3.
+\]
+证明 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+令 \(N=A-I\)。题设给出
+\[
+N\alpha_1=0,\quad N\alpha_2=\alpha_1,\quad
+N\alpha_3=\alpha_2,\qquad \alpha_1\ne0.
+\]
+设 \(c_1\alpha_1+c_2\alpha_2+c_3\alpha_3=0\)。
+左乘 \(N^2\) 后得到 \(c_3\alpha_1=0\)，
+故 \(c_3=0\)。
+再左乘 \(N\) 得 \(c_2\alpha_1=0\)，故 \(c_2=0\)；
+最后 \(c_1\alpha_1=0\) 给出 \(c_1=0\)。
+因此
+\[
+\boxed{\alpha_1,\alpha_2,\alpha_3\text{ 线性无关}}.
+\]
+这里既未假定 \(A\) 可逆，也未使用未知的特征值性质。
+\end{solution}
+
+\problem{解答859}{391}
+设 $\alpha_1,\alpha_2,\ldots,\alpha_n$ 是 $n$ 个 $n$ 维向量，
+证明：$\alpha_1,\alpha_2,\ldots,\alpha_n$ 线性无关的充要条件是
+任一 $n$ 维向量都可由 $\alpha_1,\ldots,\alpha_n$ 线性表出。
+又问其表示法是否唯一？
+\end{tcolorbox}
+\begin{solution}
+记 \(M=(\alpha_1,\ldots,\alpha_n)\)。
+若这 \(n\) 个 \(n\) 维向量线性无关，
+则 \(\operatorname{rank}M=n\)，\(M\) 可逆，
+任意 \(\beta\in\mathbb R^n\) 可表示为
+\(\beta=M(M^{-1}\beta)\)，故可表示。
+反之若任意 \(\beta\) 都可表示，则
+\(\operatorname{im}M=\mathbb R^n\)，
+所以 \(\operatorname{rank}M=n\)，列向量线性无关。
+表示法也是唯一的：若
+\(Mc=M\widetilde c=\beta\)，
+则 \(M(c-\widetilde c)=0\)；
+因零空间为零，必有 \(c=\widetilde c\)。
+故所述充要条件及唯一性均成立。
+\end{solution}
+
+\problem{解答860}{391}
+求向量组
+\[
+\begin{aligned}
+\alpha_1&=(1,2,3,-4)^{\mathrm T},&
+\alpha_2&=(2,3,-4,1)^{\mathrm T},\\
+\alpha_3&=(2,-5,8,-3)^{\mathrm T},&
+\alpha_4&=(5,26,-9,-12)^{\mathrm T},\\
+\alpha_5&=(3,-4,1,2)^{\mathrm T}
+\end{aligned}
+\]
+的一个最大无关组，并用它表示向量组中其他向量。
+\end{tcolorbox}
+\begin{solution}
+把五个原印四维向量作列组成
+\(V=(\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5)\)。
+直接检验两个线性关系
+\[
+\alpha_4=5\alpha_1+2\alpha_2-2\alpha_3,\qquad
+\alpha_5=-\alpha_1+\alpha_2+\alpha_3.
+\]
+另一方面，取前三列的第1、2、3行组成三阶子式
+\[
+\det\begin{pmatrix}
+1&2&2\\2&3&-5\\3&-4&8
+\end{pmatrix}=-92\ne0
+\]
+则说明前三个向量线性无关。
+因此极大无关组可以取
+\[
+\boxed{\{\alpha_1,\alpha_2,\alpha_3\}},
+\]
+且其他向量的表示式如上。
+\end{solution}
+
+\problem{解答861（I）}{392}
+设三维列向量
+\[
+\alpha_1=\begin{pmatrix}1+\lambda\\1\\1\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}1\\1+\lambda\\1\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}1\\1\\1+\lambda\end{pmatrix},\quad
+\beta=\begin{pmatrix}0\\\lambda\\\lambda^2\end{pmatrix}.
+\]
+（I）问 $\lambda$ 取何值时，$\beta$ 能由 $\alpha_1,\alpha_2,\alpha_3$
+唯一地线性表示？并写出该表示式。
+\end{tcolorbox}
+\begin{solution}
+以三向量为列构造矩阵
+\(M=(\alpha_1,\alpha_2,\alpha_3)=\lambda I_3+J_3\)，
+其中 \(J_3\) 为全1矩阵。
+其特征值为 \(\lambda+3,\lambda,\lambda\)，故
+\[
+\det M=\lambda^2(\lambda+3).
+\]
+能够唯一表示 \(\beta\) 当且仅当 \(M\) 可逆，即
+\(\boxed{\lambda\ne0,-3}\)。
+设 \(c=(c_1,c_2,c_3)^\mathsf T\) 为表示系数，\(s=c_1+c_2+c_3\)。
+方程 \(Mc=\beta\) 化为 \(\lambda c+s\mathbf1=\beta\)。
+各分量相加得到 \((\lambda+3)s=\lambda+\lambda^2\)，
+代回 \(c=(\beta-s\mathbf1)/\lambda\)，即
+\[
+c
+=\frac1{\lambda+3}
+\begin{pmatrix}
+-\lambda-1\\2\\\lambda^2+2\lambda-1
+\end{pmatrix}.
+\]
+所以
+\[
+\boxed{\beta=\frac{-\lambda-1}{\lambda+3}\alpha_1+
+\frac2{\lambda+3}\alpha_2+
+\frac{\lambda^2+2\lambda-1}{\lambda+3}\alpha_3}.
+\]
+\end{solution}
+
+\problem{解答861（II）}{392}
+设
+$\alpha_1=(1+\lambda,1,1)^{\mathrm T}$、
+$\alpha_2=(1,1+\lambda,1)^{\mathrm T}$、
+$\alpha_3=(1,1,1+\lambda)^{\mathrm T}$、
+$\beta=(0,\lambda,\lambda^2)^{\mathrm T}$。
+（II）问 $\lambda$ 取何值时，$\beta$ 能由 $\alpha_1,\alpha_2,\alpha_3$
+线性表示？但不唯一。
+\end{tcolorbox}
+\begin{solution}
+由上一问 \(\det M=\lambda^2(\lambda+3)\)，
+不能唯一表示只可能发生在 \(\lambda=0\) 或 \(-3\)。
+当 \(\lambda=0\) 时 \(M=J_3\)、\(\beta=0\)，
+所以任意满足 \(c_1+c_2+c_3=0\) 的系数均给出表示；
+例如零系数与 \((1,-1,0)\) 均可，故表示不唯一。
+当 \(\lambda=-3\) 时，由
+\(\mathbf1^\mathsf TM=0\)，
+但 \(\mathbf1^\mathsf T\beta=0-3+9=6\ne0\)，
+表示根本不存在。
+故恰有
+\[
+\boxed{\lambda=0}
+\]
+满足可表示但不唯一。
+\end{solution}
+
+\problem{解答861（III）}{392}
+设
+$\alpha_1=(1+\lambda,1,1)^{\mathrm T}$、
+$\alpha_2=(1,1+\lambda,1)^{\mathrm T}$、
+$\alpha_3=(1,1,1+\lambda)^{\mathrm T}$、
+$\beta=(0,\lambda,\lambda^2)^{\mathrm T}$。
+（III）问 $\lambda$ 取何值时，$\beta$ 不能由 $\alpha_1,\alpha_2,\alpha_3$
+线性表示？
+\end{tcolorbox}
+\begin{solution}
+仍有 \(\det M=\lambda^2(\lambda+3)\)，
+只需检查奇异参数 \(0,-3\)。
+当 \(\lambda=0\)，\(\beta=0\) 属于列空间；
+当 \(\lambda=-3\)，
+\(M=-3I_3+J_3\) 的像空间是
+\(\{v:\mathbf1^\mathsf Tv=0\}\)，
+而 \(\mathbf1^\mathsf T\beta=6\ne0\)，不属于像空间。
+故无法表示当且仅当
+\[
+\boxed{\lambda=-3}.
+\]
+\end{solution}
+
+\problem{解答862（I）}{392}
+已知向量组
+\[
+\begin{aligned}
+\alpha_1&=(1,1,1,3)^{\mathrm T},&
+\alpha_2&=(-1,-3,5,1)^{\mathrm T},\\
+\alpha_3&=(3,2,-1,p+2)^{\mathrm T},&
+\alpha_4&=(-2,-6,10,p)^{\mathrm T},\\
+\beta&=(4,1,6,10)^{\mathrm T}.
+\end{aligned}
+\]
+（I）$p$ 为何值时，向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$
+线性无关？并在此时将 $\beta$ 用这四个向量线性表出。
+\end{tcolorbox}
+\begin{solution}
+以 \(\alpha_1,\ldots,\alpha_4\) 为列组成四阶矩阵 \(M(p)\)。
+第四列减去第二列的两倍后，第四列变成 \((0,0,0,p-2)^\mathsf T\)。
+按此列展开，得
+\[
+\det M(p)=(p-2)\det\begin{pmatrix}1&-1&3\\1&-3&2\\1&5&-1\end{pmatrix}
+=14(p-2).
+\]
+当 \(\boxed{p\ne2}\) 时四个向量线性无关。
+在 \(M(p)c=\beta\) 中，第四列的前三个元素恰是第二列对应元素的两倍。
+前三行以 \(c_1,\ c_2+2c_4,\ c_3\) 为未知量，
+由于其系数矩阵的行列式为 \(14\)，代入验证得到唯一解 \((2,1,1)\)。
+第四行 \(3c_1+c_2+(p+2)c_3+pc_4=10\) 化为
+\((p-2)c_4=1-p\)。
+故唯一系数列为
+\[
+c=
+\begin{pmatrix}
+2\\
+\dfrac{3p-4}{p-2}\\
+1\\
+-\dfrac{p-1}{p-2}
+\end{pmatrix}.
+\]
+故
+\[
+\boxed{\beta=2\alpha_1+\frac{3p-4}{p-2}\alpha_2
++\alpha_3-\frac{p-1}{p-2}\alpha_4},\quad p\ne2.
+\]
+代回全部四个坐标可验证。
+\end{solution}
+
+\problem{解答862（II）}{392}
+设
+$\alpha_1=(1,1,1,3)^{\mathrm T}$、
+$\alpha_2=(-1,-3,5,1)^{\mathrm T}$、
+$\alpha_3=(3,2,-1,p+2)^{\mathrm T}$、
+$\alpha_4=(-2,-6,10,p)^{\mathrm T}$。
+（II）$p$ 为何值时，向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$
+线性相关？并在此时求出它的秩和一个最大线性无关组。
+\end{tcolorbox}
+\begin{solution}
+以 \(\alpha_1,\ldots,\alpha_4\) 为列的矩阵记为 \(M(p)\)。由上一问，
+\(\det M(p)=14(p-2)\)，因此四个向量线性相关当且仅当 \(\boxed{p=2}\)。
+此时
+\[
+\alpha_4=(-2,-6,10,2)^{\mathsf T}
+=2(-1,-3,5,1)^{\mathsf T}=2\alpha_2.
+\]
+前三列前 \(3\) 个坐标构成的三阶子式为
+\(\begin{vmatrix}1&-1&3\\1&-3&2\\1&5&-1\end{vmatrix}=14\ne0\)。
+故秩为 \(3\)，一个极大线性无关组为 \(\boxed{\{\alpha_1,\alpha_2,\alpha_3\}}\)。
+\end{solution}
+
+\problem{解答863}{393}
+设向量组 $\alpha_1,\alpha_2,\ldots,\alpha_m$（$m>1$）
+的秩为 $r$，$\beta=\alpha_1+\alpha_2+\cdots+\alpha_m$，
+$\beta_i=\beta-\alpha_i$（$i=1,2,\ldots,m$）。
+证明向量组 $\beta_1,\beta_2,\ldots,\beta_m$ 的秩为 $r$。
+\end{tcolorbox}
+\begin{solution}
+将原向量排列成矩阵
+\(X=(\alpha_1,\ldots,\alpha_m)\)。
+题设 \(\beta_i=\sum_{j\ne i}\alpha_j\)；
+所以新向量矩阵为
+\[
+Y=(\beta_1,\ldots,\beta_m)=X(J_m-I_m).
+\]
+当 \(m>1\)，矩阵 \(J_m-I_m\) 在
+\(\mathbf1\) 方向的特征值为 \(m-1\ne0\)，
+其正交补上的特征值均为 \(-1\ne0\)；
+所以这个系数矩阵可逆。
+右乘可逆矩阵不改变秩，
+故
+\[
+\boxed{\operatorname{rank}(\beta_1,\ldots,\beta_m)
+=\operatorname{rank}X=r}.
+\]
+也可直接反解：\(\sum_{j=1}^m\beta_j=(m-1)\beta\)，
+故 \(\alpha_i=(m-1)^{-1}\sum_j\beta_j-\beta_i\)，
+两组互相线性表示。若 \(m=1\)，则 \(\beta_1=0\)，
+所以原题的 \(m>1\) 对一般向量组是必要的。
+\end{solution}
+
+\problem{解答864}{393}
+证明：
+\[
+r(A+B)\le r(A,B)\le r(A)+r(B).
+\]
+\end{tcolorbox}
+\begin{solution}
+设 \(A,B\) 为同型矩阵。
+\(A+B\) 的每一列都是 \(A\) 与 \(B\) 的对应列之和，
+因此其列空间包含在两矩阵全部列向量所张成的空间内，
+于是
+\[
+\operatorname{rank}(A+B)\le\operatorname{rank}(A,B).
+\]
+此外
+\(\operatorname{im}(A,B)=\operatorname{im}A+\operatorname{im}B\)，
+由子空间维数公式
+\[
+\dim(U+V)=\dim U+\dim V-\dim(U\cap V)
+\le\dim U+\dim V.
+\]
+取 \(U=\operatorname{im}A,V=\operatorname{im}B\)，
+即得
+\[
+\boxed{\operatorname{rank}(A+B)
+\le\operatorname{rank}(A,B)
+\le\operatorname{rank}A+\operatorname{rank}B}.
+\]
+\end{solution}
+
+\problem{解答865}{393}
+设 $A_{m\times n}B_{n\times s}=O$，证明：
+$r(A)+r(B)\le n$。
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=0\)，
+矩阵 \(B\) 的每个列向量都属于 \(A\) 的零空间，
+即
+\(\operatorname{im}B\subseteq\ker A\)。
+所以
+\[
+\operatorname{rank}B
+=\dim\operatorname{im}B
+\le\dim\ker A
+=n-\operatorname{rank}A.
+\]
+整理得
+\[
+\boxed{\operatorname{rank}A+\operatorname{rank}B\le n}.
+\]
+这里 \(A\) 是 \(m\times n\)，\(B\) 为 \(n\times s\)，
+矩阵维度与题设一致。
+因为 \(\operatorname{im}B\subseteq\ker A\)，
+等号成立当且仅当两个空间的维数相同，
+也就是 \(\operatorname{im}B=\ker A\)。
+\end{solution}
+
+\problem{解答866}{393}
+设 $A,B$ 都是 $n$ 阶方阵，满足
+$ABA=B^{-1}$，证明：
+\[
+r(E+AB)+r(E-AB)=n.
+\]
+\end{tcolorbox}
+\begin{solution}
+原式 \(ABA=B^{-1}\) 的右端已要求 \(B\) 可逆，
+且左端 \(ABA\) 可逆，因此 \(A\) 也可逆。
+将 \(ABA=B^{-1}\) 右乘 \(B\)，得到
+\((AB)^2=I_n\)。
+令 \(T=AB\)，再定义
+\[
+P_+=\frac{I+T}{2},\qquad P_-=\frac{I-T}{2}.
+\]
+由于 \(T^2=I\)，有
+\(P_+^2=P_+\)、\(P_-^2=P_-\)、
+\(P_+P_-=0\) 和 \(P_++P_-=I\)。
+因此空间直和分解为
+\(\operatorname{im}P_+\oplus\operatorname{im}P_-\)，
+从而
+\[
+\operatorname{rank}P_++\operatorname{rank}P_-=n.
+\]
+矩阵数乘非零数不改变秩，故
+\[
+\boxed{\operatorname{rank}(I+AB)+
+\operatorname{rank}(I-AB)=n}.
+\]
+\end{solution}
+
+\problem{解答867}{394}
+设 $A$ 是 $n$ 阶方阵，$B$ 是 $n\times m$ 矩阵。
+若 $r(B)=n$，且 $AB=O$，证明 $A=O$。
+\end{tcolorbox}
+\begin{solution}
+因为 \(B\) 是 \(n\times m\) 且秩为 \(n\)，
+它满行秩，故存在右逆矩阵 \(C\)（尺寸 \(m\times n\)）
+使 \(BC=I_n\)。
+于是由 \(AB=0\) 得
+\[
+A=AI_n=ABC=0.
+\]
+故 \(\boxed{A=O}\)。
+\end{solution}
+
+\problem{解答868}{394}
+设 $A$ 是 $n$ 阶方阵，$B$ 是 $n\times m$ 矩阵。
+若 $r(B)=n$，当 $AB=B$ 时，证明 $A=E$。
+\end{tcolorbox}
+\begin{solution}
+与上题相同，\(r(B)=n\) 保证存在 \(C\)
+使 \(BC=I_n\)。
+由 \(AB=B\) 得
+\((A-I_n)B=0\)；右乘 \(C\)，
+\[
+A-I_n=(A-I_n)BC=0.
+\]
+因此
+\[
+\boxed{A=I_n}.
+\]
+\end{solution}
+
+\problem{解答869}{394}
+设 $A=(a_{ij})_{n\times n}$（$n\ge2$），证明：
+\[
+r(A^*)=
+\begin{cases}
+n,&r(A)=n,\\
+0,&r(A)<n-1,\\
+1,&r(A)=n-1,
+\end{cases}
+\]
+其中 $A^*$ 为 $A$ 的伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+对 \(n\) 阶方阵 \(A\)，分类证明。
+若 \(r(A)=n\)，则
+\(A^*=(\det A)A^{-1}\) 可逆，故 \(r(A^*)=n\)。
+若 \(r(A)<n-1\)，则全部 \((n-1)\) 阶子式为零，
+所以伴随矩阵 \(A^*=0\)，秩为0。
+最后若 \(r(A)=n-1\)，
+至少有一个 \((n-1)\) 阶子式非零，
+故 \(A^*\ne0\)。
+另一方面
+\(AA^*=(\det A)I_n=0\)，
+因此
+\(\operatorname{im}A^*\subseteq\ker A\)，
+而 \(\dim\ker A=1\)，
+所以 \(1\le r(A^*)\le1\)。
+汇总即题目要求：
+\[
+\boxed{r(A^*)=
+\begin{cases}
+n,&r(A)=n,\\
+1,&r(A)=n-1,\\
+0,&r(A)<n-1.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{解答870}{394}
+设 $A_{m\times n},B_{s\times n}$，若齐次线性方程组
+$Ax=0$ 与 $Bx=0$ 同解，证明 $r(A)=r(B)$。
+\end{tcolorbox}
+\begin{solution}
+两齐次方程组 \(Ax=0\)、\(Bx=0\) 同解，
+表示它们有同一个零空间，
+即 \(\ker A=\ker B\)。
+两个矩阵的列数均为 \(n\)，
+应用秩-零度定理：
+\[
+r(A)=n-\dim\ker A
+=n-\dim\ker B=r(B).
+\]
+故
+\[
+\boxed{r(A)=r(B)}.
+\]
+行数 \(m,s\) 可以不同，并不影响结论。
+反之一般不成立。例如 \(A=(1,0),\ B=(0,1)\) 的秩都为 \(1\)，
+但零空间分别是 \(y\) 轴和 \(x\) 轴。
+\end{solution}
+
+\problem{解答871}{395}
+设 $A$ 为 $n$ 阶方阵，证明：
+\[
+r(A^n)=r(A^{n+1})=r(A^{n+2})=\cdots.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(K_j=\ker A^j\)（\(A^0=I\)），则
+\(K_0\subseteq K_1\subseteq\cdots\)。
+一旦 \(K_j=K_{j+1}\)，
+对任意 \(x\) 若 \(A^{j+2}x=0\)，
+则 \(Ax\in K_{j+1}=K_j\)，
+所以 \(A^{j+1}x=0\)，进而 \(K_{j+2}=K_{j+1}\)；
+重复归纳知此后不再增大。
+如果到 \(K_n\subsetneq K_{n+1}\) 仍严格增加，
+则从 \(K_0\) 到 \(K_{n+1}\) 必有 \(n+1\) 次严格包含，
+使 \(\dim K_{n+1}\ge n+1\)，与空间维数 \(n\) 矛盾。
+故
+\(K_n=K_{n+1}=\cdots\)。
+再由 \(r(A^j)=n-\dim K_j\)，得到
+\[
+\boxed{r(A^n)=r(A^{n+1})=r(A^{n+2})=\cdots}.
+\]
+\end{solution}
+
+\problem{解答872}{395}
+设 $A$ 为 $m\times n$ 矩阵，证明：
+$r(A)=r(A^{\mathrm T}A)$。
+\end{tcolorbox}
+\begin{solution}
+原印题面未写数域。按本章的实矩阵约定，
+对每个实列向量 \(x\)，
+\(x^\mathsf TA^\mathsf TAx=\|Ax\|^2\)。
+由此
+\[
+A^\mathsf TAx=0\Longleftrightarrow Ax=0.
+\]
+即 \(\ker(A^\mathsf TA)=\ker A\)。
+两矩阵均有 \(n\) 列，
+故由秩-零度定理
+\[
+\boxed{r(A^\mathsf TA)=r(A)}.
+\]
+实数条件在此有作用。若 \(A=(1,\mathrm i)^\mathsf T\)，
+则 \(r(A)=1\) 而 \(A^\mathsf TA=0\)。
+复数域中的对应结论是 \(r(A^\ast A)=r(A)\)，
+其中 \(A^\ast\) 在这句话中表示共轭转置。
+\end{solution}
+
+\problem{解答873}{395}
+设 $A,B$ 是两个 $n$ 阶方阵，证明：
+$r(AB)=r(B)$ 的充要条件是方程组
+$(AB)x=0$ 与 $Bx=0$ 有完全相同的解。
+\end{tcolorbox}
+\begin{solution}
+由 \(Bx=0\) 总可推出 \(ABx=0\)，
+有 \(\ker B\subseteq\ker(AB)\)。
+两矩阵作用于相同的 \(n\) 维变量空间，
+故
+\[
+r(AB)=r(B)\iff
+\dim\ker(AB)=\dim\ker B.
+\]
+结合上述包含关系及有限维子空间同维必相等，
+等价于
+\(\ker(AB)=\ker B\)，
+也就是两个齐次方程同解。
+原命题的充分性与必要性均得证。
+也可把 \(A\) 限制到 \(\operatorname{im}B\) 上。
+该限制的像为 \(\operatorname{im}(AB)\)，核为
+\(\operatorname{im}B\cap\ker A\)，由秩与零度的关系得到
+\(r(B)-r(AB)=\dim(\operatorname{im}B\cap\ker A)\)。
+\end{solution}
+
+\problem{解答874（I）}{396}
+设有线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=1,\\
+3x_1+2x_2+x_3+x_4-3x_5=a,\\
+x_2+2x_3+2x_4+6x_5=3,\\
+5x_1+4x_2+3x_3+3x_4-x_5=b.
+\end{cases}
+\]
+（I）当 $a,b$ 为何值时，此方程组有解？
+\end{tcolorbox}
+\begin{solution}
+原系数矩阵四行记作 \(R_1,R_2,R_3,R_4\)。
+从题面直接核查
+\[
+R_3=3R_1-R_2,\qquad R_4=2R_1+R_2,
+\]
+且 \(R_1,R_2\) 线性无关，所以系数秩为2。
+右端对应为 \(1,a,3,b\)，
+消去后两行的系数后，非齐次组相容当且仅当其右端也被消为零。
+这是因为余下的前两行系数矩阵为 \(2\times5\) 的满行秩矩阵，
+其列空间为 \(\mathbb R^2\)，可实现任意两维右端。
+因此相容条件是
+\[
+3=3\cdot1-a,\qquad b=2\cdot1+a.
+\]
+故有解的充要条件为
+\[
+\boxed{a=0,\qquad b=2}.
+\]
+\end{solution}
+
+\problem{解答874（II）}{396}
+设线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=1,\\
+3x_1+2x_2+x_3+x_4-3x_5=a,\\
+x_2+2x_3+2x_4+6x_5=3,\\
+5x_1+4x_2+3x_3+3x_4-x_5=b.
+\end{cases}
+\]
+（II）在有解的情况下，写出此方程组的一般解。
+\end{tcolorbox}
+\begin{solution}
+在 \(a=0,b=2\) 时，取自由变量
+\(x_3=u,x_4=v,x_5=w\)。
+由头两行方程解出
+\[
+x_1=u+v+5w-2,\qquad
+x_2=-2u-2v-6w+3.
+\]
+由于后两行是头两行的线性组合，
+这已经是全部解。因此通解为
+\[
+\boxed{x=
+\begin{pmatrix}-2\\3\\0\\0\\0\end{pmatrix}
++u\begin{pmatrix}1\\-2\\1\\0\\0\end{pmatrix}
++v\begin{pmatrix}1\\-2\\0\\1\\0\end{pmatrix}
++w\begin{pmatrix}5\\-6\\0\\0\\1\end{pmatrix}},
+\quad u,v,w\in\mathbb R.
+\]
+\end{solution}
+
+\problem{解答874（III）}{396}
+对方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=1,\\
+3x_1+2x_2+x_3+x_4-3x_5=a,\\
+x_2+2x_3+2x_4+6x_5=3,\\
+5x_1+4x_2+3x_3+3x_4-x_5=b
+\end{cases}
+\]
+（III）写出对应齐次线性方程组的一个基础解系。
+\end{tcolorbox}
+\begin{solution}
+设对应齐次组的三个列向量
+\[
+v_1=(1,-2,1,0,0)^\mathsf T,\quad
+v_2=(1,-2,0,1,0)^\mathsf T,\quad
+v_3=(5,-6,0,0,1)^\mathsf T.
+\]
+它们均由上问通解扣除特解而来，因此满足
+\(Av_i=0\)。
+其第3、4、5坐标分别形成三阶单位矩阵，
+所以三个向量线性无关。
+系数矩阵秩为2，零空间维数 \(5-2=3\)，
+因此一个基础解系为
+\[
+\boxed{\{v_1,v_2,v_3\}}.
+\]
+\end{solution}
+
+\problem{解答875（I）}{396}
+设方程组
+\[
+\begin{cases}
+x_1+2x_2-2x_3=0,\\
+2x_1-x_2+\lambda x_3=0,\\
+3x_1+x_2-x_3=0
+\end{cases}
+\]
+的系数矩阵为 $A$，且三阶非零方阵 $B$ 满足 $AB=O$。
+（I）求 $\lambda$。
+\end{tcolorbox}
+\begin{solution}
+题设 \(AB=0\) 且三阶方阵 \(B\ne0\)；
+故 \(A\) 必有非零核向量，从而 \(\det A=0\)。
+原题系数矩阵为
+\[
+A=\begin{pmatrix}
+1&2&-2\\
+2&-1&\lambda\\
+3&1&-1
+\end{pmatrix},
+\qquad \det A=5(\lambda-1).
+\]
+因此必要 \(\lambda=1\)；
+此时 \(A\) 的秩为2，存在非零核向量，
+以该向量作为 \(B\) 的一列、其他列取零，
+即可构造非零 \(B\) 满足 \(AB=0\)。
+所以
+\[
+\boxed{\lambda=1}.
+\]
+\end{solution}
+
+\problem{解答875（II）}{396}
+设方程组
+\[
+\begin{cases}
+x_1+2x_2-2x_3=0,\\
+2x_1-x_2+\lambda x_3=0,\\
+3x_1+x_2-x_3=0
+\end{cases}
+\]
+的系数矩阵为 $A$，三阶非零方阵 $B$ 满足 $AB=O$。
+（II）证明 $|B|=0$。
+\end{tcolorbox}
+\begin{solution}
+由上问 \(\lambda=1\)，
+\(\operatorname{rank}A=2\)，
+故 \(\dim\ker A=1\)。
+由于 \(AB=0\)，
+矩阵 \(B\) 的每一列都在 \(\ker A\) 内，
+因而 \(\operatorname{rank}B\le1<3\)，
+所以
+\[
+\boxed{\det B=0}.
+\]
+题设 \(B\ne0\)，所以实际上 \(r(B)=1\)。
+在第一问的参数下，所有这样的矩阵
+都是 \((0,1,1)^\mathsf T c^\mathsf T\)，其中 \(c\ne0\)。
+\end{solution}
+
+\problem{解答876}{397}
+设线性方程组
+\[
+\text{（I）}\quad
+\begin{cases}
+a_{11}x_1+\cdots+a_{1n}x_n=b_1,\\
+\vdots\\
+a_{m1}x_1+\cdots+a_{mn}x_n=b_m
+\end{cases}
+\]
+有解，证明方程组
+\[
+\text{（II）}\quad
+\begin{cases}
+a_{11}y_1+\cdots+a_{m1}y_m=0,\\
+\vdots\\
+a_{1n}y_1+\cdots+a_{mn}y_m=0
+\end{cases}
+\]
+的任一解 $(y_1,\ldots,y_m)^{\mathrm T}$
+必满足方程
+\[
+\text{（III）}\quad b_1y_1+\cdots+b_my_m=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+题设非齐次方程组（I）有解，
+故存在 \(x_0\) 使 \(Ax_0=b\)。
+（II）正是 \(A^\mathsf Ty=0\)。
+任取（II）的解 \(y\)，
+\[
+y^\mathsf Tb=y^\mathsf T Ax_0
+=(A^\mathsf Ty)^\mathsf T x_0=0.
+\]
+故
+\[
+\boxed{b_1y_1+\cdots+b_my_m=0},
+\]
+也就是（III）成立。
+\end{solution}
+
+\problem{解答877}{397}
+已知 $4$ 元 $2$ 个方程的齐次线性方程组的通解为
+\[
+x=k_1(1,0,2,3)^{\mathrm T}+k_2(0,1,-1,1)^{\mathrm T},
+\]
+$k_1,k_2$ 任意，求一个满足条件的方程组。
+\end{tcolorbox}
+\begin{solution}
+题给两个独立齐次解
+\[
+u_1=(1,0,2,3)^\mathsf T,\qquad
+u_2=(0,1,-1,1)^\mathsf T.
+\]
+设任一方程的系数行为 \((p,q,r,s)\)。要使 \(u_1,u_2\) 都是解，
+必须有 \(p+2r+3s=0\) 和 \(q-r+s=0\)。
+故全部可用的系数行是
+\[
+(p,q,r,s)=r(-2,1,1,0)+s(-3,-1,0,1).
+\]
+取 \((r,s)=(1,0),(0,1)\) 得两行 \(r_1=(-2,1,1,0)\)、\(r_2=(-3,-1,0,1)\)。
+以 \(r_1,r_2\) 为两行组成的矩阵秩为2，
+所以其四维零空间恰为二维，亦即
+\(\operatorname{span}\{u_1,u_2\}\)。
+故一个符合原要求的方程组是
+\[
+\boxed{\begin{cases}
+-2x_1+x_2+x_3=0,\\
+-3x_1-x_2+x_4=0.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{解答878}{398}
+给定矩阵
+\[
+B=\begin{pmatrix}
+1&-2&1&0&0\\
+1&-2&0&1&0\\
+1&-2&3&-2&0\\
+5&-6&0&0&1
+\end{pmatrix},
+\]
+其行向量都是齐次线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=0,\\
+3x_1+2x_2+x_3+x_4-3x_5=0,\\
+x_2+2x_3+2x_4+6x_5=0,\\
+5x_1+4x_2+3x_3+3x_4-x_5=0
+\end{cases}\tag{*}
+\]
+的解向量。问：$B$ 的 $4$ 个行向量是否构成方程组 $(*)$
+的基础解系？若不能，不用解方程组的方法，试求 $(*)$ 的一个基础解系。
+\end{tcolorbox}
+\begin{solution}
+题目原齐次方程的第三行等于第一行的3倍减去第二行，
+第四行等于第一行的2倍加上第二行，
+故系数矩阵秩为2，
+其五维变量的零空间维数为3。
+矩阵 \(B\) 的四个行向量已知都满足原齐次方程，
+但四个向量不可能同时构成\emph{维数为3的}基础解系。
+选择其第1、2、4行：
+\[
+v_1=(1,-2,1,0,0)^\mathsf T,\quad
+v_2=(1,-2,0,1,0)^\mathsf T,\quad
+v_3=(5,-6,0,0,1)^\mathsf T.
+\]
+它们的第3、4、5坐标形成单位矩阵，故线性无关。
+既在零空间内且数量等于零空间维数，
+\[
+\boxed{\text{第1、2、4行构成原齐次组的基础解系}}.
+\]
+这没有重新求解原方程组，而仅用秩及已知解向量。
+记 \(B\) 的各行为 \(R_1,R_2,R_3,R_4\)。可直接核验
+\(R_3=3R_1-2R_2\)，所以第 3 行可以由所选基础解系表示。
+\end{solution}
+
+\problem{解答879}{398}
+设 $A$ 是 $m\times n$ 矩阵，$r(A)=m$，
+$B$ 是 $n\times(n-m)$ 矩阵，$r(B)=n-m$，且满足
+$AB=O$。
+证明：若 $\eta$ 是齐次方程组 $Ax=0$ 的解，则必存在唯一的 $\xi$，
+使得 $B\xi=\eta$。
+\end{tcolorbox}
+\begin{solution}
+由 \(r(A)=m\)，
+\(\dim\ker A=n-m\)。
+\(AB=0\) 给出
+\(\operatorname{im}B\subseteq\ker A\)，
+而 \(r(B)=n-m\) 又意味着
+\(\dim\operatorname{im}B=\dim\ker A\)，
+所以
+\(\operatorname{im}B=\ker A\)。
+于是任取 \(A\eta=0\) 都存在 \(\xi\) 使
+\(B\xi=\eta\)。
+若还存在 \(\widetilde\xi\) 也满足，
+则 \(B(\xi-\widetilde\xi)=0\)；
+但 \(B\) 的列数是 \(n-m\)，秩同为 \(n-m\)，
+即零空间只含零向量。
+故 \(\xi=\widetilde\xi\)，存在性与唯一性得证。
+\end{solution}
+
+\problem{解答880}{398}
+设方程 $XA=B$，其中
+\[
+A=\begin{pmatrix}1&-1&1\\1&1&0\\2&0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&-1&a\\4&0&b\\0&-2&c\end{pmatrix}.
+\]
+问 $a,b,c$ 为何值时，方程有解？
+\end{tcolorbox}
+\begin{solution}
+原矩阵
+\(A=\begin{pmatrix}1&-1&1\\1&1&0\\2&0&1\end{pmatrix}\)
+第三行等于前两行之和，前两行独立。
+设前两行分别为 \(R_1,R_2\)，则
+\(sR_1+tR_2=(s+t,-s+t,s)\)。
+这说明行空间中所有向量满足 \(2y_3=y_1-y_2\)；
+反过来，若此式成立，取 \(s=y_3,\ t=(y_1+y_2)/2\) 便得到
+\((y_1,y_2,y_3)=sR_1+tR_2\)。
+矩阵方程 \(XA=B\) 可解当且仅当 \(B\) 每行属于该行空间。
+原书 \(B\) 三行依次为
+\((1,-1,a),(4,0,b),(0,-2,c)\)，
+所以必要并充分的条件是
+\[
+2a=1-(-1)=2,\quad
+2b=4-0=4,\quad
+2c=0-(-2)=2.
+\]
+因此
+\[
+\boxed{a=1,\qquad b=2,\qquad c=1}.
+\]
+在这组参数下，一个特解为
+\[
+X_0=\begin{pmatrix}1&0&0\\2&2&0\\1&-1&0\end{pmatrix}.
+\]
+因为 \(A\) 的左零空间由 \((-1,-1,1)\) 张成，
+全部解为 \(X=X_0+u(-1,-1,1)\)，其中 \(u\) 为任意三维列向量。
+\end{solution}
+
+\problem{解答881}{399}
+已知方程组（I）、（II）是同解方程组，
+试确定（I）中的系数 $a,b,c$，其中
+\[
+\text{（I）}\quad
+\begin{cases}
+-2x_1+x_2+ax_3-5x_4=1,\\
+x_1+x_2+x_3+bx_4=2,\\
+3x_1+x_2+x_3+2x_4=c,
+\end{cases}
+\quad
+\text{（II）}\quad
+\begin{cases}
+x_1+x_4=1,\\
+x_2-2x_4=2,\\
+x_3+x_4=-1.
+\end{cases}
+\]
+\end{tcolorbox}
+\begin{solution}
+方程组（II）等价于
+\[
+x_1=1-t,\quad x_2=2+2t,\quad
+x_3=-1-t,\quad x_4=t,\qquad t\in\mathbb R.
+\]
+若（I）与（II）同解，则上述所有解都须满足（I）：
+代入（I）第一式左端得到
+\(-a-(a+1)t\)，要求恒等于1，
+故 \(a=-1\)；代入第二式左端得到 \(2+bt\)，
+要求恒等于2，故 \(b=0\)；
+代入第三式得到4，故 \(c=4\)。
+反过来，当 \(a=-1,b=0,c=4\)，
+（I）三个方程分别可写为
+\[
+-2x_1+x_2-x_3-5x_4=1,\quad
+x_1+x_2+x_3=2,\quad
+3x_1+x_2+x_3+2x_4=4.
+\]
+前三列构成的三阶子式为
+\(\det\begin{pmatrix}-2&1&-1\\1&1&1\\3&1&1\end{pmatrix}=4\ne0\)，
+所以（I）的系数矩阵秩为3。前面已经证明（I）包含（II）
+的一维仿射解集，二者维数相同，故解集相同。
+所以
+\[
+\boxed{a=-1,\quad b=0,\quad c=4}.
+\]
+\end{solution}
+
+\problem{解答882}{399}
+设 $A$ 是 $m\times n$ 矩阵，
+$b$ 为 $m$ 维列向量，
+$b^0=(0,\ldots,0,1)^{\mathrm T}$ 为 $n+1$ 维列向量。
+证明：$Ay=b$ 有解的充要条件是
+$B^{\mathrm T}x=b^0$ 无解，其中 $B=(A,b)$。
+\end{tcolorbox}
+\begin{solution}
+按题意令 \(B=(A,b)\) 为 \(m\times(n+1)\) 矩阵，
+\(b^0=(0,\ldots,0,1)^\mathsf T\) 长度 \(n+1\)。
+将第二个方程组写成 \(A^\mathsf Tx=0,\ b^\mathsf Tx=1\)。
+
+若 \(Ay=b\) 有解，取其一解 \(y_0\)，则每个满足 \(A^\mathsf Tx=0\)
+的 \(x\) 都有 \(b^\mathsf Tx=y_0^\mathsf TA^\mathsf Tx=0\)，
+不可能同时满足 \(b^\mathsf Tx=1\)，故 \(B^\mathsf Tx=b^0\) 无解。
+
+反过来，若 \(B^\mathsf Tx=b^0\) 无解，增广后的秩必增加 \(1\)，
+即 \(r(B^\mathsf T\mid b^0)=r(B^\mathsf T)+1\)。
+另一方面，
+\[
+(B^\mathsf T\mid b^0)=
+\begin{pmatrix}A^\mathsf T&0\\b^\mathsf T&1\end{pmatrix}
+\]
+可用最后一列的倍数消去最后一行的 \(b^\mathsf T\)，故其秩是
+\(r(A^\mathsf T)+1\)。
+比较可得 \(r(B^\mathsf T)=r(A^\mathsf T)\)，
+即 \(r(A\mid b)=r(A)\)。因此 \(Ay=b\) 有解。
+\end{solution}
+
+\problem{解答883}{399}
+已知非齐次线性方程组 $Ax=b$ 有特解
+\[
+\eta_1=(1,0,2)^{\mathrm T},\qquad
+\eta_2=(-1,2,-1)^{\mathrm T},\qquad
+\eta_3=(1,0,0)^{\mathrm T},
+\]
+且 $r(A)=1$，求方程组 $Ax=b$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+原组 \(Ax=b\) 已知特解
+\(\eta_1=(1,0,2)^\mathsf T\)。
+另两个特解与之的差是齐次解：
+\[
+u_1=\eta_2-\eta_1=(-2,2,-3)^\mathsf T,\quad
+u_2=\eta_3-\eta_1=(0,0,-2)^\mathsf T.
+\]
+这两个向量显然线性无关。
+因 \(A\) 作用于三维变量空间且 \(r(A)=1\)，
+由秩-零度定理 \(\dim\ker A=3-1=2\)，
+故 \(\{u_1,u_2\}\) 是基础解系。
+因此非齐次通解为
+\[
+\boxed{
+x=\begin{pmatrix}1\\0\\2\end{pmatrix}
++s\begin{pmatrix}-2\\2\\-3\end{pmatrix}
++t\begin{pmatrix}0\\0\\-2\end{pmatrix}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+\problem{解答884（I）}{400}
+判断正误：
+（I）若 $Ax=0$ 只有零解，那么 $Ax=b$ 有唯一解。
+反之是否成立？
+\end{tcolorbox}
+\begin{solution}
+命题「\(Ax=0\) 只有零解，则 \(Ax=b\) 有唯一解」
+一般是\textbf{错误}的：
+前提只保证 \(\ker A=\{0\}\)，
+即若有解则唯一，不能保证 \(b\in\operatorname{im}A\)。
+例如
+\(A=\begin{pmatrix}1\\0\end{pmatrix}\)
+为 \(2\times1\) 矩阵，而 \(b=(0,1)^\mathsf T\)；
+此时 \(Ax=0\) 只有零解，
+但 \(Ax=b\) 无解。
+\textbf{反命题正确}：
+若 \(Ax=b\) 有唯一解，
+假设存在非零 \(v\in\ker A\)，
+则任取该解 \(x_0\)，
+\(x_0+tv\) 都是不同的解，与唯一性矛盾。
+故 \(\ker A=\{0\}\)。
+\end{solution}
+
+\problem{解答884（II）}{400}
+判断正误：
+（II）若 $Ax=0$ 有无穷多解，那么 $Ax=b$ 有无穷多解。
+\end{tcolorbox}
+\begin{solution}
+命题\textbf{错误}。
+齐次组 \(Ax=0\) 有无穷多解仅说明
+\(\ker A\ne\{0\}\)，
+对非齐次方程的相容性没有保证。
+例如零矩阵 \(A=(0)\) 给出 \(Ax=0\)
+有无穷多解，而 \(Ax=1\) 无解。
+若另有 \(Ax=b\) 相容这一条件，
+它才会有无穷多解。
+\end{solution}
+
+\problem{解答884（III）}{400}
+判断正误：
+（III）若 $Ax=b$ 有两个不同的解，则 $Ax=0$ 只有无穷多解。
+\end{tcolorbox}
+\begin{solution}
+命题\textbf{正确}。
+设 \(x_1\ne x_2\) 且 \(Ax_1=Ax_2=b\)，
+则 \(v=x_1-x_2\ne0\)，并有
+\(Av=Ax_1-Ax_2=0\)。
+所以对任意实数 \(t\)，
+\(tv\) 是齐次组的解，
+且 \(t\) 不同产生不同向量。
+因此 \(Ax=0\) 有无穷多解。
+\end{solution}
+
+\problem{解答885}{400}
+求向量组
+\[
+\alpha_1=(2,1,3,-1)^{\mathrm T},\quad
+\alpha_2=(3,-1,2,0)^{\mathrm T},\quad
+\alpha_3=(1,3,4,-2)^{\mathrm T},\quad
+\alpha_4=(4,-3,1,1)^{\mathrm T}
+\]
+的秩及一个极大无关组，并将其余向量用该极大无关组线性表示。
+\end{tcolorbox}
+\begin{solution}
+由题给各分量可直接核查两组线性关系
+\[
+\alpha_3=2\alpha_1-\alpha_2,\qquad
+\alpha_4=-\alpha_1+2\alpha_2.
+\]
+而
+\(\alpha_1=(2,1,3,-1)^\mathsf T\)、
+\(\alpha_2=(3,-1,2,0)^\mathsf T\)
+的前两个坐标组成的二阶子式为 \(-5\ne0\)，故线性无关。
+故向量组的秩为 \(\boxed{2}\)，
+一个极大无关组为
+\(\boxed{\{\alpha_1,\alpha_2\}}\)，
+其余向量的表示式即前述两式。
+\end{solution}
+
+\problem{解答886}{400}
+设 $n$ 阶矩阵 $A$ 和 $B$ 均为非零矩阵，
+$AB=O$，$A^*\ne O$，问齐次线性方程组
+$Bx=0$ 的基础解系含有多少个线性无关的解向量？
+证明你的结论。
+\end{tcolorbox}
+\begin{solution}
+题设 \(A^*\ne0\)（这里 \(A^*\) 为伴随矩阵），
+说明 \(A\) 至少有一个非零 \((n-1)\) 阶子式，
+故 \(r(A)\ge n-1\)。
+又 \(AB=0\) 且 \(B\ne0\)，
+若 \(A\) 可逆则左乘 \(A^{-1}\) 导致 \(B=0\)，矛盾，
+所以 \(r(A)\le n-1\)。
+于是 \(r(A)=n-1\)，\(\dim\ker A=1\)。
+由 \(AB=0\)，
+\(B\) 的所有列向量都在这个一维核空间内，
+故 \(r(B)\le1\)；
+又 \(B\ne0\)，所以 \(r(B)=1\)。
+因此齐次组 \(Bx=0\) 的基础解系有
+\[
+\boxed{n-r(B)=n-1\text{ 个向量}}.
+\]
+\end{solution}
+
+\problem{解答887}{401}
+已知非齐次方程组 $Ax=b$ 的三个解向量
+$\eta_1,\eta_2,\eta_3$，且 $r(A)=1$，
+\[
+\eta_1+\eta_2=(1,2,3)^{\mathrm T},\quad
+\eta_2+\eta_3=(0,-1,1)^{\mathrm T},\quad
+\eta_1+\eta_3=(1,0,-1)^{\mathrm T}.
+\]
+试求 $Ax=b$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+由已知三个和向量
+\[
+s_{12}=\eta_1+\eta_2=(1,2,3)^\mathsf T,\quad
+s_{23}=\eta_2+\eta_3=(0,-1,1)^\mathsf T,\quad
+s_{13}=\eta_1+\eta_3=(1,0,-1)^\mathsf T,
+\]
+可分别求出
+\[
+\eta_1=\frac{s_{12}+s_{13}-s_{23}}2
+=\left(1,\frac32,\frac12\right)^\mathsf T,
+\]
+\[
+\eta_2=\frac{s_{12}+s_{23}-s_{13}}2
+=\left(0,\frac12,\frac52\right)^\mathsf T,\qquad
+\eta_3=\frac{s_{23}+s_{13}-s_{12}}2
+=\left(0,-\frac32,-\frac32\right)^\mathsf T.
+\]
+非齐次组秩 \(r(A)=1\)，
+其三维变量的齐次零空间维数为2。
+两个差向量
+\[
+u_1=\eta_2-\eta_1=(-1,-1,2)^\mathsf T,\quad
+u_2=\eta_3-\eta_1=(-1,-3,-2)^\mathsf T
+\]
+的前两个坐标组成的二阶子式为 \(3-1=2\ne0\)，
+所以两向量线性无关，构成对应齐次组的基础解系。
+故
+\[
+\boxed{
+x=\begin{pmatrix}1\\3/2\\1/2\end{pmatrix}
++s\begin{pmatrix}-1\\-1\\2\end{pmatrix}
++t\begin{pmatrix}-1\\-3\\-2\end{pmatrix}},
+\qquad s,t\in\mathbb R.
+\]
+书后所选特解 \((0,-1/2,1/2)^\mathsf T\) 等于
+\(\eta_1+\tfrac12(u_1+u_2)\)。
+书后的两条方向向量分别为 \(-u_2\) 和 \(u_1-u_2\)，
+二者的张成空间与 \(\operatorname{span}\{u_1,u_2\}\) 相同，
+故两个通解等价。
+\end{solution}
+
+\problem{解答888}{401}
+设 $A=(a_{ij})_{3\times3}$ 为实矩阵，且满足
+$a_{ij}=A_{ij}$（$i=1,2,3$；$j=1,2,3$），
+$a_{33}=-1$，$|A|=1$，其中 $A_{ij}$ 为代数余子式，
+求解方程
+\[
+Ax=\begin{pmatrix}0\\0\\1\end{pmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+题目给出每个元素等于其同位置代数余子式，
+故由伴随矩阵定义有
+\(\operatorname{adj}(A)=A^\mathsf T\)。
+又 \(\det A=1\)，因此
+\[
+AA^\mathsf T=A\operatorname{adj}(A)=I_3.
+\]
+所以 \(A\) 为实正交矩阵。
+其第三行是单位向量，题给
+\(a_{33}=-1\)，由平方和
+\(a_{31}^2+a_{32}^2+a_{33}^2=1\)
+得到 \(a_{31}=a_{32}=0\)。
+同理第三列亦只有 \(a_{33}=-1\) 非零。
+求解 \(Ax=e_3\) 时，
+\(x=A^{-1}e_3=A^\mathsf Te_3\) 为 \(A\) 第三行的转置，
+所以
+\[
+\boxed{x=(0,0,-1)^\mathsf T}.
+\]
+\end{solution}
+
+\problem{解答889（I）}{401}
+设 $\eta_1$ 与 $\eta_2$ 是非齐次线性方程组
+$Ax=b$ 的两个不同解（$A$ 是 $m\times n$ 矩阵），
+$\xi$ 是对应的齐次方程组 $Ax=0$ 的一个非零解。
+（I）证明向量组 $\eta_1,\eta_1-\eta_2$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+题设称非齐次方程 \(Ax=b\)，按「非齐次」
+的通常含义 \(b\ne0\)。
+设有线性关系
+\(c_1\eta_1+c_2(\eta_1-\eta_2)=0\)。
+左乘 \(A\) 得
+\(c_1 b+c_2(b-b)=c_1b=0\)，
+故 \(c_1=0\)。
+又 \(\eta_1-\eta_2\ne0\)
+（两特解不同），于是 \(c_2=0\)。
+所以
+\[
+\boxed{\eta_1,\ \eta_1-\eta_2\text{ 线性无关}}.
+\]
+若允许 \(b=0\)，此命题一般不成立；
+这里使用的是原书给出的「非齐次」前提。
+例如令 \(A=(0,1)\)、\(b=0\)，取
+\(\eta_1=(1,0)^\mathsf T,\ \eta_2=(2,0)^\mathsf T\)。
+这时 \(\eta_1-\eta_2=-\eta_1\)，两向量线性相关。
+\end{solution}
+
+\problem{解答889（II）}{401}
+设 $\eta_1$ 与 $\eta_2$ 是非齐次线性方程组
+$Ax=b$ 的两个不同解（$A$ 为 $m\times n$ 矩阵），
+$\xi$ 为 $Ax=0$ 的一个非零解。
+（II）若 $r(A)=n-1$，则向量组 $\xi,\eta_1,\eta_2$
+线性相关。证明之。
+\end{tcolorbox}
+\begin{solution}
+由 \(r(A)=n-1\)，
+\(\dim\ker A=1\)。
+因 \(\xi\ne0\) 且 \(A\xi=0\)，
+零空间恰为 \(\operatorname{span}\{\xi\}\)。
+两非齐次特解之差
+\(\eta_1-\eta_2\in\ker A\)，
+所以存在实数 \(t\)，使
+\[
+\eta_1-\eta_2=t\xi.
+\]
+因此
+\[
+\boxed{-t\xi+\eta_1-\eta_2=0}
+\]
+是三向量的非平凡线性关系，
+故 \(\xi,\eta_1,\eta_2\) 线性相关。
+\end{solution}
+
+\problem{解答890}{402}
+设 $A$ 是 $n$ 阶矩阵，
+$\alpha_1,\alpha_2,\ldots,\alpha_n$ 为 $n$ 个线性无关的 $n$ 维列向量，
+证明：$r(A)=n$ 的充要条件为
+$A\alpha_1,A\alpha_2,\ldots,A\alpha_n$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+令 \(P=(\alpha_1,\ldots,\alpha_n)\)。
+题设这 \(n\) 个 \(n\) 维向量线性无关，
+所以 \(P\) 可逆。
+映射后的列向量组成矩阵
+\[
+(AP)=(A\alpha_1,\ldots,A\alpha_n).
+\]
+它们线性无关当且仅当
+\(\det(AP)\ne0\)；
+由行列式乘法性
+\(\det(AP)=\det A\det P\)，
+而 \(\det P\ne0\)，
+故等价于 \(\det A\ne0\)，
+亦即 \(r(A)=n\)。
+原题充要条件得证。
+\end{solution}

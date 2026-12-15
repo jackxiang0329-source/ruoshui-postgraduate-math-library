@@ -1,0 +1,374 @@
+% 由原书同章多个TeX主卷和补遗逐框并章；保留原题面及原有解答。
+\section{高等数学第02章：数列极限}
+
+\subsection{原书 PDF 物理第17页}
+% >>> SOURCE chapters/高等数学/07-数列极限强化第9页.tex
+% 历史原节标题：第二章\quad 数列极限：强化训练（原书第9页）
+\noindent\textbf{原书来源：}《2023张宇1000题 数一 习题分册》，PDF物理第17页（印刷第9页）。
+第4题指数按原印录入。第8题保留原印，解析区分绝对值趋于无穷与趋于正无穷。
+\problem{第二章·强化1}{17}
+已知数列 $\{x_n\}$ 满足
+$x_{n+2}-\frac43x_{n+1}+\frac13x_n=0$（$n=1,2,\ldots$），
+且 $x_1=1,x_2=2$，则 $\{x_n\}$ 收敛于（\quad）。
+（A）$1$；（B）$-1$；（C）$5/2$；（D）$-5/2$。
+\end{tcolorbox}
+\begin{solution}
+将递推式改写为 \(x_{n+2}-x_{n+1}=(x_{n+1}-x_n)/3\)。
+由于 \(x_2-x_1=1\)，归纳得 \(x_{n+1}-x_n=3^{-(n-1)}\)。
+因此
+\[
+x_n=1+\sum_{j=1}^{n-1}3^{-(j-1)}
+=1+\frac32(1-3^{-(n-1)}).
+\]
+故 \(\lim_{n\to\infty}x_n=\boxed{5/2}\)，选 (C)。
+\end{solution}
+
+
+\problem{第二章·强化2}{17}
+设 $\displaystyle x_n=1+\frac1{1+2}+\frac1{1+2+3}
++\cdots+\frac1{1+2+\cdots+n}$，求 $\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+$x_n=\sum_{k=1}^n\frac2{k(k+1)}
+=2\sum_{k=1}^n(\frac1k-\frac1{k+1})
+=2(1-\frac1{n+1})$，故极限为 $\boxed2$。
+\end{solution}
+
+
+\problem{第二章·强化3}{17}
+设 $\displaystyle x_n=(1+\frac1{n^2})(1+\frac2{n^2})\cdots(1+\frac n{n^2})$，
+求 $\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+取对数得 \(\ln x_n=\sum_{k=1}^n\ln(1+k/n^2)\)。
+对 \(u\ge0\)，
+\[
+0\le u-\ln(1+u)=\int_0^u\frac{t}{1+t}\,dt\le\frac{u^2}{2}.
+\]
+代入 \(u=k/n^2\)，逐项相加，得到
+\[
+0\le\frac{n+1}{2n}-\ln x_n
+\le\frac{1}{2n^4}\sum_{k=1}^n k^2
+=\frac{(n+1)(2n+1)}{12n^3}\longrightarrow0.
+\]
+所以 \(\ln x_n\to1/2\)，从而 \(\boxed{x_n\to e^{1/2}}\)。
+\end{solution}
+
+% 历史原节标题：2023张宇数一第二章数列极限补遗
+% 题干逐题对照原PDF扫描：物理17页第二章强化4、8(I)(II)，物理22页第四章强化16。
+% 第二章第8题原书q>1时强断言lim a_n=∞，可能存在正负号条件缺失，仅在TeX源码注释中标注疑点。
+% 历史补录题框现均有独立解析。
+\problem{第二章·强化4}{17}
+设 $x>0$，$n$ 为正整数，记
+\[
+f(x)=\lim_{n\to\infty} n^2
+\left[x^{\frac1{nx}}-x^{\frac1{(n+1)x}}\right].
+\]
+求 $f'(x)$。 
+% 原PDF物理17页放大核查，两个指数分别是1/(nx)和1/((n+1)x)，不是1/n与1/(n+1)。
+
+\end{tcolorbox}
+\begin{solution}
+固定 $x>0$，记 $A=\ln(x)/x$。由中值定理，存在
+$\theta_n\in(1/(n+1),1/n)$ 使
+\[
+n^2\bigl(e^{A/n}-e^{A/(n+1)}\bigr)=\frac{n}{n+1}A e^{A\theta_n}\longrightarrow A.
+\]
+该式也覆盖 $x=1$ 的 $A=0$ 情形。原极限对每个 $x>0$ 都给出 $f(x)=\ln(x)/x$；
+直接对所得函数求导，得 $\boxed{f'(x)=(1-\ln x)/x^2}$。
+\end{solution}
+
+
+\problem{第二章·强化5}{17}
+设 $a>0$，求
+$\displaystyle\lim_{n\to\infty}n^2
+\left(\arctan\frac an-\arctan\frac a{n+1}\right)$。
+\end{tcolorbox}
+\begin{solution}
+由拉格朗日中值定理，对某
+$\xi_n\in(a/(n+1),a/n)$ 有
+\[
+\arctan(a/n)-\arctan(a/(n+1))
+=\frac{a}{n(n+1)}\frac1{1+\xi_n^2}.
+\]
+故极限为 $\boxed a$。
+\end{solution}
+
+
+\problem{第二章·强化6}{17}
+设 $\displaystyle F(x,y)=\frac{f(y-x)}{2x}$，
+$F(1,y)=y^2/2-y+5$，$x_0>0$，
+$x_1=F(x_0,2x_0),\ldots,x_{n+1}=F(x_n,2x_n)$。
+证明 $\lim_{n\to\infty}x_n$ 存在，并求该极限。
+\end{tcolorbox}
+\begin{solution}
+取 $y=u+1$，由 $f(y-1)/2=y^2/2-y+5$ 得 $f(u)=u^2+9$。
+所以 $x_{n+1}=(x_n^2+9)/(2x_n)$。只要 $x_n>0$ 就有
+\[
+x_{n+1}-3=\frac{(x_n-3)^2}{2x_n}\ge0.
+\]
+因 $x_0>0$，归纳得各项有定义，且 $x_n\ge3$（$n\ge1$）。对 $n\ge1$，
+$x_{n+1}-x_n=(9-x_n^2)/(2x_n)\le0$，仅当 $x_n=3$ 取等。
+数列从 $x_1$ 起单调有下界，设极限为 $L\ge3$。由于 $L>0$，可在递推式中取极限，
+得 $L^2=9$，故 $\boxed{L=3}$。
+\end{solution}
+
+
+\problem{第二章·强化7（1）}{17}
+设 $x_1>0,\ x_{n+1}=\ln(1+x_n)$，
+求 $\displaystyle\lim_{n\to\infty}\left(\frac1{x_n}-\frac1{x_{n+1}}\right)$。
+\end{tcolorbox}
+\begin{solution}
+对 $t>0$，有 $0<\ln(1+t)=\int_0^t(1+u)^{-1}\,du<t$。
+因此 $x_n$ 递减且始终为正，极限 $L\ge0$ 满足 $L=\ln(1+L)$。上面的严格不等式排除 $L>0$，故 $L=0$。
+对 $x\to0^+$，
+\[
+\frac1x-\frac1{\ln(1+x)}=\frac{\ln(1+x)-x}{x\ln(1+x)}
+\longrightarrow-\frac12,
+\]
+其中分子为 $-x^2/2+O(x^3)$，分母与 $x^2$ 等价。取 $x=x_n$ 即得 $\boxed{-1/2}$。
+\end{solution}
+
+
+\problem{第二章·强化7（2）}{17}
+接上题，求
+$\displaystyle\lim_{n\to\infty}
+\left(\frac{x_n}{x_{n+1}}\right)^{1/x_n}$。
+\end{tcolorbox}
+\begin{solution}
+由上题 $x_n\to0^+$，
+$\frac{x_n}{x_{n+1}}
+=\frac{x_n}{\ln(1+x_n)}
+=1+\frac12x_n+O(x_n^2)$。
+取对数并除以 $x_n$ 得极限 $1/2$，
+故原极限为 $\boxed{e^{1/2}}$。
+\end{solution}
+
+
+\problem{第二章·强化8（1）}{17}
+证明下列结论：设比值极限
+\[
+\lim_{n\to\infty}\left|\frac{a_n}{a_{n-1}}\right|=q.
+\]
+若 $q<1$，则 $\displaystyle\lim_{n\to\infty}a_n=0$；
+若 $q>1$，则 $\displaystyle\lim_{n\to\infty}a_n=\infty$。
+% 【原书疑点】后半原印是lim a_n=无穷大，但对一般负号交错项不足以推得正无穷，保留原印不擅加条件。
+
+\end{tcolorbox}
+\begin{solution}
+比值在充分大的 $n$ 上有定义，因此可取 $N$ 使 $a_N\ne0$，且以下估计对所有 $n>N$ 成立。
+若 $q<1$，取 $q<r<1$。由极限定义，充分大的 $n$ 满足 $|a_n|\le r|a_{n-1}|$，
+逐次相乘得 $|a_n|\le |a_N|r^{n-N}\to0$，故 $a_n\to0$。
+若 $q>1$，取 $1<r<q$（若 $q=+\infty$，取任意 $r>1$）。
+同理有 $|a_n|\ge |a_N|r^{n-N}\to+\infty$。
+原印的 $\infty$ 在此可理解为无符号的无穷大。若要求 $a_n\to+\infty$，还须 $a_n$ 最终为正。
+例如 $a_n=(-2)^n$ 满足 $q=2$，但正、负项子列分别趋于 $+\infty$ 和 $-\infty$。
+\end{solution}
+
+
+\problem{第二章·强化8（2）}{17}
+证明下列结论：设根值极限
+\[
+\lim_{n\to\infty}\sqrt[n]{|a_n|}=q.
+\]
+若 $q<1$，则 $\displaystyle\lim_{n\to\infty}a_n=0$；
+若 $q>1$，则 $\displaystyle\lim_{n\to\infty}a_n=\infty$。
+% 【原书疑点】根值是|a_n|，q>1只能保证绝对值趋于无穷的适当结论，保留原印“lim a_n=∞”。
+
+\end{tcolorbox}
+\begin{solution}
+若 $q<1$，取 $q<r<1$。充分大的 $n$ 满足 $\sqrt[n]{|a_n|}\le r$，
+故 $0\le |a_n|\le r^n\to0$，从而 $a_n\to0$。
+若 $q>1$，取 $1<r<q$（若 $q=+\infty$，取任意 $r>1$）。
+充分大的 $n$ 满足 $\sqrt[n]{|a_n|}\ge r$，故 $|a_n|\ge r^n\to+\infty$。
+该结论表示绝对值趋于无穷大。若要求 $a_n\to+\infty$，还须 $a_n$ 最终为正。
+例如 $a_n=-2^n$ 的根值极限为 $2$，但 $a_n\to-\infty$。
+\end{solution}
+
+
+\problem{第二章·强化9}{17}
+设 $x_0$ 为任意正数，
+$\displaystyle x_n=\frac{2022}{2023}x_{n-1}
++\frac1{x_{n-1}^{2022}}$（$n=1,2,\ldots$）。
+证明 $\lim x_n$ 存在并求极限。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=2023^{1/2023}\)，在 \(x>0\) 上设
+\(T(x)=2022x/2023+x^{-2022}\)。
+由于 \(T'(x)=2022/2023-2022/x^{2023}\)，
+\(T\) 在 \((0,L)\) 上递减，在 \((L,+\infty)\) 上递增。
+又 \(L^{-2022}=L/2023\)，所以 \(T(L)=L\)，即所有正 \(x\) 都满足 \(T(x)\ge L\)。
+而
+\[
+T(x)-x=\frac{2023-x^{2023}}{2023x^{2022}}\le0\qquad(x\ge L).
+\]
+由 \(x_0>0\) 得 \(x_1\ge L\)，并归纳得 \(L\le x_{n+1}\le x_n\)（\(n\ge1\)）。
+故 \(x_n\to M\) 且 \(M\ge L>0\)。
+在递推式中取极限合法，由 \(M=T(M)\) 得 \(M^{2023}=2023\)，
+因此 \(\boxed{M=2023^{1/2023}}\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第18页}
+
+
+% <<< SOURCE chapters/高等数学/07-数列极限强化第9页.tex
+
+
+% >>> SOURCE chapters/高等数学/08-数列极限巩固第10页.tex
+% 历史原节标题：第二章\quad 数列极限：巩固提高（原书第10页）
+\noindent\textbf{原书来源：}《2023张宇1000题 数一 习题分册》，PDF物理第18页（印刷第10页）。
+原题编号在本“巩固提高”栏内重新从1开始，区别于前页“强化训练”。
+\problem{第二章·巩固1}{18}
+设 $a,b$ 均为大于1的实数，求
+$\displaystyle\lim_{n\to\infty}
+\frac{a^{1/n}-a^{1/(n+1)}}{b^{1/n}-b^{1/(n+1)}}$。
+（A）$\ln(a/b)$；（B）$\ln a/\ln b$；
+（C）$b\ln a/(a\ln b)$；（D）$a\ln a/(b\ln b)$。
+\end{tcolorbox}
+\begin{solution}
+对固定 $c>1$，令 $h(t)=c^t$，
+由中值定理
+$c^{1/n}-c^{1/(n+1)}
+=c^{\xi_n}\ln c/[n(n+1)]$，
+其中 $\xi_n\in(1/(n+1),1/n)$，故 $c^{\xi_n}\to1$。
+两式相除得 $\boxed{\ln a/\ln b}$，选（B）。
+\end{solution}
+
+
+\problem{第二章·巩固2}{18}
+记 $a_n=\int_0^{+\infty}x^ne^{-x}\,\mathrm dx$（$n=0,1,2,\ldots$），
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=0}^n\frac1{a_k}$。
+\end{tcolorbox}
+\begin{solution}
+有 \(a_0=1\)。对 \(n\ge1\)，先在 \([0,R]\) 上分部积分：
+\[
+\int_0^R x^n e^{-x}\,dx=-R^n e^{-R}
++n\int_0^R x^{n-1}e^{-x}\,dx.
+\]
+因为 \(R^n e^{-R}\to0\)，由 \(a_0=1\) 归纳得各反常积分收敛，
+且 \(a_n=n a_{n-1}=n!\)。
+所以 \(\sum_{k=0}^n1/a_k=\sum_{k=0}^n1/k!\)，
+由指数函数在 \(1\) 处的级数得极限 \(\boxed e\)。
+\end{solution}
+
+
+\problem{第二章·巩固3（1）}{18}
+设数列 $\{x_n\}$ 满足 $0<x_1<1$，
+$\ln(1+x_n)=e^{x_{n+1}}-1$（$n=1,2,\ldots$）。
+证明当 $0<x<1$ 时，
+$\ln(1+x)<x<e^x-1$。
+\end{tcolorbox}
+\begin{solution}
+令 $u(x)=x-\ln(1+x)$，$u(0)=0$，
+$u'(x)=x/(1+x)>0$（$x>0$），故 $\ln(1+x)<x$。
+令 $v(x)=e^x-1-x$，$v(0)=0$，
+$v'(x)=e^x-1>0$，故 $x<e^x-1$。
+\end{solution}
+
+
+\problem{第二章·巩固3（2）}{18}
+接上题，证明 $\lim_{n\to\infty}x_n$ 存在，并求该极限。
+\end{tcolorbox}
+\begin{solution}
+若 $0<x_n<1$，由 $e^{x_{n+1}}=1+\ln(1+x_n)>1$ 得 $x_{n+1}>0$。
+对任意正数 $s$ 都有 $s<e^s-1$，故
+$x_{n+1}<e^{x_{n+1}}-1
+=\ln(1+x_n)<x_n<1$。
+从 $0<x_1<1$ 出发归纳可知，上述不等式对每一步均成立。
+故 $x_n$ 单调递减且下界为0，存在极限 $L\ge0$。
+取极限得 $\ln(1+L)=e^L-1$；
+若 $L>0$，则 $\ln(1+L)<L<e^L-1$，矛盾。
+所以 $\boxed{L=0}$。
+\end{solution}
+
+
+\problem{第二章·巩固4}{18}
+设 $f$ 有一阶连续导数，且
+$0\le f'(x)\le1/(1+x^2)$。
+又 $x_1=a,\ x_{n+1}=f(x_n)$（$n=1,2,\ldots$）。
+证明数列 $\{x_n\}$ 收敛，且其极限是方程 $x=f(x)$ 的唯一根。
+\end{tcolorbox}
+\begin{solution}
+由导数上界和微积分基本定理，
+\(\lvert f(x)-f(0)\rvert\le\int_0^{|x|}(1+t^2)^{-1}\,dt\le\pi/2\)，
+因此 \(f\) 在全实轴有界。令 \(h(x)=f(x)-x\)。
+对任意 \(u<v\)，
+\[
+h(v)-h(u)=\int_u^v(f'(t)-1)\,dt
+\le-\int_u^v\frac{t^2}{1+t^2}\,dt<0.
+\]
+最后严格不等式成立，因为被积函数除 \(t=0\) 外处处为正。
+又 \(h(x)\) 在 \(x\to-\infty\) 与 \(x\to+\infty\) 时分别趋于
+\(+\infty,-\infty\)，故有唯一零点 \(\xi\)。
+
+由于 \(f'\ge0\)，\(f\) 单调不减。若 \(x_2\ge x_1\)，
+对该不等式反复作用 \(f\)，得到数列单调不减。
+若 \(x_2\le x_1\)，对应地得到数列单调不增。
+所有 \(x_n\)（\(n\ge2\)）均在 \(f\) 的有界值域内，所以数列收敛。
+设极限为 \(L\)，由 \(f\) 连续可知 \(L=f(L)\)，故 \(\boxed{L=\xi}\)。
+\end{solution}
+
+
+\problem{第二章·巩固5（1）}{18}
+设 $f$ 在 $[0,+\infty)$ 上连续，满足 $0\le f(x)\le x$，
+且 $a_1\ge0,\ a_{n+1}=f(a_n)$。
+证明 $\{a_n\}$ 为收敛数列。
+\end{tcolorbox}
+\begin{solution}
+对任意 $n$，$0\le a_{n+1}=f(a_n)\le a_n$。
+故 $a_n$ 非负且单调不增，由单调收敛定理存在有限极限 $t\ge0$。
+\end{solution}
+
+
+\problem{第二章·巩固5（2）}{18}
+接上题，设 $\lim_{n\to\infty}a_n=t$，证明 $f(t)=t$。
+\end{tcolorbox}
+\begin{solution}
+在递推式 $a_{n+1}=f(a_n)$ 中令 $n\to\infty$，
+利用 $f$ 的连续性得 $t=f(t)$。
+\end{solution}
+
+
+\problem{第二章·巩固5（3）}{18}
+若上题条件改为对所有 $x>0$ 均有 $0\le f(x)<x$，
+证明极限 $t=0$。
+\end{tcolorbox}
+\begin{solution}
+由 $0\le f(x)<x$（$x>0$）及 $f$ 在 $0$ 处连续，得 $f(0)=0$，
+故前两问的收敛性与不动点结论仍适用。
+若 $t>0$，则 $f(t)=t$ 与 $f(t)<t$ 矛盾。
+因此只能有 $\boxed{t=0}$。
+\end{solution}
+
+
+\problem{第二章·巩固6（1）}{18}
+设当 $a\le x\le b$ 时 $a\le f(x)\le b$，
+且存在常数 $0\le k<1$，对任意 $x_1,x_2\in[a,b]$ 有
+$|f(x_1)-f(x_2)|\le k|x_1-x_2|$。
+证明存在唯一 $\xi\in[a,b]$ 使 $f(\xi)=\xi$。
+\end{tcolorbox}
+\begin{solution}
+若 $a=b$，由 $f([a,b])\subseteq[a,b]$ 有 $f(a)=a$，显然唯一。
+若 $a<b$，Lipschitz 条件保证 $h(x)=f(x)-x$ 连续，而
+$h(a)\ge0$、$h(b)\le0$，故介值定理给出至少一个零点 $\xi\in[a,b]$。
+若 $\eta$ 也是不动点，则
+$|\xi-\eta|=|f(\xi)-f(\eta)|\le k|\xi-\eta|$。
+因为 $1-k>0$，必有 $\xi=\eta$。
+\end{solution}
+
+
+\problem{第二章·巩固6（2）}{18}
+接上题，任取 $x_1\in[a,b]$，定义
+$x_{n+1}=f(x_n)$，证明 $\lim_{n\to\infty}x_n=\xi$。
+\end{tcolorbox}
+\begin{solution}
+由 $f([a,b])\subseteq[a,b]$，递推始终有定义。
+利用不动点性质，
+$|x_{n+1}-\xi|=|f(x_n)-f(\xi)|
+\le k|x_n-\xi|\le k^n|x_1-\xi|$。
+右侧趋于0，故 $\boxed{x_n\to\xi}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/08-数列极限巩固第10页.tex

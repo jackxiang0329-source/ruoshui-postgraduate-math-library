@@ -1,0 +1,362 @@
+% BEGIN ORIGINAL SOURCE: 009-多元函数积分学-题面.tex
+\begin{ProofSection}{1.5.1}{重积分}{54--57}
+
+\ProofProblem{1}{54}{（1）设 \(f\) 在原点邻域内连续，证明 \(\frac1{\pi t^2}\iint_{x^2+y^2\le t^2}f(x,y)\,\mathrm dx\,\mathrm dy\to f(0,0)\)（\(t\to0+\)）。\par
+（2）设 \(f\) 在单位正方形上有定义，\(f(0,0)=0\)，在原点相对于该正方形可微，且所列累次积分存在。证明 \[\lim_{x\to0+}\frac{\displaystyle\int_0^{x^2}\!\mathrm dt\int_x^{\sqrt t} f(t,u)\,\mathrm du}{1-e^{-x^4/4}}=-f_y(0,0).\]\par
+（3）设 \(f\) 在闭单位圆盘上连续可微且在圆周上为零，证明 \[\lim_{\varepsilon\to0+}-\frac1{2\pi}\iint_{\varepsilon^2\le x^2+y^2\le1}\frac{xf_x+yf_y}{x^2+y^2}\,\mathrm dx\,\mathrm dy=f(0,0).\]}
+
+\ProofProblem{2}{54}{判断原印式 \(\lim_{n\to\infty}\frac{\pi}{2n^4}\sum_{i=1}^n i^2\sin\frac{i\pi}{2n}=\frac13\) 是否成立，并求该和式的极限。}
+
+\ProofProblem{3}{54--55}{设 \(f\) 在有界闭区域 \(D\) 上连续。证明 \(D\) 分别关于 \(y\) 轴、\(x\) 轴、直线 \(y=x\) 对称时，\(\iint_D f(x,y)\,\mathrm d\sigma\) 分别等于在同一区域上对 \(f(-x,y),f(x,-y),f(y,x)\) 的积分。}
+
+\ProofProblem{4}{55}{设 \(f\) 在 \([0,\infty)\) 连续。对 \(t\ge0\)，令 \(F(t)=\iint_{|y|\le|x|\le t} f(|x|)\,\mathrm dx\,\mathrm dy\)。求 \(t>0\) 处的导数及 \(t=0\) 处的右导数。}
+
+\ProofProblem{5}{55}{设 \(D=\{(x,y):-1\le x\le1,\ x^3\le y\le1\}\)，\(f\) 在包含 \([-1,1]\) 的区间上连续。证明 \[\iint_D 2y[(x+1)f(x)+(x-1)f(-x)]\,\mathrm dx\,\mathrm dy=0.\]}
+
+\ProofProblem{6}{55}{设 \(D=\{x^2+y^2\le R^2\}\)，\(\varphi\) 是正值连续函数。证明 \[\iint_D\frac{a\varphi(x)+b\varphi(y)}{\varphi(x)+\varphi(y)}\,\mathrm dx\,\mathrm dy=\frac\pi2(a+b)R^2.\]}
+
+\ProofProblem{7}{55}{若 \(f\) 在 \([0,1]\) 上连续，证明 \[2\int_0^1 f(x)\left[\int_x^1f(y)\,\mathrm dy\right]\mathrm dx=\left[\int_0^1f(x)\,\mathrm dx\right]^2.\]}
+
+\ProofProblem{8}{55}{设 \(f\) 连续。证明 \(\int_0^x[\int_0^u f(t)\,\mathrm dt]\,\mathrm du=\int_0^x(x-u)f(u)\,\mathrm du\)。}
+
+\ProofProblem{9}{55}{证明下列不等式。\par
+（1）若 \(f\) 在 \([a,b]\) 上连续且 \(a<b\)，则 \((\int_a^b f)^2\le(b-a)\int_a^b f^2\)，等号当且仅当 \(f\) 为常数。\par
+（2）若还满足 \(f>0\)，则 \((\int_a^b f)(\int_a^b1/f)\ge(b-a)^2\)。\par
+（3）若 \(f\) 在 \([0,1]\) 上连续，则 \((\int_0^1 e^f)(\int_0^1 e^{-f})\ge1\)。}
+
+\ProofProblem{10}{55--56}{设 \(f\) 是连续偶函数，\(D=[-a,a]^2\)，\(a>0\)。证明 \[\iint_D f(x-y)\,\mathrm dx\,\mathrm dy=2\int_0^{2a}(2a-u)f(u)\,\mathrm du.\]}
+
+\ProofProblem{11}{56}{（1）设 \(f,g\) 在 \([a,b]\) 连续且单调递增，\(0<a<b\)。证明 \((\int_a^b f)(\int_a^b g)\le(b-a)\int_a^b fg\)。\par
+（2）若连续函数 \(f,g\) 同向单调，且 \(p\) 是连续非负权函数，证明 \((\int_a^b pf)(\int_a^b pg)\le(\int_a^b p)(\int_a^b pfg)\)。}
+
+\ProofProblem{12}{56}{设 \(f,g\) 在非空、有界、闭且连通的可积区域 \(D\) 上连续，且 \(g\ge0\)。证明存在 \((\xi,\eta)\in D\) 使 \(\iint_D fg=f(\xi,\eta)\iint_Dg\)。}
+
+\ProofProblem{13}{56}{（1）若连续函数 \(f(x,y)\) 在任意平面区域 \(D\) 上的二重积分均为零，证明 \(f\equiv0\)。\par
+（2）若连续函数 \(f(x,y,z)\) 在任意空间区域 \(\Omega\) 上的三重积分均为零，证明 \(f\equiv0\)。}
+
+\ProofProblem{14}{56}{（1）设 \(0<K=\sqrt{a^2+b^2}<r<R\)，\(D=\{r^2\le x^2+y^2\le R^2\}\)。证明 \[\frac{\pi(R^2-r^2)}{R+K}\le\iint_D\frac{\mathrm d\sigma}{\sqrt{(x-a)^2+(y-b)^2}}\le\frac{\pi(R^2-r^2)}{r-K}.\]\par
+（2）在单位球 \(\Omega\) 上证明 \[\frac43\sqrt[3]{2}\,\pi\le\iiint_\Omega\sqrt[3]{x+2y-2z+5}\,\mathrm dv\le\frac83\pi.\]}
+
+\ProofProblem{15}{56--57}{（1）设 \(f>0\) 在 \([0,1]\) 上单调不增。证明 \(\frac{\int_0^1xf^2(x)\,\mathrm dx}{\int_0^1xf(x)\,\mathrm dx}\le\frac{\int_0^1f^2(x)\,\mathrm dx}{\int_0^1f(x)\,\mathrm dx}\)。\par
+（2）设 \(f\) 连续且恒正，以 \(\Omega(t),D(t)\) 分别表示半径为 \(t\) 的球和圆盘。令 \[F(t)=\frac{\iiint_{\Omega(t)}f(x^2+y^2+z^2)\,\mathrm dv}{\iint_{D(t)}f(x^2+y^2)\,\mathrm d\sigma},\qquad G(t)=\frac{\iint_{D(t)}f(x^2+y^2)\,\mathrm d\sigma}{\int_{-t}^t f(x^2)\,\mathrm dx}.\] 讨论 \(F\) 在 \((0,\infty)\) 上的单调性，并证明 \(F(t)>2G(t)/\pi\)。}
+
+\ProofProblem{16}{57}{设 \(f\) 在 \([0,1]\) 连续。证明 \[\int_0^1\!\mathrm dx\int_x^1\!\mathrm dy\int_x^y f(x)f(y)f(z)\,\mathrm dz=\frac16\left[\int_0^1 f(t)\,\mathrm dt\right]^3.\]}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.5.2}{曲线积分与曲面积分}{57--62}
+
+\ProofProblem{1}{57}{（1）若连续函数 \(f(x,y)\) 沿任意平面曲线的弧长积分为零，证明 \(f\equiv0\)。\par
+（2）若连续函数 \(f(x,y,z)\) 在任意空间曲面上的第一类曲面积分为零，证明 \(f\equiv0\)。}
+
+\ProofProblem{2}{57--58}{（1）若 \(P,Q\) 连续可微且沿任意平面闭曲线都有 \(\oint(P\,\mathrm dx+Q\,\mathrm dy)=0\)，证明 \(P_y-Q_x=0\)。\par
+（2）若 \(P,Q,R\) 连续可微且穿过任意闭曲面的通量为零，证明 \(P_x+Q_y+R_z=0\)。\par
+（3）若 \(f\in C^1(0,\infty)\)，且向量场 \((x^2 f(x)/2,-xyf(x),-x^2z/2)\) 穿过半空间 \(x>0\) 内任意闭曲面的通量为零，证明 \(f'(x)=1\)。}
+
+\ProofProblem{3}{58}{（1）设有向分段光滑曲线 \(\Gamma\) 从 \(A=(x_1,y_1,z_1)\) 指向 \(B=(x_2,y_2,z_2)\)，且 \(f,g,h\) 为连续函数。证明沿 \(\Gamma\) 的 \(f(x)\,\mathrm dx\)、\(g(y)\,\mathrm dy\)、\(h(z)\,\mathrm dz\) 积分等于各坐标端点之间的一元积分。\par
+（2）设有向分段光滑平面曲线 \(L\) 从 \(A=(x_1,y_1)\) 到 \(B=(x_2,y_2)\)，\(f\) 连续，证明 \(\int_L f(xy)(y\,\mathrm dx+x\,\mathrm dy)=\int_{x_1y_1}^{x_2y_2}f(u)\,\mathrm du\)。\par
+（3）若 \(\varphi\in C^1\)，证明 \(\int_L f(\varphi)\,\mathrm d\varphi=\int_{\varphi(A)}^{\varphi(B)}f(u)\,\mathrm du\)。\par
+（4）若 \(\Gamma\) 位于光滑曲面 \(\Phi=0\) 上，证明 \(\int_\Gamma f(x,y,z)\,\mathrm d\Phi=0\)。\par
+（5）设 \(f(0,0)=0\)，证明 \(f(x,y)=\int_0^1[xf_x(tx,ty)+yf_y(tx,ty)]\,\mathrm dt\)，其中线段在单位圆盘内且 \(f\) 连续可微。}
+
+\ProofProblem{4}{58--59}{设有向光滑曲线 \(\Gamma\) 位于 \(C^1\) 图形 \(z=\varphi(x,y)\) 上，\(L\) 为保留方向和参数行进次数的投影，\(P,Q,R\) 连续。证明 \[\begin{aligned}\int_\Gamma(P\,\mathrm dx+Q\,\mathrm dy)&=\int_L(P(x,y,\varphi)\,\mathrm dx+Q(x,y,\varphi)\,\mathrm dy),\\\int_\Gamma R\,\mathrm dz&=\int_L R(x,y,\varphi)(\varphi_x\,\mathrm dx+\varphi_y\,\mathrm dy).\end{aligned}\]}
+
+\ProofProblem{5}{59}{设 \(C\) 为圆周 \(x^2+y^2=1/\alpha^2\)，取固定方向，\(\alpha\ne0\)。证明当 \(\alpha\to0\) 时，\(I_\alpha=\oint_C(y\,\mathrm dx-x\,\mathrm dy)/(x^2+y^2+xy)^2\) 与 \(\alpha^2\) 为同阶无穷小。}
+
+\ProofProblem{6}{59}{设 \(L\) 为 \([0,\pi]^2\) 的正向边界。证明 \[\oint_L(xe^{\sin y}\,\mathrm dy-ye^{-\sin x}\,\mathrm dx)=\oint_L(xe^{-\sin y}\,\mathrm dy-ye^{\sin x}\,\mathrm dx)\] 且其值至少为 \(2\pi^2\)。}
+
+\ProofProblem{7}{59}{设 \(C\) 为圆 \((x-1)^2+(y-1)^2=1\) 的正向边界，\(f\) 为正值连续函数。证明 \(\oint_C[xf(y)\,\mathrm dy-y/f(x)\,\mathrm dx]\ge2\pi\)。}
+
+\ProofProblem{8}{59}{设 \(P,Q\in C^1\)。若对任意 \(x_0,y_0\) 和 \(R>0\)，沿上半圆弧 \(y=y_0+\sqrt{R^2-(x-x_0)^2}\) 有 \(\int(P\,\mathrm dx+Q\,\mathrm dy)=0\)，证明 \(P=0\)、\(Q_x=0\)。}
+
+\ProofProblem{9}{59--60}{设 \(L\) 为以 \((1,0)\) 为圆心、\(R>1\) 为半径的逆时针圆周。证明 \(\oint_L(x\,\mathrm dy-y\,\mathrm dx)/(4x^2+y^2)=\pi\)，并证明当 \(a,b>0\) 时将分母换为 \(a^2x^2+b^2y^2\) 后积分等于 \(2\pi/(ab)\)。}
+
+\ProofProblem{10}{60}{设 \(u,v\in C^1\) 满足 \(u_x=v_y,u_y=-v_x\)。设 \(C\) 为包围原点的正向分段光滑简单闭曲线，且 \(u,v\) 在包含 \(C\) 及内部的开集上满足所给条件。证明 \[\oint_C\frac{(xv-yu)\,\mathrm dx+(xu+yv)\,\mathrm dy}{x^2+y^2}=2\pi u(0,0).\]}
+
+\ProofProblem{11}{60}{设 \(f\in C^1(\mathbb R)\)，有向曲线 \(L\) 位于 \(y>0\)，从 \((a,b)\) 到 \((c,d)\)。证明 \[I=\int_L\frac{1+y^2 f(xy)}{y}\,\mathrm dx+\frac{x[y^2f(xy)-1]}{y^2}\,\mathrm dy\] 与路径无关，并在 \(ab=cd\) 时求值。}
+
+\ProofProblem{12}{60}{设 \(\varphi\in C^1\)，且 \(\oint_L[\varphi(y)\,\mathrm dx+2xy\,\mathrm dy]/(2x^2+y^4)\) 对所有绕原点的正向分段光滑简单闭曲线 \(L\) 为同一常数。证明对任意位于 \(x>0\) 的分段光滑简单闭曲线 \(C\)，该积分为零，并求 \(\varphi\)。}
+
+\ProofProblem{13}{60--61}{设 \(f\in C^1\) 定义在 \(y>0\)，并满足 \(f(tx,ty)=t^{-2}f(x,y)\)（\(t>0\)）。证明任意位于上半平面的分段光滑有向简单闭曲线上，\(\oint(yf\,\mathrm dx-xf\,\mathrm dy)=0\)。}
+
+\ProofProblem{14}{61}{（1）设 \(u\in C^2(G)\)。证明 \(u\) 为调和函数当且仅当对内部和边界都位于 \(G\) 的每条分段光滑简单闭曲线 \(L\)，有 \(\oint_L\partial_nu\,\mathrm ds=0\)，\(n\) 为外法向。\par
+（2）若 \(G\) 单连通且 \(u\) 调和，令 \(n\) 为有向曲线的右法向。证明 \(\int_L\partial_nu\,\mathrm ds\) 与路径无关，并且从固定起点积分到 \((x,y)\) 所定义的 \(v\) 也是调和函数。}
+
+\ProofProblem{15}{61}{设 \(D\) 由心形线 \(C:r=1+\cos\theta\) 围成，\(u\in C^2(D)\) 且 \(\Delta u=1\)。证明 \(\oint_C\partial_nu\,\mathrm ds=\operatorname{Area}(D)\)，并求该积分。}
+
+\ProofProblem{16}{61}{设 \(f\in C^2\) 定义在闭单位圆盘 \(D\)，且 \(\Delta f=e^{-(x^2+y^2)}\)。证明 \(\iint_D(xf_x+yf_y)\,\mathrm dx\,\mathrm dy=\pi/(2e)\)。}
+
+\ProofProblem{17}{61}{验证 \((2x\cos y-y^2\sin x)\,\mathrm dx+(2y\cos x-x^2\sin y)\,\mathrm dy\) 为全微分，并求一个原函数。}
+
+\ProofProblem{18}{62}{设 \(G\) 为平面去掉原点和 \(x\) 轴负半轴后的区域。令 \(r=\sqrt{x^2+y^2}\)。证明 \(\int_L[r\,\mathrm dx+y\ln(x+r)\,\mathrm dy]\) 在 \(G\) 内与路径无关，并求原函数。}
+
+\ProofProblem{19}{62}{（1）设 \(L\) 为 \(xOy\) 平面的简单光滑曲线，柱面的两高度函数连续且满足 \(z_1\le z_2\)，被积函数连续。\(\Sigma\) 为以它为准线、母线平行于 \(z\) 轴且夹在 \(z_1(x,y),z_2(x,y)\) 之间的柱面。证明 \[\iint_\Sigma f(x,y,z)\,\mathrm dS=\int_L\left[\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,\mathrm dz\right]\mathrm ds.\]\par
+（2）设 \(L\) 为 \(yOz\) 平面内 \(y\ge0\) 的简单光滑曲线，且 \(f\) 连续。令 \(L\) 绕 \(z\) 轴转得 \(\Sigma\)。证明 \(\iint_\Sigma f(\sqrt{x^2+y^2},z)\,\mathrm dS=2\pi\int_L yf(y,z)\,\mathrm ds\)。}
+
+\ProofProblem{20}{62}{设 \(\Sigma\) 为球面 \(x^2+y^2+(z-1)^2=r^2\) 的外侧，\(f\) 连续且 \(f(0)=a\ne0\)。记 \(I(r)\) 为向量场 \((xf(yz),yf(xz),zf(xy))\) 穿过 \(\Sigma\) 的通量。求整数 \(k\) 使 \(I(r)\) 与 \(r^k\) 同阶，并证明 \(\lim_{r\to0+}I(r)/r^k=4\pi a\)。}
+
+\ProofProblem{21}{62}{设 \(\Sigma:x^2+y^2+z^2-2ax-2ay-2az+a^2=0\)，\(a>0\)。证明 \(\iint_\Sigma(x+y+z-\sqrt3a)\,\mathrm dS\le12\pi a^3\)。}
+
+\ProofProblem{22}{62}{设 \(a>0\)，\(\Omega\) 为 \(0\le z\le a^2-x^2-y^2\) 所围空间区域，\(S\) 为外侧边界。证明向量场 \((x^2yz^2,-xy^2z^2,z(1+xyz))\) 穿过 \(S\) 的通量等于 \(\Omega\) 的体积。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 009-多元函数积分学-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{第五章 多元函数积分学}
+\fi
+% BEGIN ORIGINAL SOURCE: 010-多元函数积分学-解析.tex
+\begin{SolutionSection}{1.5.1}{2.5.1}{重积分}{404--426}
+
+\ProofSolution{1}{（1）平均值与 \(f(0,0)\) 的差的绝对值不超过圆盘上 \(|f-f(0,0)|\) 的上确界。\par
+（2）翻转内层积分的端点后，积分范围内有 \(0\le t\le u^2\) 且 \(0\le u\le x\)。由原点可微性，\(f(t,u)=f_y(0,0)u+o(u)\)，其中 \(f_x(0,0)t=O(u^2)\)，余项对 \(0\le t\le u^2\) 一致。又
+\[
+ \int_0^{x^2}\!\mathrm dt\int_{\sqrt t}^{x}u\,\mathrm du
+ =\frac12\int_0^{x^2}(x^2-t)\,\mathrm dt=\frac{x^4}{4}.
+\]
+据此直接在原积分次序下估计余项，分子为 \(-f_y(0,0)x^4/4+o(x^4)\)，分母等价于 \(x^4/4\)。\par
+（3）在极坐标下 \(xf_x+yf_y=r\partial_r f\)，雅可比约去余下的 \(1/r\)。先对半径积分，圆周边界项为零，最后得到半径 \(\varepsilon\) 圆周上 \(f\) 的角平均，趋于 \(f(0,0)\)。
+\checknote{第（2）问原印分母为 \(1-e^{-x^2/4}\)，沿用该分母时极限恒为零。原书解析第 405 页求导时使用的是 \(1-e^{-x^4/4}\)，此处按该幂次校订。例如取 \(f(t,u)=u\)，原印的分母给出 0，校订后给出 \(-1\)。可微性只用在原点，无需解析中关于邻域内连续性的推断。}
+\par 原书第（1）问也可用积分中值定理。圆盘上的连续函数取到最大值与最小值，且其值域为区间，所以平均值等于盘内某点的函数值。该点随半径趋于零而趋于原点。第（2）问若再设 \(f\) 在原点邻域连续，原书的换序路线也成立：令 \(\varphi(u)=\int_0^{u^2} f(t,u)\,\mathrm dt\)，则 \(\varphi(u)=f_y(0,0)u^3+o(u^3)\)，分子为 \(-\int_0^x\varphi(u)\,\mathrm du\)。第（3）问若圆周值任意，最后得到原点值减去单位圆周上的角平均值。}
+
+\ProofSolution{2}{和式非负，且用 \(|\sin t|\le1\)、\(i^2\le n^2\) 得上界 \(\pi/(2n)\)，故极限为零。记此和式为 \(S_n\)，若保留一阶量，则
+\[
+ nS_n=\frac{\pi}{2n}\sum_{i=1}^n(i/n)^2\sin\frac{i\pi}{2n}
+ \longrightarrow \frac{\pi}{2}\int_0^1 t^2\sin\frac{\pi t}{2}\,\mathrm dt
+ =\frac4\pi-\frac8{\pi^2}.
+\]
+\checknote{原书第 407 页把只含 \(n\) 项的对角采样当成含 \(n^2\) 项的矩形网格。若使用全网格，则
+\[\frac{\pi}{2n^4}\sum_{i,j=1}^n i^2\sin\frac{j\pi}{2n}\longrightarrow
+ \int_0^1 x^2\,\mathrm dx\int_0^{\pi/2}\sin y\,\mathrm dy=\frac13.\]}}
+
+\ProofSolution{3}{分别用三种反射作换元。每种反射把 \(D\) 映为自身，绝对雅可比均为 1，代入换元公式即得。}
+
+\ProofSolution{4}{对固定 \(x\)，竖截面长度为 \(2|x|\)。用对称性得 \(F(t)=4\int_0^t xf(x)\,\mathrm dx\)，所以 \(F'(t)=4tf(t)\)（\(t>0\)），在 \(t=0\) 处的右导数为 0。
+\par 原书图 5--1 给出了区域的两部分。只在第一象限的 \(0\le y\le x\le t\) 上积分，再利用关于两轴的对称性乘以 4，即得相同公式。
+\par\centering
+\begin{tikzpicture}[x=1.08cm,y=.68cm]
+ \fill[black!10] (-1.3,-1.3)--(0,0)--(-1.3,1.3)--cycle (1.3,-1.3)--(0,0)--(1.3,1.3)--cycle;
+ \fill[black!24] (0,0)--(1.3,0)--(1.3,1.3)--cycle;
+ \draw (-1.3,-1.3)--(0,0)--(-1.3,1.3)--cycle (1.3,-1.3)--(0,0)--(1.3,1.3)--cycle;
+ \draw[->] (-1.69,0)--(1.8,0) node[right]{\(x\)};
+ \draw[->] (0,-1.56)--(0,1.65) node[above]{\(y\)};
+ \node[below left] at (0,0){\(O\)};
+ \node[below] at (-1.3,0){\(-t\)};
+ \node[below] at (1.3,0){\(t\)};
+ \node[right] at (0,1.3){\(t\)};
+ \node[right] at (0,-1.3){\(-t\)};
+\end{tikzpicture}\par}
+
+\ProofSolution{5}{先对 \(y\) 积分，得乘数 \(1-x^6\)，为偶函数。中括号在 \(x\mapsto-x\) 时变号，所以剩余的一维积分为零。
+\par 原书图 5--2 的虚线是 \(y=-x^3\) 在 \(-1\le x\le0\) 的一段。它把区域分成上部 \(|x|^3\le y\le1\) 和左下部 \(x^3\le y\le-x^3\)（后一部分限 \(-1\le x\le0\)）。上部关于 \(y\) 轴对称，中括号对 \(x\) 为奇；左下部关于 \(x\) 轴对称，因子 \(2y\) 对 \(y\) 为奇。两部分的积分分别为零。
+\par\centering
+\begin{tikzpicture}[x=1.34cm,y=.83cm]
+ \fill[black!10] (-1,-1)--plot[domain=-1:1,samples=33](\x,{\x*\x*\x})--(-1,1)--cycle;
+ \draw (-1,-1)--plot[domain=-1:1,samples=33](\x,{\x*\x*\x})--(-1,1)--cycle;
+ \draw[dashed] plot[domain=-1:0,samples=21](\x,{-\x*\x*\x});
+ \draw[->] (-1.35,0)--(1.38,0) node[right]{\(x\)};
+ \draw[->] (0,-1.22)--(0,1.33) node[above]{\(y\)};
+ \node[below right] at (0,0){\(O\)};
+ \node[right] at (1,1){\(A\)};
+ \node[left] at (-1,1){\(B\)};
+ \node[left] at (-1,-1){\(C\)};
+\end{tikzpicture}\par}
+
+\ProofSolution{6}{交换 \(x,y\) 不改变积分值。将交换前后的被积函数相加恰得 \(a+b\)。除以 2 并代入圆盘面积即得。}
+
+\ProofSolution{7}{左边是三角形 \(0\le x\le y\le1\) 上的积分的两倍。被积函数 \(f(x)f(y)\) 对交换两坐标不变，故等于整个正方形上的积分，后者按两个变量分离。题中左边按累次积分理解。}
+
+\ProofSolution{8}{当 \(x\ge0\) 时，在三角形 \(0\le t\le u\le x\) 上换序。也可在任意 \(x\) 处直接分部积分，记 \(F(u)=\int_0^u f(t)\,\mathrm dt\)，则左端为 \(xF(x)-\int_0^x u f(u)\,\mathrm du\)。
+\par 原书的第三种思路是比较两边关于 \(x\) 的导数。右端写成 \(x\int_0^x f(u)\,\mathrm du-\int_0^x uf(u)\,\mathrm du\)，求导时两个 \(xf(x)\) 相消，导数与左端相同。两边在 \(x=0\) 都为零。}
+
+\ProofSolution{9}{分别将柯西–施瓦茨不等式用于函数对 \((f,1)\)、\((\sqrt f,1/\sqrt f)\) 和 \((e^{f/2},e^{-f/2})\)。取等要求相应函数对线性相关。第一问即 \(f\) 为常数，第二、三问分别要求 \(f\) 和 \(e^f\) 为常数，因而三问都恰在 \(f\) 为常数时取等。连续性将几乎处处的等式推广到整个区间。
+\par 原书把差值写成非负二重积分。设 \(D=[a,b]^2\)，第一问右减左为 \(\frac12\iint_D(f(x)-f(y))^2\,\mathrm dx\,\mathrm dy\)，第二问左减右为
+\[
+ \frac12\iint_D\frac{(f(x)-f(y))^2}{f(x)f(y)}\,\mathrm dx\,\mathrm dy.
+\]
+第三问可令第二问的正函数为 \(e^f\)。也可在 \([0,1]^2\) 上积分 \(e^{f(x)-f(y)}\ge1+f(x)-f(y)\)。两个线性项积分相消；等号条件由 \(e^s=1+s\) 仅在 \(s=0\) 成立和连续性得到。}
+
+\ProofSolution{10}{令 \(u=x-y,v=y\)，雅可比绝对值为 1。固定 \(u\in[-2a,2a]\) 时，\(v\) 的取值区间是 \([-a,a]\) 与 \([-a-u,a-u]\) 的交集，长为 \(2a-|u|\)。再利用偶性。
+\par 原书图 5--3 取 \((s,u)=(x,x-y)\)，绝对雅可比为 1，换元后是 \(-a\le s\le a,\ s-a\le u\le s+a\) 的平行四边形。水平切片在 \(-2a\le u\le0\) 和 \(0\le u\le2a\) 上分别长 \(u+2a\) 和 \(2a-u\)。
+\par\centering
+\begin{tikzpicture}[x=1.12cm,y=.54cm]
+ \fill[black!10] (-1,-2)--(-1,0)--(1,2)--(1,0)--cycle;
+ \draw (-1,-2)--(-1,0)--(1,2)--(1,0)--cycle;
+ \draw[->] (-1.34,0)--(1.47,0) node[right]{\(s\)};
+ \draw[->] (0,-2.38)--(0,2.45) node[above]{\(u\)};
+ \node[above left] at (-1,0){\(-a\)};
+ \node[below right] at (1,0){\(a\)};
+ \foreach \k/\lab in {-2/-2a,-1/-a,1/a,2/2a}
+   {\draw (-.06,\k)--(.06,\k);\node[left] at (-.06,\k){\(\lab\)};}
+\end{tikzpicture}\par}
+
+\ProofSolution{11}{同向单调给出 \((f(x)-f(y))(g(x)-g(y))\ge0\)。乘 \(p(x)p(y)\) 在正方形上积分。展开后，所得积分恰为 \(2[(\int p)(\int pfg)-(\int pf)(\int pg)]\)。取 \(p=1\) 得第一问。
+\checknote{原印第（2）问只写「单调」。若反向单调，不等号应反向，如 \([1,2]\) 上取 \(p=1,f(x)=x,g(x)=-x\)。}}
+
+\ProofSolution{12}{若 \(\iint_Dg=0\)，则因 \(|fg|\le M g\)，两边对 \(D\) 中任取的 \((\xi,\eta)\) 均为零。否则比值 \(\iint_D fg/\iint_Dg\) 介于 \(f\) 的最小值和最大值之间，由闭区域的连通性及连续性可取到该比值。
+\checknote{中值结论使用「区域」的连通性。若 \(D\) 是任意不连通的闭集，平均值可能落在不同分支的值域之间。}
+\par 例如取两个不相交的同半径闭圆盘组成 \(D\)，令 \(g=1\)，并令 \(f\) 在两盘上分别恒等于 0 和 1。此时比值为 \(1/2\)，在 \(D\) 上无对应点。}
+
+\ProofSolution{13}{若某点的值非零，由连续性，充分小的闭球内函数同号且绝对值有正下界，故该球上的积分非零。二维把球改为圆盘，论证相同。}
+
+\ProofSolution{14}{（1）三角不等式将距离夹在 \(r-K\) 与 \(R+K\) 之间。取倒数后乘区域面积。\par
+（2）因 \(\|(1,2,-2)\|=3\)，球内线性项在 \([-3,3]\) 内，故立方根在 \([\sqrt[3]2,2]\) 内。乘球体积 \(4\pi/3\) 即得。
+\par （1）原书也可先用连续函数积分中值定理，把积分写为 \(\pi(R^2-r^2)/|P-(a,b)|\)，其中 \(P\in D\)，再估计距离。（2）原书用拉格朗日乘子求单位球面上 \(x+2y-2z+5\) 的极值。线性函数在球内部无驻点；球面驻点使 \((x,y,z)\) 平行于 \((1,2,-2)\)，故两取值点为 \(\pm(1,2,-2)/3\)，对应极值为 8 和 2。球内部立方根严格介于两个界之间，两端积分估计可改写为严格不等式。}
+
+\ProofSolution{15}{（1）用权 \(f(x)\)，函数 \(x\) 和 \(f(x)\) 反向单调。对 \((x-y)(f(x)-f(y))\le0\) 作加权二重积分并展开，得到交叉相乘后的不等式。单调性保证 \(f\) 有界且黎曼可积，两个分母均为正。原印第 423 页的严格号应为非严格号，常值 \(f\) 即取等。\par
+（2）令 \(I_j(t)=\int_0^t r^j f(r^2)\,\mathrm dr\)。球坐标和极坐标给出 \(F=2I_2/I_1\)、\(G=\pi I_1/I_0\)。因 \(tI_1>I_2\)，有 \(F'=2tf(t^2)(tI_1-I_2)/I_1^2>0\)。柯西–施瓦茨给出 \(I_1^2<I_0I_2\)，严格性来自 \(r\) 非常数且权恒正，故第二式成立。
+\par （1）原书的交叉乘积之差等于
+\[
+ \frac12\int_0^1\!\int_0^1 f(x)f(y)(x-y)(f(y)-f(x))\,\mathrm dy\,\mathrm dx.
+\]
+对不增的 \(f\)，取等当且仅当 \(f\) 在开区间 \((0,1)\) 上为常数。若内部两点的值不同，单调性可在两点分别向外取小区间，使积分严格为正。端点值不影响积分。
+\par （2）沿原书路线令 \(\varphi=I_2I_0-I_1^2\)。有 \(\varphi(0)=0\)，而
+\[
+ \varphi'(t)=f(t^2)\int_0^t (t-r)^2 f(r^2)\,\mathrm dr>0\quad(t>0).
+\]
+这也给出 \(F(t)-2G(t)/\pi=2\varphi(t)/(I_1(t)I_0(t))>0\)。}
+
+\ProofSolution{16}{积分域为 \(0\le x\le z\le y\le1\)。立方体由三坐标的六种次序划分，交界面不影响积分，各部分由交换变量知积分相同。全立方体上，三个因子分别积分，故每部分为该乘积的六分之一。
+\par 原书也逐次取原函数。令 \(A(x)=\int_0^x f(t)\,\mathrm dt\)，先积 \(z\) 得 \(A(y)-A(x)\)，再由
+\(\frac{\mathrm d}{\mathrm dy}[A(y)-A(x)]^2=2f(y)[A(y)-A(x)]\)
+把关于 \(y\) 的积分化为 \([A(1)-A(x)]^2/2\)。最后对 \(x\) 积分，得 \(A(1)^3/6\)。这一证法也允许 \(f\) 变号。}
+
+\end{SolutionSection}
+
+\par\penalty0\relax
+\begin{SolutionSection}{1.5.2}{2.5.2}{曲线积分与曲面积分}{426--457}
+
+\ProofSolution{1}{若某点函数值非零，取该点的充分小邻域，函数同号且绝对值有正下界。取经过该点且完全落在邻域内的非退化线段或小平面圆盘，其积分非零，矛盾。
+\par 原书把本题与 1.3.2 第 6 题及 1.5.1 第 13 题并列。区间、小圆盘、小球、短线段或小曲面片上的积分都能检验连续函数的局部符号。}
+
+\ProofSolution{2}{（1）对任意小圆盘应用格林公式，其旋度积分为零。旋度若某处非零，连续性使其在某小盘内同号，矛盾。\par
+（2）对任意小球应用高斯公式，沿用同号论证。\par
+（3）散度化为 \(x^2(f'(x)-1)/2\)。由（2）在该半空间内为零，且 \(x>0\)，故 \(f'=1\)。
+\par 在第（3）问，三个散度项依次为 \(xf+x^2f'/2,-xf,-x^2/2\)。相消后可得全部解 \(f(x)=x+C\)（\(x>0\)），反向代入散度公式也成立。原印使用内外两种定向，积分值仅相差一个负号。}
+
+\ProofSolution{3}{（1）每个一元连续函数有原函数。对任意同向参数 \(t\)，若 \(F'=f\)，则 \(f(x(t))x'(t)\) 是 \(F(x(t))\) 对 \(t\) 的导数，积分得端点差。\par
+（2）取 \(\varphi=xy\) 即得（3）的特例。\par
+（3）令 \(F'=f\)，被积微分为 \(\mathrm d(F\circ\varphi)\)，故等于端点差。\par
+（4）沿 \(\Gamma\) 有 \(\Phi\equiv0\)，其切向微分恒为零。\par
+（5）对 \(g(t)=f(tx,ty)\) 用链式法则和牛顿–莱布尼茨公式。
+\checknote{原印第（2）问的起点写成 \((x_1,x_2)\)，按下限应为 \((x_1,y_1)\)。第（5）问需确保线段上的导数满足牛顿–莱布尼茨公式，连续可微是充分条件。比如令 \(f(x,y)=x^2\sin(1/x^2)\)（\(x\ne0\)），并在 \(x=0\) 时赋零值。它处处可微，但在 \((x,y)=(1,0)\) 的径向公式中，导数在 \(t=0\) 附近无界，普通黎曼积分不存在。}
+\par 第（1）问原印直接用 \(x\) 作整段参数。若 \(x\) 不单调或恒定，应使用任意正向参数 \(t\)，上述原函数法仍成立。第（2）问也可直接把 \(y\,\mathrm dx+x\,\mathrm dy\) 合并成 \(\mathrm d(xy)\)。第（5）问积分中的 \(f_x(tx,ty),f_y(tx,ty)\) 是先求偏导，再代入 \((tx,ty)\)。}
+
+\ProofSolution{4}{取 \(\Gamma\) 的同向参数 \((x(t),y(t),\varphi(x(t),y(t)))\)。前两坐标给出投影参数，第三坐标的导数为 \(\varphi_x x'+\varphi_y y'\)。代入线积分定义，两式成立。
+\par 原书第（2）问在题面中把左侧积分路径下标印为 \(P\)，解析第 433 页明确沿 \(\Gamma\)。若投影在平面内多次经过同一点，每次均按原参数方向计入。}
+
+\ProofSolution{5}{逆时针取 \((x,y)=(\cos\theta,\sin\theta)/|\alpha|\)，得 \(I_\alpha=-\alpha^2\int_0^{2\pi}(1+\cos\theta\sin\theta)^{-2}\,\mathrm d\theta\)。积分为有限正数，因为分母里的括号在 \([1/2,3/2]\) 内。若选顺时针则只改变符号。
+\checknote{由 \(y\,\mathrm dx-x\,\mathrm dy=-|\alpha|^{-2}\,\mathrm d\theta\) 可知，原印第 434 页把两个方向对应的符号标反了。}}
+
+\ProofSolution{6}{用格林公式，两个积分分别等于对 \(e^{\sin y}+e^{-\sin x}\) 和 \(e^{-\sin y}+e^{\sin x}\) 的面积积分。交换 \(x,y\) 得其相等。将两式平均后，由 \(e^s+e^{-s}\ge2\) 得下界。正方形内部 \(\sin x,\sin y>0\)，因而此处下界严格。
+\par 原书另解逐边算。对左边，只有右边 \(x=\pi\) 和上边 \(y=\pi\) 有贡献，沿正向分别得到 \(\pi\int_0^\pi e^{\sin t}\,\mathrm dt\) 和 \(\pi\int_0^\pi e^{-\sin t}\,\mathrm dt\)。另一积分交换二者。用两项之和大于等于 2 得所需估计。}
+
+\ProofSolution{7}{在 \(y\) 上取原函数 \(H'=f\)，在 \(x\) 上取原函数 \(K'=1/f\)。对闭曲线用乘积微分，\(\oint xf(y)\,\mathrm dy=-\oint H(y)\,\mathrm dx\)，\(-\oint y/f(x)\,\mathrm dx=\oint K(x)\,\mathrm dy\)。格林公式化为圆盘上 \(f(y)+1/f(x)\) 的积分。由圆盘关于 \(y=x\) 对称和 \(f(x)+1/f(x)\ge2\)，得结论。由连续性，取等当且仅当 \(f=1\) 在整个 \([0,2]\) 上成立。
+\par 原书直接对 \(P=-y/f(x),Q=xf(y)\) 使用格林公式。虽然只有旋度所用的 \(P_y,Q_x\) 明显连续，上面的原函数化简已给出一对满足标准 \(C^1\) 假设的系数。}
+
+\ProofSolution{8}{给弧选从左至右的方向。半径趋于零时，用中心处常向量替换 \((P,Q)\) 的误差为 \(O(R^2)\)，因为场的变化为 \(O(R)\) 而弧长为 \(\pi R\)。常向量积分是 \(2RP(x_0,y_0)\)，故 \(P=0\)。闭合该弧的水平直径也有 \(\int Q\,\mathrm dy=0\)，故半圆盘上 \(Q_x\) 的积分为零。由连续性及任意小半圆盘，\(Q_x=0\)。反之，此时 \(Q(x,y)=q(y)\)，积分由 \(q\) 的原函数给出。弧的两个端点同高，故积分为零。
+\par 原书图 5--4 沿半圆弧从 \(B\) 到 \(A\)，再循直径 \(AB\) 闭合。由格林公式，半圆盘上的旋度积分为
+\[
+ \int_{x_0-R}^{x_0+R}P(x,y_0)\,\mathrm dx.
+\]
+旋度积分为 \(O(R^2)\)，除以 \(2R\) 后右端趋于 \(P(x_0,y_0)\)。得到 \(P=0\) 后，任意小半圆盘上的 \(Q_x\) 积分为零，连续性排除它在一点严格正或严格负。
+\par\centering
+\begin{tikzpicture}[x=1.08cm,y=1cm]
+ \draw[->] (-.12,0)--(4.15,0) node[right]{\(x\)};
+ \draw[->] (0,-.16)--(0,2.34) node[above]{\(y\)};
+ \node[below left] at (0,0){\(O\)};
+ \draw (.68,.68)--(3.79,.68);
+ \draw (3.28,.68) arc[start angle=0,end angle=180,radius=1.1];
+ \draw[->] (2.18,.68) ++(73:1.1) arc[start angle=73,end angle=104,radius=1.1];
+ \foreach \x/\lab in {1.08/A,2.18/{(x_0,y_0)},3.28/B}
+   {\fill (\x,.68) circle[radius=1.15pt] node[below]{\(\lab\)};}
+ \node[above] at (2.18,1.78){\(L\)};
+ \fill (2.18,.68) ++(37:1.1) circle[radius=1.15pt] node[above right]{\(C\)};
+\end{tikzpicture}\par}
+
+\ProofSolution{9}{令 \(X=ax,Y=by\)。微分式化为 \((X\,\mathrm dY-Y\,\mathrm dX)/(ab(X^2+Y^2))\)。变换后的椭圆正向绕原点一圈，该角微分的积分为 \(2\pi/(ab)\)。取 \((a,b)=(2,1)\) 即得首式。
+\checknote{若允许任意非零实数 \(a,b\)，分母只依赖平方，结果为 \(2\pi/|ab|\)。}
+\par 恢复原书的格林公式证法。记 \(D=a^2x^2+b^2y^2\)，则在原点外 \(\partial_x(x/D)=\partial_y(-y/D)=(b^2y^2-a^2x^2)/D^2\)。选充分小的内椭圆 \(x=(\delta/a)\cos\theta,\ y=(\delta/b)\sin\theta\)，在两曲线之间应用格林公式。两条曲线取逆时针时积分相等，内椭圆上分子为 \(\delta^2\,\mathrm d\theta/(ab)\)，分母为 \(\delta^2\)。原印第二问省略了参数符号限制，且小椭圆的参数式漏乘 \(\delta\)。}
+
+\ProofSolution{10}{记 \(r^2=x^2+y^2\)，并令 \(P,Q\) 为题中 \(\mathrm dx,\mathrm dy\) 的系数。求导并约去分母求导产生的项后，得
+\[
+ Q_x-P_y=\frac{x(u_x-v_y)+y(v_x+u_y)}{r^2}=0.
+\]
+从 \(C\) 所围区域挖去半径 \(\varepsilon\) 的原点小圆盘。格林公式表明，沿 \(C\) 的积分等于沿逆时针小圆周的积分。在小圆周上 \(x\,\mathrm dx+y\,\mathrm dy=0\)，而 \((x\,\mathrm dy-y\,\mathrm dx)/r^2=\mathrm d\theta\)，故所得积分为 \(\int_0^{2\pi}u(\varepsilon\cos\theta,\varepsilon\sin\theta)\,\mathrm d\theta\)。令 \(\varepsilon\downarrow0\)，由连续性得 \(2\pi u(0,0)\)。
+\checknote{原印第 440–441 页由圆周平均值恒定跳到中值点是原点。中值点只需随半径缩小而趋于原点。}}
+
+\ProofSolution{11}{微分式等于 \(\mathrm d(x/y)+f(xy)\,\mathrm d(xy)\)。若 \(F'=f\)，其原函数是 \(x/y+F(xy)\)。故 \(I=c/d-a/b+F(cd)-F(ab)\)，在 \(ab=cd\) 时化为 \(c/d-a/b\)。
+\par 原书还给出两条取路法。先沿水平线从 \((a,b)\) 到 \((c,b)\)，再竖直到 \((c,d)\)，两段由 \(f(xy)\,\mathrm d(xy)\) 贡献的积分依次为 \(F(bc)-F(ab)\) 和 \(F(cd)-F(bc)\)。在 \(ab=cd=k\) 时也可直接取 \(x=k/y\) 的曲线，\(\mathrm d(xy)=0\)，只剩 \(\int_b^d -2k y^{-3}\,\mathrm dy=k/d^2-k/b^2\)。两种取路都在 \(y>0\) 内，并涵盖 \(k=0\)。}
+
+\ProofSolution{12}{先取右半平面内的轴平行矩形 \([a,b]\times[c,d]\)，\(0<a<b\)。取另一个大矩形，右边为 \(x=b\)，其余三边选得使原点在内部，且 \(c,d\) 位于右边的内部。把右边从 \((b,c)\) 到 \((b,d)\) 的边段改为沿小矩形其余三条边绕行。修改前后的边界仍是绕原点的正向简单闭曲线，两条边界的积分差恰为小矩形边界的积分，故该积分为零。由格林公式和任意小矩形知旋度在右半平面恒为零，再得任意 \(C\) 的积分为零。记 \(D=2x^2+y^4\)，偏导相等后得 \(\varphi'D-4y^3\varphi=-4x^2y+2y^5\)。比较 \(x^2\) 项得 \(\varphi'=-2y\)，再代入常数项得 \(\varphi=-y^2\)。代回可知所给微分式在穿孔平面上旋度恒为零。对围住原点的 \(L\)，在内部挖去以原点为圆心的小圆盘，格林公式把积分化为沿小圆周的正向积分。反射 \(y\mapsto-y\) 保持该微分式，却反转小圆周方向，故积分为零。这样也核验了所得 \(\varphi\) 确实满足题设。
+\par 原书图 5--5 用一段公共曲线把 \(C\) 的两条弧分别闭合，再相减消去公共段。图示只表达相消原理；上面的矩形构造给出了保证两条闭曲线都按正向绕原点的具体取法。求得 \(\varphi=-y^2\) 后，也可写出全局原函数。令 \(X=\sqrt2 x,\ Y=y^2\)，微分式变为
+\[
+ \frac{1}{\sqrt2}\frac{X\,\mathrm dY-Y\,\mathrm dX}{X^2+Y^2}.
+\]
+像在闭上半平面且避开原点，在删去负 \(Y\) 半轴的平面上可选连续光滑辐角，原函数为该辐角除以 \(\sqrt2\)。
+\par\centering
+\begin{tikzpicture}[x=.9cm,y=.85cm]
+ \draw[->] (-1.55,0)--(4.15,0) node[right]{\(x\)};
+ \draw[->] (0,-1.62)--(0,2.22) node[above]{\(y\)};
+ \node[below left] at (0,0){\(O\)};
+ \draw[thick] (1.31,1.28) .. controls (1.93,2.12) and (3.52,2.20) .. (3.55,1.47)
+       .. controls (3.59,1.08) and (3.19,.77) .. (2.94,.58)
+       .. controls (2.20,-.04) and (.82,.34) .. (1.31,1.28);
+ \draw[dashed] (1.31,1.28) .. controls (-.52,.94) and (-2.38,-1.52) .. (-.22,-1.37)
+       .. controls (1.37,-1.27) and (2.97,-.38) .. (2.94,.58);
+ \node[above left] at (1.31,1.28){\(M\)};
+ \node[right] at (2.94,.58){\(N\)};
+ \node[above] at (3.48,1.71){\(C\)};
+ \node[above right] at (2.02,1.85){\(R\)};
+ \node[below] at (1.91,.27){\(P\)};
+ \node[below] at (-.63,-1.34){\(Q\)};
+\end{tikzpicture}\par}
+
+\ProofSolution{13}{对齐次关系求导得 \(xf_x+yf_y=-2f\)。格林公式的被积函数是 \(-2f-xf_x-yf_y=0\)，且曲线围成的有界区仍在上半平面内，故积分为零。
+\par 亦可直接积分。齐次式取 \(t=1/y\) 得 \(f(x,y)=y^{-2}f(x/y,1)\)，所以微分式为 \(f(x/y,1)\,\mathrm d(x/y)\)。因此任何分段光滑闭路径上的积分均为零。}
+
+\ProofSolution{14}{（1）由格林公式，边界通量等于内部 \(\Delta u\) 的积分。用任意小盘作局部反证即得逆向。\par
+（2）微分式是 \(-u_y\,\mathrm dx+u_x\,\mathrm dy\)，旋度为 \(\Delta u=0\)。单连通性给出原函数，且 \(v_x=-u_y,v_y=u_x\)，所以 \(\Delta v=-u_{yx}+u_{xy}=0\)。
+\checknote{若定义域有孔，闭曲线虽在域内，其内部未必在域内。例如 \(u=\ln\sqrt{x^2+y^2}\) 在圆环内调和，但在圆环中绕原点一周的小圆上的外法向通量为 \(2\pi\)。}
+\par 按原书的方向余弦法，沿正向边界有 \(n\,\mathrm ds=(\mathrm dy,-\mathrm dx)\)。计算 \(v_x,v_y\) 时可在端点邻域内另接一条短水平或竖直线段，再取差商。原印第 447 页的全局折线有可能离开 \(G\)，即使 \(G\) 单连通。}
+
+\ProofSolution{15}{格林公式的通量形式给出等式。尖点可按分段光滑边界处理，或截去尖点邻域再取极限。面积为 \(\frac12\int_0^{2\pi}(1+\cos\theta)^2\,\mathrm d\theta=3\pi/2\)。
+\par 图 5--6 所示为心形线及一处正向切向量 \(\tau\) 与外法向量 \(n\)。对边界的规则点，\(n=(\tau_y,-\tau_x)\)，直接得到通量微分式。若用截断法处理尖点，小圆弧的长度为 \(O(\varepsilon)\)，有界梯度保证对应通量趋于零。
+\par\centering
+\begin{tikzpicture}[scale=.94]
+ \draw[->] (-.64,0)--(2.68,0) node[right]{\(x\)};
+ \draw[->] (0,-1.65)--(0,1.81) node[above]{\(y\)};
+ \draw[thick] plot[domain=0:360,samples=125,variable=\a] ({(1+cos(\a))*cos(\a)},{(1+cos(\a))*sin(\a)});
+ \node[below right] at (0,0){\(O\)};
+ \fill (1.299,.750) circle[radius=1.1pt];
+ \draw[->] (1.299,.750)--(.729,1.320) node[above left]{\(\tau\)};
+ \draw[->] (1.299,.750)--(1.849,1.300) node[above right]{\(n\)};
+\end{tikzpicture}\par}
+
+\ProofSolution{16}{记 \(m(r)=\int_0^{2\pi} f(r\cos\theta,r\sin\theta)\,\mathrm d\theta\)。对半径 \(r\) 的圆盘用通量公式，得 \(rm'(r)=\pi(1-e^{-r^2})\)。目标积分化为 \(\int_0^1r^2m'(r)\,\mathrm dr=\pi\int_0^1r(1-e^{-r^2})\,\mathrm dr=\pi/(2e)\)。
+\par 原书另将换序内层写为 \(\oint_{C_r}(-f_y\,\mathrm dx+f_x\,\mathrm dy)\)，其中 \(C_r\) 取逆时针。使用的是 \(r\sin\theta\,\mathrm d\theta=-\mathrm dx\)，原印第 449 页写成了正号。由格林公式内层为 \(\pi(1-e^{-r^2})\)，外层积分测度是 \(r\,\mathrm dr\)。}
+
+\ProofSolution{17}{令 \(F(x,y)=x^2\cos y+y^2\cos x\)。分别求偏导，恰得两系数，故所给表达式等于 \(\mathrm dF\)。
+\par 原书由两组乘积微分识别原函数，分别对应 \(\mathrm d(x^2\cos y)\) 与 \(\mathrm d(y^2\cos x)\)。题面和解析末尾出现的等号右侧 0 可用于等位线的微分方程。作为整个平面上的微分形式，右侧应为 \(\mathrm dF\)。}
+
+\ProofSolution{18}{在 \(G\) 内 \(x+r>0\)。取 \(F=(xr+y^2\ln(x+r))/2-y^2/4\)。用 \((\ln(x+r))_x=1/r\) 和 \(y^2/(x+r)=r-x\) 分别求导，得 \(F_x=r,F_y=y\ln(x+r)\)，故积分只依赖端点。
+\checknote{原印第 451–452 页以 \((0,1)\) 经 \((0,y)\) 取折线路径。\(y\le0\) 时这条路径经过删去的原点。上式的直接验算覆盖整个定义域。}
+\par 也可恢复原书折线取路的思路：以 \((1,1)\) 为起点，先走到 \((1,y)\) 再到 \((x,y)\)。当 \(y\ne0\) 水平段避开割线，当 \(y=0\) 时终点必有 \(x>0\)。两段上分别由 \(F_y\) 与 \(F_x\) 积分，得到 \(F(x,y)-F(1,1)\)。}
+
+\ProofSolution{19}{（1）用弧长 \(s\) 参数化 \(L\)，柱面参数为 \((x(s),y(s),z)\)，面积雅可比为 1。\par
+（2）旋转面的参数为 \((y(s)\cos\theta,y(s)\sin\theta,z(s))\)，面积雅可比为 \(y(s)\)。先积角度得到 \(2\pi\)。轴上部分的面积因子为零。原印把两问的生成曲线写成单个坐标函数的图形，弧长参数法也覆盖含转折或竖直段的情形。
+\par 在可写成坐标图形的分段上，原书两式也分别由 \(\mathrm ds=\sqrt{1+(y'(x))^2}\,\mathrm dx\) 和 \(\mathrm ds=\sqrt{1+(z'(y))^2}\,\mathrm dy\) 得出，坐标取递增方向。旋转面的第二问，只需 \(f\) 在生成曲线 \(L\) 上连续，因为积分中的 \((\sqrt{x^2+y^2},z)\) 始终落在 \(L\)。}
+
+\pagebreak
+\ProofSolution{20}{设 \(B_r\) 为球体。只看第一分量 \(xf(yz)\)，对几乎每个 \((y,z)\) 来说，球的两半边界可写成 \(x=x_\pm(y,z)\)。外法向的 \(x\) 分量乘面积元分别为 \(\pm\,\mathrm dy\,\mathrm dz\)。两半边界的贡献相减，得到 \((x_+-x_-)f(yz)\) 在投影上的积分，即 \(\iiint_{B_r} f(yz)\,\mathrm dv\)。沿另两个坐标方向同理。
+因此通量等于在 \(B_r\) 上对 \(f(yz)+f(xz)+f(xy)\) 的积分。这里 \(f\) 连续即可，三个乘积在缩小的球内一致趋于零，被积函数一致趋于 \(3a\)。因球体积为 \(4\pi r^3/3\)，故 \(k=3\) 且所求极限为 \(4\pi a\)。
+\par 沿原书思路，先以光滑函数一致逼近 \(f\)。对逼近后的场用高斯公式，再在有限测度的曲面及球体上取极限。第 455 页的中值点 \((\xi,\eta,\zeta)\) 对应的三个乘积应为 \(\eta\zeta,\xi\zeta,\xi\eta\)。}
+
+\ProofSolution{21}{球心为 \((a,a,a)\)，半径为 \(\sqrt2a\)，面积为 \(8\pi a^2\)。中心化后三个坐标积分由反射均为零，故积分等于 \(8\pi a^3(3-\sqrt3)\le12\pi a^3\)，最后一步等价于 \(\sqrt3\ge3/2\)。
+\par 原书另用高斯公式。令 \(n\) 为单位外法向，则 \((x-a,y-a,z-a)=\sqrt2a\,n\)。三个位移之和的曲面积分等于常向量 \(\sqrt2a(1,1,1)\) 的通量，其散度为零，只剩常数项与球面面积的乘积。}
+
+\ProofSolution{22}{散度为 \(2xyz^2-2xyz^2+1+2xyz=1+2xyz\)。由高斯公式转为体积分，\(xyz\) 关于 \(x\mapsto-x\) 为奇，而区域对此反射不变，故只剩单位常数的体积分。取柱坐标可进一步得到 \(\operatorname{Vol}(\Omega)=2\pi\int_0^a \rho(a^2-\rho^2)\,\mathrm d\rho=\pi a^4/2\)。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 010-多元函数积分学-解析.tex

@@ -1,0 +1,920 @@
+% >>> SOURCE chapters/概率论与数理统计/150-第九章参数估计强化选择1至11填空12物理162至163页.tex
+\section{概率论与数理统计第九章：参数估计与假设检验·强化选择1—11、填空12（PDF物理162—163页）}
+\problem{概率论与数理统计·第九章·强化训练·选择(1)}{162}
+设总体 $X$ 的概率密度为 $f(x;\lambda)=\lambda^2xe^{-\lambda x}$（$x>0$），其余处为零；$\lambda>0$ 未知，$X_1,\ldots,X_n$ 为简单随机样本。$\lambda$ 的矩估计量为（　）：(A) $2/\bar X$；(B) $1/(2\bar X)$；(C) $\bar X/2$；(D) $2\bar X$。
+\end{tcolorbox}
+\begin{solution}
+该密度对应形状参数2、率参数$\lambda$的Gamma分布，$EX=2/\lambda$。以样本均值匹配理论均值，$\bar X=2/\widehat\lambda$，得 $\boxed{\widehat\lambda=2/\bar X}$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(2)}{162}
+设 $x_1,\ldots,x_n$ 为来自正态总体 $N(\mu,\sigma^2)$ 的样本观测值，$\mu,\sigma^2$ 均未知。$\sigma^2$ 的最大似然估计为（　）：(A) $\frac1n\sum(x_i-\mu)^2$；(B) $\frac1n\sum(x_i-\bar x)^2$；(C) $\frac1{n-1}\sum(x_i-\mu)^2$；(D) $\frac1{n-1}\sum(x_i-\bar x)^2$。
+\end{tcolorbox}
+\begin{solution}
+记 $v=\sigma^2>0$、$Q=\sum_i(x_i-\bar x)^2$。因
+$\sum_i(x_i-\mu)^2=Q+n(\mu-\bar x)^2$，对每个固定 $v$，
+似然在 $\mu=\bar x$ 取得唯一最大值。此时对数似然关于 $v$ 的导数是
+$-n/(2v)+Q/(2v^2)=(Q-nv)/(2v^2)$。
+$Q>0$ 时导数在 $Q/n$ 左正右负，所以唯一最大似然估计为
+$\boxed{\widehat{\sigma^2}=Q/n}$，选 B。
+若 $Q=0$，取 $\mu=\bar x$ 并令 $v\downarrow0$ 时似然无界，在 $v>0$ 中无最大值。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(3)}{162}
+设 $X\sim P(\lambda)$，$\lambda>0$ 未知，$x_1,\ldots,x_n$ 为样本值。求 $P(X=0)$ 的最大似然估计：(A) $e^{-1/\bar x}$；(B) $\frac1n\sum\ln x_i$；(C) $1/\ln\bar x$；(D) $e^{-\bar x}$。
+\end{tcolorbox}
+\begin{solution}
+Poisson似然 $L(\lambda)\propto e^{-n\lambda}\lambda^{\sum x_i}$，内点MLE为$\widehat\lambda=\bar x$（当 $\bar x>0$ 时），而$P(X=0)=e^{-\lambda}$。由MLE不变性，估计为 $\boxed{e^{-\bar x}}$，选D。全零样本下，似然在 $\lambda>0$ 上严格递减，只在 $\lambda\downarrow0$ 时趋向上确界。若允许 $\lambda=0$，相应的边界估计为 $P(X=0)=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(4)}{162}
+设 $X_1,\ldots,X_n$ 为简单随机样本，$\bar X=\frac1n\sum X_i$，求总体原点二阶矩$E(X^2)$的矩估计量。（A）$\frac1{n-1}\sum(X_i-\bar X)^2$；(B) $\frac1n\sum(X_i-\bar X)^2$；(C) $\frac1{n-1}\sum(X_i-\bar X)^2+\bar X^2$；(D) $\frac1n\sum(X_i-\bar X)^2+\bar X^2$。
+\end{tcolorbox}
+\begin{solution}
+按定义，以样本原点二阶矩估计总体$EX^2$，即$\frac1n\sum X_i^2$。由平方离差恒等式 $\frac1n\sum X_i^2=\frac1n\sum(X_i-\bar X)^2+\bar X^2$，故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(5)}{162}
+设总体$EX=0$、$DX=\sigma^2$，$X_1,\ldots,X_n$（$n>2$）为样本，$\bar X=\frac1n\sum X_i$、$S^2=\frac1{n-1}\sum(X_i-\bar X)^2$。下列哪个是$\sigma^2$的无偏估计量？(A) $n\bar X^2+S^2$；(B) $\frac12(n\bar X^2+S^2)$；(C) $\frac13(n\bar X^2+S^2)$；(D) $\frac14(n\bar X^2+S^2)$。
+\end{tcolorbox}
+\begin{solution}
+已知$EX=0$，于是$E(n\bar X^2)=n\operatorname{Var}(\bar X)=\sigma^2$。同时按无偏样本方差定义，$ES^2=\sigma^2$。两项相加的期望为$2\sigma^2$，乘以$\frac12$后为$\sigma^2$，故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(6)}{163}
+设$X_1,X_2,X_3$来自有限期望$\mu$、方差$\sigma^2$的总体。以下估计$\mu$的方法最有效的是（　）：(A) $\frac15X_1+\frac3{10}X_2+\frac12X_3$；(B) $\frac14X_1+\frac14X_2+\frac14X_3$；(C) $\frac15X_1+\frac35X_2+\frac15X_3$；(D) $\frac13(X_1+X_2+X_3)$。
+\end{tcolorbox}
+\begin{solution}
+(B)权重之和为$\frac34$，有偏；其余(A)(C)(D)均无偏。因为样本独立，其方差是权重平方和乘$\sigma^2$，依次为 $\frac{19}{50}\sigma^2,\frac{11}{25}\sigma^2,\frac13\sigma^2$。最小为(D)，故 $\boxed{\widehat\mu=\bar X}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(7)}{163}
+设$X\sim U(0,\theta)$，$\theta>0$未知，$X_1,\ldots,X_n$为简单随机样本，$X_{\max}=\max(X_1,\ldots,X_n)$。若$aX_{\max}$是$\theta$的无偏估计量，求$a$：(A)$n/(n+1)$；(B)$(n+1)/n$；(C)$n/(n-1)$；(D)$(n-1)/n$。
+\end{tcolorbox}
+\begin{solution}
+$P(X_{\max}\le x)=(x/\theta)^n$（$0<x<\theta$），所以$EX_{\max}=n\theta/(n+1)$。要求$a\,EX_{\max}=\theta$，得到 $\boxed{a=(n+1)/n}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(8)}{163}
+自动装袋机每袋产品质量服从正态分布，标准质量为$a$。抽样检验机器是否正常，取$H_0:\mu=a$、$H_1:\mu\ne a$，显著性水平$\alpha=0.05$。以下正确的是：(A)若机器运行正常，则检验结果仍认为正常的概率为0.95；(B)若机器不正常，则检验结果认为不正常的概率为0.95；(C)接受$H_0$时机器实际正常的后验概率为0.95；(D)拒绝$H_0$时机器实际不正常的后验概率为0.95。
+\end{tcolorbox}
+\begin{solution}
+显著性水平0.05规定第一类错误概率$P(\text{拒绝}H_0\mid H_0\text{真})=0.05$（按精确大小为0.05的常规连续检验），故原假设真时不拒绝的概率为$1-0.05=0.95$。功效或后验概率不由$\alpha$单独决定。选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(9)}{163}
+设总体$X\sim N(\mu,\sigma^2)$，样本$X_1,\ldots,X_{2n}$，$\bar X=\frac1n\sum_{i=1}^nX_i$，统计量
+$T=\sum_{i=1}^n(X_i-\bar X)^2+\sum_{i=n+1}^{2n}(X_i-\mu)^2$。已知$\mu$，求基于$T$的$\sigma^2$置信水平$1-\alpha$区间（$\chi^2_\gamma(k)$为上侧尾概率$\gamma$分位数）：
+\[
+\begin{array}{ll}
+\text{(A)}\ \bigl(T/\chi^2_{1-\alpha/2}(2n),\ T/\chi^2_{\alpha/2}(2n)\bigr),&
+\text{(B)}\ \bigl(T/\chi^2_{\alpha/2}(2n),\ T/\chi^2_{1-\alpha/2}(2n)\bigr),\\
+\text{(C)}\ \bigl(T/\chi^2_{1-\alpha/2}(2n-1),\ T/\chi^2_{\alpha/2}(2n-1)\bigr),&
+\text{(D)}\ \bigl(T/\chi^2_{\alpha/2}(2n-1),\ T/\chi^2_{1-\alpha/2}(2n-1)\bigr).
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+前 $n$ 项残差平方和除以 $\sigma^2$ 为 $\chi^2(n-1)$，后 $n$ 项关于已知均值的平方和
+除以 $\sigma^2$ 为独立的 $\chi^2(n)$，故 $T/\sigma^2\sim\chi^2(2n-1)$。
+若 $\chi^2_\gamma(k)$ 是上侧尾概率 $\gamma$ 的分位数，取
+$L=\chi^2_{1-\alpha/2}(2n-1)$、$U=\chi^2_{\alpha/2}(2n-1)$，则 $0<L<U$，
+且 $P(L<T/\sigma^2<U)=1-\alpha$。
+在 $T>0$ 的样本上反解为 $T/U<\sigma^2<T/L$，故置信区间是
+$\boxed{(T/U,T/L)}$，选 D。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(10)}{163}
+若总体$X\sim N(0,\sigma^2)$，样本$X_1,\ldots,X_n$，欲检验$H_0:\sigma^2=4$、$H_1:\sigma^2\ne4$，选用何种统计量？(A) $(n-1)S^2/4$；(B) $\sqrt n\,\bar X/2$；(C) $\frac14\sum_{i=1}^nX_i^2$；(D) $\sqrt n\,\bar X/S$。
+\end{tcolorbox}
+\begin{solution}
+均值 \(0\) 已知。在 \(H_0\) 下，\(X_i/2\) 相互独立且服从 \(N(0,1)\)，故
+\[
+\boxed{T=\tfrac14\sum_{i=1}^n X_i^2\sim\chi^2(n)}.
+\]
+任意给定 \(0<\alpha<1\)，可用 \(\chi^2(n)\) 的上下两侧尾构造水平 \(\alpha\) 的检验。
+似然关于样本的部分可由 \(T\) 表示，且 \(T\) 利用了全部 \(n\) 个平方项，因此按题意选 C。
+若只问可否构造有效检验，则 A 在 \(H_0\) 下服从 \(\chi^2(n-1)\)（\(n>1\)），也可构造方差检验。
+C 的选择依据是已知总体均值时用原点平方和来构造通常的检验。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·选择(11)}{163}
+设总体$X\sim N(\mu,\sigma^2)$，其中$\mu,\sigma^2$都未知。样本$X_1,\ldots,X_n$，求$\sigma^2$的置信区间时应选用哪种统计量？(A)$\chi^2(n-1)$；(B)$\chi^2(n)$；(C)$t(n-1)$；(D)$t(n)$。
+\end{tcolorbox}
+\begin{solution}
+以样本均值代替未知$\mu$后，正态样本满足 $(n-1)S^2/\sigma^2\sim\chi^2(n-1)$。因此应选用自由度$n-1$的$\chi^2$分布，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(12)}{163}
+总体$X$的密度$f(x;\theta)=\theta$（$0<x<1$）、$1-\theta$（$1\le x<2$），其余0，$0<\theta<1$未知，$X_1,\ldots,X_n$为样本。求$\theta$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+总体均值
+$EX=\theta\int_0^1x\,dx+(1-\theta)\int_1^2x\,dx
+=\theta/2+3(1-\theta)/2=3/2-\theta$。
+令$EX=\bar X$，得 $\boxed{\widehat\theta_{\mathrm{MOM}}=\frac32-\bar X}$。该矩估计可能超出$(0,1)$，原始矩估计公式如上；若强制参数约束，需要额外截断。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/150-第九章参数估计强化选择1至11填空12物理162至163页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/151-第九章强化填空13至20解答21至23物理164至165页.tex
+\section{概率论第九章：参数估计强化填空13—20、解答21—23（PDF物理164—165页）}
+\problem{概率论与数理统计·第九章·强化训练·填空(13)}{164}
+总体$X$的概率密度为
+\[
+f(x;\theta)=\begin{cases}\sqrt\theta\,x^{\sqrt\theta-1},&0<x<1,\\0,&\text{其他},\end{cases}\qquad\theta>0.
+\]
+从总体抽取样本$X_1,\ldots,X_n$，求$\theta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+记$t=\sqrt\theta>0$，样本对数似然$\ell(t)=n\ln t+(t-1)\sum_i\ln X_i$。因$\sum\ln X_i<0$几乎必然，$\ell'(t)=n/t+\sum\ln X_i$的唯一零点是$\widehat t=-n/\sum_i\ln X_i$；$\ell''(t)=-n/t^2<0$，故全局极大值取得于此。于是
+$\boxed{\widehat\theta=\left(-\frac n{\sum_i\ln X_i}\right)^2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(14)}{164}
+总体$X$的密度为$f(x;\alpha,\beta)=\alpha$（$-1<x<0$）、$\beta$（$0\le x<1$），其余为0；$0<\alpha,\beta<1$未知。样本观测为$-0.5,0.3,-0.2,-0.6,-0.1,0.4,0.5,-0.8$。求$\alpha$的最大似然估计。
+\end{tcolorbox}
+\begin{solution}
+密度归一化要求$\alpha+\beta=1$。8个观测中负值5个、非负值3个，因此似然$L(\alpha)=\alpha^5(1-\alpha)^3$，对数似然导数为$5/\alpha-3/(1-\alpha)$，零点给出$\boxed{\widehat\alpha=5/8}$。二阶导数严格负，极大值唯一。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(15)}{164}
+设$X\sim N(\mu,\sigma^2)$，$\mu,\sigma^2$均未知，样本为$X_1,\ldots,X_n$，观测值$x_1,\ldots,x_n$。写出样本似然函数。
+\end{tcolorbox}
+\begin{solution}
+正态密度独立乘积为
+\[
+\boxed{L(\mu,\sigma^2;x_1,\ldots,x_n)
+=(2\pi\sigma^2)^{-n/2}
+\exp\!\left[-\frac1{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right]},\quad
+\mu\in\mathbb R,\ \sigma^2>0.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(16)}{164}
+设$X$ 的密度在 $0<x\le\theta$ 上为 $1/\theta$，其余为零，其中 $\theta>0$ 未知，$X_1,\ldots,X_n$为简单随机样本。求总体方差$DX$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+对正样本值 $x_i$，设 $M=\max_i x_i>0$。
+因原题给定的密度在 $0<x\le\theta$ 上等于 $1/\theta$，
+样本似然为 $L(\theta)=\theta^{-n}\mathbf1_{\{\theta\ge M\}}$。
+在可行区间 $[M,\infty)$ 严格递减，且端点 $M$ 允许取得，故 $\widehat\theta=M$。
+又 $DX=\theta^2/12$，由最大似然估计的不变性，
+$\boxed{\widehat{DX}=M^2/12}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(17)}{164}
+设$X_1,\ldots,X_n$取自正态总体$X\sim N(\mu,\sigma^2)$（$\sigma>0$），$\mu,\sigma^2$均未知。另有随机变量$Y$服从以$\sigma$为参数（率）的指数分布，令$\theta=P(Y>1)$。求$\theta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令 $Q=\sum_i(X_i-\bar X)^2$。当 $Q>0$ 时，正态似然在
+$\widehat\mu=\bar X,\ \widehat{\sigma^2}=Q/n$ 取得最大值。
+因 $Y$ 的率为 $\sigma$，有 $\theta=e^{-\sigma}$。
+由最大似然估计不变性，$\boxed{\widehat\theta=\exp(-\sqrt{Q/n})}$。
+若 $Q=0$，取 $\mu=\bar X$ 后令 $\sigma\downarrow0$，似然无界，
+故严格的参数空间 $\sigma>0$ 下没有最大似然估计；
+公式给出的 $1$ 是相应的边界极限。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(18)}{164}
+已知一批零件的长度$X$（cm）服从$N(\mu,1)$。随机抽样16件得到平均长度$\bar x=40$ cm，求$\mu$的95%置信区间（题给$\Phi(1.96)=0.975$）。
+\end{tcolorbox}
+\begin{solution}
+总体标准差已知为1，均值的标准误为$1/\sqrt{16}=1/4$。95%正态双侧区间为$\bar x\pm1.96/4$，所以
+$\boxed{(39.51,\ 40.49)\ {\rm cm}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(19)}{164}
+设$X\sim N(\mu,8)$，$\mu$未知，$X_1,\ldots,X_{32}$是其随机样本。用区间$(\bar X-1,\bar X+1)$作为$\mu$的置信区间，求置信水平（精确到3位小数；题给$\Phi(2)=0.977$、$\Phi(3)\approx0.999$、$\Phi(4)\approx1$）。
+\end{tcolorbox}
+\begin{solution}
+总体方差8、样本量32，样本均值标准差$\sqrt{8/32}=1/2$。因此
+$P(\bar X-1<\mu<\bar X+1)=P(|(\bar X-\mu)/(1/2)|<2)=2\Phi(2)-1$。
+按给定$\Phi(2)=0.977$，得到$\boxed{0.954}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·填空(20)}{164}
+设总体$X\sim N(\mu,1)$，$\mu$未知，取$n$个样本，要求$\mu$的95%置信区间长度不超过0.56。求最小样本容量$n$（题给$\Phi(1.96)=0.975$）。
+\end{tcolorbox}
+\begin{solution}
+双侧95%置信区间长度为$L=2\cdot1.96/\sqrt n$。条件$L\le0.56$即$n\ge(3.92/0.56)^2=7^2=49$。故$\boxed{n_{\min}=49}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(21)(1)}{164}
+总体$X$的密度为
+$f(x;\lambda)=\frac1{2\lambda}\exp(-|x|/\lambda)$（$-\infty<x<+\infty$），$\lambda>0$未知，$X_1,\ldots,X_n$为随机样本。利用原点矩求$\lambda$的矩估计量$\widehat\lambda_1$，讨论$\widehat\lambda_1^2$是否是$\lambda^2$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+关于0对称的Laplace密度有$E(X^2)=2\lambda^2$。以样本原点二阶矩$M_2=\frac1n\sum_iX_i^2$匹配，得
+$\boxed{\widehat\lambda_1=\sqrt{\frac1{2n}\sum_iX_i^2}}$。
+其平方满足$E(\widehat\lambda_1^2)=\frac1{2n}\sum_iE(X_i^2)=\lambda^2$，故$\boxed{\widehat\lambda_1^2\text{ 是 }\lambda^2\text{ 的无偏估计}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(21)(2)}{164}
+总体$X$的密度为
+$f(x;\lambda)=\frac1{2\lambda}\exp(-|x|/\lambda)$（$-\infty<x<+\infty$），$\lambda>0$未知，$X_1,\ldots,X_n$为随机样本。求$\lambda$的最大似然估计量$\widehat\lambda_2$，并讨论其无偏性。
+\end{tcolorbox}
+\begin{solution}
+令 \(A=\sum_i|X_i|\)，在 \(\lambda>0\) 上，
+\[
+\ell(\lambda)=-n\ln(2\lambda)-A/\lambda,\qquad
+\ell'(\lambda)=\frac{A-n\lambda}{\lambda^2}.
+\]
+当 \(A>0\) 时，导数在 \(A/n\) 左正右负，故唯一最大似然估计为
+\(\boxed{\widehat\lambda_2=A/n}\)。
+特殊样本 \(A=0\) 在连续模型下概率为零，此时似然在 \(\lambda\downarrow0\) 时无界。
+又
+\[
+E|X|=\int_0^\infty \frac{x}{\lambda}e^{-x/\lambda}\,dx=\lambda,
+\]
+所以 \(E\widehat\lambda_2=\lambda\)，该估计量无偏。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(22)(1)}{164}
+总体$X$密度为$f(x;\mu,\theta)=\frac1\theta e^{-(x-\mu)/\theta}$（$x\ge\mu$），其余0，其中$\theta>0,\mu\in\mathbb R$均未知。取样本$X_1,\ldots,X_n$。求$\mu,\theta$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+该平移指数分布$EX=\mu+\theta$、$DX=\theta^2$。用样本均值$\bar X$与原始分母$n$的样本二阶中心矩$M_2=\frac1n\sum(X_i-\bar X)^2$匹配，得
+$\boxed{\widehat\theta_{\rm MOM}=\sqrt{M_2},\quad
+\widehat\mu_{\rm MOM}=\bar X-\sqrt{M_2}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(22)(2)}{164}
+总体$X$密度为$f(x;\mu,\theta)=\frac1\theta e^{-(x-\mu)/\theta}$（$x\ge\mu$），其余0，其中$\theta>0,\mu\in\mathbb R$均未知。取样本$X_1,\ldots,X_n$。求$\mu,\theta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+设 $m=\min_i X_i$、$A=\sum_i(X_i-m)$。
+样本似然为 $L(\mu,\theta)=\theta^{-n}\exp[-(\sum_iX_i-n\mu)/\theta]
+\mathbf1_{\{\mu\le m\}}$。固定 $\theta>0$ 时可行部分随 $\mu$ 严格递增，
+故剖面似然在 $\mu=m$ 取得。
+当 $A>0$ 时，剖面对数似然的导数为
+$(A-n\theta)/\theta^2$，先正后负，唯一极大点是 $\theta=A/n$。
+所以 $\boxed{\widehat\mu=m,\quad\widehat\theta=\bar X-m}$。
+若 $A=0$，则剖面似然为 $\theta^{-n}$，在 $\theta\downarrow0$ 时无界，因而没有可行的最大值。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(23)(1)}{164}
+罐中有$\theta$枚普通硬币（两面一正一反、抛出正反各以概率$1/2$）和$N-\theta$枚双面均为正面的硬币。每次从罐中有放回随机抽一枚，将它连续抛两次，只记录出现正面的次数；重复$n$次，记录正面次数为0、1、2的频数$n_0,n_1,n_2$，$n_0+n_1+n_2=n$。求普通硬币数$\theta$的矩估计$\widehat\theta_1$及最大似然估计$\widehat\theta_2$。
+\end{tcolorbox}
+\begin{solution}
+设 $p=\theta/N$，令 $K$ 为一次试验中出现正面的次数，则
+\[
+P(K=0)=p/4,\qquad P(K=1)=p/2,\qquad P(K=2)=1-3p/4.
+\]
+由 $EK=2-p$，得矩估计 $\boxed{\widehat\theta_1=N(2n_0+n_1)/n}$。记 $k=n_0+n_1$。给定观测后，关于 $\theta$ 的似然正比于
+\[
+L(\theta)=\left(\frac{3\theta}{4N}\right)^k
+\left(1-\frac{3\theta}{4N}\right)^{n-k},\qquad \theta\in\{0,1,\ldots,N\}.
+\]
+令 $q=3\theta/(4N)$，则似然在 $q=k/n$ 左侧递增、右侧递减，$k=0,n$ 时为单调函数。先算 $u=\min(N,4Nk/(3n))$，再比较 $\lfloor u\rfloor$ 与 $\lceil u\rceil$ 的似然，取较大者；若相同，两者都是最大似然估计。这里 $0^0$ 按空乘积记为 $1$。为与常见的线性公式对照，下文用 $\widetilde\theta_2=4Nk/(3n)$ 表示未施加约束时的公式。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(23)(2)}{164}
+罐中有$\theta$枚普通硬币（两面一正一反、抛出正反各以概率$1/2$）和$N-\theta$枚双面均为正面的硬币。每次从罐中有放回随机抽一枚，将它连续抛两次，只记录出现正面的次数；重复$n$次，记录正面次数为0、1、2的频数$n_0,n_1,n_2$，$n_0+n_1+n_2=n$。问 $\widehat\theta_1,\widehat\theta_2$ 是否为 $\theta$ 的无偏估计？
+\end{tcolorbox}
+\begin{solution}
+由 $E\bar K=2-\theta/N$，有 $E\widehat\theta_1=\theta$。未约束公式也满足 $E\widetilde\theta_2=\theta$，因为 $k\sim B(n,3\theta/(4N))$。严格整数最大似然估计一般有偏。例如 $N=n=1$ 时，观察到 $K=0,1$ 就估计 $\widehat\theta_2=1$，观察到 $K=2$ 就估计 $0$。当 $\theta=1$ 时其期望为 $3/4$，故严格最大似然估计不具有普遍的无偏性。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(23)(3)}{165}
+罐中有$\theta$枚普通硬币（两面一正一反、抛出正反各以概率$1/2$）和$N-\theta$枚双面均为正面的硬币。每次从罐中有放回随机抽一枚，将它连续抛两次，只记录出现正面的次数；重复$n$次，记录正面次数为0、1、2的频数$n_0,n_1,n_2$，$n_0+n_1+n_2=n$。当$N=n=10$时，比较 $\widehat\theta_1$ 与 $\widehat\theta_2$ 的有效性。
+\end{tcolorbox}
+\begin{solution}
+按原题常用的无偏估计量方差准则，严格整数最大似然估计有偏，因此该准则不能直接用于这两个估计量。具体地，当 $N=n=10$、$\theta=10$ 时，$\widehat\theta_2\le10$，且全记为两次正面时 $\widehat\theta_2=0$，此事件概率为 $(1/4)^{10}>0$，故 $E\widehat\theta_2<10$。
+
+若按题目的常见解法比较两条无偏公式，令 $p=\theta/N$。一次试验有 $DK=\frac32p-p^2$，而 $k\sim B(n,3p/4)$。由此
+\[
+D\widehat\theta_1=\frac{N^2}{n}\left(\frac32p-p^2\right),\qquad
+D\widetilde\theta_2=\frac{N^2}{n}\left(\frac43p-p^2\right).
+\]
+在 $N=n=10$ 时，两者方差之差是 $\theta/6$。所以 $\theta>0$ 时，未约束的线性公式 $\widetilde\theta_2$ 按无偏方差准则更有效；$\theta=0$ 时二者相同。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/151-第九章强化填空13至20解答21至23物理164至165页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/152-第九章强化解答24至36物理165至166页.tex
+\section{概率论第九章：强化训练解答24—36（PDF物理165—166页）}
+\problem{概率论与数理统计·第九章·强化训练·解答(24)(1)}{165}
+设$X_1,\ldots,X_n$是来自正态总体$N(0,\sigma^2)$的简单随机样本，$\sigma^2>0$未知。记无偏样本方差$S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2$（$n>1$）。求$\sigma^2$的最大似然估计量$\widehat{\sigma^2}$，并求$E(\widehat{\sigma^2})$。
+\end{tcolorbox}
+\begin{solution}
+因为总体均值0已知，$L(\sigma^2)\propto(\sigma^2)^{-n/2}\exp[-\sum X_i^2/(2\sigma^2)]$。对$\sigma^2$求导，得到
+$\boxed{\widehat{\sigma^2}=\frac1n\sum_{i=1}^nX_i^2}$。
+由$EX_i^2=\sigma^2$，$\boxed{E\widehat{\sigma^2}=\sigma^2}$，即该MLE在均值已知情形下无偏。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(24)(2)}{165}
+设$X_1,\ldots,X_n$是来自正态总体$N(0,\sigma^2)$的简单随机样本，$\sigma^2>0$未知。记无偏样本方差$S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2$（$n>1$）。比较$D(\widehat{\sigma^2})$与$D(S^2)$。
+\end{tcolorbox}
+\begin{solution}
+因为$X_i^2/\sigma^2\sim\chi^2(1)$，独立求和得
+$D(\widehat{\sigma^2})=2\sigma^4/n$。又$(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，所以$D(S^2)=2\sigma^4/(n-1)$。当$n>1$，
+$\boxed{D(\widehat{\sigma^2})=\frac{2\sigma^4}{n}<\frac{2\sigma^4}{n-1}=D(S^2)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(24)(3)}{165}
+设$X_1,\ldots,X_n$是来自正态总体$N(0,\sigma^2)$的简单随机样本，$\sigma^2>0$未知。记无偏样本方差$S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2$（$n>1$）。问$\widehat{\sigma^2}$是否为$\sigma^2$的一致估计量。
+\end{tcolorbox}
+\begin{solution}
+该估计量无偏且$D(\widehat{\sigma^2})=2\sigma^4/n\to0$。对任意$\varepsilon>0$，切比雪夫不等式给出
+$P(|\widehat{\sigma^2}-\sigma^2|\ge\varepsilon)\le2\sigma^4/(n\varepsilon^2)\to0$，故
+$\boxed{\widehat{\sigma^2}\xrightarrow P\sigma^2}$，一致。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(25)}{165}
+设总体$X$的概率密度为
+\[
+f(x)=\begin{cases}
+\dfrac1{\sqrt{2\pi}\,\sigma x}\exp[-\dfrac{(\ln x-\mu)^2}{2\sigma^2}],&x>0,\\
+0,&x\le0,
+\end{cases}
+\]
+其中$\mu,\sigma$均为未知参数，$\sigma>0$。$X_1,\ldots,X_n$为简单随机样本，求$\mu$与$\sigma^2$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+因$\ln X\sim N(\mu,\sigma^2)$，有$EX=e^{\mu+\sigma^2/2}$、$EX^2=e^{2\mu+2\sigma^2}$。令原点样本矩$m_1=\bar X$、$m_2=\frac1n\sum_iX_i^2$，以$m_1,m_2$匹配上述两理论矩，解得
+\[
+\boxed{\widehat{\sigma^2}_{\mathrm{MOM}}=\ln\frac{m_2}{m_1^2}},\qquad
+\boxed{\widehat\mu_{\mathrm{MOM}}=2\ln m_1-\frac12\ln m_2}.
+\]
+非退化样本满足$m_2>m_1^2$，估计方差严格为正。全相等的退化样本落在$\sigma^2=0$边界，无严格正方差内点矩估计。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(26)(1)}{165}
+设总体$X$的密度
+$f(x)=\frac1{\sqrt{2\pi}\sigma x}\exp[-(\ln x-\mu)^2/(2\sigma^2)]$（$x>0$），其余处为0，其中$\mu\in\mathbb R$、$\sigma>0$均为未知参数，$X_1,\ldots,X_n$为简单随机样本。求$\mu$与$\sigma^2$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+作对数变换$Y_i=\ln X_i$，得到独立正态样本$Y_i\sim N(\mu,\sigma^2)$；变换的Jacobian仅取决于观测$x_i$，不影响参数极大化。由正态最大似然，
+\[
+\boxed{\widehat\mu=\frac1n\sum_{i=1}^n\ln X_i},\qquad
+\boxed{\widehat{\sigma^2}=\frac1n\sum_{i=1}^n(\ln X_i-\widehat\mu)^2}.
+\]
+当$n\ge2$且观测不全相等时为参数内点解。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(26)(2)}{165}
+设总体$X$的密度
+$f(x)=\frac1{\sqrt{2\pi}\sigma x}\exp[-(\ln x-\mu)^2/(2\sigma^2)]$（$x>0$），其余处为0，其中$\mu\in\mathbb R$、$\sigma>0$均为未知参数，$X_1,\ldots,X_n$为简单随机样本。证明$\mu$的最大似然估计量$\widehat\mu$是$\mu$的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+由于$E(\ln X_i)=\mu$，期望线性性立即给出
+$E\widehat\mu=\frac1n\sum_iE(\ln X_i)=\mu$，故$\boxed{\widehat\mu\text{无偏}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(27)(1)}{165}
+设总体$X$的概率密度
+\[
+f(x;\theta)=\begin{cases}
+\frac1{2\theta},&0<x<\theta,\\
+\frac1{2(1-\theta)},&\theta\le x<1,\\
+0,&\text{其他},
+\end{cases}\quad0<\theta<1,
+\]
+$X_1,\ldots,X_n$为简单随机样本，$\bar X$为样本均值。求参数$\theta$的矩估计$\widehat\theta$。
+\end{tcolorbox}
+\begin{solution}
+总体均值
+$EX=\int_0^\theta x/(2\theta)\,dx+\int_\theta^1x/[2(1-\theta)]\,dx=\theta/4+(1+\theta)/4=(1+2\theta)/4$。
+以$\bar X$代替$EX$，得
+$\boxed{\widehat\theta_{\mathrm{MOM}}=2\bar X-\tfrac12}$。如样本估计超出$(0,1)$，原矩方程不具有参数空间内的解，需单独实施受约束处理。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(27)(2)}{165}
+设总体$X$的概率密度
+\[
+f(x;\theta)=\begin{cases}
+\frac1{2\theta},&0<x<\theta,\\
+\frac1{2(1-\theta)},&\theta\le x<1,\\
+0,&\text{其他},
+\end{cases}\quad0<\theta<1,
+\]
+$X_1,\ldots,X_n$为简单随机样本，$\bar X$为样本均值。判断$4\bar X^2$是否为$\theta^2$的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+因为$E(4\bar X^2)=4(D\bar X+(E\bar X)^2)
+=4DX/n+(1+2\theta)^2/4$，且$DX>0$，则
+\[
+E(4\bar X^2)-\theta^2=\frac{4DX}n+\theta+\frac14>0
+\quad(0<\theta<1).
+\]
+故$\boxed{4\bar X^2\text{并非}\theta^2\text{的无偏估计}}$，而是向上偏。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(28)(1)}{165}
+设$X$的密度为$f(x)=4e^{-4(x-\theta)}$（$x>\theta$），其余0，$\theta>0$未知，$X_1,\ldots,X_n$为简单随机样本，记$Z=\min\{X_1,\ldots,X_n\}$。求$Z$的分布函数。
+\end{tcolorbox}
+\begin{solution}
+每个$X_i=\theta+E_i$，$E_i\sim\operatorname{Exp}(4)$。当$z\le\theta$时$F_Z(z)=0$；$z>\theta$时
+$P(Z>z)=\prod_iP(X_i>z)=e^{-4n(z-\theta)}$，故
+\[
+\boxed{F_Z(z)=\begin{cases}0,&z\le\theta,\\1-e^{-4n(z-\theta)},&z>\theta.\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(28)(2)}{165}
+设$X$的密度为$f(x)=4e^{-4(x-\theta)}$（$x>\theta$），其余0，$\theta>0$未知，$X_1,\ldots,X_n$为简单随机样本，记$Z=\min\{X_1,\ldots,X_n\}$。若把$Z$作为$\theta$的估计量，它是否为无偏估计量？
+\end{tcolorbox}
+\begin{solution}
+$Z-\theta$服从率$4n$的指数分布，故$EZ=\theta+1/(4n)$。因此$\boxed{EZ-\theta=1/(4n)>0}$，不是无偏估计。校正估计$Z-1/(4n)$才无偏（但可能不满足$\theta>0$的取值约束）。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(29)}{165}
+设总体$X$的概率密度为
+\[
+f(x)=\begin{cases}\dfrac{\alpha x^{\alpha-1}}{\beta^\alpha},&0<x<\beta,\\0,&\text{其他},\end{cases}
+\]
+其中$\alpha,\beta>0$均未知，$X_1,\ldots,X_n$为简单随机样本，求$\alpha,\beta$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+有$EX=\frac{\alpha\beta}{\alpha+1}$、$EX^2=\frac{\alpha\beta^2}{\alpha+2}$。记$m_1=\bar X>0$、$m_2=n^{-1}\sum X_i^2$、$s_m^2=m_2-m_1^2$。由
+$\frac{m_2}{m_1^2}=\frac{(\alpha+1)^2}{\alpha(\alpha+2)}=1+\frac1{\alpha(\alpha+2)}$
+解得
+\[
+\boxed{\widehat\alpha=\sqrt{\frac{m_2}{m_2-m_1^2}}-1},\qquad
+\boxed{\widehat\beta=m_1\frac{\widehat\alpha+1}{\widehat\alpha}}.
+\]
+对具有正样本方差的非退化样本成立；若样本全相等则不存在有限的内点矩估计。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(30)(1)}{165}
+设总体$X$的密度
+$f(x)=\frac{\alpha x^{\alpha-1}}{\beta^\alpha}$（$0<x\le\beta$），其余0，$\alpha,\beta>0$，$X_1,\ldots,X_n$为简单随机样本。当$\beta=e$已知时，求$\alpha$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+当 $\beta=e$ 时，每个观测值在 $(0,e]$ 中。
+置 $A=\sum_i\ln(e/X_i)\ge0$，关于 $\alpha>0$ 的对数似然可写成
+$\ell(\alpha)=n\ln\alpha-\alpha A+C$，其中 $C$ 与 $\alpha$ 无关。
+若 $A>0$，其导数 $n/\alpha-A$ 在 $\alpha=n/A$ 左正右负，
+所以 $\boxed{\widehat\alpha=n/\sum_i\ln(e/X_i)}$。
+只有样本全部等于 $e$ 才有 $A=0$，此时对数似然随 $\alpha$ 增大而无界，
+没有有限最大似然估计。这个事件在原连续模型下概率为零。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(30)(2)}{165}
+设总体$X$的密度
+$f(x)=\frac{\alpha x^{\alpha-1}}{\beta^\alpha}$（$0<x\le\beta$），其余0，$\alpha,\beta>0$，$X_1,\ldots,X_n$为简单随机样本。当$\alpha$已知时，求$\beta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+样本似然含约束$\beta\ge X_{(n)}=\max X_i$，且在此区间$L(\beta)\propto\beta^{-n\alpha}$严格递减，故$\boxed{\widehat\beta=X_{(n)}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(31)(1)}{165}
+设总体$X$的密度为
+$f(x)=\beta\ln(\alpha)\,\alpha^{-\beta x}$（$x>0$），其余0，$\alpha>1,\beta>0$均未知，$X_1,\ldots,X_n$为简单随机样本。（题干跨原PDF物理165—166页。）若$\beta=1$已知，求$\alpha$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+令$\lambda=\beta\ln\alpha$，则$X\sim\operatorname{Exp}(\lambda)$，$EX=1/(\beta\ln\alpha)$。若$\beta=1$，矩方程$\bar X=1/\ln\alpha$，所以$\boxed{\widehat\alpha_{\mathrm{MOM}}=\exp(1/\bar X)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(31)(2)}{166}
+设总体$X$的密度为
+$f(x)=\beta\ln(\alpha)\,\alpha^{-\beta x}$（$x>0$），其余0，$\alpha>1,\beta>0$均未知，$X_1,\ldots,X_n$为简单随机样本。（题干跨原PDF物理165—166页。）若$\alpha=2$已知，求$\beta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+当$\alpha=2$，率$\lambda=\beta\ln2$。对数似然$\ell(\beta)=n\ln(\beta\ln2)-\beta\ln2\sum X_i$，导数为$n/\beta-\ln2\sum X_i$，因此
+$\boxed{\widehat\beta_{\mathrm{MLE}}=\frac n{(\ln2)\sum_iX_i}=\frac1{\bar X\ln2}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(32)(1)}{166}
+设总体密度
+$f(x;\theta)=3(x-\theta)^2$（$\theta<x\le\theta+1$），其余0，$\theta$未知，$X_1,\ldots,X_n$为独立简单随机样本。求$\theta$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+令$Y=X-\theta$，$f_Y(y)=3y^2$（$0<y\le1$），$EY=\int_0^13y^3dy=3/4$，从而$EX=\theta+3/4$。一阶矩估计为
+$\boxed{\widehat\theta_{\mathrm{MOM}}=\bar X-\frac34}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(32)(2)}{166}
+设总体密度
+$f(x;\theta)=3(x-\theta)^2$（$\theta<x\le\theta+1$），其余0，$\theta$未知，$X_1,\ldots,X_n$为独立简单随机样本。求$\theta$的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+记 $m=\min_iX_i$、$M=\max_iX_i$。似然为正要求对所有 $i$ 都有
+$\theta<X_i\le\theta+1$，等价于 $M-1\le\theta<m$。
+真实连续样本几乎必然满足 $M-m<1$，因此该区间非空且左端点属于参数范围。
+在其内部，$\ell'(\theta)=-2\sum_i(X_i-\theta)^{-1}<0$，
+对数似然在整个可行区间严格递减，故 $\boxed{\widehat\theta=M-1}$。
+若样本跨度 $M-m\ge1$，则不存在使似然为正的参数值。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(33)}{166}
+设总体$X$服从截尾几何分布
+\[
+P(X=k)=\theta^{k-1}(1-\theta)\quad(k=1,\ldots,r),\qquad
+P(X=r+1)=\theta^r,\quad0<\theta<1.
+\]
+简单随机样本$X_1,\ldots,X_n$中有$m$个观测取值$r+1$，求$\theta$的最大似然估计。
+\end{tcolorbox}
+\begin{solution}
+记$T=\sum_{i=1}^n\min(X_i-1,r)$，则样本似然
+$L(\theta)=\theta^T(1-\theta)^{n-m}$。若$T>0,n-m>0$，求对数导数$T/\theta-(n-m)/(1-\theta)=0$，得
+$\boxed{\widehat\theta_{\mathrm{MLE}}=\frac{T}{T+n-m}=\frac{\sum_i\min(X_i-1,r)}{\sum_i\min(X_i-1,r)+n-m}}$。
+若$T=0$或$n-m=0$，极大值只在$\theta=0$或1的边界取得；原参数空间为开区间$(0,1)$，严格地说仅有边界上确界而无内点MLE。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(34)}{166}
+设$X_1,\ldots,X_n$是来自$(0,\theta)$上均匀分布总体的简单随机样本，$\theta>0$未知。证明$T_n=\max(X_1,\ldots,X_n)$为$\theta$的相合估计量。
+\end{tcolorbox}
+\begin{solution}
+对$0<\varepsilon<\theta$，因为$T_n\le\theta$几乎必然，
+\[
+P(|T_n-\theta|>\varepsilon)=P(T_n<\theta-\varepsilon)
+=\left(\frac{\theta-\varepsilon}{\theta}\right)^n\longrightarrow0.
+\]
+若$\varepsilon\ge\theta$概率恒0。因此任意$\varepsilon>0$均满足概率收敛到0，证明$\boxed{T_n\xrightarrow P\theta}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(35)}{166}
+设从均值$\mu$、方差$\sigma^2>0$的总体分别抽取容量$n_1,n_2$的两个独立样本，样本均值记作$\bar X,\bar Y$。证明对任意$a+b=1$，$T=a\bar X+b\bar Y$为$\mu$的无偏估计，并求令$DT$最小的$a,b$。
+\end{tcolorbox}
+\begin{solution}
+由于 $E\bar X=E\bar Y=\mu$，对 $a+b=1$ 总有 $ET=\mu$。
+两组样本独立，故
+\[
+\frac{DT}{\sigma^2}
+=\frac{a^2}{n_1}+\frac{(1-a)^2}{n_2}
+=\frac1{n_1+n_2}+\frac{n_1+n_2}{n_1n_2}
+\left(a-\frac{n_1}{n_1+n_2}\right)^2 .
+\]
+因 $\sigma^2>0$、$n_1,n_2\ge1$，平方项系数为正。因此唯一的最优权重为
+$\boxed{a=n_1/(n_1+n_2),\quad b=n_2/(n_1+n_2)}$，
+此时方差为 $\boxed{\sigma^2/(n_1+n_2)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(36)(1)}{166}
+设$Y=\ln X\sim N(\mu,1)$，样本观测值为$0.8,1.25,2,0.5$，给定$\Phi(1.96)=0.975$。求$\mu$的置信水平为0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+令$Y_i=\ln X_i$，则$Y_i$独立$N(\mu,1)$且样本容量$n=4$。样本对数均值
+$\bar Y=(\ln0.8+\ln1.25+\ln2+\ln0.5)/4=\ln(0.8\cdot1.25\cdot2\cdot0.5)/4=0$。
+方差已知，95%双侧区间为$\bar Y\pm1.96/\sqrt4$，故
+$\boxed{\mu\in(-0.98,\ 0.98)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·强化训练·解答(36)(2)}{166}
+设$Y=\ln X\sim N(\mu,1)$，样本观测值为$0.8,1.25,2,0.5$，给定$\Phi(1.96)=0.975$。记$\nu=EX$，求$\nu$的置信水平为0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+对数正态变量$X=e^Y$的期望为$\nu=EX=e^{\mu+1/2}$。该函数对$\mu$严格递增，故将上一问95%区间作单调变换，不改变覆盖概率，得到
+$\boxed{\nu\in(e^{-0.48},\,e^{1.48})}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/152-第九章强化解答24至36物理165至166页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/153-第九章巩固选择1至5填空6至8解答9至10物理166至168页.tex
+\section{概率论第九章：巩固提高选择1—5；填空6—8；解答9—10（PDF物理166—168页）}
+\problem{概率论与数理统计·第九章·巩固提高·选择(1)}{166}
+某种电子器件的寿命$T$服从参数为$\lambda>0$的指数分布。随机取$n\ge2$只器件，在$t=0$时投入独立寿命试验，预定时间$T_0>0$终止，观察到恰有$k$只（$0<k<n$）器件失效。求$\lambda$的最大似然估计，原印选项：(A)$e^{nT_0}/T_0$；(B)$e^{-nT_0}/T_0$；(C)$\frac1{T_0}\ln\frac{n-k}{n}$；(D)$\frac1{T_0}\ln\frac n{n-k}$。
+\end{tcolorbox}
+\begin{solution}
+对单只器件，在$T_0$前失效的概率是$p=1-e^{-\lambda T_0}$。失效数$K\sim B(n,p)$，观测$K=k$的似然正比$p^k(1-p)^{n-k}$，其内点极大值$\widehat p=k/n$。代回
+$e^{-\widehat\lambda T_0}=1-k/n=(n-k)/n$，故
+$\boxed{\widehat\lambda=\frac1{T_0}\ln\frac n{n-k}}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·选择(2)}{166}
+总体$X$在非负整数集合$\{0,1,2,\ldots,k\}$上等可能取值，$k$为未知整数参数，$x_1,\ldots,x_n$是样本观测。求$k$的最大似然估计： (A)$x_n$；(B)$\bar x$；(C)$\min\{x_1,\ldots,x_n\}$；(D)$\max\{x_1,\ldots,x_n\}$。
+\end{tcolorbox}
+\begin{solution}
+独立样本的似然
+$L(k)=(k+1)^{-n}\mathbf1_{\{k\ge \max_i x_i\}}$。在全部可行整数$k\ge\max x_i$上，$(k+1)^{-n}$严格递减，故
+$\boxed{\widehat k_{\rm MLE}=\max_i x_i}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·选择(3)}{166}
+在单个正态总体均值的假设检验中，若方差未知，显著性水平为 $\alpha$、样本容量为 $n$ 时对应的拒绝域记作 $W(\alpha,n)$。以下为原印的四个判断（题目续至原 PDF 物理第167页）。
+\[
+\begin{array}{ll}
+\text{① }\alpha=0.01,\ n_1=10,\ n_2=15:
+ & W(\alpha,n_1)\subset W(\alpha,n_2);\\
+\text{② }\alpha=0.01,\ n_1=10,\ n_2=15:
+ & W(\alpha,n_1)\supset W(\alpha,n_2);\\
+\text{③ }n=10,\ \alpha_1=0.005,\ \alpha_2=0.01:
+ & W(\alpha_1,n)\subset W(\alpha_2,n);\\
+\text{④ }n=15,\ \alpha_1=0.005,\ \alpha_2=0.01:
+ & W(\alpha_1,n)\supset W(\alpha_2,n).
+\end{array}
+\]
+选出正确组合：(A) ①③；(B) ①④；(C) ②③；(D) ②④。
+\end{tcolorbox}
+\begin{solution}
+按通常的双侧 $t$ 检验，须在同一条标准化统计量数轴上比较拒绝域。令 $t_q(\nu)$ 为自由度 $\nu$ 的 $t$ 分布的上侧 $q$ 分位数，则
+\[
+W(\alpha,n)=\{t\in\mathbb R:|t|>t_{\alpha/2}(n-1)\}.
+\]
+固定 $\alpha$ 时，右尾分位数随自由度增加而减小。例如 $t_{0.005}(9)\approx3.250$，$t_{0.005}(14)\approx2.977$，故拒绝域随 $n$ 增加而扩大，①正确。固定 $n$ 时，$\alpha$ 越小，临界值越大，拒绝域越小，故③正确。选 $\boxed{\mathrm A}$。标准的单侧 $t$ 检验有相同的包含方向；若把拒绝域定义在原始样本空间中，两个不同样本容量的空间维数不同，题中的包含比较须先作上述解释。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·选择(4)}{167}
+一批零件长度$X\sim N(\mu,\sigma^2)$，$\mu$与$\sigma^2$未知。随机抽样15件，样本均值$\bar x$、无偏样本标准差$s$；在置信度0.90下，判断$\mu$是否大于$\mu_0$的单侧接受条件为（　）。
+(A)$\bar x\ge\mu_0-\frac{s}{\sqrt{15}}t_{0.05}(14)$；
+(B)$\bar x\ge\mu_0+\frac{s}{\sqrt{15}}t_{0.10}(15)$；
+(C)$\bar x\ge\mu_0+\frac{s}{\sqrt{15}}t_{0.10}(14)$；
+(D)$\bar x\ge\mu_0-\frac{s}{\sqrt{15}}t_{0.05}(15)$。
+其中$t_{\alpha}(\nu)$表示$t(\nu)$的上侧尾概率$\alpha$分位数。
+\end{tcolorbox}
+\begin{solution}
+若依据单侧置信下限断言$\mu>\mu_0$，置信度0.90对应上侧临界值$t_{0.10}(14)$，因为自由度为$n-1=14$。单侧下限是$\bar x-t_{0.10}(14)s/\sqrt{15}$，要求它不小于$\mu_0$，等价于
+$\boxed{\bar x\ge\mu_0+\frac{s}{\sqrt{15}}t_{0.10}(14)}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·选择(5)}{167}
+设总体$X\sim N(\mu,\sigma^2)$，$\sigma>0$未知，样本容量$n$，样本均值$\bar X$、无偏样本标准差$S$。以下哪个不是总体均值$\mu$的置信度0.95的置信区间？
+(A) $(\bar X-\frac{S}{\sqrt n}t_{0.01}(n-1),\ \bar X-\frac{S}{\sqrt n}t_{0.96}(n-1))$；
+(B) $(\bar X+\frac{S}{\sqrt n}t_{0.99}(n-1),\ \bar X+\frac{S}{\sqrt n}t_{0.04}(n-1))$；
+(C) $(\bar X-\frac{S}{\sqrt n}t_{0.025}(n-1),\ \bar X+\frac{S}{\sqrt n}t_{0.025}(n-1))$；
+(D) $(\bar X+\frac{S}{\sqrt n}t_{0.025}(n-1),\ \bar X+\frac{S}{\sqrt n}t_{0.975}(n-1))$。
+\end{tcolorbox}
+\begin{solution}
+以 $t_q=t_q(n-1)$ 表示上侧概率 $q$ 的分位数，令 $T=\sqrt n(\bar X-\mu)/S\sim t(n-1)$。将各区间中 $\mu$ 的不等式化为关于 $T$ 的不等式：
+\[
+\begin{array}{c|c|c}
+\text{选项}&\text{等价事件}&\text{覆盖概率}\\ \hline
+\mathrm A&t_{0.96}<T<t_{0.01}&0.96-0.01=0.95\\
+\mathrm B&-t_{0.04}<T<-t_{0.99}&0.99-0.04=0.95\\
+\mathrm C&-t_{0.025}<T<t_{0.025}&1-2(0.025)=0.95
+\end{array}
+\]
+选项 D 的左端含 $+t_{0.025}$，右端含 $+t_{0.975}$，但 $t_{0.025}>t_{0.975}$，左右端点颠倒，区间为空。故原题问「以下不是」，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·填空(6)}{167}
+总体$X$的密度
+\[
+f(x)=\begin{cases}\mu x,&0\le x<1,\\\theta x,&1\le x\le2,\\0,&\text{其他},\end{cases}
+\qquad\mu,\theta>0
+\]
+（并满足密度归一化）。令$Y=e^X$，样本观测为$0.1,0.9,1.2,1.2$。求$P(Y<4)$的最大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+归一化得$\mu/2+3\theta/2=1$。4个样本中两个落入$(0,1)$、两个落入$[1,2]$，忽略与参数无关的观测$x_i$乘积，似然$L\propto\mu^2\theta^2$。设左侧区间概率$p=\mu/2$，右侧为$1-p=3\theta/2$，其MLE是$\widehat p=2/4=1/2$，于是$\widehat\mu=1,\widehat\theta=1/3$。
+$Y<4$当且仅当$X<\ln4$，且$1<\ln4<2$，故
+\[
+\widehat{P(Y<4)}=\int_0^1x\,dx+\int_1^{\ln4}\frac{x}{3}\,dx
+=\boxed{\frac{2+(\ln4)^2}{6}}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·填空(7)}{167}
+总体$X$的分布律为
+$P(X=k)=-\frac1k\frac{p^k}{\ln(1-p)}$（$k=1,2,\ldots$，$0<p<1$）。设$X_1,\ldots,X_n$（$n\ge2$）是样本，求参数$p$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+由分布律及几何级数，
+\[
+E X=-\frac{\sum_{k=1}^\infty p^k}{\ln(1-p)}
+=-\frac{p}{(1-p)\ln(1-p)}.
+\]
+置 \(t=-\ln(1-p)>0\)，上式化为 \(h(t)=(e^t-1)/t=\int_0^1e^{ts}\,ds\)。
+它在 \(t>0\) 严格递增，\(t\downarrow0\) 时趋于 \(1\)，\(t\to\infty\) 时趋于无穷。
+所以 \(\bar X>1\) 时方程
+\[
+\boxed{\bar X=-\frac{\widehat p}{(1-\widehat p)\ln(1-\widehat p)}}
+\]
+在 \(0<\widehat p<1\) 内恰有一个解，可数值求根。
+若样本全取 \(1\)，则 \(\bar X=1\)，此时只有 \(\widehat p\downarrow0\) 的边界极限。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·填空(8)}{167}
+总体$X\sim N(\mu,0.2^2)$，$\mu$未知，样本均值$\bar X_n$用于检验$H_0:\mu=\mu_0$。取接受域$\{|\bar X_n-\mu_0|<0.1\}$；要求第一类错误概率不大于0.05。问最少样本容量$n$（$\Phi(1.96)=0.975$）。
+\end{tcolorbox}
+\begin{solution}
+在$H_0$下，$\bar X_n-\mu_0\sim N(0,0.2^2/n)$，拒绝概率为
+$2[1-\Phi(0.1\sqrt n/0.2)]=2[1-\Phi(\sqrt n/2)]$。
+令其不大于0.05，需$\sqrt n/2\ge1.96$，即$n\ge(3.92)^2=15.3664$。故$\boxed{n_{\min}=16}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(9)(1)}{167}
+设总体$X$分布律（$0<\theta<\frac12$）为
+\[
+\begin{array}{c|cccc}
+X&0&1&2&3\\\hline
+P&\theta^2&2\theta(1-\theta)&\theta^2&1-2\theta
+\end{array}
+\]
+并从中取独立简单随机样本。给定样本观测$3,1,3,0,3,1,2,3$，求$\theta$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+由分布律得
+$EX=2\theta(1-\theta)+2\theta^2+3(1-2\theta)=3-4\theta$。
+8个观测值总和为16，故$\bar x=2$，矩方程$2=3-4\theta$，得$\boxed{\widehat\theta=1/4}$，满足参数约束$0<\widehat\theta<1/2$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(9)(2)}{167}
+设总体$X$分布律（$0<\theta<\frac12$）为
+\[
+\begin{array}{c|cccc}
+X&0&1&2&3\\\hline
+P&\theta^2&2\theta(1-\theta)&\theta^2&1-2\theta
+\end{array}
+\]
+并从中取独立简单随机样本。取$\theta$为第（1）问的矩估计值，若大样本中取值为2的个数记为$N$，求$a,b$使
+$\lim_{n\to\infty}P\{(N-a)/b\le x\}=\Phi(x)$。
+\end{tcolorbox}
+\begin{solution}
+第（1）问$\widehat\theta=1/4$，于是$P(X=2)=\widehat\theta^2=1/16$。大样本中计数$N\sim B(n,1/16)$，均值$n/16$、方差$n(1/16)(15/16)=15n/256$。由二项CLT可取
+$\boxed{a=\frac n{16},\qquad b=\frac{\sqrt{15n}}{16}}$（$b>0$）。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(10)(1)}{167}
+设总体$X$具有Laplace密度
+$f(x;\mu)=\frac12e^{-|x-\mu|}$（$-\infty<x<+\infty$），其中位置参数$\mu$未知。若样本观测为$1000,1100,1200$，求$\mu$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+位置为$\mu$、尺度1的Laplace分布满足$EX=\mu$。因此矩估计为样本均值
+$\boxed{\widehat\mu_{\rm MOM}=(1000+1100+1200)/3=1100}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(10)(2)}{168}
+设总体$X$具有Laplace密度
+$f(x;\mu)=\frac12e^{-|x-\mu|}$（$-\infty<x<+\infty$），其中位置参数$\mu$未知。若样本观测为$1000,1100,1200$，求$\mu$的最大似然估计。
+\end{tcolorbox}
+\begin{solution}
+对数似然为常数减去 \(g(\mu)=|1000-\mu|+|1100-\mu|+|1200-\mu|\)，
+因此须最小化 \(g\)。
+由三角不等式，\(|1000-\mu|+|1200-\mu|\ge200\)，
+等号成立当且仅当 \(\mu\in[1000,1200]\)。
+剩余项 \(|1100-\mu|\) 在 \(\mu=1100\) 时取零，且仅在此处取零。
+所以 \(g\) 的最小值为 \(200\)，唯一最大似然估计为 \(\boxed{\widehat\mu=1100}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(10)(3)}{168}
+设总体$X$具有Laplace密度
+$f(x;\mu)=\frac12e^{-|x-\mu|}$（$-\infty<x<+\infty$），其中位置参数$\mu$未知。若只有样本观测$1000,1100$，问$\mu$的最大似然估计值唯一吗？
+\end{tcolorbox}
+\begin{solution}
+绝对损失函数$g(\mu)=|1000-\mu|+|1100-\mu|$在任意$\mu\in[1000,1100]$上均为常数100，而在区间外严格更大。于是$\boxed{\mu\in[1000,1100]\text{均为MLE，故估计值不唯一}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/153-第九章巩固选择1至5填空6至8解答9至10物理166至168页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/154-第九章巩固解答11至19物理168页.tex
+\section{概率论第九章：巩固提高解答11—19（PDF物理168页、书内163页）}
+\problem{概率论与数理统计·第九章·巩固提高·解答(11)}{168}
+某批产品的不合格品数与合格品数之比为$R$（未知常数）。按放回抽样方法随机抽取$n$件，发现$k$件不合格品。求$R$的最大似然估计。
+\end{tcolorbox}
+\begin{solution}
+令不合格概率为$p$，则$R=p/(1-p)$，即$p=R/(1+R)$。由于抽样有放回，$K\sim B(n,p)$，其MLE是$\widehat p=k/n$。利用MLE不变性，当$0<k<n$时
+$\boxed{\widehat R=\frac{\widehat p}{1-\widehat p}=\frac{k}{n-k}}$。
+若$k=0$，最大值在边界$R=0$；若$k=n$，只有$R\to+\infty$的上确界，有限参数空间中不存在MLE。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(12)(1)}{168}
+罐中有编号$1,2,\ldots,N$的$N$张卡片，其中$N$未知。从罐中有放回抽取$n$次，记抽得的号码为$X_1,\ldots,X_n$。求$N$的矩估计量$\widehat N_1$，并计算$P(\widehat N_1=1)$。
+\end{tcolorbox}
+\begin{solution}
+$X$在$\{1,\ldots,N\}$上等可能，$EX=(N+1)/2$。由$\bar X=(N+1)/2$解出
+$\boxed{\widehat N_1=2\bar X-1}$。
+由于每次$X_i\ge1$，事件$\widehat N_1=1$等价于$\bar X=1$，进一步等价于每次都抽中编号1，故
+$\boxed{P(\widehat N_1=1)=(1/N)^n}$。
+此为未经取整的矩估计，可能不是合法正整数参数估计，若需约束须另行处理。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(12)(2)}{168}
+罐中有编号$1,2,\ldots,N$的$N$张卡片，其中$N$未知。从罐中有放回抽取$n$次，记抽得的号码为$X_1,\ldots,X_n$。求$N$的最大似然估计量$\widehat N_2$，并求其分布律。
+\end{tcolorbox}
+\begin{solution}
+观测样本似然$L(N)=N^{-n}\mathbf1_{\{N\ge X_{(n)}\}}$，在可行整数上严格递减，故
+$\boxed{\widehat N_2=X_{(n)}=\max_iX_i}$。
+对$k=1,\ldots,N$，
+$P(\widehat N_2\le k)=P(X_1\le k,\ldots,X_n\le k)=(k/N)^n$。
+作差得到
+$\boxed{P(\widehat N_2=k)=\frac{k^n-(k-1)^n}{N^n},\quad k=1,\ldots,N}$，概率和为1。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(13)(1)}{168}
+总体$X\sim N(\mu,\sigma^2)$，$X_1,\ldots,X_{2n}$（$n\ge2$）为简单随机样本，$\bar X=\frac1{2n}\sum_{i=1}^{2n}X_i$，统计量
+$Y=\sum_{i=1}^n(X_i+X_{n+i}-2\bar X)^2$。判断$Y$是不是$\sigma^2$的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+令$Z_i=X_i+X_{n+i}$，则$Z_i$独立同分布$N(2\mu,2\sigma^2)$，且$n^{-1}\sum_iZ_i=2\bar X$。因此$Y=\sum_i(Z_i-\bar Z)^2$，由离差平方和均值公式，
+$EY=(n-1)DZ_i=2(n-1)\sigma^2$。当$n\ge2$整数时$2(n-1)\ne1$，所以
+$\boxed{Y\text{不是}\sigma^2\text{的无偏估计量}}$；$Y/[2(n-1)]$才无偏。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(13)(2)}{168}
+总体$X\sim N(\mu,\sigma^2)$，$X_1,\ldots,X_{2n}$（$n\ge2$）为简单随机样本，$\bar X=\frac1{2n}\sum_{i=1}^{2n}X_i$，统计量
+$Y=\sum_{i=1}^n(X_i+X_{n+i}-2\bar X)^2$。当$\mu=0$时，求$D(\bar X^2)$。
+\end{tcolorbox}
+\begin{solution}
+当$\mu=0$，$\bar X\sim N(0,\sigma^2/(2n))$。对$W\sim N(0,v)$有$EW^2=v$、$EW^4=3v^2$，故$D(W^2)=2v^2$。取$v=\sigma^2/(2n)$得
+$\boxed{D(\bar X^2)=2(\sigma^2/(2n))^2=\sigma^4/(2n^2)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(14)}{168}
+为估计产品次品率$p$（$0<p<1$），随机抽取$n$件产品，令$X_i=1$表示第$i$次取得次品、$X_i=0$表示合格，$i=1,\ldots,n$。证明$\widehat p=\bar X=\frac1n\sum_iX_i$是$p$的无偏估计量，并讨论其一致性。
+\end{tcolorbox}
+\begin{solution}
+每个$X_i\sim B(1,p)$且样本独立，$EX_i=p$，故$E\widehat p=p$，无偏。又
+$D\widehat p=p(1-p)/n\to0$。对任意$\varepsilon>0$，切比雪夫给出
+$P(|\widehat p-p|\ge\varepsilon)\le p(1-p)/(n\varepsilon^2)\to0$，因此$\boxed{\widehat p\xrightarrow Pp}$，是一致估计。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(15)}{168}
+容量为$n$的简单随机样本来自总体$X\sim N(3.4,6^2)$。要求样本均值落在区间$(1.4,5.4)$的概率不小于0.95，求$n$至少为多少（$\Phi(1.96)=0.975$）。
+\end{tcolorbox}
+\begin{solution}
+样本均值$\bar X\sim N(3.4,36/n)$。事件$1.4<\bar X<5.4$等价于$|\bar X-3.4|<2$，所以
+$P(1.4<\bar X<5.4)=2\Phi(2\sqrt n/6)-1=2\Phi(\sqrt n/3)-1$。
+要求概率至少0.95，需$\sqrt n/3\ge1.96$，即$n\ge(3\cdot1.96)^2=34.5744$，因此
+$\boxed{n_{\min}=35}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(16)(1)}{168}
+样本观测值$0.55,1.25,0.80,2.00$来自总体$X$，已知$Y=3X-1\sim N(\mu,1)$，$\mu$未知。题给$\Phi(1.96)=0.975$，并记$b=EX$。求$X$的数学期望$EX$，记为$b$。
+\end{tcolorbox}
+\begin{solution}
+由$EY=3EX-1=\mu$，所以总体期望
+$\boxed{EX=b=(\mu+1)/3}$。
+作为该总体期望的样本估计，给定观测的$\bar x=(0.55+1.25+0.80+2.00)/4=4.60/4=1.15$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(16)(2)}{168}
+样本观测值$0.55,1.25,0.80,2.00$来自总体$X$，已知$Y=3X-1\sim N(\mu,1)$，$\mu$未知。题给$\Phi(1.96)=0.975$，并记$b=EX$。求$\mu$的置信水平0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+令$Y_i=3X_i-1$，则独立$Y_i\sim N(\mu,1)$。样本均值$\bar y=3\bar x-1=2.45$，样本容量4，已知方差1，95%双侧区间为$\bar y\pm1.96/\sqrt4$，所以
+$\boxed{\mu\in(1.47,\ 3.43)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(16)(3)}{168}
+样本观测值$0.55,1.25,0.80,2.00$来自总体$X$，已知$Y=3X-1\sim N(\mu,1)$，$\mu$未知。题给$\Phi(1.96)=0.975$，并记$b=EX$。利用上一问结果求$b=EX$的置信水平0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+$b=(\mu+1)/3$是严格递增的参数函数，将$\mu$的区间变换即可保留覆盖概率，
+\[
+\boxed{b\in\left(\frac{1.47+1}{3},\frac{3.43+1}{3}\right)
+=\left(\frac{247}{300},\frac{443}{300}\right)}
+\]
+即约$(0.8233,1.4767)$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(17)(1)}{168}
+设$X_1,\ldots,X_{100}$为来自参数为$\lambda>0$（未知、以率为参数）的指数总体的简单随机样本。记$\bar X=\frac1{100}\sum_{i=1}^{100}X_i$，给定$\Phi(1.96)=0.975$。求$\lambda$的置信水平0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+\textbf{精确区间。} 由于 $2\lambda\sum_{i=1}^{100}X_i\sim\chi^2(200)$，设$\chi^2_{\gamma}(200)$为上侧尾概率$\gamma$的分位数，可得严格精确的95%置信区间
+\[
+\boxed{\lambda\in\left(
+\frac{\chi^2_{0.975}(200)}{2\sum_iX_i},
+\frac{\chi^2_{0.025}(200)}{2\sum_iX_i}
+\right)}.
+\]
+\textbf{题给正态近似。} 指数总体$EX=1/\lambda,DX=1/\lambda^2$，中心极限定理给出$\sqrt{100}(\lambda\bar X-1)\approx N(0,1)$，故近似95%区间
+$\boxed{\lambda\in((1-1.96/10)/\bar X,\ (1+1.96/10)/\bar X)}
+=\boxed{(0.804/\bar X,\ 1.196/\bar X)}$。后一个区间是正态近似，不能宣称精确覆盖率。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(17)(2)}{168}
+设$X_1,\ldots,X_{100}$为来自参数为$\lambda>0$（未知、以率为参数）的指数总体的简单随机样本。记$\bar X=\frac1{100}\sum_{i=1}^{100}X_i$，给定$\Phi(1.96)=0.975$。若样本均值$\bar x=8$，求相应的置信水平0.95的$\lambda$区间。
+\end{tcolorbox}
+\begin{solution}
+由 $\sum_i x_i=800$，精确的等尾 $95\%$ 置信区间是
+\[
+\left(\frac{\chi^2_{0.975}(200)}{1600},
+      \frac{\chi^2_{0.025}(200)}{1600}\right).
+\]
+用上侧分位数约定，两分位数约为 $162.7280,241.0579$，
+故精确区间的数值为 $\boxed{(0.101705,\ 0.150661)}$。
+若沿用题给标准正态分位数作中心极限定理近似，则有
+$\boxed{(0.804/8,\ 1.196/8)=(0.1005,\ 0.1495)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(18)}{168}
+某种零件尺寸服从正态分布，已知方差$\sigma^2=1.21$（单位：平方毫米）。抽样6件得到尺寸（毫米）
+$32.56,29.66,31.64,30.00,21.87,31.03$。
+在显著性水平$\alpha=0.05$下，能否认为这批零件的平均尺寸是32.50毫米？
+\end{tcolorbox}
+\begin{solution}
+检验$H_0:\mu=32.50$、$H_1:\mu\ne32.50$。已知标准差$\sigma=\sqrt{1.21}=1.1$，样本均值
+$\bar x=(32.56+29.66+31.64+30.00+21.87+31.03)/6=176.76/6=29.46$。
+在$H_0$下统计量$Z=(\bar X-32.50)/(1.1/\sqrt6)\sim N(0,1)$，观测为
+\[
+z=\frac{29.46-32.50}{1.1/\sqrt6}\approx-6.77.
+\]
+双侧5%临界值$\pm1.96$，因$|z|>1.96$，故$\boxed{\text{拒绝}H_0}$，不能认为平均尺寸为32.50毫米。原印数据中的21.87已按扫描核对；该值显著拉低样本均值，不擅改为31.87。
+\end{solution}
+
+\problem{概率论与数理统计·第九章·巩固提高·解答(19)}{168}
+某产品的指标服从正态分布，已知标准差$\sigma=100$。抽取容量$n=26$的样本，计算平均值为1580。在显著性水平$\alpha=0.05$下，能否认为该批产品指标的期望值$\mu$不低于1600？
+\end{tcolorbox}
+\begin{solution}
+为检验是否有证据表明 $\mu<1600$，取
+$H_0:\mu\ge1600$、$H_1:\mu<1600$。
+对左尾拒绝域，$H_0$ 内的拒绝概率在边界 $\mu=1600$ 最大。
+边界标准化统计量观测为
+$z=(1580-1600)/(100/\sqrt{26})=-\sqrt{26}/5\approx-1.020$，
+其左尾 $p$ 值约为 $0.1539>0.05$，所以 $\boxed{\text{在 }5\%\text{ 水平下不拒绝 }H_0}$。
+
+如果目标是给出支持 $\mu$ 不低于 $1600$ 的正面证据，
+应考察单侧 $95\%$ 置信下限。该下限为
+$1580-z_{0.95}\,100/\sqrt{26}\approx1547.74$，低于 $1600$，
+故现有样本也无法在该置信水平下确认 $\mu$ 不低于 $1600$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/154-第九章巩固解答11至19物理168页.tex

@@ -1,0 +1,366 @@
+% 原书目录：提高篇 / 概率统计 / 第4章
+\section{提高篇·概率统计·第4章：数字特征（续录与历史补录）}
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页166
+\subsection{跨章回补：提高篇概率统计：联合分布与数字特征（物理166页）}
+\problem{概率·提高篇·第四章·填空(1)}{166}
+设 \(\rho_{XY}=1/3,\ E(X)=0,\ E(Y)=1,\ E(X^2)=4,\ E(Y^2)=10\)。求 \(E[(X+Y)^2]\)。
+\end{tcolorbox}
+\begin{solution}
+\(\operatorname{Var}(X)=4,\ \operatorname{Var}(Y)=10-1^2=9\)，故 \(\operatorname{Cov}(X,Y)=\frac13\sqrt{4\cdot9}=2\)。于是 \(E(XY)=\operatorname{Cov}(X,Y)+E(X)E(Y)=2\)，所以 \(E[(X+Y)^2]=E(X^2)+2E(XY)+E(Y^2)=\boxed{18}\)。
+\end{solution}
+
+
+\problem{概率·提高篇·第四章·填空(2)}{166}
+随机变量 \(X\) 的密度 \(f(x)=6x(1-x)\)（\(0\le x\le1\)，其他0），求 \(P(|X-E(X)|<2D(X))\)，其中 \(D(X)\) 指方差。
+\end{tcolorbox}
+\begin{solution}
+直接积分 \(E(X)=1/2,\ E(X^2)=3/10\)，故 \(D(X)=3/10-1/4=1/20\)。条件化为 \(2/5<X<3/5\)，积分 \(\int_{2/5}^{3/5}6x(1-x)dx=[3x^2-2x^3]_{2/5}^{3/5}=\boxed{37/125}\)。由于连续，严格边界概率为0。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/201-提高篇概率-联合分布与数字特征物理166页.tex
+% >>> SOURCE chapters/概率统计/202-提高篇概率-数字特征填空选择及解答物理167页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页167
+\subsection{提高篇概率统计：数字特征（原 PDF 物理167页）}
+
+\problem{概率·提高篇·第四章·填空(3)}{167}
+设 \(X\) 的分布函数为
+\[
+F(x)=\begin{cases}
+0,&x<-2,\\
+0.3,&-2\le x<1,\\
+0.8,&1\le x<2,\\
+1,&x\ge2,
+\end{cases}
+\]
+且 \(Y=X^2-1\)，求 \(E(XY)\)。
+\end{tcolorbox}
+\begin{solution}
+概率质量等于分布函数在相应点的跃度。故 \(X\) 在 \(-2,1,2\) 处的概率依次为
+\(0.3,\ 0.8-0.3=0.5,\ 1-0.8=0.2\)。
+由 \(XY=X(X^2-1)\)，
+\[
+E(XY)=(-2)(4-1)\cdot0.3+1(1-1)\cdot0.5+2(4-1)\cdot0.2
+=\boxed{-\frac35}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第四章·填空(4)}{167}
+设随机变量 \(X\) 的密度为 \(f(x)=\pi^{-1/2}\exp(-x^2+2x-1)\)，求 \(E(X),D(X)\)。
+\end{tcolorbox}
+\begin{solution}
+配方 \(f(x)=\pi^{-1/2}e^{-(x-1)^2}\)，与正态密度比较可知 \(X\sim N(1,1/2)\)。故 \(\boxed{E(X)=1,\ D(X)=1/2}\)。并且 \(\int_{\mathbb R}f(x)\,dx=1\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·填空(5)}{167}
+设 \(X\sim P(\lambda)\)，且 \(E[(X-1)(X-2)]=1\)，求 \(\lambda\)。
+\end{tcolorbox}
+\begin{solution}
+泊松分布的二阶阶乘矩 \(E[X(X-1)]=\lambda^2\)，于是 \(\lambda^2-2\lambda+2=1\)，即 \((\lambda-1)^2=0\)，故 \(\boxed{\lambda=1}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·填空(6)}{167}
+每次独立试验的成功概率为 \(0.2\)，令 \(X\) 为首次成功所需的试验次数，求 \(E(X)\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(X=k)=(4/5)^{k-1}/5\ (k\ge1)\)，故 \(E(X)=1/p=\boxed{5}\)。可由 \(\sum_{k\ge1}kr^{k-1}=(1-r)^{-2}\) 核验。
+\end{solution}
+
+\problem{概率·提高篇·第四章·选择(1)}{167}
+\(X,Y\) 分别表示抛 \(n\) 次硬币出现正面和反面的次数，求二者相关系数。选项为 \(\text{(A)}-1,\ \text{(B)}0,\ \text{(C)}1/2,\ \text{(D)}1\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(X+Y=n\)，有 \(Y=n-X\)。若 \(D(X)>0\)，则 \(D(Y)=D(X)\)，
+且 \(\operatorname{Cov}(X,Y)=-D(X)\)，所以 \(\boxed{\rho_{XY}=-1}\)，选 A。
+通常独立抛掷且每面概率为正时 \(D(X)>0\)。若计数为常数，相关系数没有定义。
+\end{solution}
+
+\problem{概率·提高篇·第四章·选择(2)}{167}
+\(X\sim U[-1,1]\)，设 \(U=\arcsin X,\ V=\arccos X\)。求 \(\rho_{UV}\)。选项为 \(-1,0,1/2,1\)。
+\end{tcolorbox}
+\begin{solution}
+恒有 \(\arcsin x+\arccos x=\pi/2\)，因此 \(V=\pi/2-U\)。又 \(U\) 非退化、方差为正，\(\rho_{UV}=-1\)。答案 \(\boxed{\text{A}}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·选择(3)}{167}
+关于随机变量 \(X_1,\ldots,X_n\)，以下哪一项不正确？(A) 两两不相关则和的方差等于方差和；(B) 相互独立则和的方差等于方差和；(C) 独立同分布 \(N(0,\sigma^2)\) 的样本均值服从 \(N(0,\sigma^2/n)\)；(D) 若和的方差等于方差和，则各变量必两两不相关。
+\end{tcolorbox}
+\begin{solution}
+由 \(D(\sum_iX_i)=\sum_iD(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)\)，方差相等只说明协方差总和为零，不能推出各协方差分别为零。例如令 \(X_1=Z,X_2=Z,X_3=-Z/2\)，其中 \(D(Z)=1\)，则和的方差 \(9/4\) 恰等于方差和 \(1+1+1/4\)，但 \(\operatorname{Cov}(X_1,X_2)=1\)。故不正确的是 \(\boxed{\text{D}}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·选择(4)}{167}
+\((X,Y)\) 服从二维正态分布，\(X\sim N(1,1),\ Y\sim N(2,4),\ \rho_{XY}=-0.5\)。若 \(P(aX+bY\le1)=0.5\)，从 (A) \(a=1/2,b=-1/4\)，(B) \(a=1/4,b=-1/2\)，(C) \(a=-1/4,b=1/2\)，(D) \(a=1/2,b=1/4\) 中选择。
+\end{tcolorbox}
+\begin{solution}
+令 \(W=aX+bY\)。由 \(\operatorname{Cov}(X,Y)=(-0.5)(1)(2)=-1\)，
+\[
+D(W)=a^2+4b^2-2ab=(a-b)^2+3b^2.
+\]
+四组选项下方差均大于零，所以 \(W\) 是非退化正态变量。
+其分布函数在唯一中位数 \(E(W)=a+2b\) 处取 \(1/2\)。
+因此题设等价于 \(a+2b=1\)，仅（D）满足，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(1)(1)}{167}
+\(n\) 把钥匙中只有一把能开门。随机试钥匙直到开门，已试钥匙除去不再试，求开门次数 \(X\) 的期望与方差。
+\end{tcolorbox}
+\begin{solution}
+正确钥匙在随机排列中的位置等可能为 \(1,\ldots,n\)，所以 \(P(X=k)=1/n\)。由 \(E(X)=(n+1)/2\) 和 \(E(X^2)=(n+1)(2n+1)/6\)，得 \(\boxed{E(X)=(n+1)/2,\ D(X)=(n^2-1)/12}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(1)(2)}{167}
+承接上一题，改为每次试过的钥匙重新放回，求开门次数 \(X\) 的期望与方差。
+\end{tcolorbox}
+\begin{solution}
+每次独立地等可能抽取 \(n\) 把钥匙，成功概率为 \(p=1/n\)，因而 \(X\) 为从1起计数的几何变量。公式 \(E(X)=1/p,\ D(X)=(1-p)/p^2\) 给出 \(\boxed{E(X)=n,\ D(X)=n(n-1)}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(2)}{167}
+某机器一天内发生故障的概率为 \(1/5\)，故障当天停工。
+一周五个工作日中，无故障获利10万元，故障一次获利5万元，故障两次利润为0，故障至少三次亏损2万元。求一周利润的期望。
+\end{tcolorbox}
+\begin{solution}
+若各日故障事件独立，故障日数 \(N\sim\operatorname{Bin}(5,1/5)\)。
+记 \(p_i=P(N=i)\)，则 \((p_0,p_1,p_2)=(1024,1280,640)/3125\)。
+因此一周利润 \(T\) 的期望为
+\[
+E(T)=10p_0+5p_1-2(1-p_0-p_1-p_2)=\boxed{\frac{16278}{3125}\text{ 万元}}.
+\]
+原印未明示逐日独立。若五天在同一事件发生时同时为故障日，该事件概率为 \(1/5\)，
+每日边际概率仍为 \(1/5\)，但期望为 \(10(4/5)-2(1/5)=38/5\) 万元。
+因此仅由每日边际概率不能确定期望。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/202-提高篇概率-数字特征填空选择及解答物理167页.tex
+% >>> SOURCE chapters/概率统计/203-提高篇概率-数字特征解答3至11物理168页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页168
+\subsection{提高篇概率统计：数字特征综合解答（原 PDF 物理168页）}
+
+\problem{概率·提高篇·第四章·解答(3)}{168}
+零件内径 \(X\sim N(\mu,1)\)。若 \(X<10\) 利润为 \(-1\)，若 \(10\le X\le12\) 利润为20，若 \(X>12\) 利润为 \(-5\)（元），问哪个 \(\mu\) 使期望利润最大？
+\end{tcolorbox}
+\begin{solution}
+令 \(\Phi,\varphi\) 为标准正态分布函数及密度。期望利润
+\[
+g(\mu)=-\Phi(10-\mu)+20[\Phi(12-\mu)-\Phi(10-\mu)]-5[1-\Phi(12-\mu)]
+=-5+25\Phi(12-\mu)-21\Phi(10-\mu).
+\]
+故 \(g'(\mu)=21\varphi(10-\mu)-25\varphi(12-\mu)\)。导数为零等价于 \(21/25=\exp(2\mu-22)\)，得到 \(\mu_*=\boxed{11+\frac12\ln(21/25)}\approx10.9128\)。由于 \(g'(\mu)>0\) 当 \(\mu<\mu_*\)，而 \(\mu>\mu_*\) 时为负，这是全局唯一最大点。
+直接配指数，$\varphi(12-\mu)/\varphi(10-\mu)=e^{2\mu-22}$，从而 $g'(\mu)=\varphi(10-\mu)[21-25e^{2\mu-22}]$。方括号严格递减并且仅有一个零点，给出全实轴上的唯一最优参数。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(4)}{168}
+独立 \(X,Y\sim N(0,1/2)\)，令 \(Z=|X-Y|\)，求 \(E(Z),D(Z)\)。
+\end{tcolorbox}
+\begin{solution}
+\(X-Y\sim N(0,1)\)，故 \(Z\) 服从标准半正态分布。直接积分得 \(E(Z)=2\int_0^\infty z\varphi(z)\,dz=\sqrt{2/\pi}\)，且 \(E(Z^2)=E[(X-Y)^2]=1\)。因此 \(\boxed{E(Z)=\sqrt{2/\pi},\ D(Z)=1-2/\pi}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(5)(1)}{168}
+\(X\) 服从参数2的指数分布，令 \(U=\mathbf1_{\{X>1\}},V=\mathbf1_{\{X>2\}}\)，求 \((U,V)\) 的联合分布。
+\end{tcolorbox}
+\begin{solution}
+\(P(X>t)=e^{-2t}\)（\(t\ge0\)），且 \(V=1\) 必有 \(U=1\)。故
+\[
+\begin{array}{c|cc}
+ & V=0&V=1\\\hline
+U=0&1-e^{-2}&0\\
+U=1&e^{-2}-e^{-4}&e^{-4}
+\end{array}
+\]
+四项非负且和为1。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(5)(2)}{168}
+承接上一小问，求 \(U,V\) 的相关系数。
+\end{tcolorbox}
+\begin{solution}
+\(E(U)=e^{-2},\ E(V)=e^{-4},\ E(UV)=e^{-4}\)，故 \(\operatorname{Cov}(U,V)=e^{-4}-e^{-6}\)。两者为伯努利变量，\(D(U)=e^{-2}(1-e^{-2}),\ D(V)=e^{-4}(1-e^{-4})\)。化简得
+\[
+\boxed{\rho_{UV}=\frac{e^{-1}}{\sqrt{1+e^{-2}}}=\frac1{\sqrt{e^2+1}}}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(6)}{168}
+20人从11层楼的底层乘电梯上楼，在上方10个楼层独立且等可能地下梯，求电梯停靠的次数的期望。
+\end{tcolorbox}
+\begin{solution}
+对10个可停层分别设 \(I_j=\mathbf1_{\{\text{至少一人在该层下}\}}\)。每个乘客都不停在第 \(j\) 层的概率是 \(9/10\)，20人独立，故 \(E(I_j)=1-(9/10)^{20}\)。线性性给出
+\[
+\boxed{E\!\left(\sum_{j=1}^{10}I_j\right)=10\left[1-(9/10)^{20}\right]}.
+\]
+各楼层停靠指示变量不必相互独立。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(7)(1)}{168}
+\(X\) 的密度为 \(f(x)=\frac12e^{-|x|}\)（\(x\in\mathbb R\)），求 \(E(X),D(X)\)。
+\end{tcolorbox}
+\begin{solution}
+密度为偶函数，故 \(E(X)=0\)；由 \(\int_0^\infty x^2e^{-x}\,dx=2\)，有 \(E(X^2)=2\)，因此 \(\boxed{E(X)=0,\ D(X)=2}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(7)(2)}{168}
+承接解答(7)(1)，求 \(\operatorname{Cov}(X,|X|)\)，判断 \(X,|X|\) 是否不相关。
+\end{tcolorbox}
+\begin{solution}
+\(E(X)=0\)，而 \(E[X|X|]=0\)，因为 \(x|x|\frac12e^{-|x|}\) 是可积奇函数。故 \(\boxed{\operatorname{Cov}(X,|X|)=0}\)，二者不相关。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(7)(3)}{168}
+承接解答(7)(1)，判断 \(X,|X|\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+\(|X|\) 是 \(X\) 的确定性非退化函数，二者不独立。例如 \(P(|X|\le1\mid X>2)=0\)，但 \(P(|X|\le1)=1-e^{-1}>0\)，故 \(\boxed{\text{不独立}}\)。这也说明不相关并不必然独立。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(8)(1)}{168}
+\((X,Y)\) 服从二维正态分布，\(X\sim N(1,3^2),Y\sim N(0,4^2),\rho_{XY}=-1/2\)，设 \(Z=X/3+Y/2\)，求 \(E(Z),D(Z)\)。
+\end{tcolorbox}
+\begin{solution}
+\(\operatorname{Cov}(X,Y)=(-1/2)\cdot3\cdot4=-6\)，故
+\[
+E(Z)=1/3,\quad D(Z)=9/9+16/4+2(1/3)(1/2)(-6)=3.
+\]
+答案 \(\boxed{E(Z)=1/3,\ D(Z)=3}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(8)(2)}{168}
+承接解答(8)(1)，求 \(\rho_{XZ}\)。
+\end{tcolorbox}
+\begin{solution}
+\(\operatorname{Cov}(X,Z)=D(X)/3+\operatorname{Cov}(X,Y)/2=9/3-6/2=0\)。两者方差均非零，所以 \(\boxed{\rho_{XZ}=0}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(8)(3)}{168}
+承接解答(8)(1)，判断 \(X,Z\) 是否相互独立。
+\end{tcolorbox}
+\begin{solution}
+\(X,Z\) 为原二维正态向量的线性变换，因而联合正态。由上题 \(\operatorname{Cov}(X,Z)=0\)，联合正态变量不相关等价于独立，故 \(\boxed{X,Z\text{ 相互独立}}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(9)(1)}{168}
+\((X,Y)\) 在矩形 \(0\le x\le2,\ 0\le y\le1\) 上均匀分布，令 \(U=\mathbf1_{\{X>Y\}},\ V=\mathbf1_{\{X>2Y\}}\)。求 \((U,V)\) 的联合分布。
+\end{tcolorbox}
+\begin{solution}
+\(P(U=0)=\int_0^1\int_0^y\frac12\,dx\,dy=1/4\)，\(P(V=1)=\int_0^1\int_{2y}^2\frac12\,dx\,dy=1/2\)。由于 \(V=1\Rightarrow U=1\)，于是
+\[
+\begin{array}{c|cc}
+&V=0&V=1\\\hline
+U=0&1/4&0\\
+U=1&1/4&1/2
+\end{array}
+\]
+各项之和为1。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(9)(2)}{168}
+承接解答(9)(1)，求 \(\rho_{UV}\)。
+\end{tcolorbox}
+\begin{solution}
+\(E(U)=3/4,\ E(V)=1/2,\ E(UV)=1/2\)，所以 \(\operatorname{Cov}(U,V)=1/8\)，\(D(U)=3/16,\ D(V)=1/4\)。因而 \(\boxed{\rho_{UV}=(1/8)/\sqrt{3/64}=1/\sqrt3}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(10)(1)}{168}
+\(X_1,\ldots,X_{m+n}\) 独立同分布、方差为 \(\sigma^2\)，且 \(m<n\)。设 \(Y=\sum_{i=1}^{n}X_i,\ Z=\sum_{k=1}^{n}X_{m+k}\)。求 \(D(Y),D(Z)\)。
+\end{tcolorbox}
+\begin{solution}
+每个和都包含 \(n\) 个独立同方差变量，故 \(\boxed{D(Y)=D(Z)=n\sigma^2}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(10)(2)}{168}
+承接解答(10)(1)，求 \(\rho_{YZ}\)。
+\end{tcolorbox}
+\begin{solution}
+两段指标集合 \(\{1,\ldots,n\}\) 与 \(\{m+1,\ldots,m+n\}\) 恰有 \(n-m\) 个公共指标；其余项彼此独立。因此 \(\operatorname{Cov}(Y,Z)=(n-m)\sigma^2\)，在 \(\sigma^2>0\) 时
+\(\boxed{\rho_{YZ}=(n-m)/n}\)。
+将协方差展开为 $\sum_{i=1}^n\sum_{k=1}^n\operatorname{Cov}(X_i,X_{m+k})$；只有 $i=m+k$ 的配对能有非零贡献，恰有 $n-m$ 对，因此不是 $n$ 对或 $m$ 对。若 $\sigma^2=0$，两个和都是常数，相关系数无定义。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(11)(1)}{168}
+\(X_1,\ldots,X_n\ (n>2)\) 独立同分布 \(N(0,1)\)，令 \(Y_i=X_i-\overline X\)。求 \(D(Y_i)\)。
+\end{tcolorbox}
+\begin{solution}
+利用 \(D(\overline X)=1/n,\ \operatorname{Cov}(X_i,\overline X)=1/n\)，得
+\(D(Y_i)=1+1/n-2/n=\boxed{1-1/n}\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(11)(2)}{168}
+承接解答(11)(1)，求 \(\operatorname{Cov}(Y_1,Y_n)\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(n>2\) 而 \(1\ne n\)，且独立 \(X_1,X_n\)，所以
+\[
+\operatorname{Cov}(Y_1,Y_n)=0-\frac1n-\frac1n+\frac1n=\boxed{-\frac1n}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(11)(3)}{168}
+承接解答(11)(1)，求 \(P(Y_1+Y_n\le0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(Y_1+Y_n\) 为中心正态变量，方差 \(2(1-1/n)-2/n=2-4/n>0\)（利用 \(n>2\)），故其分布关于0对称且在0无原子，答案 \(\boxed{1/2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/203-提高篇概率-数字特征解答3至11物理168页.tex
+% >>> SOURCE chapters/概率统计/204-提高篇概率-数字特征与极限定理物理169页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页169
+\subsection{提高篇概率统计：数字特征续与极限定理（原 PDF 物理169页）}
+
+\problem{概率·提高篇·第四章·解答(12)}{169}
+独立 \(X,Y\sim N(\mu,\sigma^2)\)，令 \(Z=\max\{X,Y\}\)，求 \(E(Z)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\max(X,Y)=\frac12(X+Y+|X-Y|)\)，且 \(X-Y\sim N(0,2\sigma^2)\)，得到
+\[
+E(Z)=\mu+\frac12E|X-Y|=\mu+\frac12\cdot\sqrt2\sigma\sqrt{\frac2\pi}
+=\boxed{\mu+\frac{\sigma}{\sqrt\pi}}.
+\]
+这里用到标准正态变量 \(W\) 的绝对一阶矩
+\(E|W|=2(2\pi)^{-1/2}\int_0^\infty w e^{-w^2/2}\,\mathrm dw=\sqrt{2/\pi}\)。
+正态差仍为正态，且由独立性其方差是 \(2\sigma^2\)。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(13)}{169}
+\(X_1,\ldots,X_n\) 独立同分布于 \(U[0,a]\)（\(a>0\)），令 \(U=\max_iX_i\)，求 \(E(U),D(U)\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(0\le u\le a\) 时，\(\{U\le u\}\) 等价于所有 \(X_i\le u\)。
+由独立性，\(F_U(u)=\prod_{i=1}^nP(X_i\le u)=(u/a)^n\)。
+因此在 \(0<u<a\) 上 \(f_U(u)=nu^{n-1}/a^n\)，其余处可取零。
+对 \(j=1,2\)，
+\[
+E(U^j)=\frac{n}{a^n}\int_0^a u^{n+j-1}\,\mathrm du
+=\frac{na^j}{n+j}.
+\]
+由二阶矩减去一阶矩的平方，得
+\[
+\boxed{E(U)=\frac{na}{n+1},\quad D(U)=\frac{na^2}{(n+1)^2(n+2)}}.
+\]
+完整分布函数在 $u<0$ 为0、在 $u\ge a$ 为1，边界没有跳跃。化简方差时可用 $(n+1)^2-n(n+2)=1$。
+\end{solution}
+
+\problem{概率·提高篇·第四章·解答(14)}{169}
+电信公司将 \(n\) 个人的电话资费单寄给这 \(n\) 个人，信封上的收信地址随机填写。
+令 \(X\) 为收到自己资费单的人数，求 \(E(X),D(X)\)。
+\end{tcolorbox}
+\begin{solution}
+按每个地址恰填一次且 \(n!\) 种配对等可能理解。记 \(I_i\) 为第 \(i\) 人
+收到本人单据的指示量。固定 \(i\) 后仍有 \((n-1)!\) 种配对，
+故 \(P(I_i=1)=(n-1)!/n!=1/n\)，于是 \(E(X)=\sum_iE(I_i)=1\)。
+当 \(n\ge2\) 且 \(i\ne j\)，两人均配对正确时仍有 \((n-2)!\) 种，
+所以 \(E(I_iI_j)=(n-2)!/n!=1/[n(n-1)]\)，
+从而 \(\operatorname{Cov}(I_i,I_j)=1/[n^2(n-1)]\)。因此
+\[
+D(X)=n\frac1n(1-\frac1n)+n(n-1)\frac1{n^2(n-1)}=\boxed{1}.
+\]
+故 \(\boxed{E(X)=1,\ D(X)=1}\)（\(n\ge2\)）；若 \(n=1\)，则 \(X\equiv1,\ D(X)=0\)。
+若允许每张账单独立均匀填写地址并允许重复，则 \(X\sim\operatorname{Bin}(n,1/n)\)，
+仍有 \(E(X)=1\)，但 \(D(X)=1-1/n\)。填写规则会影响方差。
+\end{solution}
+

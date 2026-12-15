@@ -1,0 +1,861 @@
+% 原稿历史补遗已依原书物理页码和同页题型/题号重排；题干解析逐字不改。
+\section{提高篇·高等数学·第9章：无穷级数（续录与历史补录）}
+
+\subsection{原书 PDF 物理第140页}
+% 原书目录：提高篇 / 高等数学 / 第9章
+% 原归档小节：提高篇·高等数学·第9章：无穷级数（续录与历史补录）
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页140
+% 原归档小节：提高篇第九章：无穷级数——填空与选择（原PDF物理140--141页）
+\problem{高数·提高篇·第九章·填空(1)}{140}
+设 $a_1=1$，级数 $\sum_{n=1}^{\infty}a_n=5$，求
+$\sum_{n=1}^{\infty}(a_n+a_{n+1})$。
+\end{tcolorbox}
+\begin{solution}
+平移收敛级数的下标，
+$\sum_{n\ge1}a_{n+1}=\sum_{n\ge1}a_n-a_1=4$，
+故所求为 $\boxed{5+4=9}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(2)}{140}
+已知 $f(x)=1/(x^2-3x+2)$，求 $f^{(n)}(3)$（$n\ge0$）。
+\end{tcolorbox}
+\begin{solution}
+部分分式
+$f(x)=\frac1{x-2}-\frac1{x-1}$。
+逐项求 $n$ 阶导数得
+$f^{(n)}(x)=(-1)^nn![(x-2)^{-n-1}-(x-1)^{-n-1}]$，
+代 $x=3$ 得 $\boxed{(-1)^nn!(1-2^{-n-1})}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(3)}{140}
+计算 $\displaystyle\sum_{n=0}^{\infty}\frac{n^2+1}{n!}$。
+\end{tcolorbox}
+\begin{solution}
+$n^2=n(n-1)+n$，且
+$\sum_{n\ge0}1/n!=\sum_{n\ge1}n/n!
+=\sum_{n\ge2}n(n-1)/n!=e$。
+故答案为 $\boxed{3e}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(4)}{140}
+计算 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{(n+1)2^n}$。
+\end{tcolorbox}
+\begin{solution}
+$n/(n+1)=1-1/(n+1)$，
+$\sum_{n\ge1}2^{-n}=1$。
+由 $-\ln(1-t)=\sum_{k\ge1}t^k/k$，
+$\sum_{n\ge1}1/[(n+1)2^n]=2\ln2-1$，
+故所求 $\boxed{2-2\ln2}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(5)}{140}
+讨论级数
+$\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}
+\frac{\sqrt{n+1}-\sqrt n}{n^p}$
+条件收敛时实数 $p$ 的范围。
+\end{tcolorbox}
+\begin{solution}
+有 $b_n=(\sqrt{n+1}-\sqrt n)/n^p
+=n^{-p-1/2}/(\sqrt{1+1/n}+1)$，故 $b_n\sim \tfrac12 n^{-p-1/2}$。
+若 $p\le-1/2$，则 $b_n$ 不趋零。
+若 $p>-1/2$，把 $b_n$ 延拓为 $b(t)$（$t>0$）。对数导数为
+\[
+\frac{b'(t)}{b(t)}=-\frac{p+1/2}{t}
++\frac{1}{2t^2\sqrt{1+1/t}\,[1+\sqrt{1+1/t}]}<0
+\]
+（充分大的 $t$），故 $b_n$ 最终递减至零，交错级数收敛。
+绝对收敛当且仅当 $p+1/2>1$。所以条件收敛范围为 $\boxed{-1/2<p\le1/2}$。
+对 $t\ge1$，对数导数中的正项至多为 $1/(4t^2)$。因为 $p+1/2>0$，取 $t$ 足够大后两项之和严格为负，这就给出了交错级数判别法所需的最终单调性。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(6)}{140}
+若幂级数 $\sum_{n=0}^{\infty}a_n(2x-1)^n$ 在 $x=-1$ 处条件收敛，
+求 $\sum_{n=0}^{\infty}a_nx^{2n}$ 的收敛半径。
+\end{tcolorbox}
+\begin{solution}
+原级数在 $2(-1)-1=-3$ 条件收敛，作为变量
+$t=2x-1$ 的幂级数其收敛半径恰为3：
+若半径大于3则在 $t=-3$ 绝对收敛，矛盾。
+所以 $\limsup|a_n|^{1/n}=1/3$。
+新级数是 $\sum a_n(x^2)^n$，满足 $|x^2|<3$，
+其关于 $x$ 的半径为 $\boxed{\sqrt3}$。
+在 $t=-3$ 处收敛也保证半径至少为 $3$。新级数缺少奇次项，但换元 $s=x^2$ 将半径直接变为 $\sqrt3$，无需假定原系数相邻两项之比有极限。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(7)}{140}
+求幂级数
+$\displaystyle\sum_{n=0}^{\infty}(-1)^n
+\frac{2n^2+3n+2}{2n+1}x^{2n}$
+的收敛域及和函数。
+\end{tcolorbox}
+\begin{solution}
+恒等分解
+$\frac{2n^2+3n+2}{2n+1}=n+1+\frac1{2n+1}$。
+系数模与 $n$ 同阶，故半径为1；在 $x=\pm1$
+通项模不趋零，收敛域 $\boxed{(-1,1)}$。
+对 $|x|<1$，
+$\sum_{n\ge0}(-1)^n(n+1)x^{2n}=1/(1+x^2)^2$，
+$\sum_{n\ge0}(-1)^nx^{2n}/(2n+1)=\arctan x/x$。
+故
+$\boxed{S(x)=\frac1{(1+x^2)^2}+\frac{\arctan x}{x}}$，
+其中 $S(0)=2$ 按连续延拓定义。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·填空(8)}{140}
+将 $f(x)=1/(x^2-x-2)$ 展成 $(x-1)$ 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x-1$，则
+$f(x)=\frac13(\frac1{t-1}-\frac1{t+2})
+=-\frac13\frac1{1-t}-\frac16\frac1{1+t/2}$。
+展开几何级数：
+$\boxed{f(x)=-\frac13\sum_{n=0}^\infty(x-1)^n
+-\frac16\sum_{n=0}^\infty(-\frac{x-1}{2})^n}$，
+公共收敛域 $|x-1|<1$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·选择(1)}{140}
+若 $\sum_{n=1}^{\infty}u_n$ 条件收敛，且
+$\lim_{n\to\infty}u_{n+1}/u_n=r$，选择正确项：
+(A) $|r|<1$；(B) $|r|>1$；(C) $r=-1$；(D) $r=1$。
+\end{tcolorbox}
+\begin{solution}
+若 $|r|<1$，比值判别法给出绝对收敛，矛盾；
+若 $|r|>1$，通项不趋零，矛盾。
+若 $r=1$，从某项起 $u_{n+1}/u_n>0$，
+各项同号，收敛必为绝对收敛，仍矛盾。
+故只能 $r=-1$，选 $\boxed{\text{C}}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·选择(2)}{140--141}
+设 $u_n=(-1)^n\ln(1+1/n)$。判断
+$\sum_{n=1}^{\infty}u_n$ 与 $\sum_{n=1}^{\infty}u_n^2$
+的收敛性。原书选项：
+(A) 二者均绝对收敛；
+(B) 前者条件收敛、后者收敛；
+(C) 二者均发散；
+(D) 前者发散、后者收敛。
+\end{tcolorbox}
+\begin{solution}
+$\ln(1+1/n)>0$ 单调趋零，交错级数判别法说明
+$\sum u_n$ 收敛，但
+$\ln(1+1/n)\sim1/n$，其绝对级数发散。
+另一方面 $u_n^2\sim1/n^2$，故平方级数收敛。
+选 $\boxed{\text{B}}$。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第141页}
+
+\problem{高数·提高篇·第九章·选择(3)}{141}
+幂级数 $\sum_{n=0}^{\infty}a_n(x-2)^n$ 在 $x=6$ 处条件收敛。
+求 $\sum_{n=0}^{\infty}\frac{a_n}{n+1}(x-2)^{2n}$
+的收敛半径。选项：(A) $2$；(B) $4$；(C) $\sqrt2$；(D) 无法确定。
+\end{tcolorbox}
+\begin{solution}
+原级数关于 $t=x-2$ 的收敛半径为4。
+因 $(n+1)^{1/n}\to1$，系数 $a_n/(n+1)$ 的根式上极限
+与 $a_n$ 相同，新级数关于 $s=(x-2)^2$ 的半径仍为4。
+所以 $|(x-2)^2|<4$，关于 $x$ 的半径为
+$\boxed2$，选 $\boxed{\text{A}}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·选择(4)}{141}
+$f(x)=x$（$0\le x\le1/2$），$f(x)=2-2x$（$1/2<x<1$）。
+令 $S(x)=a_0/2+\sum_{n=1}^{\infty}a_n\cos(n\pi x)$，
+$a_n=2\int_0^1f(x)\cos(n\pi x)\,dx$。
+求 $S(-5/2)$。选项：(A) $1/2$；(B) $-1/2$；
+(C) $3/4$；(D) $-3/4$。
+\end{tcolorbox}
+\begin{solution}
+余弦级数代表 $f$ 的偶延拓及其2周期延拓。
+$-5/2$ 模2等价于 $-1/2$，偶性再化为 $1/2$。
+此处左极限 $f(1/2-)=1/2$，右极限 $f(1/2+)=1$，
+狄利克雷收敛定理给出跳点平均值
+$\boxed{S(-5/2)=(1/2+1)/2=3/4}$，选 $\boxed{\text{C}}$。
+偶延拓在区间端点取单侧极限即可，有限个点值不改变傅里叶系数。周期延拓分段光滑，故狄利克雷定理确实适用于该跳点。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/174-提高篇无穷级数-填空选择物理140至141页.tex
+% >>> SOURCE chapters/高等数学/175-提高篇无穷级数-解答1至17精选物理141至142页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页141
+% 原归档小节：提高篇第九章：无穷级数——解答1--17精选（原PDF物理141--142页）
+\problem{高数·提高篇·第九章·解答(1)}{141}
+讨论级数 $\displaystyle\sum_{n=1}^{\infty}
+\int_0^{1/n}\frac{\sin\sqrt{x}}{1+x^2}\,dx$ 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+当 $x\to0^+$，$\sin\sqrt x/(1+x^2)\sim\sqrt x$，
+且被积函数非负。由积分渐近或夹逼，
+$\int_0^{1/n}\frac{\sin\sqrt x}{1+x^2}\,dx
+\sim\int_0^{1/n}\sqrt x\,dx=\frac2{3n^{3/2}}$。
+与收敛的 $p=3/2$ 级数比较，原级数 $\boxed{\text{收敛}}$。
+具体地，对任意 $0<\varepsilon<1$，当 $n$ 充分大时，上下比较 $(1\mp\varepsilon)\sqrt{x}$ 在整个 $0<x\le1/n$ 上成立。同除以 $2/(3n^{3/2})$ 后夹逼即得渐近等价。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(2)}{141}
+若 $\sum a_n$ 收敛，举例说明 $\sum a_n^2$ 不一定收敛；
+若 $\sum a_n$ 为正项收敛级数，证明 $\sum a_n^2$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+取 $a_n=(-1)^n/\sqrt n$。交错级数收敛，
+但 $\sum a_n^2=\sum1/n$ 发散。
+若 $a_n\ge0$ 且 $\sum a_n<\infty$，
+则 $a_n\to0$，从某项起 $0\le a_n\le1$，
+故 $a_n^2\le a_n$。由比较判别法 $\sum a_n^2$ 收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(3)}{141}
+设 $0\le a_n<1/n$，问
+$\sum(-1)^na_n$、$\sum\sqrt{a_n}$、$\sum a_n$、
+$\sum(-1)^na_n^2$ 中哪个级数一定收敛？
+\end{tcolorbox}
+\begin{solution}
+因为 $0\le a_n^2<1/n^2$，
+$\sum(-1)^na_n^2$ 绝对收敛，故它一定收敛。
+其余三个均不一定：令偶数项 $a_{2k}=1/(2k+1)$，
+奇数项为零，则 $\sum(-1)^na_n$ 和 $\sum a_n$ 发散；
+取 $a_n=1/(n+1)^2<1/n$，则
+$\sum\sqrt{a_n}=\sum1/(n+1)$ 发散。
+因此唯一必然收敛的是 $\boxed{\sum(-1)^na_n^2}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(4)}{141}
+若正项级数 $\sum_{n=1}^{\infty}u_n$ 收敛，证明
+$\displaystyle\sum_{n=1}^{\infty}
+\left[1-\frac{\ln(1+u_n)}{u_n}\right]$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+$u_n\to0^+$，泰勒展开
+$\ln(1+t)=t-t^2/2+O(t^3)$ 给出
+$1-\ln(1+t)/t=t/2+O(t^2)$。
+故括号内非负，且与 $u_n/2$ 渐近等价。
+已知 $\sum u_n$ 收敛，比较判别法得证。
+也可直接用积分恒等式 $1-\ln(1+t)/t=t^{-1}\int_0^t s/(1+s)\,ds$（$t>0$），得到 $0\le1-\ln(1+t)/t\le t/2$，由比较判别法即得收敛。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/175-提高篇无穷级数-解答1至17精选物理141至142页.tex
+% >>> SOURCE chapters/高等数学/176-提高篇无穷级数-解答18至34物理142至143页.tex
+% !TeX encoding = UTF-8
+
+% 来源：012-提高篇第九章-无穷级数解答5-物理141页.tex，源PDF物理页141
+% >>> SOURCE chapters/高等数学/222-历史缺项严审-级数解答5两小问物理141页.tex
+% !TeX encoding = UTF-8
+% 原扫描PDF物理141页基础篇九、无穷级数解答5两个独立小问。
+% 原归档小节：历史漏题回补：正切积分数列及级数（物理141页）
+\problem{高数·提高篇·第九章·解答(5)(1)}{141}
+设
+\[
+a_n=\int_0^{\pi/4}\tan^n x\,dx.
+\]
+求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac1n(a_n+a_{n+2})\) 的值。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\tan x\)，则
+\[
+a_n=\int_0^1\frac{t^n}{1+t^2}\,dt,\qquad
+a_n+a_{n+2}
+=\int_0^1t^n\,dt=\frac1{n+1}.
+\]
+因此所求级数化为正项望远镜求和
+\[
+\sum_{n=1}^{\infty}\frac1{n(n+1)}
+=\lim_{N\to\infty}\sum_{n=1}^N\left(\frac1n-\frac1{n+1}\right)
+=\boxed{1}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(5)(2)}{141}
+承上题，证明对任意常数 \(\lambda>0\)，级数
+\(\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{n^\lambda}\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+将 \(\tan x=t\) 代换后有
+\[
+0<a_n=\int_0^1\frac{t^n}{1+t^2}\,dt
+\le \int_0^1t^n\,dt=\frac1{n+1}.
+\]
+因此对 \(\lambda>0\)，
+\[
+0\le\frac{a_n}{n^\lambda}
+\le\frac1{n^\lambda(n+1)}\le\frac1{n^{1+\lambda}}.
+\]
+右侧为 \(p=1+\lambda>1\) 的收敛 \(p\) 级数，比较判别法给出
+\(\boxed{\sum_{n=1}^{\infty}a_n/n^\lambda\text{ 收敛}}\)。
+证明不需要将 \(a_n\) 错误地估成仅有 \(O(1)\) 的界。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(6)}{141}
+$a_n=\int_0^1x^2(1-x)^n\,dx$，
+讨论 $\sum_{n=1}^{\infty}a_n$ 的收敛性，若收敛求其和。
+\end{tcolorbox}
+\begin{solution}
+被积函数非负，可由单调收敛定理交换求和积分：
+$\sum_{n\ge1}a_n
+=\int_0^1x^2\sum_{n\ge1}(1-x)^n\,dx
+=\int_0^1x^2\frac{1-x}{x}\,dx
+=\int_0^1(x-x^2)\,dx=\boxed{1/6}$。
+$x=0$ 的单点不影响积分。亦可算得
+$a_n=2/[(n+1)(n+2)(n+3)]=O(n^{-3})$。
+还可完全用有限和验证。对 $x>0$，前 $N$ 项被积和为 $x(1-x)[1-(1-x)^N]$，与极限函数的积分之差为 $\int_0^1x(1-x)^{N+1}\,dx=1/[(N+2)(N+3)]\to0$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(7)}{141}
+已知数列 $\{na_n\}$ 收敛，且级数
+$\sum_{n=1}^{\infty}n(a_n-a_{n-1})$ 收敛，
+证明 $\sum_{n=1}^{\infty}a_n$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+对 $N\ge1$ 作有限和移项：
+\[
+\sum_{n=1}^N n(a_n-a_{n-1})
+=Na_N-\sum_{k=0}^{N-1}a_k .
+\]
+由题设，左边和 $Na_N$ 均收敛。故
+$\sum_{k=1}^{N-1}a_k=Na_N-a_0-\sum_{n=1}^N n(a_n-a_{n-1})$
+存在有限极限，从而 $\sum_{n=1}^\infty a_n$ 收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(8)}{141}
+$a_n>0$ 且单调减少，$\sum_{n=1}^{\infty}(-1)^na_n$ 发散。
+判断 $\sum_{n=1}^{\infty}(1/(1+a_n))^n$ 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+正项单调数列存在极限 $L\ge0$。
+若 $L=0$，交错级数判别法会使 $\sum(-1)^na_n$ 收敛，
+与题设矛盾。因此 $L>0$。
+从某项起 $a_n\ge L/2$，故
+$(1/(1+a_n))^n\le(1+L/2)^{-n}$。
+右端为公比小于1的几何级数，原级数 $\boxed{\text{收敛}}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(9)(1)}{141}
+设 $a_n>0$ 且 $\{na_n\}$ 有界，证明 $\sum_{n=1}^{\infty}a_n^2$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+存在 $C>0$ 使 $0<na_n\le C$，
+故 $0<a_n^2\le C^2/n^2$。
+与收敛的 $\sum n^{-2}$ 比较即得证。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(9)(2)}{141}
+若 $\lim_{n\to\infty}n^2a_n=k>0$，证明
+$\sum_{n=1}^{\infty}a_n$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+由极限得 $a_n\sim k/n^2$，且从某项起 $a_n>0$。由极限比较判别法，
+$\sum a_n$ 绝对收敛。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第142页}
+
+\problem{高数·提高篇·第九章·解答(10)(1)}{142}
+$a_n,b_n>0$ 且
+$a_{n+1}/a_n\le b_{n+1}/b_n$（$n\ge1$）。
+证明若 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+将不等式移项得 $a_{n+1}/b_{n+1}\le a_n/b_n$。
+归纳可知 $a_n/b_n\le a_1/b_1$，
+故 $0<a_n\le(a_1/b_1)b_n$。
+正项级数比较判别法给出结论。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(10)(2)}{142}
+沿用解答(10)(1)的正项与比值条件，
+证明若 $\sum a_n$ 发散，则 $\sum b_n$ 发散。
+\end{tcolorbox}
+\begin{solution}
+这是(10)(1)的逆否命题：
+若 $\sum b_n$ 收敛则 $\sum a_n$ 必收敛，
+故 $\sum a_n$ 发散时 $\sum b_n$ 不可能收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(11)(1)}{142}
+$\{u_n\},\{c_n\}$ 为正项数列。
+若 $c_nu_n-c_{n+1}u_{n+1}\le0$ 且
+$\sum_{n=1}^{\infty}1/c_n$ 发散，证明 $\sum u_n$ 发散。
+\end{tcolorbox}
+\begin{solution}
+由 $c_{n+1}u_{n+1}\ge c_nu_n$，
+知 $c_nu_n\ge c_1u_1>0$。
+故 $u_n\ge(c_1u_1)/c_n$，
+与发散的正项级数 $\sum1/c_n$ 比较，结论成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(11)(2)}{142}
+$\{u_n\},\{c_n\}$ 为正项数列。
+若存在 $a>0$ 使
+$c_nu_n/u_{n+1}-c_{n+1}\ge a$（$n\ge1$），
+且 $\sum_{n=1}^{\infty}1/c_n$ 收敛，证明 $\sum_{n=1}^{\infty}u_n$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+将 $c_nu_n/u_{n+1}-c_{n+1}\ge a$ 乘以 $u_{n+1}>0$，
+得 $c_nu_n-c_{n+1}u_{n+1}\ge a u_{n+1}$。
+从 $n=1$ 到 $N$ 累加，得到
+\[
+a\sum_{n=1}^Nu_{n+1}\le c_1u_1-c_{N+1}u_{N+1}\le c_1u_1 .
+\]
+所以 $\sum u_n$ 的部分和有界且递增，必收敛。
+这个证明只用正项条件和差分不等式，未用原印中也给出的 $\sum 1/c_n$ 收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(12)}{142}
+对实数 $p$，讨论幂级数
+$\displaystyle\sum_{n=2}^{\infty}\frac{x^n}{n^p\ln n}$ 的收敛域。
+\end{tcolorbox}
+\begin{solution}
+系数根式上极限为1，收敛半径 $R=1$。
+$|x|<1$ 绝对收敛，$|x|>1$ 通项不趋零。
+在 $x=1$ 时，$\sum1/(n^p\ln n)$ 仅 $p>1$ 收敛；
+$p=1$ 是发散的对数调和级数。
+在 $x=-1$ 时，$n^{-p}/\ln n\to0$ 且最终递减
+当且仅当 $p\ge0$，由交错级数判别法收敛；
+$p<0$ 时通项不趋零。
+所以 $p>1$ 时收敛域 $\boxed{[-1,1]}$；
+$0\le p\le1$ 时 $\boxed{[-1,1)}$；
+$p<0$ 时 $\boxed{(-1,1)}$。
+在 $x=1$ 且 $p<1$ 时，取 $\delta=(1-p)/2>0$，充分大时有 $\ln n\le n^\delta$，故原通项至少为 $n^{-(p+\delta)}$，从而发散；$p=1$ 可由 $\int dx/(x\ln x)=\ln\ln x$ 判定。$x=-1$ 时，$p\ge0$ 使分母两因子均不减且 $\ln n\to\infty$，而 $p<0$ 时 $n^{-p}/\ln n\to\infty$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(13)}{142}
+设 $f:[a,b]\to[a,b]$，且 $|f'(x)|\le q<1$，
+$u_0\in[a,b]$，$u_n=f(u_{n-1})$。
+证明 $\sum_{n=1}^{\infty}(u_{n+1}-u_n)$ 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+中值定理给出
+$|u_{n+1}-u_n|=|f(u_n)-f(u_{n-1})|
+\le q|u_n-u_{n-1}|$。
+归纳得 $|u_{n+1}-u_n|\le q^n|u_1-u_0|$，
+因此
+$\sum_{n\ge1}|u_{n+1}-u_n|
+\le|u_1-u_0|\sum_{n\ge1}q^n<\infty$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(14)}{142}
+$f$ 在 $\mathbb R$ 上一阶连续可导，且
+$\lim_{x\to0}f(x)/x=1$。
+证明 $\sum_{n=1}^{\infty}(-1)^nf(1/n)$ 收敛，
+而 $\sum_{n=1}^{\infty}f(1/n)$ 发散。
+\end{tcolorbox}
+\begin{solution}
+由极限及连续性，$f(0)=0$、$f'(0)=1$。
+$f'$ 连续意味着存在 $\delta>0$ 使
+$0<f'(x)<2$（$0<x<\delta$），
+所以 $f(1/n)>0$ 且最终随 $n$ 严格递减到0；
+交错级数判别法得第一结论。
+又 $f(1/n)\sim1/n$，第二级数由极限比较发散。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(15)}{142}
+$f$ 在 $x=0$ 某邻域内二阶连续可导，且
+$\lim_{x\to0}f(x)/x=0$。
+证明 $\sum_{n=1}^{\infty}f(1/n)$ 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+极限蕴含 $f(0)=f'(0)=0$。
+在0附近 $f''$ 有界，由泰勒公式
+$f(x)=\frac12f''(\xi_x)x^2$，
+故 $|f(1/n)|\le C/n^2$（充分大的 $n$）。
+与收敛的 $\sum n^{-2}$ 比较，绝对收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(16)}{142}
+$y'=x+y$，$y(0)=1$。讨论
+$\displaystyle\sum_{n=1}^{\infty}
+\left[y(1/n)-1-\frac1n\right]$ 的敛散性。
+\end{tcolorbox}
+\begin{solution}
+解线性方程 $y'-y=x$，
+通解 $y(x)=Ce^x-x-1$；由 $y(0)=1$ 得 $C=2$。
+因此通项
+$y(1/n)-1-1/n=2(e^{1/n}-1-1/n)
+=\frac1{n^2}+O(n^{-3})$。
+与 $\sum n^{-2}$ 比较，原级数 $\boxed{\text{收敛}}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(17)}{142}
+求幂级数
+$\displaystyle\sum_{n=1}^{\infty}\frac{[3+(-1)^n]^n}{n}x^n$
+的收敛域。
+\end{tcolorbox}
+\begin{solution}
+偶数 $n$ 时 $3+(-1)^n=4$，奇数 $n$ 时为2。
+系数的 $n$ 次根上极限为4，故收敛半径 $1/4$。
+在 $x=\pm1/4$，偶数项为
+$4^{2k}(1/4)^{2k}/(2k)=1/(2k)$，
+形成发散的正项调和子级数；奇数项绝对可和，
+不能抵消该发散部分。
+故收敛域为 $\boxed{(-1/4,1/4)}$。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/222-历史缺项严审-级数解答5两小问物理141页.tex
+% >>> SOURCE chapters/高等数学/223-历史缺项严审-积分学解答41与42物理128页.tex
+% !TeX encoding = UTF-8
+% 原书扫描PDF物理128页（印刷124页）：提高篇第四章解答41(1)(2)、42。
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页142
+% 原归档小节：提高篇第九章：无穷级数——解答18--34（原PDF物理142--143页）
+\problem{高数·提高篇·第九章·解答(18)}{142}
+求 $f(x)=\ln(1-x-2x^2)$ 的幂级数及其收敛域。
+\end{tcolorbox}
+\begin{solution}
+因 $1-x-2x^2=(1-2x)(1+x)$，
+在 $|x|<1/2$ 上可逐项展开，得到
+\[
+\boxed{f(x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}-2^n}{n}x^n}.
+\]
+根式判别得半径 $1/2$。在 $x=-1/2$ 时
+$\sum(-1)^{n+1}x^n/n$ 绝对收敛，
+$-\sum(2x)^n/n=-\sum(-1)^n/n$ 收敛；
+在 $x=1/2$ 时后一项为负调和级数，发散。
+故收敛域 $\boxed{[-1/2,1/2)}$。
+在 $x=-1/2$ 处，第一部分和为 $\ln(1/2)$；后一部分和为 $\ln2$，可由交错调和级数求和或阿贝尔定理得到。因此端点总和为 $0=\ln(1-(-1/2)-2(-1/2)^2)$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(19)}{142}
+求 $\displaystyle\sum_{n=1}^{\infty}\frac{2n+1}{n!}x^{2n}$ 的和函数。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x^2$，由 $\sum_{n\ge0}t^n/n!=e^t$ 和
+$\sum_{n\ge1}nt^n/n!=te^t$，
+原级数等于 $2te^t+(e^t-1)$，
+故 $\boxed{S(x)=(2x^2+1)e^{x^2}-1}$，对所有实数 $x$ 成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(20)}{142}
+求 $\displaystyle\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}$ 的和函数。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<1$，用 $1/[n(n+1)]=1/n-1/(n+1)$，
+并由 $\sum_{n\ge1}x^n/n=-\ln(1-x)$ 得
+\[
+S(x)=-x\ln(1-x)-[-\ln(1-x)-x]
+=\boxed{x+(1-x)\ln(1-x)}.
+\]
+端点 $x=\pm1$ 的原级数均绝对收敛。
+$x=1$ 时 $S(1)=1$，$x=-1$ 时 $S(-1)=-1+2\ln2$；
+前述表达式在 $x=1$ 按连续极限取值。
+在 $[-1,1]$ 上有 $|x^{n+1}/(n(n+1))|\le1/(n(n+1))$，且右侧可求和，故级数在闭区间上一致收敛。和函数连续，内区公式即可取极限到两端。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(21)}{142}
+求 $\displaystyle\sum_{n=0}^{\infty}\frac{n^2+1}{n!}x^n$ 的和函数。
+\end{tcolorbox}
+\begin{solution}
+$n^2=n(n-1)+n$，
+$\sum_{n\ge0}n(n-1)x^n/n!=x^2e^x$，
+$\sum_{n\ge0}nx^n/n!=xe^x$，
+故和函数为 $\boxed{(x^2+x+1)e^x}$。
+特别地 $x=1$ 时值为 $3e$，与本章填空(3)一致。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(22)}{142}
+计算 $\displaystyle\sum_{n=0}^{\infty}
+\frac{(-1)^n(n^2-n+1)}{2^n}$。
+\end{tcolorbox}
+\begin{solution}
+设 $t=-1/2$，利用
+$\sum_{n\ge0}n(n-1)t^n=2t^2/(1-t)^3$ 与
+$\sum_{n\ge0}t^n=1/(1-t)$。
+由于 $n^2-n+1=n(n-1)+1$，故
+$S=\frac{2(1/4)}{(3/2)^3}+\frac1{3/2}
+=\frac4{27}+\frac{18}{27}=\boxed{\frac{22}{27}}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(23)(1)}{142}
+设 $f(x)$ 的一个原函数 $F(x)$ 是微分方程
+$xy'+y=e^x$ 满足 $\lim_{x\to0}y(x)=1$ 的解。
+求 $F(x)$ 关于 $x$ 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+方程等价于 $(xy)'=e^x$，所以 $xy=e^x+C$。
+为使 $x\to0$ 时 $y$ 有有限极限，必须 $C=-1$；
+于是 $F(x)=(e^x-1)/x$（$x\ne0$），并令 $F(0)=1$。
+展开指数函数得到
+$\boxed{F(x)=\sum_{n=0}^{\infty}\frac{x^n}{(n+1)!}}$，
+收敛半径为无穷大。
+对 $x>0$ 和 $x<0$ 分别积分虽可产生不同积分常数，但两侧有限极限各自迫使常数为 $-1$。补定义后 $F(0)=1$，幂级数在 $0$ 可导，且回代原方程的零点也成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(23)(2)}{142}
+沿用解答(23)(1)，计算
+$\displaystyle\sum_{n=1}^{\infty}\frac{n}{(n+1)!}$。
+\end{tcolorbox}
+\begin{solution}
+$\frac{n}{(n+1)!}=\frac1{n!}-\frac1{(n+1)!}$，
+故前 $N$ 项和为 $1-1/(N+1)!$，
+令 $N\to\infty$ 得 $\boxed1$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(24)}{142}
+将 $f(x)=\arctan\frac{1+x}{1-x}$ 展成 $x$ 的幂级数。
+\end{tcolorbox}
+\begin{solution}
+对 $|x|<1$，加角公式及主值范围给出
+$\arctan[(1+x)/(1-x)]=\pi/4+\arctan x$。
+故
+\[
+\boxed{f(x)=\frac\pi4+\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1}} .
+\]
+幂级数半径为1，在 $x=\pm1$ 均条件收敛。
+由阿贝尔定理，两端和分别为 $0$（$x=-1$）与 $\pi/2$（$x=1$）。
+因此幂级数收敛域是 $[-1,1]$；与原函数取值相同的范围是 $[-1,1)$，
+因为原函数在1处无定义。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第143页}
+
+\problem{高数·提高篇·第九章·解答(25)(1)}{143}
+$f(x)=\sum_{n=0}^{\infty}(a_n/n!)x^n$，
+$a_0=1$，$a_{n+1}=a_n+n$（$n=0,1,2,\ldots$）。
+求 $f(x)$ 满足的微分方程。
+\end{tcolorbox}
+\begin{solution}
+由递推式
+$a_n=1+\sum_{k=0}^{n-1}k=1+n(n-1)/2$。
+因此
+$f(x)=e^x+\frac12x^2e^x=(1+x^2/2)e^x$。
+求导得 $f'-f=xe^x$，
+故可取 $\boxed{f'(x)-f(x)=xe^x,\ f(0)=1}$。
+若要求只含 $f,f'$ 的齐次方程，也可写为
+$(x^2+2)f'-(x^2+2x+2)f=0$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(25)(2)}{143}
+沿用解答(25)(1)，求 $\displaystyle\sum_{n=0}^{\infty}a_n/n!$。
+\end{tcolorbox}
+\begin{solution}
+该级数即 $f(1)$，
+由 $f(x)=(1+x^2/2)e^x$ 得
+$\boxed{\sum_{n=0}^{\infty}a_n/n!=3e/2}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(26)}{143}
+证明 $S(x)=\sum_{n=0}^{\infty}x^{4n}/(4n)!$
+满足微分方程 $y^{(4)}-y=0$，并求和函数。
+\end{tcolorbox}
+\begin{solution}
+幂级数对所有 $x$ 绝对收敛，允许逐项四次求导：
+$S^{(4)}=\sum_{n\ge1}x^{4n-4}/(4n-4)!=S$。
+利用指数、余弦的幂级数，
+$\cosh x+\cos x=2\sum_{n\ge0}x^{4n}/(4n)!$，
+故 $\boxed{S(x)=(\cosh x+\cos x)/2}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(27)}{143}
+设 $u_n>0$，且
+$\displaystyle\lim_{n\to\infty}\frac{\ln(1/u_n)}{\ln n}=q$
+存在。证明：$q>1$ 时 $\sum u_n$ 收敛，$q<1$ 时发散。
+\end{tcolorbox}
+\begin{solution}
+若 $q>1$，取 $1<p<q$，从某项起
+$\ln(1/u_n)>p\ln n$，即 $0<u_n<n^{-p}$，
+由 $p$ 级数比较得收敛。
+若 $q<1$，取 $q<p<1$，从某项起
+$\ln(1/u_n)<p\ln n$，即 $u_n>n^{-p}$，
+比较得发散。$q=1$ 时无法断定，例如
+$u_n=1/n$ 发散而 $u_n=1/[n(\ln n)^2]$（$n\ge2$）收敛。
+边界例的共同极限可以直接验算：对 $u_n=1/[n(\ln n)^2]$，原比值为 $1+2\ln\ln n/\ln n\to1$，其级数由积分判别收敛。两例分别证明同一临界指数可有两种结论。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(28)}{143}
+若 $\sum_{n=1}^{\infty}(a_n-a_{n-1})$ 收敛，
+且 $\sum_{n=1}^{\infty}b_n$ 绝对收敛，
+证明 $\sum_{n=1}^{\infty}a_nb_n$ 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+由望远镜求和，
+$\sum_{n=1}^N(a_n-a_{n-1})=a_N-a_0$ 有有限极限，
+故 $\{a_n\}$ 收敛，特别地有界：$|a_n|\le M$。
+于是 $\sum|a_nb_n|\le M\sum|b_n|<\infty$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(29)}{143}
+设 $a_n=\int_0^{\pi/4}\tan^nx\,dx$。
+对实参数 $\lambda$，讨论
+$\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{n^\lambda}$
+的敛散性，并证明。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\tan x$，则
+$a_n=\int_0^1\frac{t^n}{1+t^2}\,dt$。
+对 \(0\le t\le1\)，
+\[
+0\le \frac1{1+t^2}-\frac12=\frac{(1-t)(1+t)}{2(1+t^2)}
+\le 1-t.
+\]
+乘以 \(t^n\) 积分，得到
+\[
+0\le a_n-\frac1{2(n+1)}\le\int_0^1t^n(1-t)\,dt
+=\frac1{(n+1)(n+2)}.
+\]
+因此 \(a_n/n^\lambda\sim 1/(2n^{1+\lambda})\)。
+由正项级数的极限比较判别法，原级数在 \(\lambda>0\) 时收敛，在 \(\lambda\le0\) 时发散。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(30)(1)}{143}
+$f_0$ 在 $\mathbb R$ 上连续，$f_n(x)=\int_0^xf_{n-1}(t)\,dt$（$n\ge1$）。
+证明
+$\displaystyle f_n(x)=\frac1{(n-1)!}\int_0^xf_0(t)(x-t)^{n-1}\,dt$。
+\end{tcolorbox}
+\begin{solution}
+令
+$H_n(x)=\frac1{(n-1)!}\int_0^x f_0(t)(x-t)^{n-1}\,dt$。
+$n=1$ 时 $H_1=f_1$。对于 $n\ge2$，因上限处的边界项为零，求导得 $H_n'=H_{n-1}$。
+而 $H_n(0)=0$，所以 $H_n(x)=\int_0^xH_{n-1}(s)\,ds$。
+由递推定义归纳得 $H_n=f_n$。有向积分的求导对所有实数 $x$ 成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(30)(2)}{143}
+沿用解答(30)(1)，证明对任意固定实数 $x$，
+级数 $\sum_{n=0}^{\infty}f_n(x)$ 绝对收敛。
+\end{tcolorbox}
+\begin{solution}
+令 $M=\max_{t\text{ 在 }0\text{ 与 }x\text{ 之间}}|f_0(t)|$。
+由(1)对 $n\ge1$ 有
+$|f_n(x)|\le\frac{M}{(n-1)!}
+\int_0^{|x|}(|x|-s)^{n-1}\,ds
+=M|x|^n/n!$。
+故 $\sum_{n\ge1}|f_n(x)|\le M(e^{|x|}-1)<\infty$，
+加上有限项 $|f_0(x)|$ 即得证。
+若 $x<0$，先反转积分方向再令 $s=-t$，则 $|x-t|=|x|-s$（$0\le s\le|x|$），所以同一阶乘估计对负 $x$ 也成立。若 $x=0$，所有 $n\ge1$ 的项为零。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(31)}{143}
+$a_0=1,a_1=-2,a_2=7/2$，
+$a_{n+1}=-(1+\frac1{n+1})a_n$（$n\ge2$）。
+证明 $|x|<1$ 时 $\sum_{n=0}^{\infty}a_nx^n$ 收敛，并求和函数。
+\end{tcolorbox}
+\begin{solution}
+对 $n\ge2$ 递推相乘得
+$a_n=\frac76(n+1)(-1)^n$。
+因此 $\sum_{n\ge2}|a_nx^n|$
+由 $\sum(n+1)|x|^n$ 比较在 $|x|<1$ 收敛。
+设 $t=-x$，利用
+$\sum_{n\ge0}(n+1)t^n=(1-t)^{-2}$：
+\[
+S(x)=1-2x+\frac76\left[\frac1{(1+x)^2}-1+2x\right]
+=\boxed{\frac7{6(1+x)^2}-\frac16+\frac x3},\quad |x|<1.
+\]
+在 $x=\pm1$，由显式系数得到 $|a_nx^n|=7(n+1)/6$（$n\ge2$），通项不趋于零。因而级数的完整实收敛域为 $(-1,1)$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(32)}{143}
+把 $f(x)=2+|x|$（$-1\le x\le1$）展开为以2为周期的傅里叶级数，
+并求 $\sum_{n=1}^{\infty}1/n^2$。
+\end{tcolorbox}
+\begin{solution}
+$f$ 为偶函数，故 $b_n=0$，常数项
+$a_0/2=\int_0^1(2+x)\,dx=5/2$。
+对 $n\ge1$，
+$a_n=2\int_0^1(2+x)\cos(n\pi x)\,dx
+=2[(-1)^n-1]/(n^2\pi^2)$。
+故
+$\boxed{f(x)\sim\frac52-\frac4{\pi^2}
+\sum_{\substack{n\ge1\\n\text{ 奇}}}\frac{\cos(n\pi x)}{n^2}}$，
+在连续的2周期延拓处逐点等于 $f$。
+令 $x=0$ 得 $\sum_{n\text{ 奇}}1/n^2=\pi^2/8$；
+而 $\sum_{n\text{ 偶}}1/n^2=\frac14\sum_{n\ge1}1/n^2$，
+故 $\boxed{\sum_{n\ge1}1/n^2=\pi^2/6}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(33)}{143}
+把 \(f(x)=x-1\)（\(0\le x\le2\)）展开为周期为 \(4\) 的余弦级数。
+\end{tcolorbox}
+\begin{solution}
+作偶延拓并以 \(4\) 为周期。常数项为
+\(a_0/2=\frac12\int_0^2(x-1)\,dx=0\)。对 \(n\ge1\)，
+分部积分时边界的正弦因子在两端均为零，故
+\[
+a_n=\int_0^2(x-1)\cos\frac{n\pi x}{2}\,dx
+=\frac{4\bigl((-1)^n-1\bigr)}{n^2\pi^2}.
+\]
+因此在 \([0,2]\) 上
+\[
+\boxed{x-1=-\frac8{\pi^2}\sum_{k=0}^{\infty}
+ \frac{\cos((2k+1)\pi x/2)}{(2k+1)^2}}.
+\]
+偶延拓后得到的周期函数处处连续、分段光滑，故级数在两端点也等于原函数值。
+系数绝对可和，级数一致收敛。
+\end{solution}
+
+
+\problem{高数·提高篇·第九章·解答(34)}{143}
+将 $f(x)=|x|$（$-1\le x\le1$）展开为傅里叶级数，
+并求 $\sum_{n=1}^{\infty}1/n^2$。
+\end{tcolorbox}
+\begin{solution}
+$f$ 为偶函数，$b_n=0$，$a_0/2=\int_0^1x\,dx=1/2$。
+$a_n=2\int_0^1x\cos(n\pi x)\,dx
+=2[(-1)^n-1]/(n^2\pi^2)$。
+因此
+$\boxed{|x|=\frac12-\frac4{\pi^2}
+\sum_{\substack{n\ge1\\n\text{ 奇}}}\frac{\cos(n\pi x)}{n^2}}$
+（按2周期延拓，连续处逐点成立）。
+取 $x=0$ 得奇数倒平方和 $\pi^2/8$，
+再将偶数倒平方和写成全和的 $1/4$，
+推出 $\boxed{\sum_{n=1}^{\infty}1/n^2=\pi^2/6}$。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/176-提高篇无穷级数-解答18至34物理142至143页.tex
+% >>> SOURCE chapters/高等数学/177-提高篇空间解析几何-填空1至3物理143页.tex
+% !TeX encoding = UTF-8

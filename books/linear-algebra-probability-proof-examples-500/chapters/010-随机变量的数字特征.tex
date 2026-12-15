@@ -1,0 +1,470 @@
+% BEGIN ORIGINAL SOURCE: 019-随机变量的数字特征-题面.tex
+\begin{ProofSection}{1.4.1}{一般性质}{190--192}
+
+\ProofProblem{1}{190}{设 \(X\) 有有限二阶矩，记 \(\mu=EX\)。证明 \(E(X-C)^2\) 在常数 \(C=\mu\) 处取最小值。}
+
+\ProofProblem{2}{190}{设 \(X\) 的方差存在。证明 \(DX\ge0\)，且 \(DX=0\) 当且仅当 \(P(X=C)=1\)，其中 \(C=EX\)。}
+
+\ProofProblem{3}{190}{设 \(X\) 的柯西密度为 \(1/[\pi(1+x^2)]\)。证明 \(EX\) 不存在，而 \(E\min\{|X|,1\}\) 存在。}
+
+\ProofProblem{4}{190}{设 \(X,Y\) 独立同服从 \(N(0,\sigma^2)\)。证明 \(E\max\{|X|,|Y|\}=2\sigma/\sqrt\pi\)。}
+
+\ProofProblem{5}{190}{设 \(X_{ij}\)（\(1\le i,j\le n\)）相互独立且可积。证明 \(E\det(X_{ij})=\det(EX_{ij})\)。}
+
+\ProofProblem{6}{191}{设 \(X,Y\) 均可积。证明 \(E(X+Y)=EX+EY\)；若 \(X,Y\) 独立，证明 \(E(XY)=EX\,EY\)。}
+
+\ProofProblem{7}{191}{设非负随机变量 \(X\) 只取有限个具有正概率的值 \(x_1,\ldots,x_m\)，其中最大值 \(M>0\)。证明 \[\lim_{n\to\infty}\frac{EX^{n+1}}{EX^n}=\lim_{n\to\infty}(EX^n)^{1/n}=M.\]}
+
+\ProofProblem{8}{191}{设正随机变量 \((X_1,\dots,X_m)\) 可交换。证明 \(E[(X_1+\cdots+X_k)/(X_1+\cdots+X_m)]=k/m\)，其中 \(1\le k\le m\)。}
+
+\ProofProblem{9}{191}{设 \(X\) 可积，分布函数为 \(F\)。证明 \[\begin{aligned}EX&=-\int_{-\infty}^0 F(t)\,\mathrm dt+\int_0^\infty[1-F(t)]\,\mathrm dt,\\E|X|&=\int_{-\infty}^0 F(t)\,\mathrm dt+\int_0^\infty[1-F(t)]\,\mathrm dt.\end{aligned}\]}
+
+\ProofProblem{10}{191}{设 \(k>0\)、\(E|X|^k<\infty\)，分布函数为 \(F\)。证明 \(x^k[1-F(x)]\to0\)（\(x\to+\infty\)），且 \(|x|^kF(x)\to0\)（\(x\to-\infty\)）。}
+
+\ProofProblem{11}{191}{设 \(X,Y\) 是独立、可积的非负整数值随机变量。证明 \(E\min\{X,Y\}=\sum_{m=1}^{\infty}P(X\ge m)P(Y\ge m)\)。}
+
+\ProofProblem{12}{191}{设 \(X\) 取非负整数值，\(EX\) 有限。证明 \(EX=\sum_{m\ge1}P(X\ge m)\)，并证明 \(DX=2\sum_{m\ge1}mP(X\ge m)-EX(EX+1)\)，允许二阶矩发散时右端为 \(+\infty\)。}
+
+\ProofProblem{13}{191--192}{设 \(k\ge1\) 为整数且 \(E|X|^k<\infty\)，记原点矩 \(\alpha_j=EX^j\)、中心矩 \(\mu_j=E(X-EX)^j\)。证明 \[\alpha_k=\sum_{r=0}^k\binom kr\mu_{k-r}\alpha_1^r,\qquad \mu_k=\sum_{r=0}^k\binom kr(-\alpha_1)^{k-r}\alpha_r,\] 当 \(E|X|^4<\infty\) 时，列出至四阶的换算式。}
+
+\ProofProblem{14}{192}{若 \(EX^2,EY^2\) 有限，证明协方差存在且 \(\operatorname{Cov}(X,Y)=E(XY)-EX\,EY\)。}
+
+\ProofProblem{15}{192}{设 \(X_1,\ldots,X_n\) 的方差有限且非零，\(n\ge2\)，两两相关系数同为 \(\rho\)。证明 \(\rho\ge-1/(n-1)\)。}
+
+\ProofProblem{16}{192}{设 \((X,Y)\) 服从均值为零、边缘方差为 1、相关系数为 \(\rho\) 的二元正态分布。证明 \(E\max\{X,Y\}=\sqrt{(1-\rho)/\pi}\)。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.4.2}{概率论中常见的不等式}{192--195}
+
+\ProofProblem{1}{192}{（1）对 \(x>0\)，证明 \(\int_x^\infty e^{-t^2/2}\,\mathrm dt\le e^{-x^2/2}/x\)。\par
+（2）若 \(X\sim N(\mu,\sigma^2)\)，\(\varepsilon>0\)，证明 \(P(|X-\mu|>\varepsilon\sigma)\le\sqrt{2/\pi}\,e^{-\varepsilon^2/2}/\varepsilon\)。}
+
+\ProofProblem{2}{193}{对 \(\varepsilon>0\)，证明 \(P(|X_1+X_2|>\varepsilon)\le P(|X_1|>\varepsilon/2)+P(|X_2|>\varepsilon/2)\)，以及 \(P(|\sum_{k=1}^m X_k|>\varepsilon)\le P(\sum_{k=1}^m|X_k|>\varepsilon/m)\)。}
+
+\ProofProblem{3}{193}{设 \(X\) 有有限方差，\(\varepsilon>0\)。证明 \(P(|X-EX|\ge\varepsilon)\le DX/\varepsilon^2\)，并写出补事件的下界。}
+
+\ProofProblem{4}{193}{设 \(X\ge0\)、\(E\sqrt X<\infty\)。证明 \(P(X\ge\varepsilon)\le E\sqrt X/\sqrt\varepsilon\)（\(\varepsilon>0\)）。
+\variant{} 若 \(r>0\) 且 \(E|X|^r<\infty\)，证明 \(P(|X|>\varepsilon)\le E|X|^r/\varepsilon^r\)。}
+
+\ProofProblem{5}{193}{设 \(0\le g(x)\le K\)、\(K>0\)，\(g\) 为偶函数且在 \([0,\infty)\) 上单调不减。设 \(\varepsilon>0\)，证明 \(P(|X|\ge\varepsilon)\ge[Eg(X)-g(\varepsilon)]/K\)。}
+
+\ProofProblem{6}{193--194}{设 \(A\) 是 Borel 集、\(f\) 为 Borel 函数且 \(Ef(X)\) 有限。\par
+（1）若 \(f\ge\varepsilon>0\) 于 \(A\) 上，且 \(f\ge0\) 于其补集，证明 \(P(X\in A)\le Ef(X)/\varepsilon\)。\par
+（2）若 \(f\le1\) 于 \(A\) 上，且 \(f\le0\) 于其补集，证明 \(P(X\in A)\ge Ef(X)\)。}
+
+\ProofProblem{7}{194}{若 \(EX^2,EY^2\) 有限，证明 \((EXY)^2\le EX^2\,EY^2\)，并用它证明两方差为正时相关系数的绝对值不超过 1。
+\variant{} 证明 \(|\operatorname{Cov}(X,Y)|\le\sqrt{DX\,DY}\)。}
+
+\ProofProblem{8*}{194}{设 \(\alpha,\beta>1\)、\(1/\alpha+1/\beta=1\)，且 \(E|X|^\alpha,E|Y|^\beta\) 有限。证明 \(|E(XY)|\le(E|X|^\alpha)^{1/\alpha}(E|Y|^\beta)^{1/\beta}\)。}
+
+\ProofProblem{9}{194}{设 \(r\ge1\)，\(E|X|^r,E|Y|^r\) 有限。证明 \((E|X+Y|^r)^{1/r}\le(E|X|^r)^{1/r}+(E|Y|^r)^{1/r}\)。}
+
+\ProofProblem{10}{194}{设 \(X\) 取值于区间 \((a,b)\)，\(g\) 为其上的连续凸函数，且 \(EX,Eg(X)\) 有限。证明 \(Eg(X)\ge g(EX)\)。}
+
+\ProofProblem{11}{194}{设 \(0<r<s\) 且 \(E|X|^r<\infty\)。证明 \((E|X|^r)^{1/r}\le(E|X|^s)^{1/s}\)。}
+
+\ProofProblem{12}{194--195}{设 \(EX=\mu\)、\(DX=\sigma^2\)。证明 \(P(X-\mu>\varepsilon)\) 及 \(P(X-\mu<-\varepsilon)\) 均不超过 \(\sigma^2/(\sigma^2+\varepsilon^2)\)，其中 \(\varepsilon>0\)。}
+
+\ProofProblem{13}{195}{设 \(X,Y\) 独立且有有限方差。证明 \(D(XY)\ge DX\,DY\)，且在 \(EX=EY=0\) 时取等。}
+
+\ProofProblem{14}{195}{设 \((X,Y)\) 为中心二元正态向量，且 \(EXY<0\)。判断原印比较 \(P(X\ge a,Y\ge b)\ge P(X\ge a)P(Y\ge b)\)（\(a,b>0\)）是否正确。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.4.3}{随机变量的相关性}{195--198}
+
+\ProofProblem{1}{195}{设 \(X,Y\) 都取 0、1 两值。证明不相关与独立等价。
+\variant{} 将 0–1 分布替换为任意两点分布。}
+
+\ProofProblem{2}{195}{设 \(DX>0\) 有限，\(Y=a+bX\)、\(b\ne0\)。证明相关系数为 \(b/|b|\)。}
+
+\ProofProblem{3}{195}{设 \(X,Y\) 分别为 100 次独立伯努利试验的成功次数与失败次数。证明二者的标准差随成功概率变化时最大值均为 5，且在非退化情形相关系数为 \(-1\)。}
+
+\ProofProblem{4}{195}{设 \(X,Y\) 有有限方差。证明 \(D(X+Y)=D(X-Y)\) 等价于不相关。
+\variant{} 证明 \(\rho=0\)、\(\operatorname{Cov}(X,Y)=0\)、\(EXY=EX\,EY\)、\(D(X+Y)=D(X-Y)\)、\(D(X\pm Y)=DX+DY\) 等价，其中相关系数在两方差为正时定义。}
+
+\ProofProblem{5}{195}{设 \(X\sim U(-1,1)\)。证明 \(U=\arcsin X\)、\(V=\arccos X\) 的相关系数为 \(-1\)。}
+
+\ProofProblem{6}{195--196}{设 \((X,Y)\) 在椭圆 \(x^2/a^2+y^2/b^2\le1\) 内均匀分布，\(a,b>0\)。证明给定一个取值在边缘支撑内部的坐标时，另一个坐标在相应截面上条件均匀，并证明 \(X,Y\) 不相关但不独立。}
+
+\ProofProblem{7}{196}{设 \(X\) 的密度为 \(e^{-|x|}/2\)。证明 \(X\) 与 \(|X|\) 不相关但不独立。}
+
+\ProofProblem{8}{196}{设 \(0<P(A),P(B)<1\)。证明事件示性变量的相关系数为 \[\rho=\frac{P(A\cap B)-P(A)P(B)}{\sqrt{P(A)P(A^c)P(B)P(B^c)}},\] 且 \(\rho=0\) 当且仅当两事件独立。}
+
+\ProofProblem{9}{196}{设 \(X=1\) 若 \(A\) 发生，否则为 \(-1\)；\(Y=-1\) 若 \(B\) 发生，否则为 1。证明 \(X,Y\) 的协方差为零当且仅当 \(A,B\) 独立。}
+
+\ProofProblem{10}{196}{设 \((X,Y)\) 在 \([0,2]\times[0,1]\) 内均匀分布，\(U=\mathbf1_{\{X>Y\}}\)、\(V=\mathbf1_{\{X>2Y\}}\)。证明 \(U,V\) 相关。}
+
+\ProofProblem{11}{196}{设 \(X,Y\) 均有有限二阶矩。证明 \(U=X+Y,V=X-Y\) 不相关当且仅当 \(DX=DY\)。}
+
+\ProofProblem{12}{196}{设 \(X\) 有偶密度，且 \(E|X|^3<\infty\)。证明 \(X,X^2\) 的协方差为零，但二者不独立。}
+
+\ProofProblem{13}{196--197}{设 \(X,Y\) 独立同服从 \(N(\mu,\sigma^2)\)，\(\sigma>0\)。证明 \(U=\alpha X+\beta Y\) 和 \(V=\alpha X-\beta Y\) 不相关当且仅当 \(\alpha^2=\beta^2\)。}
+
+\ProofProblem{14}{197}{设 \((X,Y)\) 为二元正态向量。证明独立与协方差为零等价。}
+
+\ProofProblem{15}{197}{设 \(X,Y\) 独立同服从参数 \(0.6\) 的 0–1 分布。证明 \(U=X+Y,V=X-Y\) 不相关但不独立。}
+
+\ProofProblem{16}{197}{设 \(\nu\) 取正整数，\(E\nu=a<\infty\)。变量 \(X_1,X_2,\ldots\) 同分布且可积，\(EX_k=\mu\)，并且 \(\nu\) 与每个 \(X_k\) 独立。证明 \(E\sum_{k=1}^{\nu}X_k=a\mu\)。}
+
+\ProofProblem{17}{197}{设 \(X_1,\ldots,X_n\) 独立同服从标准正态分布，\(U=\sum \alpha_i X_i,V=\sum\beta_i X_i\)。证明 \(U,V\) 独立当且仅当 \(\sum_i\alpha_i\beta_i=0\)。}
+
+\ProofProblem{18}{197}{设 \(X_i\) 相互独立，\(DX_i=\sigma_i^2\in(0,\infty)\)。令 \(a_i\ge0,\sum_i a_i=1\)。证明 \(D(\sum_i a_iX_i)\) 的最小值为 \((\sum_i\sigma_i^{-2})^{-1}\)。}
+
+\ProofProblem{19*}{197}{设 \((X_1,X_2)\) 为中心二元正态，边缘标准差为 \(\sigma_1,\sigma_2>0\)，相关系数为 \(\rho\)。令 \(Y_1=X_1\cos\alpha+X_2\sin\alpha\)、\(Y_2=-X_1\sin\alpha+X_2\cos\alpha\)。证明当 \(\sigma_1^2\ne\sigma_2^2\) 且 \(\tan(2\alpha)=2\rho\sigma_1\sigma_2/(\sigma_1^2-\sigma_2^2)\) 时，二者独立。}
+
+\ProofProblem{20}{198}{设 \(X,Y\) 为独立可积的 \(n\) 维列向量，\(A\) 为 \(m\times n\) 常矩阵。证明 \(E(AX)=AEX\)、\(E(XY^{\mathsf T})=(EX)(EY)^{\mathsf T}\)、\(E(X^{\mathsf T}Y)=(EX)^{\mathsf T}EY\)。}
+
+\ProofProblem{21}{198}{设随机列向量 \(X\) 有有限二阶矩，\(A\) 为确定矩阵。证明 \(D(AX)=A(DX)A^{\mathsf T}\) 和 \(DX=E(XX^{\mathsf T})-(EX)(EX)^{\mathsf T}\)。}
+
+\ProofProblem{22}{198}{设 \(X_1,\ldots,X_n\) 为独立随机列向量，均值均为 \(\mu\)、协方差矩阵均为 \(\Sigma\)，\(n\ge2\)。定义 \(\bar X=n^{-1}\sum_i X_i\) 和 \(S=(n-1)^{-1}\sum_i(X_i-\bar X)(X_i-\bar X)^{\mathsf T}\)。证明 \(E\bar X=\mu\)、\(D\bar X=\Sigma/n\)、\(\operatorname{Cov}(\bar X,X_i-\bar X)=0\) 及 \(ES=\Sigma\)。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 019-随机变量的数字特征-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第四章 随机变量的数字特征}
+\fi
+% BEGIN ORIGINAL SOURCE: 020-随机变量的数字特征-解析.tex
+\begin{SolutionSection}{1.4.1}{2.4.1}{一般性质}{353--366}
+
+\noindent\textbf{第 353–354 页方法提示}\enspace 对可积的 \(g(X)\) 或 \(g(X,Y)\)，可按其联合或边缘分布使用求和或积分。方差满足 \(DX=E(X-EX)^2=EX^2-(EX)^2\)，而两两不相关变量的和的方差是各方差之和。原点矩与中心矩的定义、切比雪夫界，分别用于本节第 13 题及下一节第 3 题。
+
+\ProofSolution{1}{将 \(X-C=(X-\mu)+(\mu-C)\) 平方取期望，交叉项为零，得 \(E(X-C)^2=DX+(\mu-C)^2\)。故唯一最小点为 \(C=\mu\)。
+\checknote{若只有有限均值而二阶矩为无穷，由 \(X^2\le2(X-C)^2+2C^2\)，所有 \(E(X-C)^2\) 都是无穷。有限二阶矩保证这是有限值的最小化问题。}}
+
+\ProofSolution{2}{方差是非负变量 \((X-EX)^2\) 的期望。期望为零当且仅当此非负变量几乎处处为零，所以唯一可能的常数是 \(EX\)。
+\checknote{原印将常数限定为 \(C>0\)。例如 \(X\equiv-1\) 也有零方差，故应允许所有实常数。}
+\par 也可用原印的切比雪夫法：若 \(DX=0\)，则每个 \(P(|X-EX|\ge1/n)=0\)，其递增并等于 \(\{X\ne EX\}\)。反之若 \(X=C\) 几乎必然，方差为 \((C-EX)^2=0\)。}
+
+\ProofSolution{3}{正部的期望含 \(\int_0^R x/[\pi(1+x^2)]\,\mathrm dx=\ln(1+R^2)/(2\pi)\)，趋于无穷。负部由对称性也有无穷期望，故期望不能定义为正负相消。截断变量在 \([0,1]\) 内，期望有限。具体地，利用偶性，
+\[
+ E\min\{|X|,1\}
+ =\frac{2}{\pi}\int_0^1\frac{x}{1+x^2}\,\mathrm dx
+  +\frac{2}{\pi}\int_1^\infty\frac{1}{1+x^2}\,\mathrm dx
+ =\frac{\ln 2}{\pi}+\frac12.
+\]}
+
+\ProofSolution{4}{对实数有 \(\max(|x|,|y|)=(|x+y|+|x-y|)/2\)。这是因为 \(|x+y|\)、\(|x-y|\) 中一个等于 \(|x|+|y|\)，另一个等于 \(||x|-|y||\)。两个线性组合均服从 \(N(0,2\sigma^2)\)，而直接积分得到 \(Z\sim N(0,s^2)\) 时 \(E|Z|=s\sqrt{2/\pi}\)，代入即得。
+\par\smallskip\noindent\textbf{另解}\enspace 当 \(\sigma>0\)，设 \(F\) 为 \(|X|\) 的分布函数，则最大值的分布函数为 \(F^2\)。正半轴上对其求导后，利用非负被积函数交换积分顺序，得
+\[
+ \frac{4}{\pi\sigma^2}\int_0^\infty e^{-t^2/(2\sigma^2)}
+ \int_t^\infty u e^{-u^2/(2\sigma^2)}\,\mathrm du\,\mathrm dt
+ =\frac4\pi\int_0^\infty e^{-t^2/\sigma^2}\,\mathrm dt
+ =\frac{2\sigma}{\sqrt\pi}.
+\]
+\checknote{原印换序后的内积分上限应为 \(+\infty\)，外积分合并后的指数为 \(-t^2/\sigma^2\)。退化情形 \(\sigma=0\) 时最大值恒为零。}}
+
+\ProofSolution{5}{按排列展开行列式。每个乘积使用互不相同的元素，独立性保证其绝对期望有限且期望为因子期望的乘积。对有限项逐项取期望即可。}
+
+\ProofSolution{6}{由 \(|X+Y|\le|X|+|Y|\) 可知和可积，线性性给出首式。独立时联合分布为边缘分布乘积，先用托内利定理知 \(E|XY|=E|X|E|Y|<\infty\)，再用富比尼定理分离期望。
+若有联合质量 \(p_{ij}\)，可分别以 \(\sum_jp_{ij}\) 和 \(\sum_i p_{ij}\) 代换边缘质量；若有联合密度，则以 \(\int f(x,y)\,\mathrm dy\) 和 \(\int f(x,y)\,\mathrm dx\) 代换边缘密度。独立时联合质量或密度分解为两个边缘的乘积。这两种计算是上述联合分布证明的特例。}
+
+\ProofSolution{7}{令 \(p=P(X=M)>0\)，则 \(EX^n/M^n\to p\)，因为所有小于 \(M\) 的取值除以 \(M\) 后的 \(n\) 次幂趋零。因连续两阶归一化矩均趋于 \(p>0\)，矩比值极限为 \(M\)，另由 \(pM^n\le EX^n\le M^n\) 夹逼根式极限。
+\checknote{若 \(M=0\)，根式极限仍为 0，但矩比值是 \(0/0\)，原式需要排除该情形。}}
+
+\ProofSolution{8}{设 \(S=\sum_i X_i>0\)。可交换性使各 \(X_i/S\) 有相同的期望。各份额在 \([0,1]\) 内且总和恒为 1，即使 \(EX_i\) 无穷，份额的期望也总是有限，故每项期望为 \(1/m\)。
+\checknote{原印只要求同分布。若 \((X_1,X_2)\) 等概率取 \((1,2),(2,3),(3,1)\)，两边缘同分布，但第一份额的期望为 \(89/180\ne1/2\)。独立同分布可保证此处所需的可交换性。}}
+
+\ProofSolution{9}{逐点有
+\[
+ X^+=\int_0^\infty \mathbf1_{\{X>t\}}\,\mathrm dt,\qquad
+ X^-=\int_0^\infty \mathbf1_{\{X\le -t\}}\,\mathrm dt.
+\]
+第二个积分是否包含端点 \(t=-X\) 不影响其值。用托内利定理取期望得到 \(EX^+=\int_0^\infty[1-F(t)]\,\mathrm dt\)、\(EX^-=\int_{-\infty}^0 F(t)\,\mathrm dt\)。由可积性二者都有限，作差与作和即得。
+\par\smallskip\noindent\textbf{另解}\enspace 原书的斯蒂尔切斯分部积分可先对截断区间使用。对 \(R>0\)，分别有
+\[
+\begin{aligned}
+ \int_{(0,R]}x\,\mathrm dF(x)&=-R[1-F(R)]+\int_0^R[1-F(t)]\,\mathrm dt,\\
+ \int_{(-R,0]}(-x)\,\mathrm dF(x)&=-RF(-R)+\int_{-R}^0 F(t)\,\mathrm dt.
+\end{aligned}
+\]
+两个边界项的绝对值分别由 \(E[|X|\mathbf1_{\{X>R\}}]\) 和 \(E[|X|\mathbf1_{\{X\le-R\}}]\) 控制，故都趋零。再分别作和、作差。}
+
+\ProofSolution{10}{第一个量被 \(E[|X|^k\mathbf1_{\{|X|>x\}}]\) 控制，第二个量被 \(E[|X|^k\mathbf1_{\{|X|\ge|x|\}}]\) 控制，均由控制收敛趋于零。
+\checknote{原印用 \(EX^k\) 以及负半轴的 \(x^k\)。一般实数 \(k>0\) 时应使用绝对矩和 \(|x|^k\)。}}
+
+\ProofSolution{11}{逐点写 \(\min(X,Y)=\sum_{m\ge1}\mathbf1_{\{X\ge m,Y\ge m\}}\)。取期望时用单调收敛，再用独立性分解联合概率。
+\par 记 \(H_m=P(X\ge m)P(Y\ge m)\)，则 \(P(\min(X,Y)=m)=H_m-H_{m+1}\)。有限求和得
+\[
+ \sum_{m=1}^N m(H_m-H_{m+1})=\sum_{m=1}^N H_m-NH_{N+1}.
+\]
+因为 \(NH_{N+1}\le E[X\mathbf1_{\{X\ge N+1\}}]\to0\)，可严格通过极限。}
+
+\ProofSolution{12}{逐点用 \(X=\sum_{m\ge1}\mathbf1_{\{X\ge m\}}\) 和 \(X(X+1)/2=\sum_{m\ge1}m\mathbf1_{\{X\ge m\}}\)。由单调收敛取期望，再用 \(DX=EX^2-(EX)^2\) 即得。若 \(EX^2=+\infty\)，由于 \(EX\) 有限，等式两侧都为 \(+\infty\)。
+原书还用 \(k^2=1+3+\cdots+(2k-1)\)。逐点代入 \(k=X\) 并取期望，得 \(EX^2=\sum_{m\ge1}(2m-1)P(X\ge m)\)；非负项可由单调收敛换序。}
+
+\ProofSolution{13}{将 \(X=(X-\alpha_1)+\alpha_1\) 与 \(X-\alpha_1\) 分别用二项式展开，逐项取期望。取 \(\alpha_0=\mu_0=1,\mu_1=0\)，得到\[\begin{aligned}\alpha_2&=\mu_2+\alpha_1^2,&\mu_2&=\alpha_2-\alpha_1^2,\\\alpha_3&=\mu_3+3\alpha_1\mu_2+\alpha_1^3,&\mu_3&=\alpha_3-3\alpha_1\alpha_2+2\alpha_1^3,\\\alpha_4&=\mu_4+4\alpha_1\mu_3+6\alpha_1^2\mu_2+\alpha_1^4,&\mu_4&=\alpha_4-4\alpha_1\alpha_3+6\alpha_1^2\alpha_2-3\alpha_1^4.\end{aligned}\]}
+
+\ProofSolution{14}{由柯西–施瓦茨，两个变量及其乘积均可积。展开 \((X-EX)(Y-EY)\) 并取期望得式。
+\checknote{第 364 页应先用 \(E|(X-EX)(Y-EY)|\le\sqrt{DX\,DY}\) 保证可积，再展开协方差。\(E[(X-EX)^2(Y-EY)^2]\) 可能无穷，且通常不等于 \(DX\,DY\)。}}
+
+\ProofSolution{15}{将各变量中心化并除以标准差得 \(Z_i\)。则 \(0\le D(\sum_i Z_i)=n+n(n-1)\rho\)，移项即得。等号当且仅当 \(\sum_i Z_i=0\) 几乎必然。此下界可达：取相互独立的标准正态变量 \(G_i\)，令 \(X_i=G_i-\overline G\)，其中 \(\overline G=n^{-1}\sum_iG_i\)。各方差为 \(1-1/n\)，各异项的协方差为 \(-1/n\)，故相关系数恰为 \(-1/(n-1)\)。
+\checknote{原印第 364–365 页在未限定符号时把均值不等式乘以 \(\rho\)，当 \(\rho<0\) 时不等号应反向。标准化后的方差恒等式直接覆盖所有符号。}
+当 \(\rho<0\) 时，\(2\rho\sigma_i\sigma_j\ge\rho(\sigma_i^2+\sigma_j^2)\)，所以原印无法由这一步得到所需的方差上界。标准化恒等式直接给出结论。}
+
+\ProofSolution{16}{由 \(\max(X,Y)=(X+Y+|X-Y|)/2\)，只需算 \(E|X-Y|/2\)。因 \(X-Y\) 是方差 \(2(1-\rho)\) 的中心正态变量，代入正态绝对矩即得。当 \(\rho=1\) 时 \(Y=X\) 几乎必然，期望为 \(0\)。当 \(\rho=-1\) 时 \(Y=-X\) 几乎必然，期望为 \(E|X|=\sqrt{2/\pi}\)。这两个退化情形都符合公式。
+\par\smallskip\noindent\textbf{另解}\enspace 当 \(|\rho|<1\)，按 \(x>y\) 与 \(y>x\) 分割。用联合分布的交换对称性，只需在前一半平面积分 \(2x\)。取 \(u=(y-\rho x)/\sqrt{1-\rho^2}\)，雅可比绝对值为 \(\sqrt{1-\rho^2}\)，且该半平面化为 \(x>bu\)，其中 \(b=\sqrt{1-\rho^2}/(1-\rho)\)。绝对可积性来自 \(E|X|<\infty\)。因此
+\[
+ \frac1\pi\int_{\mathbb R} e^{-u^2/2}\int_{bu}^\infty
+ x e^{-x^2/2}\,\mathrm dx\,\mathrm du
+ =\frac1\pi\int_{\mathbb R}e^{-u^2/(1-\rho)}\,\mathrm du
+ =\sqrt{(1-\rho)/\pi}.
+\]}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.4.2}{2.4.2}{概率论中常见的不等式}{366--377}
+
+\ProofSolution{1}{当 \(t>x>0\) 时，\(e^{-t^2/2}<(t/x)e^{-t^2/2}\)。两侧在 \((x,\infty)\) 上积分，右侧为 \(e^{-x^2/2}/x\)。若 \(\sigma>0\)，标准化并利用标准正态密度的对称性，将上式在 \(x=\varepsilon\) 的结果乘 \(\sqrt{2/\pi}\)，即得第二式。若允许 \(\sigma=0\)，左侧概率为零。
+原印分部积分还给出
+\[
+ \int_x^\infty e^{-t^2/2}\,\mathrm dt
+ =\frac{e^{-x^2/2}}x-\int_x^\infty \frac{e^{-t^2/2}}{t^2}\,\mathrm dt.
+\]
+余项为正，故 \(x>0\) 时上界为严格不等式。}
+
+\ProofSolution{2}{由三角不等式，若 \(\sum_{k=1}^m|X_k|\le\varepsilon\)，则 \(|\sum_{k=1}^mX_k|\le\varepsilon\)。取补可得更紧的上界 \(P(\sum_{k=1}^m|X_k|>\varepsilon)\)，从而推出题给第二式。另一方面，若每个 \(|X_k|\le\varepsilon/m\)，则绝对值之和至多为 \(\varepsilon\)。故
+\[
+P\bigl(\bigl|\textstyle\sum_{k=1}^mX_k\bigr|>\varepsilon\bigr)
+\le \sum_{k=1}^m P(|X_k|>\varepsilon/m).
+\]
+取 \(m=2\) 即得第一式。
+\checknote{原印在第 367 页推广的是并集上界；题面给出的绝对值之和上界由上述事件包含单独推出。}}
+
+\ProofSolution{3}{逐点有 \(\varepsilon^2\mathbf1_{\{|X-EX|\ge\varepsilon\}}\le(X-EX)^2\)。取期望即得原界，取补即得 \(P(|X-EX|<\varepsilon)\ge1-DX/\varepsilon^2\)。两个界的取等条件相同：逐点差值几乎必然为零，也就是 \(|X-EX|\) 几乎必然只取 \(0,\varepsilon\)。
+原印比较三倍标准差内的概率：\(\sigma>0\) 时切比雪夫给出至少 \(8/9\)，在正态分布下精确值为 \(2\Phi(3)-1\approx0.9973002\)。原印的 \(0.9974\) 为近似偏差。}
+
+\ProofSolution{4}{对任意非负随机变量 \(W\) 和 \(c>0\)，逐点有 \(c\mathbf1_{\{W\ge c\}}\le W\)。取期望后先令 \(W=\sqrt X,c=\sqrt\varepsilon\)。
+\variant{} 再令 \(W=|X|^r,c=\varepsilon^r\)，变式中的严格上尾也满足同一上界。}
+
+\ProofSolution{5}{记 \(p=P(|X|\ge\varepsilon)\)。由偶性和单调性，在 \(|X|<\varepsilon\) 时有 \(g(X)\le g(\varepsilon)\)。在其余情形用 \(g(X)\le K\)，得到
+\[
+Eg(X)\le g(\varepsilon)(1-p)+Kp.
+\]
+舍去右端的 \(-g(\varepsilon)p\) 即得题设下界。若 \(g(\varepsilon)<K\)，直接移项可将分母改为 \(K-g(\varepsilon)\)；若 \(g(\varepsilon)=K\)，题设下界至多为零。
+\checknote{原印要求偶函数在全实轴单调不减，二者同时成立时函数只能为常数。改为在非负半轴单调不减。}}
+
+\ProofSolution{6}{在（1）中逐点有 \(\varepsilon\mathbf1_A(x)\le f(x)\)，在（2）中逐点有 \(f(x)\le\mathbf1_A(x)\)。代入 \(x=X\) 后取期望，即得各自的概率界。
+两问也可像原印一样对分布测度在 \(A,A^c\) 上分开积分。原印脚注允许任意 Borel 集及 Borel 函数；上述逐点证明只需要这些可测性条件和已给的可积性。}
+
+\ProofSolution{7}{若 \(EY^2>0\)，在 \(E(X-tY)^2\ge0\) 中取 \(t=E(XY)/EY^2\)，展开即得。此时等号当且仅当 \(X=tY\) 几乎必然。若 \(EY^2=0\)，则 \(Y=0\) 几乎必然，恒取等号。
+\variant{} 对 \(X-EX,Y-EY\) 应用首式并取平方根得协方差界。两方差为正时再除以标准差之积，得到相关系数界。
+原印对 \(E(X+tY)^2\) 使用二次式判别式。若 \(EY^2>0\)，它对每个实数 \(t\) 非负，故判别式 \(4[(EXY)^2-EX^2EY^2]\le0\)；若 \(EY^2=0\)，用前述退化情形。}
+
+\ProofSolution{8*}{对 \(a,b\ge0\)，函数 \(a^\alpha/\alpha-ab+b^\beta/\beta\) 在 \(a=b^{1/(\alpha-1)}\) 取最小值 0（\(b=0\) 时在 \(a=0\)）。这给出杨氏不等式。若 \(\|X\|_\alpha\) 或 \(\|Y\|_\beta\) 为零，乘积几乎必然为零；否则将 \(a=|X|/\|X\|_\alpha,b=|Y|/\|Y\|_\beta\) 代入并取期望，右侧为 \(1/\alpha+1/\beta=1\)。恢复范数即得 \(E|XY|\le\|X\|_\alpha\|Y\|_\beta\)，也给出了 \(|E(XY)|\) 的界。
+\par\smallskip\noindent\textbf{原书面积证法}\enspace 令 \(f(x)=x^{\alpha-1}\)，反函数为 \(g(y)=y^{\beta-1}\)。矩形 \([0,a]\times[0,b]\) 的每一点要么满足 \(y\le f(x)\)，要么满足 \(x\le g(y)\)。分别延伸到曲线或反函数图所界的面积，便有
+\[
+ ab\le \int_0^a f(x)\,\mathrm dx+\int_0^b g(y)\,\mathrm dy
+   =\frac{a^\alpha}{\alpha}+\frac{b^\beta}{\beta}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1.3cm]
+\fill[blue!12] (0,0) -- (1.6,0) -- plot[domain=1.6:0,samples=25] (\x,{\x*\x}) -- cycle;
+\fill[orange!24] plot[domain=0:1.05,samples=25] (\x,{\x*\x}) -- (0,1.1025) -- cycle;
+\draw[->] (-.12,0) -- (1.95,0) node[right] {\(x\)};
+\draw[->] (0,-.12) -- (0,2.75) node[above] {\(y\)};
+\draw[thick] plot[domain=0:1.6,samples=25] (\x,{\x*\x}) node[above right] {\(y=f(x)\)};
+\draw[dashed] (0,1.1025) -- (1.6,1.1025) -- (1.6,0);
+\draw[dashed] (1.6,1.1025) -- (1.6,2.56);
+\node[below left] at (0,0) {\(O\)};
+\node[below] at (1.6,0) {\(a\)};
+\node[left] at (0,1.1025) {\(b\)};
+\node at (1.30,.45) {\(S\)};
+\node at (.42,.84) {\(T\)};
+\end{tikzpicture}\par\small 第 8 题面积示意
+\end{center}}
+
+\ProofSolution{9}{当 \(r=1\) 时用三角不等式。设 \(r>1\)，记 \(Z=X+Y\)。由 \(|Z|^r\le2^{r-1}(|X|^r+|Y|^r)\) 知 \(E|Z|^r<\infty\)。再由 \(|Z|^r\le (|X|+|Y|)|Z|^{r-1}\)，用赫尔德不等式得
+\[
+\|Z\|_r^r\le(\|X\|_r+\|Y\|_r)\|Z\|_r^{r-1}.
+\]
+若 \(\|Z\|_r>0\)，约去 \(\|Z\|_r^{r-1}\)；若为零，所求不等式直接成立。
+\checknote{原印左端漏写 \(1/r\) 次幂；取 \(r=2,X=Y\equiv1\)，原式左端为 4、右端为 2。}
+原印另指出，当 \(0<r<1\) 时有 \(E|X+Y|^r\le E|X|^r+E|Y|^r\)。理由是 \(s\mapsto s^r\) 在非负轴上凹且在零点取零，故对 \(u+v>0\)，\(u^r\ge u(u+v)^{r-1}\)、\(v^r\ge v(u+v)^{r-1}\)；相加并用三角不等式即可。}
+
+\ProofSolution{10}{记 \(m=EX\)。由 \(X\) 几乎必然在 \((a,b)\)，且可积，得 \(m\in(a,b)\)（每个有限端点的不等式在取期望后仍严格）。凸性给出
+\[
+\frac{g(m)-g(u)}{m-u}\le\frac{g(v)-g(m)}{v-m}
+\qquad(a<u<m<v<b).
+\]
+左割线斜率集合非空，且任取一个右割线斜率即是其有限上界。令 \(s\) 为左割线斜率的上确界，它也不超过任何右割线斜率。按 \(x<m\) 与 \(x>m\) 整理，均有 \(g(x)\ge g(m)+s(x-m)\)。代入 \(x=X\) 取期望即得。
+\checknote{原印直接使用 \(g'(EX)\)，但连续凸函数可在均值处不可导，例如 \(g(x)=|x|\)、\(EX=0\)。}
+\begin{center}
+\begin{tikzpicture}[x=1.52cm,y=1.25cm]
+\draw[->] (-.12,0) -- (3.36,0) node[right] {\(x\)};
+\draw[->] (0,-.12) -- (0,2.75) node[above] {\(y\)};
+\draw[thick] plot[domain=.32:2.95,samples=30] (\x,{.67+.23*(\x-1.45)^2+.48*\x}) node[right] {\(g(x)\)};
+\draw[blue] (.22,.7756) -- (3,2.11) node[right] {\(\ell(x)\)};
+\draw[dashed] (1.45,0) -- (1.45,1.366);
+\fill (1.45,1.366) circle (1.2pt);
+\node[below] at (1.45,0) {\(m\)};
+\node[above left] at (1.45,1.366) {\((m,g(m))\)};
+\end{tikzpicture}\par\small 第 10 题支撑线示意
+\end{center}}
+
+\ProofSolution{11}{若 \(E|X|^s=+\infty\)，右端按扩展实数理解，结论成立。否则对 \(Y=|X|^r\) 和严格凸函数 \(t\mapsto t^{s/r}\) 用詹森不等式，得 \((E|X|^r)^{s/r}\le E|X|^s\)。取 \(1/s\) 次幂。等号当且仅当 \(|X|\) 几乎必然为常数。
+\checknote{第 374 页詹森不等式右边应是 \(E[g(|X|^r)]\)，其中 \(g(t)=t^{s/r}\) 对 \(t\ge0\)。}}
+
+\ProofSolution{12}{记 \(Z=X-\mu\)。对 \(c\ge0\)，在事件 \(Z\ge\varepsilon\) 上有 \((Z+c)^2\ge(\varepsilon+c)^2\)。取期望后，
+\[
+P(Z\ge\varepsilon)\le\frac{E(Z+c)^2}{(\varepsilon+c)^2}
+=\frac{\sigma^2+c^2}{(\varepsilon+c)^2}.
+\]
+取 \(c=\sigma^2/\varepsilon\)，得到所求上界；对 \(-Z\) 重复即可。
+若 \(\sigma^2>0\)，取 \(Z\) 在 \(b,-\sigma^2/b\) 两点取值，其概率依次为 \(\sigma^2/(\sigma^2+b^2),b^2/(\sigma^2+b^2)\)。直接计算得到 \(EZ=0,EZ^2=\sigma^2\)。取 \(b=\varepsilon\) 时非严格上尾取等；取 \(b>\varepsilon\) 并令 \(b\downarrow\varepsilon\)，可使严格上尾概率任意接近上界。方差为零时两尾概率均为零。
+\checknote{原印第 375 页在马尔可夫界的中间步骤把分母误写为 \(\varepsilon\)，且下尾的平方变换漏了平方。}}
+
+\ProofSolution{13}{由独立性，\(E[(XY)^2]=EX^2\,EY^2<\infty\)，且 \(E(XY)=EX\,EY\)。将两个二阶矩拆为方差与均值平方，得
+\[
+D(XY)=DX\,DY+DX(EY)^2+DY(EX)^2.
+\]
+最后两项非负，等号恰在它们同时为零时成立。两方差均正时，这等价于 \(EX=EY=0\)。
+若其中一个变量恒为 \(c\)，等号当且仅当 \(c=0\) 或另一个变量的方差也为零。这与上述两非负项同时为零的条件一致。}
+
+\ProofSolution{14}{写 \(\rho=EXY/(\sigma_X\sigma_Y)\)。题设保证两个标准差均正，且 \(\rho<0\)。若 \(-1<\rho<0\)，令 \(\Phi\) 为标准正态分布函数，条件上尾为
+\[
+h(x)=P(Y\ge b\mid X=x)
+=1-\Phi\!\left(\frac{b-\rho\sigma_Yx/\sigma_X}{\sigma_Y\sqrt{1-\rho^2}}\right).
+\]
+它随 \(x\) 严格递减。条件在 \(X\ge a\) 上时，\(h(X)\le h(a)\)，条件在 \(X<a\) 上时，\(h(X)>h(a)\)。两个事件均有正概率，故全体平均值 \(Eh(X)=P(Y\ge b)\) 严格大于前一个条件平均值。乘 \(P(X\ge a)\) 即得
+\[
+P(X\ge a,Y\ge b)<P(X\ge a)P(Y\ge b).
+\]
+若 \(\rho=-1\)，有 \(Y=-\sigma_YX/\sigma_X\) 几乎必然，两个正上尾互斥，右端仍为正。
+\checknote{原印不等号方向颠倒，且 \(EXY\) 是协方差，除以标准差之积才得到相关系数。}
+\par 按原印标准化方法，记 \(u=X/\sigma_X\) 的取值、\(v_0=b/\sigma_Y>0\)。当 \(u\ge a/\sigma_X>0\) 时，内层积分下限经换元成为 \((v_0-\rho u)/\sqrt{1-\rho^2}>v_0\)，故标准正态上尾比原边缘上尾严格小。再对 \(u\) 积分即得同一方向。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.4.3}{2.4.3}{随机变量的相关性}{377--395}
+
+\noindent\textbf{第 377–378 页方法提示}\enspace 对具有有限二阶矩的变量，协方差双线性且对称，并满足 \(|\operatorname{Cov}(X,Y)|\le\sqrt{DX\,DY}\)。两方差均正时，相关系数是协方差除以两个标准差之积。等号 \(|\rho|=1\) 等价于几乎必然存在非零斜率的仿射关系。对联合正态，零协方差等价于独立。
+
+\ProofSolution{1}{设 \(p=P(X=1),q=P(Y=1),r=P(X=Y=1)\)，则协方差为 \(r-pq\)。若它为零，按 \((1,1),(1,0),(0,1),(0,0)\) 排列的四格概率依次为 \(pq,p(1-q),(1-p)q,(1-p)(1-q)\)，故独立。反向由独立性立即得到。
+\variant{} 任意两点支撑均可经可逆仿射变换化为 \(\{0,1\}\)。这保持独立性，并给协方差乘上非零常数。
+\checknote{原印第 378 页直接令两个边缘的成功概率相同，题设并无这一条件。此证明也覆盖协方差定义下的常值情形。}}
+
+\ProofSolution{2}{有 \(\operatorname{Cov}(X,Y)=bDX\)、\(DY=b^2DX\)。除以两个标准差的乘积即得。正方差条件保证相关系数有定义。}
+
+\ProofSolution{3}{由 \(X\sim B(100,p)\)，标准差为 \(10\sqrt{p(1-p)}\)。由 \(p(1-p)=1/4-(p-1/2)^2\)，在 \(p=1/2\) 唯一取最大值 5。又 \(Y=100-X\)，故标准差相同。当 \(0<p<1\) 时由上一题得相关系数为 \(-1\)；当 \(p=0,1\) 时标准差均为零，相关系数无定义。
+原印的思路也适用于任意整数 \(n\ge1\)：成功数与失败数之和为 \(n\)，在 \(0<p<1\) 时相关系数为 \(-1\)，标准差的最大值为 \(\sqrt n/2\)。}
+
+\ProofSolution{4}{展开得 \(D(X\pm Y)=DX+DY\pm2\operatorname{Cov}(X,Y)\)。因此两个方差相等当且仅当协方差为零。
+\variant{} 由定义，协方差为零等价于 \(EXY=EX\,EY\)，且由方差公式可知任取一个符号，\(D(X\pm Y)=DX+DY\) 都等价于协方差为零。在两个标准差均正时，相关系数为零也等价。}
+
+\ProofSolution{5}{两个反三角函数在区间内满足 \(V=\pi/2-U\)。因 \(U\) 有界且不为常数，上一线性关系给出 \(-1\)。}
+
+\ProofSolution{6}{联合密度在椭圆内为 \(1/(\pi ab)\)。当 \(|x|<a\) 时令 \(B(x)=b\sqrt{1-x^2/a^2}\)。竖截面为 \([-B(x),B(x)]\)，其长度乘联合密度即边缘密度 \(2B(x)/(\pi ab)>0\)，所以 \(Y\mid X=x\) 在该截面均匀。同理，当 \(|y|<b\) 时，\(X\mid Y=y\) 在以 \(0\) 为中心、半长为 \(a\sqrt{1-y^2/b^2}\) 的横截面均匀。边缘端点是零概率点。
+反射对称性给出 \(EX=EY=EXY=0\)。事件 \(X>3a/4\) 与 \(Y>3b/4\) 各占一块正面积；若两者同时发生，则 \(x^2/a^2+y^2/b^2>18/16>1\)，故它们的交集概率为零。
+\checknote{原印第 381 页有边缘支撑的端点笔误，第 382 页横截面的界漏写尺度因子。}
+也可用原印密度路线：在椭圆外且落在开矩形 \((-a,a)\times(-b,b)\) 内的右上角区域，两个边缘密度均正，联合密度为零。该区域具有正面积。}
+
+\ProofSolution{7}{有 \(E|X|^2=\int_0^\infty x^2e^{-x}\,\mathrm dx=2\)，故所需的矩均存在。由密度为偶函数，\(EX=EX|X|=0\)，因此协方差为零。事件 \(\{|X|\le1\}\) 同时由 \(X\) 和 \(|X|\) 决定，概率为 \(1-e^{-1}\)。若两变量独立，该事件必须独立于自身，概率只能是 0 或 1，矛盾。
+原印也用 \(\{|X|\le a\}\subseteq\{X\le a\}\)（\(a>0\)）。前一事件概率为正，后一事件概率小于 1，故交集概率严格大于乘积。}
+
+\ProofSolution{8}{示性变量的协方差是分子，方差各为 \(P(A)P(A^c)\) 和 \(P(B)P(B^c)\)。分母正，相关系数为零恰是两个事件独立的定义。}
+
+\ProofSolution{9}{有 \(X=2\mathbf1_A-1,Y=1-2\mathbf1_B\)。协方差等于 \(-4[P(A\cap B)-P(A)P(B)]\)，故所求等价成立。}
+
+\ProofSolution{10}{由面积计算，
+\[
+EU=1-\tfrac12\int_0^1 y\,\mathrm dy=\tfrac34,\qquad
+EV=1-\tfrac12\int_0^1 2y\,\mathrm dy=\tfrac12.
+\]
+又 \(V\le U\)，所以 \(UV=V\)，从而 \(\operatorname{Cov}(U,V)=1/8\)。两方差依次为 \(3/16,1/4\)，故相关系数等于 \(1/\sqrt3\)。
+四格 \((0,0),(0,1),(1,0),(1,1)\) 依次为 \(1/4,0,1/4,1/2\)。图中两条直线边界的概率均为零。
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=2.1cm]
+\fill[blue!28] (0,0) -- (0,1) -- (1,1) -- cycle;
+\fill[blue!16] (0,0) -- (1,1) -- (2,1) -- cycle;
+\fill[orange!18] (0,0) -- (2,1) -- (2,0) -- cycle;
+\draw (0,0) rectangle (2,1);
+\draw[->] (-.12,0) -- (2.55,0) node[right] {\(x\)};
+\draw[->] (0,-.12) -- (0,1.48) node[above] {\(y\)};
+\draw[thick] (0,0) -- (1.18,1.18) node[above] {\(x=y\)};
+\draw[thick] (0,0) -- (2.32,1.16) node[right] {\(x=2y\)};
+\node at (.29,.69) {\(G_1\)};
+\node at (1.04,.78) {\(G_2\)};
+\node at (1.62,.32) {\(G_3\)};
+\node[below] at (2,0) {\(2\)};
+\node[left] at (0,1) {\(1\)};
+\node[below left] at (0,0) {\(O\)};
+\end{tikzpicture}\par\small 第 10 题区域划分
+\end{center}}
+
+\ProofSolution{11}{协方差的双线性与对称性给出 \(\operatorname{Cov}(U,V)=DX-DY\)，两个交叉项抵消。}
+
+\ProofSolution{12}{三阶绝对矩有限蕴含一、二阶绝对矩有限。密度的偶性给出 \(EX=EX^3=0\)，故 \(\operatorname{Cov}(X,X^2)=0\)。
+对每个 \(t\ge0\)，集合 \(\{x:x^2=t\}\) 至多含两点，因此 \(X^2\) 没有原子。取 \(t\) 使事件 \(A=\{X^2\le t\}\) 的概率在 0 与 1 之间。它同时由 \(X\) 和 \(X^2\) 决定，若二者独立便有 \(P(A)=P(A)^2\)，矛盾。
+\checknote{原印第 386 页把 \(P(X<0,X^2\ge0)\) 写成 1，实际上等于 \(P(X<0)=1/2\)。协方差在题设下有定义；计算皮尔逊相关系数还需 \(EX^4<\infty\)。}}
+
+\ProofSolution{13}{由协方差的双线性与对称性，\(\operatorname{Cov}(U,V)=\sigma^2(\alpha^2-\beta^2)\)，而 \(\sigma>0\)。这包含 \(\alpha=\beta=0\) 的情形，此时协方差为零，原印使用的相关系数则无定义。由于 \((U,V)\) 联合正态，协方差为零时二者也独立，见下一题。}
+
+\ProofSolution{14}{记 \(\mu_X=EX,\mu_Y=EY,c=\operatorname{Cov}(X,Y)\)。因为 \(sX+tY\) 是正态变量或常数，其特征函数在频率 1 处给出
+\[
+\varphi_{X,Y}(s,t)=\exp\!\left(i(s\mu_X+t\mu_Y)
+-\tfrac12(s^2DX+2stc+t^2DY)\right).
+\]
+若 \(c=0\)，它分解为两个边缘特征函数之积，故独立。反向由独立性得 \(E(XY)=EX\,EY\)。上述证明也适用于退化的二元正态向量。
+\par 在两个边缘方差均正且协方差为零时，原印的密度法给出联合指数
+\[
+ -\frac{(x-\mu_X)^2}{2DX}-\frac{(y-\mu_Y)^2}{2DY},
+\]
+密度遂等于两个边缘密度之积。第 388 页展开时误把两个指数各再除以 2。}
+
+\ProofSolution{15}{因方差相等，\(\operatorname{Cov}(U,V)=0\)。然而 \(U=0\) 时必有 \(V=0\)，所以 \(P(U=0,V=1)=0\)，而 \(P(U=0)=0.16\)、\(P(V=1)=0.24\)，边缘概率均正。
+原印所选的另一组事件也可验证：\(P(U=0,V=0)=0.16\)，而 \(P(U=0)P(V=0)=0.16\times0.52=0.0832\)。}
+
+\ProofSolution{16}{逐点有 \(\sum_{k=1}^{\nu}X_k=\sum_{k\ge1}X_k\mathbf1_{\{\nu\ge k\}}\)。因每个 \(X_k\) 与 \(\nu\) 独立，托内利定理给出
+\[
+E\sum_{k\ge1}|X_k|\mathbf1_{\{\nu\ge k\}}
+=E|X_1|\sum_{k\ge1}P(\nu\ge k)=aE|X_1|<\infty.
+\]
+故可交换有符号和式与期望，再逐项用独立性，得 \(\mu\sum_{k\ge1}P(\nu\ge k)=a\mu\)。这里无需各 \(X_k\) 彼此独立。
+\checknote{原印去掉条件期望时缺少随机项数的独立性条件。取独立公平 0–1 变量 \(X_k\)，令 \(\nu=1+X_2\)，则随机和为 \(X_1+X_2\)，期望为 1，而 \(E\nu\cdot EX_1=3/4\)。}
+原印的全期望法在校订条件下成立：对每个 \(P(\nu=m)>0\) 的 \(m\)，有 \(E(X_k\mid\nu=m)=\mu\)，故条件和的期望为 \(m\mu\)。上面的绝对可积性保证可以对所有 \(m\) 取全期望。}
+
+\ProofSolution{17}{两线性组合联合正态，因为任意线性组合仍为正态或常数。由独立性计算 \(\operatorname{Cov}(U,V)=\sum_i\alpha_i\beta_i\)，再用二元正态的独立性判别。}
+
+\ProofSolution{18}{记 \(U=\sum_i a_iX_i\)。由独立性，\(DU=\sum_i a_i^2\sigma_i^2\)。由柯西–施瓦茨，
+\[
+1=\left(\sum_i a_i\sigma_i\cdot\sigma_i^{-1}\right)^2
+\le \left(\sum_i a_i^2\sigma_i^2\right)\left(\sum_i \sigma_i^{-2}\right).
+\]
+等号恰在 \((a_i\sigma_i)_i\) 与 \((\sigma_i^{-1})_i\) 成比例时成立，由权重和为 1 得唯一最优权重 \(a_i=\sigma_i^{-2}/\sum_j\sigma_j^{-2}\)。若允许某些方差为零，则最小值为零，且仅当全部权重分配给零方差的变量时取到。
+当所有 \(\sigma_i^2>0\) 时，原印的乘子方程为 \(2\sigma_i^2 a_i=\lambda\)。解出的权重严格为正，目标函数严格凸，因此该驻点为全局唯一最小点。}
+
+\ProofSolution{19*}{线性变换后仍联合正态，故独立的充要条件为
+\[
+0=\operatorname{Cov}(Y_1,Y_2)
+=\tfrac12(\sigma_2^2-\sigma_1^2)\sin(2\alpha)
+ +\rho\sigma_1\sigma_2\cos(2\alpha).
+\]
+若两方差不等，\(\cos(2\alpha)=0\) 时右端非零；因此可除以 \(\cos(2\alpha)\) 并整理为题给正切等式。若两方差相等，则当 \(\rho\ne0\) 时独立恰需 \(\cos(2\alpha)=0\)，当 \(\rho=0\) 时任意角度均可。}
+
+\ProofSolution{20}{第一个等式逐行使用期望的线性性。由独立性，\(E|X_iY_j|=E|X_i|\,E|Y_j|<\infty\)，且 \(E(X_iY_j)=EX_i\,EY_j\)。对所有 \(i,j\) 应用此式得外积的期望，对 \(i=j\) 求和得内积的期望。}
+
+\ProofSolution{21}{记 \(\mu=EX\)，则 \(AX-E(AX)=A(X-\mu)\)，故
+\[
+D(AX)=E[A(X-\mu)(X-\mu)^{\mathsf T}A^{\mathsf T}]=A(DX)A^{\mathsf T}.
+\]
+展开 \(DX=E[(X-\mu)(X-\mu)^{\mathsf T}]\) 时，两个交叉项的期望均为 \(-\mu\mu^{\mathsf T}\)，常数项为 \(\mu\mu^{\mathsf T}\)，所以 \(DX=E(XX^{\mathsf T})-\mu\mu^{\mathsf T}\)。}
+
+\ProofSolution{22}{线性性给出 \(E\bar X=\mu\)，独立性给出 \(D\bar X=n^{-2}\sum_i DX_i=\Sigma/n\)。同理，
+\[
+\operatorname{Cov}(\bar X,X_i)=n^{-1}\sum_j\operatorname{Cov}(X_j,X_i)=\Sigma/n,
+\]
+减去 \(\operatorname{Cov}(\bar X,\bar X)=\Sigma/n\) 即得对残差的协方差为零。令 \(Z_i=X_i-\mu\)、\(\bar Z=\bar X-\mu\)。用 \(\sum_i Z_i=n\bar Z\) 展开中心平方和，得
+\[
+(n-1)S=\sum_i Z_iZ_i^{\mathsf T}-n\bar Z\bar Z^{\mathsf T}.
+\]
+取期望得 \(n\Sigma-\Sigma\)，故 \(ES=\Sigma\)。
+\checknote{原印第 394 页把第二问的协方差写成 \(E[(\bar X-\mu)(\bar X-\mu)^{\mathsf T}]\)，该量等于 \(\Sigma/n\)。正确的矩阵乘积第二因子是 \((X_i-\bar X)^{\mathsf T}\)。}
+\checknote{第 394 页首问末式遗漏因子 \(1/n\)。第 395 页等于零的是 \(E[(\bar X-\mu)(X_i-\bar X)^{\mathsf T}]\)。如果首因子换成 \(X_i-\mu\)，该期望则为 \((1-1/n)\Sigma\)。}
+原印第三问也可按每项直接计算：\(E[(X_i-\mu)(\bar X-\mu)^{\mathsf T}]=\Sigma/n\)，转置项亦同。因此每个残差外积的期望为 \(\Sigma-2\Sigma/n+\Sigma/n\)。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 020-随机变量的数字特征-解析.tex

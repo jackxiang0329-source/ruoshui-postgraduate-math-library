@@ -1,0 +1,547 @@
+% 原书章节重排：第二十二章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/概率统计/08-参数估计102-104.tex
+% !TeX encoding = UTF-8
+% 李林880数学一，PDF物理102-104页，印刷95-97，第二十二章《参数估计》。
+% 不同密度版本下的 MLE 边界问题特别标明，绝不以“上确界”冒充已取到的最大值。
+\section{第二十二章：参数估计}
+
+\problem{第二十二章·基础解答(1)}{102}
+总体 \(X\in\{1,2,3\}\)，分布律
+\(P(X=1)=\theta^2,\ P(X=2)=2\theta(1-\theta),\ P(X=3)=(1-\theta)^2\)，其中 \(0<\theta<1\)。观测样本为 \(1,2,1\)。求 \(\theta\) 的矩估计值和最大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+期望
+\[
+EX=\theta^2+4\theta(1-\theta)+3(1-\theta)^2=3-2\theta.
+\]
+样本均值 \(\overline x=(1+2+1)/3=4/3\)，令 \(3-2\widehat\theta_{\rm MM}=4/3\)，解得
+\(\boxed{\widehat\theta_{\rm MM}=5/6}\)。
+
+似然函数
+\(L(\theta)=(\theta^2)^2\cdot2\theta(1-\theta)=2\theta^5(1-\theta)\)。
+对数求导 \(5/\theta-1/(1-\theta)=0\)，唯一内点解为 \(\boxed{\widehat\theta_{\rm ML}=5/6}\)；二阶导严格负，且两端似然均趋0，所以为全局最大。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(2)}{102}
+总体密度
+\[
+f(x;\lambda)=\begin{cases}-(\ln\lambda)\lambda^x,&x\ge0,\\0,&x<0,\end{cases}\quad0<\lambda<1,
+\]
+求样本 \(X_1,\ldots,X_n\) 的矩估计 \(\widehat\lambda_{\rm MM}\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(r=-\ln\lambda>0\)，密度即 \(r e^{-rx}\)，是参数 \(r\) 的指数分布，因此 \(EX=1/r=-1/\ln\lambda\)。矩方程 \(\overline X=-1/\ln\widehat\lambda\) 给
+\[
+\boxed{\widehat\lambda_{\rm MM}=\exp(-1/\overline X)}.
+\]
+对非退化连续样本几乎必然有 \(\overline X>0\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(3)(I)}{102}
+总体密度
+\[
+f(x;\theta)=\begin{cases}\sqrt\theta\,x^{\sqrt\theta-1},&0<x<1,\\0,&\text{其他},\end{cases}\quad\theta>0.
+\]
+求 \(\theta\) 的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+令 \(a=\sqrt\theta>0\)。由
+\[
+EX=\int_0^1x\cdot a x^{a-1}\,dx=\frac a{a+1},
+\]
+令 \(\overline X=a/(a+1)\) 得 \(\widehat a=\overline X/(1-\overline X)\)。因此
+\[
+\boxed{\widehat\theta_{\rm MM}=
+\left(\frac{\overline X}{1-\overline X}\right)^2}.
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(3)(II)}{102}
+沿用 \(f(x;\theta)=\sqrt\theta\,x^{\sqrt\theta-1}\ (0<x<1)\)，求 \(\theta\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令 \(a=\sqrt\theta>0\)。样本点几乎必然都在 \((0,1)\) 内，所以 \(s=\sum_{i=1}^n\ln X_i<0\)。忽略与 \(a\) 无关的项，对数似然是 \(\ell(a)=n\ln a+(a-1)s\)。
+导数为 \(\ell'(a)=n/a+s\)，在 \(a=-n/s>0\) 左侧为正、右侧为负。因此这是唯一的全局最大点。还原参数得
+\[
+\boxed{\widehat\theta_{\rm ML}=\left(-\frac{n}{\sum_{i=1}^n\ln X_i}\right)^2}.
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(4)}{102}
+总体具有 Laplace 尺度密度
+\[
+f(x;\theta)=\frac1{2\theta}e^{-|x|/\theta},\quad x\in\mathbb R,\ \theta>0.
+\]
+求参数 \(\theta\) 的矩估计量 \(\widehat\theta\) 及 \(E(\widehat\theta^{\,2})\)。
+\end{tcolorbox}
+\begin{solution}
+第一原点矩 \(EX=0\) 与参数无关。
+由密度可得 \(|X|\sim\operatorname{Exp}(1/\theta)\)，所以 \(E(X^2)=2\theta^2\)。
+按原点矩的常用定义，用二阶原点矩求得
+\[
+\boxed{\widehat\theta_{\rm MM}=\sqrt{\frac{1}{2n}\sum_{i=1}^nX_i^2}},\qquad
+\boxed{E(\widehat\theta_{\rm MM}^2)=\theta^2}.
+\]
+若采用绝对一阶矩 \(E|X|=\theta\)，也可以构造另一种矩估计
+\[
+\boxed{\widetilde\theta=\frac1n\sum_{i=1}^n|X_i|}.
+\]
+
+独立性给 \(D\widetilde\theta=\theta^2/n\)，因此
+\(E(\widetilde\theta^{\,2})=\theta^2(1+1/n)\)。
+两种矩方程得到的估计量及其二阶矩不同。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(5)(I)}{102}
+设样本 \(X_1,\ldots,X_n\) 来自密度在 \(0\le x\le\theta\) 取 \(1/\theta\)、其余取零的总体，\(\theta>0\)。求 \(\theta\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+样本似然为 \(L(\theta)=\theta^{-n}\mathbf1_{\{\theta\ge X_{(n)}\}}\)，其中 \(X_{(n)}=\max_iX_i\)。在通常采用边界包含约定的密度版本下，似然随 \(\theta\) 增大而严格下降，故
+\(\boxed{\widehat\theta_{\rm ML}=X_{(n)}}\)。
+若把密度版本严格写成 \(0<x<\theta\)，则 \(\theta=X_{(n)}\) 不在允许的正似然参数集合内，似然上确界从右侧逼近；这一单点边界约定须明确。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(5)(II)}{102}
+沿用 \(X_i\sim U(0,\theta)\)、\(\widehat\theta_{\rm ML}=X_{(n)}\)，求 \(E\widehat\theta_{\rm ML},D\widehat\theta_{\rm ML}\)。
+\end{tcolorbox}
+\begin{solution}
+最大顺序统计量分布函数 \(F_M(t)=(t/\theta)^n\ (0\le t\le\theta)\)，密度为 \(nt^{n-1}/\theta^n\)。积分给
+\[
+EM=\frac{n}{n+1}\theta,\quad EM^2=\frac{n}{n+2}\theta^2,
+\]
+因此
+\[
+\boxed{E\widehat\theta_{\rm ML}=\frac{n}{n+1}\theta,\qquad
+D\widehat\theta_{\rm ML}=\frac{n\theta^2}{(n+1)^2(n+2)}}.
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(6)(I)}{102}
+射手独立重复射击，每次命中率 \(0<p\le1\)，\(X\) 表示首次命中时的试验次数。求 \(X\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+第 \(k\) 次首次命中当且仅当前 \(k-1\) 次均未命中、最后一次命中，所以
+\[
+\boxed{P(X=k)=p(1-p)^{k-1},\quad k=1,2,\ldots}.
+\]
+利用几何级数可验概率和为1。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(6)(II)}{102}
+沿用首次命中次数 \(X\) 的几何分布，求 \(p\) 的矩估计量和最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+几何分布的尾概率为 \(P(X>k)=(1-p)^k\)（\(k\ge0\)）。求和得 \(EX=\sum_{k\ge0}P(X>k)=1/p\)，因此矩估计为 \(1/\overline X\)。
+令 \(s=\sum_i X_i\ge n\)。似然为 \(L(p)=p^n(1-p)^{s-n}\)。当 \(s>n\) 时，对数似然的导数为
+\[
+\frac np-\frac{s-n}{1-p}=\frac{n-sp}{p(1-p)}.
+\]
+它在 \(p=n/s\) 左右由正变负，且 \(p=1\) 时似然为零。若 \(s=n\)，每个 \(X_i=1\)，此时似然为 \(p^n\)，在允许的边界 \(p=1\) 取最大。
+所以 \(\boxed{\widehat p_{\rm MM}=\widehat p_{\rm ML}=n/s=1/\overline X}\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(7)(I)}{102}
+\(X_1,\ldots,X_{10}\) 为 \(N(0,\sigma^2)\) 简单随机样本，\(\sigma>0\) 未知。求 \(\sigma^2\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+对 \(v=\sigma^2\)，对数似然
+\(\ell(v)=-5\ln v-(2v)^{-1}\sum X_i^2+\mathrm{const}\)。令导数为0，得
+\[
+\boxed{\widehat{\sigma^2}_{\rm ML}=\frac1{10}\sum_{i=1}^{10}X_i^2}.
+\]
+若 \(\sum_i X_i^2>0\)，导数在该点由正变负，故确为全局最大；全零样本下 \(v\downarrow0\) 时似然无界，但该事件概率为零。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(7)(II)}{102}
+沿用独立 \(N(0,\sigma^2)\) 的 \(X_1,\ldots,X_{10}\)，令 \(U=\sum_{i=1}^6X_i\)、\(V=\sum_{i=5}^{10}X_i\)。按原印要求，利用上一问的最大似然估计量求相关系数 \(\rho_{UV}\)。
+\end{tcolorbox}
+\begin{solution}
+两个和均含6项，所以 \(DU=DV=6\sigma^2\)。共同项只有 \(X_5,X_6\)，独立样本给 \(\operatorname{Cov}(U,V)=2\sigma^2\)。故
+\[
+\boxed{\rho_{UV}=\frac{2\sigma^2}{\sqrt{6\sigma^2\cdot6\sigma^2}}=\frac13}.
+\]
+若按题意以 \(\widehat{\sigma^2}_{\rm ML}\) 同时替换协方差和两个方差中的 \(\sigma^2\)，同一正因子约去，代入结果仍为 \(1/3\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(8)(I)}{102--103}
+设总体 \(X\) 的密度为
+\[
+f(x;\mu)=\frac1{\sqrt{2\pi}\,x}
+\exp\!\left[-\frac{(\ln x-\mu)^2}{2}\right]\quad(x>0),
+\]
+其余为0。\(X_1,\ldots,X_n\) 为简单随机样本，
+求 \(\mu\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+因 \(Y_i=\ln X_i\) 独立服从 \(N(\mu,1)\)，
+与 \(\mu\) 有关的对数似然为
+\[
+\ell(\mu)=-\frac12\sum_{i=1}^n(\ln X_i-\mu)^2+\text{常数}.
+\]
+它在样本对数均值处唯一达到最大值，因此
+\[
+\boxed{\widehat\mu_{\rm ML}=\frac1n\sum_{i=1}^n\ln X_i}.
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(8)(II)}{102--103}
+沿用上一问，令 \(Y=\ln X\)。
+求 \(Y\) 的分布函数及上一问最大似然估计量
+\(\widehat\mu_{\rm ML}\) 的期望。
+\end{tcolorbox}
+\begin{solution}
+对任意 \(y\in\mathbb R\)，
+\[
+F_Y(y)=P(\ln X\le y)=P(X\le e^y)
+=\int_0^{e^y}\frac{\exp[-(\ln x-\mu)^2/2]}
+{\sqrt{2\pi}\,x}\,dx
+=\boxed{\Phi(y-\mu)}.
+\]
+其中 \(\Phi\) 为标准正态分布函数。
+因此 \(Y\sim N(\mu,1)\)，由线性性和 \(E\ln X_i=\mu\) 得
+\[
+\boxed{E\widehat\mu_{\rm ML}
+=\frac1n\sum_{i=1}^n E\ln X_i=\mu}.
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(9)}{103}
+\(X_1,\ldots,X_n\) 独立同分布，\(EX=\mu,DX=\sigma^2\)。令
+\[
+\widehat{\sigma^2}=k\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2.
+\]
+求使其为 \(\sigma^2\) 无偏估计的 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+由于相邻两项独立且同分布，
+\(E(X_{i+1}-X_i)^2=DX_{i+1}+DX_i=2\sigma^2\)。故
+\(E\widehat{\sigma^2}=2k(n-1)\sigma^2\)，取
+\[
+\boxed{k=\frac1{2(n-1)}}\quad(n\ge2).
+\]
+差分项虽彼此不独立，但求期望只需线性性。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(10)}{103}
+总体密度
+\(f(x;\theta)=3x^2/\theta^3\)（\(0\le x\le\theta,\theta>0\)），其他为零。令 \(\overline X\) 为样本均值、\(Y_n=\max\{X_1,\ldots,X_n\}\)。证明
+\(\frac{3n+1}{3n}Y_n\) 与 \(\frac43\overline X\) 都是 \(\theta\) 的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+直接积分
+\[
+EX=\int_0^\theta x\frac{3x^2}{\theta^3}dx=\frac{3\theta}{4}.
+\]
+令 \(\overline X=3\widehat\theta/4\)，得
+\(\boxed{\widehat\theta_{\rm MM}=\frac43\overline X}\)。
+
+总体分布函数 \(F(x)=(x/\theta)^3\)，所以
+\(F_M(m)=(m/\theta)^{3n}\)，进而 \(EM=3n\theta/(3n+1)\)。因此
+\[
+E\left(\frac{3n+1}{3n}M\right)=\theta.
+\]
+另由 \(EX=3\theta/4\) 得 \(E(\frac43\overline X)=\theta\)，两者均无偏。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(11)}{103}
+\(X\sim B(1,p)\)，未知参数 \(p\in[1/4,3/4]\)，样本容量为1。求 \(p\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+若观测 \(X=1\)，似然 \(L(p)=p\) 在区间上随 \(p\) 递增，最优 \(p=3/4\)；若 \(X=0\)，\(L(p)=1-p\) 随 \(p\) 递减，最优 \(p=1/4\)。因此
+\[
+\boxed{\widehat p_{\rm ML}=\begin{cases}\frac34,&X=1,\\\frac14,&X=0.\end{cases}}
+\]
+\end{solution}
+
+
+\problem{第二十二章·基础解答(12)}{103}
+\(X_1,\ldots,X_n\) 来自 \(U[\theta-\tfrac12,\theta+\tfrac12]\)，\(\theta\) 未知。求 \(\theta\) 的矩估计量和最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+因为 \(EX=\theta\)，以样本均值作为一阶原点矩得到
+\(\boxed{\widehat\theta_{\rm MM}=\overline X}\)。
+
+样本似然等于1当且仅当全部 \(X_i\) 落入长度为1的区间，即
+\[
+X_{(n)}-\tfrac12\le\theta\le X_{(1)}+\tfrac12.
+\]
+故 \textbf{最大似然解不唯一}，其全体为
+\[
+\boxed{\widehat\theta_{\rm ML}\in
+[X_{(n)}-\tfrac12,\ X_{(1)}+\tfrac12]}.
+\]
+可选择区间中点 \(\frac12(X_{(n)}+X_{(1)})\) 作为一个最大似然估计量；对有效样本该区间几乎必非空。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(13)(I)}{103}
+\(X_1,\ldots,X_n\) 来自 Poisson\((\lambda)\)，\(S^2=(n-1)^{-1}\sum(X_i-\overline X)^2\)，\(C\) 为任意实常数。证明 \(T=C\overline X+(1-C)S^2\) 是 \(\lambda\) 的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+泊松分布 \(EX=DX=\lambda\)。对 \(n\ge2\)，\(E\overline X=\lambda\)，无偏样本方差满足 \(ES^2=DX=\lambda\)，因此
+\[
+ET=C\lambda+(1-C)\lambda=\boxed\lambda
+\]
+对任何实数 \(C\) 成立。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(13)(II)}{103}
+沿用 Poisson\((\lambda)\) 样本，求概率 \(P(X\ge1)=1-e^{-\lambda}\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=\sum_i X_i\)。对 \(\lambda>0\)，似然除去常数为 \(e^{-n\lambda}\lambda^s\)。
+若 \(s>0\)，对数似然的导数 \(s/\lambda-n\) 在 \(\lambda=s/n\) 处由正变负，故唯一最大点为 \(\overline X\)。映射 \(\lambda\mapsto 1-e^{-\lambda}\) 严格递增，所以目标概率的最大似然估计为 \(\boxed{1-e^{-\overline X}}\)。
+若 \(s=0\)，似然严格下降；在允许 \(\lambda=0\) 的参数空间，同一公式给0。在严格的 \(\lambda>0\) 参数空间，仅在 \(\lambda\downarrow0\) 时趋近上确界。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(14)(I)}{103}
+\(X_1,\ldots,X_n\sim U(0,\theta)\)。证明
+\(\widehat\theta_1=2\overline X\) 和
+\(\widehat\theta_2=\frac{n+1}{n}X_{(n)}\)
+均为 \(\theta\) 的无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+\(EX=\theta/2\)，故 \(E(2\overline X)=\theta\)。而 \(E X_{(n)}=n\theta/(n+1)\)，故 \(E(\frac{n+1}{n}X_{(n)})=\theta\)。证毕。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(14)(II)}{103}
+沿用上一问的两种无偏估计，\(n\ge2\)，比较 \(\widehat\theta_1=2\overline X\) 和 \(\widehat\theta_2=(n+1)X_{(n)}/n\) 的有效性。
+\end{tcolorbox}
+\begin{solution}
+独立均匀样本 \(DX=\theta^2/12\)，故
+\[
+D\widehat\theta_1=\frac{\theta^2}{3n}.
+\]
+由最大顺序统计量方差得
+\[
+D\widehat\theta_2=\Big(\frac{n+1}{n}\Big)^2
+\frac{n\theta^2}{(n+1)^2(n+2)}
+=\frac{\theta^2}{n(n+2)}.
+\]
+当 \(n\ge2\)，\(n+2>3\)，所以 \(\boxed{\widehat\theta_2\text{ 更有效}}\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(15)}{103}
+总体 \(X\sim N(\mu,\sigma^2)\)，\(\mu,\sigma^2\) 均未知，简单随机样本 \(X_1,\ldots,X_n\)。求 \(\mu,\sigma^2\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令 \(v=\sigma^2>0\)。对数似然为
+\[
+\ell(\mu,v)=-\tfrac n2\ln v-\tfrac1{2v}\sum_i(X_i-\mu)^2+\text{常数}.
+\]
+利用 \(\sum_i(X_i-\mu)^2=\sum_i(X_i-\overline X)^2+n(\overline X-\mu)^2\)，固定 \(v\) 时最大点为 \(\mu=\overline X\)。
+令 \(C=\sum_i(X_i-\overline X)^2\)。将 \(\mu=\overline X\) 代回后，对 \(v\) 的导数为 \((C-nv)/(2v^2)\)。若 \(C>0\)，它在 \(v=C/n\) 处由正变负，因此
+\[
+\boxed{\widehat\mu_{\rm ML}=\overline X,\qquad
+\widehat{\sigma^2}_{\rm ML}=\tfrac1n\sum_i(X_i-\overline X)^2}.
+\]
+若 \(C=0\)，取 \(\mu=\overline X\) 且令 \(v\downarrow0\)，似然无界，在 \(v>0\) 内没有最大点。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(16)}{103}
+总体密度
+\(f(x;\mu)=\frac12e^{-|x-\mu|}\)（全实轴），观测为 \(1028,968,1007\)。求 \(\mu\) 的矩估计值与最大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+密度关于 \(\mu\) 对称且有一阶矩，所以 \(EX=\mu\)。因此矩估计值为 \((1028+968+1007)/3=\boxed{1001}\)。
+似然极大等价于 \(g(\mu)=|968-\mu|+|1007-\mu|+|1028-\mu|\) 极小。按三个样本点分段，\(g\) 的斜率从左至右依次为 \(-3,-1,1,3\)，所以唯一极小点为中位数 \(\boxed{\widehat\mu_{\rm ML}=1007}\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(17)(I)}{103}
+位移指数分布
+\[
+f(x;\lambda_1,\lambda_2)=\frac1{\lambda_2}
+e^{-(x-\lambda_1)/\lambda_2},\quad x>\lambda_1,\ \lambda_2>0.
+\]
+若位置参数 \(\lambda_1\) 已知，求尺度参数 \(\lambda_2\) 的矩估计和最大似然估计。
+\end{tcolorbox}
+\begin{solution}
+期望 \(EX=\lambda_1+\lambda_2\)，故矩估计 \(\widehat\lambda_{2,\rm MM}=\overline X-\lambda_1\)。
+对数似然为 \(-n\ln\lambda_2-\sum_i(X_i-\lambda_1)/\lambda_2\)（须 \(\min X_i>\lambda_1\)）。令导数为0，同样得到
+\[
+\boxed{\widehat\lambda_{2,\rm MM}=
+\widehat\lambda_{2,\rm ML}=\overline X-\lambda_1}.
+\]
+
+在题设模型下 \(\min X_i>\lambda_1\) 几乎必然，记
+\(A=\sum_i(X_i-\lambda_1)>0\)。对数似然的导数
+\((A-n\lambda_2)/\lambda_2^2\) 在 \(\lambda_2=A/n\) 两侧由正变负，
+故该驻点为全局最大点。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(17)(II)}{103}
+沿用位移指数分布，\(\lambda_1\) 与 \(\lambda_2\) 都未知。求矩估计量，并讨论最大似然估计的边界问题。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=\lambda_1+\lambda_2,\ DX=\lambda_2^2\)，取 \(m_2=n^{-1}\sum(X_i-\overline X)^2\)，得到
+\[
+\boxed{\widehat\lambda_{2,\rm MM}=\sqrt{m_2},\qquad
+\widehat\lambda_{1,\rm MM}=\overline X-\sqrt{m_2}}.
+\]
+极大化似然时，对固定 \(\lambda_1< X_{(1)}\) 有 \(\widehat\lambda_2=\overline X-\lambda_1\)；将其代入后，似然随 \(\lambda_1\) 增大而增大。原印严格规定 \(x>\lambda_1\)，故似然不取到最大值。当 \(\overline X>X_{(1)}\) 时有有限上确界，其边界候选为
+\[
+\widehat\lambda_{1,\rm ML}=X_{(1)},\qquad
+\widehat\lambda_{2,\rm ML}=\overline X-X_{(1)} .
+\]
+若将支持改为 \(x\ge\lambda_1\)，该候选在 \(\overline X>X_{(1)}\) 时才是最大点。
+若全部观测相同，剖面似然 \(e^{-n}(\overline X-\lambda_1)^{-n}\) 在 \(\lambda_1\uparrow X_{(1)}\) 时无界，矩估计也给出不在参数域内的零尺度。
+
+由样本独立性，对 \(t\ge0\) 有
+\(P(X_{(1)}-\lambda_1>t)=e^{-nt/\lambda_2}\)。
+所以 \(EX_{(1)}=\lambda_1+\lambda_2/n\)，
+\(E(\overline X-X_{(1)})=(n-1)\lambda_2/n\)。
+当 \(n\ge2\) 时，边界候选的无偏修正可取
+\[
+X_{(1)}-\frac{\overline X-X_{(1)}}{n-1},
+\qquad \frac{n}{n-1}(\overline X-X_{(1)}),
+\]
+分别估计位置和尺度。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(18)(I)}{103}
+观察到 \(X\) 的样本值 \(0.50,1.25,0.80,2.00\)，且 \(Y=\ln X\sim N(\mu,1)\)。求 \(EX\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(Y\sim N(\mu,1)\) 和 \(X=e^Y\)，
+\[
+EX=\int_{\mathbb R}e^y\frac{e^{-(y-\mu)^2/2}}{\sqrt{2\pi}}\,dy
+=\boxed{e^{\mu+1/2}},
+\]
+其中配方后的剩余因子为 \(N(\mu+1,1)\) 的密度，积分为 1。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(18)(II)}{103}
+沿用 \(Y=\ln X\sim N(\mu,1)\) 与四个样本值 \(0.50,1.25,0.80,2.00\)。已知 \(\Phi(1.96)=0.975\)，求 \(\mu\) 的95%置信区间。
+\end{tcolorbox}
+\begin{solution}
+令 \(Y_j=\ln X_j\)。由于 \(X_j\) 为独立样本，\(Y_j\) 独立且同服从 \(N(\mu,1)\)。于是
+\[
+P\!\left(-1.96\le 2(\overline Y-\mu)\le1.96\right)
+=2\Phi(1.96)-1=0.95.
+\]
+将不等式改写为关于 \(\mu\) 的区间，端点为 \(\overline Y\pm0.98\)。本题四个样本值的乘积为 \(0.50\times2.00\times1.25\times0.80=1\)，故 \(\overline Y=\tfrac14\ln1=0\)，观测到的区间为 \(\boxed{[-0.98,0.98]}\)。
+\end{solution}
+
+
+\problem{第二十二章·基础解答(18)(III)}{103}
+沿用上一小题，求 \(EX=e^{\mu+1/2}\) 的95%置信区间。
+\end{tcolorbox}
+\begin{solution}
+函数 \(\mu\mapsto e^{\mu+1/2}\) 严格递增。将 \(\mu\) 的置信区间端点逐一映射，得到
+\[
+\boxed{[e^{1/2-0.98},\ e^{1/2+0.98}]=[e^{-0.48},e^{1.48}]}.
+\]
+严格单调变换保持覆盖概率。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(1)(I)}{104}
+\(X_1,\ldots,X_n\) 为独立 \(N(\mu,\sigma^2)\) 样本，令 \(Y_i=|X_i-\mu|\)。求 \(Y_1\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+由于 \(X_i-\mu\sim N(0,\sigma^2)\)，折叠零均值正态得到半正态密度
+\[
+\boxed{f_Y(y)=\begin{cases}
+\frac{\sqrt{2/\pi}}{\sigma}e^{-y^2/(2\sigma^2)},&y>0,\\
+0,&y\le0.
+\end{cases}}
+\]
+密度积分为1。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(1)(II)}{104}
+沿用 \(Y_i=|X_i-\mu|\) 的独立半正态样本，\(Y=n^{-1}\sum Y_i\)。利用一阶矩求 \(\sigma\) 的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+半正态分布的一阶矩 \(E Y_i=\sigma\sqrt{2/\pi}\)，因此
+\[
+\boxed{\widehat\sigma_{\rm MM}=
+\sqrt{\frac\pi2}\,\overline Y=
+\sqrt{\frac\pi2}\frac1n\sum_{i=1}^n|X_i-\mu|}.
+\]
+该公式默认题设的 \(\mu\) 为已知中心。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(1)(III)}{104}
+沿用 \(Y_i=|X_i-\mu|\)，\(Y=\overline Y\)，求 \(EY,DY\)。
+\end{tcolorbox}
+\begin{solution}
+半正态矩为 \(EY_i=\sigma\sqrt{2/\pi}\)、\(EY_i^2=\sigma^2\)。所以
+\[
+\boxed{EY=\sigma\sqrt{2/\pi},\qquad
+DY=\frac{\sigma^2}{n}\left(1-\frac2\pi\right)}.
+\]
+独立性用于 \(D\overline Y=DY_i/n\)。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(2)(I)}{104}
+独立样本来自
+\(f(x;\theta)=2e^{-2(x-\theta)}\ (x>\theta)\)，其他为0，原书还规定 \(\theta>0\)。求 \(\theta\) 的矩估计 \(\widehat\theta_1\) 与最大似然估计的候选 \(\widehat\theta_2\)。
+\end{tcolorbox}
+\begin{solution}
+分布是 \(\theta+\operatorname{Exp}(2)\)，所以 \(EX=\theta+1/2\)，矩估计
+\(\boxed{\widehat\theta_1=\overline X-1/2}\)。
+由于原印条件 \(\theta>0\)，若观测样本满足支持集限制，则似然只在 \(0<\theta<X_{(1)}\) 上为正；在此区间似然为 \(2^n e^{-2\sum(X_i-\theta)}\)，随 \(\theta\) 严格递增。矩估计值 \(\overline X-1/2\) 有可能落在原参数域之外（例如小样本观测均小于 \(1/2\)），须明确它是未约束矩方程的代数解，不能不加说明地声称始终属于 \(\theta>0\) 的参数空间。因此原题严格使用 \(x>\theta\) 时，\textbf{似然不取到最大值}，仅在 \(\theta\uparrow X_{(1)}\) 时趋上确界；如允许支持集边界，常用候选为 \(\boxed{\widehat\theta_2=X_{(1)}}\)。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(2)(II)}{104}
+沿用上题，检验矩估计 \(\widehat\theta_1=\overline X-\tfrac12\) 与边界估计候选 \(\widehat\theta_2=X_{(1)}\) 是否无偏。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=\theta+1/2\)，矩估计 \(E\widehat\theta_1=\theta\)，故无偏。
+由样本独立性，对 \(t\ge0\) 有
+\[
+P(X_{(1)}-\theta>t)
+=\prod_{i=1}^n P(X_i-\theta>t)=e^{-2nt}.
+\]
+因此 \(X_{(1)}-\theta\) 是速率为 \(2n\) 的指数变量，
+\(E\widehat\theta_2=\theta+1/(2n)\)，边界估计的偏差为 \(\boxed{1/(2n)}\)。
+\end{solution}
+
+
+\problem{第二十二章·拓展解答(2)(III)}{104}
+沿用位移指数样本，分别对 \(\widehat\theta_1,\widehat\theta_2\) 做无偏修正，并比较二者有效性。
+\end{tcolorbox}
+\begin{solution}
+可取
+\[
+\boxed{\widehat\theta_3=\overline X-\frac12,\qquad
+\widehat\theta_4=X_{(1)}-\frac1{2n}}.
+\]
+两者期望均为 \(\theta\)。由于 \(D\overline X=1/(4n)\) 与 \(D X_{(1)}=1/(4n^2)\)，有
+\[
+\boxed{D\widehat\theta_3=\frac1{4n},\quad
+D\widehat\theta_4=\frac1{4n^2}}.
+\]
+对 \(n>1\)，\(\widehat\theta_4\) 方差更小，故在比较这两个\emph{无偏实值统计量}的意义下更有效；\(n=1\) 时方差相等。注意原参数约束为 \(\theta>0\)，\(\widehat\theta_3\) 和 \(\widehat\theta_4\) 在有限样本下可能为负；无偏性本身不保证估计结果始终落在参数空间内，原题对此未加约束。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/08-参数估计102-104.tex

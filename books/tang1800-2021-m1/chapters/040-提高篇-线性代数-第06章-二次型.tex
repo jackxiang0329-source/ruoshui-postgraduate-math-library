@@ -1,0 +1,456 @@
+% 原书章节合稿：历史分段与解析原文按既有引用顺序内嵌，标记仅用于来源核验。
+% 旧分卷各自的 section 标题降为 subsection，避免目录结构把录入批次误当原书章节。
+\section{提高篇·线性代数·第6章　二次型}
+\begingroup
+\let\section\subsection
+% BEGIN MERGED: parts/116-提高篇线性代数-二次型-1-12.tex
+% 2021汤家凤1800题数学一提高篇线性代数，原PDF物理151—153页；原印题干、分问和四个选项，解析后置。
+\section{提高篇线性代数·二次型（1—12）}
+\problem{提高二次型1}{153}
+设四元二次型 $f(x_1,x_2,x_3,x_4)=X^{\mathsf T}AX$ 的正惯性指数为 $2$，且 $A^2-2A=O$。求此二次型的规范形。
+\end{tcolorbox}
+
+\problem{提高二次型2}{153}
+设
+$A=\begin{pmatrix}2&0&0\\0&5&-4\\0&-4&5\end{pmatrix}$，
+$B=\begin{pmatrix}2&1&0\\1&2&0\\0&0&3\end{pmatrix}$，
+则 $A$ 与 $B$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 合同且相似
+\item 相似但不合同
+\item 合同但不相似
+\item 既不相似又不合同
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高二次型3}{153}
+设 $A$ 为三阶实对称矩阵，若对任意三维列向量 $X$，有 $X^{\mathsf T}AX=0$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $|A|=0$
+\item $|A|>0$
+\item $|A|<0$
+\item 以上都不对
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高二次型4}{153}
+设 $A$ 为 $m\times n$ 阶实矩阵，且 $r(A)=n$。证明 $A^{\mathsf T}A$ 的特征值全大于零。
+\end{tcolorbox}
+
+\problem{提高二次型5}{153}
+设 $A$ 为 $n$ 阶正定矩阵。证明：对任意可逆矩阵 $P$，$P^{\mathsf T}AP$ 也是正定矩阵。
+\end{tcolorbox}
+
+\problem{提高二次型6}{153}
+设 $P$ 为可逆矩阵，$A=P^{\mathsf T}P$。证明 $A$ 是正定矩阵。
+\end{tcolorbox}
+
+\problem{提高二次型7}{153}
+设 $A,B$ 为 $n$ 阶正定矩阵。证明 $A+B$ 为正定矩阵。
+\end{tcolorbox}
+
+\problem{提高二次型8}{153}
+三元二次型 $f=X^{\mathsf T}AX$ 经正交变换化为标准形
+$f=y_1^2+y_2^2-2y_3^2$，
+且矩阵 $A^*+2E$ 的非零特征值对应的特征向量为
+$\alpha_1=(1,0,1)^{\mathsf T}$。
+求此二次型。
+\end{tcolorbox}
+
+\problem{提高二次型9}{153}
+设
+$f=2x_1^2+2x_2^2+ax_3^2+2x_1x_2+2bx_1x_3+2x_2x_3$
+经过正交变换 $X=QY$ 化为标准形
+$f=y_1^2+y_2^2+4y_3^2$。
+求参数 $a,b$ 及正交矩阵 $Q$。
+\end{tcolorbox}
+
+\problem{提高二次型10}{153}
+设齐次线性方程组
+\[
+\begin{cases}
+(a+3)x_1+x_2+2x_3=0,\\
+2ax_1+(a-1)x_2+x_3=0,\\
+(a-3)x_1-3x_2+ax_3=0
+\end{cases}
+\]
+有非零解，且
+$A=\begin{pmatrix}3&1&2\\1&a&-2\\2&-2&9\end{pmatrix}$
+为正定矩阵。求 $a$；并求当 $\|X\|=\sqrt2$ 时 $X^{\mathsf T}AX$ 的最大值。
+\end{tcolorbox}
+
+\problem{提高二次型11}{153}
+设 $A$ 为实对称矩阵，且 $A$ 的特征值都大于零。证明 $A$ 为正定矩阵。
+\end{tcolorbox}
+
+\problem{提高二次型12}{153}
+设 $A$ 为 $m$ 阶正定矩阵，$B$ 为 $m\times n$ 阶实矩阵。证明 $B^{\mathsf T}AB$ 正定的充分必要条件是 $r(B)=n$。
+\end{tcolorbox}
+% END MERGED: parts/116-提高篇线性代数-二次型-1-12.tex
+\endgroup
+% BEGIN MERGED: solutions/提高篇-线代-二次型1至12独立解析.tex
+% 汤家凤2021《接力题典1800》数学一提高篇线性代数第6章二次型
+% 原书PDF物理153页（印刷147页）；12个既有题框补原创严格解析。
+% 正交标准形/合同标准形与规范形严格区分；非官方答案，整书编译及数学终审待完成。
+\begin{solution}\textbf{提高二次型1.}
+实二次型对应实对称矩阵\(A\)，
+已知\(A^2-2A=O\)，故每个特征值满足
+\(\lambda(\lambda-2)=0\)，只可能是\(0\)或\(2\)。
+正惯性指数为2，因此四阶矩阵恰有两个正特征值2、
+两个零特征值。经正交变换标准形为
+\(2y_1^2+2y_2^2\)；再经非奇异伸缩得
+\[
+\boxed{\text{规范形为 }z_1^2+z_2^2+0z_3^2+0z_4^2}.
+\]
+题目求的是规范形，不能将系数为2的正交标准形冒充规范形。
+\medskip
+\noindent\textbf{独立严谨核验：}
+设 \(U\) 为实正交矩阵，
+\(U^{\mathsf T}AU=\operatorname{diag}(\lambda_1,\ldots,\lambda_4)\)。
+由 \(A(A-2E)=O\)，每个 \(\lambda_i\in\{0,2\}\)。
+正惯性指数恰为2强制两个特征值为2、
+两个为0，而负惯性指数只能为0。
+正交标准形 \(2y_1^2+2y_2^2\) 与规范形
+\(z_1^2+z_2^2\) 的区别是对非零变量再做
+\(z_1=\sqrt2\,y_1,z_2=\sqrt2\,y_2\) 的非奇异伸缩。
+这里依照二次型教材惯例把 \(A\) 理解为对应的
+实对称系数矩阵；若任意非对称矩阵直接写 \(A^2=2A\)，
+其特征值本身不能用来判定 \(x^{\mathsf T}Ax\) 的惯性指数。
+例如取 \(A=\operatorname{diag}\!\left(\begin{pmatrix}2&2\\0&0\end{pmatrix},2,0\right)\)。
+它满足 \(A^2=2A\)，但其对称部分的前二阶块
+\(\begin{pmatrix}2&1\\1&0\end{pmatrix}\) 行列式为负，
+故该二次型的正、负惯性指数分别为 \(2,1\)。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型2.}
+实对称矩阵的正交相似由特征值多重集决定。
+矩阵\(A\)中右下\(2\times2\)块
+\(\begin{pmatrix}5&-4\\-4&5\end{pmatrix}\)
+的特征值为\(9,1\)，
+加上首项2，故
+\(\operatorname{spec}(A)=\{1,2,9\}\)。
+矩阵\(B\)的左上块特征值为\(3,1\)，
+加上第三个特征值3，故
+\(\operatorname{spec}(B)=\{1,3,3\}\)。
+两个谱不相同，故不相似；
+但所有特征值均严格大于0，
+两个实对称矩阵均正定，依Sylvester惯性定理彼此合同。
+所以\(\boxed{\text{选(C)：合同但不相似}}\)。
+\medskip
+\noindent\textbf{独立严谨核验：}
+除应用惯性定理外，可构造合同变换：
+任意正定实对称矩阵 \(M\) 有唯一正定平方根 \(M^{1/2}\)。
+取 \(P=A^{-1/2}B^{1/2}\)，则 \(P\) 可逆，而且
+\[
+P^{\mathsf T}AP
+=B^{1/2}A^{-1/2}AA^{-1/2}B^{1/2}=B.
+\]
+所以两者确实合同。相似变换保持特征值多重集，
+而 \(A\) 的谱为 \(\{1,2,9\}\)，\(B\) 的谱为
+\(\{1,3,3\}\)，故绝不相似。
+这证明选择(C)，而非只凭“两个矩阵都是正定”
+就误以为它们相似。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型3.}
+设对所有\(x\in\mathbb R^3\)均有\(x^{\mathsf T}Ax=0\)，
+其中\(A=A^{\mathsf T}\)。
+取单位坐标向量\(x=e_i\)得\(a_{ii}=0\)。
+再取\(x=e_i+e_j\)（\(i\ne j\)），
+得
+\(0=a_{ii}+2a_{ij}+a_{jj}=2a_{ij}\)。
+故\(A=O\)，于是
+\[
+\boxed{|A|=0,\quad\text{选(A)}}.
+\]
+对于非对称矩阵仅能推出对称部分为零，
+所以实对称性是推出 \(A=O\) 的条件。
+本题的三阶行列式结论还可直接由反对称性推出：
+若 \(A^{\mathsf T}=-A\)，则 \(\det A=\det(-A)=-\det A\)，仍有 \(\det A=0\)。
+\medskip
+\noindent\textbf{独立严谨核验：}
+也可用极化恒等式排除任何非零交叉项。
+记 \(q(x)=x^{\mathsf T}Ax\)。对实对称 \(A\)，
+\[
+4u^{\mathsf T}Av=q(u+v)-q(u-v).
+\]
+若 \(q(x)\equiv0\)，则右侧对所有 \(u,v\) 都为0，
+即双线性型 \(u^{\mathsf T}Av\equiv0\)。
+依次代入坐标基 \(u=e_i,v=e_j\)，得所有
+\(a_{ij}=0\)，故 \(A=O\) 且 \(|A|=0\)。
+对于一般实矩阵，极化只能读出其对称部分：
+\[
+q(u+v)-q(u-v)=2u^{\mathsf T}(A+A^{\mathsf T})v.
+\]
+因此在取消对称前提时，\(q\equiv0\) 恰等价于 \(A+A^{\mathsf T}=O\)。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型4.}
+题设\(A\in\mathbb R^{m\times n}\)且\(r(A)=n\)，
+说明其列向量线性无关。
+任取非零向量\(x\in\mathbb R^n\)，
+必有\(Ax\ne0\)，所以
+\[
+x^{\mathsf T}(A^{\mathsf T}A)x
+=(Ax)^{\mathsf T}(Ax)=\|Ax\|_2^2>0.
+\]
+因此\(A^{\mathsf T}A\)是实对称正定矩阵。
+由实对称矩阵谱定理，其全部特征值均有非零实特征向量。
+若 \(v\) 对应特征值 \(\lambda\)，
+\[
+\lambda=\frac{v^{\mathsf T}A^{\mathsf T}Av}
+{v^{\mathsf T}v}>0.
+\]
+故全部特征值严格为正。
+\medskip
+\noindent\textbf{独立严谨核验：}
+条件 \(r(A)=n\) 自动要求 \(m\ge n\)。
+利用奇异值分解 \(A=U\Sigma V^{\mathsf T}\)，
+\(A^{\mathsf T}A=V(\Sigma^{\mathsf T}\Sigma)V^{\mathsf T}\)。
+其 \(n\) 个特征值正是 \(A\) 的 \(n\) 个奇异值的平方；
+列满秩等价于这些奇异值全部非零。
+故
+\[
+\lambda_{\min}(A^{\mathsf T}A)
+=\sigma_{\min}(A)^2>0.
+\]
+这与原解通过 \(\|Ax\|^2>0\) 的正定性证明相互独立。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型5.}
+对任意\(x\in\mathbb R^n\setminus\{0\}\)，
+可逆性保证\(Px\ne0\)。
+因为\(A\)为正定矩阵，
+\[
+x^{\mathsf T}(P^{\mathsf T}AP)x
+=(Px)^{\mathsf T}A(Px)>0.
+\]
+且\(P^{\mathsf T}AP\)实对称，
+因此
+\[
+\boxed{P^{\mathsf T}AP\text{仍为正定矩阵}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高二次型6.}
+\(P\)可逆，则对任意\(x\ne0\)有\(Px\ne0\)，
+于是
+\[
+x^{\mathsf T}(P^{\mathsf T}P)x
+=\|Px\|_2^2>0.
+\]
+\(P^{\mathsf T}P\)显然实对称，
+故
+\[
+\boxed{A=P^{\mathsf T}P\text{正定}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高二次型7.}
+由\(A,B\)均为实对称正定矩阵，
+对任意\(x\ne0\)有
+\[
+x^{\mathsf T}(A+B)x
+=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0+0=0.
+\]
+且\(A+B\)仍实对称，因此
+\[
+\boxed{A+B\text{正定}}.
+\]
+\medskip
+\noindent\textbf{独立严谨核验：}
+还能给出定量下界。对任意实非零 \(x\)，
+由于 \(A,B\) 都正定，
+\[
+x^{\mathsf T}(A+B)x
+\ge\bigl(\lambda_{\min}(A)+\lambda_{\min}(B)\bigr)
+\|x\|_2^2.
+\]
+两个最小特征值都严格大于0，因此
+\(\lambda_{\min}(A+B)>0\)。
+注意这个下界不要求 \(A\) 与 \(B\) 可交换，
+也不要求二者能被同一正交矩阵同时对角化。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型8.}
+由正交标准形知
+\(A\) 的特征值依次为 \(1\)、\(1\)、\(-2\)。
+当\(A\)正交对角化成
+\(\operatorname{diag}(1,1,-2)\)时，
+其伴随矩阵\(A^*\)的对应特征值为
+\(-2,-2,1\)，故\(A^*+2E\)的非零特征值唯一为3。
+于是题给
+\(v=(1,0,1)^{\mathsf T}\)
+是\(A\)对应\(-2\)的特征向量。
+令单位特征向量\(u=v/\sqrt2\)，
+对其正交补\(A\)作用为恒等，
+所以
+\[
+A=E-3uu^{\mathsf T}
+=\begin{pmatrix}
+-\frac12&0&-\frac32\\
+0&1&0\\
+-\frac32&0&-\frac12
+\end{pmatrix}.
+\]
+所求二次型为
+\[
+\boxed{f=-\frac12x_1^2+x_2^2
+-\frac12x_3^2-3x_1x_3}.
+\]
+\medskip
+\noindent\textbf{独立严谨核验：}
+为验证矩阵的\emph{唯一性}，注意
+\(A^*+2E\) 的特征值多重集是 \(\{0,0,3\}\)。
+其唯一非零特征值3的特征空间
+与 \(A\) 的负特征值 \(-2\) 的特征空间相同，
+所以 \(v=(1,0,1)^{\mathsf T}\) 必为该一维空间的基。
+谱投影
+\[
+\Pi_v=\frac{vv^{\mathsf T}}{v^{\mathsf T}v}
+=\frac12\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}
+\]
+给出 \(A=E-3\Pi_v\)。
+直接核验 \(\operatorname{tr}A=0\)、\(|A|=-2\)
+与谱 \(\{1,1,-2\}\) 一致；
+由一维负特征空间和二维正特征空间的正交分解，
+此 \(A\) 不存在其他自由参数。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型9.}
+原矩阵为
+\[
+A=\begin{pmatrix}2&1&b\\1&2&1\\b&1&a\end{pmatrix}.
+\]
+由于正交变换后的三个特征值为\(1,1,4\)，
+迹保持不变给出\(2+2+a=6\)，故\(a=2\)。
+利用\(\operatorname{tr}(A^2)=1^2+1^2+4^2=18\)，
+得到
+\(2^2+2^2+2^2+2(1^2+1^2+b^2)=18\)，
+即\(b^2=1\)。
+又行列式必须为\(1\cdot1\cdot4=4\)。
+代入\(a=2\)得
+\[
+|A|=-2(b-2)(b+1);
+\]
+当\(b=-1\)时行列式为0，故仅\(b=1\)可行。
+于是\(A=E+\mathbf1\mathbf1^{\mathsf T}\)，
+取相互正交且归一化的特征向量作列，
+\[
+Q=\begin{pmatrix}
+\frac1{\sqrt2}&\frac1{\sqrt6}&\frac1{\sqrt3}\\
+-\frac1{\sqrt2}&\frac1{\sqrt6}&\frac1{\sqrt3}\\
+0&-\frac2{\sqrt6}&\frac1{\sqrt3}
+\end{pmatrix},
+\quad
+Q^{\mathsf T}Q=E,\quad
+Q^{\mathsf T}AQ=\operatorname{diag}(1,1,4).
+\]
+因此
+\[
+\boxed{a=2,\quad b=1,\quad Q\text{可取上式}}.
+\]
+特征值1的二维子空间可任选另一组正交规范基，故 \(Q\) 不唯一。
+另一个直接求参数的方法是令 \(A-E=3uu^{\mathsf T}\)，其中 \(u\) 为特征值4的单位特征向量。
+由 \((A-E)_{11}=(A-E)_{22}=(A-E)_{12}=(A-E)_{23}=1\)，
+得 \(u_1=u_2=u_3=\pm1/\sqrt3\)（符号相同），于是 \(a=2,\ b=1\)。
+\medskip
+\noindent\textbf{独立严谨核验：}
+这里三个特征值已由题目\emph{正交标准形}固定，
+其迹为6、平方迹为18、行列式为4。
+精确计算可得
+\[
+\operatorname{tr}A=4+a,\qquad
+\operatorname{tr}(A^2)=8+a^2+2(2+b^2),
+\qquad
+\det A\big|_{a=2}=-2(b-2)(b+1).
+\]
+先由迹得 \(a=2\)，再由平方迹得 \(b=\pm1\)，
+最后因 \(\det A=4\) 排除 \(b=-1\)，
+只剩 \(b=1\)。
+取原解所给 \(Q\) 做矩阵乘法，
+可直接算得
+\[
+Q^{\mathsf T}Q=E,\qquad
+Q^{\mathsf T}AQ=\operatorname{diag}(1,1,4).
+\]
+这证明了所得参数和正交变换的充分性，
+而不只是必要条件。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型10.}
+齐次方程组有非零解，故其系数行列式满足
+\[
+\begin{vmatrix}a+3&1&2\\2a&a-1&1\\a-3&-3&a\end{vmatrix}
+=a(a-3)(a+1)=0.
+\]
+给定的对称矩阵 \(A\) 正定，故其左上二阶顺序主子式
+\(3a-1>0\)，从 \(a=0,3,-1\) 中只能取 \(a=3\)。
+代入后，三个顺序主子式为 \(3,8,40\)，均为正，验证了正定性。
+
+当 \(a=3\) 时，特征多项式为
+\((\lambda-1)(\lambda-4)(\lambda-10)\)。
+由实对称矩阵的正交谱分解，对 \(\|X\|=\sqrt2\) 有
+\(X^{\mathsf T}AX\le10\|X\|^2=20\)。
+最大特征值 \(10\) 的特征空间由 \(v=(1,-1,4)^{\mathsf T}\) 张成。
+因 \(\|v\|^2=18\)，恰在 \(X=\pm v/3\) 时取等号。
+因此
+\[
+\boxed{a=3,\qquad
+\max_{\|X\|=\sqrt2}X^{\mathsf T}AX=20}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高二次型11.}
+由实对称矩阵谱定理，
+存在正交矩阵\(Q\)使
+\[
+A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^{\mathsf T},
+\qquad\lambda_i>0.
+\]
+任意\(x\ne0\)，记\(y=Q^{\mathsf T}x\ne0\)，则
+\[
+x^{\mathsf T}Ax=\sum_{i=1}^n\lambda_i y_i^2>0.
+\]
+因此\(\boxed{A\text{正定}}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高二次型12.}
+令\(C=B^{\mathsf T}AB\)，其中\(A\)为\(m\)阶正定矩阵，
+\(B\in\mathbb R^{m\times n}\)。
+如果\(r(B)=n\)，则\(Bx\ne0\)对所有\(x\ne0\)，
+\[
+x^{\mathsf T}Cx=(Bx)^{\mathsf T}A(Bx)>0,
+\]
+所以\(C\)正定。
+反之，若\(C\)正定而\(r(B)<n\)，
+则存在非零\(x\)使\(Bx=0\)，
+于是\(x^{\mathsf T}Cx=0\)，与正定矛盾。
+故
+\[
+\boxed{B^{\mathsf T}AB\text{正定}
+\iff r(B)=n}.
+\]
+必要时这一条件自动蕴含\(n\le m\)。
+\medskip
+\noindent\textbf{独立严谨核验：}
+也可给出 \(B\) 列秩不足时的显式反例：
+若 \(r(B)<n\)，必存在 \(x_0\ne0\) 使 \(Bx_0=0\)，
+从而
+\[
+x_0^{\mathsf T}B^{\mathsf T}ABx_0
+=(Bx_0)^{\mathsf T}A(Bx_0)=0;
+\]
+故不可能正定。
+若 \(r(B)=n\)，设 \(A\) 最小特征值为
+\(\lambda_{\min}(A)>0\)，\(B\) 最小奇异值为
+\(\sigma_{\min}(B)>0\)，则
+\[
+x^{\mathsf T}B^{\mathsf T}ABx
+\ge\lambda_{\min}(A)\sigma_{\min}(B)^2\,\|x\|^2
+>0 \qquad(x\ne0).
+\]
+这给出了正定的定量下界，也说明 \(m<n\)
+时满列秩不可能成立。
+\end{solution}
+% END MERGED: solutions/提高篇-线代-二次型1至12独立解析.tex

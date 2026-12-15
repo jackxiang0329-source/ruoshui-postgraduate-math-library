@@ -1,0 +1,229 @@
+% 原书目录：提高篇 / 高等数学 / 第10章
+\section{提高篇·高等数学·第10章：向量代数与空间解析几何（续录与历史补录）}
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页143
+\subsection{提高篇第十章：向量代数与空间解析几何——填空1--3（原PDF物理143页）}
+
+\problem{高数·提高篇·第十章·填空(1)}{143}
+直线 $L_1:(x-1)/1=(y-2)/0=(z-3)/(-1)$，
+$L_2:(x+2)/2=(y-1)/1=z/1$。
+求经过 $L_1$ 且平行于 $L_2$ 的平面方程。
+\end{tcolorbox}
+\begin{solution}
+$L_1$ 上取 $P=(1,2,3)$，方向向量 $\mathbf d_1=(1,0,-1)$；
+$L_2$ 方向 $\mathbf d_2=(2,1,1)$。
+所求平面法向量
+$\mathbf n=\mathbf d_1\times\mathbf d_2=(1,-3,1)$，
+其模非零，保证两方向张成平面。
+由点法式
+$(x-1)-3(y-2)+(z-3)=0$，
+故 $\boxed{x-3y+z+2=0}$。
+其中直线式分母0表示 $y\equiv2$，并非除以零。
+在 $L_2$ 上取 $Q=(-2,1,0)$，代入平面左端为 $-3\ne0$，而 $\mathbf d_2\cdot\mathbf n=0$，所以 $L_2$ 与所得平面确实无交点。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(2)}{143}
+求点 $M(3,-1,2)$ 到直线
+$\left\{\begin{aligned}x+y-z+1&=0,\\2x-y+z-4&=0\end{aligned}\right.$
+的距离。
+\end{tcolorbox}
+\begin{solution}
+两平面相加得 $3x-3=0$，故直线满足
+$x=1,\ y=z-2$，取点 $P=(1,-2,0)$，
+方向 $\mathbf d=(0,1,1)$。
+$\overrightarrow{PM}=(2,1,2)$。
+点到直线距离
+$\frac{|\overrightarrow{PM}\times\mathbf d|}{|\mathbf d|}
+=\frac{\sqrt{(-1)^2+(-2)^2+2^2}}{\sqrt2}
+=\boxed{\frac3{\sqrt2}}$。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(3)}{143}
+两异面直线
+$L_1:(x-9)/4=(y+2)/(-3)=z/1$ 与
+$L_2:x/(-2)=(y+7)/9=(z-2)/2$，
+求它们之间的距离。
+\end{tcolorbox}
+\begin{solution}
+取 $P_1=(9,-2,0)$、$\mathbf d_1=(4,-3,1)$，
+$P_2=(0,-7,2)$、$\mathbf d_2=(-2,9,2)$。
+两方向叉积
+$\mathbf d_1\times\mathbf d_2=(-15,-10,30)$，
+模为35，非零，说明方向不平行。
+$\overrightarrow{P_1P_2}=(-9,-5,2)$，
+点积为 $(-9)(-15)+(-5)(-10)+2(30)=245$。
+异面直线距离
+$\frac{|\,\overrightarrow{P_1P_2}\cdot
+(\mathbf d_1\times\mathbf d_2)\,|}
+{|\mathbf d_1\times\mathbf d_2|}
+=\boxed7$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/177-提高篇空间解析几何-填空1至3物理143页.tex
+% >>> SOURCE chapters/高等数学/178-提高篇空间解析几何-填空4至9选择1至2物理144页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页144
+\subsection{提高篇第十章：空间解析几何——填空4--9、选择1--2（原PDF物理144页）}
+
+\problem{高数·提高篇·第十章·填空(4)}{144}
+设 \(M_1(1,-1,-2),M_2(1,0,3),M_3(2,1,2)\)，求点 \(M_3\) 到向量 \(\overrightarrow{M_1M_2}\) 所在直线的距离。
+\end{tcolorbox}
+\begin{solution}
+取 \(\mathbf d=\overrightarrow{M_1M_2}=(0,1,5)\)，\(\mathbf v=\overrightarrow{M_1M_3}=(1,2,4)\)。叉积 \(\mathbf v\times\mathbf d=(6,-5,1)\)，故点线距离 \(d=\|\mathbf v\times\mathbf d\|/\|\mathbf d\|=\sqrt{62}/\sqrt{26}=\boxed{\sqrt{403}/13}\)。分母非零，且此处求的是点到向量所确定的直线，而非点到线段。
+垂足也可以直接求出：在 $M_1+t\mathbf d$ 上使 $M_3-M_1-t\mathbf d$ 与 $\mathbf d$ 垂直，得 $t=22/26=11/13$。它恰落在线段内部，因此即使把原印的“到向量”理解为到有向线段，数值也相同。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(5)}{144}
+直线 \(L:\dfrac{x-1}{0}=\dfrac{y-1}{1}=\dfrac{z-1}{1}\) 绕 \(z\) 轴旋转一周，求所得旋转曲面方程。
+\end{tcolorbox}
+\begin{solution}
+分母为零的对称式应解释为参数式 \(x=1,\ y=1+t,\ z=1+t\)，而不是执行除以零。固定高度 \(z\) 时 \(y=z\)，到旋转轴的距离平方为 \(1+z^2\)。绕 \(z\) 轴旋转保持 \(x^2+y^2\) 不变，故曲面为 \(\boxed{x^2+y^2=1+z^2}\)，所有 \(z\in\mathbb R\) 均可取到。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(6)}{144}
+设直线 \(l\) 过点 \(M(1,-2,0)\)，且与 \(l_1:\begin{cases}2x+z=1,\\x-y+3z=5,\end{cases}\quad l_2:\begin{cases}x=-2+t,\\y=1-4t,\\z=3\end{cases}\) 都垂直，求 \(l\) 的参数方程。
+\end{tcolorbox}
+\begin{solution}
+$l_1$ 的法向量叉积给出方向 $d_1=(1,-5,-2)$，而 $l_2$ 的方向为 $d_2=(1,-4,0)$。
+$d_1\times d_2=(-8,-2,1)$，故按空间直线的方向垂直关系，
+\[
+\boxed{(x,y,z)=(1,-2,0)+s(-8,-2,1)}.
+\]
+若还要求 $l$ 分别与两线相交，题设无解。任意公共点候选须先在 $l$ 上：
+对 $l_1$，由 $2x+z=1$ 得 $s=1/15$，但代入 $x-y+3z$ 得 $14/5\ne5$；
+对 $l_2$，由 $z=3$ 得 $s=3$，由横坐标解出 $t=-21$，其纵坐标 $85$ 与 $l$ 上的 $-8$ 不同。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(7)}{144}
+直线 \(\begin{cases}x+2y-z=2,\\2x-y+z=3\end{cases}\) 在平面 \(x+y+z=0\) 上的正交投影为直线 \(L\)。求点 \((1,2,1)\) 到 \(L\) 的距离。
+\end{tcolorbox}
+\begin{solution}
+原直线可取 \(Q=(8/5,1/5,0)\)、方向 \(\mathbf d=(-1,3,5)\)。设投影平面的法向量为 \(\mathbf n=(1,1,1)\)，向量的正交投影为 \(\Pi(v)=v-(v\cdot\mathbf n)\mathbf n/3\)。故投影直线经过 \(Q_0=\Pi(Q)=(1,-2/5,-3/5)\)，方向可取 \(\mathbf d_0=(-5,1,4)\)。对 \(P=(1,2,1)\)，有 \(P-Q_0=(0,12/5,8/5)\)，叉积 \((P-Q_0)\times\mathbf d_0=(8,-8,12)\)。因此 \(d(P,L)=\sqrt{8^2+(-8)^2+12^2}/\sqrt{25+1+16}=\boxed{4\sqrt{17/42}}\)。
+可用两个正交分量独立检验：$P$ 到平面的距离平方为 $16/3$；$P$ 的投影点到 $L$ 的距离平方为 $8/7$。后一项由 $\mathbf n\times\mathbf d_0=(3,-9,6)$ 的点法式计算。两者之和为 $136/21$，与前面叉积计算的平方相同。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(8)}{144}
+空间曲线 \(\begin{cases}z=\sqrt{x^2+y^2},\\z^2=2x\end{cases}\) 在 \(xOy\) 平面上的投影曲线是什么？
+\end{tcolorbox}
+\begin{solution}
+消去 \(z\) 得 \(x^2+y^2=2x\)，即 \(\boxed{(x-1)^2+y^2=1}\)。反过来圆上任意 \((x,y)\) 均可取 \(z=\sqrt{x^2+y^2}\ge0\)，且自动满足 \(z^2=2x\)，故投影为整个圆周，不需要删去任何弧段。
+\end{solution}
+
+\problem{高数·提高篇·第十章·填空(9)}{144}
+设 \(z=f(x,y)\) 在 \((0,1)\) 邻域内可微，且 \(f(x,y+1)=1+2x+3y+o(\rho)\)，其中 \(\rho=\sqrt{x^2+y^2}\)。求曲面 \(\Sigma:z=f(x,y)\) 在 \((0,1)\) 处的切平面方程。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x,v=y+1\)，题设即 \(f(u,v)=1+2u+3(v-1)+o(\sqrt{u^2+(v-1)^2})\)。可微定义给出 \(f(0,1)=1\)、\(f_x(0,1)=2\)、\(f_y(0,1)=3\)。切平面为 \(z-1=2x+3(y-1)\)，即 \(\boxed{z=2x+3y-2}\)。
+\end{solution}
+
+\problem{高数·提高篇·第十章·选择(1)}{144}
+平面 \(\pi\) 与平行平面 \(\pi_1:x-2y+z-2=0\)、\(\pi_2:x-2y+z-6=0\) 的距离之比为 \(1:3\)。求 \(\pi\) 的方程。（A）\(x-2y+z=0\)；（B）\(x-2y+z-3=0\)；（C）\(x-2y+z=0\) 或 \(x-2y+z-3=0\)；（D）\(x-2y+z-4=0\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(\pi:x-2y+z-c=0\)，则 \(\operatorname{dist}(\pi,\pi_1):\operatorname{dist}(\pi,\pi_2)=|c-2|:|c-6|=1:3\)。解 \(3|c-2|=|c-6|\) 得 \(c=0\) 或 \(c=3\)。所以两平面均满足条件，选 \(\boxed{\text{C}}\)。
+由于所求两个距离均为正，$\pi$ 必须与 $\pi_1,\pi_2$ 平行；否则它与这两个平面相交，交距均为零。可直接在 $c<2$、$2\le c\le6$、$c>6$ 上解绝对值方程，前两段各留一个解，末段无解。
+\end{solution}
+
+\problem{高数·提高篇·第十章·选择(2)}{144}
+设 \(L_1:\dfrac{x-3}{-2}=\dfrac{y+4}{-5}=\dfrac z3\)，\(L_2:\begin{cases}x=3t,\\y=-1+3t,\\z=2+7t,\end{cases}\quad L_3:\begin{cases}x+3y-z+1=0,\\2x+y-z=0.\end{cases}\) 判断：（A）\(L_1\parallel L_3\)；（B）\(L_1\parallel L_2\)；（C）\(L_2\perp L_3\)；（D）\(L_1\perp L_2\)。
+\end{tcolorbox}
+\begin{solution}
+方向向量为 $d_1=(-2,-5,3)$、$d_2=(3,3,7)$、
+$d_3=(1,3,-1)\times(2,1,-1)=(-2,-1,-5)$。
+$d_1\cdot d_2=0$，且 $d_2\cdot d_3=-44\ne0$；$d_1$ 与另外两向量均不平行。
+所以按空间直线所成角的通常约定，选 $\boxed{\mathrm D}$。
+若另要求垂直直线相交，$L_1,L_2$ 并无交点：
+联立 $3-2s=3t$、$-4-5s=-1+3t$ 得 $s=-2$、$t=7/3$，
+此时两线的 $z$ 坐标分别为 $-6$ 和 $55/3$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/178-提高篇空间解析几何-填空4至9选择1至2物理144页.tex
+% >>> SOURCE chapters/高等数学/179-提高篇空间解析几何-解答1至7物理144至145页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页144
+\subsection{提高篇第十章：空间解析几何——解答1--7（物理144--145页）}
+
+\problem{高数·提高篇·第十章·解答(1)(1)}{144}
+设椭球面 \(\Sigma:\frac{x^2}{2}+y^2+\frac{z^2}{4}=1\) 及平面 \(\pi:2x+2y+z+5=0\)。求 \(\Sigma\) 上与 \(\pi\) 平行的切平面方程。
+\end{tcolorbox}
+\begin{solution}
+令 \(F(x,y,z)=x^2/2+y^2+z^2/4\)，椭球法向量 \(\nabla F=(x,2y,z/2)\) 必与 \(\mathbf n=(2,2,1)\) 平行。设 \(\nabla F=\lambda\mathbf n\)，则 \((x,y,z)=(2\lambda,\lambda,2\lambda)\)。代回椭球方程得 \(2\lambda^2+\lambda^2+\lambda^2=4\lambda^2=1\)，故 \(\lambda=\pm1/2\)。两切点分别为 \((1,1/2,1)\)、\((-1,-1/2,-1)\)，对应的切平面为 \(\boxed{2x+2y+z=4\quad\text{或}\quad 2x+2y+z=-4}\)。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(1)(2)}{144}
+设椭球面 \(\Sigma:\frac{x^2}{2}+y^2+\frac{z^2}{4}=1\) 及平面 \(\pi:2x+2y+z+5=0\)。求 \(\Sigma\) 与 \(\pi\) 之间的最短和最长距离。
+\end{tcolorbox}
+\begin{solution}
+线性函数 \(h=2x+2y+z\) 在椭球上取值区间为 \([-4,4]\)（可由拉格朗日乘子或柯西不等式得出）。椭球上点到平面 \(\pi\) 的距离为 \(|h+5|/\sqrt{2^2+2^2+1^2}=(h+5)/3\)，因 \(h\ge-4\)，分子始终为正。于是最短距离为 \(\boxed{1/3}\)，最长距离为 \(\boxed{3}\)，分别在支持平面 \(h=-4\) 和 \(h=4\) 的切点取到。
+由 $h=(2\sqrt2,2,2)\cdot(x/\sqrt2,y,z/2)$，第二向量在椭球上模为 $1$，故 $|h|\le4$。柯西等号仅在两个向量平行时取到，对应上一小问的两切点。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(2)(1)}{144}
+设直线 \(L:\frac{x-1}{1}=\frac y1=\frac{z-1}{-1}\)，平面 \(\pi:x-y+2z-1=0\)。求 \(L\) 在 \(\pi\) 上的正交投影直线 \(L_0\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(L\) 的点为 \(P=(1,0,1)\)，方向 \(\mathbf d=(1,1,-1)\)，\(\pi\) 的法向量 \(\mathbf n=(1,-1,2)\)，且 \(\|\mathbf n\|^2=6\)。点 \(P\) 到平面的有向代数值为 \(2\)，所以正交投影 \(P_0=P-\frac{2}{6}\mathbf n=(2/3,1/3,1/3)\)。方向的正交投影 \(\mathbf d_0=\mathbf d-\frac{\mathbf d\cdot\mathbf n}{6}\mathbf n=(4/3,2/3,-1/3)\)。因此 \(\boxed{L_0:\ (x,y,z)=(2/3,1/3,1/3)+t(4,2,-1)}\)，代入 \(\pi\) 恒成立。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(2)(2)}{144}
+设直线 \(L:\frac{x-1}{1}=\frac y1=\frac{z-1}{-1}\)。求 \(L\) 绕 \(y\) 轴旋转一周所得曲面方程。
+\end{tcolorbox}
+\begin{solution}
+参数化 \(L\) 为 \((x,y,z)=(1+t,t,1-t)\)。绕 \(y\) 轴旋转保持 \(y=t\) 和半径平方 \(x^2+z^2\) 不变，故 \(x^2+z^2=(1+t)^2+(1-t)^2=2+2t^2\)。消去 \(t=y\)，得到 \(\boxed{x^2+z^2=2+2y^2}\)。任意 \(y\) 均可由直线原点生成整个对应圆周，故无遗漏分支。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(3)(1)}{144}
+设 \(L_1:\frac{x-1}{-1}=\frac y2=\frac{z+1}{1}\)，\(L_2:\frac{x+2}{0}=\frac{y-1}{1}=\frac{z-2}{-2}\)。证明 \(L_1,L_2\) 为异面直线。
+\end{tcolorbox}
+\begin{solution}
+取 \(P_1=(1,0,-1)\)、\(\mathbf d_1=(-1,2,1)\)，\(P_2=(-2,1,2)\)、\(\mathbf d_2=(0,1,-2)\)。两方向叉积 \(\mathbf d_1\times\mathbf d_2=(-5,-2,-1)\ne0\)。连线向量 \(\overrightarrow{P_1P_2}=(-3,1,3)\) 与叉积的混合积为 \(15-2-3=10\ne0\)。因此两直线不共面，故为 \(\boxed{\text{异面直线}}\)。分母0表示 \(L_2\) 上 \(x\equiv-2\)。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(3)(2)}{144--145}
+设 \(L_1:\frac{x-1}{-1}=\frac y2=\frac{z+1}{1}\)，\(L_2:\frac{x+2}{0}=\frac{y-1}{1}=\frac{z-2}{-2}\)。求平行于 \(L_1,L_2\) 且与两直线等距离的平面。
+\end{tcolorbox}
+\begin{solution}
+平行于两直线的平面法向量可取 \(\mathbf n=\mathbf d_1\times\mathbf d_2=(-5,-2,-1)\)。两直线分别经过 \(P_1=(1,0,-1)\)、\(P_2=(-2,1,2)\)，故 \(\mathbf n\cdot P_1=-4,\ \mathbf n\cdot P_2=6\)。平面 \(\mathbf n\cdot X=c\) 到两直线的距离分别为 \(|c+4|/\|\mathbf n\|\) 和 \(|c-6|/\|\mathbf n\|\)，令二者相等得 \(c=1\)。所以所求唯一中间平面为 \(\boxed{5x+2y+z+1=0}\)（等价于 \(-5x-2y-z=1\)）。
+两给定直线的平面坐标 $\mathbf n\cdot P_1=-4$、$\mathbf n\cdot P_2=6$ 不同，因此等距条件平方后是关于 $c$ 的一次方程，所得中间平面唯一。两条直线到它的距离都是 $5/\sqrt{30}$。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(4)}{145}
+求过直线 \(\begin{cases}3x-2y+2=0,\\x-2y-z+6=0\end{cases}\)，且与点 \((1,2,1)\) 的距离为 \(1\) 的平面方程。
+\end{tcolorbox}
+\begin{solution}
+所有过给定直线的平面可写为 \(3x-2y+2+\lambda(x-2y-z+6)=0\)，还需单独考虑第二个原平面（\(\lambda=\infty\)），其到点的距离为 \( |1-4-1+6|/\sqrt6=2/\sqrt6\ne1\)，故不满足。对有限 \(\lambda\)，法向量为 \((3+\lambda,-2-2\lambda,-\lambda)\)，常数项 \(2+6\lambda\)。点到平面距离为1等价于 \((3+\lambda-2(2+2\lambda)-\lambda+2+6\lambda)^2=(3+\lambda)^2+(-2-2\lambda)^2+\lambda^2\)，化简为 \(-2(\lambda+2)(\lambda+3)=0\)。因此 \(\lambda=-2\) 或 \(-3\)，得 \(\boxed{x+2y+2z-10=0\quad\text{或}\quad4y+3z-16=0}\)。两者代入原直线均成立，且给定点到这两个平面的距离均为1。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(5)(1)}{145}
+设直线 \(L:\frac{x-1}{2}=\frac{y-2}{1}=\frac z1\)，求 \(L\) 绕 \(z\) 轴旋转所得旋转曲面方程。
+\end{tcolorbox}
+\begin{solution}
+取参数 \(t=z\)，则 \(x=1+2t,\ y=2+t\)。固定高度 \(z=t\) 的旋转半径平方为 \((1+2z)^2+(2+z)^2=5z^2+8z+5\)。因此旋转曲面为 \(\boxed{x^2+y^2=5z^2+8z+5}\)。右端 \(5(z+4/5)^2+9/5>0\)，每个高度均有非退化圆截面。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(5)(2)}{145}
+设直线 \(L:\frac{x-1}{2}=\frac{y-2}{1}=\frac z1\)，求其绕 \(z\) 轴所得旋转曲面界于 \(z=0\) 与 \(z=1\) 之间的几何体体积。
+\end{tcolorbox}
+\begin{solution}
+由上一问或直接参数化，旋转曲面在高度 \(z\) 处的圆盘半径平方为 \(R^2(z)=5z^2+8z+5\)。所围几何体体积 \(V=\int_0^1\pi R^2(z)\,dz=\pi[\frac53 z^3+4z^2+5z]_0^1=\boxed{\frac{32\pi}{3}}\)。注意这里求圆盘体积，不能只计算曲面面积。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(6)}{145}
+已知点 \(P(1,0,-1)\)、\(Q(3,1,2)\)，在平面 \(x-2y+z=12\) 上求一点 \(M\)，使 \(|PM|+|MQ|\) 最小。
+\end{tcolorbox}
+\begin{solution}
+两点均位于平面同侧：\(x_P-2y_P+z_P=0<12\)，\(x_Q-2y_Q+z_Q=3<12\)。将 \(P\) 关于平面镜像为 \(P'=P+2(12-0)(1,-2,1)/6=(5,-8,3)\)。对平面上任意 \(M\)，有 \(|PM|=|P'M|\)，故由三角不等式 \(|PM|+|MQ|=|P'M|+|MQ|\ge|P'Q|\)，等号在 \(P',M,Q\) 共线且 \(M\) 在线段 \(P'Q\) 上时成立。令 \(M=P'+t(Q-P')=(5-2t,-8+9t,3-t)\)，代入平面得 \(24-21t=12\)，即 \(t=4/7\in(0,1)\)。所以唯一极小点为 \(\boxed{M=(27/7,-20/7,17/7)}\)。
+相应的最小路程是 $|P'Q|=\sqrt{(-2)^2+9^2+(-1)^2}=\sqrt{86}$。反验 $27/7-2(-20/7)+17/7=12$，所求点确在平面上。
+\end{solution}
+
+\problem{高数·提高篇·第十章·解答(7)}{145}
+设 \(A(-1,0,4)\)，平面 \(\pi:3x-4y+z+10=0\)，直线 \(L:\frac{x+1}{1}=\frac{y-3}{1}=\frac z2\)。求过点 \(A\)、与 \(\pi\) 平行且与 \(L\) 相交的直线方程。
+\end{tcolorbox}
+\begin{solution}
+令交点 \(B\in L\) 为 \(B=(-1+t,3+t,2t)\)，则 \(\overrightarrow{AB}=(t,3+t,2t-4)\)。欲使直线 \(AB\) 与 \(\pi\) 平行，其方向须与法向量 \((3,-4,1)\) 点积为零：\(3t-4(3+t)+(2t-4)=t-16=0\)，故 \(t=16\)。于是 \(\overrightarrow{AB}=(16,19,28)\ne0\)，所求为 \(\boxed{\frac{x+1}{16}=\frac y{19}=\frac{z-4}{28}}\)。此直线与 \(\pi\) 无公共点，因为 \(A\) 代入 \(\pi\) 得 \(11\ne0\)，确为平行而非包含于平面。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/179-提高篇空间解析几何-解答1至7物理144至145页.tex
+% >>> SOURCE chapters/线性代数/180-线性代数-行列式填空选择解答物理146至147页.tex
+% !TeX encoding = UTF-8

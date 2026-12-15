@@ -1,0 +1,703 @@
+% 题目按原书顺序，原题与独立解析相邻。
+
+\section{线性代数·第5章　二次型}
+
+\subsection{选择题}
+
+\problem{选择956}{445}
+设 $A$ 是 $n$ 阶对称矩阵，$B$ 是 $n$ 阶反对称矩阵，则下列矩阵中可用正交变换化为对角形矩阵的是（\quad）。
+\par (A) $ABA$\qquad (B) $BAB$\qquad (C) $(AB)^2$\qquad (D) $AB^2$。
+\end{tcolorbox}
+\begin{solution}
+$B^{\mathrm T}=-B$、$A^{\mathrm T}=A$，
+故 $(BAB)^{\mathrm T}=(-B)A(-B)=BAB$，可正交对角化。
+取 $A=I_2$、$B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$，
+则 $ABA=B$ 不对称。再取 $A=\operatorname{diag}(1,2,3)$、
+$B=\begin{pmatrix}0&1&1\\-1&0&0\\-1&0&0\end{pmatrix}$，
+则 $(AB)^2$ 的 $(2,3)$ 与 $(3,2)$ 元素为 $-2,-3$，
+$AB^2$ 的相应元素也为 $-2,-3$，二者均不对称。
+所以按任意阶实矩阵统一成立的结论，选 \(\boxed{\mathrm B}\)。
+若固定为 \(n=1\)，反对称矩阵只能是零矩阵，四项均满足。
+若固定为 \(n=2\)，设 \(B=\begin{pmatrix}0&t\\-t&0\end{pmatrix}\)，
+则 \(B^2=-t^2I_2\)，所以 \(AB^2\) 对称。
+又 \(\operatorname{tr}(AB)=\operatorname{tr}((AB)^\mathsf T)
+=-\operatorname{tr}(BA)=-\operatorname{tr}(AB)\)，故 \(\operatorname{tr}(AB)=0\)。
+由二阶 Cayley--Hamilton 定理得 \((AB)^2=-\det(AB)I_2\)，所以（C）、（D）也成立。
+\end{solution}
+
+\problem{选择957}{445}
+设二次型 $f=x^{\mathrm T}Ax$ 经非奇异线性变换 $x=Cy$ 化为 $f=y^{\mathrm T}By$，则 $A$ 与 $B$ 必定（\quad）。
+\par (A) 相等\qquad (B) 相似\qquad (C) 合同\qquad (D) 具有相同的特征值。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵按定义取为对称矩阵。代入 $x=Cy$ 后，
+令 \(S=B-C^\mathsf TAC\)。它对称，且 \(y^\mathsf T S y=0\) 对每个 \(y\) 成立。
+取 \(y=e_i\) 得 \(s_{ii}=0\)，再取 \(y=e_i+e_j\) 得 \(2s_{ij}=0\)。
+故 \(B=C^\mathsf TAC\)，由于 \(C\) 可逆，两矩阵合同，选择 \(\boxed{\mathrm C}\)。
+若只把 $A,B$ 当作任意系数矩阵，
+则二次型只确定其对称部分。例如 $A=0$、
+$B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 都给出零二次型，
+但二者的秩不同，不能合同。
+\end{solution}
+
+\problem{选择958}{445}
+二次型
+\[
+f(x_1,x_2,x_3)=2x_1^2+x_2^2-4x_3^2-4x_1x_2-2x_2x_3
+\]
+的标准形为（\quad）。
+\par (A) $2y_1^2-y_2^2-3y_3^2$\qquad (B) $-2y_1^2-y_2^2-3y_3^2$
+\par (C) $-2y_1^2+y_2^2$\qquad (D) $2y_1^2+y_2^2+3y_3^2$。
+\end{tcolorbox}
+\begin{solution}
+配方得
+$f=2(x_1-x_2)^2-(x_2+x_3)^2-3x_3^2$。
+令 \((y_1,y_2,y_3)=(x_1-x_2,x_2+x_3,x_3)\)，
+反解得 \(x_3=y_3,\ x_2=y_2-y_3,\ x_1=y_1+y_2-y_3\)，
+所以变换可逆。
+标准形为 \(2y_1^2-y_2^2-3y_3^2\)，其正、负惯性指数是 \(1,2\)。
+其余选项的惯性指数分别为 \((0,3),(1,1),(3,0)\)，故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{选择959}{446}
+下列矩阵中与 $A=\begin{pmatrix}1&1&0\\1&0&0\\0&0&1\end{pmatrix}$ 合同的矩阵是（\quad）。
+\par (A) $\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}$
+\qquad (B) $\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}$
+\par (C) $\begin{pmatrix}1&0&0\\0&-1&0\\0&0&-1\end{pmatrix}$
+\qquad (D) $\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&-1\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+由 $x_1^2+2x_1x_2+x_3^2=(x_1+x_2)^2+x_3^2-x_2^2$，
+取可逆变换 $y_1=x_1+x_2,y_2=x_3,y_3=x_2$ 即得选项 B。
+其余三个选项的正、负惯性指数均不同于 $(2,1)$。
+\end{solution}
+
+\problem{选择960}{446}
+已知矩阵 $A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&2\end{pmatrix}$，那么与 $A$ 既相似又合同的矩阵是（\quad）。
+\par (A) $\operatorname{diag}(1,2,0)$\qquad (B) $\operatorname{diag}(1,3,0)$
+\par (C) $\operatorname{diag}(2,2,0)$\qquad (D) $\operatorname{diag}(1,1,2)$。
+\end{tcolorbox}
+\begin{solution}
+令
+\[
+q_1=(1,1,0)^{\mathsf T}/\sqrt2,\qquad q_2=(0,0,1)^{\mathsf T},\qquad
+q_3=(1,-1,0)^{\mathsf T}/\sqrt2.
+\]
+三列两两正交且单位化，并且 \(Aq_1=2q_1\)、\(Aq_2=2q_2\)、\(Aq_3=0\)。
+因此令 \(Q=(q_1,q_2,q_3)\)，有 \(Q^{-1}AQ=Q^{\mathsf T}AQ=\operatorname{diag}(2,2,0)\)。
+其余选项均不具备 \(A\) 的特征值及重数，故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择961}{446}
+二次型
+\[
+f(x_1,x_2,x_3)=(x_1+ax_2-2x_3)^2+(2x_2+3x_3)^2+(x_1+3x_2+ax_3)^2
+\]
+正定的充要条件是（\quad）。
+\par (A) 任意 $a$\qquad (B) $a\ne1$\qquad (C) $a\ne-1$\qquad (D) $a>1$。
+\end{tcolorbox}
+\begin{solution}
+令
+$M=\begin{pmatrix}1&a&-2\\0&2&3\\1&3&a\end{pmatrix}$，则 $f(x)=\|Mx\|^2$。
+正定等价于 $Mx=0$ 只有零解。
+第三行减第一行后得到
+$\det M=2(a+2)-3(3-a)=5(a-1)$，故充要条件为 $a\ne1$。
+当 \(a=1\) 时，取 \(x=(7,-3,2)^{\mathsf T}\) 即得 \(Mx=0\)，
+明确给出正定性失效的非零向量，所以选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择962}{447}
+二次型 $x^{\mathrm T}Ax$，$A^{\mathrm T}=A$，正定的充要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 存在可逆阵 $P$，使得 $P^{-1}AP=E$；
+\item 存在 $n$ 阶矩阵 $D$，使得 $A=D^{\mathrm T}D$；
+\item 存在正交阵 $Q$，使得 $Q^{-1}AQ=Q^{\mathrm T}AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_i>0$（$i=1,2,\ldots,n$）；
+\item 对任何 $x=(x_1,\ldots,x_n)^{\mathrm T}$，其中 $x_i\ne0$（$i=1,2,\ldots,n$），使得 $x^{\mathrm T}Ax>0$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由正交对角化，实对称矩阵 \(A\) 可写成
+\(Q^\mathsf TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。
+令 \(x=Qy\)，则 \(x^\mathsf TAx=\sum_i\lambda_i y_i^2\)，
+而 \(x\ne0\) 当且仅当 \(y\ne0\)。
+若全体 \(\lambda_i>0\)，每个非零 \(y\) 都给出正值；
+若某个 \(\lambda_i\le0\)，取 \(y=e_i\) 得非正值。
+因此选 \(\boxed{\mathrm C}\)。
+(A)要求 $A=I_n$，而 $2I_n$ 也正定。
+(B)允许 $D=0$；若补上 $D$ 可逆，则由 $\|Dx\|^2$ 可知该条件充分，
+反过来可用正特征值的平方根构造这样的 $D$。
+(D)遗漏了含零坐标的非零向量：对 $n\ge2$，
+$A=\operatorname{diag}(1,\ldots,1,0)$ 满足(D)，却在 $x=e_n$ 处取零。
+在 $n=1$ 的特例，(D)恰好也等价于正定；对任意阶数统一成立的选项是 C。
+\end{solution}
+
+\problem{选择963}{447}
+设 $A$ 为三阶实对称矩阵，二次型 $f=x^{\mathrm T}Ax$ 的规范形为 $y_1^2-y_2^2+y_3^2$。判断下列六个结论中正确的个数：
+\[
+\begin{gathered}
+\text{① }A\text{ 的特征值必为 }1,-1,1;\qquad
+\text{② }r(A)=2;\qquad
+\text{③ }|A|<0;\\
+\text{④ }A\sim\operatorname{diag}(1,-1,1);\qquad
+\text{⑤ }A\text{ 合同于 }\operatorname{diag}(1,1,-1);\\
+\text{⑥ }A\text{ 合同于 }\operatorname{diag}(-1,2,3).
+\end{gathered}
+\]
+上述结论中正确的个数为（\quad）。
+\par (A) 1个\qquad (B) 2个\qquad (C) 3个\qquad (D) 4个。
+\end{tcolorbox}
+\begin{solution}
+由惯性指数 $(2,1)$ 可知
+矩阵满秩且恰有一个负特征值，因此③成立、②错误。
+⑤和⑥的对角阵均具有惯性指数 $(2,1)$，故合同。
+以 $A=\operatorname{diag}(-1,2,3)$ 为例，惯性指数符合题设，
+但特征值不同于 $1,-1,1$，故①与④均不能推出。
+正确结论共有三个。
+因此应选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择964}{447}
+设 $A$ 为三阶实对称矩阵，将其第一行和第二行互换，再将第一列和第二列互换得到矩阵 $B$，则 $A$ 和 $B$（\quad）。
+\par (A) 等价但不相似\qquad (B) 相似但不合同
+\par (C) 等价、相似而且合同\qquad (D) 合同但不相似。
+\end{tcolorbox}
+\begin{solution}
+令 \(P\) 为交换前两行的置换阵。交换行再交换列后得 \(B=PAP\)。
+因 \(P^{-1}=P^{\mathsf T}=P\)，所以 \(B=P^{-1}AP=P^{\mathsf T}AP\)，
+同时成立相似与合同。又左右乘可逆矩阵保持等价，故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择965}{447}
+设 $A$ 与 $B$ 均为 $n$ 阶对称矩阵，则下列说法正确的是（\quad）。
+\par (A) $A$ 与 $B$ 等价则 $A$ 与 $B$ 相似
+\par (B) $A$ 与 $B$ 相似则 $A$ 与 $B$ 合同
+\par (C) $A$ 与 $B$ 合同则 $A$ 与 $B$ 相似
+\par (D) $A$ 与 $B$ 等价则 $A$ 与 $B$ 合同。
+\end{tcolorbox}
+\begin{solution}
+实对称阵相似意味着特征值相同，故正、负、零惯性指数相同，
+由实二次型惯性定理知合同，选 B。
+$I_n$ 与 $2I_n$ 等价且合同，但特征值不同，排除(A)、(C)。
+$I_n$ 与 $-I_n$ 等价，但正惯性指数不同，排除(D)。
+\end{solution}
+
+\problem{选择966}{448}
+下列矩阵中为正定矩阵的是（\quad）。
+\par (A) $\begin{pmatrix}1&2&-3\\2&7&5\\-3&5&0\end{pmatrix}$
+\qquad (B) $\begin{pmatrix}1&-2&-3\\2&7&5\\-3&-5&3\end{pmatrix}$
+\par (C) $\begin{pmatrix}5&2&0\\2&6&-3\\0&-3&-1\end{pmatrix}$
+\qquad (D) $\begin{pmatrix}5&-2&0\\-2&6&-2\\0&-2&4\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+D 为实对称阵，其顺序主子式依次为
+\[
+5,\qquad 5\cdot6-(-2)^2=26,\qquad
+5(6\cdot4-(-2)^2)-(-2)^2\cdot4=84,
+\]
+由 Sylvester 判据可知 D 正定。
+A 与 C 在 $e_3$ 方向的二次型值分别为 $0$ 和 $-1$，故都不正定。
+B 也可直接排除：取 $x=(3,0,1)^{\mathrm T}$，得 $x^{\mathrm T}Bx=-6$。
+按实对称矩阵的判定，只有 D 的顺序主子式全为正，故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\subsection{填空题}
+
+\problem{填空967}{448}
+二次型 $f(x_1,x_2,x_3)=(a_1x_1+a_2x_2+a_3x_3)^2$ 的矩阵是 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+令 $a=(a_1,a_2,a_3)^{\mathrm T}$，
+二次型矩阵为
+\[
+\boxed{aa^{\mathrm T}=
+\begin{pmatrix}
+a_1^2&a_1a_2&a_1a_3\\
+a_2a_1&a_2^2&a_2a_3\\
+a_3a_1&a_3a_2&a_3^2
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{填空968}{448}
+已知二次型
+\[
+f(x_1,x_2,x_3)=5x_1^2+5x_2^2+cx_3^2-2x_1x_2+6x_1x_3-6x_2x_3
+\]
+的秩为2，则常数 $c=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为
+$A=\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{pmatrix}$。
+其左上二阶子式为 $24$，所以 $r(A)\ge2$。
+按第一行展开得 $\det A=24(c-3)$，
+因此 $r(A)=2$ 当且仅当 $\boxed{c=3}$。
+\end{solution}
+
+\problem{填空969}{448}
+若二次型 $x^2+4y^2+2z^2+2txy+2zx$ 的规范形为 $y_1^2+y_2^2+y_3^2$，则 $t$ 的取值范围是 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+规范形为三个平方和等价于二次型正定。
+用配方法可将原式写成
+\[
+(x+ty+z)^2+(z-ty)^2+(4-2t^2)y^2.
+\]
+变量 \((x+ty+z,z-ty,y)\) 是原变量的可逆线性变换：
+给定其三个分量，可先求 \(y\)，再求 \(z\)，最后求 \(x\)。
+所以正定当且仅当 \(4-2t^2>0\)，即
+\(\boxed{-\sqrt2<t<\sqrt2}\)。
+当 \(t=\pm\sqrt2\) 时，在 \((x,y,z)=(-2t,1,t)\) 处三项均为零，
+故端点不满足。
+\end{solution}
+
+\problem{填空970}{449}
+设
+\[
+A=\begin{pmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\end{pmatrix},
+\]
+$a,b,c,d$ 为互异实数，$x$ 为四维列向量，则二次型 $f(x)=x^{\mathrm T}(A^{\mathrm T}A)x$ 的秩为 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的前三列构成的 Vandermonde 行列式为
+$(b-a)(c-a)(c-b)\ne0$，所以 $r(A)=3$。
+又 $x^{\mathrm T}A^{\mathrm T}Ax=\|Ax\|^2$，
+故 $\ker(A^{\mathrm T}A)=\ker A$，所求的秩为 $\boxed{3}$。
+\end{solution}
+
+\problem{填空971}{449}
+设二次型 $f(x_1,x_2,x_3,x_4)=x^{\mathrm T}Ax$，$A^{\mathrm T}=A$ 的正惯性指数为 $p=1$，又矩阵 $A$ 满足 $A^2-2A=3E$，则二次型的规范形为 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+若 \(Av=\lambda v\) 且 \(v\ne0\)，则 \(\lambda^2-2\lambda-3=0\)，
+即 \(\lambda\) 只能取 \(3,-1\)。实对称矩阵 \(A\) 可正交对角化，
+正惯性指数 \(1\) 表明 \(3\) 恰出现一次，\(-1\) 出现三次。
+对角化后将系数为 \(3\) 的变量乘以 \(\sqrt3\) 作为新变量，
+便得到规范形
+\[
+\boxed{y_1^2-y_2^2-y_3^2-y_4^2}.
+\]
+\end{solution}
+
+\problem{填空972}{449}
+若实对称矩阵 $A$ 与
+\[
+B=\begin{pmatrix}1&0&0\\0&0&2\\0&2&0\end{pmatrix}
+\]
+合同，则二次型 $x^{\mathrm T}Ax$ 的规范形为 $\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+矩阵 \(B\) 的右下二阶块 \(\begin{pmatrix}0&2\\2&0\end{pmatrix}\)
+在 \((1,1)^\mathsf T\) 和 \((1,-1)^\mathsf T\) 方向上的特征值
+分别为 \(2,-2\)，另一个特征值为 \(1\)。
+因此 \(B\) 的正、负惯性指数为 \(2,1\)；
+由 \(A,B\) 合同，\(A\) 也具有这两个惯性指数。
+所求规范形为
+$\boxed{y_1^2+y_2^2-y_3^2}$。
+\end{solution}
+
+\subsection{解答题}
+
+\problem{解答973}{449}
+二次型 $f(x_1,x_2,x_3)=2x_1^2+3x_2^2+3x_3^2+2ax_1x_2$，已知 $\lambda_1=1$ 是二次型矩阵 $A$ 的一个特征值，试确定参数 $a$。
+\end{tcolorbox}
+\begin{solution}
+二次型对应的实对称矩阵为
+\[
+A=\begin{pmatrix}2&a&0\\a&3&0\\0&0&3\end{pmatrix}.
+\]
+已知 $1$ 是特征值，于是
+$\det(A-E)=2(2-a^2)=0$，故 $\boxed{a=\pm\sqrt2}$。
+\end{solution}
+
+\problem{解答974}{450}
+二次型
+\[
+f=x_1^2+x_2^2+x_3^2+2\alpha x_1x_2+2\beta x_2x_3+2x_1x_3
+\]
+经正交变换 $x=Py$ 化成 $f=y_2^2+2y_3^2$，其中 $x=(x_1,x_2,x_3)^{\mathrm T}$、$y=(y_1,y_2,y_3)^{\mathrm T}$ 是三维列向量，$P$ 是三阶正交阵，试求常数 $\alpha,\beta$。
+\end{tcolorbox}
+\begin{solution}
+令 $A=\begin{pmatrix}1&\alpha&1\\\alpha&1&\beta\\1&\beta&1\end{pmatrix}$。
+因正交合同于 $\operatorname{diag}(0,1,2)$，特征值为 $0,1,2$，
+所以 $\operatorname{tr}(A^2)=0^2+1^2+2^2=5$。
+直接计算得 $\operatorname{tr}(A^2)=5+2(\alpha^2+\beta^2)$，
+故 \(\boxed{\alpha=\beta=0}\)。
+反向验证：当 \(\alpha=\beta=0\) 时，
+\(f=(x_1+x_3)^2+x_2^2\)。
+令 \(P\) 的列依次为 \((1,0,-1)^\mathsf T/\sqrt2,\ e_2,\ (1,0,1)^\mathsf T/\sqrt2\)，
+则 \(P^\mathsf TP=I_3\)，代入 \(x=Py\) 恰得 \(f=y_2^2+2y_3^2\)。
+\end{solution}
+
+\problem{解答975}{450}
+设有 $n$ 元实二次型
+\[
+f(x_1,\ldots,x_n)=(x_1+a_1x_2)^2+(x_2+a_2x_3)^2+\cdots
+ +(x_{n-1}+a_{n-1}x_n)^2+(x_n+a_nx_1)^2,
+\]
+其中 $a_i$（$i=1,2,\ldots,n$）为实数。试问当 $a_1,a_2,\ldots,a_n$ 满足何种条件时，二次型 $f(x_1,\ldots,x_n)$ 为正定二次型。
+\end{tcolorbox}
+\begin{solution}
+二次型为 $n$ 个线性表达式平方和，故 $f(x)\ge0$。
+正定等价于各平方同时为零时仅有零解，即
+\[
+\begin{cases}
+x_1+a_1x_2=0,\\
+x_2+a_2x_3=0,\\
+\quad\vdots\\
+x_n+a_nx_1=0
+\end{cases}
+\]
+仅有零解。对 \(n\ge2\)，将未知量依次从最后一个方程向前回代，
+得到 \(x_1=(-1)^n(a_1\cdots a_n)x_1\)。
+若系数 \(1-(-1)^n\prod_i a_i\) 非零，则 \(x_1=0\)，
+向前回代得其余变量也均为零。
+若该系数为零，取 \(x_1=1\)，再从最后一个方程逐个定义其余变量；
+最后剩下的第一式恰由 \(1-(-1)^n\prod_i a_i=0\) 保证，故有非零解。
+若 $n=1$，原式为 $(1+a_1)^2 x_1^2$，下列条件也成立。
+因此
+\[
+\boxed{1+(-1)^{n+1}\prod_{i=1}^{n}a_i\ne0}.
+\]
+\end{solution}
+
+\problem{解答976（I）}{451}
+已知二次型
+\[
+f(x_1,x_2,x_3)=(x_1,x_2,x_3)
+\begin{pmatrix}1-a&2a&-1\\2&1-a&1\\1&-1&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+\]
+的秩为2。求常数 $a$ 的值。
+\end{tcolorbox}
+\begin{solution}
+把题给矩阵 \(M\) 写作 \((M+M^\mathsf T)/2+(M-M^\mathsf T)/2\)。
+后项反对称，因此 \(x^\mathsf T(M-M^\mathsf T)x=0\)
+（对这个标量取转置等于它的相反数）。
+故二次型的对称矩阵为
+\[
+A=\begin{pmatrix}1-a&a+1&0\\a+1&1-a&0\\0&0&2\end{pmatrix},
+\]
+左上二阶块沿 \((1,1)^\mathsf T,(1,-1)^\mathsf T\)
+的特征值分别为 \(2,-2a\)，第三个特征值为 \(2\)。
+三个特征方向组成一组基，所以秩恰为 \(2\) 当且仅当 \(\boxed{a=0}\)。
+\end{solution}
+
+\problem{解答976（II）}{451}
+已知二次型
+\[
+f(x_1,x_2,x_3)=(x_1,x_2,x_3)
+\begin{pmatrix}1-a&2a&-1\\2&1-a&1\\1&-1&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+\]
+的秩为2。求一个正交变换 $x=Qy$，化二次型为标准形。
+\end{tcolorbox}
+\begin{solution}
+此时取单位正交特征向量
+\[
+p_1=\frac1{\sqrt2}(1,1,0)^{\mathrm T},\quad
+p_2=(0,0,1)^{\mathrm T},\quad
+p_3=\frac1{\sqrt2}(-1,1,0)^{\mathrm T}.
+\]
+令 $Q=(p_1,p_2,p_3)$，
+则 $Q^{\mathrm T}AQ=\operatorname{diag}(2,2,0)$，
+经 $x=Qy$ 得 $\boxed{f=2y_1^2+2y_2^2}$。
+\end{solution}
+
+\problem{解答976（III）}{451}
+已知二次型
+\[
+f(x_1,x_2,x_3)=(x_1,x_2,x_3)
+\begin{pmatrix}1-a&2a&-1\\2&1-a&1\\1&-1&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+\]
+的秩为2。求方程 $f(x_1,x_2,x_3)=0$ 的解。
+\end{tcolorbox}
+\begin{solution}
+$f=0$ 等价于 $y_1=y_2=0$，$y_3$ 任意。
+故 $\boxed{x=t(-1,1,0)^{\mathrm T},\ t\in\mathbb R}$。
+\end{solution}
+
+\problem{解答977}{451}
+已知 $A$ 是 $m\times n$ 矩阵，$m<n$。证明 $AA^{\mathrm T}$ 正定的充要条件是 $r(A)=m$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $x\in\mathbb R^m$，
+\[
+x^{\mathrm T}AA^{\mathrm T}x=\|A^{\mathrm T}x\|^2.
+\]
+它对每个非零 $x$ 严格大于零，当且仅当
+$\ker A^{\mathrm T}=\{0\}$，等价于 $\operatorname{rank}(A)=m$。
+充要性得证。
+\end{solution}
+
+\problem{解答978}{452}
+设 $A,B$ 分别为 $m,n$ 阶正定矩阵，试判定分块矩阵
+\[
+C=\begin{pmatrix}A&O\\O&B\end{pmatrix}
+\]
+是否为正定矩阵？
+\end{tcolorbox}
+\begin{solution}
+对 $z=(x^{\mathrm T},y^{\mathrm T})^{\mathrm T}\ne0$，
+有 $z^{\mathrm T}Cz=x^{\mathrm T}Ax+y^{\mathrm T}By$。
+由于 $A,B$ 均正定，两项非负，且至少一项严格大于零，
+故 $\boxed{C\text{ 正定}}$。
+同时 \(C=C^{\mathsf T}\)，满足实正定矩阵所需的对称性。
+\end{solution}
+
+\problem{解答979}{452}
+证明：对称矩阵 $A$ 为正定的充要条件是存在可逆矩阵 $U$，使得 $A=U^{\mathrm T}U$。
+\end{tcolorbox}
+\begin{solution}
+若 $A$ 正定，则可正交对角化为
+$A=Q\operatorname{diag}(\lambda_i)Q^{\mathrm T}$，$\lambda_i>0$。
+取可逆阵 $U=\operatorname{diag}(\sqrt{\lambda_i})Q^{\mathrm T}$，
+则 $A=U^{\mathrm T}U$。
+反之，若 $A=U^{\mathrm T}U$ 且 $U$ 可逆，
+则 $x^{\mathrm T}Ax=\|Ux\|^2>0$（$x\ne0$），所以 $A$ 正定。
+\end{solution}
+
+\problem{解答980}{453}
+设 $A,B$ 都是 $n$ 阶正定矩阵，证明：$AB$ 的特征值全大于零。
+\end{tcolorbox}
+\begin{solution}
+$A$ 正定，存在可逆正定平方根 $A^{1/2}$。
+\[
+A^{-1/2}(AB)A^{1/2}=A^{1/2}BA^{1/2},
+\]
+右端为实对称阵，且对任意 $v\ne0$，
+令 $w=A^{1/2}v\ne0$，有 $v^{\mathrm T}A^{1/2}BA^{1/2}v=w^{\mathrm T}Bw>0$。
+所以右端正定，其特征值均为正；
+相似的 $AB$ 亦然。
+\end{solution}
+
+\problem{解答981}{453}
+设 $A$ 既是正交矩阵，又是正定矩阵，证明 $A$ 必为单位矩阵。
+\end{tcolorbox}
+\begin{solution}
+按正定矩阵的定义，\(A\) 是实对称矩阵。
+因此 \(A^\mathsf TA=I\) 可写成 \(A^2=I\)，即 \((A-I)(A+I)=0\)。
+对任何非零实向量 \(x\)，有
+\(x^\mathsf T(A+I)x=x^\mathsf TAx+\|x\|^2>0\)，
+故 \(A+I\) 正定，从而可逆。
+在乘积等式右侧乘以 \((A+I)^{-1}\)，得到 \(\boxed{A=I}\)。
+\end{solution}
+
+\problem{解答982}{453}
+设 $A$ 是正定阵，证明存在正定阵 $B$，使得 $A=B^2$。
+\end{tcolorbox}
+\begin{solution}
+若 $A=Q\operatorname{diag}(\lambda_i)Q^{\mathrm T}$，$\lambda_i>0$，
+取 \(B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^\mathsf T\)。
+它实对称，且对任意 \(x\ne0\)，令 \(y=Q^\mathsf Tx\ne0\)，
+有 \(x^\mathsf TBx=\sum_i\sqrt{\lambda_i}y_i^2>0\)，故 \(B\) 正定。
+由 \(Q^\mathsf TQ=I\)，直接相乘得
+\(\boxed{B^2=Q\operatorname{diag}(\lambda_i)Q^\mathsf T=A}\)。
+\end{solution}
+
+\problem{解答983}{453}
+设实对称矩阵 $A$ 满足 $A^2-3A+2E=O$，证明：$A$ 为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+$A$ 实对称，故可正交对角化。
+其任一特征值 $\lambda$ 满足
+$\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2)=0$，
+所以 $\lambda\in\{1,2\}$ 均为正数，$A$ 正定。
+\end{solution}
+
+\problem{解答984}{453}
+已知 $A$、$A-E$ 均为正定矩阵，证明：$E-A^{-1}$ 仍为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+因 $A-E$ 正定，故 $A$ 的所有特征值 $\lambda_i>1$。
+$A^{-1}$ 特征值为 $1/\lambda_i\in(0,1)$，
+因此 $E-A^{-1}$ 全部特征值 $1-1/\lambda_i>0$，
+故该矩阵正定。
+也可写成 \(E-A^{-1}=A^{-1/2}(A-E)A^{-1/2}\)，
+由可逆合同保持正定性直接得到结论。
+\end{solution}
+
+\problem{解答985}{454}
+$n$ 元二次型 $f(x)=x^{\mathrm T}Ax$，$A^{\mathrm T}=A$，当 $\|x\|=1$ 时，证明：$f(x)$ 的最大（小）值为矩阵 $A$ 的最大（小）特征值。
+\end{tcolorbox}
+\begin{solution}
+用正交矩阵对角化 $A$，设其特征值
+$\lambda_1\le\cdots\le\lambda_n$，
+则在约束 $\|x\|=1$ 下，令 $y=Q^{\mathrm T}x$，
+\[
+f(x)=\sum_{i=1}^{n}\lambda_i y_i^2,\qquad
+\sum_{i=1}^{n}y_i^2=1.
+\]
+因此 $\lambda_1\le f(x)\le\lambda_n$；
+等号分别在 $x$ 为最小、最大特征值的单位特征向量时成立。
+例如对左侧不等式，
+$f(x)-\lambda_1=\sum_i(\lambda_i-\lambda_1)y_i^2$，
+它等于零恰当 $y_i=0$ 对所有 $\lambda_i>\lambda_1$ 成立。
+同理，\(\lambda_n-f(x)=\sum_i(\lambda_n-\lambda_i)y_i^2\)，
+它等于零恰当 \(y_i=0\) 对所有 \(\lambda_i<\lambda_n\) 成立。
+所以全部取等向量分别是相应特征子空间中的单位向量，包含重根情形。
+\end{solution}
+
+\subsection{判断题}
+
+\problem{判断986}{454}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $A$ 的三个特征值为 $1,2,3$。（\quad）
+\end{tcolorbox}
+\begin{solution}
+例如取
+\(f=(x_1+x_2)^2+2(x_2+x_3)^2+3x_3^2\)。
+配方变量 \(y_1=x_1+x_2,\ y_2=x_2+x_3,\ y_3=x_3\) 由可逆三角变换得到，
+给出题设标准形。原坐标中平方项 \(x_1^2,x_2^2,x_3^2\) 的系数
+分别为 \(1,3,5\)，故 \(\operatorname{tr}A=9\)。
+而特征值 \(1,2,3\) 之和为 \(6\)，与迹不符，判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断987}{454}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $A$ 一定可逆。（\quad）
+\end{tcolorbox}
+\begin{solution}
+存在可逆阵 $C$ 使 $C^{\mathrm T}AC=\operatorname{diag}(1,2,3)$，
+因此 $\det A=6/(\det C)^2\ne0$。
+所以 \(A\) 可逆，判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断988}{454}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $A$ 一定可以表示为一些初等矩阵的乘积。（\quad）
+\end{tcolorbox}
+\begin{solution}
+存在可逆矩阵 \(C\) 使 \(C^{\mathsf T}AC=\operatorname{diag}(1,2,3)\)，
+故 \(A\) 可逆。对 \(A\) 做初等行变换可化到 \(I_3\)，
+即 \(E_k\cdots E_1A=I_3\)。
+每个 \(E_i^{-1}\) 仍是初等矩阵，由此得 \(A=E_1^{-1}\cdots E_k^{-1}\)，
+判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断989}{454}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $A$ 的秩 $r(A)=3$。（\quad）
+\end{tcolorbox}
+\begin{solution}
+存在可逆矩阵 \(C\) 使 \(C^{\mathsf T}AC=\operatorname{diag}(1,2,3)\)。
+左右乘可逆矩阵不改变秩，故 \(r(A)=3\)，判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断990}{455}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $A$ 的行向量组一定线性相关。（\quad）
+\end{tcolorbox}
+\begin{solution}
+配方所得对角阵满秩，且配方对应的可逆合同变换保持秩，故 \(r(A)=3\)。
+三行向量组成秩为3的向量组，线性无关，判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断991}{455}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则 $Ax=0$ 有非零解。（\quad）
+\end{tcolorbox}
+\begin{solution}
+配方将 \(A\) 合同变换为满秩的 \(\operatorname{diag}(1,2,3)\)，故 \(A\) 可逆。
+将 \(Ax=0\) 左乘 \(A^{-1}\) 得唯一解 \(x=0\)，判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断992}{455}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则对任意三维列向量 $b$，$Ax=b$ 一定有唯一解。（\quad）
+\end{tcolorbox}
+\begin{solution}
+配方后对角阵的三个对角元非零，由合同保持秩得 \(A\) 可逆。
+任给三维列向量 \(b\)，\(Ax=b\) 的解唯一且为 \(A^{-1}b\)，判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断993}{455}
+设三元二次型 $f(x)=x^{\mathrm T}Ax$（$A^{\mathrm T}=A$）经配方法化为标准形 $y_1^2+2y_2^2+3y_3^2$，则一定存在正交阵 $Q$，使
+\[
+Q^{\mathrm T}AQ=\Lambda=\begin{pmatrix}3&0&0\\0&2&0\\0&0&1\end{pmatrix}.
+\]
+（\quad）
+\end{tcolorbox}
+\begin{solution}
+取 \(f=(x_1+x_2)^2+2(x_2+x_3)^2+3x_3^2\)，
+它经 \(y_1=x_1+x_2,\ y_2=x_2+x_3,\ y_3=x_3\) 得到题设标准形，
+但其对称矩阵的迹为 \(1+3+5=9\)。
+正交合同 \(Q^\mathsf TAQ=Q^{-1}AQ\) 同时是相似变换，保持矩阵的迹。
+题给目标矩阵的迹为 \(6\)，因此上述二次型不存在所求 \(Q\)。
+故判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断994}{455}
+设 $A$ 为 $3\times2$ 的矩阵，二次型 $f(x)=x^{\mathrm T}(A^{\mathrm T}A)x$ 经配方法化为标准形 $y_1^2+2y_2^2$，则 $A$ 的行向量组一定线性相关。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\(A\) 有三个行向量，每个属于二维空间 \(\mathbb R^2\)。
+向量组中三向量多于空间维数，必线性相关，判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断995}{455}
+三元二次型
+\[
+f(x)=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2
+\]
+一定正定。（\quad）
+\end{tcolorbox}
+\begin{solution}
+每项都是平方，故 \(f(x)\ge0\)，且 \(f(x)=0\) 等价于
+\(x_1=x_2=x_3\)。特别地，\(x=(1,1,1)^\mathsf T\ne0\) 给出 \(f(x)=0\)，
+所以它是半正定二次型，题中“正定”的判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断996}{456}
+$A$ 为 $n$ 阶正定矩阵，则 $A$ 一定相似于对角阵。（\quad）
+\end{tcolorbox}
+\begin{solution}
+按本章定义，正定矩阵是对应正定二次型的实对称矩阵，
+故可正交对角化，判断为真。若去掉对称性，只要求
+$x^{\mathrm T}Ax>0$（$x\ne0$），则结论不成立。例如
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 有
+$x^{\mathrm T}Ax=x_1^2+x_1x_2+x_2^2>0$（$x\ne0$），
+但特征值 $1$ 的特征空间仅一维，因而不可对角化。
+\end{solution}
+
+\problem{判断997}{456}
+$A,B$ 均为 $n$ 阶对称矩阵，$A,B$ 相似则 $A,B$ 一定合同。（\quad）
+\end{tcolorbox}
+\begin{solution}
+实对称阵相似则特征值相同，故惯性指数相同而合同。
+判断为 \(\boxed{\text{对}}\)。
+\end{solution}
+
+\problem{判断998}{456}
+$A,B$ 均为 $n$ 阶对称矩阵，$A,B$ 合同则 $A,B$ 一定相似。（\quad）
+\end{tcolorbox}
+\begin{solution}
+$I_n$ 与 $2I_n$ 由可逆变换 $C=\sqrt2 I_n$ 合同，
+但二者的特征值不同，故不相似。
+因此判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断999}{456}
+矩阵
+\[
+A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},
+\qquad B=\begin{pmatrix}3&0&0\\0&0&0\\0&0&0\end{pmatrix}
+\]
+合同但不相似。（\quad）
+\end{tcolorbox}
+\begin{solution}
+取正交矩阵 $Q$ 的列向量依次为
+$(1,1,1)^{\mathrm T}/\sqrt3$、$(1,-1,0)^{\mathrm T}/\sqrt2$、
+$(1,1,-2)^{\mathrm T}/\sqrt6$。
+第一列对应特征值3，后两列分量和为0，对应特征值0。
+于是 $Q^{\mathrm T}AQ=B$，同时给出合同和相似。
+故判断为 \(\boxed{\text{错}}\)。
+\end{solution}
+
+\problem{判断1000}{456}
+矩阵
+\[
+A=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix},
+\qquad B=\begin{pmatrix}3&0&0\\0&2&0\\0&0&1\end{pmatrix}
+\]
+等价、合同且相似。（\quad）
+\end{tcolorbox}
+\begin{solution}
+令 \(P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\)。
+它既正交又可逆，并且 \(P^{\mathsf T}AP=B\)。
+这同一等式给出合同，也因 \(P^{-1}=P^{\mathsf T}\) 给出相似。
+左右乘的矩阵均可逆，故两矩阵也等价，判断为 \(\boxed{\text{对}}\)。
+\end{solution}

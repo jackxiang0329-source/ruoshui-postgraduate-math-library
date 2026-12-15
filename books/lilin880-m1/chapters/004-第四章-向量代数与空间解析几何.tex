@@ -1,0 +1,497 @@
+% 原书章节重排：第四章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/高等数学/18-空间解析几何基础与拓展.tex
+% !TeX encoding = UTF-8
+% 第四章空间解析几何，原 PDF 物理第32--33页，印刷25--26页。
+% 本节仅纳入已辨清图示、题号、参数条件并独立推导的题目。
+% 基础填空(2)标量投影已据原PDF第32页恢复；见后续专项QA批次。
+\section{第四章：空间解析几何——逐题核录与解析}
+\noindent\textbf{题源：}《李林880题·数学一·试题分册》，PDF第32--33页。
+
+\problem{第四章·基础选择(1)}{32}
+向量 \(\mathbf a=(1,2,1),\mathbf b=(-1,0,2),\mathbf c=(0,k,-3)\) 共面，求 \(k\)。选项 A.\(1\)、B.\(2\)、C.\(-1\)、D.\(-2\)。
+\end{tcolorbox}
+\begin{solution}
+三个向量共面当且仅当其混合积为零。先算
+\(\mathbf a\times\mathbf b=(4,-3,2)\)，然后点乘 \(\mathbf c\)，
+得 \(-3k-6=0\)。因而 \(\boxed{k=-2}\)，选 \(\mathrm D\)。
+\end{solution}
+
+
+\problem{第四章·基础选择(2)}{32}
+直线 \(L_1:(x-1)/1=(y-5)/(-2)=(z+8)/1\) 与 \(L_2:\{x-y=6,\ 2y+z=3\}\) 的夹角。选项依次为 \(\pi/6,\pi/4,\pi/3,\pi/2\)。
+\end{tcolorbox}
+\begin{solution}
+\(L_1\) 的方向向量为 \(\mathbf u=(1,-2,1)\)。
+\(L_2\) 是两平面的交线，取两个法向量的叉积
+\(\mathbf v=(1,-1,0)\times(0,2,1)=(-1,-1,2)\)。
+直线夹角不依赖于方向向量的正负，故
+\[
+\cos\theta=\frac{|\mathbf u\cdot\mathbf v|}{\|\mathbf u\|\|\mathbf v\|}
+=\frac{|-1+2+2|}{\sqrt6\sqrt6}=\frac12.
+\]
+所以 \(\boxed{\theta=\pi/3}\)，选 \(\mathrm C\)。
+
+也可核验两方向向量的叉积为 \((-3,-3,-3)\)，从而 \(\sin\theta=3\sqrt3/6=\sqrt3/2\)。
+直线夹角按 \([0,\pi/2]\) 内的角取值，因此仍得到 \(\pi/3\)。
+\end{solution}
+
+
+\problem{第四章·基础选择(3)}{32}
+直线 \(L:\{x+3y+2z+2=0,\ 2x-y-10z-1=0\}\)，平面 \(\pi:4x-2y+z-2=0\)，判断 \(L\) 与 \(\pi\) 的关系。A.平行 B.在平面内 C.垂直 D.斜交。
+\end{tcolorbox}
+\begin{solution}
+直线方向向量由两法向量叉乘得到
+\((1,3,2)\times(2,-1,-10)=(-28,14,-7)=-7(4,-2,1)\)，
+与平面 \(\pi\) 的法向量平行，故 \(\boxed{L\perp\pi}\)，选 \(\mathrm C\)。
+\end{solution}
+
+
+\problem{第四章·基础选择(4)}{32}
+方程 \(x^2-y^2/4+z^2=1\) 表示何曲面？A.旋转双曲面 B.双叶双曲面 C.双曲柱面 D.锥面。
+\end{tcolorbox}
+\begin{solution}
+写作 \(x^2+z^2=1+y^2/4\)；垂直于 \(y\) 轴的截面是半径 \(\sqrt{1+y^2/4}\) 的圆，表面绕 \(y\) 轴旋转对称，为单叶旋转双曲面，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第四章·基础选择(5)}{32}
+非零向量 \(\boldsymbol\alpha,\boldsymbol\beta\) 满足 \(\|\boldsymbol\alpha-\boldsymbol\beta\|=\|\boldsymbol\alpha+\boldsymbol\beta\|\)，必然成立的是哪项？A.两向量差等于和 B.两向量相等 C.叉积为零 D.点积为零。
+\end{tcolorbox}
+\begin{solution}
+两边平方后相减，得 \(-4\boldsymbol\alpha\cdot\boldsymbol\beta=0\)，因此 \(\boxed{\boldsymbol\alpha\cdot\boldsymbol\beta=0}\)，选 \(\mathrm D\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(1)}{32}
+向量 \(\mathbf a=(-1,3,0),\mathbf b=(3,1,0)\)，\(\|\mathbf c\|=r\)。当 \(\mathbf a=\mathbf b\times\mathbf c\) 时，求 \(r\) 的最小值。
+\end{tcolorbox}
+\begin{solution}
+由 \(\mathbf b\times\mathbf c=(-1,3,0)\) 得 \(c_z=-1,\ 3c_y-c_x=0\)。
+于是 \(\|\mathbf c\|^2=c_x^2+c_y^2+1\ge1\)，等号在 \(c_x=c_y=0\) 取到，故 \(\boxed{r_{\min}=1}\)。
+
+全部候选向量可写为 \(\mathbf c=(0,0,-1)+t(3,1,0)\)，\(t\in\mathbb R\)。
+这两项正交，故 \(\|\mathbf c\|^2=1+10t^2\)，唯一最短向量是 \((0,0,-1)\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(2)}{32}
+设 \(\mathbf a=(2,-3,1)\)、\(\mathbf b=(1,-2,3)\)、\(\mathbf c=(2,1,2)\)。向量 \(\mathbf r\) 满足
+\(\mathbf r\perp\mathbf a\)、\(\mathbf r\perp\mathbf b\)，且
+\(\operatorname{Prj}_{\mathbf c}\mathbf r=14\)，求 \(\mathbf r\)。
+\end{tcolorbox}
+\begin{solution}
+原题将投影等于数 \(14\)，因此 \(\operatorname{Prj}_{\mathbf c}\mathbf r\) 表示\textbf{标量投影}
+\(\mathbf r\cdot\mathbf c/\|\mathbf c\|\)，不是向量投影。
+\(\mathbf a\times\mathbf b=(-7,-5,-1)\ne\mathbf0\)，故
+\(\mathbf r=t(-7,-5,-1)\)。又 \(\|\mathbf c\|=3\)，
+\[
+14=\frac{\mathbf r\cdot\mathbf c}{\|\mathbf c\|}
+=\frac{-21t}{3}=-7t,
+\quad t=-2.
+\]
+所以 \(\boxed{\mathbf r=(14,10,2)}\)。代入验证两项正交条件与投影条件均成立。
+\end{solution}
+
+\problem{第四章·基础填空(3)}{32}
+过 \(P=(2,0,-3)\)，且垂直于直线 \(L:\{x-2y+4z-7=0,\ 3x+5y-2z+1=0\}\) 的平面方程。
+\end{tcolorbox}
+\begin{solution}
+直线方向向量
+\((1,-2,4)\times(3,5,-2)=(-16,14,11)\)，
+即所求平面的法向量。过 \(P\) 得
+\(-16(x-2)+14y+11(z+3)=0\)，故
+\(\boxed{-16x+14y+11z+65=0}\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(4)}{32}
+求点 \(P=(1,-1,2)\) 到平面 \(2x-y+5z-12=0\) 的距离。
+\end{tcolorbox}
+\begin{solution}
+点到平面的距离
+\[
+d=\frac{|2\cdot1-(-1)+5\cdot2-12|}{\sqrt{2^2+(-1)^2+5^2}}
+=\boxed{1/\sqrt{30}}.
+\]
+
+也可取法向量 \(\mathbf n=(2,-1,5)\)；垂足是 \(P-\mathbf n/30=(14/15,-29/30,11/6)\)。
+垂足代入平面方程左侧为零，且与 \(P\) 的距离为 \(\|\mathbf n\|/30=1/\sqrt{30}\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(5)}{32}
+求 \(P=(1,-1,0)\) 到直线 \(L:x/3=y/3=(z+1)/2\) 的距离。
+\end{tcolorbox}
+\begin{solution}
+在线上取 \(Q=(0,0,-1)\)，其方向向量为 \(\mathbf v=(3,3,2)\)。
+\(P\) 到直线的距离等于 \(\overrightarrow{QP}=(1,-1,1)\)
+在垂直于 \(\mathbf v\) 的方向上的分量模长。
+由叉积面积公式，
+\[
+d=\frac{\|\overrightarrow{QP}\times\mathbf v\|}{\|\mathbf v\|}
+=\frac{\|(-5,1,6)\|}{\sqrt{22}}
+=\boxed{\sqrt{31/11}}.
+\]
+
+用正交投影法验算：\(\overrightarrow{QP}\cdot\mathbf v=2\)，故垂足
+是 \(Q+\tfrac1{11}\mathbf v=(3/11,3/11,-9/11)\)。
+距离平方为 \(\|\overrightarrow{QP}\|^2-(\overrightarrow{QP}\cdot\mathbf v)^2/\|\mathbf v\|^2=3-4/22=31/11\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(6)}{32}
+直线 \(L_1:\{x-1=0,\ y=z\}\) 与 \(L_2:\{x+2y=0,\ z+2=0\}\) 的距离。
+\end{tcolorbox}
+\begin{solution}
+取 \(P_1=(1,0,0),\ \mathbf v_1=(0,1,1)\) 及
+\(P_2=(0,0,-2),\ \mathbf v_2=(2,-1,0)\)。
+公垂方向为 \(\mathbf n=\mathbf v_1\times\mathbf v_2=(1,2,-2)\ne0\)。
+由 \(\mathbf v_1,\mathbf v_2\) 线性无关，任一连接向量的平行于
+\(\operatorname{span}(\mathbf v_1,\mathbf v_2)\) 的分量，都可通过沿两直线移动端点消去。
+故最短距离是固定的法向分量模长
+\[
+d=\frac{|(P_2-P_1)\cdot\mathbf n|}{\|\mathbf n\|}=\frac3{3}=\boxed1.
+\]
+
+令垂足 \(A=P_1+t\mathbf v_1\)、\(B=P_2+s\mathbf v_2\)。
+条件 \((B-A)\cdot\mathbf v_1=(B-A)\cdot\mathbf v_2=0\) 给出
+\(s+2t=-2,\ 5s+t=2\)。解得 \(t=-4/3,\ s=2/3\)，
+此时 \(B-A=(1,2,-2)/3\)，距离 \(1\) 确实取到。
+\end{solution}
+
+
+\problem{第四章·基础填空(7)}{32}
+直线 \(L:\{x+2y-3z=2,\ 2x-y+z=3\}\) 在平面 \(z=0\) 与平面 \(z=1\) 上的正交投影直线方程。
+\end{tcolorbox}
+\begin{solution}
+两次正交投影都保留横坐标 \(x,y\)，分别把竖坐标改成 \(0\)
+或 \(1\)。由第一式得 \(z=(x+2y-2)/3\)，代入第二式得到
+\(7x-y=11\)。反过来，满足该关系的每对 \((x,y)\) 与
+\(z=(x+2y-2)/3\) 一同满足原直线的两式。
+因此两个投影分别为
+\[
+\boxed{\begin{cases}7x-y=11,\\z=0,\end{cases}}
+\qquad\text{和}\qquad
+\boxed{\begin{cases}7x-y=11,\\z=1.\end{cases}}
+\]
+\end{solution}
+
+
+\problem{第四章·基础填空(8)}{32}
+求过 \(A=(1,1,-1),B=(-2,-2,2),C=(1,-1,2)\) 三点的平面方程。
+\end{tcolorbox}
+\begin{solution}
+法向量
+\((B-A)\times(C-A)=(-3,9,6)\)，可约为 \((-1,3,2)\)。
+代入 \(A\) 得常数 \(0\)，故 \(\boxed{-x+3y+2z=0}\)。
+三点不共线，平面唯一。
+\end{solution}
+
+
+\problem{第四章·基础填空(9)}{32}
+曲线 \(\{x^2+2z^2=4,\ y=0\}\) 绕 \(z\) 轴旋转一周，求旋转曲面方程。
+\end{tcolorbox}
+\begin{solution}
+旋转保持高度 \(z\) 和到 \(z\) 轴的距离。在给定的 \(z\) 处，
+原曲线只有在 \(4-2z^2\ge0\) 时才有点，
+旋转得到半径 \(\sqrt{4-2z^2}\) 的圆（半径为零时为一点）。
+反之，满足 \(x^2+y^2=4-2z^2\) 的每点都在该圆上。
+因此曲面方程为 \(\boxed{x^2+y^2+2z^2=4}\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(10)}{33}
+空间曲线 \(\{z=2x^2+3y^2,\ z=12-x^2-3y^2\}\) 在 \(xOy\) 面上的投影曲线方程。
+\end{tcolorbox}
+\begin{solution}
+交线上两式的右端相等，故 \(2x^2+3y^2=12-x^2-3y^2\)，
+即 \(x^2+2y^2=4\)。
+反之，对任意满足该等式的 \((x,y)\)，取 \(z=2x^2+3y^2\)，
+两曲面方程均成立。因此正投影恰为平面椭圆
+\(\boxed{x^2+2y^2=4,\ z=0}\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(11)}{33}
+单位向量 \(\boldsymbol\alpha,\boldsymbol\beta\) 夹角为 \(\pi/6\)，求以 \(\boldsymbol\alpha+2\boldsymbol\beta\) 与 \(3\boldsymbol\alpha+\boldsymbol\beta\) 为邻边的平行四边形面积。
+\end{tcolorbox}
+\begin{solution}
+叉积
+\((\boldsymbol\alpha+2\boldsymbol\beta)\times
+(3\boldsymbol\alpha+\boldsymbol\beta)
+=-5\boldsymbol\alpha\times\boldsymbol\beta\)。
+面积为 \(5\|\boldsymbol\alpha\|\|\boldsymbol\beta\|\sin(\pi/6)
+=\boxed{5/2}\)。
+\end{solution}
+
+
+\problem{第四章·基础填空(12)}{33}
+常向量 \(\boldsymbol\alpha,\boldsymbol\beta\ne0\)，\(\|\boldsymbol\beta\|=2\)，夹角为 \(\pi/3\)。求
+\(\lim_{x\to0}[\|\boldsymbol\alpha+x\boldsymbol\beta\|-\|\boldsymbol\alpha\|]/x\)。
+\end{tcolorbox}
+\begin{solution}
+有理化：
+\[
+\frac{\|\boldsymbol\alpha+x\boldsymbol\beta\|-\|\boldsymbol\alpha\|}{x}
+=\frac{2\boldsymbol\alpha\cdot\boldsymbol\beta+x\|\boldsymbol\beta\|^2}
+{\|\boldsymbol\alpha+x\boldsymbol\beta\|+\|\boldsymbol\alpha\|}.
+\]
+极限为 \((\boldsymbol\alpha\cdot\boldsymbol\beta)/\|\boldsymbol\alpha\|
+=\|\boldsymbol\beta\|\cos(\pi/3)=\boxed1\)。
+\end{solution}
+
+
+\problem{第四章·基础解答(1)}{33}
+求平行于平面 \(x+y+z=9\) 且与球面 \(x^2+y^2+z^2=4\) 相切的平面方程。
+\end{tcolorbox}
+\begin{solution}
+设切平面 \(x+y+z=c\)。球心在原点、半径为 \(2\)，切平面的球心距离需为 \(2\)，即 \(|c|/\sqrt3=2\)。
+故 \(\boxed{x+y+z=2\sqrt3}\) 或 \(\boxed{x+y+z=-2\sqrt3}\)。
+
+两个切点分别是 \(\pm\frac{2}{\sqrt3}(1,1,1)\)，对应同号的平面常数。
+切点到原点的向量与相应平面垂直，且每个平面内其余点到原点的距离严格大于 \(2\)。
+\end{solution}
+
+
+\problem{第四章·基础解答(2)}{33}
+求过直线 \(L:\{3x-2y+2=0,\ x-2y-z+6=0\}\)，且到 \(P=(1,2,1)\) 的距离为 \(1\) 的平面。
+\end{tcolorbox}
+\begin{solution}
+设 \(F=3x-2y+2,\ G=x-2y-z+6\)。
+两法向量线性无关，故所有包含交线的平面恰为
+\(\alpha F+\beta G=0\)，其中 \((\alpha,\beta)\ne(0,0)\)。
+当 \(\alpha=0\)，平面 \(G=0\) 到 \(P=(1,2,1)\) 的距离为
+\(2/\sqrt6\ne1\)。当 \(\alpha\ne0\)，令 \(\lambda=\beta/\alpha\)，
+距离为 \(1\) 等价于
+\[
+(1+2\lambda)^2=(3+\lambda)^2+(-2-2\lambda)^2+\lambda^2
+\iff 2(\lambda+2)(\lambda+3)=0.
+\]
+两边分别来自点代入的平方和法向量模长的平方，故平方未引入增根。
+代入 \(\lambda=-3,-2\)，得且仅得
+\(\boxed{4y+3z-16=0}\) 与 \(\boxed{x+2y+2z-10=0}\)。
+
+在第一个平面中，\(P\) 代入左端得 \(-5\)，法向量模长为 \(5\)。
+第二个平面对应值为 \(-3\)，法向量模长为 \(3\)。
+两平面到 \(P\) 的距离均确为 \(1\)。
+\end{solution}
+
+
+\problem{第四章·基础解答(3)}{33}
+求过直线 \(L:\{x+5y+z=0,\ x-z+4=0\}\)，且与平面 \(\pi_1:x-4y-8z+12=0\) 的锐夹角为 \(45^\circ\) 的平面。
+\end{tcolorbox}
+\begin{solution}
+过交线 \(L\) 的\emph{完整}平面束须写成
+\[
+\Pi_{\alpha,\beta}:\ 
+\alpha(x+5y+z)+\beta(x-z+4)=0,\quad
+(\alpha,\beta)\ne(0,0).
+\]
+特别注意：只写 \((x+5y+z)+\lambda(x-z+4)=0\)
+会漏掉 \(\alpha=0\) 的平面。
+给定平面 \(\pi_1\) 的法向量为 \(\mathbf m=(1,-4,-8)\)，
+平面束的法向量为
+\[
+\mathbf n=(\alpha+\beta,5\alpha,\alpha-\beta).
+\]
+两平面锐二面角为 \(45^\circ\)，等价于
+\[
+2(\mathbf n\cdot\mathbf m)^2
+=\|\mathbf n\|^2\|\mathbf m\|^2.
+\]
+这里 \(\mathbf n\cdot\mathbf m=9\beta-27\alpha\)，
+\(\|\mathbf n\|^2=27\alpha^2+2\beta^2\)，
+\(\|\mathbf m\|^2=81\)，故条件化为
+\[
+2(9\beta-27\alpha)^2
+=81(27\alpha^2+2\beta^2)
+\iff -243\alpha(4\beta+3\alpha)=0.
+\]
+因此有\emph{两个不同的射影参数解}：
+\[
+\begin{cases}
+\alpha=0,\ \beta\ne0
+&\Longrightarrow \boxed{x-z+4=0},\\[2mm]
+4\beta+3\alpha=0,\ \alpha\ne0
+&\Longrightarrow \boxed{x+20y+7z-12=0}.
+\end{cases}
+\]
+二者均含直线 \(L\)。直接验证第一平面的法向量
+\((1,0,-1)\) 与 \(\mathbf m\) 点积为 \(9\)，
+法向量模长之积为 \(9\sqrt2\)；
+第二平面的法向量 \((1,20,7)\) 与 \(\mathbf m\)
+点积为 \(-135\)，模长之积为 \(135\sqrt2\)，
+夹角余弦的绝对值均为 \(1/\sqrt2\)。
+因此\textbf{答案恰有两平面，而非旧解析所称唯一。}
+\end{solution}
+
+
+\problem{第四章·基础解答(4)}{33}
+求直线 \(L:(x+2)/3=(2-y)/1=(z+1)/2\) 在平面 \(\pi:2x+3y+3z-8=0\) 上的正交投影直线。
+\end{tcolorbox}
+\begin{solution}
+在线上取 \(P=(-2,2,-1)\)、方向 \(\mathbf v=(3,-1,2)\)，
+令平面的法向量为 \(\mathbf n=(2,3,3)\)，则 \(\|\mathbf n\|^2=22\)。
+点和方向的正投影分别为
+\[
+\begin{aligned}
+Q&=P-\frac{\mathbf n\cdot P-8}{22}\mathbf n
+=\left(-\frac{13}{11},\frac{71}{22},\frac5{22}\right),\\
+\mathbf v_\pi&=\mathbf v-\frac{\mathbf n\cdot\mathbf v}{22}\mathbf n
+=\frac1{22}(48,-49,17).
+\end{aligned}
+\]
+因 \(\mathbf v_\pi\ne0\)，投影为直线
+\(\boxed{(x,y,z)=Q+t(48,-49,17),\ t\in\mathbb R}\)。
+这里 \(Q\) 在原平面上，且 \(\mathbf v_\pi\cdot\mathbf n=0\)。
+\end{solution}
+
+
+\problem{第四章·基础解答(5)}{33}
+求过 \((-1,2,3)\)，垂直于直线 \(x/4=y/5=z/6\)，且平行于平面 \(7x+8y+9z+10=0\) 的直线。
+\end{tcolorbox}
+\begin{solution}
+所求方向向量须同时垂直于 \((4,5,6)\) 与平面法向量 \((7,8,9)\)。
+这两个向量的叉积是 \((-3,6,-3)\ne0\)，故方向可取 \((1,-2,1)\)。
+代入过点 \((-1,2,3)\)，得到
+\[
+\boxed{(x,y,z)=(-1,2,3)+t(1,-2,1),\quad t\in\mathbb R}.
+\]
+该点代入平面的左侧得 \(46\ne0\)，所以所得直线与平面无交点。
+\end{solution}
+
+
+\problem{第四章·基础解答(6)}{33}
+求与直线 \(L_1:x+2=3-y=z+1\) 和
+\(L_2:(x+4)/2=y=(z-4)/3\) 都垂直相交的直线方程。
+\end{tcolorbox}
+\begin{solution}
+两直线上的点可写成
+\(P=(-2,3,-1)+t(1,-1,1)\)、\(Q=(-4,0,4)+u(2,1,3)\)。
+若连接线为公垂线，则 \(Q-P\) 分别与两方向向量正交。
+点乘后得到
+\[
+6+4u-3t=0,\qquad 8+14u-4t=0 .
+\]
+解得唯一一组参数 \(t=2,u=0\)，故垂足为
+\((0,1,1)\) 和 \((-4,0,4)\)，两点不重合。
+因此公垂线为 \(\boxed{(x,y,z)=(0,1,1)+s(-4,-1,3)}\)，\(s\in\mathbb R\)。
+
+将两个垂足代回原直线，可分别取链式方程的公共值 \(2\) 和 \(0\)。
+方向 \((-4,-1,3)\) 与 \((1,-1,1)\)、\((2,1,3)\) 的点积均为零，
+故所得直线与原来两条直线分别垂直相交。
+\end{solution}
+
+
+\problem{第四章·基础解答(7)}{33}
+求
+\(L_1:(x-3)/2=y=(z-1)/0\) 与
+\(L_2:(x+1)/1=(y-2)/0=z\) 的公垂线。
+\end{tcolorbox}
+\begin{solution}
+原印直线式中的零分母表示相应坐标为常数。
+取 \(P=(3,0,1)+t(2,1,0)\)、\(Q=(-1,2,0)+u(1,0,1)\)。
+两条垂直条件 \((Q-P)\cdot(2,1,0)=(Q-P)\cdot(1,0,1)=0\) 化为
+\[
+-6+2u-5t=0,\qquad -5+2u-2t=0.
+\]
+唯一解为 \(t=-1/3,u=13/6\)，于是
+\(P=(7/3,-1/3,1)\)，且 \(Q-P=\tfrac76(-1,2,1)\ne0\)。
+所以公垂线为 \(\boxed{(x,y,z)=(7/3,-1/3,1)+s(-1,2,1)}\)，\(s\in\mathbb R\)。
+
+另一个垂足是 \(Q=(7/6,2,13/6)\)。
+由 \(Q-P=\tfrac76(-1,2,1)\) 及 \((-1,2,1)\) 与两条原直线的方向向量均正交，
+可得该公垂线与两原直线分别在 \(P,Q\) 处相交。
+\end{solution}
+
+
+\problem{第四章·基础解答(8)}{33}
+直线 \((x-1)/0=y/1=(z-1)/2\) 绕 \(z\) 轴旋转一周，求旋转曲面方程。
+\end{tcolorbox}
+\begin{solution}
+原直线参数式 \(x=1,y=t,z=1+2t\)；
+离 \(z\) 轴距离平方为 \(1+t^2=1+(z-1)^2/4\)。
+故旋转曲面为
+\(\boxed{4(x^2+y^2)=4+(z-1)^2}\)。
+
+对每个实数 \(z\)，原直线上存在且仅存在参数 \(t=(z-1)/2\)，
+绕轴旋转扫出该高度上满足方程的整圆。所得曲面是单叶旋转双曲面，腰圆在 \(z=1\)，半径为 \(1\)。
+\end{solution}
+
+
+\problem{第四章·基础解答(9)}{33}
+直线 \((x-1)/3=(y-2)/4=(z+1)/1\) 绕直线 \(\{x=2,\ y=3\}\) 旋转一周，求旋转曲面。
+\end{tcolorbox}
+\begin{solution}
+原直线可写为 \(x=3z+4,\ y=4z+6\)，其中 \(z\) 遍历全体实数。
+绕平行于 \(z\) 轴的直线 \(x=2,\ y=3\) 旋转时高度不变，
+该高度上的点扫出的圆以 \((2,3,z)\) 为圆心，半径平方为
+\((3z+2)^2+(4z+3)^2\)。故曲面方程为
+\[
+\boxed{(x-2)^2+(y-3)^2=(3z+2)^2+(4z+3)^2}.
+\]
+反之，任一满足等式的点都在同高度的旋转圆上。
+
+右边还可写成 \(25(z+18/25)^2+1/25\)，因而曲面为单叶旋转双曲面。
+其轴是 \(x=2,\ y=3\)，半径最小的截面在 \(z=-18/25\)，半径为 \(1/5\)。
+\end{solution}
+
+
+\problem{第四章·拓展(I)}{33}
+求到原点的距离等于到平面 \(z=4\) 的距离的动点轨迹及曲面类型。
+\end{tcolorbox}
+\begin{solution}
+由
+\(\sqrt{x^2+y^2+z^2}=|z-4|\)，平方消元：
+\(x^2+y^2+z^2=(z-4)^2\)，故
+\(\boxed{x^2+y^2+8z-16=0}\)。
+这是开口向下、轴沿 \(z\) 轴的旋转抛物面；平方等价于原距离条件。
+
+写为 \(z=2-(x^2+y^2)/8\) 可见顶点为 \((0,0,2)\)。
+任一包含 \(z\) 轴的平面内，截得的抛物线以原点为焦点，准线在 \(z=4\)。
+\end{solution}
+
+
+\problem{第四章·拓展(II)}{33}
+求到原点的距离等于到点 \((2,3,4)\) 距离的一半的动点轨迹及曲面类型。
+\end{tcolorbox}
+\begin{solution}
+由 \(2\sqrt{x^2+y^2+z^2}=\sqrt{(x-2)^2+(y-3)^2+(z-4)^2}\)，
+平方整理得
+\(3(x^2+y^2+z^2)+4x+6y+8z-29=0\)。
+配方后
+\[
+\boxed{(x+\tfrac23)^2+(y+1)^2+(z+\tfrac43)^2=\tfrac{116}{9}}.
+\]
+这是球心 \((-2/3,-1,-4/3)\)、半径 \(2\sqrt{29}/3\) 的球面。
+
+原等式两端都是非负的距离。配方所得球面上的每一点反向代入平方等式后，
+取非负平方根即得原距离等式。
+\end{solution}
+
+
+\problem{第四章·拓展(III)}{33}
+求到点 \((0,0,5)\) 的距离等于到 \(x\) 轴距离的动点轨迹及曲面类型。
+\end{tcolorbox}
+\begin{solution}
+平方后
+\(x^2+y^2+(z-5)^2=y^2+z^2\)，即
+\(\boxed{x^2-10z+25=0}\)。
+这是一条在 \(xOz\) 面内的抛物线沿 \(y\) 方向平移形成的抛物柱面。
+
+在 \(xOz\) 平面内，截线满足 \(x^2=10(z-5/2)\)，顶点 \((0,0,5/2)\)，
+焦点 \((0,0,5)\)，准线是平面内的直线 \(z=0\)。原方程对 \(y\) 无限制。
+\end{solution}
+
+
+\problem{第四章·拓展(IV)}{33}
+求到 \(x\) 轴的距离等于到 \(yOz\) 平面距离的两倍的动点轨迹及曲面类型。
+\end{tcolorbox}
+\begin{solution}
+距离关系
+\(\sqrt{y^2+z^2}=2|x|\)，平方得
+\(\boxed{y^2+z^2=4x^2}\)。
+这是以 \(x\) 轴为轴的旋转双圆锥面（包含顶点）。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/18-空间解析几何基础与拓展.tex

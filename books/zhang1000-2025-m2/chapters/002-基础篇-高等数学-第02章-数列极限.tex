@@ -1,0 +1,179 @@
+% >>> SOURCE chapters/高等数学/02-数列极限.tex
+\section{数列极限}
+
+\problem{1}{16}
+求 $\displaystyle\lim_{n\to\infty}\left[\frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)}\right]^n$。
+\end{tcolorbox}
+\begin{solution}
+利用 $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$，括号中等于 $1-\frac1{n+1}$。于是\[\lim_{n\to\infty}\left(1-\frac1{n+1}\right)^n=\boxed{e^{-1}}.\]
+\end{solution}
+
+\problem{2}{16}
+当 $n\to\infty$ 时，$\displaystyle\left(1+\frac1n\right)^n-e$ 与 $\frac an$ 是等价无穷小量，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+令 $u_n=n\ln(1+1/n)-1$。在 $1/n$ 处展开对数，得
+$u_n=-1/(2n)+O(n^{-2})$。由 $e^u=1+u+O(u^2)$，
+\[
+n\left[\left(1+\frac1n\right)^n-e\right]
+=en(e^{u_n}-1)
+=en[u_n+O(u_n^2)]\longrightarrow-e/2 .
+\]
+此极限非零，因此原差值与 $(-e/2)/n$ 等价，且 $a$ 只能是 $\boxed{-e/2}$。
+\end{solution}
+
+\problem{3}{16}
+若 $n\le x<n+1$ 时有 $2n\le f(x)<2(n+1)$，求 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}x$。
+\end{tcolorbox}
+\begin{solution}
+对 \(x\ge1\) 取 \(n=\lfloor x\rfloor\)。由 \(n\le x<n+1\) 与 \(2n\le f(x)<2(n+1)\) 得
+\[
+\frac{2n}{n+1}\le \frac{2n}{x}\le\frac{f(x)}x
+<\frac{2(n+1)}x\le\frac{2(n+1)}n.
+\]
+当 \(x\to+\infty\) 时 \(n\to\infty\)，两端均趋于 \(2\)，故由夹逼定理得 \(\boxed{2}\)。
+\end{solution}
+
+\problem{4}{16}
+当 $0<a<b$ 时，求 $\displaystyle\lim_{n\to\infty}\left(\frac1{a^n}+\frac1{b^n}\right)^{1/n}$。
+\end{tcolorbox}
+\begin{solution}
+提取 \(a^{-n}\) 后，因 \(0<a/b<1\)，
+\[
+\frac1a\le
+\left(\frac1{a^n}+\frac1{b^n}\right)^{1/n}
+=\frac1a\left(1+(a/b)^n\right)^{1/n}
+\le\frac{2^{1/n}}a.
+\]
+两端趋于相同值，所以极限为 \(\boxed{1/a}\)。
+\end{solution}
+
+\problem{5}{16}
+当 $0\le x\le\pi/2$ 时，求 $\displaystyle\lim_{n\to\infty}\sqrt[n]{\sin^n x+\cos^n x}$。
+\end{tcolorbox}
+\begin{solution}
+令 $M=\max\{\sin x,\cos x\}>0$，则 $M^n\le\sin^n x+\cos^n x\le2M^n$。开 $n$ 次方后由 $2^{1/n}\to1$，得\[\boxed{\max\{\sin x,\cos x\}}.\]
+\end{solution}
+
+\problem{6}{16}
+求 $\displaystyle\lim_{n\to\infty}\sqrt[n]{1+|x|^{3n}}$（$x\in\mathbb R$）。
+\end{tcolorbox}
+\begin{solution}
+同样应用最大值的 $n$ 次方根夹逼：\[\max\{1,|x|^3\}\le(1+|x|^{3n})^{1/n}\le2^{1/n}\max\{1,|x|^3\}.\]故极限为 $\boxed{\max\{1,|x|^3\}}$。
+\end{solution}
+
+\problem{7}{16}
+正数列 $\{x_n\}$ 满足 $x_{n+1}=\ln x_n+1$（$n\ge1$）。判断其单调性：(A)单调不减，(B)单调不增，(C)严格单增，(D)严格单减。
+\end{tcolorbox}
+\begin{solution}
+对任意 \(t>0\)，\(\ln t\le t-1\)，且仅在 \(t=1\) 时取等号。
+因此 \(x_{n+1}\le x_n\)。初值 \(x_1=1\) 给出常数列，
+故不能保证严格递减，选 \(\boxed{\mathrm B}\)。
+
+实际上，若 \(x_1<1\)，在题设每项均为正的前提下，
+\(x_{n+1}>0\) 给出 \(x_n>e^{-1}\)，
+故递减数列收敛到 \(L\in[e^{-1},x_1]\subset(0,1)\)。
+取极限应有 \(\ln L=L-1\)，与等号仅在 \(L=1\) 成立矛盾。
+因此全程为正要求 \(x_1\ge1\)。若 \(x_1>1\)，后续各项仍大于 \(1\)，
+严格递减并收敛到 \(1\)。
+\end{solution}
+
+\problem{8}{16}
+已知数列 $\{x_n\}$ 及 $a\in\mathbb R$ 满足 $|x_{n+1}-a|\le k|x_n-a|$（$n\ge1$），其中 $0<k<1$。证明 $x_n\to a$。
+\end{tcolorbox}
+\begin{solution}
+递推可得 $|x_n-a|\le k^{n-1}|x_1-a|$。由于 $k^{n-1}\to0$，由夹逼定理 $|x_n-a|\to0$，即 $\boxed{x_n\to a}$。
+\end{solution}
+
+\problem{9}{16}
+已知 $x_{n+1}=f(x_n)$（$n\ge1$），$f$ 在 $\mathbb R$ 上可导，$a$ 是 $f(x)=x$ 的唯一解，且对任意 $x\in\mathbb R$ 有 $|f'(x)|\le k<1$。证明 $x_n\to a$。
+\end{tcolorbox}
+\begin{solution}
+若 $x_n=a$，由 $f(a)=a$ 有 $x_{n+1}=a$。
+若 $x_n\ne a$，由于 $f$ 在实轴可导，在两点间由拉格朗日中值定理得
+$|x_{n+1}-a|=|f(x_n)-f(a)|=|f'(\xi_n)|\,|x_n-a|\le k|x_n-a|$。
+当 \(k=0\) 时，上述一步估计说明从第二项起恒等于 \(a\)。
+当 \(0<k<1\) 时，归纳得 \(|x_n-a|\le k^{n-1}|x_1-a|\)（\(n\ge1\)），
+右端趋于零。所以 \(\boxed{x_n\to a}\)。
+
+若另有不动点 \(b\ne a\)，在 \(a,b\) 两点之间应用同一中值估计可得
+\(|b-a|\le k|b-a|\)，与 \(k<1\) 矛盾。
+\end{solution}
+
+\problem{10}{16}
+设 $a_n>0$，$\lim_{n\to\infty}b_n=0$，且 $e^{a_n}+a_n=e^{b_n}$。求 $\lim_{n\to\infty}a_n$。
+\end{tcolorbox}
+\begin{solution}
+由 \(a_n>0\) 和 \(e^{a_n}\ge 1\)，有
+\[
+0<a_n=e^{b_n}-e^{a_n}\le e^{b_n}-1.
+\]
+因为 \(b_n\to0\)，右端趋于零，由夹逼定理得
+\(\boxed{\lim_{n\to\infty}a_n=0}\)。
+题设等式也说明 \(e^{b_n}>1\)，故 \(b_n>0\)。
+\end{solution}
+
+\problem{11}{16}
+设 $c=2\ln(1+b)$，$b>a>0$，且 $a$ 是方程 $x-2\ln(1+x)=0$ 的唯一非零解。证明 $c>a$。
+\end{tcolorbox}
+\begin{solution}
+由 \(a=2\ln(1+a)\) 和 \(b>a\)，
+对数函数的严格单调性给出
+\[
+c=2\ln(1+b)>2\ln(1+a)=a.
+\]
+这个推导只需 \(a\) 是满足题设大小关系的根。
+
+题设所指的根确实存在且唯一。设 \(H(x)=x-2\ln(1+x)\)（\(x>-1\)），
+则 \(H'(x)=(x-1)/(1+x)\)。于是 \(H\) 在 \((-1,1)\) 严格递减，
+在 \((1,+\infty)\) 严格递增。由 \(H(0)=0\)、\(H(1)<0\)
+与 \(H(x)\to+\infty\)（\(x\to+\infty\)），可知唯一的非零根在 \((1,+\infty)\)。
+其中 \(\ln2=\int_1^2\mathrm dt/t>1/2\) 给出 \(H(1)<0\)，
+而 \(H'(x)\ge1/2\) 对 \(x\ge3\) 成立，推出 \(H(x)\to+\infty\)。
+\end{solution}
+
+\problem{12}{16}
+设单调递减数列 $\{x_n\}$ 满足 $x_{n+1}=2\ln(1+x_n)$，$x_1>a>0$；其中 $a$ 为方程 $x-2\ln(1+x)=0$ 的唯一非零解。证明 $x_n$ 收敛。
+\end{tcolorbox}
+\begin{solution}
+令 \(T(x)=2\ln(1+x)\)。它在 \(x>-1\) 上严格递增，且 \(T(a)=a\)。
+由 \(x_1>a\) 逐项推出 \(x_n>a\)。结合题给单调递减，
+数列收敛于某个 \(L\ge a>0\)。
+因 \(T\) 连续，\(L=T(L)\)，即 \(L-2\ln(1+L)=0\)。
+题给方程仅有一个非零解 \(a\)，故 \(\boxed{L=a}\)。
+
+还可从递推本身得到严格递减与误差估计。由上一题 \(a>1\)，对 \(x\ge a\) 有
+\(0<T'(x)=2/(1+x)\le q=2/(1+a)<1\)。
+在 \(a,x_n\) 之间用中值定理，得
+\[
+0<x_{n+1}-a\le q(x_n-a)<x_n-a,\qquad
+0<x_n-a\le q^{n-1}(x_1-a).
+\]
+所以对任意 \(x_1>a\)，递推已保证单调递减，并以此几何误差界收敛于 \(a\)。
+\end{solution}
+
+\problem{13}{16}
+正项数列 $\{x_n\}$ 满足 $x_1=\sqrt2$，$x_{n+1}^2=2^{x_n}$（$n\ge1$）。证明 $x_n$ 收敛并求其极限。
+\end{tcolorbox}
+\begin{solution}
+因为数列各项为正，可取正平方根，写作 \(x_{n+1}=T(x_n)\)，其中 \(T(x)=2^{x/2}\)。
+当 \(0<x<2\) 时显然 \(T(x)<2\)。再设
+\(h(x)=\ln(T(x)/x)=x\ln2/2-\ln x\)，则
+\[
+h'(x)=\frac{\ln2}{2}-\frac1x<0\quad(0<x<2),
+\qquad h(2)=0.
+\]
+因此 \(0<x<2\) 时 \(h(x)>0\)，也就是 \(T(x)>x\)。
+从 \(x_1=\sqrt2\in(0,2)\) 归纳得 \(x_n<x_{n+1}<2\)。
+故 \(x_n\) 收敛到某个 \(L\in[\sqrt2,2]\)；由连续性 \(L=T(L)\)，
+而 \(L<2\) 会使 \(T(L)>L\)。所以 \(\boxed{L=2}\)。
+
+方程也有不动点 \(4\)，但从给定初值出发，每一项都严格小于 \(2\)，
+因而无法趋向 \(4\)。在 \([\sqrt2,2]\) 上
+\(0<T'(x)=(\ln2)T(x)/2\le\ln2<1\)。用中值定理另得
+\[
+0<2-x_n\le(\ln2)^{n-1}(2-\sqrt2)\qquad(n\ge1).
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/02-数列极限.tex

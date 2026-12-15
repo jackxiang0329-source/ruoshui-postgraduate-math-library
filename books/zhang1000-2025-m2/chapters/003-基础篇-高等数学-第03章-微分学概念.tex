@@ -1,0 +1,138 @@
+% >>> SOURCE chapters/高等数学/03-微分学概念.tex
+\section{第3章\quad 一元函数微分学的概念}
+% 本章原 PDF 物理第17页；以下保持原题编号。
+% 题目/答案为首次逐页核对与独立推导，不是人工终审成品。
+
+\problem{1}{17}
+设 $f(x)=\ln(1-x)-\ln(1+x)$，$-1<x<1$，求 $f''(0)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(x)=-1/(1-x)-1/(1+x)$ 得
+$f''(x)=-1/(1-x)^2+1/(1+x)^2$。代入 $x=0$ 得 $\boxed{f''(0)=0}$。
+\end{solution}
+
+\problem{2}{17}
+设 $f(x)=\dfrac1{2^x+1}$，$x\in\mathbb R$，求 $f^{(4)}(0)$。
+\end{tcolorbox}
+\begin{solution}
+由 \(f(-x)=1-f(x)\) 可知 \(f(-x)+f(x)=1\)。
+函数 \(f(x)=1/(2^x+1)\) 在实轴上可任意次求导，因为分母处处为正。
+对恒等式两边求四次导，得 \(f^{(4)}(-x)+f^{(4)}(x)=0\)，
+令 \(x=0\)，得到 \(\boxed{f^{(4)}(0)=0}\)。
+
+等价地，\(f(x)-1/2\) 是奇函数。对任意整数 \(m\ge1\)，
+对 \(f(-x)+f(x)=1\) 求 \(2m\) 阶导数时，
+第一项的链式因子为 \((-1)^{2m}=1\)；
+在 \(x=0\) 处得到 \(2f^{(2m)}(0)=0\)。
+\end{solution}
+
+\problem{3}{17}
+已知 $f(x)$ 在 $x=0$ 处可导，且
+$f\bigl(\frac1n\bigr)=\frac2n$，$n=1,2,\ldots$，求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+可导必连续，所以 $f(0)=\lim_{n\to\infty}f(1/n)=0$。
+沿 $x_n=1/n\to0$ 考察差商：
+\[
+ f'(0)=\lim_{n\to\infty}\frac{f(1/n)-f(0)}{1/n}
+ =\lim_{n\to\infty}\frac{2/n}{1/n}=\boxed2.
+\]
+\end{solution}
+
+\problem{4}{17}
+已知 $f$ 在 $x=0$ 处可导，$f(0)=f'(0)=\sqrt2$，求
+$\displaystyle\lim_{x\to0}\frac{f^2(x)-2}{x}$。
+\end{tcolorbox}
+\begin{solution}
+由 $f^2(0)=2$，原极限是 $[f(x)^2]'_{x=0}$
+$=2f(0)f'(0)=2\sqrt2\,\sqrt2=\boxed4$。
+\end{solution}
+
+\problem{5}{17}
+设 $f(x)=\dfrac1{n^2}$，当
+$\dfrac1{n^2+1}<x\le\dfrac1{n^2}$（$n=1,2,\ldots$），且 $f(0)=0$，
+求右导数 $f'_+(0)$。
+\end{tcolorbox}
+\begin{solution}
+设 \(I_n=(1/(n^2+1),1/n^2]\)。对 \(x\in I_n\) 有
+\[
+1\le\frac{f(x)-f(0)}{x}=\frac1{n^2x}<1+\frac1{n^2}.
+\]
+当 \(x\downarrow0\) 且 \(x\in\bigcup_{n\ge1}I_n\) 时，其区间编号 \(n\to\infty\)，
+故沿题给定义域计算的右差商极限为 \(\boxed{1}\)。
+由于 \(1/(n+1)^2<1/(n^2+1)\)，这些区间在每两个相邻区间之间均留有空档，
+并未覆盖完整右邻域。
+若按要求在完整右邻域上定义的右导数理解，应先给出空档上的取值。
+例如在空档上补 \(f(x)=x\) 可得到右导数 \(1\)；补 \(f(x)=0\) 时，沿空档差商恒为 \(0\)，
+与沿 \(I_n\) 的极限 \(1\) 不同，故右导数不存在。
+
+具体地，空档集合可写为
+\[
+G=\bigcup_{n\ge1}\bigl(1/(n+1)^2,\,1/(n^2+1)\bigr].
+\]
+它含有任意接近零的正点。记任一完整右邻域延拓为 \(\widetilde f\)。
+沿原定义域的差商已经迫使可能的右导数等于 \(1\)，
+故延拓具有右导数当且仅当
+\(\lim_{x\downarrow0,\,x\in G}\widetilde f(x)/x=1\)，
+也就是在空档上满足 \(\widetilde f(x)=x+o(x)\)。
+\end{solution}
+
+\problem{6}{17}
+设可导函数 $f(x)>0$，求
+$\displaystyle\lim_{n\to\infty}n\ln\frac{f(1/n)}{f(0)}$。
+\end{tcolorbox}
+\begin{solution}
+$f$ 在 $0$ 可导并且 $f(0)>0$，故 $g(x)=\ln f(x)$ 在 $0$ 可导，
+由链式法则 $g'(0)=f'(0)/f(0)$。题给数列恰为
+\[
+n\ln\frac{f(1/n)}{f(0)}
+=\frac{g(1/n)-g(0)}{1/n}.
+\]
+因为 $1/n\to0$，此差商趋于 $\boxed{f'(0)/f(0)}$，包括 $f'(0)=0$ 的情形。
+\end{solution}
+
+\problem{7}{17}
+设 $f$ 可导，但 $|f(x)|$ 在 $x=0$ 处不可导。则
+(A) $f(0)=0,f'(0)=0$；
+(B) $f(0)=0,f'(0)\ne0$；
+(C) $f(0)\ne0,f'(0)=0$；
+(D) $f(0)\ne0,f'(0)\ne0$。
+\end{tcolorbox}
+\begin{solution}
+若 \(f(0)\ne0\)，由连续性知 \(f\) 在零点附近不变号，故 \(|f|\) 可导。
+若 \(f(0)=f'(0)=0\)，则 \(f(x)=o(x)\)，所以 \(|f(x)|/x\to0\)，
+此时 \(|f|\) 也可导。因此只能选 \(\boxed{\mathrm B}\)。
+
+反过来，若 \(f(0)=0\)、\(a=f'(0)\ne0\)，则 \(f(x)=ax+o(x)\)，
+\(|f|\) 的右、左差商分别趋于 \(|a|\) 与 \(-|a|\)，确实不可导。
+\end{solution}
+
+\problem{8}{17}
+设 $f(x)$ 连续，且
+$\displaystyle\lim_{x\to1}\frac{f(x)-1}{\ln x}=2$。
+求曲线 $y=f(x)$ 在 $x=1$ 处的切线方程。
+\end{tcolorbox}
+\begin{solution}
+因 $\ln x\to0$，由有限极限和连续性知 $f(1)=1$。
+又 $\ln x/(x-1)\to1$，故
+\[
+ f'(1)=\lim_{x\to1}\frac{f(x)-f(1)}{x-1}
+ =2.
+\]
+切线方程为 $\boxed{y=2x-1}$。
+\end{solution}
+
+\problem{9}{17}
+设 $f$ 在 $x=1$ 处可导，$\Delta f(1)$ 为增量 $\Delta x$ 对应的函数增量。
+求 $\displaystyle\lim_{\Delta x\to0}
+ \frac{\Delta f(1)-\mathrm df(1)}{\Delta x}$。
+选项为 (A) $f'(1)$；(B) $1$；(C) $\infty$；(D) $0$。
+\end{tcolorbox}
+\begin{solution}
+由可导的定义，
+$\Delta f(1)=f'(1)\Delta x+o(\Delta x)$，
+而 $\mathrm df(1)=f'(1)\Delta x$。
+相减后除以 $\Delta x$ 极限为 $\boxed0$，选 $\boxed{\text{(D)}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/03-微分学概念.tex

@@ -1,0 +1,331 @@
+% 按原书同章来源物理页归并主卷与历史补遗，原题/既有解答保持不变。
+\section{基础高等数学第6章：基础高数第6章-中值定理与不等式}
+
+\subsection{原书 PDF 物理第21页}
+% >>> SOURCE chapters/高等数学/06-中值定理与微分不等式.tex
+% 原分段标题：第6章\quad 一元函数微分学的应用（二）：中值定理与不等式
+\noindent\textbf{录入范围：}源 PDF 物理第21—22页，以下题目沿用原题号。
+原印第 1 至 15 题均已录入，其中第 12、14 题按小问分框。
+\problem{第6章·1}{21}
+设 $f(x)=x(2x-3)(4x-5)$，问方程 $f'(x)=0$ 的实根个数。
+原题选项：（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+$f$ 为三次多项式，它有三个互不相等的实零点
+$0,\frac54,\frac32$。
+在 $(0,\frac54)$ 和 $(\frac54,\frac32)$ 中分别应用罗尔定理，
+得到两个不同的 $f'$ 零点。另一方面 $f'$ 为首项系数非零的
+二次多项式，至多有两个实根。
+所以共有 $\boxed2$ 个，选 $\boxed{\mathrm{(C)}}$。
+\end{solution}
+
+
+\problem{第6章·2}{21}
+若方程 $x-\ln x-k=0$ 在 $(0,1]$ 上有解，
+求 $k$ 的最小值。
+原题选项：（A）$-1$；（B）$\frac1e$；（C）$1$；（D）$e$。
+\end{tcolorbox}
+\begin{solution}
+设 $g(x)=x-\ln x$，则
+$g'(x)=1-1/x<0$（$0<x<1$）。
+故 $g$ 在 $(0,1]$ 严格递减，
+且 $g(1)=1$、$\lim_{x\to0^+}g(x)=+\infty$。
+$k$ 能取到的范围为 $[1,+\infty)$，最小值为
+$\boxed1$，选 $\boxed{\mathrm{(C)}}$。
+\end{solution}
+
+% 原分段标题：基础篇高数第6章原书补遗
+\problem{基础高数第6章·3}{21}
+设函数 $f(x)=ae^x-bx$（$a>0$）有两个零点，则 $\dfrac ba$ 的取值范围是（\quad）。
+\par (A) $\left(0,\frac1e\right)$\qquad (B) $(0,e)$\qquad
+(C) $\left(\frac1e,+\infty\right)$\qquad (D) $(e,+\infty)$。
+\end{tcolorbox}
+\begin{solution}
+除以 $a>0$，方程相当于 $e^x=rx$，其中 $r=b/a$。当 $r=0$ 时无解。当 $r<0$ 时，$e^x-rx$ 严格递增，从 $-\infty$ 增至 $+\infty$，故恰有一个负根。
+若 $r>0$，则根必为正数，且 $r=e^x/x$。令 $q(x)=e^x/x$，有
+\[
+q'(x)=\frac{e^x(x-1)}{x^2},\qquad x>0.
+\]
+它先减后增，在 $x=1$ 取得唯一最小值 $e$，且 $x\to0^+$ 与 $x\to+\infty$ 时均趋于 $+\infty$。因此恰有两个不同零点当且仅当 $\boxed{b/a>e}$，选 $\boxed{\mathrm D}$。
+
+\textbf{另解。}若 $b>0$，则 $f''=ae^x>0$，且 $f$ 在两端均趋于 $+\infty$。
+唯一极小值在 $x_0=\ln(b/a)$ 取得，$f(x_0)=b(1-\ln(b/a))$。
+极小值严格小于零时恰有两根，等于零时只有重根 $x=1$。
+\end{solution}
+
+
+\problem{基础高数第6章·4}{21}
+已知函数 $f(x)=\ln x-\dfrac xe+a$（$x>0$）有两个零点，则 $a$ 的取值范围是（\quad）。
+\par (A) $(-1,0)$\qquad (B) $(0,1)$\qquad
+(C) $(-\infty,0)$\qquad (D) $(0,+\infty)$。
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$，求导得
+\[
+f'(x)=\frac1x-\frac1e.
+\]
+故 $f$ 在 $(0,e)$ 递增，在 $(e,\infty)$ 递减，且 $f(e)=a$，两端均趋于 $-\infty$。有两个不同零点当且仅当最大值严格为正，即 $\boxed{a>0}$，选 $\boxed{\mathrm D}$；$a=0$ 时只有一个重合的零点。
+\end{solution}
+
+
+\problem{基础高数第6章·5}{21}
+设存在 $0<\theta<1$，使得
+\[
+\arcsin x=\frac{x}{\sqrt{1-(\theta x)^2}},\qquad -1\le x\le1,
+\]
+则 $\displaystyle\lim_{x\to0}\theta=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+对每个 $0<|x|\le1$，$\arcsin$ 在 $0$ 与 $x$ 之间的闭区间上连续、
+开区间内可导，因此由拉格朗日中值定理可取 $\theta(x)\in(0,1)$
+满足题给等式。包括 $x=\pm1$ 时，开区间也不包含不可导的端点。
+记 $A(x)=\arcsin x/x>0$。平方并移项得
+\[
+\theta(x)^2=\frac{A(x)^2-1}{x^2A(x)^2}.
+\]
+这也唯一确定了正的 $\theta(x)$。由
+$A(x)=1+x^2/6+3x^4/40+O(x^6)$，
+有 $(A(x)^2-1)/x^2\to1/3$，故 $\boxed{\lim_{x\to0}\theta(x)=1/\sqrt3}$。
+$x=0$ 时等式对任意 $\theta\in(0,1)$ 成立，端点赋值不影响此极限。
+若将 $\theta$ 读作一段区间内共用的常数，比较两边除以 $x$ 后的
+$x^2$ 项先得 $\theta^2=1/3$，但右边的 $x^4$ 项系数
+$3\theta^4/8=1/24$ 与左边的 $3/40$ 不等，因此无此固定常数。
+\end{solution}
+
+
+\problem{第6章·6}{21}
+设 $x>0$，证明
+\[
+ \frac{x}{1+x}<\ln(1+x)<x.
+\]
+\end{tcolorbox}
+\begin{solution}
+由于对 $t\in(0,x)$ 有
+$\frac1{1+x}<\frac1{1+t}<1$，
+逐项在 $[0,x]$ 积分得
+\[
+\frac{x}{1+x}
+ <\int_0^x\frac{\mathrm dt}{1+t}
+ =\ln(1+x)<\int_0^x1\,\mathrm dt=x.
+\]
+两处严格性均由区间内部的严格不等式保证。
+\end{solution}
+
+
+\problem{第6章·7}{21}
+设 $x>0$，证明
+\[
+ \frac1{1+x}<\ln\left(1+\frac1x\right)<\frac1x.
+\]
+\end{tcolorbox}
+\begin{solution}
+将上一题的变量换为 $u=\frac1x>0$，
+得
+\[
+ \frac{u}{1+u}<\ln(1+u)<u.
+\]
+注意 $\frac{u}{1+u}=\frac1{1+x}$，
+立即得到要求的不等式。
+\end{solution}
+
+
+\problem{第6章·8}{21}
+设函数 $f$ 可导，且对所讨论区间内的 $x$ 均有
+$|f'(x)|\le1$，$f(0)=1$。
+证明当 $0<x<1$ 时，$|f(x)|\le1+x$。
+\end{tcolorbox}
+\begin{solution}
+由拉格朗日中值定理，在 $0$ 与 $x$ 之间存在 $\xi$，
+使 $f(x)-f(0)=f'(\xi)x$。
+因此
+\[
+ |f(x)|\le |f(0)|+|f'(\xi)|x\le1+x.
+\]
+这不要求 $f(x)$ 非负。
+\end{solution}
+
+
+\problem{基础高数第6章·9}{21}
+设函数 $f(x)$ 在 $[a,+\infty)$（$a>0$）上一阶导数连续，且 $\displaystyle\lim_{x\to+\infty}f'(x)=0$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\lim_{x\to+\infty}[f(2x)+f(x)]=0$；
+\item $\displaystyle\lim_{x\to+\infty}[f(2x)-f(x)]=0$；
+\item $\displaystyle\lim_{x\to+\infty}[f(x+1)-f(x)]=0$；
+\item $\displaystyle\lim_{x\to+\infty}[f(x+1)+f(x)]=0$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由中值定理，存在 $\xi_x\in(x,x+1)$ 使
+\[
+f(x+1)-f(x)=f'(\xi_x).
+\]
+当 $x\to+\infty$ 时 $\xi_x\to+\infty$，故差趋于0，选 $\boxed{\mathrm C}$。其他选项一般不成立：取 $f(x)=\sqrt{x}$，则 $f'(x)\to0$ 而 $f(2x)-f(x)\to+\infty$；取 $f(x)=1$，加法选项不趋于0。
+
+同一论证还给出对任意固定 \(H>0\) 的一致估计：
+\[
+\sup_{|h|\le H}|f(x+h)-f(x)|
+\le H\sup_{u\in[x-H,x+H]}|f'(u)|\longrightarrow0
+\qquad(x\to+\infty).
+\]
+这里取 \(x>a+H\)，整个闭区间均在题设定义域内；
+而 \(x\) 到 \(2x\) 的区间长度随 \(x\) 增大，上式不适用于这种平移。
+\end{solution}
+
+
+\problem{基础高数第6章·10}{21}
+设函数 $f(x)$ 在 $x=1$ 处一阶导数连续，且 $f'(1)=2$，则
+\[
+\lim_{x\to1^+}\frac{f(x)-f(1)}{\ln x}=\underline{\qquad}.
+\]
+\end{tcolorbox}
+\begin{solution}
+因为 $\ln1=0$，在 $x\to1^+$ 时
+\[
+\frac{f(x)-f(1)}{\ln x}
+=\frac{f(x)-f(1)}{x-1}\frac{x-1}{\ln x}.
+\]
+由 $f'(1)=2$ 与 $\ln x/(x-1)\to1$，极限为 $\boxed2$。不需要另假定 $f'$ 在邻域连续，仅在点1可导已足够。
+\end{solution}
+
+
+\problem{基础高数第6章·11}{21}
+设 $x>1$、$f'(1)=2$，计算
+\[
+\lim_{x\to1^+}\frac{f(x)-f(1)}{\ln x},
+\]
+并指出与第10题的区别。
+\end{tcolorbox}
+\begin{solution}
+把原印 \(f'(1)=2\) 理解为在端点 \(1\) 处的右导数
+（若 \(f\) 也在 \(1\) 左侧有定义且可导，当然也成立），则
+\[
+\lim_{x\to1^+}\frac{f(x)-f(1)}{\ln x}
+=\lim_{x\to1^+}\frac{f(x)-f(1)}{x-1}\,
+ \frac{x-1}{\ln x}=\boxed{2}.
+\]
+第10题另给了一阶导数连续的条件，上述差商计算只需右导数存在。
+若函数定义域严格只有 \(x>1\)，则须先给定端点值 \(f(1)\)，
+题中的 \(f'(1)\) 才有意义。
+\end{solution}
+
+
+\problem{基础高数第6章·12（1）}{21}
+将 $\sin x$ 在 $x=0$ 处展开成一阶带拉格朗日余项的泰勒公式。
+\end{tcolorbox}
+\begin{solution}
+函数 $\sin x$ 在0处的零阶、一阶导数分别为 $0,1$，二阶导数为 $-\sin x$。由一阶 Taylor 公式及 Lagrange 余项，对每个 $x\ne0$，存在 $\theta\in(0,1)$ 使
+\[
+\boxed{\sin x=x-\frac{x^2}{2}\sin(\theta x)}.
+\]
+该表达式对正、负 $x$ 都成立，因为余项取在0与 $x$ 之间。
+\end{solution}
+
+
+\problem{基础高数第6章·12（2）}{21}
+证明：
+\[
+\left|\frac{\sin x}{x}-1\right|\le\frac12|x|,\qquad x\ne0.
+\]
+\end{tcolorbox}
+\begin{solution}
+利用第（1）问的 Taylor 余项：
+\[
+\left|\frac{\sin x}{x}-1\right|
+=\frac{|x|}{2}|\sin(\theta x)|
+\le\frac{|x|}{2},\qquad x\ne0,
+\]
+其中 $\theta\in(0,1)$ 随 $x$ 取值，且 $\lvert\sin\rvert\le1$。故任意非零实数 $x$ 均成立。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第22页}
+
+\problem{基础高数第6章·13}{22}
+求曲线 $y=e^{-x/2}$ 与曲线 $y=x^3-3x$ 的交点个数。
+\end{tcolorbox}
+\begin{solution}
+因为 \(e^{-x/2}>0\)，交点仅可能在
+\((-\sqrt3,0)\) 或 \((\sqrt3,+\infty)\)。
+令 \(G(x)=e^{x/2}(x^3-3x)\)，交点对应 \(G(x)=1\)。
+在第一个区间，
+\[
+2e^{-x/2}G'(x)=x^3+6x^2-3x-6=:P(x).
+\]
+其中 \(P'(x)=3x(x+4)-3<0\)，且
+\(P(-\sqrt3)=12>0>P(0)=-6\)。
+故 \(G\) 先严格递增后严格递减，两端值均为零。
+又 \(G(-1)=2e^{-1/2}>1\)，故与水平线 \(G=1\) 恰有两处交点。
+在 \(x>\sqrt3\) 上，\(G\) 是两个正的严格递增函数的乘积，
+从零严格增至无穷，故另有一个交点。综上共有 \(\boxed{3}\) 个。
+
+其中 \(G(-1)>1\) 可由 \(\ln2=\int_1^2\mathrm dt/t>1/2\) 得到，
+因为这等价于 \(2e^{-1/2}>1\)。
+在负区间的两段严格单调支上，各由介值定理得到一个根；
+三个区间端点 \(-\sqrt3,0,\sqrt3\) 均使 \(G=0\)，不重复计入交点。
+\end{solution}
+
+
+\problem{第6章·14（1）}{22}
+当 $0<x<\frac{\pi}{2}$ 时，证明
+$\displaystyle\sin x>\frac{2x}{\pi}$。
+\end{tcolorbox}
+\begin{solution}
+函数 $\sin x$ 在 $\left(0,\frac{\pi}{2}\right)$ 内严格凹
+（因为 $(\sin x)''=-\sin x<0$）。
+故其图像在端点 $(0,0)$、
+$\left(\frac{\pi}{2},1\right)$ 的弦的严格上方，
+弦方程是 $y=2x/\pi$。
+所以 $\sin x>2x/\pi$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/06-中值定理与微分不等式.tex
+
+\problem{基础高数第6章·14（2）}{22}
+设数列 $\{x_n\},\{y_n\}$ 满足
+\[
+x_{n+1}=\sin x_n,\qquad y_{n+1}=y_n^2,\qquad n=1,2,\ldots,
+\quad x_1=y_1=\frac12.
+\]
+当 $n\to\infty$ 时，证明 $y_n$ 是比 $x_n$ 高阶的无穷小量。
+\end{tcolorbox}
+\begin{solution}
+由递推式 \(y_n=2^{-2^{n-1}}\)，故 \(y_n\to0\)。
+在 \(0<t\le1/2\) 时 \(0<\sin t<t\)，所以 \(x_n\) 正且严格递减，
+其极限 \(L\in[0,1/2]\) 满足 \(L=\sin L\)，只能为 \(0\)。
+由第（1）问，\(x_{n+1}>(2/\pi)x_n\)，故 \(x_n\ge\tfrac12(2/\pi)^{n-1}\)。
+从而
+\[
+0\le\frac{y_n}{x_n}\le
+2\exp\bigl((n-1)\ln(\pi/2)-2^{n-1}\ln2\bigr)\longrightarrow0,
+\]
+因为 \(2^{n-1}/n\to+\infty\)。所以 \(y_n=o(x_n)\)。
+\end{solution}
+
+
+\problem{基础高数第6章·15}{22}
+设数列 $\{x_n\}$ 满足
+\[
+0<x_n<\frac\pi2,\quad x_n\cos x_{n+1}=\sin x_n,\quad n=1,2,\ldots.
+\]
+证明 $\{x_n\}$ 收敛，并求 $\displaystyle\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+对 $0<t<\pi/2$，函数 $\sin t-t\cos t$ 在 $t=0$ 为零，
+且其导数 $t\sin t$ 在此区间为正。又 $t-\sin t>0$，
+因为它从零开始、导数 $1-\cos t$ 为正。故
+\[
+0<\cos t<\frac{\sin t}{t}<1 .
+\]
+由于 $\cos$ 在 $(0,\pi/2)$ 上连续严格递减，值域为 $(0,1)$，
+每个 $x_n$ 都唯一确定 $x_{n+1}$，且 $0<x_{n+1}<x_n$。
+所以 $x_n\to L\in[0,x_1]$。若 $L>0$，由递推取极限有
+$\cos L=\sin L/L$，与上式在 $0<L\le x_1<\pi/2$ 的严格不等式矛盾。
+故 $\boxed{\lim_{n\to\infty}x_n=0}$。
+
+还可求收敛比率。由于 \(x_n,x_{n+1}\to0\)，原递推给出
+\(1-\cos x_{n+1}=1-\sin x_n/x_n\)。
+由 \(1-\cos v\sim v^2/2\) 与 \(1-\sin u/u\sim u^2/6\)，
+有 \(x_{n+1}^2/x_n^2\to1/3\)。两项始终为正，故
+\(x_{n+1}/x_n\to1/\sqrt3\)。
+\end{solution}

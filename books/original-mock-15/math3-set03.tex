@@ -1,0 +1,175 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学三第三套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学三 · 第三套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学三\enspace·\enspace 第三套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设实数列 $a_n$ 满足 $\lim_{n\to\infty}n(a_{n+1}-a_n)=1$。则 $\displaystyle\lim_{n\to\infty}a_n/\ln n=$}
+\choice{$0$}{$1$}{$+\infty$}{不一定存在}
+\medskip
+\question{2}{$\displaystyle\int_0^1\int_0^1\frac{1}{(1+xy)^2}\dd y\dd x=$}
+\choice{$1/2$}{$1-\ln2$}{$\ln2$}{$2\ln2$}
+\medskip
+\question{3}{级数 $\displaystyle\sum_{n=1}^{\infty}\left(\frac1{3n-2}-\frac1{3n-1}\right)$ 的和为}
+\choice{$\frac{\pi}{3\sqrt3}$}{$\ln3$}{$\frac{2\pi}{3\sqrt3}$}{$\frac13$}
+\medskip
+\question{4}{某商品的反需求函数为 $p(q)=2/(1+q)$（$q\ge0$）。当市场成交量为1、成交价格为 $p(1)$ 时，消费者剩余（需求曲线下方面积减去实际支出）等于}
+\choice{$\ln2$}{$2\ln2$}{$1-\ln2$}{$2\ln2-1$}
+\medskip
+\question{5}{设 $A$ 为实上三角矩阵且 $A^TA=I$。下列结论必成立的是}
+\choice{$A=I$}{$A$ 为对角矩阵，且对角元为 $\pm1$}{$\det A=1$}{$A$ 的所有对角元相同}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设三阶实矩阵 $A$ 及非零向量 $u$ 满足 $A^2u=2Au-5u$，且 $u,Au$ 线性无关。若 $\operatorname{tr}A=4$，则 $\det A=$}
+\choice{$5$}{$-10$}{$20$}{$10$}
+\medskip
+\question{7}{实对称矩阵 $A$ 对应的二次型为 $(x-y)^2+(y-z)^2$。则 $\operatorname{tr}(A^2)=$}
+\choice{$10$}{$4$}{$6$}{$12$}
+\medskip
+\question{8}{独立同分布的正整数值随机变量 $X,Y$ 满足 $P(X=k)=2^{-k}$（$k\ge1$）。则 $P(X<Y\mid X+Y\text{为偶数})=$}
+\choice{$1/3$}{$1/5$}{$2/5$}{$1/2$}
+\medskip
+\question{9}{设二维随机变量 $(X,Y)$ 的联合概率密度在 $0<x<1,\ 0<y<1+x$ 时为 $1/(1+x)$，其余处为零。则 $Y$ 的密度在 $y=3/2$ 处的连续取值为}
+\choice{$1/2$}{$\ln(3/2)$}{$\ln(4/3)$}{$\ln2$}
+\medskip
+\question{10}{设随机变量 $X$ 的数学期望为3、方差为4。在所有满足题设的分布中，$P(|X-3|<4)$ 的最小可能值为}
+\choice{$1/4$}{$1/2$}{$3/4$}{$7/8$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\int_0^1\frac{\ln(1+x)}{1+x^2}\dd x=$\ansline。}
+\bigskip
+\question{12}{函数 $f$ 在实数轴上的定义为\[f(x)=\begin{cases}\sin x/x,&x<1,\ x\ne0,\\2,&x=0,\\1/(x-2),&x\ge1,\ x\ne2,\\0,&x=2.\end{cases}\]则 $f$ 的第一类间断点个数为\ansline。}
+\bigskip
+\question{13}{设 $f$ 在第一象限连续可微，且对任意 $t>0$ 有 $f(tx,ty)=t^3f(x,y)$。若 $f(1,2)=5$，$f_x(1,2)=2$，则 $f_y(1,2)=$\ansline。}
+\bigskip
+\question{14}{设 $y^{\prime}=y(1-y)$，$y(0)=1/4$。其解在 $x>0$ 的唯一拐点的横坐标为\ansline。}
+\bigskip
+\question{15}{设三阶实矩阵 $A$ 的三个行向量均为单位向量，任意两行线性无关，且两两内积均为 $t$。若 $\det A=0$，则 $t=$\ansline。}
+\bigskip
+\question{16}{相互独立的 $X,Y$ 分别服从 $N(\mu,1)$、$N(2\mu,9)$。实数 $a,b$ 满足对任意 $\mu\in\mathbb R$ 均有 $E(aX+bY)=\mu$，则 $D(aX+bY)$ 的最小值为\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)$。\begin{enumerate}\item 对每个正整数 $n\ge2$，证明存在 $x\in[0,1-1/n]$，使 $f(x+1/n)=f(x)$。\item 如果将 $1/n$ 改为 $2/3$，上述结论是否仍必成立？给出证明或反例。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）令 $H_n=\sum_{k=1}^n1/k$（$n\ge1$），考察幂级数 $S(x)=\sum_{n=1}^{\infty}\frac{H_n}{n+1}x^{n+1}$。\begin{enumerate}\item 求 $\sum_{n=1}^{\infty} H_nx^n$（$|x|<1$）。\item 求 $S(x)$ 在 $|x|<1$ 的和函数。\item 判定两个端点的敛散性，并求收敛端点的级数和。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）某厂商面临反需求函数 $p(q)=6-q$（$0\le q\le6$）。停产时成本为0；生产 $q>0$ 时成本为 $2+q^2$。政府对每单位产品征税 $t$（$0\le t\le6$）。\begin{enumerate}\item 按 $t$ 分类求全部利润最大化产量。\item 求最大利润函数，判断其在停产临界税率处是否可导。\item 若并列最优时厂商选择较大产量，求使税收总额最大化的税率和税收额。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $L=\ln2$，$D=\{(x,y):0\le x\le L,\ e^x\le y\le e^{2x}\}$。\begin{enumerate}\item 计算 $D$ 的面积。\item 将 $\iint_D (\ln y)/y\dd x\dd y$ 写成先对 $x$ 积分的累次积分，并计算。\item 用先对 $y$ 积分的方法独立验证第二问。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设实对称矩阵 $A(t)=\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&t\end{pmatrix}$。\begin{enumerate}\item 求其二次型的标准形，按 $t$ 分类讨论二次型是否对每个非零向量取正值、是否对所有向量取非负值，并求矩阵的秩。\item 在 $z=1$ 的条件下，求二次型 $Q(x,y,z)$ 的最小值与取等点。\item 在 $t=2$ 时，讨论 $A(2)u=b$（$b\in\mathbb R^3$）的相容条件，并求通解。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$（$n\ge3$）为来自 $U(\theta,\theta+1)$ 的独立样本，$\theta\in\mathbb R$。记 $m=\min X_i,M=\max X_i$。\begin{enumerate}\item 求极大似然估计的全部可能取值（密度在闭区间端点取1）。\item 令 $T=(m+M-1)/2$。已知 $U=m-\theta,V=M-\theta$ 的联合密度在 $0<u<v<1$ 上为 $n(n-1)(v-u)^{n-2}$，其余处为零。证明 $ET=\theta$，并求其方差。\item 与矩估计 $T_0=\bar X-1/2$ 比较 $E[(T-\theta)^2]$ 和 $E[(T_0-\theta)^2]$ 的大小。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&C&A&D&B&D&A&B&C&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$\pi\ln2/8$&$2$&$13/2$&$\ln3$&$-1/2$&$9/13$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。任给 $0<\varepsilon<1$，充分大的 $k$ 满足 $(1-\varepsilon)/k<a_{k+1}-a_k<(1+\varepsilon)/k$。从固定的 $N$ 累加到 $n-1$，再除以 $\ln n$。由积分比较，$\sum_{k=N}^{n-1}1/k=\ln n+O(1)$，而 $a_N/\ln n\to0$，故上下极限介于 $1-\varepsilon$ 与 $1+\varepsilon$ 之间。令 $\varepsilon\to0$ 即得1。}
+\smallskip
+\answer{2}{\textbf{答案：}C。固定 $x$，有 $\frac\partial{\partial y}\frac{y}{1+xy}=(1+xy)^{-2}$，含 $x=0$ 时亦成立。内层积分为 $(1+x)^{-1}$，再对 $x$ 积分得 $\ln2$。}
+\smallskip
+\answer{3}{\textbf{答案：}A。第 $n$ 项为 $\int_0^1 t^{3n-3}(1-t)\dd t$。有限求和得到 $S_N=\int_0^1(1-t^{3N})/(1+t+t^2)\dd t$，余项积分介于0与 $1/(3N+1)$ 之间。于是 $S=\int_0^1(1+t+t^2)^{-1}\dd t$。配方并用反正切公式，得到 $\frac2{\sqrt3}(\arctan\sqrt3-\arctan(1/\sqrt3))=\frac\pi{3\sqrt3}$。}
+\smallskip
+\answer{4}{\textbf{答案：}D。消费者剩余为 $\int_0^1p(q)\dd q-p(1)\cdot1=2\ln2-1$，正性亦可由需求曲线在 $[0,1)$ 上严格高于成交价1得到。}
+\smallskip
+\answer{5}{\textbf{答案：}B。$A^TA=I$ 说明 $A$ 可逆且 $A^{-1}=A^T$。可逆上三角矩阵的逆仍为上三角（由逐列回代可知），而 $A^T$ 下三角，因此 $A^T$ 乃至 $A$ 为对角矩阵。由 $A^TA=I$ 得各对角元平方为1。取 $\operatorname{diag}(1,-1)$ 即可排除其余三个选项。}
+\smallskip
+\answer{6}{\textbf{答案：}D。取 $w$ 使 $u,Au,w$ 线性无关，令 $P=(u,Au,w)$，则 $P$ 可逆。由 $A^2u=-5u+2Au$，以及 $Aw=au+bAu+cw$，直接写出 $P^{-1}AP$ 为
+\[\begin{pmatrix}0&-5&a\\1&2&b\\0&0&c\end{pmatrix}.\]
+迹在相似变换下不变，故 $2+c=4$，即 $c=2$。由分块上三角行列式，$\det A=5c=10$。不需要假设 $A$ 可对角化；条件确实可实现，例如取上述矩阵且 $a=b=0$，令 $u=(1,0,0)^T$。}
+\smallskip
+\answer{7}{\textbf{答案：}A。二次型的矩阵为 $A=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}$。对称性给出 $\operatorname{tr}(A^2)=\sum_{i,j}a_{ij}^2=1+4+1+4=10$，不必先求特征值。}
+\smallskip
+\Needspace{8\baselineskip}\answer{8}{\textbf{答案：}B。几何级数给出 $P(X\text{为偶数})=1/3$，奇数概率为 $2/3$。独立性知和为偶数的概率为 $1/9+4/9=5/9$。而 $P(X=Y)=\sum_{k\ge1}4^{-k}=1/3$，且相等必使和为偶数。由交换对称性，$P(X<Y,X+Y\text{为偶数})=(5/9-1/3)/2=1/9$，条件概率为 $1/5$。}
+\smallskip
+\answer{9}{\textbf{答案：}C。题给密度非负，且 $\int_0^1\int_0^{1+x}(1+x)^{-1}\dd y\dd x=1$，确为联合概率密度。当 $1<y<2$ 时，截线范围为 $y-1<x<1$，故 $f_Y(y)=\int_{y-1}^1(1+x)^{-1}\dd x=\ln(2/y)$。因此在 $y=3/2$ 处的连续取值为 $\ln(4/3)$。不能将 $x$ 的积分范围固定为整个 $(0,1)$。}
+\smallskip
+\answer{10}{\textbf{答案：}C。切比雪夫不等式给出 $P(|X-3|\ge4)\le4/16=1/4$，故互补事件的概率至少为 $3/4$。该下界可以达到：令 $X$ 取 $-1,3,7$，概率分别为 $1/8,3/4,1/8$，其期望和方差满足题设。}
+\smallskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$\pi\ln2/8$。令 $x=\tan t$，得到 $I=\int_0^{\pi/4}\ln(1+\tan t)\dd t$。再令 $t=\pi/4-u$，由正切差角公式，$1+\tan(\pi/4-u)=2/(1+\tan u)$。两种表达相加得 $2I=\int_0^{\pi/4}\ln2\dd u=(\pi/4)\ln2$，故 $I=\pi\ln2/8$。}
+\smallskip
+\answer{12}{\textbf{答案：}$2$。在 $x=0$ 处左右极限均为1，但 $f(0)=2$，为可去间断点。在 $x=1$ 处左极限为 $\sin1$，右极限为 $-1$，二者不同且均有限，为跳跃间断点。在 $x=2$ 处左右极限分别为负无穷和正无穷，为第二类间断点。其他点均连续，故第一类间断点有2个。}
+\smallskip
+\answer{13}{\textbf{答案：}$13/2$。固定 $(x,y)$，对 $t$ 求导并取 $t=1$，得到 $xf_x+yf_y=3f$。在 $(1,2)$ 处代入得 $2+2f_y(1,2)=15$，故 $f_y=13/2$。}
+\smallskip
+\answer{14}{\textbf{答案：}$\ln3$。分离变量并代入初值得 $y=1/(1+3e^{-x})$。由 $y''=y(1-y)(1-2y)$，且 $y$ 严格递增，二阶导数只在 $y=1/2$ 时变号。对应 $x=\ln3$，为唯一拐点的横坐标。}
+\smallskip
+\answer{15}{\textbf{答案：}$-1/2$。由行向量的内积条件，
+\[AA^T=\begin{pmatrix}1&t&t\\t&1&t\\t&t&1\end{pmatrix},\qquad\det(AA^T)=(1-t)^2(1+2t)=0.\]
+若 $t=1$，任意两行 $r_i,r_j$ 满足 $\|r_i-r_j\|^2=2-2t=0$，与线性无关矛盾。因此 $t=-1/2$。反向可取三行 $(1,0,0),(-1/2,\sqrt3/2,0),(-1/2,-\sqrt3/2,0)$，满足全部题设，故答案确实可实现。}
+\smallskip
+\answer{16}{\textbf{答案：}$9/13$。由期望线性性，题给等式对所有 $\mu$ 成立当且仅当 $a+2b=1$。由独立性，方差为 $(1-2b)^2+9b^2=13(b-2/13)^2+9/13$。故最小方差为 $9/13$，在 $b=2/13,a=9/13$ 时取得。}
+\smallskip
+\subsection{解答题解析与评分}
+\answer{17}{（1）令 $g(x)=f(x+1/n)-f(x)$，它在 $[0,1-1/n]$ 上连续。若无零点，由介值定理必恒正或恒负。但是\[\sum_{k=0}^{n-1}g(k/n)=\sum_{k=0}^{n-1}[f((k+1)/n)-f(k/n)]=0.\]各项同号且非零不可能和为0，矛盾。因此所求点存在。（6分）\par （2）不一定。取连续分段线性函数\[f(x)=\begin{cases}-3x,&0\le x\le1/3,\\6x-3,&1/3\le x\le2/3,\\3-3x,&2/3\le x\le1.\end{cases}\]在分点分别同为 $-1,1$，且 $f(0)=f(1)=0$。对任意 $x\in[0,1/3]$，有 $f(x+2/3)-f(x)=(1-3x)-(-3x)=1$，故无所求点。该反例表明第一问的等分网格条件不可直接删去。（4分）}
+\bigskip
+\answer{18}{（1）由 $H_n\le n$，当 $|x|<1$ 时相关幂级数绝对收敛。将 $G(x)=\sum_{n\ge1}H_nx^n$ 与 $xG(x)$ 相减，利用 $H_n-H_{n-1}=1/n$（令 $H_0=0$），得 $(1-x)G(x)=\sum_{n\ge1}x^n/n=-\ln(1-x)$。故 $G(x)=-\ln(1-x)/(1-x)$。（4分）\par （2）逐项积分（收敛区间内部），得\[S(x)=\int_0^x\frac{-\ln(1-t)}{1-t}\dd t=\frac12\ln^2(1-x).\]（3分）\par （3）在 $x=1$，$H_n/(n+1)\ge1/(n+1)$，故发散。在 $x=-1$，记 $b_n=H_n/(n+1)$，有 $b_{n+1}-b_n=(1-H_n)/[(n+1)(n+2)]\le0$；且 $H_n\le1+\ln n$，故 $b_n\to0$。由交错级数判别法收敛但不绝对收敛。对 $0\le r\le1$，交错级数 $\sum(-1)^{n+1}b_nr^{n+1}$ 的余项绝对值至多 $b_{N+1}$。为说明端点值，记前 $N$ 项和为 $P_N(r)$。则
+\[
+|S(-r)-S(-1)|\le 2b_{N+1}+|P_N(r)-P_N(1)|.
+\]
+这里 $0\le r<1$，第二项对固定 $N$ 在 $r\to1^-$ 时趋于零。先取足够大的 $N$ 使 $2b_{N+1}$ 任意小，再令 $r\to1^-$，即可得到 $S(-1)=\frac12\ln^22$。（5分）}
+\bigskip
+\clearpage
+\answer{19}{（1）对 $q>0$，利润 $\Pi_t(q)=(6-t)q-2q^2-2$，配方得\[\Pi_t(q)=-2\left(q-\frac{6-t}{4}\right)^2+\frac{(6-t)^2}{8}-2.\]当 $t<6$，正产量分支最大点 $q_t=(6-t)/4$ 在允许范围内；与停产利润0比较，得 $0\le t<2$ 时唯一最优为 $q_t$，$t=2$ 时最优为 $q=0$ 或 $q=1$，$2<t<6$ 时唯一最优为0。$t=6$ 时一切正产量利润严格负，亦停产。（5分）\par （2）最大利润为\[V(t)=\begin{cases}(6-t)^2/8-2,&0\le t\le2,\\0,&2<t\le6.\end{cases}\]在 $t=2$ 连续，左右导数分别为 $-1,0$，因此不可导。（4分）\par （3）按指定规则，税收 $R(t)=t(6-t)/4$（$0\le t\le2$），其导数 $(6-2t)/4>0$；当 $t>2$ 时税收为0。因此唯一最优税率为2，税收额为2。临界点的并列选择规则影响最大值能否达到，不能忽略。（3分）}
+\bigskip
+\answer{20}{（1）$|D|=\int_0^L(e^{2x}-e^x)\dd x=[e^{2x}/2-e^x]_0^L=1/2$。（3分）\par （2）由于 $1\le y\le4$，不等式等价于 $\frac12\ln y\le x\le\min\{\ln y,L\}$。上限在 $y=2$ 处切换。因此\[I=\frac12\int_1^2\frac{\ln^2 y}{y}\dd y+\int_2^4\frac{\ln y}{y}\left(L-\frac12\ln y\right)\dd y.\]令 $s=\ln y$，得 $I=L^3/6+\int_L^{2L}(Ls-s^2/2)\dd s=L^3/2$。（5分）\par （3）被积函数在整个闭区域连续，直接按原顺序积分：\[I=\int_0^L\left[\tfrac12(\ln y)^2\right]_{e^x}^{e^{2x}}\dd x=\int_0^L\tfrac32x^2\dd x=L^3/2.\]两种顺序一致；第二问的分段上限由同时满足 $x\le L$ 与 $x\le\ln y$ 决定。（4分）}
+\bigskip
+\clearpage
+\answer{21}{（1）配方得到\[Q=\frac32(x+y)^2+\frac12(x-y+2z)^2+(t-2)z^2.\]变换 $(x,y,z)\mapsto(x+y,x-y+2z,z)$ 的行列式为 $-2$，故可逆。这是标准形。$t>2$ 正定、秩3；$t=2$ 半正定但不正定、秩2；$t<2$ 不定、秩3。亦可由 $\det A(t)=3(t-2)$ 验证秩分类中的非奇异情形。（5分）\par （2）固定 $z=1$ 后前两个平方项同时为零当且仅当 $x+y=0,x-y+2=0$，即 $(x,y)=(-1,1)$。故最小值 $t-2$，取等点唯一。（3分）\par （3）记 $b=(b_1,b_2,b_3)^T,u=(u_1,u_2,u_3)^T$。第一、二式相加得 $3(u_1+u_2)=b_1+b_2$，相减得 $u_1-u_2+2u_3=b_1-b_2$。第三式左侧恰为 $u_1-u_2+2u_3$，故有解当且仅当 $b_3=b_1-b_2$。令 $u_3=s$，解得\[u=\begin{pmatrix}(2b_1-b_2)/3-s\\(2b_2-b_1)/3+s\\s\end{pmatrix},\qquad s\in\mathbb R.\]代回前两式及相容的第三式即可确认全部解。（4分）}
+\bigskip
+\answer{22}{（1）似然为1当且仅当 $\theta\le m,M\le\theta+1$，否则为0。样本极差几乎必然小于1，故全部极大似然估计取值为 $[M-1,m]$，$T$ 正是其中点。（3分）\par （2）令 $U=m-\theta,V=M-\theta$。由题给联合密度，在 $0<u<v<1$ 内 $f_{U,V}(u,v)=n(n-1)(v-u)^{n-2}$，其余为零。由于 $X_i-\theta$ 与 $1-(X_i-\theta)$ 同分布，$(U,V)$ 与 $(1-V,1-U)$ 同分布，故 $E(U+V)=1$，即 $ET=\theta$。先固定 $u$，对 $v$ 的内层积分令 $r=v-u$，则 $\dd v=\dd r$，有 $0<r<1-u$。交换积分次序后 $0<r<1,\ 0<u<1-r$，且 $T-\theta=u-(1-r)/2$。于是\[\begin{aligned}\operatorname{Var}(T)&=n(n-1)\int_0^1 r^{n-2}\int_0^{1-r}\left(u-\frac{1-r}{2}\right)^2\dd u\dd r\\&=\frac{n(n-1)}{12}\int_0^1 r^{n-2}(1-r)^3\dd r\\&=\frac1{2(n+1)(n+2)}.\end{aligned}\]最后一个积分可连续三次分部积分，得到 $6/[(n-1)n(n+1)(n+2)]$。（6分）\par （3）由均匀分布矩公式，$EX_i=\theta+1/2,\operatorname{Var}(X_i)=1/12$。故 $ET_0=\theta$，$E[(T_0-\theta)^2]=1/(12n)$。又 $ET=\theta$，故 $E[(T-\theta)^2]=1/[2(n+1)(n+2)]$。由于 $(n+1)(n+2)-6n=(n-1)(n-2)>0$，所以
+\[
+E[(T-\theta)^2]<E[(T_0-\theta)^2]\qquad(n\ge3).
+\]（3分）}
+\bigskip
+\end{document}

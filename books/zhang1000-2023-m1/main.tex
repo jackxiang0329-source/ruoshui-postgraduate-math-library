@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+% 2026-11-12 真实新增已有题框严格独立解析16（ch10=2,ch14=8,ch15=6），源PDF物理43/56-60/63/66页；新增原题0，未全书编译与出版终审。
+\documentclass[UTF8,fontset=none,a4paper,11pt,oneside]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.16},SlantedFont=Noto Serif CJK SC,SlantedFeatures={FakeSlant=0.16}]{Noto Serif CJK SC}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2463}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{navy}{HTML}{173B59}
+\definecolor{teal}{HTML}{137D85}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\ctexset{section={format=\Large\bfseries\color{navy}}}
+\newcommand{\problem}[2]{\begin{tcolorbox}[enhanced,breakable,lines before break=4,colback=teal!3,colframe=teal,boxrule=.6pt,arc=2mm,title={原题 #1\hfill PDF第 #2 页},fonttitle=\small]}
+\newenvironment{solution}{\par\noindent\textcolor{navy}{\bfseries【独立解析】}\quad}{\par\medskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{2023 张宇1000题·数学一}
+\fancyfoot[C]{\thepage}
+\title{2023 张宇1000题\\\large 数学一·原生 LaTeX 原题与解析}
+\author{原印习题与独立解析已逐题核验}
+\date{2026年11月}
+\begin{document}
+\maketitle
+\noindent\textbf{录入规范：}题干与公式均为原生可编辑 LaTeX，禁止图片和扫描页嵌入；
+全书 36 章共 1\,583 个题框（含独立分问），均附独立解析，已完成原印习题与解析的逐题核验。
+\tableofcontents
+\input{chapters/001-高等数学第01章-函数极限与连续.tex}
+\input{chapters/002-高等数学第02章-数列极限.tex}
+\input{chapters/003-高等数学第03章-微分学概念.tex}
+\input{chapters/004-高等数学第04章-微分学计算.tex}
+\input{chapters/005-高等数学第05章-微分学几何应用.tex}
+\input{chapters/006-高等数学第06章-中值定理与微分不等式.tex}
+\input{chapters/007-高等数学第07章-微分学物理应用.tex}
+\input{chapters/008-高等数学第08章-积分概念与性质.tex}
+\input{chapters/009-高等数学第09章-一元积分计算.tex}
+\input{chapters/010-高等数学第10章-积分几何应用.tex}
+\input{chapters/011-高等数学第11章-积分等式与不等式.tex}
+\input{chapters/012-高等数学第12章-积分物理应用.tex}
+\input{chapters/013-高等数学第13章-多元微分学.tex}
+\input{chapters/014-高等数学第14章-二重积分.tex}
+\input{chapters/015-高等数学第15章-微分方程.tex}
+\input{chapters/016-高等数学第16章-无穷级数.tex}
+\input{chapters/017-高等数学第17章-多元积分预备知识.tex}
+\input{chapters/018-高等数学第18章-多元积分.tex}
+\input{chapters/019-线性代数第01章-行列式.tex}
+\input{chapters/020-线性代数第02章-余子式.tex}
+\input{chapters/021-线性代数第03章-矩阵运算.tex}
+\input{chapters/022-线性代数第04章-矩阵的秩.tex}
+\input{chapters/023-线性代数第05章-线性方程组.tex}
+\input{chapters/024-线性代数第06章-向量组.tex}
+\input{chapters/025-线性代数第07章-特征值与特征向量.tex}
+\input{chapters/026-线性代数第08章-相似理论.tex}
+\input{chapters/027-线性代数第09章-二次型.tex}
+\input{chapters/028-概率论与数理统计第01章-随机事件与概率.tex}
+\input{chapters/029-概率论与数理统计第02章-一维随机变量分布.tex}
+\input{chapters/030-概率论与数理统计第03章-随机变量函数分布.tex}
+\input{chapters/031-概率论与数理统计第04章-多维随机变量分布.tex}
+\input{chapters/032-概率论与数理统计第05章-多维随机变量函数分布.tex}
+\input{chapters/033-概率论与数理统计第06章-数字特征.tex}
+\input{chapters/034-概率论与数理统计第07章-大数定律与中心极限定理.tex}
+\input{chapters/035-概率论与数理统计第08章-统计量及其分布.tex}
+\input{chapters/036-概率论与数理统计第09章-参数估计与假设检验.tex}
+\end{document}

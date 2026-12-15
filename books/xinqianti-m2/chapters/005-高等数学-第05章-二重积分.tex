@@ -1,0 +1,1322 @@
+% 题目按原书顺序，原题与独立解析相邻。
+
+\section{高等数学·第5章　二重积分}
+
+\subsection{选择题}
+
+\problem{选择601}{282}
+设平面区域 $D$ 为 $x^2+y^2\leqslant1$，记
+\[
+I_1=\iint_D(x+y)^3\,\mathrm d\sigma,\quad
+I_2=\iint_D\cos(x^2)\sin(y^2)\,\mathrm d\sigma,\quad
+I_3=\iint_D\bigl[e^{-(x^2+y^2)}-1\bigr]\,\mathrm d\sigma,
+\]
+则有（\quad）。
+\par (A) $I_1>I_2>I_3$\quad (B) $I_2>I_1>I_3$\quad (C) $I_1>I_3>I_2$\quad (D) $I_2>I_3>I_1$
+\end{tcolorbox}
+\begin{solution}
+圆盘关于原点对称，\((x+y)^3\) 为奇函数，故 \(I_1=0\)。
+在圆盘上 \(\cos(x^2)>0,\ \sin(y^2)\ge0\)，积分在正面积子集严格为正，故 \(I_2>0\)；
+而 \(e^{-(x^2+y^2)}-1<0\) 除原点外恒成立，故 \(I_3<0\)。
+于是 \(I_2>I_1>I_3\)，\(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择602}{282}
+设
+\[
+I_1=\iint_{|x|+|y|\leqslant1}e^{x^2+y^2}\,\mathrm d\sigma,\quad
+I_2=\iint_{|x|+|y|\leqslant1}(x^2+y^2+1)\,\mathrm d\sigma,\quad
+I_3=\iint_{x^2+y^2\leqslant1}e^{x^2+y^2}\,\mathrm d\sigma,
+\]
+则（\quad）。
+\par (A) $I_1<I_2<I_3$\quad (B) $I_3<I_2<I_1$\quad (C) $I_1<I_3<I_2$\quad (D) $I_2<I_1<I_3$
+\end{tcolorbox}
+\begin{solution}
+令 \(E=\{|x|+|y|\le1\},\ B=\{x^2+y^2\le1\}\)，则 \(E\subsetneq B\)。
+对 \(t=x^2+y^2>0\)，\(e^t>1+t\)，故 \(I_1>I_2\)；
+又 \(e^t>0\)，\(B\setminus E\) 正面积，故 \(I_3>I_1\)。
+所以 \(I_2<I_1<I_3\)，\(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{选择603}{282}
+设区域 $D$ 为 $|x|+|y|\leqslant1$，$D_1$ 是 $D$ 在第一象限的部分，$f(x,y)$ 在 $D$ 上连续，等式
+\[
+\iint_D f(x,y)\,\mathrm d\sigma=4\iint_{D_1}f(x,y)\,\mathrm d\sigma
+\]
+成立的条件是（\quad）。
+\par (A) $f(-x,-y)=-f(x,y)$ 且 $f(-x,y)=f(x,y)$
+\par (B) $f(-x,y)=f(x,y)$ 且 $f(x,-y)=f(x,y)$
+\par (C) $f(-x,-y)=f(x,y)$
+\par (D) $f(-x,-y)=-f(x,y)$
+\end{tcolorbox}
+\begin{solution}
+\textbf{选B。} \(D\) 关于两坐标轴对称，若
+\(f(-x,y)=f(x,y)\) 且 \(f(x,-y)=f(x,y)\)，则四象限积分一致，
+从而 \(\iint_Df=4\iint_{D_1}f\)。
+选项 A、D 可同取 $f(x,y)=y$ 反驳：全域积分为零，第一象限积分为正。
+选项 C 取 $f(x,y)=xy$ 也得到同样的反例。
+对于某个具体函数，四倍关系也可能偶然成立。例如 $f=x-y$ 时，
+全域与第一象限的积分均为零，尽管 $f$ 并非分别关于两变量为偶函数。
+\end{solution}
+
+\problem{选择604}{283}
+设 $h(x)$ 有一阶连续导数，且 $h(0)=0$，$h'(0)=1$。$f(x,y)$ 在点 $(0,0)$ 的某邻域内连续，则
+\[
+\lim_{r\to0^+}\frac{\displaystyle\iint_{x^2+y^2\leqslant r^2}f(x,y)\,\mathrm d\sigma}{h(r^2)}
+=(\quad).
+\]
+\par (A) $\frac12f(0,0)$\quad (B) $f(0,0)$\quad (C) $\frac{\pi}{2}f(0,0)$\quad (D) $\pi f(0,0)$
+\end{tcolorbox}
+\begin{solution}
+记 \(D_r=\{(x,y):x^2+y^2\le r^2\}\)。由 \(f\) 在原点连续，
+\[
+\left|\frac1{\pi r^2}\iint_{D_r} f\,\mathrm d\sigma-f(0,0)\right|
+\le \sup_{(x,y)\in D_r}|f(x,y)-f(0,0)|\longrightarrow 0.
+\]
+因此
+\[
+\iint_{x^2+y^2\le r^2}f(x,y)\,d\sigma
+=\pi r^2[f(0,0)+o(1)].
+\]
+由 \(h(0)=0,h'(0)=1\) 得 \(h(r^2)=r^2[1+o(1)]\)，
+\(h(r^2)\) 在充分小的 \(r>0\) 时非零，故极限为 \(\boxed{\pi f(0,0)}\)，\(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{选择605}{283}
+将极坐标系下的二次积分
+\[
+I=\int_{\pi/4}^{\pi/2}\mathrm d\theta
+\int_0^{2\sin\theta}f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr
+\]
+化为直角坐标系下的二次积分，则 $I$ 等于（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_0^1\mathrm dx\int_x^{\sqrt{1-x^2}}f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_0^1\mathrm dx\int_{1-\sqrt{1-x^2}}^x f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_0^1\mathrm dy\int_0^y f(x,y)\,\mathrm dx
++\int_1^2\mathrm dy\int_0^{\sqrt{2y-y^2}}f(x,y)\,\mathrm dx$
+\item $\displaystyle\int_0^1\mathrm dy\int_y^{\sqrt{2y-y^2}}f(x,y)\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(r\le2\sin\theta\) 等价于 \(x^2+(y-1)^2\le1\)，
+而 \(\pi/4\le\theta\le\pi/2\) 等价于 \(0\le x\le y\)。
+故 \(0\le y\le2\)，\(0\le x\le\min(y,\sqrt{2y-y^2})\)，
+在 \(0<y\le2\) 时，两上界之差的符号可由
+\(2y-y^2-y^2=2y(1-y)\) 判定。因此
+\[
+I=\int_0^1dy\int_0^yf(x,y)\,dx+
+\int_1^2dy\int_0^{\sqrt{2y-y^2}}f(x,y)\,dx.
+\]
+故 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择606}{283}
+设函数 $f(x,y)$ 连续，则
+\[
+\int_1^2\mathrm dx\int_x^2 f(x,y)\,\mathrm dy
++\int_1^2\mathrm dy\int_y^{4-y}f(x,y)\,\mathrm dx=(\quad).
+\]
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_1^2\mathrm dx\int_1^{4-x}f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_1^2\mathrm dx\int_x^{4-x}f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_1^2\mathrm dy\int_1^{4-y}f(x,y)\,\mathrm dx$
+\item $\displaystyle\int_1^2\mathrm dy\int_y^2 f(x,y)\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+第一部分换序为 \(1\le y\le2,\ 1\le x\le y\)；
+第二部分为 \(1\le y\le2,\ y\le x\le4-y\)。
+二者合并成 \(1\le y\le2,\ 1\le x\le4-y\)，即
+\[
+\boxed{\int_1^2dy\int_1^{4-y}f(x,y)\,dx},
+\]
+故 \(\boxed{\mathrm C}\)。
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+  \fill[blue!9] (1,1) -- (3,1) -- (2,2) -- (1,2) -- cycle;
+  \draw[->] (0,0) -- (3.7,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.7) node[above] {$y$};
+  \draw[thick] (1,1) -- (3,1) -- (2,2) -- (1,2) -- cycle;
+  \draw[dashed] (1,1) -- (2,2) node[above] {$y=x$};
+  \node[above right] at (2.54,1.47) {$x+y=4$};
+  \node[left] at (1,1.5) {$x=1$};
+  \node at (1.22,1.72) {$D_1$};
+  \node at (2.09,1.31) {$D_2$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\problem{选择607}{284}
+将极坐标系下的二次积分
+\[
+I=\int_0^{\pi/4}\mathrm d\theta
+\int_0^{2\sin\theta}f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr
++\int_{\pi/4}^{\pi/2}\mathrm d\theta
+\int_0^{1/\sin\theta}f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr
+\]
+化为直角坐标系下的二次积分，则 $I=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_0^1\mathrm dx\int_1^{1+\sqrt{1-x^2}} f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_0^1\mathrm dx\int_{1-\sqrt{1-x^2}}^1 f(x,y)\,\mathrm dy$
+\item $\displaystyle\int_0^1\mathrm dy\int_{\sqrt{2y-y^2}}^1 f(x,y)\,\mathrm dx$
+\item $\displaystyle\int_0^1\mathrm dy\int_{-\sqrt{2y-y^2}}^0 f(x,y)\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+首区域是圆盘 \(x^2+(y-1)^2\le1\) 内 \(x\ge y\ge0\) 部分；
+第二区域为 \(0\le x\le y\le1\)，且
+\(x^2\le y^2\le2y-y^2\)，所以也在该圆盘内。
+在首区域，\(y\le x\) 与 \(x^2+y^2\le2y\) 联立给出 \(y\le1\)。
+合并得到
+\(0\le y\le1,\ 0\le x\le\sqrt{2y-y^2}\)。
+因此
+\[
+I=\int_0^1dx\int_{1-\sqrt{1-x^2}}^1f(x,y)\,dy,
+\]
+故 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择608}{284}
+设区域 $D$ 由曲线 $y=\sin x$、$x=\pm\frac{\pi}{2}$、$y=1$ 围成，则
+\[
+\iint_D(x^5y-1)\,\mathrm dx\,\mathrm dy=(\quad).
+\]
+\par (A) $\pi$\quad (B) $2$\quad (C) $-2$\quad (D) $-\pi$
+\end{tcolorbox}
+\begin{solution}
+区域为 \(-\pi/2\le x\le\pi/2,\ \sin x\le y\le1\)。
+将 \(x^5y\) 先对 \(y\) 积分为
+\(x^5\cos^2x/2\)，关于 \(x\) 为奇函数，积分为0。
+区域面积 \(\int_{-\pi/2}^{\pi/2}(1-\sin x)dx=\pi\)，
+故原积分为 \(-\pi\)，\(\boxed{\mathrm D}\)。
+\end{solution}
+
+\subsection{填空题}
+
+\problem{填空609}{284}
+\[
+\int_0^1\mathrm dx\int_{x^2}^1\frac{xy}{\sqrt{1+y^3}}\,\mathrm dy
+=\underline{\qquad\qquad}.
+\]
+\end{tcolorbox}
+\begin{solution}
+区域换序为 \(0\le y\le1,\ 0\le x\le\sqrt y\)，故
+\[
+I=\frac12\int_0^1\frac{y^2}{\sqrt{1+y^3}}dy
+=\left[\frac{\sqrt{1+y^3}}3\right]_0^1
+=\boxed{\frac{\sqrt2-1}{3}}.
+\]
+\end{solution}
+
+\problem{填空610}{285}
+设 $f(x)=\displaystyle\int_1^x e^{-y^2}\,\mathrm dy$，
+则 $\displaystyle\int_0^1f(x)\,\mathrm dx=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+\begin{solution}
+\(f(x)=-\int_x^1e^{-y^2}dy\)，换序后
+\[
+\int_0^1f(x)dx=-\int_0^1ye^{-y^2}dy
+=\boxed{\frac{e^{-1}-1}{2}}.
+\]
+\end{solution}
+
+\problem{填空611}{285}
+交换积分次序，
+\[
+\int_0^1\mathrm dx\int_{-\sqrt{x}}^{\sqrt{x}}f(x,y)\,\mathrm dy
++\int_1^4\mathrm dx\int_{x-2}^{\sqrt{x}}f(x,y)\,\mathrm dy
+=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+第一部分在 \(-1\le y\le1\) 上给出 \(y^2\le x\le1\)。
+第二部分由 \(x-2\le y\le\sqrt{x}\) 得
+\(-1\le y\le2\)，且 \(x\le y+2\)。
+当 \(-1\le y\le1\)，对第二部分有 \(x\ge1\)，所以
+\(y\le\sqrt x\) 自动成立，且 \(y+2\le3\)。此片为 \(1\le x\le y+2\)。
+当 \(1\le y\le2\)，由 \(y\le\sqrt x\) 得 \(x\ge y^2\ge1\)，
+而 \(y+2\le4\)。此片为 \(y^2\le x\le y+2\)；对 \(y>1\)，
+第一部分不再有水平切片。
+合并两区间可得同一个水平切片，故
+\[
+\boxed{\int_{-1}^2\mathrm dy\int_{y^2}^{y+2}f(x,y)\,\mathrm dx}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.95cm]
+  \fill[blue!8] (1,-1) plot[domain=-1:2,samples=42] ({\x*\x},\x) -- cycle;
+  \draw[->] (-0.52,0) -- (4.6,0) node[right] {$x$};
+  \draw[->] (0,-1.45) -- (0,2.55) node[above] {$y$};
+  \draw[thick] (1,-1) plot[domain=-1:2,samples=42] ({\x*\x},\x) -- cycle;
+  \draw[dashed] (1,-1) -- (1,1);
+  \draw[blue!60!black,semithick] (0.25,0.5) -- (2.5,0.5);
+  \node[above left] at (2.55,1.6) {$x=y^2$};
+  \node[below right] at (2.48,0.48) {$x=y+2$};
+  \node[right] at (1,-1) {$(1,-1)$};
+  \node[above] at (4,2) {$(4,2)$};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\problem{填空612}{285}
+化为极坐标系下的二次积分：
+\[
+\int_0^1\mathrm dx\int_0^{1-x}f(x,y)\,\mathrm dy
+=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+第一象限三角形 \(x+y\le1\) 给出
+\(0\le\theta\le\pi/2,\ 0\le r\le1/(\cos\theta+\sin\theta)\)，
+故
+\[
+\boxed{\int_0^{\pi/2}d\theta
+\int_0^{1/(\cos\theta+\sin\theta)}
+f(r\cos\theta,r\sin\theta)\,r\,dr}.
+\]
+\end{solution}
+
+\problem{填空613}{285}
+化为极坐标系下的二次积分：
+\[
+\int_0^1\mathrm dy\int_{-y}^{\sqrt{2y-y^2}}
+(x^2+y^2)\,\mathrm dx
+=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+区域是 \(0\le y\le1,\ -y\le x\le\sqrt{2y-y^2}\)，
+即圆 \(r\le2\sin\theta\) 内再限制
+\(r\sin\theta\le1,\ x\ge-y\)。
+原式在 \(x<0\) 一侧的圆盘约束由 \(x\ge-y\) 自动满足，
+因为 \(x^2+y^2\le2y^2\le2y\)。
+故 \(0\le\theta\le3\pi/4\)；
+在 \([0,\pi/4]\) 径向上界为 \(2\sin\theta\)，
+在 \([\pi/4,3\pi/4]\) 上界为 \(1/\sin\theta\)。
+由 \((x^2+y^2)dA=r^3dr\,d\theta\)，得
+\[
+\boxed{\int_0^{\pi/4}d\theta\int_0^{2\sin\theta}r^3dr+
+\int_{\pi/4}^{3\pi/4}d\theta\int_0^{1/\sin\theta}r^3dr}.
+\]
+\end{solution}
+
+\problem{填空614}{285}
+化为先对 $x$ 后对 $y$ 的二次积分：
+\[
+\int_{-\pi/4}^{\pi/2}\mathrm d\theta
+\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr
+=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+圆 \(r\le2\cos\theta\) 为 \((x-1)^2+y^2\le1\)，
+角度 \(-\pi/4\le\theta\le\pi/2\) 给出 \(y\ge-x\)。
+圆盘给出 \(-1\le y\le1\) 和
+\(1-\sqrt{1-y^2}\le x\le1+\sqrt{1-y^2}\)，角域还要求 \(x\ge-y\)。
+当 \(y\ge0\) 时圆盘左界已保证该条件；当 \(-1\le y\le0\) 时，
+令 \(s=-y\)，由 \(1-s^2\ge(1-s)^2\) 得
+\(1-\sqrt{1-y^2}\le-y\)。故按先 \(x\) 后 \(y\) 为
+\[
+\boxed{
+\int_{-1}^{0}dy\int_{-y}^{1+\sqrt{1-y^2}}f(x,y)dx+
+\int_0^{1}dy\int_{1-\sqrt{1-y^2}}^{1+\sqrt{1-y^2}}f(x,y)dx}.
+\]
+\end{solution}
+
+\problem{填空615}{286}
+设区域 $D$ 为 $x^2+y^2\le1$，$D_1$ 为 $D$ 在第一象限的部分，而
+\[
+\iint_D[f(x^2)+f(y^2)]\,\mathrm d\sigma
+=k\iint_{D_1}f(x^2)\,\mathrm d\sigma,
+\]
+则 $k=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+圆盘关于两坐标轴对称，两个被积函数都分别关于 \(x,y\) 为偶函数。
+第一象限内的四分之一圆盘关于直线 \(x=y\) 对称，故
+\[
+\iint_D[f(x^2)+f(y^2)]d\sigma
+=4\iint_{D_1}f(x^2)d\sigma+
+4\iint_{D_1}f(y^2)d\sigma
+=8\iint_{D_1}f(x^2)d\sigma.
+\]
+普适系数 \(\boxed{k=8}\)；若积分碰巧为0，
+对那个特殊函数单独而言 \(k\) 不唯一。
+\end{solution}
+
+\problem{填空616}{286}
+设 $f(x)$ 连续，且 $f(0)=1$，则
+\[
+\lim_{t\to0}
+\frac{\displaystyle\int_0^{t^2}\mathrm dx
+\int_0^x xf(y)\,\mathrm dy}{t^6}
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+连续且 \(f(0)=1\) 给出
+\(\int_0^xf(y)dy=x+o(x)\)（\(x\downarrow0\)），
+因此
+\[
+\int_0^{t^2}dx\int_0^x xf(y)dy
+=\int_0^{t^2}(x^2+o(x^2))dx
+=\frac{t^6}{3}+o(t^6).
+\]
+严格地，令 \(\omega(s)=\sup_{0\le y\le s}|f(y)-1|\)，
+则 \(\omega(s)\to0\)。分子与 \(t^6/3\) 之差的绝对值
+至多为 \(\omega(t^2)t^6/3\)，所以两侧极限均为 \(\boxed{1/3}\)。
+\end{solution}
+
+\problem{填空617}{286}
+设区域 $D:x^2+y^2\le R^2$，则
+\[
+\iint_D\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)
+\,\mathrm dx\,\mathrm dy
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对圆盘 \(D\)，由极坐标
+\(\iint_Dx^2\,dA=\iint_Dy^2\,dA=\pi R^4/4\)，故
+\[
+\boxed{\frac{\pi R^4}{4}
+\left(\frac1{a^2}+\frac1{b^2}\right)},\qquad a,b\ne0.
+\]
+\end{solution}
+
+\problem{填空618}{286}
+设
+\[
+F(t)=\iint_Df(|x|)\,\mathrm dx\,\mathrm dy,
+\]
+其中 $f(x)$ 在 $[0,+\infty)$ 内连续，
+$D$ 为 $|y|\le|x|\le t$，则
+$F'(t)=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+\begin{solution}
+对 \(t\ge0\)，
+\[
+F(t)=\int_{-t}^t dx\int_{-|x|}^{|x|}f(|x|)dy
+=4\int_0^t xf(x)dx.
+\]
+故 \(\boxed{F'(t)=4tf(t)}\)（\(t>0\)）。
+若对 \(t<0\) 按空域令 \(F(t)=0\)，则 \(F\) 在零点的两侧导数均为零。
+\end{solution}
+
+\problem{填空619}{287}
+设
+\[
+f(x)=g(x)=\begin{cases}
+a,&0\le x\le1,\\0,&\text{其他},
+\end{cases}\qquad a>0.
+\]
+若 $D$ 表示全平面，则
+\[
+I=\iint_D f(x)g(y-x)\,\mathrm dx\,\mathrm dy
+=\underline{\hspace{2.5cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+函数积仅在 \(0\le x\le1,\ x\le y\le x+1\)
+的平行四边形上为 \(a^2\)，其余为0；
+该区域面积为1，故 \(\boxed{I=a^2}\)。
+\end{solution}
+
+\problem{填空620}{287}
+设平面区域 $D$ 由直线 $y=x$、圆 $x^2+y^2=2y$
+及 $y$ 轴围成，则二重积分
+\[
+\iint_Dxy\,\mathrm d\sigma=\underline{\hspace{2.5cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+三条边依次为 \(y\) 轴、直线 \(y=x\)、
+圆上弧 \(y=1+\sqrt{1-x^2}\)，即
+\(0\le x\le1,\ x\le y\le1+\sqrt{1-x^2}\)。
+\[
+\iint_Dxy\,dA
+=\int_0^1x[1-x^2+\sqrt{1-x^2}]dx
+=\frac14+\frac13=\boxed{\frac7{12}}.
+\]
+以极坐标另验。由边界取 \(\pi/4\le\theta\le\pi/2\)，
+\(0\le r\le2\sin\theta\)，包括面积元后的径向积分为
+\[
+\cos\theta\sin\theta\int_0^{2\sin\theta}r^3\,\mathrm dr
+=4\cos\theta\sin^5\theta .
+\]
+对 \(\theta\) 积分即得
+\(\frac23[\sin^6\theta]_{\pi/4}^{\pi/2}=7/12\)。
+书后答案末值一致，但其积分中间一行漏写了系数 \(2/3\)。
+\end{solution}
+
+\problem{填空621}{287}
+设
+\[
+\begin{aligned}
+I={}&\int_0^{a/\sqrt2}e^{-y^2}\,\mathrm dy\int_0^y e^{-x^2}\,\mathrm dx\\
+&+\int_{a/\sqrt2}^a e^{-y^2}\,\mathrm dy
+\int_0^{\sqrt{a^2-y^2}}e^{-x^2}\,\mathrm dx,
+\end{aligned}
+\]
+则 $\displaystyle\lim_{a\to0^+}\frac I{a^2}
+=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+两个积分合并成
+\(D_a=\{x^2+y^2\le a^2,\ 0\le x\le y\}\)，
+即 \(0\le r\le a,\ \pi/4\le\theta\le\pi/2\)。
+\[
+I=\int_{\pi/4}^{\pi/2}d\theta\int_0^a e^{-r^2}rdr
+=\frac{\pi}{8}(1-e^{-a^2}),
+\]
+所以 \(\boxed{\lim_{a\to0^+}I/a^2=\pi/8}\)。
+\end{solution}
+
+\problem{填空622}{288}
+设函数 $f(x,y)$ 在区域
+\[
+D:\ y\le x^2,\quad x\le1,\quad y\ge0
+\]
+上连续且
+\[
+xy\left(\iint_D f(x,y)\,\mathrm d\sigma\right)
+=f(x,y)-9,
+\]
+则 $f(x,y)=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+若原式中的积分存在且有限，记 \(C=\iint_D f\,\mathrm d\sigma\)，则题设强制 \(f(x,y)=9+Cxy\)。按原印区域 \(D=\{x\le1,\,0\le y\le x^2\}\)，取 \(-R\le x\le1\) 截断，所得积分为
+\[
+\int_{-R}^1\left(9x^2+\frac C2 x^5\right)\,\mathrm dx
+=3(1+R^3)+\frac C{12}(1-R^6).
+\]
+若 \(C\ne0\)，最高次项 \(-CR^6/12\) 导致发散；
+若 \(C=0\)，仍有 \(3R^3\) 发散。故积分在该自然穷尽下
+没有有限极限，尤其不可能在 \(D\) 上绝对可积。
+按原印条件，无满足积分为有限值的连续函数。
+若另补下界 \(x\ge0\)，则由同一积分得 \(C=3+C/12\)，于是
+\(\boxed{f(x,y)=9+\tfrac{36}{11}xy}\)。
+
+书后答案为 \(36xy+9\)，推导中将题面的一次因子 \(C\)
+改成了 \(C^2\)。即使把区域补成 \(0\le x\le1\)，
+对书后函数直接积分也只得到 \(C=3+36/12=6\)，
+代回原式左端为 \(6xy\)，右端为 \(36xy\)，两者不恒等。
+\end{solution}
+
+\problem{填空623}{288}
+二次积分
+\[
+\int_0^1\mathrm dx\int_x^1
+x e^{x^2/y^2}\,\mathrm dy
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+原积分域可写为 \(0\le x\le y\le1\)。
+在 \(y>0\) 时，被积函数满足 \(0\le x e^{x^2/y^2}\le ex\)，
+故在唯一未定义点 \((0,0)\) 补值 \(0\) 后连续，可以换序。
+取 \(0\le y\le1,\ 0\le x\le y\)，
+对固定 \(y>0\) 令 \(u=x^2/y^2\)，则
+\[
+I=\int_0^1dy\,\frac{y^2}{2}\int_0^1e^u du
+=\boxed{\frac{e-1}{6}}.
+\]
+\end{solution}
+
+\problem{填空624}{288}
+位于两圆 $r=2\sin\theta$、$r=4\sin\theta$
+之间的均匀薄片的质心坐标为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+两圆对应以 \((0,1)\)、\((0,2)\) 为圆心、
+以1、2为半径的相内切圆盘。
+薄片为大盘扣小盘，其面积 \(4\pi-\pi=3\pi\)，
+关于 \(y\) 轴对称，故 \(\bar x=0\)，
+\[
+\bar y=\frac{(4\pi)\cdot2-\pi\cdot1}{3\pi}=\frac73.
+\]
+质心为 \(\boxed{(0,7/3)}\)。
+\end{solution}
+
+\subsection{解答题}
+
+\problem{解答625}{288}
+比较
+\[
+I_1=\iint_D(x^2-y^2)\,\mathrm d\sigma,\qquad
+I_2=\iint_D\sqrt{x^2-y^2}\,\mathrm d\sigma
+\]
+的大小，其中
+$D:(x-2)^2+y^2\le1$。
+\end{tcolorbox}
+\begin{solution}
+在圆盘 \(D:(x-2)^2+y^2\le1\) 上，
+\(y^2\le1-(x-2)^2\)，因此
+\[
+x^2-y^2\ge x^2-1+(x-2)^2
+=1+2(x-1)^2\ge1.
+\]
+对于 \(u\ge1\) 有 \(u\ge\sqrt{u}\)；
+除 \((x,y)=(1,0)\) 外几乎处处严格大于。
+故在正面积区域积分可知
+\[
+\boxed{I_1>I_2}.
+\]
+\end{solution}
+
+\problem{解答626}{289}
+估计积分
+\[
+I=\iint_D\sqrt{(x+y)xy}\,\mathrm dx\,\mathrm dy
+\]
+的值，其中 $D$ 是矩形域
+$0\le x\le2,\ 0\le y\le2$。
+\end{tcolorbox}
+\begin{solution}
+题目要求\textbf{估计}而非必须求闭式值。原PDF根号确为
+\(\sqrt{(x+y)xy}\)，矩形 \(D=[0,2]^2\) 上被积函数非负。
+由算术--几何平均不等式
+\(x+y\ge2\sqrt{xy}\)，得到
+\[
+\sqrt{(x+y)xy}\ge\sqrt2\,(xy)^{3/4}.
+\]
+因此
+\[
+I\ge \sqrt2\left(\int_0^2 x^{3/4}\,dx\right)^2
+=\sqrt2\left(\frac47\,2^{7/4}\right)^2
+=\frac{256}{49}.
+\]
+另一方面，由柯西--施瓦茨不等式
+\[
+I^2\le |D|\iint_D(x+y)xy\,dx\,dy
+=4\left(\frac{16}{3}+\frac{16}{3}\right)=\frac{128}{3}.
+\]
+故有严格的上下界估计
+\[
+\boxed{\frac{256}{49}<I<8\sqrt{\frac23}}.
+\]
+严格号成立，因为两种不等式均不可能在整个正面积区域处处取等。
+还可精确计算。由对称性取 \(0\le y\le x\le2\) 后乘 \(2\)。
+对固定 \(x>0\) 令 \(y=xs\)，则根式为 \(x^{3/2}\sqrt{s(1+s)}\)，
+内层微分 \(\mathrm dy=x\,\mathrm ds\)。所以
+\[
+I=2\int_0^2x^{5/2}\,\mathrm dx\int_0^1\sqrt{s(1+s)}\,\mathrm ds
+=\frac{2^{11/2}}7\int_0^1\sqrt{s(1+s)}\,\mathrm ds.
+\]
+令 \(w=2s+1\)，后一积分为 \(\tfrac14\int_1^3\sqrt{w^2-1}\,\mathrm dw\)。
+一个原函数为
+\(\bigl[w\sqrt{w^2-1}-\ln(w+\sqrt{w^2-1})\bigr]/2\)，于是
+\[
+I=\frac{48-4\sqrt2\ln(3+2\sqrt2)}7\approx5.432628.
+\]
+\end{solution}
+
+\problem{解答627}{289}
+计算
+\[
+\iint_D|y-x^2|\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D:|x|\le1,\ 0\le y\le2$。
+\end{tcolorbox}
+\begin{solution}
+对固定 \(|x|\le1\)，分 \(y=x^2\) 计算：
+\[
+\int_0^2|y-x^2|\,dy
+=\frac{x^4}{2}+\frac{(2-x^2)^2}{2}
+=2-2x^2+x^4.
+\]
+故原积分
+\(\displaystyle 2\int_0^1(2-2x^2+x^4)dx
+=\boxed{\frac{46}{15}}\)。
+\end{solution}
+
+\problem{解答628}{289}
+计算积分
+\[
+I=\iint_D\bigl||x+y|-2\bigr|\,\mathrm dx\,\mathrm dy,
+\]
+其中
+$D=\{(x,y)\mid0\le x\le2,\ -2<y\le2\}$。
+\end{tcolorbox}
+\begin{solution}
+边界 \(y=-2\) 不影响积分值。令 \(z=x+y\)，
+固定 \(z\)，由 \(y=z-x\) 得
+\(\max(0,z-2)\le x\le\min(2,z+2)\)。变量替换 \((x,y)\mapsto(x,z)\)
+的雅可比绝对值为 $1$，故应按下面的 \(x\) 区间长度加权：
+\[
+w(z)=\begin{cases}z+2,&-2\le z\le0,\\
+2,&0\le z\le2,\\4-z,&2\le z\le4.\end{cases}
+\]
+故
+\[
+I=\int_{-2}^0(2+z)(z+2)dz+
+\int_0^2(2-z)2dz+
+\int_2^4(z-2)(4-z)dz=\frac83+4+\frac43=\boxed{8}.
+\]
+\end{solution}
+
+\problem{解答629}{290}
+计算
+\[
+\iint_D(x+y)\operatorname{sgn}(x-y)\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D:0\le x\le1,\ 0\le y\le1$。
+\end{tcolorbox}
+\begin{solution}
+正方形在交换 \(x,y\) 下不变，
+\(x+y\) 对称而 \(\operatorname{sgn}(x-y)\) 反对称；
+对角线测度为0，故 \(I=-I\)，即 \(\boxed{I=0}\)。
+\end{solution}
+
+\problem{解答630}{290}
+计算
+\[
+I=\iint_D(x^2+y^2)\operatorname{sgn}(1-x^2-y^2)\,\mathrm d\sigma,
+\]
+其中 $D:0\le x\le1,\ 0\le y\le1$。
+\end{tcolorbox}
+\begin{solution}
+在单位正方形中，\(\operatorname{sgn}(1-r^2)\)
+在第一象限单位圆内为正、外为负。
+故
+\[
+I=2\iint_{\substack{r\le1\\x,y\ge0}}r^2dA-
+\iint_{[0,1]^2}(x^2+y^2)dA
+=2\frac{\pi}{8}-\frac23
+=\boxed{\frac{\pi}{4}-\frac23}.
+\]
+\end{solution}
+
+\problem{解答631}{290}
+计算
+\[
+I=\iint_D|\cos(x+y)|\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D$ 是由直线 $y=x$、$y=0$、$x=\frac\pi2$ 所围成的区域。
+\end{tcolorbox}
+\begin{solution}
+区域为 \(0\le x\le\pi/2,\ 0\le y\le x\)。
+当 \(x\le\pi/4\)，\(\cos(x+y)\ge0\)；
+当 \(x\ge\pi/4\)，在 \(y=\pi/2-x\) 变号。
+因此
+\[
+\begin{aligned}
+I&=\int_0^{\pi/4}(\sin2x-\sin x)dx\\
+&\quad+\int_{\pi/4}^{\pi/2}(2-\sin x-\sin2x)dx
+=\boxed{\frac{\pi}{2}-1}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{解答632}{291}
+设
+\[
+f(x,y)=\begin{cases}
+1,&0\le x\le1,\ 0\le y\le1,\\
+0,&\text{其他},
+\end{cases}
+\]
+$D$ 是由 $x=0$、$y=0$ 及 $x+y=t$ 围成的区域，求
+\[
+F(t)=\iint_D f(x,y)\,\mathrm d\sigma.
+\]
+\end{tcolorbox}
+\begin{solution}
+当 \(t<0\)，三角形落在第三象限，与单位正方形仅在原点相交。
+当 \(t=0\)，区域退化为原点。两种情况均有 \(F(t)=0\)。
+对 \(t>0\)，\(f\) 为单位正方形的指示函数，
+故 \(F(t)\) 是 \([0,1]^2\cap\{x+y\le t\}\) 的面积。
+当 \(0<t\le1\) 为直角三角形面积 \(t^2/2\)；
+当 \(1<t\le2\) 从单位正方形扣除边长 \(2-t\) 的角三角形；
+当 \(t\ge2\) 为整个单位正方形。
+\[
+\boxed{F(t)=
+\begin{cases}0,&t\le0,\\
+t^2/2,&0<t\le1,\\
+1-(2-t)^2/2,&1<t\le2,\\
+1,&t>2.\end{cases}}
+\]
+\end{solution}
+
+\problem{解答633}{291}
+设 $D$ 是由圆弧
+$x^2+y^2=2$（$x\ge1,\ y\ge0$）、直线 $x=1$ 及 $x$ 轴围成的区域，计算二重积分
+\[
+I=\iint_D\frac1{(1+x^2+y^2)^{3/2}}\,\mathrm d\sigma.
+\]
+\end{tcolorbox}
+\begin{solution}
+区域在极坐标下为
+\(0\le\theta\le\pi/4,\ \sec\theta\le r\le\sqrt2\)。
+因 \(\int r(1+r^2)^{-3/2}dr=-(1+r^2)^{-1/2}\)，
+\[
+\begin{aligned}
+I&=\int_0^{\pi/4}
+\left(\frac1{\sqrt{1+\sec^2\theta}}-\frac1{\sqrt3}\right)d\theta\\
+&=\int_0^{\pi/4}\frac{\cos\theta}{\sqrt{1+\cos^2\theta}}d\theta
+-\frac{\pi}{4\sqrt3}\\
+&=\arcsin\frac12-\frac{\pi}{4\sqrt3}
+=\boxed{\frac\pi6-\frac{\pi}{4\sqrt3}}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{解答634}{291}
+设 $f(x,y)$ 连续，且
+\[
+f(x,y)=x+y+\iint_D f(u,v)\,\mathrm du\,\mathrm dv,
+\]
+$D$ 为 $x^2+y^2\le2x$，求 $f(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+令常数 \(C=\iint_Df(u,v)\,du\,dv\)，
+则 \(f(x,y)=x+y+C\)。
+圆盘 \(D:(x-1)^2+y^2\le1\) 面积为 \(\pi\)，
+且 \(\iint_Du\,dA=\pi,\ \iint_Dv\,dA=0\)。
+所以 \(C=\pi+\pi C\)，从而
+\[
+\boxed{f(x,y)=x+y+\frac{\pi}{1-\pi}}.
+\]
+代回原积分方程可直接验证。
+\end{solution}
+
+\problem{解答635}{292}
+计算
+\[
+I=\iint_D\frac{\sqrt{x^2+y^2}}
+{\sqrt{4a^2-x^2-y^2}}\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D$ 是由曲线
+$y=-a+\sqrt{a^2-x^2}$（$a>0$）和直线 $y=-x$ 围成的区域。
+\end{tcolorbox}
+\begin{solution}
+由 \(y=-a+\sqrt{a^2-x^2}\) 得圆弧
+\(x^2+(y+a)^2=a^2\) 的上半支。
+联立圆与 \(y=-x\) 得 \(2x(x-a)=0\)，且两解均在上半支，
+所以交点为 \((0,0)\)、\((a,-a)\)。在两边界之间，
+\(x\ge0,\ -x\le y\le0\) 且 \(x^2+(y+a)^2\le a^2\)。
+反过来，这些条件排除了圆的下半支（因为 \(x\le a\) 导致 \(y\ge-a\)），
+故恰好给出所求区域。
+原题闭区域位于第四象限的楔形区内，极坐标满足
+\[
+-\frac{\pi}{4}\le\theta\le0,\qquad
+0\le r\le-2a\sin\theta .
+\]
+被积函数为 \(r/\sqrt{4a^2-r^2}\)，乘极坐标Jacobian后，
+\[
+I=\int_{-\pi/4}^{0}d\theta
+\int_0^{-2a\sin\theta}
+\frac{r^2}{\sqrt{4a^2-r^2}}\,dr.
+\]
+固定 \(\theta\)，令 \(r=2a\sin\varphi\)；
+因 \(-\theta\in[0,\pi/4]\)，有 \(0\le\varphi\le-\theta\)，所以
+\[
+\int_0^{-2a\sin\theta}\frac{r^2\,dr}{\sqrt{4a^2-r^2}}
+=4a^2\int_0^{-\theta}\sin^2\varphi\,d\varphi
+=a^2(-2\theta+\sin2\theta).
+\]
+于是
+\[
+I=a^2\left[-\theta^2-\frac12\cos2\theta\right]_{-\pi/4}^{0}
+=\boxed{a^2\left(\frac{\pi^2}{16}-\frac12\right)}.
+\]
+其中 \(a>0\) 且区域内 \(r\le\sqrt2a<2a\)，分母没有零点。
+\end{solution}
+
+\problem{解答636（i）}{292}
+计算下列二重积分：（i）
+\[
+\iint_{D_1}(x+y)^2\,\mathrm dx\,\mathrm dy,
+\quad D_1:\ 2x\le x^2+y^2\le4x.
+\]
+\end{tcolorbox}
+\begin{solution}
+设 \(x=r\cos\theta,\ y=r\sin\theta\)。
+条件 \(2x\le x^2+y^2\le4x\) 等价于
+\(-\pi/2\le\theta\le\pi/2\) 且
+\(2\cos\theta\le r\le4\cos\theta\)。
+因为 \((x+y)^2dA=r^3(\cos\theta+\sin\theta)^2dr\,d\theta\)，
+\[
+\begin{aligned}
+I&=\int_{-\pi/2}^{\pi/2}(\cos\theta+\sin\theta)^2
+\int_{2\cos\theta}^{4\cos\theta}r^3dr\,d\theta\\
+&=60\int_{-\pi/2}^{\pi/2}
+\cos^4\theta\left(\cos^2\theta+2\sin\theta\cos\theta+\sin^2\theta\right)d\theta\\
+&=60\left(\frac{5\pi}{16}+\frac{\pi}{16}\right)
+=\boxed{\frac{45\pi}{2}}.
+\end{aligned}
+\]
+中间的奇函数项对称积分为零。
+\end{solution}
+
+\problem{解答636（ii）}{292}
+计算下列二重积分：（ii）
+\[
+\iint_{D_2}(x+y)\,\mathrm dx\,\mathrm dy,
+\quad D_2:\ x^2+y^2\le x+y.
+\]
+\end{tcolorbox}
+\begin{solution}
+区域 \(x^2+y^2\le x+y\) 是
+\[
+(x-\tfrac12)^2+(y-\tfrac12)^2\le\tfrac12
+\]
+的闭圆盘，面积为 \(\pi/2\)，中心 \((1/2,1/2)\)。
+线性函数 \(x+y\) 在圆盘上的平均值等于中心函数值1
+（由中心对称，\(\iint_D(x-\tfrac12)=\iint_D(y-\tfrac12)=0\)）。
+故
+\[
+\boxed{\iint_D(x+y)\,dx\,dy=\frac{\pi}{2}}.
+\]
+\end{solution}
+
+\problem{解答637}{292}
+计算
+\[
+I=\iint_D(x^2+y^2)\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D$ 是由 $y=2$、$x=2$、$x+y=0$ 及
+$x^2+y^2=1$ 所围的区域。
+\end{tcolorbox}
+\begin{solution}
+四条边所围有界区域为三角形
+\[
+T=\{(x,y):x\le2,\ y\le2,\ x+y\ge0\}
+\]
+去掉其中位于 \(x^2+y^2<1\) 的半圆盘 \(H\)；
+仅取界线不影响积分。
+三角形顶点为 \((2,2),(2,-2),(-2,2)\)。
+按先 \(y\) 后 \(x\) 积分，
+\[
+\begin{aligned}
+\iint_T(x^2+y^2)\,dx\,dy
+&=\int_{-2}^{2}dx\int_{-x}^{2}(x^2+y^2)\,dy\\
+&=\int_{-2}^{2}\left(2x^2+\frac83+\frac43x^3\right)dx
+=\frac{64}{3}.
+\end{aligned}
+\]
+半圆盘 \(H\) 由 \(0\le r\le1\) 及
+\(-\pi/4\le\theta\le3\pi/4\) 描述，故
+\[
+\iint_H(x^2+y^2)\,dx\,dy
+=\int_{-\pi/4}^{3\pi/4}d\theta\int_0^1r^3\,dr
+=\frac\pi4.
+\]
+相减得
+\[
+\boxed{I=\frac{64}{3}-\frac{\pi}{4}}.
+\]
+注意这里被扣除的是\emph{半圆盘}，不是四分之一圆盘。
+\end{solution}
+
+\problem{解答638}{293}
+设 $f(t)$ 连续，且满足
+\[
+f(t)=t^2+\iint_{x^2+y^2\le t^2}
+f(\sqrt{x^2+y^2})\,\mathrm d\sigma,
+\]
+求 $f(t)$。
+\end{tcolorbox}
+\begin{solution}
+设 \(t\ge0\)。极坐标将题设化为
+\[
+f(t)=t^2+2\pi\int_0^t r f(r)\,dr,\qquad f(0)=0.
+\]
+微分得 \(f'(t)=2t+2\pi t f(t)\)，
+即 \((1+\pi f)'=2\pi t(1+\pi f)\)，故
+\(1+\pi f(t)=e^{\pi t^2}\)。
+对 \(t<0\)，原区域只依赖 \(t^2\)，
+故 \(f(t)=f(-t)\)。因此
+\[
+\boxed{f(t)=\frac{e^{\pi t^2}-1}{\pi}}\quad(t\in\mathbb R).
+\]
+代回核验。任给 \(t\in\mathbb R\)，
+\[
+2\pi\int_0^{|t|} r f(r)\,\mathrm dr
+=\int_0^{|t|}2r(e^{\pi r^2}-1)\,\mathrm dr
+=\frac{e^{\pi t^2}-1}{\pi}-t^2 .
+\]
+因此所得函数确实满足积分方程。
+\end{solution}
+
+\problem{解答639}{293}
+设 $f(t)$ 为连续奇函数，$D$ 为 $|x|\le1,\ |y|\le1$，计算
+\[
+\iint_D f(x-y)\,\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+作变量代换 \((x,y)\mapsto(y,x)\)，正方形 \(D\) 不变，
+而连续奇函数满足 \(f(y-x)=-f(x-y)\)。
+所以 \(I=-I\)，即 \(\boxed{I=0}\)。
+\end{solution}
+
+\problem{解答640}{293}
+计算二重积分
+\[
+I=\iint_D(xy^3+\sin x^3)\,\mathrm d\sigma,
+\]
+其中 $D$ 是由曲线段
+$y=x^2$（$-\frac\pi2\le x\le0$）、
+$y=-x^2$（$0\le x\le\frac\pi2$）及两条直线
+$x=\frac\pi2,\ y=\frac\pi2$ 围成的平面区域。
+\end{tcolorbox}
+\begin{solution}
+将 \(\sin x^3\) 读作 \(\sin(x^3)\)。令 \(a=\pi/2\)、\(b=\sqrt a\)。上边界 \(y=a\) 与左段 \(y=x^2\) 相交于 \(x=-b\)，故区域应取
+\[
+\{-b\le x\le0,\ x^2\le y\le a\}\;\cup\;
+\{0\le x\le a,\ -x^2\le y\le a\}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=0.95cm]
+  \pgfmathsetmacro{\upper}{pi/2}
+  \pgfmathsetmacro{\cutoff}{sqrt(\upper)}
+  \fill[blue!8]
+    plot[domain=-\cutoff:\upper,samples=81] (\x,{-\x*abs(\x)})
+    -- (\upper,\upper) -- cycle;
+  \draw[->] (-1.65,0) -- (2.08,0) node[right] {$x$};
+  \draw[->] (0,-2.68) -- (0,2.12) node[above] {$y$};
+  \draw[thick,blue!65!black]
+    plot[domain=-\cutoff:\upper,samples=81] (\x,{-\x*abs(\x)})
+    -- (\upper,\upper) -- cycle;
+  \draw[dashed] (\cutoff,{-\upper}) -- (\cutoff,\upper);
+  \node[above] at (-\cutoff,\upper) {$(-b,a)$};
+  \node[above right] at (\upper,\upper) {$(a,a)$};
+  \node[right] at (\upper,{-\upper*\upper}) {$(a,-a^2)$};
+  \node[below left] at (0,0) {$O$};
+  \node at (-0.65,0.92) {$D$};
+\end{tikzpicture}
+\end{center}
+先对 \(y\) 积分。将负半轴上的积分作代换 \(x\mapsto -x\)，在 \(0\le x\le b\) 的重叠区间内，两条竖线上的 \(xy^3\) 积分相消：
+其原函数给出相同的 \((a^4-x^8)/4\)，外面的 \(x\) 符号相反。
+正弦项的两段竖向长度分别为 \(a+x^2\) 和 \(a-x^2\)，
+乘上符号相反的正弦后相加，系数为 \(2x^2\)。于是
+\[
+I=2\int_0^b x^2\sin(x^3)\,\mathrm dx+
+\int_b^a\left[\frac{x(a^4-x^8)}4+(a+x^2)\sin(x^3)\right]\mathrm dx .
+\]
+将可直接积分的项算出，得
+\[
+\boxed{I=\frac{a^4(a^2-b^2)}8-\frac{a^{10}-b^{10}}{40}
++\frac{2-\cos(b^3)-\cos(a^3)}3+a\int_b^a\sin(x^3)\,\mathrm dx}.
+\]
+最后一项可用逐项积分的收敛级数
+\(\displaystyle a\sum_{k=0}^{\infty}
+\frac{(-1)^k(a^{6k+4}-b^{6k+4})}{(6k+4)(2k+1)!}\) 表示。
+数值为 \(I\approx-0.1975344096\)。
+
+原书图 1.5.13 把 \(y=x^2\) 与水平线在第一象限的交点画在 \(x=a\)
+处，但实际交点横坐标为 \(b=\sqrt a<a\)。因此原书的四块对称划分
+只在 \(0\le x\le b\) 的对应范围内可用。书后还把
+\(\int x^2\sin(x^3)\,\mathrm dx\) 误算成 \(\sin(x^3)/3\)，
+其一个原函数应为 \(-\cos(x^3)/3\)。
+\end{solution}
+
+\problem{解答641}{294}
+计算二重积分
+\[
+\iint_D xy\,\mathrm d\sigma,
+\]
+其中区域 $D$ 由曲线
+$r=1+\cos\theta$（$0\le\theta\le\pi$）与极轴围成。
+\end{tcolorbox}
+\begin{solution}
+极坐标 \(0\le\theta\le\pi,\ 0\le r\le1+\cos\theta\)，
+且 \(xy\,dA=r^3\cos\theta\sin\theta\,dr\,d\theta\)。
+\[
+I=\frac14\int_0^\pi\cos\theta\sin\theta(1+\cos\theta)^4d\theta.
+\]
+令 \(u=1+\cos\theta\)，则
+\[
+I=\frac14\int_0^2(u-1)u^4du
+=\frac14\left(\frac{2^6}{6}-\frac{2^5}{5}\right)
+=\boxed{\frac{16}{15}}.
+\]
+\end{solution}
+
+\problem{解答642}{294}
+设函数
+\[
+f(x,y)=\begin{cases}
+(|x|+x)y,&y\ge1,\\
+1,&y<1,
+\end{cases}
+\]
+计算二重积分
+\[
+I=\iint_D f(x,y)\,\mathrm d\sigma,
+\quad D:x^2+(y-1)^2\le1.
+\]
+\end{tcolorbox}
+\begin{solution}
+圆盘关于 \(y=1\) 对称，下半盘 \(y<1\) 的被积函数为1，
+贡献 \(\pi/2\)。
+上半盘 \(y\ge1\) 仅 \(x>0\) 时有
+\((|x|+x)y=2xy\)，故令 \(u=y-1\)，
+\[
+I_{\rm upper}
+=\int_1^2dy\int_0^{\sqrt{1-(y-1)^2}}2xy\,dx
+=\int_0^1(1+u)(1-u^2)du=\frac{11}{12}.
+\]
+所以 \(\boxed{I=\frac\pi2+\frac{11}{12}}\)。
+\end{solution}
+
+\problem{解答643（i）}{295}
+已知
+\[
+f(t)=\iint_D e^{-x-y}\,\mathrm dx\,\mathrm dy,\qquad
+D:\ x\ge0,\ y\ge0,\ 0\le x+y\le t.
+\]
+（i）求 $f(t)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+当 \(t\le0\) 时积分区域为空或退化，\(f(t)=0\)。
+当 \(t>0\)，用 \(u=x+y,\ v=x\)，反变换为
+\(x=v,\ y=u-v\)，雅可比绝对值为 \(1\)。
+三角形变为 \(0\le u\le t,\ 0\le v\le u\)，所以
+\[
+f(t)=\int_0^t\left(\int_0^u e^{-u}\,\mathrm dv\right)\mathrm du
+=\int_0^tue^{-u}du
+=\boxed{1-(t+1)e^{-t}}.
+\]
+\end{solution}
+
+\problem{解答643（ii）}{295}
+已知
+$f(t)=\displaystyle\iint_D e^{-x-y}\,\mathrm dx\,\mathrm dy$，
+其中 $D:\ x\ge0,\ y\ge0,\ 0\le x+y\le t$。
+（ii）在 $t$ 取何值时，$f(t)$ 增加得最快？
+\end{tcolorbox}
+\begin{solution}
+对 \(t>0\)，由上问 \(f'(t)=te^{-t}\)，
+且 \(f''(t)=(1-t)e^{-t}\)，故 \(f'\) 在 \((0,1)\) 上递增，
+在 \((1,+\infty)\) 上递减。
+\(t<0\) 时 \(f(t)=0\)。由 \(t>0\) 时 \(0\le f(t)\le t^2/2\)，
+得 \(f'(0)=0\)。故增长速率全局最大处为 \(\boxed{t=1}\)，最大值为 \(1/e\)。
+\end{solution}
+
+\problem{解答644}{295}
+计算
+\[
+I=\iint_D(2x^3+y^2)\min\{x^2+y^2,1\}\,\mathrm d\sigma,
+\quad D:x^2+y^2\le4,\ y\ge0.
+\]
+\end{tcolorbox}
+\begin{solution}
+上半圆盘关于 \(y\) 轴对称，奇函数 \(2x^3\) 的贡献为0。
+极坐标下 \(y^2=r^2\sin^2\theta\)，
+\(0\le r\le2,\ 0\le\theta\le\pi\)，故
+\[
+I=\left(\int_0^\pi\sin^2\theta\,d\theta\right)
+\left(\int_0^1r^5dr+\int_1^2r^3dr\right)
+=\frac\pi2\left(\frac16+\frac{15}{4}\right)
+=\boxed{\frac{47\pi}{24}}.
+\]
+\end{solution}
+
+\problem{解答645}{295}
+计算二重积分
+\[
+I=\iint_D r^2\sin\theta\,
+\sqrt{1-r^2\cos2\theta}\,\mathrm dr\,\mathrm d\theta,
+\]
+其中
+$D=\{(r,\theta)\mid0\le r\le\sec\theta,\ 
+0\le\theta\le\frac\pi4\}$。
+\end{tcolorbox}
+\begin{solution}
+原题已经以 \(dr\,d\theta\) 给出，不能再重复乘极坐标Jacobian。
+令 \(x=r\cos\theta,\ y=r\sin\theta\)。
+由 \(0\le\theta\le\pi/4,\ 0\le r\le\sec\theta\)
+得直角坐标三角形
+\(0\le y\le x\le1\)。
+因 \(r^2\cos2\theta=x^2-y^2\)，并且
+\(dx\,dy=r\,dr\,d\theta\)、\(r\sin\theta=y\)，故
+\[
+\begin{aligned}
+I&=\int_0^1dx\int_0^x y\sqrt{1-x^2+y^2}\,dy\\
+&=\frac13\int_0^1\left[1-(1-x^2)^{3/2}\right]dx.
+\end{aligned}
+\]
+取 \(x=\sin t\)，
+\(\int_0^1(1-x^2)^{3/2}dx=\int_0^{\pi/2}\cos^4t\,dt=3\pi/16\)，
+所以
+\[
+\boxed{I=\frac13-\frac{\pi}{16}}.
+\]
+\end{solution}
+
+\problem{解答646}{296}
+计算二重积分
+\[
+\iint_D(x+y)^3\,\mathrm dx\,\mathrm dy,
+\]
+其中 $D$ 是由曲线 $x=\sqrt{1+y^2}$
+与直线 $x+\sqrt2\,y=0$ 和 $x-\sqrt2\,y=0$ 围成。
+\end{tcolorbox}
+\begin{solution}
+两直线为 \(y=\pm x/\sqrt2\)，与右支双曲线
+\(x=\sqrt{1+y^2}\) 交于 \((\sqrt2,\pm1)\)，
+两直线交于原点。
+故闭区域先满足 \(0\le x\le\sqrt2\)、\(|y|\le x/\sqrt2\)，
+再在 \(1\le x\le\sqrt2\) 时去掉
+\(|y|<\sqrt{x^2-1}\) 的中间部分。
+区域关于 \(y=0\) 对称，展开
+\[
+(x+y)^3=x^3+3x^2y+3xy^2+y^3
+\]
+可知含奇数次 \(y\) 的两项积分为0。
+先在完整楔形三角域积分，再减去被双曲线切去的部分：
+\[
+\begin{aligned}
+I&=\int_0^{\sqrt2}dx\int_{-x/\sqrt2}^{x/\sqrt2}(x^3+3xy^2)\,dy\\
+&\quad-\int_1^{\sqrt2}dx
+\int_{-\sqrt{x^2-1}}^{\sqrt{x^2-1}}(x^3+3xy^2)\,dy\\
+&=\frac{3}{\sqrt2}\int_0^{\sqrt2}x^4\,dx
+-\int_1^{\sqrt2}\left(2x^3\sqrt{x^2-1}
++2x(x^2-1)^{3/2}\right)dx.
+\end{aligned}
+\]
+首项为 \(12/5\)；第二项令 \(u=x^2-1\)，
+等于
+\[
+\int_0^1(u+1)\sqrt u\,du+\int_0^1u^{3/2}du
+=\frac{16}{15}+\frac25=\frac{22}{15}.
+\]
+故
+\[
+\boxed{I=\frac{12}{5}-\frac{22}{15}=\frac{14}{15}}.
+\]
+也可直接用对称性写成
+$2\int_0^1\mathrm dy\int_{\sqrt2y}^{\sqrt{1+y^2}}(x^3+3xy^2)\,\mathrm dx$。
+书后答案这一行把对称系数 $2$ 印成 $3$，其后演算和最终数值按 $2$ 计算。
+\end{solution}
+
+\problem{解答647}{296}
+设函数 $f(x)$ 在区间 $[0,1]$ 上具有连续导数，$f(0)=1$，且满足
+\[
+\iint_{D_t}f'(x+y)\,\mathrm dx\,\mathrm dy
+=\iint_{D_t}f(t)\,\mathrm dx\,\mathrm dy,
+\]
+其中
+$D_t=\{(x,y)\mid0\le y\le t-x,\ 0\le x\le t\}$，
+$0\le t\le1$，求 $f(x)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+作变量替换 \(u=x+y,\ v=x\)，雅可比绝对值为1。
+原三角形变为 \(0\le u\le t,\ 0\le v\le u\)，面积就是 \(t^2/2\)。
+因此积分方程等价于
+\[
+\int_0^t u f'(u)\,\mathrm du=\frac{t^2}{2}f(t).
+\]
+对 \(0<t<1\) 微分并除以 \(t\)，整理得
+\((1-t/2)f'(t)=f(t)\)。于是 \([(1-t/2)^2f(t)]'=0\)。
+由连续性和 \(f(0)=1\) 得
+\[
+\boxed{f(t)=(1-t/2)^{-2}},\qquad 0\le t\le1.
+\]
+反过来，此函数在 \([0,1]\) 上连续可导，满足所得微分方程。
+代入原积分等式后，两边在 \((0,1)\) 内导数相等，
+又在 \(t=0\) 均为零，由连续性可知等式在整个 \([0,1]\) 成立。
+\end{solution}
+
+\problem{解答648}{296}
+已知函数 $f(x,y)$ 具有二阶连续偏导数，且
+\[
+f(1,y)=0,\quad f(x,1)=0,\quad
+\iint_D f(x,y)\,\mathrm dx\,\mathrm dy=a,
+\]
+其中
+$D=\{(x,y)\mid0\le x\le1,\ 0\le y\le1\}$，
+计算二重积分
+\[
+I=\iint_D xy f''_{xy}(x,y)\,\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+先对 \(x\) 分部积分：
+\[
+I=\int_0^1dy\,y\left(
+[f_y(x,y)x]_{x=0}^1-\int_0^1 f_y(x,y)dx\right).
+\]
+由 \(f(1,y)=0\) 得 \(f_y(1,y)=0\)，故
+\(I=-\int_0^1dy\int_0^1yf_y(x,y)dx\)。
+由二阶偏导的连续性，可先交换积分次序，再对 \(y\) 分部积分。
+边界项 \([yf(x,y)]_{y=0}^1\) 在 \(y=0\) 因因子 \(y\) 为零，
+在 \(y=1\) 因 \(f(x,1)=0\) 也为零，故
+\[
+I=\iint_{[0,1]^2}f(x,y)dxdy=\boxed{a}.
+\]
+\end{solution}
+
+\problem{解答649}{297}
+设 $f(x)$ 在 $[0,1]$ 上为正值、单调不增的连续函数，证明
+\[
+\frac{\displaystyle\int_0^1xf^2(x)\,\mathrm dx}
+{\displaystyle\int_0^1xf(x)\,\mathrm dx}
+\le
+\frac{\displaystyle\int_0^1f^2(x)\,\mathrm dx}
+{\displaystyle\int_0^1f(x)\,\mathrm dx}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(A=\int_0^1f(x)dx>0\)，
+\(B=\int_0^1xf(x)dx>0\)，
+\(C=\int_0^1f(x)^2dx\)，
+\(E=\int_0^1xf(x)^2dx\)。
+所求等价于 \(AE\le BC\)。
+利用对称化，
+\[
+2(BC-AE)=
+\int_0^1\!\!\int_0^1
+f(x)f(y)(x-y)\bigl(f(y)-f(x)\bigr)\,dx\,dy\ge0,
+\]
+因为 \(f\) 单调不增，故
+\((x-y)(f(y)-f(x))\ge0\)。
+于是 \(AE\le BC\)，命题成立。
+若 $f$ 为常数，显然取等。若 $f$ 非常数，可取 $x>y$ 使
+$f(y)>f(x)$，由连续性，积分核在一个正面积子区域上严格为正。
+所以等号当且仅当 $f$ 为常数。
+\end{solution}
+
+\problem{解答650}{297}
+证明推广的二重积分中值定理：
+设 $D$ 是平面有界闭区域，$f(x,y)$ 与 $g(x,y)$ 都在 $D$ 上连续，且
+$g(x,y)$ 在 $D$ 上不变号，
+则存在 $(\xi,\eta)\in D$，使得
+\[
+\iint_Df(x,y)g(x,y)\,\mathrm dx\,\mathrm dy
+=f(\xi,\eta)\iint_Dg(x,y)\,\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+依通常的平面区域定义，题设的有界闭区域 \(D\) 为非空紧连通集。
+由于 \(f,g\) 在 \(D\) 上连续，\(f\) 在 \(D\) 上能取到最小值
+\(m\) 和最大值 \(M\)，且 \(f(D)\) 是区间。
+不失一般性，先设 \(g\ge0\)；若 \(g\le0\)，同时把权函数换为 \(-g\) 即可。
+于是逐点有
+\[
+m g(x,y)\le f(x,y)g(x,y)\le M g(x,y).
+\]
+在 \(D\) 上积分可得
+\[
+mG\le H\le MG,\quad
+G=\iint_Dg\,\mathrm d\sigma\ge0,\quad
+H=\iint_Dfg\,\mathrm d\sigma.
+\]
+若 \(G=0\)，上述夹逼给出 \(H=0\)，
+故任取 \((\xi,\eta)\in D\)，都有 \(H=f(\xi,\eta)G=0\)。
+若 \(G>0\)，记 \(c=H/G\)，则 \(m\le c\le M\)。
+由 \(D\) 连通及 \(f\) 连续，\(f(D)\) 是包含 \(m,M\) 的区间，
+故存在 \((\xi,\eta)\in D\)，使得 \(f(\xi,\eta)=c\)。
+两边乘以 \(G\)，即
+\[
+\boxed{\iint_Df(x,y)g(x,y)\,\mathrm d\sigma
+=f(\xi,\eta)\iint_Dg(x,y)\,\mathrm d\sigma}.
+\]
+\par\noindent\textbf{定义域审校：}
+证明使用了区域的连通性，从而保证 \(f(D)\) 包含全部介于
+\(m,M\) 之间的数。若把结论推广到任意非空紧集，取两个
+不相交、等面积的闭圆盘之并作为反例：
+令 \(g=1\)，\(f\) 在两盘分别恒取 \(0\) 和 \(2\)，
+加权平均等于 \(1\) 而 \(f(D)=\{0,2\}\)，不存在所需点。
+\end{solution}

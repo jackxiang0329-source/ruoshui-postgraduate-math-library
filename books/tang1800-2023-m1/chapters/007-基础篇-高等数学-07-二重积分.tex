@@ -1,0 +1,1242 @@
+% 原书目录：基础篇 / 高等数学 / 第7章
+\section{基础篇·第7章：二重积分}
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页47
+\subsection{二重积分：黎曼和、对称区域与圆盘计算}
+\noindent\textbf{来源：}2023汤家凤1800数学一原PDF物理第47页（印刷041页），按照原卷填空或选择编号转录。均为中文可编辑公式，并在解析中列出积分区域、奇偶性、换序边界与极坐标 Jacobian。原书答案册对照及整书XeLaTeX编译未完成。
+\problem{入门填空1（1）}{47}
+\[\lim_{\substack{m\to\infty\\n\to\infty}}\sum_{i=1}^m\sum_{j=1}^n
+\frac n{(m+i)(n^2+j^2)}\]
+\end{tcolorbox}
+\begin{solution}
+双重和可分离成
+$\left[\sum_{i=1}^m1/(m+i)\right]
+\left[\frac1n\sum_{j=1}^n\frac1{1+(j/n)^2}\right]$。
+第一括号是 $\frac1m\sum_{i=1}^m(1+i/m)^{-1}\to\int_0^1(1+t)^{-1}\mathrm dt=\ln2$；
+第二括号趋 $\int_0^1(1+t^2)^{-1}\mathrm dt=\pi/4$。
+故 $\boxed{\pi\ln2/4}$。
+两列黎曼和的下标 \(m,n\) 相互独立。两列各自有有限极限且有界，
+所以无论 \(m,n\) 以何种相对速度趋于无穷，乘积都趋于 \(\pi\ln2/4\)。
+\end{solution}
+
+\problem{入门填空1（2）}{47}
+\[\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n
+\frac{i}{n^3}\sin^2\frac{2\pi j}{n}\]
+\end{tcolorbox}
+\begin{solution}
+两部分分离为
+$\left(\sum_i i/n^3\right)\left(\sum_j\sin^2(2\pi j/n)\right)$。
+当 $n\ge3$，由 $\sin^2\theta=(1-\cos2\theta)/2$ 与等比单位根求和，第二部分恰为 $n/2$；
+第一部分为 $(n+1)/(2n^2)$。
+乘积为 $(n+1)/(4n)\to\boxed{1/4}$。
+对 \(n\ge3\)，公比 \(q=e^{4\pi i/n}\ne1\) 且 \(q^n=1\)，
+所以 \(\sum_{j=1}^n q^j=0\)。取实部即得 \(\sum_{j=1}^n\cos(4\pi j/n)=0\)，
+从而说明第二个因子的精确值。
+\end{solution}
+
+\problem{入门填空2}{47}
+\[D=[-1,1]\times[0,1],\qquad
+\iint_D\left[x^2y+y\ln(x+\sqrt{x^2+1})\right]\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+$\ln(x+\sqrt{x^2+1})=\operatorname{arsinh}x$ 是奇函数，
+故关于 $x\in[-1,1]$ 的积分为0。
+剩余积分分离：
+$(\int_{-1}^1x^2\mathrm dx)(\int_0^1y\mathrm dy)
+=(2/3)(1/2)=\boxed{1/3}$。
+\end{solution}
+
+\problem{入门填空3}{47}
+\[D=[0,1]^2,\quad\iint_D\sqrt{|x-y|}\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+沿对角线分割正方形并利用对称性，
+$I=2\int_0^1\int_0^x(x-y)^{1/2}\mathrm dy\,\mathrm dx
+=\frac43\int_0^1x^{3/2}\mathrm dx
+=\boxed{8/15}$。
+\end{solution}
+
+\problem{入门填空4}{47}
+\[D:\ x^2+y^2\le4,\quad\iint_D(x+2y)^2\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+展开为 $x^2+4xy+4y^2$。
+圆盘关于坐标轴对称，$\iint_Dxy=0$，
+且 $\iint_Dx^2=\iint_Dy^2=\pi R^4/4=4\pi$（$R=2$）。
+所以 $\boxed{20\pi}$。
+用极坐标可直接验证
+\(\iint_Dx^2\,\mathrm dA
+=\int_0^{2\pi}\cos^2\theta\,\mathrm d\theta\int_0^2r^3\,\mathrm dr=4\pi\)。
+交换 \(x,y\) 后 \(\iint_Dy^2\) 取同一值。
+\end{solution}
+
+\problem{入门填空5}{47}
+\[D:\ -\pi\le x\le\pi,\ 0\le y\le|x|,\quad
+\iint_D(\sin^2x+xy^3)\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+对 $y$ 积分得
+$\int_{-\pi}^{\pi}[|x|\sin^2x+x|x|^4/4]\,\mathrm dx$。
+第二项是奇函数，积分为0；
+第一项等于 $2\int_0^\pi x\sin^2x\,\mathrm dx$。
+由 $x\mapsto\pi-x$ 对称性，
+$\int_0^\pi x\sin^2x\,\mathrm dx=\pi^2/4$，
+故 $\boxed{\pi^2/2}$。
+\end{solution}
+
+\problem{入门填空6}{47}
+\[D:\ x^2+y^2\le2x,\quad
+\iint_D(x^2+xy)\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+圆盘为 $(x-1)^2+y^2\le1$。
+令 $u=x-1$，则 $xy$ 关于 $y$ 为奇，积分为0；
+$\iint_Dx^2=\iint_{u^2+y^2\le1}(1+2u+u^2)\mathrm du\mathrm dy
+=\pi+\pi/4$，
+故 $\boxed{5\pi/4}$。
+\end{solution}
+
+\problem{入门填空10}{47}
+\[D:\ y=\sqrt{2x-x^2}\text{ 与 }x\text{轴围成},\quad
+f(x,y)=xy-\iint_D f(u,v)\,\mathrm du\,\mathrm dv.
+\quad\text{求 }f\]
+\end{tcolorbox}
+\begin{solution}
+设常数 $C=\iint_D f$，则 $f(x,y)=xy-C$。
+$D$ 为半径1、圆心 $(1,0)$ 的上半圆，面积为 $\pi/2$，
+且
+$\iint_Dxy\,\mathrm dx\mathrm dy=\int_0^1 2y\sqrt{1-y^2}\,\mathrm dy=2/3$。
+故 $C=2/3-(\pi/2)C$，解得 $C=4/[3(\pi+2)]$。
+因此 $\boxed{f(x,y)=xy-\frac4{3(\pi+2)}}$。
+横截线的 \(x\) 范围是 \(1-\sqrt{1-y^2}\le x\le1+\sqrt{1-y^2}\)。
+在该区间内对 \(xy\) 积分得到 \(2y\sqrt{1-y^2}\)。
+反过来，所得 \(f=xy-C\) 在 \(D\) 上的积分就是算出的 \(C\)，故方程确有此唯一解。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/59-二重积分-入门填空1至6物理47页.tex
+% >>> SOURCE chapters/高等数学/60-二重积分-积分换序和选择物理47页.tex
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页47
+\subsection{二重积分：积分换序、积分方程和选择题}
+\noindent\textbf{来源：}2023汤家凤1800数学一原PDF物理第47页（印刷041页），按照原卷填空或选择编号转录。均为中文可编辑公式，并在解析中列出积分区域、奇偶性、换序边界与极坐标 Jacobian。原书答案册对照及整书XeLaTeX编译未完成。
+\problem{入门填空7}{47}
+\[\int_0^1\mathrm dx\int_x^{\sqrt x}f(x,y)\,\mathrm dy
+\quad\text{改变积分次序}\]
+\end{tcolorbox}
+\begin{solution}
+原域满足 $0\le x\le1$ 与 $x\le y\le\sqrt x$，
+等价于 $0\le y\le1$、$y^2\le x\le y$，
+所以
+$\boxed{\int_0^1\mathrm dy\int_{y^2}^{y}f(x,y)\,\mathrm dx}$。
+\end{solution}
+
+\problem{入门填空8}{47}
+\[\int_0^1\mathrm dy\int_y^1e^{x^2}\,\mathrm dx\]
+\end{tcolorbox}
+\begin{solution}
+积分区域为 $0\le y\le x\le1$。
+交换次序得到
+$\int_0^1\mathrm dx\int_0^x e^{x^2}\mathrm dy
+=\int_0^1xe^{x^2}\mathrm dx
+=\boxed{(e-1)/2}$。
+\end{solution}
+
+\problem{入门填空9}{47}
+\[f\text{ 连续},\ f(0)=0,\ f'(0)=1,\quad D_t:\ x^2+y^2\le t^2\ (t>0).
+\quad\lim_{t\to0^+}\frac{\iint_{D_t}f(\sqrt{x^2+y^2})\,\mathrm dx\,\mathrm dy}{\tan t-t}\]
+\end{tcolorbox}
+\begin{solution}
+极坐标给 $I(t)=2\pi\int_0^t rf(r)\,\mathrm dr$。由 $f(0)=0$、$f'(0)=1$，
+写成 $f(r)=r+r\varepsilon(r)$，其中 $\varepsilon(r)\to0$。
+于是
+\[
+\left|I(t)-\frac{2\pi t^3}{3}\right|
+\le \frac{2\pi t^3}{3}\sup_{0<r\le t}|\varepsilon(r)|=o(t^3).
+\]
+又 $\tan t-t=t^3/3+o(t^3)$，故极限为 $\boxed{2\pi}$。
+对 \(0<t<\pi/2\)，
+\(\tan t-t=\int_0^t\tan^2s\,\mathrm ds>0\)。
+令 \(s=tu\)，分母除以 \(t^3\) 后趋于 \(\int_0^1u^2\,\mathrm du=1/3\)，
+因为 \(\tan(tu)/(tu)\) 一致趋于 \(1\)。
+\end{solution}
+
+\problem{入门选择1}{47}
+\[D:\ x^2+y^2\le4,\ x\ge0,\ y\ge0,\quad
+I=\iint_D\frac{ae^{x^2}+be^{y^2}}{e^{x^2}+e^{y^2}}\,\mathrm d\sigma.
+\]
+其中 $a,b>0$。选项为（A）$(a+b)\pi/4$，（B）$(a+b)\pi/3$，（C）$(a+b)\pi/2$，（D）$(a+b)\pi$。
+\end{tcolorbox}
+\begin{solution}
+利用区域 $D$ 在 $x,y$ 交换下不变。
+令 $J=\iint_D e^{x^2}/(e^{x^2}+e^{y^2})$，
+交换变量可知另一对应积分也为 $J$，二者之和为区域面积 $\pi$，
+故 $J=\pi/2$。
+从而 $I=(a+b)\pi/2$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{入门选择2}{47--48}
+\[D:\ x+y\le1,\ x\ge0,\ y\ge0,\ 
+I=\iint_D\sqrt{x^2+y^2},\
+J=\iint_D\ln(1+x^2+y^2),\
+K=\iint_D(x^2+y^2).
+\]
+（A）$I<J<K$；（B）$J<K<I$；（C）$J<I<K$；（D）$K<J<I$。
+\end{tcolorbox}
+\begin{solution}
+对区域内除原点以外的点，$r=\sqrt{x^2+y^2}\in(0,1]$，
+且 $\ln(1+r^2)<r^2\le r$。
+由于内部有正面积满足 $0<r<1$，积分不等式严格，
+$\boxed{J<K<I}$，对应原卷选项 $\boxed{\mathrm B}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/60-二重积分-积分换序和选择物理47页.tex
+% >>> SOURCE chapters/高等数学/61-二重积分-换元与填空物理48页.tex
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页48
+\subsection{二重积分：坐标变换、对称和填空}
+\problem{入门选择3}{48}
+\[\int_{\pi/4}^{\pi/2}\mathrm d\theta\int_0^{\csc\theta}
+r^2\cos\theta\, f(r)\,\mathrm dr\quad\text{转换成直角坐标二重积分，选正确式}\]
+\begin{enumerate}[label=(\Alph*),nosep]
+\item \(\displaystyle\int_0^1 x\,\mathrm dx\int_x^1 f(x,y)\,\mathrm dy\)。
+\item \(\displaystyle\int_0^1 x\,\mathrm dx\int_0^x f(x,y)\,\mathrm dy\)。
+\item \(\displaystyle\int_0^1 x\,\mathrm dx\int_0^x f(\sqrt{x^2+y^2})\,\mathrm dy\)。
+\item \(\displaystyle\int_0^1 x\,\mathrm dx\int_x^1 f(\sqrt{x^2+y^2})\,\mathrm dy\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+以 $x=r\cos\theta,y=r\sin\theta$ 代换，面积元为 $r\,\mathrm dr\,\mathrm d\theta$，
+余下的因子 $r\cos\theta=x$。由 $\pi/4\le\theta\le\pi/2$ 得 $0\le x\le y$，
+而 $r\le\csc\theta$ 等价于 $y\le1$。所以
+\[
+\boxed{\int_0^1x\,\mathrm dx\int_x^1f(\sqrt{x^2+y^2})\,\mathrm dy},
+\]
+对应选项 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{入门选择4}{48}
+\[D\text{ 为 }A(\pi,\pi),B(-\pi,\pi),C(-\pi,-\pi)
+\text{ 构成的三角形；求 }\iint_D[xy+\sin x\cos y]\,\mathrm dx\,\mathrm dy\]
+（A）$-\pi$；（B）$\pi$；（C）$\pi/2$；（D）$0$。
+\end{tcolorbox}
+\begin{solution}
+区域为 $-\pi\le x\le\pi,\ x\le y\le\pi$。
+$xy$ 项积分为
+$\frac12\int_{-\pi}^\pi x(\pi^2-x^2)\mathrm dx=0$。
+另一项为
+$\int_{-\pi}^\pi\sin x[\sin\pi-\sin x]\mathrm dx
+=-\int_{-\pi}^\pi\sin^2x\mathrm dx=-\pi$。
+故 $\boxed{-\pi}$，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{基础填空1}{48}
+\[\lim_{n\to\infty}\frac1{n^2}\sum_{i=1}^n\sum_{j=1}^{2n}
+\frac{ij}{n^2}\sin^2\frac{\pi j}{n}\]
+\end{tcolorbox}
+\begin{solution}
+原式是
+\[
+\frac1{n^4}\left(\sum_{i=1}^n i\right)
+\left(\sum_{j=1}^{2n} j\sin^2\frac{\pi j}{n}\right).
+\]
+记 $s_j=\sin^2(\pi j/n)$。对 $n\ge2$，由单位根求和及
+$s_j=(1-\cos(2\pi j/n))/2$，有 $\sum_{j=1}^{2n}s_j=n$。
+由于 $s_{2n}=0$ 且 $s_{2n-j}=s_j$，将 $j=1,\ldots,2n-1$
+与 $2n-j$ 配对，得到 $\sum_{j=1}^{2n}j s_j=n\sum_{j=1}^{2n}s_j=n^2$。
+代入 $\sum_{i=1}^n i=n(n+1)/2$，原式为 $(n+1)/(2n)$，
+故极限为 $\boxed{1/2}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/61-二重积分-换元与填空物理48页.tex
+% >>> SOURCE chapters/高等数学/62-二重积分-入门解答物理48页.tex
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页48
+\subsection{二重积分：区域剖分、广义性与定值计算}
+\problem{入门解答1}{48}
+\[D\text{ 由 }y=x,\ x+y=1,\ y=0\text{ 围成；求 }
+\iint_Dxy^2\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+区域须沿 $x=1/2$ 分段：
+$\int_0^{1/2}\int_0^xxy^2\,\mathrm dy\,\mathrm dx+
+\int_{1/2}^{1}\int_0^{1-x}xy^2\,\mathrm dy\,\mathrm dx$。
+内层积分得
+$\frac13[\int_0^{1/2}x^4\mathrm dx+
+\int_{1/2}^1x(1-x)^3\mathrm dx]
+=\boxed{1/192}$。
+也可按水平线切片。因 \(0\le y\le1/2\)，该截线为 \(y\le x\le1-y\)。
+所以 \(\int_0^{1/2} y^2[(1-y)^2-y^2]/2\,\mathrm dy=1/192\)，与竖切分段一致。
+\end{solution}
+
+\problem{入门解答2}{48}
+\[D\text{ 由 }y=x\text{ 与 }y=\sqrt x\text{ 围成；求 }
+\iint_D\frac{\sin y}{y}\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+区域 $0\le x\le1,\ x\le y\le\sqrt x$，
+交换次序为 $0\le y\le1,\ y^2\le x\le y$。
+因此
+$I=\int_0^1(y-y^2)\frac{\sin y}{y}\mathrm dy
+=\int_0^1(1-y)\sin y\,\mathrm dy
+=\boxed{1-\sin1}$。
+$y=0$ 处按 $\sin y/y$ 连续延拓。
+\end{solution}
+
+\problem{入门解答3}{48}
+\[D:\ 0\le x\le2,\ 0\le y\le2;\quad
+\iint_D\max\{xy,1\}\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+以常数函数1为基底，原积分为
+$4+\iint_{\{(x,y)\in D:\,xy>1\}}(xy-1)\mathrm dx\,\mathrm dy$。
+后者在 $x\in[1/2,2]$，$y\in[1/x,2]$，
+故
+\[
+I=4+\int_{1/2}^2\int_{1/x}^2(xy-1)\mathrm dy\mathrm dx
+=\boxed{\frac{19}{4}+\ln2}.
+\]
+内层积分为
+\([xy^2/2-y]_{y=1/x}^{y=2}=2x-2+1/(2x)\)。
+其原函数是 \(x^2-2x+\tfrac12\ln x\)，在 \(1/2,2\) 之间的差为 \(3/4+\ln2\)。
+\end{solution}
+
+\problem{入门解答4}{48}
+\[D:\ 0\le x\le1,\ 0\le y\le\sqrt{1-x^2};\quad
+\iint_D|x-y|\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+极坐标 $0\le r\le1,0\le\theta\le\pi/2$，
+$|x-y|=r|\cos\theta-\sin\theta|$，Jacobian 为 $r$。
+因此
+$I=\int_0^1r^2\mathrm dr\int_0^{\pi/2}|\cos\theta-\sin\theta|\mathrm d\theta
+=\frac13[2(\sqrt2-1)]$，
+故 $\boxed{\frac{2(\sqrt2-1)}3}$。
+\end{solution}
+
+\problem{入门解答5}{48}
+\[D=[0,1]\times[0,1];\quad
+\iint_D\sqrt{|y-x^2|}\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+固定 $x$，按 $y=x^2$ 分段：
+$\int_0^1\{\int_0^{x^2}\sqrt{x^2-y}\mathrm dy+
+\int_{x^2}^{1}\sqrt{y-x^2}\mathrm dy\}\mathrm dx$。
+内积分为 $\frac23[x^3+(1-x^2)^{3/2}]$。
+又
+$\int_0^1x^3\mathrm dx=1/4$，
+$\int_0^1(1-x^2)^{3/2}\mathrm dx
+=\int_0^{\pi/2}\cos^4t\mathrm dt=3\pi/16$，
+故 $\boxed{1/6+\pi/8}$。
+\end{solution}
+
+\problem{入门解答6}{48}
+\[D:\ x^2+y^2\le2x;\quad
+\iint_D(x^2+\cos x\sin y)\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+$D$ 是圆心 $(1,0)$ 半径1的圆盘，
+$\cos x\sin y$ 关于 $y$ 为奇函数，对 $D$ 积分为0。
+令 $u=x-1$，对其余部分积分
+$\iint_{u^2+y^2\le1}(1+2u+u^2)\mathrm du\mathrm dy
+=\pi+\pi/4$，故 $\boxed{5\pi/4}$。
+\end{solution}
+
+\problem{入门解答7}{48}
+\[D:\ x^2+y^2\le1;\quad
+I=\iint_D(x-2y)^2\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+展开为 $x^2-4xy+4y^2$。
+圆盘关于 $x$ 轴对称，$xy$ 关于 $y$ 为奇函数，故 $\iint_Dxy\,\mathrm dx\,\mathrm dy=0$，
+且 $\iint_Dx^2=\iint_Dy^2=\pi/4$。
+故 $I=5(\pi/4)=\boxed{5\pi/4}$。
+\end{solution}
+
+\problem{入门解答8}{48}
+\[\int_0^2\mathrm dx\int_x^2e^{-y^2}\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+区域为 $0\le x\le y\le2$，
+交换积分次序：
+$I=\int_0^2\mathrm dy\int_0^y e^{-y^2}\mathrm dx
+=\int_0^2 y e^{-y^2}\mathrm dy
+=\boxed{(1-e^{-4})/2}$。
+\end{solution}
+
+\problem{入门解答9}{48}
+\[D:\ x+y\ge1,\ x^2+y^2\le1;\quad
+\iint_D\frac x{x^2+y^2}\,\mathrm dx\,\mathrm dy\]
+\end{tcolorbox}
+\begin{solution}
+该区域位于第一象限；极坐标下
+$0\le\theta\le\pi/2$、
+$1/(\cos\theta+\sin\theta)\le r\le1$。
+被积函数乘 Jacobian 为 $\cos\theta$，故
+\[
+I=\int_0^{\pi/2}\cos\theta\left(1-\frac1{\cos\theta+\sin\theta}\right)\mathrm d\theta.
+\]
+第一项积分为1；第二项由 $\theta\mapsto\pi/2-\theta$ 的对称性等于 $\pi/4$。
+故 $\boxed{1-\pi/4}$。
+区域必有 \(x,y\ge0\)：例如 \(x<0\) 会迫使 \(y\ge1-x>1\)，
+与单位圆条件矛盾。下界 \(r\ge1/(\cos\theta+\sin\theta)\ge1/\sqrt2\)，
+因此原点处的分母零点与本积分区域无关。
+\end{solution}
+
+\problem{入门解答10}{48}
+设 $f$ 连续，$f(0)=0$、$f'(0)=2$。求
+\[
+\lim_{t\to0^+}\frac{\displaystyle\iint_{x^2+y^2\le t^2}f(x^2+y^2)\,\mathrm dx\,\mathrm dy}
+{(\arcsin t-t)\ln(1+2t)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由极坐标和 $u=r^2$，分子为
+$2\pi\int_0^t r f(r^2)\,\mathrm dr=\pi\int_0^{t^2}f(u)\,\mathrm du$。
+由 $f(u)=2u+o(u)$ 得分子为 $\pi t^4+o(t^4)$。又
+$\arcsin t-t=t^3/6+O(t^5)$，$\ln(1+2t)=2t+O(t^2)$，
+故分母为 $t^4/3+o(t^4)$，极限为 $\boxed{3\pi}$。
+对给定 \(\varepsilon>0\)，充分小的 \(t\) 使
+\(|f(u)-2u|\le\varepsilon u\) 对 \(0\le u\le t^2\) 一致成立。
+从而分子误差不超过 \(\pi\varepsilon t^4/2\)。
+分母的非零首项 \(t^4/3\) 保证可以取两者之比。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/62-二重积分-入门解答物理48页.tex
+% >>> SOURCE chapters/高等数学/63-二重积分-基础填空选择物理49页.tex
+% !TeX encoding = UTF-8
+% 2026-11-01 按原始SHA256 ac4d29... 数学一174页PDF物理第49页目视逐项核录。
+% 基础填空(1)在物理第48页起始，本章只恢复第49页(2)--(10)，不造题。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页49
+\subsection{第七章　二重积分：基础填空续题及选择（原PDF第49页）}
+\noindent\textbf{来源：}2023汤家凤《接力题典1800·数学一》题目册，物理第49页、印刷第043页。本章共13个原题框，解析为独立推导；未进行出版社解答册终审。
+
+\problem{第七章·基础填空(2)}{49}
+设积分区域 \(D_t:\ x^2+4y^2\le t^2\)，\(f(x,y)\) 在原点连续且 \(f(0,0)=4\)，求
+\[
+\lim_{t\to0}\frac{\displaystyle\iint_{D_t} f(x,y)\,\mathrm dx\,\mathrm dy}{e^{-t^2}-\cos t}.
+\]
+\end{tcolorbox}
+\begin{solution}
+椭圆半轴为 \(|t|\)、\(|t|/2\)，故面积为 \(\pi t^2/2\)。
+由连续性，其上 \(f=4+o(1)\)，该小量在收缩椭圆上一致，
+所以分子 \(=2\pi t^2+o(t^2)\)。
+又 \(e^{-t^2}-\cos t=-t^2/2+O(t^4)\)，
+故极限为 \(\boxed{-4\pi}\)。
+椭圆内 \(x^2+y^2\le x^2+4y^2\le t^2\)，所以给定 \(\varepsilon>0\)，
+只需使 \(|t|\) 充分小便可在整个 \(D_t\) 上满足 \(|f-4|<\varepsilon\)。
+积分误差至多为 \(\varepsilon\pi t^2/2\)，对正负 \(t\) 均成立。
+\end{solution}
+
+\problem{第七章·基础填空(3)}{49}
+计算 \(\displaystyle\int_0^1\mathrm dy\int_y^{\sqrt y}e^{y/x}\,\mathrm dx\)。
+\end{tcolorbox}
+\begin{solution}
+交换次序后，区域是 $0\le x\le1,\ x^2\le y\le x$。
+在区域内 $x>0$ 时，有 $0\le y/x\le1$，故被积函数有界。
+原点可任意赋值，换序后得
+\[
+I=\int_0^1\mathrm dx\int_{x^2}^{x} e^{y/x}\,\mathrm dy
+=\int_0^1x(e-e^x)\,\mathrm dx
+=\boxed{\frac e2-1}.
+\]
+当 \(x>0\)，内层积分是 \([xe^{y/x}]_{y=x^2}^{y=x}=x(e-e^x)\)。
+原点虽无法连续延拓，但它只占一个点，且邻近区域内积分函数有界。
+可先去掉 \(0<x<\delta\)，其积分绝对值不超过 \(e\delta^2/2\)，再令 \(\delta\downarrow0\)。
+\end{solution}
+
+\problem{第七章·基础填空(4)}{49}
+将
+\[
+\int_0^1\mathrm dy\int_{\sqrt y}^{\sqrt{2-y^2}}
+f(x,y)\,\mathrm dx
+\]
+改变积分次序。
+\end{tcolorbox}
+\begin{solution}
+第一条边界是 \(y=x^2\)，第二条是第一象限圆弧
+\(x^2+y^2=2\)，相交于 \((1,1)\)。
+从左至右切分为 \(0\le x\le1\) 和 \(1\le x\le\sqrt2\)：
+\[
+\boxed{\int_0^1\mathrm dx\int_0^{x^2}f(x,y)\,\mathrm dy
++\int_1^{\sqrt2}\mathrm dx\int_0^{\sqrt{2-x^2}}f(x,y)\,\mathrm dy}.
+\]
+原区域可写成 \(0\le y\le1,\ y\le x^2,\ y^2\le2-x^2,\ x\ge0\)。
+故横坐标范围是 \(0\le x\le\sqrt2\)，上界为 \(\min(1,x^2,\sqrt{2-x^2})\)。
+当 \(x\le1\) 时最小者为 \(x^2\)，当 \(x\ge1\) 时最小者为 \(\sqrt{2-x^2}\)。
+\end{solution}
+
+\problem{第七章·基础填空(5)}{49}
+已知连续函数 \(f(x,y)\) 满足
+\(f(x,y)=xy+\iint_D f(x,y)\,\mathrm d\sigma\)，
+其中 \(D\) 由 \(y=0,\ y=x^2,\ x=1\) 围成。求 \(f(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+设常数 \(C=\iint_Df\,\mathrm dA\)，则 \(f(x,y)=xy+C\)。
+区域为 \(0\le x\le1,\ 0\le y\le x^2\)，其面积 \(1/3\)，而
+\(\iint_Dxy\,\mathrm dA=\int_0^1x(x^4/2)\,\mathrm dx=1/12\)。
+于是 \(C=1/12+C/3\)，唯一解 \(C=1/8\)，故
+\(\boxed{f(x,y)=xy+\frac18}\)。代回原方程成立。
+\end{solution}
+
+\problem{第七章·基础填空(6)}{49}
+计算
+\(\displaystyle \int_0^1\mathrm dx\int_{x^2}^1
+\frac{xy}{\sqrt{1+y^3}}\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+交换次序 \(0\le y\le1,\ 0\le x\le\sqrt y\) 得
+\[
+I=\int_0^1\frac y{\sqrt{1+y^3}}
+\left(\int_0^{\sqrt y}x\,\mathrm dx\right)\mathrm dy
+=\frac12\int_0^1\frac{y^2}{\sqrt{1+y^3}}\,\mathrm dy
+=\boxed{\frac{\sqrt2-1}{3}}.
+\]
+\end{solution}
+
+\problem{第七章·基础填空(7)}{49}
+求 \(D=\{(x,y):(x^2+y^2)^2\le4(x^2-y^2)\}\) 的面积。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=r\cos\theta,y=r\sin\theta\)，非原点处
+\(0\le r^2\le4\cos2\theta\)；存在两个关于原点对称的叶片，
+角域分别为 \([-\pi/4,\pi/4]\) 与 \([3\pi/4,5\pi/4]\)。
+故
+\[
+|D|=2\int_{-\pi/4}^{\pi/4}
+\int_0^{2\sqrt{\cos2\theta}}r\,\mathrm dr\,\mathrm d\theta
+=4\int_{-\pi/4}^{\pi/4}\cos2\theta\,\mathrm d\theta
+=\boxed4.
+\]
+\end{solution}
+
+\problem{第七章·基础填空(8)}{49}
+\(f(x)>0\) 且连续，\(D\) 为第一象限内
+\(1\le x^2+y^2\le4\) 的部分。对任意 \(a,b>0\)，求
+\[
+\iint_D\frac{a f(x)+b f(y)}{f(x)+f(y)}\,\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+设原积分为 \(I\)，交换 \(x,y\) 后因区域关于 \(x=y\) 对称，
+\(I\) 又等于 \(\iint_D[a f(y)+b f(x)]/[f(x)+f(y)]\)。
+相加得 \(2I=(a+b)|D|\)，而 \(|D|=3\pi/4\)。
+故 \(\boxed{I=\frac{3\pi}{8}(a+b)}\)；无需知道 \(f\) 的具体形式。
+\end{solution}
+
+\problem{第七章·基础填空(9)}{49}
+设 \(D=\{(x,y):x^2+y^2\le R^2\}\)，求
+\(\displaystyle\iint_D(\frac{x^2}{a^2}+\frac{y^2}{b^2})\,\mathrm dx\,\mathrm dy\)，
+其中 \(R>0,\ a b\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+由圆盘对称性
+\(\iint_Dx^2\,\mathrm dA=\iint_Dy^2\,\mathrm dA
+=\frac12\int_0^{2\pi}\!\!\mathrm d\theta\int_0^Rr^3\,\mathrm dr
+=\pi R^4/4\)。
+因此 \(\boxed{\frac{\pi R^4}{4}(\frac1{a^2}+\frac1{b^2})}\)。
+\end{solution}
+
+\problem{第七章·基础填空(10)}{49}
+\(f\in C[0,1]\)，且 \(\int_0^1f(x)\,\mathrm dx=A\)。
+求 \(\displaystyle\int_0^1f(x)\,\mathrm dx\int_x^1f(y)\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+该积分是单位方形内三角形 \(x\le y\) 上的
+\(f(x)f(y)\) 二重积分。由 \(x,y\) 对称且对角线零测，
+它等于正方形积分的一半：
+\(\boxed{\frac12(\int_0^1f)^2=\frac{A^2}{2}}\)。
+\end{solution}
+
+\problem{第七章·基础选择(1)}{49}
+设 \(D:x^2+y^2\le16\)，求
+\(\displaystyle\iint_D|x^2+y^2-4|\,\mathrm dx\,\mathrm dy\)。
+原书选项：（A）\(40\pi\)；（B）\(80\pi\)；
+（C）\(20\pi\)；（D）\(60\pi\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标与 \(u=r^2\) 给
+\[
+I=\pi\int_0^{16}|u-4|\,\mathrm du
+=\pi\left[\int_0^4(4-u)\,\mathrm du+
+\int_4^{16}(u-4)\,\mathrm du\right]=\boxed{80\pi}.
+\]
+故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第七章·基础选择(2)}{49}
+\(D\) 由双纽线 \((x^2+y^2)^2=x^2-y^2\) 围成。
+求 \(\displaystyle I=\iint_D\frac{x^2+2y}{x^2+y^2}\,\mathrm dx\,\mathrm dy\)。
+原书选项：（A）\(1+\pi/4\)；
+（B）\(1/2+\pi/4\)；（C）\(1/2+\pi/8\)；（D）\(1+\pi/8\)。
+\end{tcolorbox}
+\begin{solution}
+原点处可忽略；\(\frac{2y}{x^2+y^2}\) 在原点为可积的
+\(O(1/r)\) 奇函数，区域关于 \(y\mapsto-y\) 对称，其积分为0。
+极坐标下两个叶片贡献相同，且 \(r^2\le\cos2\theta\)。
+于是
+\[
+I=2\int_{-\pi/4}^{\pi/4}\!\!\cos^2\theta
+\int_0^{\sqrt{\cos2\theta}}r\,\mathrm dr\,\mathrm d\theta
+=\int_{-\pi/4}^{\pi/4}\cos^2\theta\cos2\theta\,\mathrm d\theta
+=\boxed{\frac12+\frac\pi8}.
+\]
+故选 \(\boxed{\mathrm C}\)。
+去掉半径 \(\delta\) 的原点邻域后，奇函数项在截断区域上仍积分为零。
+被删去的绝对积分由
+\(\int_0^{2\pi}\int_0^\delta 2\,\mathrm dr\,\mathrm d\theta=4\pi\delta\) 控制。
+因此取极限也确实得到零。
+\end{solution}
+
+\problem{第七章·基础选择(3)}{49}
+\(f\) 连续，在0处可导，\(f(0)=0,\ f'(0)=4\)，求
+\[
+\lim_{t\to0^+}\frac{
+\displaystyle\iint_{x^2+y^2\le t^2}
+f\bigl(t-\sqrt{x^2+y^2}\bigr)\,\mathrm dx\,\mathrm dy}{
+\displaystyle\int_0^{e^{t^2}-1}\frac{\sin u}{\sqrt u}\,\mathrm du}.
+\]
+原书选项：（A）\(\pi/2\)；（B）\(\pi\)；
+（C）\(3\pi/2\)；（D）\(2\pi\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(f(s)=4s+o(s)\)，对 \(s\in[0,t]\) 余项一致为 \(o(t)\)。
+分子
+\[
+2\pi\int_0^t r[4(t-r)+o(t)]\,\mathrm dr
+=\frac{4\pi}{3}t^3+o(t^3).
+\]
+分母 \(e^{t^2}-1\sim t^2\)，且 \(\sin u/\sqrt u\sim\sqrt u\)，
+从而为 \(\frac23t^3+o(t^3)\)。
+比值为 \(\boxed{2\pi}\)，选 \(\boxed{\mathrm D}\)。
+以 \(H=e^{t^2}-1\) 记分母上限，代换 \(u=Hv\) 后，
+分母除以 \(H^{3/2}\) 等于 \(\int_0^1\sqrt v\,\sin(Hv)/(Hv)\,\mathrm dv\)。
+用连续值补齐 \(v=0\)，该比值一致趋于 \(1\)，故极限为 \(2/3\)。
+\end{solution}
+
+\problem{第七章·基础选择(4)}{49--50}
+设 \(D\) 为三角形顶点 \((1,1),(-1,1),(-1,-1)\) 所围区域，
+\(D_1=D\cap\{x\ge0,y\ge0\}\)。将
+\(\iint_D(xy+\cos x\sin y)\,\mathrm dx\,\mathrm dy\)
+与下列量比较：
+（A）\(2\iint_{D_1}\cos x\sin y\,\mathrm dA\)；
+（B）\(2\iint_{D_1}xy\,\mathrm dA\)；
+（C）\(4\iint_{D_1}(xy+\cos x\sin y)\,\mathrm dA\)；
+（D）\(0\)。
+\end{tcolorbox}
+\begin{solution}
+\(D=\{-1\le x\le1,\ x\le y\le1\}\)，
+\[
+\iint_Dxy\,\mathrm dA
+=\frac12\int_{-1}^1x(1-x^2)\,\mathrm dx=0.
+\]
+而
+\[
+\iint_D\cos x\sin y\,\mathrm dA
+=\int_{-1}^1\cos x(\cos x-\cos1)\,\mathrm dx
+=1-\frac{\sin2}{2}.
+\]
+\(D_1=\{0\le x\le y\le1\}\) 上
+\(2\iint_{D_1}\cos x\sin y\,\mathrm dA\) 恰为同一数值。
+故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/63-二重积分-基础填空选择物理49页.tex
+% >>> SOURCE chapters/高等数学/64-二重积分-第50页选择题.tex
+% 原书：2023汤家凤1800题数学一PDF物理50页，印刷044页。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页50
+\subsection{二重积分：基础选择5--8（PDF第50页）}
+
+\problem{第七章·基础选择(5)}{50}
+将积分
+\(\displaystyle I=\int_0^1\mathrm dx\int_x^{\sqrt{2-x^2}} f(x,y)\,\mathrm dy\)
+换序，选择正确的式子。
+\begin{enumerate}[label=(\Alph*),nosep]
+\item \(\displaystyle\int_0^1\mathrm dy\int_0^y f(x,y)\,\mathrm dx+
+\int_1^{\sqrt2}\mathrm dy\int_0^{\sqrt{2-y^2}}f(x,y)\,\mathrm dx\)。
+\item \(\displaystyle\int_0^2\mathrm dy\int_0^y f(x,y)\,\mathrm dx\)。
+\item \(\displaystyle\int_0^1\mathrm dy\int_0^{1-y} f(x,y)\,\mathrm dx+
+\int_1^{\sqrt2}\mathrm dy\int_0^{\sqrt{2-y^2}}f(x,y)\,\mathrm dx\)。
+\item \(\displaystyle\int_0^{\sqrt2}\mathrm dy\int_0^{\sqrt{2-y^2}} f(x,y)\,\mathrm dx\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原域 \(x,y\ge0,\ x^2+y^2\le2,\ y\ge x\)。
+固定 \(0\le y\le1\)，有 \(0\le x\le y\)；
+固定 \(1\le y\le\sqrt2\)，有 \(0\le x\le\sqrt{2-y^2}\)。
+故
+\[
+\boxed{I=\int_0^1\mathrm dy\int_0^yf(x,y)\,\mathrm dx+
+\int_1^{\sqrt2}\mathrm dy\int_0^{\sqrt{2-y^2}}f(x,y)\,\mathrm dx}.
+\]
+对应原书 \(\boxed{\mathrm{(A)}}\)。
+\end{solution}
+
+\problem{第七章·基础选择(6)}{50}
+将圆域 \(D:x^2+y^2\le2ay\)（\(a>0\)）
+上的 \(\iint_Df(x,y)\,\mathrm dx\,\mathrm dy\) 化为极坐标累次积分，选择正确的式子。
+\begin{enumerate}[label=(\Alph*),nosep]
+\item \(\displaystyle\int_0^\pi\mathrm d\theta\int_0^{2a\cos\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\)。
+\item \(\displaystyle\int_0^\pi\mathrm d\theta\int_0^{2a\sin\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\)。
+\item \(\displaystyle\int_{-\pi/2}^{\pi/2}\mathrm d\theta\int_0^{2a\cos\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\)。
+\item \(\displaystyle\int_{-\pi/2}^{\pi/2}\mathrm d\theta\int_0^{2a\sin\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(r^2\le2ar\sin\theta\)，除原点外需 \(\sin\theta\ge0\)；
+因此 \(0\le\theta\le\pi,\ 0\le r\le2a\sin\theta\)。
+原积分为
+\[
+\boxed{\int_0^\pi\mathrm d\theta\int_0^{2a\sin\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr},
+\]
+按通常的极坐标约定 \(r\ge0\)，选 \(\boxed{\mathrm{(B)}}\)。
+
+若将 (D) 按字面作为允许上限为负的有向累次积分，则它也等于所求积分。
+当 \(-\pi/2\le\theta\le0\) 时令 \(\rho=-r\)、\(\varphi=\theta+\pi\)；
+有 \(r\,\mathrm dr=\rho\,\mathrm d\rho\)，积分点变为
+\((\rho\cos\varphi,\rho\sin\varphi)\)，上限变为 \(2a\sin\varphi\)，
+而 \(\varphi\) 遍历 \([\pi/2,\pi]\)。当 \(0\le\theta\le\pi/2\) 时，
+(D) 直接给出原圆盘的右半部分。合起来正是 (B)。
+同理，(A) 的负上限经反向半径换元后，与 (C) 都表示右侧圆盘
+\((x-a)^2+y^2\le a^2\)，一般与题给圆盘不同。
+例如取 \(f(x,y)=x\)，在原圆盘的积分为0，在右侧圆盘的积分为 \(\pi a^3\)。
+\end{solution}
+
+\problem{第七章·基础选择(7)}{50}
+将 \(\displaystyle\int_0^{\pi/2}\mathrm d\theta
+\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)r\,\mathrm dr\)
+改写为直角坐标下的累次积分。
+\begin{enumerate}[label=(\Alph*),nosep]
+\item \(\displaystyle\int_0^1\mathrm dx\int_{-\sqrt{2x-x^2}}^{\sqrt{2x-x^2}}
+f(x,y)\,\mathrm dy\)。
+\item \(\displaystyle\int_0^2\mathrm dx\int_{-\sqrt{2x-x^2}}^{\sqrt{2x-x^2}}
+f(x,y)\,\mathrm dy\)。
+\item \(\displaystyle\int_0^1\mathrm dx\int_0^{\sqrt{2x-x^2}}f(x,y)\,\mathrm dy\)。
+\item \(\displaystyle\int_0^2\mathrm dx\int_0^{\sqrt{2x-x^2}}f(x,y)\,\mathrm dy\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+区域为 \((x-1)^2+y^2\le1,\ y\ge0\)，
+故
+\[
+\boxed{\int_0^2\mathrm dx\int_0^{\sqrt{2x-x^2}}
+f(x,y)\,\mathrm dy}.
+\]
+对应原书 \(\boxed{\mathrm{(D)}}\)。
+\end{solution}
+
+\problem{第七章·基础选择(8)}{50}
+\(D=\{x,y\ge0,\ \frac12\le x+y\le1\}\)，比较
+\(I_1=\iint_D\ln^3(x+y)\,\mathrm dA\)，
+\(I_2=\iint_D(x+y)^3\,\mathrm dA\)，
+\(I_3=\iint_D\sin^3(x+y)\,\mathrm dA\)。
+（A）\(I_1>I_2>I_3\)；
+（B）\(I_2>I_3>I_1\)；
+（C）\(I_1<I_2<I_3\)；
+（D）\(I_2<I_3<I_1\)。
+\end{tcolorbox}
+\begin{solution}
+\(u=x+y\in[1/2,1]\)，且内部逐点严格满足
+\((\ln u)^3<0<(\sin u)^3<u^3\)。
+积分得 \(\boxed{I_2>I_3>I_1}\)，原书选 \(\boxed{\mathrm{(B)}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/64-二重积分-第50页选择题.tex
+% >>> SOURCE chapters/高等数学/65-二重积分-第50页解答1至3.tex
+% 2023汤家凤1800题数学一，原PDF物理第50页，印刷第044页。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页50
+\subsection{二重积分：基础解答1--3（PDF第50页）}
+\problem{第七章·基础解答(1)}{50}
+\(a>0\)，将
+\(\displaystyle\int_0^a\mathrm dx\int_x^{\sqrt{2ax-x^2}}
+f(x,y)\,\mathrm dy\) 改变积分次序。
+\end{tcolorbox}
+\begin{solution}
+原区域位于圆 \((x-a)^2+y^2\le a^2\) 内，且 \(0\le x\le a,\ y\ge x\)。
+因此 \(0\le y\le a\)。固定 \(y\) 时圆盘要求
+\(a-\sqrt{a^2-y^2}\le x\le a+\sqrt{a^2-y^2}\)。
+在 \(0\le y\le a\) 上，圆盘右边界至少为 \(a\ge y\)；
+左边界不超过 \(y\)，因为 \((a-y)^2\le a^2-y^2\)。
+加入 \(x\le y\) 后即得到 \(a-\sqrt{a^2-y^2}\le x\le y\)。故
+\[
+\boxed{\int_0^a\mathrm dy\int_{a-\sqrt{a^2-y^2}}^y
+f(x,y)\,\mathrm dx}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(2)}{50}
+对
+\[
+\int_0^{1/4}\mathrm dy\int_y^{\sqrt y}f(x,y)\,\mathrm dx
++\int_{1/4}^{1/2}\mathrm dy\int_y^{1/2}f(x,y)\,\mathrm dx
+\]
+改变积分次序。
+\end{tcolorbox}
+\begin{solution}
+两块区域的并集是
+\(0\le x\le1/2,\ x^2\le y\le x\)；
+边界 \(y=1/4\) 只是原积分分块的人工断点。
+因此结果为
+\[
+\boxed{\int_0^{1/2}\mathrm dx\int_{x^2}^x
+f(x,y)\,\mathrm dy}.
+\]
+反验时固定 \(y\)，\(x\le1/2,\ y\le x\le\sqrt y\) 等价于
+\(y\le x\le\min(1/2,\sqrt y)\)。在 \(y=1/4\) 两种上界相等，
+且只有 \(0\le y\le1/2\) 有非空截线，恰好恢复原来两个积分。
+\end{solution}
+
+\problem{第七章·基础解答(3)}{50}
+设 $a>0$，改变下式的积分次序：
+\[
+\int_0^{2a}\mathrm dx\int_{-\sqrt{2ax-x^2}}^{\sqrt{2ax}} f(x,y)\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+原印上、下界分别来自抛物线和圆的下半支。沿 $y=0$ 分开。若 $-a\le y\le0$，则
+$(x-a)^2+y^2\le a^2$，所以 $a-\sqrt{a^2-y^2}\le x\le a+\sqrt{a^2-y^2}$。
+若 $0\le y\le2a$，约束为 $y^2\le2ax$、$x\le2a$，即 $y^2/(2a)\le x\le2a$。
+故换序得
+\[
+\begin{aligned}
+ &\int_{-a}^0\mathrm dy\int_{a-\sqrt{a^2-y^2}}^{a+\sqrt{a^2-y^2}}f(x,y)\,\mathrm dx\\
+ &\qquad+\int_0^{2a}\mathrm dy\int_{y^2/(2a)}^{2a}f(x,y)\,\mathrm dx.
+\end{aligned}
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/65-二重积分-第50页解答1至3.tex
+% >>> SOURCE chapters/高等数学/66-二重积分-第51页解答4至10.tex
+% 2023汤家凤1800题数学一，原PDF物理51页，印刷045页。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页51
+\subsection{二重积分：基础解答4--10（PDF第51页）}
+
+\problem{第七章·基础解答(4)}{51}
+计算
+\[
+\int_{1/4}^{1/2}\mathrm dy\int_{1/2}^{\sqrt y}e^{y/x}\,\mathrm dx+
+\int_{1/2}^{1}\mathrm dy\int_y^{\sqrt y}e^{y/x}\,\mathrm dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+两段可合写为 \(1/4\le y\le1,\ \max(1/2,y)\le x\le\sqrt y\)。
+于是 \(1/2\le x\le1,\ x^2\le y\le x\)。被积函数在该有界闭区域连续，
+故可交换积分次序：
+\[
+I=\int_{1/2}^1\mathrm dx\int_{x^2}^{x}e^{y/x}\,\mathrm dy
+=\int_{1/2}^1x(e-e^x)\,\mathrm dx
+=\boxed{\frac{3e}{8}-\frac{\sqrt e}{2}}.
+\]
+最后用 \(\int x e^x\,\mathrm dx=(x-1)e^x+C\)，并在 \(x=1/2,1\) 处求值。
+\end{solution}
+
+\problem{第七章·基础解答(5)}{51}
+计算
+\[
+\int_1^2\mathrm dx\int_{\sqrt x}^{x}\sin\frac{\pi x}{2y}\,\mathrm dy+
+\int_2^4\mathrm dx\int_{\sqrt x}^{2}\sin\frac{\pi x}{2y}\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+换序得到 \(1\le y\le2,\ y\le x\le y^2\)。
+\[
+\begin{aligned}
+I&=\int_1^2\mathrm dy\int_y^{y^2}\sin\frac{\pi x}{2y}\,\mathrm dx\\
+&=-\frac2\pi\int_1^2y\cos\frac{\pi y}{2}\,\mathrm dy
+=\boxed{\frac{4(\pi+2)}{\pi^3}}.
+\end{aligned}
+\]
+固定 \(y\) 时，约束 \(y\le x\le y^2\) 保证两部分的分界在 \(x=2\)
+自动消失。设 \(k=\pi/2\)，剩余积分可用原函数
+\(y\sin(ky)/k+\cos(ky)/k^2\) 在 \(1,2\) 处求值。
+\end{solution}
+
+\problem{第七章·基础解答(6)}{51}
+\(D\) 由直线 \(x+y=1,x=1,y=1\) 围成。
+把 \(\iint_Df(x,y)\,\mathrm dx\,\mathrm dy\) 写成极坐标下
+\textbf{先 \(r\) 后 \(\theta\)} 的累次积分。
+\end{tcolorbox}
+\begin{solution}
+区域位于第一象限，且 \(x+y\ge1,\ x\le1,\ y\le1\)。
+由 \(r(\cos\theta+\sin\theta)\ge1\) 得
+\(r\ge1/(\cos\theta+\sin\theta)\)，
+其外边界 \(r\le\min(\sec\theta,\csc\theta)\) 于 \(\pi/4\) 换支。
+因此
+\[
+\boxed{\begin{aligned}
+I={}&\int_0^{\pi/4}\mathrm d\theta
+ \int_{1/(\cos\theta+\sin\theta)}^{1/\cos\theta}
+ f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\\
+&+\int_{\pi/4}^{\pi/2}\mathrm d\theta
+ \int_{1/(\cos\theta+\sin\theta)}^{1/\sin\theta}
+ f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr .
+\end{aligned}}
+\]
+令 \(f\equiv1\) 核查边界。两个角区间经交换坐标对称，
+因此总面积为
+\[
+\int_0^{\pi/4}\left[\sec^2\theta-\frac1{(\cos\theta+\sin\theta)^2}\right]\mathrm d\theta
+=1-\frac12=\frac12 .
+\]
+第二项令 \(u=\tan\theta\)，得 \(\int_0^1(1+u)^{-2}\,\mathrm du=1/2\)，
+与原直角三角形面积一致。
+\end{solution}
+
+\problem{第七章·基础解答(7)}{51}
+区域 \(D=\{(x,y):0\le x\le1,\ 0\le y\le x\}\)。
+将 \(\iint_Df(x,y)\,\mathrm dx\,\mathrm dy\) 写成极坐标累次积分。
+\end{tcolorbox}
+\begin{solution}
+\(0\le\theta\le\pi/4\)，外边界 \(x=1\) 给 \(r=\sec\theta\)；
+因此
+\[
+\boxed{\int_0^{\pi/4}\mathrm d\theta\int_0^{\sec\theta}
+f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(8)}{51}
+\(f\) 连续且 \(f(0)=1\)，令
+\(F(t)=\iint_{x^2+y^2\le t^2}f(x^2+y^2)\,\mathrm dx\,\mathrm dy\)
+（\(t\ge0\)），求 \(F''(0)\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标得
+\(F(t)=2\pi\int_0^t r f(r^2)\,\mathrm dr
+=\pi\int_0^{t^2}f(u)\,\mathrm du\)。
+由连续性，\(F(t)=\pi t^2+o(t^2)\)；
+且在 \(t>0\) 有 \(F'(t)=2\pi t f(t^2)\)，
+故 \(F'(0+)=0\)、\(F''(0+)=2\pi f(0)=\boxed{2\pi}\)。
+原题只定义 \(t\ge0\)，此处二阶导数指右侧二阶导数；
+若把 \(F\) 按偶函数延拓到实轴，则通常双侧二阶导数亦为 \(2\pi\)。
+\end{solution}
+
+\problem{第七章·基础解答(9)}{51}
+\(a,b>0\)，\(D\) 由
+\(\sqrt{x/a}+\sqrt{y/b}=1\) 与两个坐标轴围成，
+求 \(\iint_D y\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+写 \(0\le x\le a,\ 0\le y\le b(1-\sqrt{x/a})^2\)，则
+\[
+I=\frac{b^2}{2}\int_0^a(1-\sqrt{x/a})^4\,\mathrm dx.
+\]
+令 \(u=\sqrt{x/a}\)（\(\mathrm dx=2au\,\mathrm du\)），得
+\[
+I=ab^2\int_0^1u(1-u)^4\,\mathrm du
+=ab^2 B(2,5)=\boxed{\frac{ab^2}{30}}.
+\]
+用分部积分，\(\int_0^1u(1-u)^4\,\mathrm du
+=\tfrac15\int_0^1(1-u)^5\,\mathrm du=1/30\)，
+其中端点项 \(-u(1-u)^5/5\) 两端都为零。
+\end{solution}
+
+\problem{第七章·基础解答(10)}{51}
+\(D\) 是 \(O(0,0),A(1,2),B(2,1)\) 为顶点的三角形，
+求 \(\iint_Dx\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+设 $x=u+2v$、$y=2u+v$，把顶点映为 $(u,v)=(0,0),(1,0),(0,1)$。
+变换的雅可比行列式绝对值为3，故
+\[
+I=3\int_0^1\mathrm du\int_0^{1-u}(u+2v)\,\mathrm dv
+=3\int_0^1(1-u)\,\mathrm du=\boxed{\frac32}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/66-二重积分-第51页解答4至10.tex
+% >>> SOURCE chapters/高等数学/67-二重积分-第51页解答11至19.tex
+% 原PDF物理第51页（印刷045页），基础解答11至19含第14题。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页51
+\subsection{二重积分：基础解答11--19}
+
+\problem{第七章·基础解答(11)}{51}
+\(D=\{x^2+y^2\le1,\ x\ge0,\ y\ge0\}\)，计算
+\(\displaystyle\iint_D\frac{x\sin(x^2+y^2)}{\sqrt{x^2+y^2}}\,
+\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+在原点被积函数可连续延拓为0；极坐标给
+\[
+I=\int_0^{\pi/2}\cos\theta\,\mathrm d\theta
+  \int_0^1 r\sin(r^2)\,\mathrm dr
+=\boxed{\frac{1-\cos1}{2}}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(12)}{51}
+\(D=\{0\le x\le\pi/2,\ 0\le y\le\pi/2\}\)，计算
+\(\displaystyle\iint_D|\cos(x+y)|\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x+y\)。截线权重在
+\(0\le u\le\pi/2\) 为 \(u\)，在 \(\pi/2\le u\le\pi\)
+为 \(\pi-u\)，故
+\[
+I=\int_0^{\pi/2}u\cos u\,\mathrm du+
+\int_{\pi/2}^\pi(\pi-u)(-\cos u)\,\mathrm du
+=2\int_0^{\pi/2}u\cos u\,\mathrm du
+=\boxed{\pi-2}.
+\]
+若选 \(v=x\)，则 \(y=u-v\)，雅可比行列式绝对值为 \(1\)。
+对 \(u\in[0,\pi]\)，有
+\(\max(0,u-\pi/2)\le v\le\min(\pi/2,u)\)。
+因此分段的系数是 \(v\) 区间长度。
+\end{solution}
+
+\problem{第七章·基础解答(13)}{51}
+\(D=\{(x,y):x^2+y^2\le x+y+1\}\)，
+求 \(\iint_D(x+y)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+配方得
+\((x-\frac12)^2+(y-\frac12)^2\le\frac32\)，
+圆盘面积 \(\frac{3\pi}{2}\)。
+其形心为 \((\frac12,\frac12)\)，所以
+\[
+\boxed{\iint_D(x+y)\,\mathrm dA
+=(\tfrac12+\tfrac12)\frac{3\pi}{2}=\frac{3\pi}{2}}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(14)}{51}
+设 $a>0$，区域 $D$ 由 $y=-a+\sqrt{a^2-x^2}$ 和直线 $y=-x$ 围成。求
+\[
+I=\iint_D\frac{\sqrt{x^2+y^2}}{\sqrt{4a^2-x^2-y^2}}\,\mathrm dx\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+联立有 \(\sqrt{a^2-x^2}=a-x\)。右侧非负，平方得 \(x(x-a)=0\)，
+两根均满足原式，交点为 \((0,0)\)、\((a,-a)\)。
+对 \(0\le x\le a\)，有 \(a^2-x^2\ge(a-x)^2\)，故圆弧在直线之上。
+围成的区域在第四象限，满足 \(y\ge-x\)、\(y\ge-a\)、
+\(x^2+(y+a)^2\le a^2\)。极坐标下第一式给
+\(-\pi/4\le\theta\le0\)，圆盘条件给 \(0\le r\le-2a\sin\theta\)。
+这一范围内 \(y\ge-2a\sin^2\theta\ge-a\)，故上半支条件自动满足。
+令 $u=-\theta$，则
+\[
+I=\int_0^{\pi/4}\!\mathrm du\int_0^{2a\sin u}\frac{r^2}{\sqrt{4a^2-r^2}}\,\mathrm dr.
+\]
+内层令 $r=2a\sin v$，得 $4a^2\int_0^u\sin^2v\,\mathrm dv=2a^2u-a^2\sin2u$。
+再积分得 $\boxed{I=a^2(\pi^2/16-1/2)}$。
+角域的下界来自直线 \(y=-x\)，上界 \(0\) 来自圆弧位于 \(x\) 轴下方。
+整个区域的 \(r\le\sqrt2a<2a\)，所以分母 \(\sqrt{4a^2-r^2}\) 始终正，
+本题在该区域内无需作反常积分。
+\end{solution}
+
+\problem{第七章·基础解答(15)}{51}
+求 \(\displaystyle I=\iint_Dy^2\,\mathrm d\sigma\)，
+其中 \(D\) 由 \(x=-2,\ y=2,\ y=0\) 与
+\(x=-\sqrt{2y-y^2}\) 围成。
+\end{tcolorbox}
+\begin{solution}
+对 \(0\le y\le2\)，横截线满足
+\(-2\le x\le-\sqrt{2y-y^2}\)，故
+\[
+\begin{aligned}
+I&=\int_0^2y^2\left(2-\sqrt{2y-y^2}\right)\,\mathrm dy\\
+&=\frac{16}{3}
+-\int_{-1}^1(z+1)^2\sqrt{1-z^2}\,\mathrm dz
+=\boxed{\frac{16}{3}-\frac{5\pi}{8}}.
+\end{aligned}
+\]
+末步用 \(z=y-1\)，展开 \((z+1)^2\) 后奇次项积分为0。
+常数项的积分是单位半圆面积 \(\pi/2\)；二次项令 \(z=\sin t\) 得
+\[
+\int_{-1}^1 z^2\sqrt{1-z^2}\,\mathrm dz
+=\int_{-\pi/2}^{\pi/2}\sin^2t\cos^2t\,\mathrm dt=\frac{\pi}{8},
+\]
+其中 \(\sin^2t\cos^2t=(1-\cos4t)/8\)。
+\end{solution}
+
+\problem{第七章·基础解答(16)}{51}
+\(a>0\)，区域 \(D:\ ay\le x^2+y^2\le2ay\)。
+计算 \(\displaystyle\iint_D(x+y)^2\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标条件是 \(0\le\theta\le\pi\)，
+\(a\sin\theta\le r\le2a\sin\theta\)。
+\[
+I=\int_0^\pi(\cos\theta+\sin\theta)^2
+ \frac{(2a\sin\theta)^4-(a\sin\theta)^4}{4}\,\mathrm d\theta .
+\]
+展开后 \(\sin^5\theta\cos\theta\) 项在 \([0,\pi]\) 积分为0，
+其余为 \(\sin^4\theta\)。
+故
+\(I=\frac{15a^4}{4}\int_0^\pi\sin^4\theta\,\mathrm d\theta
+=\boxed{\frac{45\pi a^4}{32}}\)，其中
+\(\sin^4\theta=(3-4\cos2\theta+\cos4\theta)/8\)。
+
+也可将 \(D\) 视为两个相切圆盘之差。圆心 \((0,R)\)、半径 \(R\)
+的圆盘内写 \(y=R+v\)。由对称性，\(2R(x+v)\) 和 \(2xv\) 的积分均为零，
+\((x+v+R)^2\) 的积分等于 \(R^2\pi R^2+\iint_{x^2+v^2\le R^2}(x^2+v^2)\,\mathrm dx\,\mathrm dv
+=3\pi R^4/2\)。取外、内半径 \(a,a/2\) 相减，得到相同结果。
+\end{solution}
+
+\problem{第七章·基础解答(17)}{51}
+由曲线 \(x^2-y^2=1\) 与直线 \(y=0,y=1\) 围成有界区域 \(D\)，
+求 \(\displaystyle\iint_Dxy(x+y)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+所指有界区域为
+\(0\le y\le1,\ -\sqrt{1+y^2}\le x\le\sqrt{1+y^2}\)。
+展开 \(xy(x+y)=x^2y+xy^2\)，第二项关于 \(x\) 为奇函数，
+故
+\[
+I=\frac23\int_0^1y(1+y^2)^{3/2}\,\mathrm dy
+=\frac13\int_1^2 u^{3/2}\,\mathrm du
+=\boxed{\frac{2(4\sqrt2-1)}{15}},
+\]
+其中 \(u=1+y^2\)。当 \(y>0\) 时每条截线上剩余的 \(x^2y\) 非负，可用于核验结果符号。
+\end{solution}
+
+\problem{第七章·基础解答(18)}{51}
+\(D\) 由抛物线 \(y=x^2,y=4x^2\) 及直线 \(y=1\) 围成，
+求 \(\displaystyle\iint_D(3xy+y^2)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+按由给定曲线围成的两片有界区域的并集理解。对 $0\le y\le1$，
+横截线是 $[-\sqrt y,-\sqrt y/2]\cup[\sqrt y/2,\sqrt y]$。
+两区关于 $y$ 轴对称，$3xy$ 的积分相消，$y^2$ 项按总宽度 $\sqrt y$ 积分，
+得到 $\boxed{I=\int_0^1 y^{5/2}\,\mathrm dy=2/7}$。
+
+若只指定右侧一片，则积分为
+$\int_0^1[\tfrac98 y^2+\tfrac12 y^{5/2}]\,\mathrm dy=29/56$；
+若只指定左侧一片，则为
+$\int_0^1[-\tfrac98 y^2+\tfrac12 y^{5/2}]\,\mathrm dy=-13/56$。
+在右叶片内，\(\int_{\sqrt y/2}^{\sqrt y}3xy\,\mathrm dx=9y^2/8\)，
+\(\int_{\sqrt y/2}^{\sqrt y}y^2\,\mathrm dx=y^{5/2}/2\)。
+左叶片第一项变号而第二项不变，因此两片合计仅保留 \(y^{5/2}\)。
+\end{solution}
+
+\problem{第七章·基础解答(19)}{51}
+设 \(a,b\) 满足 \(0<a<b\)，
+\(f(x,y)=e^{-(x+y)}\)（\(x>0,y>0\)），其他情况为0，
+\(D=\{(x,y):a\le x+y\le b\}\)。
+求 \(\displaystyle\iint_Df(x,y)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x+y,\ v=x\)；非零函数的有效区域为
+\(a\le u\le b,\ 0\le v\le u\)，Jacobian绝对值为1。
+所以
+\[
+I=\int_a^b\mathrm du\int_0^u e^{-u}\,\mathrm dv
+=\int_a^bue^{-u}\,\mathrm du
+=\boxed{(a+1)e^{-a}-(b+1)e^{-b}}.
+\]
+区域 \(D\) 自身无界，但被积函数仅在第一象限为非零，该部分满足 \(0<x,y<b\)。
+所以积分绝对收敛，坐标轴上的边界值不影响积分。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/67-二重积分-第51页解答11至19.tex
+% >>> SOURCE chapters/高等数学/68-二重积分-第51至52页解答20至25.tex
+% 原PDF物理51--52页，印刷045--046。依原号延续解答20--25。
+
+% 来源：004-多元微分-基础填空10-17-隐函数、混合偏导与方向导数.tex，源PDF物理页51
+\subsection{二重积分：基础解答20--25（PDF第51--52页）}
+\problem{第七章·基础解答(20)}{51}
+计算
+\(\displaystyle\iint_{x^2+y^2\le\pi^2}
+\cos\sqrt{x^2+y^2}\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+\(r\in[0,\pi]\)，于是
+\[
+I=2\pi\int_0^\pi r\cos r\,\mathrm dr
+=2\pi[r\sin r+\cos r]_0^\pi
+=\boxed{-4\pi}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(21)}{51}
+\(a>0\)，计算
+\[
+I=\int_0^{2a}\mathrm dx\int_0^{\sqrt{2ax-x^2}}
+(x+y)^2\,\mathrm dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+区域是圆心 \((a,0)\)、半径 \(a\) 的上半圆盘。
+置 \(X=x-a\)，展开
+\((x+y)^2=a^2+X^2+y^2+2aX+2ay+2Xy\)。
+两项含 \(X\) 的奇函数在关于 \(X=0\) 对称区域积分为0。
+其余积分为
+\[
+a^2\frac{\pi a^2}{2}
++\int_0^\pi\!\!\int_0^a r^3\,\mathrm dr\,\mathrm d\theta
++2a\int_0^\pi\!\!\int_0^a(r\sin\theta)r\,\mathrm dr\,\mathrm d\theta,
+\]
+故
+\(\boxed{I=a^4(\frac{3\pi}{4}+\frac43)}\)。
+\end{solution}
+
+\problem{第七章·基础解答(22)}{52}
+计算 \(\displaystyle\iint_{x^2+y^2\le1}(x^2-2y)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+圆盘关于 \(x\) 轴对称，\(y\) 的积分为0。对剩余项作极坐标代换，
+\(x^2=r^2\cos^2\theta\)，面积因子为 \(r\)，所以
+\(\iint_Dx^2\,\mathrm dA
+=\int_0^{2\pi}\cos^2\theta\,\mathrm d\theta\int_0^1r^3\,\mathrm dr
+=\boxed{\pi/4}\)。
+还可交换 \(x,y\) 得到 \(\iint_D x^2\,\mathrm dA=\frac12\iint_D(x^2+y^2)\,\mathrm dA\)，
+代入径向积分同样为 \(\pi/4\)。
+\end{solution}
+
+\problem{第七章·基础解答(23)}{52}
+\(D=\{x^2+y^2\le a^2,\ x\ge0,\ y\ge0\}\)，\(a>0\)，
+计算 \(\displaystyle\iint_D\sin(x^2)\cos(y^2)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+\(D\) 关于 \(x=y\) 对称，交换 \(x,y\) 不改变积分值，故
+\[
+2I=\iint_D[\sin(x^2)\cos(y^2)+
+\sin(y^2)\cos(x^2)]\,\mathrm dA
+=\iint_D\sin(x^2+y^2)\,\mathrm dA.
+\]
+用极坐标：
+\[
+I=\frac12\int_0^{\pi/2}\mathrm d\theta\int_0^a r\sin(r^2)\,\mathrm dr
+=\boxed{\frac{\pi}{8}(1-\cos a^2)}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(24)}{52}
+\(D=\{x^2+y^2\le1,\ x\ge0,\ y\ge0\}\)，
+计算
+\(\displaystyle\iint_D\frac{1-x^2-y^2}{1+x^2+y^2}
+\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标 \(0\le\theta\le\pi/2,\ 0\le r\le1\)，
+\[
+I=\frac\pi2\int_0^1\frac{r(1-r^2)}{1+r^2}\,\mathrm dr
+=\frac\pi4\int_0^1\frac{1-u}{1+u}\,\mathrm du
+=\boxed{\frac\pi4(2\ln2-1)}.
+\]
+\end{solution}
+
+\problem{第七章·基础解答(25)}{52}
+\(D=\{(x,y):x^2+y^2\le4x,\ 0\le y\le x\}\)，
+求 \(\displaystyle\iint_D(x^2+y^2)\,\mathrm dx\,\mathrm dy\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标下 \(0\le\theta\le\pi/4\)、
+\(0\le r\le4\cos\theta\)，故
+\[
+I=\int_0^{\pi/4}\mathrm d\theta\int_0^{4\cos\theta}r^3\,\mathrm dr
+=64\int_0^{\pi/4}\cos^4\theta\,\mathrm d\theta
+=\boxed{16+6\pi}.
+\]
+末步用 \(\cos^4\theta=(3+4\cos2\theta+\cos4\theta)/8\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/68-二重积分-第51至52页解答20至25.tex

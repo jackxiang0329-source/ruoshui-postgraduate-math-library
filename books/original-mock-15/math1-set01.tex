@@ -1,0 +1,237 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学一第一套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学一 · 第一套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学一\enspace·\enspace 第一套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{记 $P_n=\prod_{k=n+1}^{2n}(1-k^{-2})$。则 $\lim_{n\to\infty}n(1-P_n)=$}
+\choice{$0$}{$\frac12$}{$1$}{$2$}
+\medskip
+\question{2}{设 $f(x,y)=\sqrt{|xy(x-y)|}$。关于 $f$ 在原点的性质，下列结论正确的是}
+\choice{不可微但两偏导数存在}{可微，且存在邻域使两偏导处处存在}{不可微，且两偏导数均不存在}{可微，但任一邻域内都有点的偏导不存在}
+\medskip
+\question{3}{椭圆 $C:x^2/4+y^2=1$ 取逆时针方向。求下列积分：\[\oint_C\left[\frac{-y\dd x+x\dd y}{x^2+y^2}+(2x-y)\dd x+(x+y)\dd y\right].\]}
+\choice{$2\pi$}{$4\pi$}{$6\pi$}{$8\pi$}
+\medskip
+\question{4}{方程 $y^{\prime\prime}+4y=0$ 满足 $y(0)=1,y(b)=0$。当 $0<b<\pi$ 时，恰有唯一解的充要条件是}
+\choice{$b\ne\pi/2$}{$b\ne\pi/4$}{$b>\pi/2$}{$b<\pi/4$}
+\medskip
+\question{5}{设 $A$ 为秩为3的 $3\times4$ 实矩阵，$b\ne0$。若 $Ax=b$ 有两个不同解 $\alpha,\beta$，则该方程的全部解为}
+\choice{$t(\beta-\alpha)$（$t\in\mathbb R$）}{$\alpha+t(\beta-\alpha)$（$t\in\mathbb R$）}{$\alpha+t\beta$（$t\in\mathbb R$）}{$\alpha+\beta+t(\beta-\alpha)$（$t\in\mathbb R$）}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $u,v\in\mathbb R^3$ 均为单位向量且 $u^Tv=1/2$。令 $H_u=I-2uu^T,H_v=I-2vv^T$。则 $\operatorname{tr}(H_uH_v)=$}
+\choice{$-1$}{$1$}{$0$}{$2$}
+\medskip
+\question{7}{设三阶实对称矩阵 $A$ 的秩为2，且 $\operatorname{tr}A=3$，$\operatorname{tr}(A^2)=5$。记 $A^*$ 为伴随矩阵，则 $\det(A+A^*)$ 等于}
+\choice{$2$}{$4$}{$6$}{$8$}
+\medskip
+\question{8}{独立随机变量 $X,Y$ 分别服从参数为1、2的泊松分布。则 $P(X=2\mid X+2Y=4)=$}
+\choice{$\frac{1}{3}$}{$\frac{12}{73}$}{$\frac{24}{73}$}{$\frac49$}
+\medskip
+\question{9}{设独立的 $X,Y$ 均服从区间 $(0,1)$ 上均匀分布。则 $P(X+Y>1,\ |X-Y|<1/2)=$}
+\choice{$\frac14$}{$\frac38$}{$\frac12$}{$\frac34$}
+\medskip
+\question{10}{设 $X$ 在 $(-1,2)$ 上均匀分布，$Y=X^2$。则 $Y$ 的密度在 $y=1/4$ 处的连续取值为}
+\choice{$\frac23$}{$1/3$}{$1$}{$4/3$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\lim_{x\to0}\frac{\int_0^x t\sin(x-t)\dd t-x^3/6}{x^5}=$\ansline。}
+\bigskip
+\question{12}{幂级数 $\displaystyle\sum_{n=1}^\infty\frac{2+(-1)^n}{n\,3^n}(x-2)^n$ 的收敛域为\ansline。}
+\bigskip
+\question{13}{设 $f$ 在1的邻域内连续可微，$F(x)=\int_x^{x^2}f(t)\dd t$。若 $F^{\prime}(1)=3$、$F^{\prime\prime}(1)=0$，\par 则 $f^{\prime}(1)=$\ansline。}
+\bigskip
+\question{14}{设 $\boldsymbol r(t)=(t,t^2,t^3)$。在 $t=1$ 处的切线与平面 $x-2y+z=0$ 的夹角为\ansline。}
+\bigskip
+\question{15}{设 $u=(1,1,0)^T,v=(0,1,1)^T,w=(1,0,1)^T$。若向量 $p=au+bv$ 满足 $u^T(w-p)=v^T(w-p)=0$，则 $p$ 为\par\noindent\ansline。}
+\bigskip
+\question{16}{设 $X_1,X_2,X_3$ 独立同分布于 $N(\mu,\sigma^2)$，$\sigma>0$。则 $\big[(X_1-X_2)^2/2+(X_1+X_2-2X_3)^2/6\big]/\sigma^2$ 服从\ansline 分布。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f\in C^1[0,1]$，$f(0)=0$，$f(1)=1$，且 $\int_0^1f(x)\dd x=1/3$。
+\begin{enumerate}\item 证明 $\int_0^1 xf'(x)\dd x=2/3$。\item 求 $\int_0^1[f'(x)]^2\dd x$ 的最小可能值，并确定全部取等函数。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $p>0$，考虑级数
+\[
+\sum_{n=2}^{\infty}\ln\left(1+\frac{(-1)^n}{n^p}\right).
+\]
+\begin{enumerate}
+\item 证明当 $t\to0$ 时，$\ln(1+t)-t\sim-t^2/2$，并据此将上述级数拆成两个便于判别的级数。
+\item 按 $p$ 的取值判断原级数是绝对收敛、条件收敛还是发散。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）对 $c>0$，设 $D=\{(x,y):x^2+y^2\le1\}$，$F_c(x,y)=(x-c)^2+2y^2$。\begin{enumerate}\item 按 $c$ 的取值求 $F_c$ 在 $D$ 上的最小值及全部取等点。\item 按 $c$ 的取值求最大值及全部取等点，并说明 $c=1$ 时取等点如何变化。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $\Omega=\{(x,y,z):0\le z\le1-x^2-y^2\}$，$S$ 为其上部抛物面，取外侧；向量场 $\mathbf F=(xz,yz,z^2)$。
+\begin{enumerate}\item 求 $\mathbf F$ 通过 $\partial\Omega$ 的向外通量。\item 说明底面通量，并直接用曲面积分计算 $S$ 上的通量，验证第一问。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设四阶实矩阵 $A$ 满足 $A^3=0$、$\operatorname{rank}A=2$、$\operatorname{rank}A^2=1$。
+\begin{enumerate}\item 取向量 $v$ 使 $A^2v\ne0$，从齐次方程 $Aw=0$ 的解中选取适当的 $w$，证明 $P=(A^2v,Av,v,w)$ 可逆且 $P^{-1}AP$ 等于
+\[\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.\]
+\item 证明 $I_4-A$ 可逆，并求 $(I_4-A)^{-n}$（$n\ge1$）。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）随机试验总次数 $N$ 满足 $P(N=n)=2^{-n}$（$n=1,2,\ldots$）。给定 $N=n$，独立进行 $n$ 次试验，每次成功概率为 $1/3$。记成功次数为 $X$、失败次数为 $Y$。
+\begin{enumerate}\item 求 $EN$、$E[N(N-1)]$。\item 求 $EX,EY$ 及 $\operatorname{Cov}(X,Y)$。\item 判断 $X,Y$ 是否独立，并以具体事件说明。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&D&C&A&B&C&B&C&B&A\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$-\frac1{120}$&$(-1,5)$&$-2$&$0$&$(\frac13,\frac23,\frac13)^T$&$\chi^2(2)$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。因 $1-k^{-2}=(k-1)(k+1)/k^2$，拆为两个连乘积，得到 $P_n=\frac{n}{2n}\frac{2n+1}{n+1}=\frac{2n+1}{2(n+1)}$。故 $n(1-P_n)=n/[2(n+1)]\to1/2$。}
+\medskip
+\answer{2}{\textbf{答案：}D。记 $r=\sqrt{x^2+y^2}$。由 $|x|,|y|\le r$、$|x-y|\le\sqrt2r$ 得 $|f|\le 2^{1/4}r^{3/2}=o(r)$，故原点可微，全微分为零。任取 $a\ne0$，在 $(a,0)$ 处，沿 $y=h$ 的差商为 $\sqrt{|ah(a-h)|}/h$，其绝对值随 $h\to0$ 趋于无穷，故 $f_y(a,0)$ 不存在。可取任意小的非零 $a$，所以不存在题述邻域。}
+\medskip
+\answer{3}{\textbf{答案：}C。将积分拆为含奇点项和多项式项。前者取 $x=2\cos t,y=\sin t$（$0\le t\le2\pi$）。由对称性并在第一象限令 $u=\tan t$，得到
+\begin{align*}
+\oint_C\frac{-y\dd x+x\dd y}{x^2+y^2}
+&=4\int_0^{\pi/2}\frac{2}{4\cos^2t+\sin^2t}\dd t\\
+&=8\int_0^\infty\frac{\dd u}{4+u^2}=2\pi.
+\end{align*}
+后者的旋度为 $1-(-1)=2$，椭圆面积 $2\pi$，由格林公式得 $4\pi$。合为 $6\pi$。不能将含奇点的场直接在完整椭圆域上用格林公式。}
+\medskip
+\answer{4}{\textbf{答案：}A。通解为 $y=C\cos2x+D\sin2x$，由首条件 $C=1$。末条件化为 $D\sin2b=-\cos2b$。若 $b\ne\pi/2$，则在给定范围内 $\sin2b\ne0$，唯一确定 $D$；若 $b=\pi/2$，则 $0=1$，无解。}
+\medskip
+\answer{5}{\textbf{答案：}B。因为 $A(\beta-\alpha)=0$ 且 $\beta-\alpha\ne0$，而齐次方程组的基础解系含 $4-3=1$ 个向量，故 $\beta-\alpha$ 可作为基础解系。非齐次方程组的通解由特解 $\alpha$ 加齐次通解组成。其余表达式不能对所有 $t$ 满足 $Ax=b$（利用 $b\ne0$ 即可验证）。}
+\medskip
+\answer{6}{\textbf{答案：}C。展开得 $H_uH_v=I-2uu^T-2vv^T+4u(u^Tv)v^T$。由 $\operatorname{tr}(ab^T)=b^Ta$，其迹为 $3-2-2+4(u^Tv)^2=0$。注意两反射矩阵通常不交换，不能将乘积的迹误作两个迹的积。}
+\medskip
+\answer{7}{\textbf{答案：}B。由实对称矩阵正交对角化及秩条件，特征值为 $\lambda,\mu,0$，其中 $\lambda+\mu=3,\lambda^2+\mu^2=5$，故 $\lambda\mu=2$，两非零特征值为1和2。取正交矩阵 $P$，$P^TAP=\operatorname{diag}(1,2,0)$。伴随矩阵与相似变换相容：可逆情形由 $A^*=\det(A)A^{-1}$ 得出，奇异情形由多项式连续性延拓。故 $P^TA^*P=\operatorname{diag}(0,0,2)$，所求为 $1\cdot2\cdot2=4$。}
+\medskip
+\answer{8}{\textbf{答案：}C。给定事件 $X+2Y=4$ 只可能对应 $(4,0),(2,1),(0,2)$。由独立性，各点的概率分别为 $e^{-3}/24,e^{-3},2e^{-3}$。分母为正，条件概率为 $1/(1/24+1+2)=24/73$。加权和不能直接套用普通泊松和的分布。}
+\medskip
+\answer{9}{\textbf{答案：}B。单位正方形上联合密度为1。带状区域 $|x-y|<1/2$ 从正方形删去两块直角边为 $1/2$ 的三角形，面积为 $3/4$。映射 $(x,y)\mapsto(1-x,1-y)$ 保持面积及该带状区域，并交换 $x+y>1$ 与 $x+y<1$。分界线面积为零，所求为 $3/8$。}
+\medskip
+\answer{10}{\textbf{答案：}A。当 $0<y<1$ 时，$P(Y\le y)=P(-\sqrt y\le X\le\sqrt y)=2\sqrt y/3$，故该区间密度为 $1/(3\sqrt y)$，代 $y=1/4$ 得 $2/3$。指定连续取值避免密度在单点可任意修改的问题。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$-\frac1{120}$。令 $s=x-t$，原积分化为 $\int_0^x(x-s)\sin s\dd s$（定向积分对负 $x$ 同样成立）。分部积分得 $x-\sin x$。由五阶泰勒展开，$x-\sin x=x^3/6-x^5/120+o(x^5)$，故极限为 $-1/120$。}
+\medskip
+\answer{12}{\textbf{答案：}$(-1,5)$。由于 $1\le2+(-1)^n\le3$，根值判别给出收敛半径3。右端 $x=5$ 的各项不小于 $1/n$，故发散。左端 $x=-1$ 化为 $\sum[2(-1)^n+1]/n$，其中交错部分收敛，调和部分发散，故亦发散。区间为 $(-1,5)$。}
+\medskip
+\answer{13}{\textbf{答案：}$-2$。在1的充分小邻域，两积分端点均位于 $f$ 的定义域。由变限积分求导，$F^{\prime}(x)=2xf(x^2)-f(x)$，故 $f(1)=3$。再求导得 $F^{\prime\prime}(x)=2f(x^2)+4x^2f^{\prime}(x^2)-f^{\prime}(x)$，代 $x=1$ 得 $0=6+3f^{\prime}(1)$，所以 $f^{\prime}(1)=-2$。}
+\medskip
+\answer{14}{\textbf{答案：}$0$。切向量 $(1,2,3)$ 与平面法向量 $(1,-2,1)$ 的内积为0，故线面夹角为0。切点 $(1,1,1)$ 还在平面内，因此切线实际包含于该平面。}
+\medskip
+\answer{15}{\textbf{答案：}$(\frac13,\frac23,\frac13)^T$。将 $p=au+bv$ 代入两个数量积等式，得 $2a+b=1,a+2b=1$。系数行列式为3，故唯一解为 $a=b=1/3$。因此 $p$ 为 $(1/3,2/3,1/3)^T$。}
+\medskip
+\answer{16}{\textbf{答案：}$\chi^2(2)$。记样本均值 $\bar X=(X_1+X_2+X_3)/3$，样本方差 $S^2=\frac12\sum_{i=1}^3(X_i-\bar X)^2$。展开平方可得
+\[
+\frac{(X_1-X_2)^2}{2}+\frac{(X_1+X_2-2X_3)^2}{6}
+=\sum_{i=1}^3(X_i-\bar X)^2.
+\]
+因此题设统计量恰为 $2S^2/\sigma^2$。由正态总体的样本方差分布，$2S^2/\sigma^2\sim\chi^2(2)$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）分部积分给出
+\[\int_0^1 xf'(x)\dd x=[xf(x)]_0^1-\int_0^1 f(x)\dd x=\frac23.\]
+（4分）
+
+（2）由平方非负及第一问，
+\begin{align*}
+0&\le\int_0^1(f'(x)-2x)^2\dd x\\
+&=\int_0^1 f'(x)^2\dd x-4\cdot\frac23+4\cdot\frac13\\
+&=\int_0^1 f'(x)^2\dd x-\frac43.
+\end{align*}
+连续非负函数积分为零当且仅当恒为零，因此取等必有 $f'(x)=2x$，结合 $f(0)=0$ 得 $f(x)=x^2$。该函数满足全部约束，故最小值 $4/3$ 确实可达且取等函数唯一。（6分）}
+\bigskip
+\answer{18}{（1）由二阶泰勒公式，
+\[
+\ln(1+t)=t-\frac{t^2}{2}+o(t^2).
+\]
+令 $t_n=(-1)^n/n^p$，则 $t_n\to0$，且 $1+t_n>0$。记 $b_n=\ln(1+t_n)-t_n$，有
+\[
+b_n\sim-\frac1{2n^{2p}}.
+\]
+原级数的部分和是交错级数 $\sum t_n$ 与余项级数 $\sum b_n$ 的部分和之和。（5分）
+\par （2）$p>0$ 时，$\sum t_n$ 均由莱布尼茨判别法收敛。对充分大的 $n$，$-b_n>0$，且 $-b_n\sim 1/(2n^{2p})$，故 $\sum b_n$ 在 $2p>1$ 时收敛，在 $2p\le1$ 时发散至负无穷。因此原级数恰在 $p>1/2$ 时收敛。（4分）
+\par 又由 $\ln(1+t)\sim t$，有 $|\ln(1+t_n)|\sim n^{-p}$，绝对值级数当且仅当 $p>1$ 收敛。综上：$p>1$ 时绝对收敛；$1/2<p\le1$ 时条件收敛；$0<p\le1/2$ 时发散。（3分）}
+\bigskip
+\clearpage
+\answer{19}{（1）固定 $x\in[-1,1]$，有 $y^2\le1-x^2$。最小值必在 $y=0$ 处取得，转化为 $\min_{[-1,1]}(x-c)^2$。若 $0<c\le1$，最小值为0，唯一取等点 $(c,0)$；若 $c>1$，距离 $c$ 最近的区间点为1，最小值 $(c-1)^2$，唯一取等点 $(1,0)$。（5分）\par （2）固定 $x$，最大值必在 $y^2=1-x^2$ 时取得，此时\[F_c=2+c^2-2cx-x^2=2+2c^2-(x+c)^2.\]若 $0<c<1$，顶点 $x=-c$ 在区间内部，最大值 $2+2c^2$，恰有两个取等点 $(-c,\pm\sqrt{1-c^2})$；若 $c=1$，唯一取等点 $(-1,0)$，最大值4；若 $c>1$，顶点在区间左侧，区间内最大值于 $x=-1$ 唯一取得，为 $(c+1)^2$。固定 $x$ 时的界可达，因此没有遗漏内部或边界极值。$c\uparrow1$ 时两最大值点合并为 $(-1,0)$。（7分）}
+\bigskip
+\answer{20}{（1）$\operatorname{div}\mathbf F=z+z+2z=4z$。该场在闭区域邻域内连续可微，边界分片光滑，可用高斯公式。柱坐标下
+\begin{align*}
+\iint_{\partial\Omega}\mathbf F\cdot\mathbf n\dd S
+&=\int_0^{2\pi}\int_0^1\int_0^{1-r^2}4zr\dd z\dd r\dd\theta\\
+&=4\pi\int_0^1r(1-r^2)^2\dd r=\frac{2\pi}3.
+\end{align*}
+（6分）
+
+（2）底面 $z=0$ 时场为零，故通量为零。上部曲面写作 $z=1-x^2-y^2$，外法向朝上，其有向面积元为 $(2x,2y,1)\dd x\dd y$。设 $r^2=x^2+y^2$，点积为 $2r^2(1-r^2)+(1-r^2)^2=1-r^4$，于是
+\[\iint_S\mathbf F\cdot\mathbf n\dd S=2\pi\int_0^1(1-r^4)r\dd r=\frac{2\pi}3.\]
+结果一致；直接法已包含曲面面积与法向的联合因子，不再另乘面积伸缩率。（6分）}
+\bigskip
+\clearpage
+\answer{21}{（1）由 $A^2\ne0$ 取 $v$ 使 $A^2v\ne0$。若 $\alpha A^2v+\beta Av+\gamma v=0$，依次左乘 $A^2$、$A$ 得 $\gamma=\beta=0$，再得 $\alpha=0$。三向量线性无关。若 $A(\alpha A^2v+\beta Av+\gamma v)=0$，则 $\beta A^2v+\gamma Av=0$，故 $\beta=\gamma=0$。又由 $\operatorname{rank}A=2$，齐次方程 $Aw=0$ 的基础解系含两个向量，因此可以取其中一个解 $w$ 与 $A^2v$ 线性无关。令 $P=(A^2v,Av,v,w)$，由前述结论知其四列线性无关，故可逆。按 $AP=(0,A^2v,Av,0)$ 直接写出 $P^{-1}AP$，即为题设矩阵。（7分）
+
+（2）$(I_4-A)(I_4+A+A^2)=I_4-A^3=I_4$，故逆矩阵为 $I_4+A+A^2$。利用 $A^3=0$ 展开其 $n$ 次幂，仅保留次数0、1、2；二次项来自一次选取 $A^2$ 或两次选取 $A$，因此
+\[(I_4-A)^{-n}=I_4+nA+\frac{n(n+1)}2A^2.\]
+对 $n=1$ 亦成立。（5分）}
+\bigskip
+\answer{22}{（1）由几何级数在 $|s|<1$ 内逐项求导，
+\[\sum_{n=1}^\infty ns^{n}=\frac{s}{(1-s)^2},\qquad
+\sum_{n=2}^\infty n(n-1)s^n=\frac{2s^2}{(1-s)^3}.\]
+取 $s=1/2$，得 $EN=2$，$E[N(N-1)]=4$。（4分）
+
+（2）令 $p=1/3,q=2/3$。给定 $N=n$ 时，每次试验成功与失败互斥。$X$ 与 $Y$ 的乘积可看成有序的成功、失败试验对数。相异两次试验独立，故条件期望分别为 $np,nq,n(n-1)pq$。按 $N=n$ 分组，对离散型随机变量的期望求和（各项非负），得到
+\begin{align*}
+EX&=\sum_{n=1}^{\infty}2^{-n}np=\frac23,\\
+EY&=\sum_{n=1}^{\infty}2^{-n}nq=\frac43,\\
+E(XY)&=\sum_{n=1}^{\infty}2^{-n}n(n-1)pq=\frac89.
+\end{align*}
+因此 $\operatorname{Cov}(X,Y)=8/9-(2/3)(4/3)=0$。（5分）
+
+（3）由于 $N\ge1$，$P(X=0,Y=0)=0$；另一方面
+\[P(X=0)=\sum_{n=1}^\infty (q/2)^n=\frac12,\qquad
+P(Y=0)=\sum_{n=1}^\infty(p/2)^n=\frac15.\]
+两边缘概率的乘积为 $1/10\ne0$，故 $X,Y$ 不独立。这也说明零协方差并不蕴含独立。（3分）}
+\bigskip
+\end{document}

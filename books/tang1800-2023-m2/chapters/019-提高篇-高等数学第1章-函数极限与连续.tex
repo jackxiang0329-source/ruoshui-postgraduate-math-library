@@ -1,0 +1,806 @@
+% >>> SOURCE chapters/高等数学/67-提高篇极限填空物理81页.tex
+% 原PDF物理81页（2023汤家凤1800数学二）
+\section{提高篇：函数、极限、连续·填空1—11}
+\problem{提高篇极限填空1}{81}
+求极限 $\displaystyle\lim_{x\to0}\left(\frac{2+e^{1/x}}{1+e^{4/x}}+\frac{\sin x}{|x|}\right)$。
+\end{tcolorbox}
+\begin{solution}
+$x\to0^+$ 时前项趋 $0$，后项趋 $1$；$x\to0^-$ 时前项趋 $2$，后项趋 $-1$。左右极限同为 $1$，故 $\boxed{1}$。
+在右侧可同除以 \(e^{4/x}\)，前项化为
+\((2e^{-4/x}+e^{-3/x})/(1+e^{-4/x})\)。
+在左侧两个指数项均趋零。再用
+\(\sin x/|x|=(x/|x|)(\sin x/x)\)，便得到所用的两个单侧结果。
+\end{solution}
+\problem{提高篇极限填空2}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{\int_0^x\sin(x-t)^2\,\mathrm dt}{\sin^2x\ln(1-x)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x-t$，分子变成 $\int_0^x\sin(u)^2\,\mathrm du$（若将原印的平方读作作用于自变量，则为 $\int_0^x\sin(u^2)\,\mathrm du$）。两种读法下，被积函数都是 $u^2+O(u^4)$，所以有向积分为 $x^3/3+O(|x|^5)$。
+分母 $\sin^2x\ln(1-x)=-x^3+O(x^4)$，两侧相除均得 $\boxed{-1/3}$。
+\end{solution}
+\problem{提高篇极限填空3}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{\sin(\tan x)-x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+$\tan x=x+x^3/3+O(x^5)$，$\sin(\tan x)=x+x^3/6+O(x^5)$，故 $\boxed{1/6}$。
+\end{solution}
+\problem{提高篇极限填空4}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{xe^x-\ln(1+x)}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+$xe^x=x+x^2+O(x^3)$，$\ln(1+x)=x-x^2/2+O(x^3)$；差为 $3x^2/2+O(x^3)$，故 $\boxed{3/2}$。
+\end{solution}
+\problem{提高篇极限填空5}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{e^{\arcsin x}-e^{\sin x}}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+$\arcsin x-\sin x=x^3/3+O(x^5)$；利用 $e^u-e^v=(u-v)(1+o(1))$（此处 $u,v\to0$），故 $\boxed{1/3}$。
+\end{solution}
+\problem{提高篇极限填空6}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{\int_0^x t\sin(x^2-t^2)\,\mathrm dt}{(1-\cos x)\ln(1+2x^2)}$。
+\end{tcolorbox}
+\begin{solution}
+分子精确等于 $\tfrac12(1-\cos x^2)\sim x^4/4$，分母 $\sim(x^2/2)(2x^2)=x^4$，故 $\boxed{1/4}$。
+精确恒等式来自原函数
+\(\frac12\cos(x^2-t^2)\) 对 \(t\) 的导数等于 \(t\sin(x^2-t^2)\)。
+分别代入 \(t=x,0\) 即得，该计算对正负 \(x\) 都成立。
+\end{solution}
+\problem{提高篇极限填空7}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{\int_0^xe^t\cos t\,\mathrm dt-x-x^2/2}{(x-\tan x)(\sqrt{1+x}-1)}$。
+\end{tcolorbox}
+\begin{solution}
+$e^t\cos t=1+t-t^3/3+O(t^4)$，分子 $=-x^4/12+O(x^5)$；分母 $\sim(-x^3/3)(x/2)=-x^4/6$，故 $\boxed{1/2}$。
+\end{solution}
+\problem{提高篇极限填空8}{81}
+求极限 $\displaystyle\lim_{x\to0}\frac{\int_0^x(\sin t+t^2\cos\frac1t)\,\mathrm dt}{1-\cos^2x}$。
+\end{tcolorbox}
+\begin{solution}
+$\int_0^x\sin t\,\mathrm dt=1-\cos x\sim x^2/2$，而 $\left|\int_0^xt^2\cos(1/t)\,\mathrm dt\right|\le |x|^3/3=o(x^2)$，分母 $\sin^2x\sim x^2$，故 $\boxed{1/2}$。
+
+对 \(t\ne0\)，有 \(|t^2\cos(1/t)|\le t^2\)，故在 \(t=0\) 取值 \(0\)
+即得到连续延拓。对 \(x<0\) 交换积分端点，绝对值同样不超过
+\(\int_x^0t^2\,\mathrm dt=|x|^3/3\)，所以上述估计适用于双侧极限。
+\end{solution}
+\problem{提高篇极限填空9}{81}
+设 $f'(x)$ 连续可导，$f(0)=0,\ f'(0)=1$，求 $\displaystyle\lim_{x\to0}\frac{\int_0^x\ln\cos(x-t)\,\mathrm dt}{\sqrt{1+f(x)^2}-1}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln\cos u\sim-u^2/2$，分子 $\sim-x^3/6$；$f(x)\sim x$，分母 $\sim x^2/2$，故 $\boxed0$。
+在 \(0\) 附近 \(\cos u>0\)，由
+\(\ln\cos u=-u^2/2+O(u^4)\) 得换元后的有向积分为
+\(-x^3/6+O(|x|^5)\)。分母有理化为
+\(f(x)^2/(\sqrt{1+f(x)^2}+1)\)，由 \(f(x)/x\to1\) 得其等价量 \(x^2/2\)。
+\end{solution}
+\problem{提高篇极限填空10}{81}
+设 $f(x)$ 连续且 $f(1)=1$，求 $\displaystyle\lim_{x\to1}\frac{\int_1^{1/x}f(xt)\,\mathrm dt}{x^3-1}$。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\) 充分接近 \(1\) 时有 \(x>0\)。令 \(u=xt\)，积分端点依次是 \(x,1\)，于是
+\[
+\int_1^{1/x} f(xt)\,\mathrm dt
+=\frac1x\int_x^1 f(u)\,\mathrm du
+=-\frac{x-1}{x}\int_0^1 f(1+s(x-1))\,\mathrm ds .
+\]
+由 \(f\) 在 \(1\) 连续，右端积分的被积函数对 \(0\le s\le1\) 一致趋于 \(f(1)=1\)。
+约去 \(x^3-1=(x-1)(x^2+x+1)\) 中的因子 \(x-1\)，所得双侧极限为 \(\boxed{-1/3}\)。
+\end{solution}
+\problem{提高篇极限填空11}{81}
+设 $f(x)$ 一阶连续可导且 $f(0)=0,\ f'(0)\ne0$，求 $\displaystyle\lim_{x\to0}\frac{\int_0^{x^2}f(t)\,\mathrm dt}{x^2\int_0^xf(t)\,\mathrm dt}$。
+\end{tcolorbox}
+\begin{solution}
+令 $c=f'(0)\ne0$。由 $f(t)=ct+o(t)$，
+有 $\int_0^y f(t)\,\mathrm dt=cy^2/2+o(y^2)$，对正负 $y$ 均成立。
+分别取 $y=x^2$ 和 $y=x$，得分子及分母均为
+$cx^4/2+o(x^4)$，所以极限为 $\boxed{1}$。
+上述积分余项可统一估计：令
+\(\omega(s)=\sup_{0<|t|\le s}|f(t)/t-c|\)，则 \(\omega(s)\to0\)。
+积分与 \(cy^2/2\) 的差的绝对值不超过 \(\omega(|y|)y^2/2\)，
+所以负方向的有向积分也适用这一展开。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/67-提高篇极限填空物理81页.tex
+
+
+% >>> SOURCE chapters/高等数学/68-提高篇极限填空物理82页.tex
+% 原PDF物理82页（2023汤家凤1800数学二）
+\section{提高篇：函数、极限、连续·填空12—26}
+\problem{提高篇极限填空12}{82}
+设 $f(x)$ 连续且 $\lim_{x\to0}f(x)/x=2$，求 $\displaystyle\lim_{x\to0}\frac{\int_0^x\arctan(x-t)^2\,\mathrm dt}{\int_0^xtf(x-t)\,\mathrm dt}$。
+\end{tcolorbox}
+\begin{solution}
+原印 $\arctan(x-t)^2$ 无额外括号。令 $u=x-t$，两种读法分别给出
+$\arctan(u^2)=u^2+O(u^6)$ 和 $(\arctan u)^2=u^2+O(u^4)$。
+两种情况下分子都是 $x^3/3+O(|x|^5)$。
+分母中，$f(u)=2u+o(u)$，且对 $|u|\le |x|$ 可将余项统一控制为 $\varepsilon(x)|u|$，其中 $\varepsilon(x)\to0$。因此
+\[
+\int_0^xt f(x-t)\,\mathrm dt
+=2\int_0^xt(x-t)\,\mathrm dt+o(|x|^3)
+=\frac{x^3}{3}+o(|x|^3).
+\]
+两侧极限均为 $\boxed{1}$。
+\end{solution}
+\problem{提高篇极限填空13}{82}
+求极限 $\displaystyle\lim_{x\to0}\frac{(3+x)^x-3^x}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+分子 $=3^x\{e^{x\ln(1+x/3)}-1\}\sim x^2/3$，故 $\boxed{1/3}$。
+\end{solution}
+\problem{提高篇极限填空14}{82}
+求极限 $\displaystyle\lim_{x\to0^+}\frac{1-\sqrt{\cos2x}}{\ln(1+x)(1-\cos\sqrt{x})}$。
+\end{tcolorbox}
+\begin{solution}
+分子 $\sim x^2$；分母 $\sim x\cdot(x/2)=x^2/2$，故 $\boxed2$。
+可将分子有理化为
+\((1-\cos2x)/(1+\sqrt{\cos2x})\)。当 \(x>0\) 充分小时，两个根式均定义，
+此式的分子等价于 \(2x^2\)，分母趋于 \(2\)，可独立核验所用等价量。
+\end{solution}
+\problem{提高篇极限填空15}{82}
+求极限 $\displaystyle\lim_{x\to+\infty}\left(x\arctan\frac1x\right)^{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+$x\arctan(1/x)=1-1/(3x^2)+O(x^{-4})$；取对数后极限为 $-1/3$，故 $\boxed{e^{-1/3}}$。
+
+当 \(x>0\) 时底数为正。令 \(w=x\arctan(1/x)-1\)，
+则 \(w=-1/(3x^2)+O(x^{-4})\)，且
+\(x^2\ln(1+w)=x^2w+O(x^2w^2)=-1/3+O(x^{-2})\)。
+由指数函数的连续性即可还原原极限。
+\end{solution}
+\problem{提高篇极限填空16}{82}
+设 $\displaystyle\lim_{x\to+\infty}\left(\frac{1+x}{x}\right)^{ax}=\int_{-\infty}^ate^t\,\mathrm dt$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+取对数，由 $ax\ln(1+1/x)\to a$，左侧极限为 $e^a$。
+右侧积分以 $(t-1)e^t$ 为原函数，并且
+$\lim_{t\to-\infty}(t-1)e^t=0$，故积分收敛且等于 $(a-1)e^a$。
+两边除以正的 $e^a$，得 $a-1=1$，所以 $\boxed{a=2}$。
+\end{solution}
+\problem{提高篇极限填空17}{82}
+设 $f(x)$ 可导且 $f(x)\ne0$，求 $\displaystyle\lim_{h\to0}\left[\frac{f(x+h)}{f(x)}\right]^{1/h}$。
+\end{tcolorbox}
+\begin{solution}
+在 $h$ 足够小时底数为正。取对数，
+\[
+\lim_{h\to0}\frac1h\ln\frac{f(x+h)}{f(x)}=\frac{f'(x)}{f(x)}.
+\]
+故原极限为 $\boxed{e^{f'(x)/f(x)}}$。
+具体地，令 \(v(h)=[f(x+h)-f(x)]/f(x)\)，则
+\(v(h)\to0\) 且 \(v(h)/h\to f'(x)/f(x)\)。
+写 \(\ln(1+v)=v[1+\varepsilon(v)]\)，其中 \(\varepsilon(v)\to0\)，
+这个写法也在 \(v=0\) 处成立。故对数的极限无需排除附近函数值恰好相等的点。
+\end{solution}
+\problem{提高篇极限填空18}{82}
+设 $\displaystyle\lim_{x\to+\infty}\left(\frac{x+2a}{x-a}\right)^x=8$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+底数为 $1+3a/(x-a)$，极限为 $e^{3a}$。于是 $e^{3a}=8$，$\boxed{a=\ln2}$。
+\end{solution}
+\problem{提高篇极限填空19}{82}
+当 $x\to0$ 时，$x-\sin x\cos2x\sim cx^k$，求 $c,k$。
+\end{tcolorbox}
+\begin{solution}
+$\sin x\cos2x=x-13x^3/6+O(x^5)$，所以 $\boxed{c=13/6,\ k=3}$。
+\end{solution}
+\problem{提高篇极限填空20}{82}
+设 $x-(a+b\cos x)\sin x$ 为 $x$ 的五阶无穷小，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+展开：$(a+b\cos x)\sin x=(a+b)x-[(a+b)/6+b/2]x^3+[(a+b)/120+b/8]x^5+O(x^7)$。故 $a+b=1$，$(a+b)/6+b/2=0$，解得 $\boxed{a=4/3,\ b=-1/3}$。此时原差为 $x^5/30+O(x^7)$，确为五阶。
+\end{solution}
+\problem{提高篇极限填空21}{82}
+当 $x\to0$ 时，$f(x)=\int_0^{x^2}\ln(1+t)\,\mathrm dt\sim g(x)=x^a(e^{bx}-1)$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$\ln(1+t)=t+O(t^2)$，故
+$f(x)=x^4/2+O(x^6)$。若 $b=0$，则 $g$ 恒为零，无法与 $f$ 等价。
+先令 $x\to0^+$，此时 $g(x)\sim bx^{a+1}$，于是 $a+1=4$ 且 $b=1/2$。
+所得 $a=3$ 为整数，$g$ 在零点两侧都有实值，且
+$g(x)=x^4/2+O(|x|^5)$，满足原题的双侧等价。
+故 $\boxed{a=3,\quad b=1/2}$。
+\end{solution}
+\problem{提高篇极限填空22}{82}
+当 $x\to0$ 时，$(1+ax^2)^{1/3}-1\sim\cos^2x-1$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+对每个固定实数 \(a\)，在 \(0\) 附近有 \(1+ax^2>0\)，
+且 \((1+ax^2)^{1/3}-1=(a/3)x^2+O(x^4)\)。
+另一方面 \(\cos^2x-1=-x^2+O(x^4)\)，故两式之商趋于 \(-a/3\)。
+等价条件正是 \(-a/3=1\)，所以 \(\boxed{a=-3}\)。
+\end{solution}
+\problem{提高篇极限填空23}{82}
+设 $f(x)$ 一阶连续可导且 $f(0)=0,\ f'(0)\ne0$，求 $\displaystyle\lim_{x\to0}\frac{\int_0^{x^2}f(t)\,\mathrm dt}{x^2\int_0^xf(t)\,\mathrm dt}$。
+\end{tcolorbox}
+\begin{solution}
+原书同提高篇填空 11。记 \(c=f'(0)\ne0\)，写 \(f(t)=ct+t\varepsilon(t)\)，其中
+\(\varepsilon(t)\to0\)。对任意正负 \(y\) 都有
+\[
+\left|\int_0^y t\varepsilon(t)\,\mathrm dt\right|
+\le \tfrac12 y^2\sup_{0<|t|\le |y|}|\varepsilon(t)|=o(y^2).
+\]
+因此取 \(y=x^2\) 得分子 \(cx^4/2+o(x^4)\)，取 \(y=x\) 后乘 \(x^2\) 得分母同样的展开。
+因 \(c\ne0\)，充分靠近零的非零 \(x\) 处分母非零，故极限为 \(\boxed{1}\)。
+\end{solution}
+\problem{提高篇极限填空24}{82}
+设 $f(x)=\begin{cases}(\cos x)^{1/x^2},&x\ne0,\\a,&x=0,\end{cases}$ 在 $0$ 处连续，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+$\lim_{x\to0}\ln[(\cos x)^{1/x^2}]=\lim\ln(\cos x)/x^2=-1/2$，故 $\boxed{a=e^{-1/2}}$。
+\end{solution}
+\problem{提高篇极限填空25}{82}
+设 $f(x)=\begin{cases}\dfrac{1-e^{\tan x}}{(\arcsin x)/2},&x>0,\\ae^{2x},&x\le0,\end{cases}$ 在 $0$ 处连续，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+$x\to0^+$ 时分子 $\sim-x$，分母 $\sim x/2$，故右极限为 $-2$。左极限及函数值为 $a$，所以 $\boxed{a=-2}$。
+\end{solution}
+\problem{提高篇极限填空26}{82}
+设 $f(x)=\begin{cases}\dfrac{a(1-\cos x)+2\ln(1+bx^2)}{e^x-x-1},&x>0,\\3,&x=0,\\\dfrac{2bx\sin x+\int_0^{x^2}\cos t\,\mathrm dt}{x\arctan x},&x<0,\end{cases}$ 在 $0$ 处连续，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+右极限为 $a+4b$，左极限为 $2b+1$，均应为 $3$。解 $a+4b=3,2b+1=3$ 得 $\boxed{a=-1,\ b=1}$。
+两侧极限可以逐项验证。右分子为
+\((a/2+2b)x^2+O(x^4)\)，而 \(e^x-x-1=x^2/2+O(x^3)\)。
+左侧有 \(2bx\sin x=2bx^2+O(x^4)\)、\(\int_0^{x^2}\cos t\,\mathrm dt=x^2+O(x^6)\)，
+以及 \(x\arctan x=x^2+O(x^4)\)。代入 \(a=-1,b=1\) 时对数真数在邻域内为正，
+两个单侧极限都等于函数值 \(3\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/68-提高篇极限填空物理82页.tex
+
+
+% >>> SOURCE chapters/高等数学/69-提高篇极限选择物理83页.tex
+% 原PDF物理83页（2023汤家凤1800数学二）
+\section{提高篇：函数、极限、连续·选择1—8}
+\problem{提高篇极限选择1}{83}
+设 $f$ 二阶可导，$f(0)=f'(0)=0,f''(0)=2$，令 $\alpha=\int_0^{\arctan^2x}f(t)\,\mathrm dt$，$\beta=\int_0^{x-\ln(1+x)}\frac{f(t)}{\ln(1+t)}\,\mathrm dt$。当 $x\to0^+$ 时 $\alpha$ 是 $\beta$ 的（\quad）。（A）高阶无穷小；（B）低阶无穷小；（C）同阶非等价；（D）同阶无穷小。
+\end{tcolorbox}
+\begin{solution}
+$f(t)=t^2+o(t^2)$，故 $\alpha\sim x^6/3$。又 $f(t)/\ln(1+t)\sim t$，$x-\ln(1+x)\sim x^2/2$，故 $\beta\sim x^4/8$。比值趋零，选 $\boxed{\text{A}}$。
+
+这里两个上限对足够小的正 \(x\) 都为正，第二个由 \(\ln(1+x)<x\) 得到。
+若 \(r(t)=o(t^m)\) 且 \(m\ge0\)，则
+\(\big|\int_0^u r(t)\,\mathrm dt\big|\le
+u^{m+1}\sup_{0<t\le u}|r(t)/t^m|/(m+1)\)。
+分别取 \(m=2\) 与 \(m=1\)，可验证上述两个等价式的积分余项。
+\end{solution}
+\problem{提高篇极限选择2}{83}
+当 $x\to0$，若 $ax^3+bx^2+cx\sim\int_0^{\ln(1+2x)}\sin t\,\mathrm dt$，则（\quad）。（A）$a=1/3,b=1,c=0$；（B）$a=-1/3,b=1,c=0$；（C）$a=1/3,b=-1,c=0$；（D）$a$ 为任意常数，$b=2,c=0$。
+\end{tcolorbox}
+\begin{solution}
+右侧为 $1-\cos(\ln(1+2x))=2x^2-4x^3+O(x^4)$。只要求等价，须 $c=0,b=2$，而 $a$ 任意，选 $\boxed{\text{D}}$。
+\end{solution}
+\problem{提高篇极限选择3}{83}
+设 $f(x)=\int_0^{\sin x}\sin(t^2)\,\mathrm dt$，$g(x)=x^3+x^4$，当 $x\to0$，$f(x)$ 是 $g(x)$ 的（\quad）。（A）等价无穷小；（B）同阶但非等价；（C）高阶；（D）低阶。
+\end{tcolorbox}
+\begin{solution}
+$f(x)\sim(\sin x)^3/3\sim x^3/3$，$g(x)\sim x^3$，所以 $f/g\to1/3$，选 $\boxed{\text{B}}$。
+\end{solution}
+\problem{提高篇极限选择4}{83}
+设 $f(x)=\int_0^x\mathrm dt\int_0^tt\ln(1+u^2)\,\mathrm du$，$g(x)=\int_0^{\sin x^2}(1-\cos t)\,\mathrm dt$，当 $x\to0$，$f(x)$ 是 $g(x)$ 的（\quad）。（A）低阶；（B）高阶；（C）等价；（D）同阶但非等价。
+\end{tcolorbox}
+\begin{solution}
+内积分 $=t^4/3+O(t^6)$，故 $f(x)=x^5/15+O(x^7)$；$g(x)=x^6/6+O(x^{10})$。因此 $g/f\to0$，$f$ 低阶，选 $\boxed{\text{A}}$。
+内积分对正负 \(t\) 都由 \(\ln(1+u^2)=u^2+O(u^4)\) 得到
+\(t(t^3/3+O(|t|^5))\)。外积分保持有向，故负 \(x\) 时主项仍为 \(x^5/15\)。
+另有 \(\sin(x^2)=x^2+O(x^6)\)，所以 \(g/f=(5/2)x+O(x^3)\)。
+这给出了双侧的阶数比较。
+\end{solution}
+\problem{提高篇极限选择5}{83}
+设 $f(x)$ 连续，$\lim_{x\to0}\frac{\tan3x+xf(x)}{x^3}=0$，则 $\lim_{x\to0}\frac{3+f(x)}{x^2}=$（\quad）。（A）$-27$；（B）$27$；（C）$-9$；（D）$9$。
+\end{tcolorbox}
+\begin{solution}
+$\tan3x=3x+9x^3+O(x^5)$，得 $f(x)=-3-9x^2+o(x^2)$，故选 $\boxed{\text{C}}$，值为 $-9$。
+\end{solution}
+\problem{提高篇极限选择6}{83}
+设 $\alpha\sim\beta\ (x\to a)$，求 $\lim_{x\to a}\left(\frac\beta\alpha\right)^{\frac{\beta^2}{\beta^2-\alpha^2}}$。（A）$e$；（B）$e^2$；（C）$1$；（D）$e^{1/2}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\beta/\alpha$。在原式有定义的点，$u>0$、$u\ne1$，且 $u\to1$。其对数为
+\[
+\frac{u^2\ln u}{u^2-1}
+=\frac{u^2}{u+1}\frac{\ln u}{u-1}\longrightarrow\frac12,
+\]
+故选 $\boxed{\mathrm D}$，极限为 $e^{1/2}$。
+若 $u=1$ 的点出现，原式在这些点未定义；上式给出关于 $u$ 的连续延拓值。若 $u$ 在整个去心邻域恒为 $1$，原式需先按此方式延拓才有该极限。
+\end{solution}
+\problem{提高篇极限选择7}{83}
+设 $f(x)$ 为 $y''+py'+qy=\sin2x+2e^x$ 满足 $f(0)=f'(0)=0$ 的特解，求 $\lim_{x\to0}\frac{\ln[1+f(x)]}{x^2}$。（A）不存在；（B）$0$；（C）$1$；（D）其他。
+\end{tcolorbox}
+\begin{solution}
+在 $0$ 代入微分方程有 $f''(0)=2$，故 $f(x)=x^2+o(x^2)$，从而极限为 $1$，选 $\boxed{\text{C}}$。
+\end{solution}
+\problem{提高篇极限选择8}{83}
+设 $\{a_n\}$、$\{b_n\}$ 为两数列，下列说法正确的是（\quad）。（A）均发散时乘积一定发散；（B）均无界时乘积一定无界；（C）$\{a_n\}$ 无界且 $a_nb_n\to0$ 时必有 $b_n\to0$；（D）$a_n$ 为无穷大且 $a_nb_n\to0$ 时 $b_n$ 为无穷小。
+\end{tcolorbox}
+\begin{solution}
+（A）取 $a_n=b_n=(-1)^n$；（B）取 $a_{2n}=n,a_{2n-1}=1/n,b_{2n}=1/n,b_{2n-1}=n$；（C）取 $a_{2n}=n,a_{2n-1}=0,b_{2n}=0,b_{2n-1}=1$，均为反例。（D）若 $|a_n|\to\infty$，则 $b_n=(a_nb_n)/a_n\to0$。选 $\boxed{\text{D}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/69-提高篇极限选择物理83页.tex
+
+
+% >>> SOURCE chapters/高等数学/70-提高篇极限选择与解答原书物理84页.tex
+% 原始来源：2023汤家凤接力题典1800 数二题目册，PDF物理页84。
+% 每项唯一原书题号／小问，原生LaTeX题干与独立解析；非出版终审。
+\section{提高篇：函数、极限、连续（选择9—12，解答1—4）（PDF物理第84页）}
+\problem{提高篇极限选择9}{83--84}
+设 $f(x)=\dfrac{x}{a+e^{bx}}$ 在 $(-\infty,+\infty)$ 内连续，且 $\lim_{x\to-\infty}f(x)=0$，则（\quad）。
+（A）$a>0,b>0$；（B）$a<0,b<0$；（C）$a\ge0,b<0$；（D）$a\le0,b>0$。
+\end{tcolorbox}
+\begin{solution}
+当 \(b>0\) 时，对 \(x<0\) 有 \(0<e^{bx}\le1\)，
+所以在分式有定义的点上，其绝对值至少为 \(|x|/(|a|+1)\)。
+它随 \(x\to-\infty\) 发散，排除 \(b>0\)。
+当 $b=0$ 时分母为常数，结论相同。若 $b<0$，分母在 $-\infty$ 处以指数速度增长，
+确有 $f(x)\to0$。要使题给分式在整个实轴都有定义，分母必须处处非零；
+因 $e^{bx}$ 取遍 $(0,+\infty)$，恰需 $a\ge0$，故选 $\boxed{\mathrm C}$。
+
+若另行允许在分母零点补定义，$a=-1$ 时可把 $x=0$ 处补为 $1/b$；
+题设给出的分式在该点本身没有定义。
+\end{solution}
+
+\problem{提高篇极限选择10}{84}
+设函数 $f(x)$ 连续，且 $f'(0)>0$，则存在 $\delta>0$ 使得（\quad）。
+（A）任意 $x\in(0,\delta)$ 有 $f(x)>f(0)$；（B）任意 $x\in(0,\delta)$ 有 $f(x)<f(0)$；
+（C）$f$ 在 $(0,\delta)$ 单调增加；（D）$f$ 在 $(0,\delta)$ 单调减少。
+\end{tcolorbox}
+\begin{solution}
+由 $[f(x)-f(0)]/x\to f'(0)>0$，
+足够小的正 $x$ 满足 $f(x)>f(0)$，故（A）成立，并排除（B）、（D）。
+对（C），取 $f(x)=x+x^2\sin(x^{-2})$（$x\ne0$），$f(0)=0$，
+则 $f'(0)=1$。在 $x_n=(2\pi n)^{-1/2}\to0^+$ 处，
+$f'(x_n)=1-2/x_n<0$，故 $f$ 无法在任何 $(0,\delta)$ 上单调增加。
+答案为 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{提高篇极限选择11}{84}
+下列命题正确的是（\quad）。
+（A）$|f(x)|$ 在 $x=a$ 连续 $\Rightarrow f(x)$ 在 $x=a$ 连续；
+（B）$f(x)$ 在 $x=a$ 连续 $\Rightarrow |f(x)|$ 在 $x=a$ 连续；
+（C）$f(x)$ 在 $x=a$ 连续 $\Rightarrow f$ 在 $a$ 的某邻域内连续；
+（D）$\lim_{h\to0}[f(a+h)-f(a-h)]=0\Rightarrow f$ 在 $a$ 连续。
+\end{tcolorbox}
+\begin{solution}
+绝对值函数连续，故由复合函数的连续性选 $\boxed{\mathrm B}$。
+（A）取 $f(x)=1$（$x\ge a$）、$f(x)=-1$（$x<a$），则 $|f|$ 恒为 $1$，
+$f$ 在 $a$ 处跳跃。
+（C）取 $f(x)=(x-a)\mathbf 1_{\mathbb Q}(x)$，其中有理数处指示函数为 $1$，
+其余为 $0$。由 $|f(x)|\le|x-a|$，$f$ 在 $a$ 处连续；
+在每个 $b\ne a$，沿有理数和无理数趋近得到不同极限。
+（D）取 $f(a)=0$、$f(x)=1$（$x\ne a$），则对 $h\ne0$ 有
+$f(a+h)-f(a-h)=0$，但 $f$ 在 $a$ 处不连续。
+\end{solution}
+
+\problem{提高篇极限选择12}{84}
+设 $f(x)=\displaystyle\lim_{n\to\infty}\frac{x^2+(x-1)^{2n}}{2+x(x-1)^{2n}}$，则（\quad）。
+（A）$x=0,2$ 均为第二类间断点；（B）$x=0,2$ 均可去；
+（C）$x=0,2$ 均跳跃；（D）$x=0$ 第二类、$x=2$ 跳跃。
+\end{tcolorbox}
+\begin{solution}
+当 $0<x<2$，$(x-1)^{2n}\to0$，故 $f(x)=x^2/2$。
+当 $x<0$ 或 $x>2$，分子分母同除以 $(x-1)^{2n}$，得 $f(x)=1/x$。
+在 $x=0,2$ 则 $(x-1)^{2n}=1$，直接代入得 $f(0)=1/2$、$f(2)=5/4$。
+因此 $x=0$ 左极限为 $-\infty$、右极限为 $0$，是第二类间断点；
+$x=2$ 左、右极限分别为 $2,1/2$，是跳跃间断点。故选 $\boxed{\mathrm D}$。
+对 \(x<0\)，固定这样一个 \(x\) 后，分母除以 \((x-1)^{2n}\)
+趋于 \(x\ne0\)，所以从某个 \(n\) 起分式始终有定义。
+即使某个有限项的分母恰好为零，也可从该尾部定义同一极限。
+\end{solution}
+
+\problem{提高篇极限解答1（1）}{84}
+求 $\displaystyle\lim_{x\to0^+}\frac{(\arctan x)^x-x^x}{(1-\sqrt{\cos x})\ln(1+2x)}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln(\arctan x/x)=-x^2/3+O(x^4)$，故
+$(\arctan x)^x-x^x=x^x\{\exp[x\ln(\arctan x/x)]-1\}\sim-x^3/3$。
+分母 $\sim(x^2/4)\cdot2x=x^3/2$，极限为 $\boxed{-2/3}$。
+\end{solution}
+
+\problem{提高篇极限解答1（2）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{\ln(e^{2x}+\sin x)-2x}{\ln(e^x+\tan2x)-x}$。
+\end{tcolorbox}
+\begin{solution}
+在零点，$e^{2x}+\sin x=1+3x+O(x^2)$、$e^x+\tan2x=1+3x+O(x^2)$，因此分子为 $x+O(x^2)$，分母为 $2x+O(x^2)$，极限 $\boxed{1/2}$。
+\end{solution}
+
+\problem{提高篇极限解答1（3）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{x\cos x-\arcsin x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+$x\cos x=x-x^3/2+O(x^5)$，$\arcsin x=x+x^3/6+O(x^5)$，商趋于 $\boxed{-2/3}$。
+\end{solution}
+
+\problem{提高篇极限解答1（4）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{1}{x^3}\left[\left(\frac{\cos x+e^{x^2}}2\right)^x-1\right]$。
+\end{tcolorbox}
+\begin{solution}
+$\frac{\cos x+e^{x^2}}2=1+x^2/4+O(x^4)$，所以
+$x\ln((\cos x+e^{x^2})/2)=x^3/4+O(x^5)$。由 $e^u-1\sim u$ 得 $\boxed{1/4}$。
+\end{solution}
+
+\problem{提高篇极限解答1（5）}{84}
+求 $\displaystyle\lim_{x\to1}\frac{x^x-x}{x-1-\ln x}$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=x-1$，有 $x\ln x=h+\frac12h^2+O(h^3)$，从而 $x^x=1+h+h^2+O(h^3)$。分子 $=h^2+O(h^3)$，分母 $=h^2/2+O(h^3)$，故 $\boxed2$。
+
+也可写 \(x^x-x=x(\exp[(x-1)\ln x]-1)\)。
+由于 \((x-1)\ln x\sim (x-1)^2\)，且 \(x\to1\)，分子等价于
+\((x-1)^2\)，与分母的二阶展开相除仍得 \(2\)。
+\end{solution}
+
+\problem{提高篇极限解答2（1）}{84}
+求 $\displaystyle\lim_{x\to1}\frac{\ln\cos(x-1)}{1-\sin(\pi x/2)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=x-1$。$\ln\cos h\sim-h^2/2$，$1-\sin(\pi x/2)=1-\cos(\pi h/2)\sim\pi^2h^2/8$，故 $\boxed{-4/\pi^2}$。
+\end{solution}
+
+\problem{提高篇极限解答2（2）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{x^2}{\sqrt{1+x\sin x}-\cos x}$。
+\end{tcolorbox}
+\begin{solution}
+$\sqrt{1+x\sin x}=1+x^2/2+O(x^4)$、$\cos x=1-x^2/2+O(x^4)$，分母 $=x^2+O(x^4)$，故 $\boxed1$。
+独立核验可有理化：
+\[
+\frac{x^2}{\sqrt{1+x\sin x}-\cos x}
+=\frac{\sqrt{1+x\sin x}+\cos x}{\sin x/x+(\sin x/x)^2}.
+\]
+分子分母都趋于 \(2\)，也说明原分母在充分小的非零 \(x\) 处非零。
+\end{solution}
+
+\problem{提高篇极限解答2（3）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{\tan(\sin x)-\sin(\tan x)}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+利用 $\tan u=u+u^3/3+O(u^5)$ 与 $\sin u=u-u^3/6+O(u^5)$，得到
+$\tan(\sin x)=x+x^3/6+O(x^5)$、$\sin(\tan x)=x+x^3/6+O(x^5)$；两者差为 $O(x^5)$，故 $\boxed0$。
+\end{solution}
+
+\problem{提高篇极限解答2（4）}{84}
+求 $\displaystyle\lim_{x\to0}\frac{\int_0^x\left[\int_0^{u^2}\arctan(1+t)\,\mathrm dt\right]\mathrm du}{x(1-\cos x)}$。
+\end{tcolorbox}
+\begin{solution}
+$\arctan(1+t)=\pi/4+O(t)$，内层积分为 $\frac\pi4u^2+O(u^4)$，外层为 $\pi x^3/12+O(x^5)$；分母 $\sim x^3/2$，故 $\boxed{\pi/6}$。
+\end{solution}
+
+\problem{提高篇极限解答2（5）}{84}
+求 $\displaystyle\lim_{x\to0^+}\frac{x^x-(\sin x)^x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln(\sin x/x)=-x^2/6+O(x^4)$，所以
+$x^x-(\sin x)^x=x^x[1-\exp(x\ln(\sin x/x))]\sim x^3/6$，故 $\boxed{1/6}$。
+\end{solution}
+
+\problem{提高篇极限解答3}{84}
+设 $f(x)$ 可导，$f''(0)=6$，$\lim_{x\to0}f(x)/x=0$，求 $\lim_{x\to0}[1+f(x)]^{1/x^2}$。
+\end{tcolorbox}
+\begin{solution}
+有限极限 $f(x)/x\to0$ 给出 $f(0)=f'(0)=0$；二阶泰勒展开 $f(x)=3x^2+o(x^2)$。取对数可得 $\ln(1+f(x))/x^2\to3$，故 $\boxed{e^3}$。
+\end{solution}
+
+\problem{提高篇极限解答4}{84}
+已知 $f$ 连续且 $\displaystyle\lim_{x\to0}\left[1+x+\frac{f(x)}x\right]^{1/x}=e^3$，求 $\displaystyle\lim_{x\to0}\left[1+\frac{f(x)}x\right]^{1/x}$。
+\end{tcolorbox}
+\begin{solution}
+记 $B(x)=1+x+f(x)/x$。按题中的实幂定义，在原式有定义且
+$x$ 充分接近 $0$ 时 $B(x)>0$。由已知极限取对数，得
+$\ln B(x)/x\to3$，故 $\ln B(x)=3x+o(x)$。
+指数化得 $B(x)=1+3x+o(x)$，于是
+$1+f(x)/x=B(x)-x=1+2x+o(x)$，也为正。
+再次取对数可得 $\ln(1+f(x)/x)/x\to2$，故所求为 $\boxed{e^2}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/70-提高篇极限选择与解答原书物理84页.tex
+
+
+% >>> SOURCE chapters/高等数学/71-提高篇极限解答原书物理85页.tex
+% 原始来源：2023汤家凤接力题典1800 数二题目册，PDF物理页85。
+% 每项唯一原书题号／小问，原生LaTeX题干与独立解析；非出版终审。
+\section{提高篇：函数、极限、连续（解答5—17）（PDF物理第85页）}
+\problem{提高篇极限解答5}{85}
+设 $f$ 连续可导且 $\lim_{x\to0}f(x)/x=2$。求
+\[
+\lim_{x\to0}\left[\cos x+\int_0^x f(x-t)\,\mathrm dt\right]^{\frac{1}{x-\ln(1+x)}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 $f(u)=2u+o(u)$，换元得
+$\int_0^x f(x-t)\,\mathrm dt=\int_0^x f(u)\,\mathrm du=x^2+o(x^2)$。
+所以底数为 $1+x^2/2+o(x^2)$，在 $0$ 附近为正。取对数，
+\[
+\frac{\ln[1+x^2/2+o(x^2)]}{x-\ln(1+x)}
+=\frac{x^2/2+o(x^2)}{x^2/2+O(x^3)}\longrightarrow 1.
+\]
+故原极限为 $\boxed{e}$。
+\end{solution}
+
+\problem{提高篇极限解答6}{85}
+已知 $\lim_{x\to+\infty}\frac{x^9}{(x+1)^a-(x-1)^a}=b$，其中 $b$ 为非零有限常数，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+若 $a=0$，分母恒为零。对 $a\ne0$，当 $x>1$ 时，
+\[
+(x+1)^a-(x-1)^a=x^a\big[(1+1/x)^a-(1-1/x)^a\big]
+=2ax^{a-1}\big(1+O(x^{-2})\big).
+\]
+因此原比值为
+\[
+\frac{x^{10-a}}{2a}\bigl(1+O(x^{-2})\bigr).
+\]
+有限非零极限要求 \(10-a=0\)。代入得到 \(\boxed{a=10,\quad b=1/20}\)。
+\end{solution}
+
+\problem{提高篇极限解答7}{85}
+求 $\displaystyle\lim_{x\to+\infty}\frac{\ln(x^4+2x+4)}{\ln(2x^2+4x-1)}$。
+\end{tcolorbox}
+\begin{solution}
+分子 $=4\ln x+o(\ln x)$，分母 $=2\ln x+O(1)$，故 $\boxed2$。
+\end{solution}
+
+\problem{提高篇极限解答8}{85}
+求 $\displaystyle\lim_{x\to+\infty}\frac{(1+1/x)^{x^2}}{e^x}$。
+\end{tcolorbox}
+\begin{solution}
+取对数：$x^2\ln(1+1/x)-x=-\frac12+O(1/x)$，极限 $\boxed{e^{-1/2}}$。
+\end{solution}
+
+\problem{提高篇极限解答9（1）}{85}
+求 $\displaystyle\lim_{x\to+\infty}[(2x+2)\arctan x-\pi x]$。
+\end{tcolorbox}
+\begin{solution}
+$\arctan x=\frac\pi2-\frac1x+O(x^{-3})$，代入得极限 $\boxed{\pi-2}$。
+\end{solution}
+
+\problem{提高篇极限解答9（2）}{85}
+求 $\displaystyle\lim_{x\to-\infty}(\sqrt{4x^2-4x+3}+2x)$。
+\end{tcolorbox}
+\begin{solution}
+有理化得
+$\sqrt{4x^2-4x+3}+2x=\frac{-4x+3}{\sqrt{4x^2-4x+3}-2x}$，分子分母均为 $-4x+o(|x|)$，故 $\boxed1$。
+\end{solution}
+
+\problem{提高篇极限解答9（3）}{85}
+求 $\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\arctan^2x}\right)$。
+\end{tcolorbox}
+\begin{solution}
+$\arctan x=x-x^3/3+O(x^5)$，故 $\arctan^{-2}x=x^{-2}+\frac23+O(x^2)$，极限 $\boxed{-2/3}$。
+\end{solution}
+
+\problem{提高篇极限解答10}{85}
+求 $\displaystyle\lim_{x\to+\infty}x^2\left(\arctan e^{1/(2x-1)}-\arctan e^{1/(2x+1)}\right)$。
+\end{tcolorbox}
+\begin{solution}
+令 $F(t)=\arctan(e^t)$，则 $F'(0)=1/2$。两自变量差
+$\frac1{2x-1}-\frac1{2x+1}=\frac2{4x^2-1}$，由中值定理得极限 $\boxed{1/4}$。
+若中间点为 \(\xi_x\)，则
+\(x^2[F((2x-1)^{-1})-F((2x+1)^{-1})]
+=F'(\xi_x)\,2x^2/(4x^2-1)\)。
+两端自变量都趋于零，故 \(\xi_x\to0\)，且 \(F'\) 在 \(0\) 连续；
+两个因子分别趋于 \(1/2,1/2\)。
+\end{solution}
+
+\problem{提高篇极限解答11}{85}
+确定 $a,b,c$，使 $\displaystyle\lim_{x\to0}\left(\frac a{x^2}+\frac1{x^4}+\frac b{x^5}\int_0^x e^{-t^2}\,\mathrm dt\right)=c$。
+\end{tcolorbox}
+\begin{solution}
+$\int_0^x e^{-t^2}\,\mathrm dt=x-x^3/3+x^5/10+O(x^7)$，原式为
+$(1+b)x^{-4}+(a-b/3)x^{-2}+b/10+O(x^2)$。消去负幂得 $\boxed{a=-1/3,\ b=-1,\ c=-1/10}$。
+为说明参数的必要性，若原式有有限极限，先乘 \(x^4\) 后取极限，得 \(1+b=0\)。
+代回后再乘 \(x^2\) 取极限，得 \(a-b/3=0\)。
+两条件成立后原式等于 \(-1/10+O(x^2)\)，也验证了充分性。
+\end{solution}
+
+\problem{提高篇极限解答12}{85}
+设 $\displaystyle\lim_{x\to0}\frac{2\arctan x-\ln\frac{1+x}{1-x}}{x^n}=c\ne0$，求 $n,c$。
+\end{tcolorbox}
+\begin{solution}
+$2\arctan x=2x-\frac23x^3+O(x^5)$，$\ln\frac{1+x}{1-x}=2x+\frac23x^3+O(x^5)$，差为 $-\frac43x^3+O(x^5)$，故 $\boxed{n=3,\ c=-4/3}$。
+
+另一途径是对分子求导：在 \(|x|<1\) 内，
+\[
+\frac{2}{1+x^2}-\frac{2}{1-x^2}=-\frac{4x^2}{1-x^4}.
+\]
+分子在 \(0\) 为零，故等于 \(-4\int_0^x t^2/(1-t^4)\,\mathrm dt\)，
+即 \(-4x^3/3+O(|x|^7)\)。仅从 \(x\downarrow0\) 已知非零有限极限要求 \(n=3\)，
+所得 \(n\) 在负侧也有定义并给出相同常数。
+\end{solution}
+
+\problem{提高篇极限解答13}{85}
+已知 $\displaystyle\lim_{x\to0}\frac{\ln(1+ax)-e^{bx}+\cos x}{x^2}=-\frac92$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+常数项自动抵消，一次项 $a-b$ 必须为零，即 $a=b$。二次系数 $-(a^2+b^2+1)/2=-9/2$，故 $a^2=4$，答案 $\boxed{(a,b)=(2,2)\text{ 或 }(-2,-2)}$。
+\end{solution}
+
+\problem{提高篇极限解答14}{85}
+已知 $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-(ax+bx^2)}{\int_0^{x^2}e^{-t^2}\,\mathrm dt}=\frac32$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+分母 $=x^2+O(x^6)$；分子 $=(1-a)x+(-1/2-b)x^2+O(x^3)$。有限极限要求 $a=1$，再由 $-1/2-b=3/2$ 得 $\boxed{a=1,\ b=-2}$。
+\end{solution}
+
+\problem{提高篇极限解答15（1）}{85}
+计算 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{2n}\frac{i}{n^2}\sin^2\frac{\pi i}{n}$。
+\end{tcolorbox}
+\begin{solution}
+这是 $[0,2]$ 上函数 $t\sin^2(\pi t)$ 的右端点黎曼和，极限
+$\int_0^2t\sin^2(\pi t)\,\mathrm dt=\frac12\int_0^2t(1-\cos2\pi t)\,\mathrm dt=\boxed1$。
+\end{solution}
+
+\problem{提高篇极限解答15（2）}{85}
+计算 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac{e^{i/n}}{n+1/i}$。
+\end{tcolorbox}
+\begin{solution}
+写作 $\frac1n\sum_{i=1}^n\frac{e^{i/n}}{1+1/(ni)}$。分母中附加项一致趋零，极限为 $\int_0^1e^t\,\mathrm dt=\boxed{e-1}$。
+更具体地，和对应标准黎曼和的差满足
+\[
+\left|\frac1n\sum_{i=1}^n
+e^{i/n}\left(\frac1{1+1/(ni)}-1\right)\right|\le \frac en .
+\]
+因此替换分母后极限保持不变。
+\end{solution}
+
+\problem{提高篇极限解答15（3）}{85}
+计算 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac1{n+(i^2+1)/n}$。
+\end{tcolorbox}
+\begin{solution}
+分式等于 $\frac1n[1+(i/n)^2+n^{-2}]^{-1}$，因此极限为
+$\int_0^1\frac{\mathrm dt}{1+t^2}=\boxed{\pi/4}$。
+取 \(u_i=1+(i/n)^2\ge1\)，则
+\(\bigl|(u_i+n^{-2})^{-1}-u_i^{-1}\bigr|\le n^{-2}\)。
+乘以网格宽度 \(1/n\) 后求和，误差仍至多 \(n^{-2}\)。
+\end{solution}
+
+\problem{提高篇极限解答15（4）}{85}
+计算 $\displaystyle\lim_{n\to\infty}\left[\prod_{i=1}^n(1+i^2/n^2)\right]^{1/n}$。
+\end{tcolorbox}
+\begin{solution}
+取对数并作黎曼和：
+$\lim\frac1n\sum_{i=1}^n\ln(1+(i/n)^2)=\int_0^1\ln(1+t^2)\,\mathrm dt=\ln2-2+\pi/2$。
+原极限为 $\boxed{2e^{\pi/2-2}}$。
+积分值由分部积分得到：
+\(\int_0^1\ln(1+t^2)\,\mathrm dt=\ln2-2\int_0^1 t^2/(1+t^2)\,\mathrm dt\)，
+将 \(t^2/(1+t^2)\) 写成 \(1-(1+t^2)^{-1}\)，便得上述常数。
+\end{solution}
+
+\problem{提高篇极限解答16}{85}
+证明 $\displaystyle\lim_{n\to\infty}\frac{1+\frac12+\cdots+\frac1n}{\ln(n+1)}=1$。
+\end{tcolorbox}
+\begin{solution}
+积分比较给出
+$\ln(n+1)\le\sum_{k=1}^n1/k\le1+\ln n$，除以 $\ln(n+1)\to\infty$，夹逼得 $\boxed1$。
+\end{solution}
+
+\problem{提高篇极限解答17}{85}
+设 $f$ 在 $[1,+\infty)$ 可导，$f'(x)<0$ 且 $\lim_{x\to+\infty}f(x)=a>0$。令 $a_n=\sum_{k=1}^n f(k)-\int_1^n f(x)\,\mathrm dx$。证明 $\{a_n\}$ 收敛且 $0\le\lim_{n\to\infty}a_n\le f(1)$。
+\end{tcolorbox}
+\begin{solution}
+因为 $f$ 严格递减，
+$f(n+1)\le\int_n^{n+1}f(x)\,\mathrm dx\le f(n)$，故
+$a_{n+1}-a_n=f(n+1)-\int_n^{n+1}f(x)\,\mathrm dx\le0$。
+又 $\int_1^n f\le\sum_{k=1}^{n-1}f(k)$ 导出 $a_n\ge f(n)>a>0$；显然 $a_1=f(1)$。故 $0<a\le a_n\le f(1)$ 且单调，必收敛。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/71-提高篇极限解答原书物理85页.tex
+
+\section{提高篇·高等数学第一章：原书物理第86页函数极限与连续续题}
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答18}{86}
+设 $a>0,x_1>0$，递推 $x_{n+1}=\frac14(3x_n+a/x_n^3)$（$n\ge1$），证明 $\lim_{n\to\infty}x_n$ 存在并求值。
+\end{tcolorbox}
+\begin{solution}
+加权均值不等式给出 $x_{n+1}\ge(x_n^3(a/x_n^3))^{1/4}=a^{1/4}$。对 $n\ge2$，
+$x_{n+1}-x_n=(a-x_n^4)/(4x_n^3)\le0$，故从第二项起单调有下界，极限 $L>0$ 存在。代入递推得 $L^4=a$，即 $\boxed{L=a^{1/4}}$。
+加权均值不等式也表明各项严格为正，所以递推始终有定义。
+如某一项恰为 \(a^{1/4}\)，以后各项恒等于该值；
+否则从第二项起，只要该项大于 \(a^{1/4}\)，下一步就严格下降。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答19}{86}
+设 $a_1=1$，$a_{n+1}=\sqrt{\frac{a_n}{1+a_n}}$，证明数列收敛并求极限。
+\end{tcolorbox}
+\begin{solution}
+令 $\alpha=(\sqrt5-1)/2$，有 $\alpha^2=\alpha/(1+\alpha)$。函数 $F(t)=\sqrt{t/(1+t)}$ 在 $t>0$ 单调增加，且当 $t>\alpha$ 时 $\alpha<F(t)<t$。由 $a_1=1>\alpha$ 归纳知 $a_n\downarrow L\ge\alpha$。正极限满足 $L^2=L/(1+L)$，故 $\boxed{L=(\sqrt5-1)/2}$。
+对 \(t>0\)，\(F(t)<t\) 等价于
+\(t/(1+t)<t^2\)，即 \(t^2+t-1>0\)。
+这是 \(t>\alpha\) 的充要条件；而 \(F\) 严格递增保证 \(F(t)>F(\alpha)=\alpha\)。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答20}{86}
+设 $x\ge0$ 时 $f(0)=1$，且 $f'(x)=\frac1{f(x)^2+x^2}$，证明 $\lim_{x\to+\infty}f(x)$ 存在且不超过 $1+\pi/2$。
+\end{tcolorbox}
+\begin{solution}
+由右侧非负知 $f(x)\ge f(0)=1$，因此
+$0<f'(x)\le(1+x^2)^{-1}$。积分得
+$1\le f(x)\le1+\arctan x<1+\pi/2$。$f$ 递增且有上界，故极限存在且不超过 $\boxed{1+\pi/2}$。
+
+上界也可直接用中值定理得到：\(f(x)-\arctan x\) 的导数在 \(x>0\)
+非正，所以这个差不超过其在 \(0\) 的值 \(1\)。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答21}{86}
+设 $f$ 可导，$0\le f'(x)\le k/(1+x^2)$（$k>0$），任取 $x_0$ 并定义 $x_{n+1}=f(x_n)$。证明 $x_n$ 收敛，且极限满足 $f(x)=x$。
+\end{tcolorbox}
+\begin{solution}
+令 $G(x)=f(x)-k\arctan x$。由于 $f'\ge0$、$G'\le0$，由中值定理，$f$ 非减且 $G$ 非增。因此 $x\ge0$ 时
+$f(0)\le f(x)\le f(0)+k\arctan x$；
+$x\le0$ 时 $f(0)+k\arctan x\le f(x)\le f(0)$。故 $f$ 在实轴上有界。
+若 $x_1\ge x_0$，由 $f$ 非减逐项迭代可知 $x_{n+1}\ge x_n$；若 $x_1\le x_0$，则序列非增。除初值外各项均是 $f$ 的函数值，故序列单调有界，收敛至某个 $L$。由 $f$ 连续，取极限得 $\boxed{f(L)=L}$。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答22}{86}
+设 $f$ 在 $[0,1]$ 有定义，且 $e^xf(x)$ 与 $e^{-f(x)}$ 在 $[0,1]$ 上均单调增加。证明 $f$ 在 $[0,1]$ 连续。
+\end{tcolorbox}
+\begin{solution}
+由 $e^{-f(x)}$ 非减和指数函数的严格增性，$f$ 非增。
+再由 $e^xf(x)$ 非减，对 $0\le x<y\le1$ 有
+\[
+f(x)\ge f(y)\ge e^{x-y}f(x).
+\]
+取 \(x=0,y=1\)，可知 \(f(0)\ge0\)。又由 \(e^xf(x)\) 非减，
+对所有 \(y\in[0,1]\) 都有 \(f(y)\ge e^{-y}f(0)\ge0\)。
+因此对 \(0\le x<y\le1\)，
+\[
+0\le f(x)-f(y)\le (1-e^{-(y-x)})f(x)\le f(0)(y-x).
+\]
+故 \(f\) 在整个闭区间上满足 Lipschitz 条件，两个端点的单侧连续性也随之成立。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答23}{86}
+求 $f(x)=x/\tan x$ 的间断点并判定类型。
+\end{tcolorbox}
+\begin{solution}
+先按自然定义域理解，$x=k\pi$（$k\in\mathbb Z$）以及 $\tan x$ 无定义的 $x=(k+\frac12)\pi$ 均不在定义域。$x\to0$ 时 $x\cot x\to1$，故 $x=0$ 可去；$k\pi$（$k\ne0$）处 $x\cot x$ 无界，为第二类；半整数倍 $\pi$ 处 $x\cot x\to0$，均为可去间断点。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答24}{86}
+求分段函数
+$\displaystyle f(x)=\begin{cases}\frac{x^3-x}{\sin\pi x},&x<0,\\ \ln(1+x)+\sin\frac1{x^2-1},&x\ge0,\end{cases}$
+的间断点及类型。
+\end{tcolorbox}
+\begin{solution}
+负整数 $x=-m$ 处需逐点讨论：$m=1$ 分子也为零，极限
+$\frac{3(-1)^2-1}{\pi\cos(-\pi)}=-2/\pi$，故 $-1$ 可去；$m\ge2$ 分子非零而分母趋零，为第二类（无界）。在 $0$ 处左极限 $-1/\pi$，右极限与函数值均为 $\sin(-1)$，是跳跃间断点。$x=1$ 时 $\sin(1/(x^2-1))$ 无极限，为第二类（振荡）。其他自然定义域内连续。
+在 \(0\) 处，\(-\sin1<-1/\pi\)，因为正弦在 \([0,\pi/2]\) 上凹，
+故 \(\sin1\ge 2/\pi>1/\pi\)。在 \(1\) 的右侧取两列点
+\(x_j=\sqrt{1+1/(2j\pi+\pi/2)}\) 与
+\(z_j=\sqrt{1+1/(2j\pi+3\pi/2)}\)，
+正弦项分别恒为 \(1\) 与 \(-1\)，而对数项都趋于 \(\ln2\)。
+这证实 \(1\) 处右极限不存在。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答25}{86}
+设 $f(x)=\displaystyle\lim_{t\to x}\left(\frac{\sin t}{\sin x}\right)^{\frac{x}{\sin t-\sin x}}$，求其间断点并判定类型。
+\end{tcolorbox}
+\begin{solution}
+当 $\sin x\ne0$，在 $t$ 靠近 $x$ 时底数为正。取对数：
+$\frac{x}{\sin t-\sin x}\ln\frac{\sin t}{\sin x}\to x/\sin x$（即使 $\cos x=0$，按 $\sin t$ 为变量也成立）。故 $f(x)=e^{x/\sin x}$。在 $x=0$ 可去，极限为 $e$；在 $x=k\pi$（$k\ne0$），两侧至少一侧使指数趋 $+\infty$，为第二类间断点。
+对固定且 \(\sin x\ne0\) 的 \(x\)，
+\(\sin t-\sin x=0\) 的那些 \(t\) 在 \(x\) 附近是离散的；
+令 \(u=(\sin t-\sin x)/\sin x\)，则对数为
+\((x/\sin x)\ln(1+u)/u\)。对 \(k\ne0\)，在 \(x=k\pi+h\) 时
+\(x/\sin x\sim k\pi/((-1)^k h)\)，符号在两侧相反，
+所以函数在一侧趋于 \(+\infty\)，另一侧趋于 \(0\)。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第86页
+\problem{提高篇极限解答26}{86}
+求分段函数
+$\displaystyle f(x)=\begin{cases}\frac{x(x+2)}{\sin\pi x},&x<0,\\ \frac{x}{x^2-1},&x\ge0,\end{cases}$
+的间断点及类型。
+\end{tcolorbox}
+\begin{solution}
+对负整数 $-m$：$-2$ 处分子分母同为零，极限为 $(2x+2)/(\pi\cos\pi x)|_{x=-2}=-2/\pi$，可去；其余负整数均为无界的第二类。$x=0$ 左极限 $2/\pi$，右极限为 $0=f(0)$，故跳跃；$x=1$ 为无界的第二类间断点。
+
+对 \(m\ge1\) 且 \(m\ne2\)，令 \(h=x+m\)，则
+\(\sin(\pi x)=(-1)^m\pi h+O(h^3)\)，分子趋于 \(m(m-2)\ne0\)。
+因此两侧均无界且符号相反。对 \(x\to1\)，有
+\(x/(x^2-1)\sim1/[2(x-1)]\)。在上述点以及 \(0\) 之外，
+每一分段的分母均非零，故没有其他间断点。
+\end{solution}

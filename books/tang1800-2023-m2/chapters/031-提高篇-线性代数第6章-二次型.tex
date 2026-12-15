@@ -1,0 +1,147 @@
+% >>> SOURCE chapters/线性代数/108-提高篇二次型终章物理122页.tex
+% 2023汤家凤1800数学二PDF物理122页，最后一页提高篇，123—124分隔页无题。
+\section{提高篇·二次型（物理122页）}
+
+
+\problem{提高篇二次型填空1}{122}
+设四元二次型 $f(X)=X^{\mathsf T}AX$ 的正惯性指数为2，且 $A^2-2A=O$，求 $f$ 的规范形。
+\end{tcolorbox}
+\begin{solution}
+$A$ 是实对称矩阵，其特征值满足 $\lambda(\lambda-2)=0$，即只能是0或2。正惯性指数为2意味着两个正特征值均为2，其余为0。经可逆合同变换可化为 $\boxed{y_1^2+y_2^2}$（规范形）；经正交变换所得标准形为 $2z_1^2+2z_2^2$。
+若不把 \(A\) 理解为该二次型的标准实对称矩阵，则额外的对称约定是必要的。
+例如 \(A=\begin{pmatrix}2&2\\0&0\end{pmatrix}\oplus(2)\oplus(0)\) 仍有 \(A^2=2A\)，
+但对称部分的前两阶块行列式为 \(-1\)，故此二次型有两个正方向和一个负方向。
+\end{solution}
+
+\problem{提高篇二次型选择1}{122}
+设 $A=\begin{pmatrix}2&0&0\\0&5&-4\\0&-4&5\end{pmatrix}$、$B=\begin{pmatrix}2&1&0\\1&2&0\\0&0&3\end{pmatrix}$。矩阵 $A,B$ 属于（A）合同且相似；（B）相似但不合同；（C）合同但不相似；（D）既不合同又不相似。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值为 $2,1,9$，$B$ 的特征值为 $1,3,3$。两者均为实对称正定矩阵，由 Sylvester 惯性定理二者合同；但特征值多重集不同，不能相似。故选 $\boxed{\mathrm C}$。
+具体地，取两矩阵的正定平方根，令 \(P=A^{-1/2}B^{1/2}\)。
+则 \(P^{\mathsf T}AP=B\)，可直接验证合同关系。
+\end{solution}
+
+\problem{提高篇二次型选择2}{122}
+设 $A$ 为三阶实对称矩阵，若对任意三维实列向量 $X$ 均有 $X^{\mathsf T}AX=0$，则下列正确的是（A）$|A|=0$；（B）$|A|>0$；（C）$|A|<0$；（D）以上都不对。
+\end{tcolorbox}
+\begin{solution}
+令 $X=e_i$ 可得所有对角元为0；令 $X=e_i+e_j$ 并利用对称性可得 $2a_{ij}=0$。故 $A=O$，从而 $\boxed{|A|=0}$，选 A。
+\end{solution}
+
+\problem{提高篇二次型解答1}{122}
+设 $A$ 为 $m\times n$ 实矩阵且 $r(A)=n$。证明 $A^{\mathsf T}A$ 的全部特征值都大于零。
+\end{tcolorbox}
+\begin{solution}
+对非零 $x\in\mathbb R^n$，满列秩给出 $Ax\ne0$，故 $x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2>0$。因 $A^{\mathsf T}A$ 实对称，此条件等价于正定，其所有特征值严格为正。
+若 \(A^{\mathsf T}Av=\lambda v\) 且 \(v\ne0\)，则
+\(\lambda=\|Av\|^2/\|v\|^2>0\)，这是对任一特征值的直接验证。
+\end{solution}
+
+\problem{提高篇二次型解答2}{122}
+设 $A$ 为 $n$ 阶正定矩阵。证明对任意可逆矩阵 $P$，$P^{\mathsf T}AP$ 亦为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^{\mathsf T}=A\) 知 \(P^{\mathsf T}AP\) 实对称。任取非零列向量 \(y\)，因 $P$ 可逆，$Py\ne0$。所以
+$y^{\mathsf T}P^{\mathsf T}APy=(Py)^{\mathsf T}A(Py)>0$，即 $P^{\mathsf T}AP$ 正定。
+\end{solution}
+
+\problem{提高篇二次型解答3}{122}
+设 $P$ 为可逆矩阵，$A=P^{\mathsf T}P$，证明 $A$ 为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+$A$ 显然对称。任取非零 $x$，因 $P$ 可逆，有 $Px\ne0$，从而
+$x^{\mathsf T}Ax=\|Px\|^2>0$，故 $A$ 正定。
+\end{solution}
+
+\problem{提高篇二次型解答4}{122}
+设 $A,B$ 均为 $n$ 阶正定矩阵，证明 $A+B$ 正定。
+\end{tcolorbox}
+\begin{solution}
+两者都是实对称阵，故 $A+B$ 对称。对任意非零 $x$，
+$x^{\mathsf T}(A+B)x=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0$。故 $A+B$ 正定。
+\end{solution}
+
+\problem{提高篇二次型解答5}{122}
+三元二次型 $f(X)=X^{\mathsf T}AX$ 经正交变换化为 $y_1^2+y_2^2-2y_3^2$，且 $A^*+2E$ 的非零特征值对应的特征向量为 $\alpha=(1,0,1)^{\mathsf T}$。求二次型 $f$。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值为 $1,1,-2$，$\det A=-2$，所以 $A^*$ 的特征值为 $-2,-2,1$；$A^*+2E$ 的非零特征值为3，对应的 $\alpha$ 恰是 $A$ 的特征值-2的方向。令 $u=\alpha/\sqrt2$。由另外两个方向特征值均为1，谱分解
+$A=E-3uu^{\mathsf T}=E-\frac32\alpha\alpha^{\mathsf T}$。
+因此 $\boxed{f=x_1^2+x_2^2+x_3^2-\frac32(x_1+x_3)^2}$。
+展开可写为 \(f=-\tfrac12x_1^2+x_2^2-\tfrac12x_3^2-3x_1x_3\)。
+回验时 \(A\alpha=-2\alpha\)，且任意与 \(\alpha\) 正交的向量均满足 \(Av=v\)，
+所以 \(A^*+2E\) 的非零特征空间确为 \(\operatorname{span}\{\alpha\}\)。
+\end{solution}
+
+\problem{提高篇二次型解答6}{122}
+设 $f=2x_1^2+2x_2^2+ax_3^2+2x_1x_2+2bx_1x_3+2x_2x_3$ 经正交变换成为 $y_1^2+y_2^2+4y_3^2$。求 $a,b$ 与一个正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+设二次型矩阵为 $A=\begin{pmatrix}2&1&b\\1&2&1\\b&1&a\end{pmatrix}$。
+题给标准形说明特征值为 $1,1,4$，所以
+$\operatorname{tr}A=6$，得 $a=2$。此时
+$\operatorname{tr}(A^2)=16+2b^2=18$，得 $b=\pm1$；
+沿第一行展开得 $\det A=4+2b-2b^2=4$，所以 $b=1$。
+于是 $A=E_3+J_3$，其中 $J_3$ 为全 $1$ 矩阵。
+取
+\[
+\boxed{Q=\begin{pmatrix}
+1/\sqrt2&1/\sqrt6&1/\sqrt3\\
+-1/\sqrt2&1/\sqrt6&1/\sqrt3\\
+0&-2/\sqrt6&1/\sqrt3
+\end{pmatrix}}.
+\]
+前两列在坐标和为零的空间中，第三列沿全 $1$ 方向，三列正交且模为 $1$。
+因此 $Q^{\mathsf T}AQ=\operatorname{diag}(1,1,4)$。
+原题给定的换元方向为 \(X=QY\)，于是 \(f=Y^{\mathsf T}(Q^{\mathsf T}AQ)Y\)，与所求标准形一致。
+
+进一步，\(A-E\) 的特征值为 \(0,0,3\)，且它实对称，故秩为 \(1\)。
+由 \(a=2\)，其第一、二行的第一项均为 \(1\)。
+两行必相同，于是比较第三项立即得到 \(b=1\)。
+这也独立排除了迹平方计算得到的另一候选 \(b=-1\)。
+\end{solution}
+
+\problem{提高篇二次型解答7}{122}
+设齐次方程组
+$\begin{cases}(a+3)x_1+x_2+2x_3=0,\\2ax_1+(a-1)x_2+x_3=0,\\(a-3)x_1-3x_2+ax_3=0\end{cases}$
+有非零解，且 $A=\begin{pmatrix}3&1&2\\1&a&-2\\2&-2&9\end{pmatrix}$ 为正定矩阵。求 $a$，并求 $\|X\|=\sqrt2$ 时 $X^{\mathsf T}AX$ 的最大值。
+\end{tcolorbox}
+\begin{solution}
+齐次方程组有非零解，故系数行列式 $a(a-3)(a+1)=0$。
+又 $A$ 正定必有 $a=e_2^{\mathsf T}Ae_2>0$，所以 $a=3$。
+此时可直接验得三个正交特征向量
+$(-2,2,1)^{\mathsf T}$、$(1,1,0)^{\mathsf T}$、$(1,-1,4)^{\mathsf T}$
+分别对应 $1,4,10$，因此确实正定。
+沿标准化后的正交基展开 $X$，得
+$X^{\mathsf T}AX\le10\|X\|^2=20$，
+当且仅当 $X=\pm(1,-1,4)^{\mathsf T}/3$ 时取等。
+所以 $\boxed{\max_{\|X\|=\sqrt2}X^{\mathsf T}AX=20}$。
+当 \(a=3\)，原齐次系数矩阵消元得到 \(x_2=x_3,\ x_1=-x_3/2\)，
+例如 \((-1,2,2)^{\mathsf T}\) 是非零解。
+最大值等号成立要求 \(X\) 位于特征值 \(10\) 的一维特征空间，再由长度条件确定两个取等点。
+\end{solution}
+
+\problem{提高篇二次型解答8}{122}
+设 $A$ 为实对称矩阵，且 $A$ 的全部特征值均大于零。证明 $A$ 为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+由实对称谱定理，存在正交阵 $Q$ 使 $A=Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}$。对任意非零 $x$，令 $y=Q^{\mathsf T}x\ne0$，则 $x^{\mathsf T}Ax=\sum_i\lambda_i y_i^2>0$。故正定。
+\end{solution}
+
+\problem{提高篇二次型解答9}{122}
+设 $A$ 为 $m$ 阶正定矩阵，\(B\) 为 \(m\times n\) 阶实矩阵。证明 $B^{\mathsf T}AB$ 正定的充要条件是 $r(B)=n$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $x\in\mathbb R^n$，
+$x^{\mathsf T}B^{\mathsf T}ABx=(Bx)^{\mathsf T}A(Bx)$。由于 $A$ 正定，右侧严格大于零当且仅当 $Bx\ne0$，故 $B^{\mathsf T}AB$ 正定当且仅当 $\ker B=\{0\}$，等价于 $r(B)=n$。
+此外 \((B^{\mathsf T}AB)^{\mathsf T}=B^{\mathsf T}AB\)，所以二次型严格为正就确立了正定性。
+若 \(r(B)<n\)，取非零的 \(x\in\ker B\) 即得到零值。
+
+令 \(R=A^{1/2}\) 为实对称正定平方根，则
+\(B^{\mathsf T}AB=(RB)^{\mathsf T}(RB)\)。
+故其零空间等于 \(\ker(RB)=\ker B\)，不仅可判定正定性，
+也有 \(r(B^{\mathsf T}AB)=r(B)\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/108-提高篇二次型终章物理122页.tex

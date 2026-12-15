@@ -1,0 +1,1054 @@
+% 原书章节重排：第五章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/高等数学/20-多元函数微分学基础选择填空.tex
+% !TeX encoding = UTF-8
+% 原书李林880题数学一第五章基础题，PDF物理页34-35/印刷27-28。
+% 现收录8道基础选择及20道基础填空；原先隔离的填空(1)(15)据源PDF第35页恢复。
+\section{第五章：多元函数微分学及其应用——基础选择与填空}
+
+\problem{第五章·基础选择(1)}{34}
+设 \(f(x,y)=\arcsin\sqrt{x^2+y^4}\)。判断原点两个偏导数是否存在：A.均存在；B.仅 \(f_y(0,0)\) 存在；C.均不存在；D.仅 \(f_x(0,0)\) 存在。
+\end{tcolorbox}
+\begin{solution}
+\(f(h,0)=\arcsin|h|\)，故 \(f(h,0)/h\) 左右极限分别为 \(-1,1\)，\(f_x(0,0)\) 不存在。\(f(0,h)=\arcsin(h^2)\)，故 \(f(0,h)/h\to0\)，\(f_y(0,0)=0\)。选 \(\boxed{\mathrm B}\)。
+
+原点附近 \(x^2+y^4<1\)，反正弦的实数定义域包含该邻域。
+由于复合函数连续，\(f\) 在原点连续；由于 \(x\) 偏导不存在，\(f\) 在原点不可微。
+\end{solution}
+
+\problem{第五章·基础选择(2)}{34}
+设 \(f_x(x_0,y_0),f_y(x_0,y_0)\) 均存在，判断必然成立的命题：A. \(\lim_{(x,y)\to(x_0,y_0)}f(x,y)\) 存在；B. \(f\) 在该点连续；C. \(\lim_{x\to x_0}f(x,y_0)\) 存在；D. \(f\) 在该点某邻域内有定义。
+\end{tcolorbox}
+\begin{solution}
+固定 \(y=y_0\)，存在偏导 \(f_x(x_0,y_0)\) 即表示一元切片在
+\(x_0\) 可导，因而沿该直线的极限存在并等于 \(f(x_0,y_0)\)，C 成立。
+令 \(u=x-x_0,v=y-y_0\)。函数 \(uv/(u^2+v^2)\) 在原点补值 \(0\) 后，
+两坐标切片恒为零，但沿 \(u=v\ne0\) 恒为 \(1/2\)，可排除 A、B。
+若只在两条坐标直线上把函数定义为零，两个偏导仍存在，
+但函数并未定义在整个邻域，故 D 也非必然。选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第五章·基础选择(3)}{34}
+方程 \(xy-z\ln y+e^{xz}=1\) 在 \((0,1,1)\) 附近能确定哪些变量为另外两变量的隐函数？A. \(y,z\)；B. \(x,z\)；C. \(x,y\)；D.仅 \(z\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(F=xy-z\ln y+e^{xz}-1\)，有
+\((F_x,F_y,F_z)|_{(0,1,1)}=(2,-1,0)\)。隐函数定理：可分别解出 \(x=x(y,z)\) 和 \(y=y(x,z)\)，且在 \(x=0,y=1\) 时，原方程对任意邻近 \(z\) 均成立（恒为 \(1=1\)），故同一对 \((x,y)=(0,1)\) 对应无穷多个 \(z\)，不可能在该点附近唯一确定 \(z=z(x,y)\)。选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第五章·基础选择(4)}{34}
+可微函数 \(f(x,y)\) 在 \(P(x_0,y_0)\) 取极大值，问单变量切片 \(f(x_0,y)\) 在 \(y_0\) 的导数：A.负；B.正；C.零；D.不存在。
+\end{tcolorbox}
+\begin{solution}
+局部极大性对固定 \(x=x_0\) 的一元切片仍成立；其导数 \(f_y(x_0,y_0)\) 因可微而存在，由费马定理等于 \(0\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第五章·基础选择(5)}{34}
+设 \(f(x,y)=e^{2x}(x+y^2+2y)\)，判断 \(P(1/2,-1)\) 的极值：A.极小 \(-e/2\)；B.极大 \(-e/2\)；C.极大 \(e\)；D.非极值。
+\end{tcolorbox}
+\begin{solution}
+写 \(f=e^{2x}[x-1+(y+1)^2]\)，则 \(f(1/2,-1)=-e/2\)。
+在 \(y=-1\) 上，切片 \(g(x)=e^{2x}(x-1)\) 满足
+\(g'(x)=e^{2x}(2x-1)\)，因此 \(x=1/2\) 是唯一的全局最小点。
+另一方面 \(f(x,y)=g(x)+e^{2x}(y+1)^2\ge g(x)\)，且当且仅当 \(y=-1\)
+时等号成立。故 \(P\) 是严格极小点，极小值为 \(-e/2\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第五章·基础选择(6)}{34}
+设 \(z=f(x,y)\) 在原点附近有定义，且 \(f_x(0,0)=f_y(0,0)=1\)。下列何者必真？A.原点全微分是 \(dx+dy\)；B.截线 \(y=0,z=f(x,0)\) 在对应点有切向量 \((1,0,1)\)；C.曲面法向量为 \((1,1,1)\)；D. \(\lim_{(x,y)\to(0,0)}f(x,y)\) 必存在。
+\end{tcolorbox}
+\begin{solution}
+参数截线 \(\gamma(x)=(x,0,f(x,0))\) 在 \(x=0\) 处可导，
+且 \(\gamma'(0)=(1,0,f_x(0,0))=(1,0,1)\)，故 B 成立。
+C 的向量与该切向量点积为 \(2\)，不能作曲面法向量。
+对 A、D，取 \(f(x,y)=x+y+xy/(x^2+y^2)\)（原点补值 \(0\)）。
+沿两个坐标轴的切片给出 \(f_x(0,0)=f_y(0,0)=1\)，
+但沿 \(x=y\ne0\) 函数趋于 \(1/2\)，所以函数在原点没有二元极限，
+也就不可微。故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{第五章·基础选择(7)}{34}
+设 \(f(x,y)=e^x/(x-y)\)（\(x\ne y\)）。A. \(f_x+f_y=0\)；B. \(f_x-f_y=0\)；C. \(f_x-f_y=f\)；D. \(f_x+f_y=f\)。
+\end{tcolorbox}
+\begin{solution}
+直接求得
+\(f_x=e^x/(x-y)-e^x/(x-y)^2\)，
+\(f_y=e^x/(x-y)^2\)，相加为 \(f\)。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{第五章·基础选择(8)}{34--35}
+曲面由 \(F(ax-bz,ay-cz)=0\) 给定，\(a,b,c\ne0\)，\(F\) 有连续偏导数。问其切平面都平行于哪条定直线？A. \(x/a=y/b=z/c\)；B. \(x/b=y/c=z/a\)；C. \(x/c=y/b=z/a\)；D. \(x/c=y/a=z/b\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(\mathbf v=(b,c,a)\)。对曲面上任一点 \(P=(x,y,z)\)，
+\(P+t\mathbf v\) 的两个自变量仍分别为 \(ax-bz\)、\(ay-cz\)，
+所以整条参数直线都在方程的零集中。
+凡曲面在 \(P\) 有切平面，直线 \(t\mapsto P+t\mathbf v\) 的切向量
+\(\mathbf v\) 就在该平面内。因此所有切平面都包含该方向，选 \(\boxed{\mathrm B}\)。
+题给连续偏导可用于正则点的切平面公式，单凭它不保证零集的每一点都存在切平面。
+
+另可令 \(H(x,y,z)=F(ax-bz,ay-cz)\)，则
+\(\nabla H=(aF_1,aF_2,-bF_1-cF_2)\)。
+在 \(\nabla H\ne0\) 的点，\((b,c,a)\cdot\nabla H=0\)，与直线平移法一致。
+\end{solution}
+
+\problem{第五章·基础填空(1)}{35}
+求 \(\displaystyle\lim_{\substack{x\to3\\y\to0}}
+\frac{\ln(x+e^y)}{\sqrt{x^2+y^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+原点并非极限点；这里的趋近点是 \((3,0)\)。
+因 \(x+e^y>0\) 在该点附近成立，且分母趋向 \(3\ne0\)，
+由连续性直接得到
+\[
+\boxed{\lim_{\substack{x\to3\\y\to0}}
+\frac{\ln(x+e^y)}{\sqrt{x^2+y^2}}=\frac{\ln4}{3}}.
+\]
+\end{solution}
+
+\problem{第五章·基础填空(2)}{35}
+求 \(\displaystyle\lim_{\substack{x\to\infty\\y\to\infty}}\frac{x+y}{x^2-xy+y^2}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)，则
+\(x^2-xy+y^2\ge(x^2+y^2)/2=r^2/2\)，
+\(|x+y|\le\sqrt2r\)，故绝对值不超过 \(2\sqrt2/r\to0\)。
+答案 \(\boxed0\)。
+\end{solution}
+
+\problem{第五章·基础填空(3)}{35}
+求 \(\displaystyle\lim_{\substack{x\to\infty\\y\to0}}\left(1-\frac1{2x}\right)^{x^2/(x+y)}\)。
+\end{tcolorbox}
+\begin{solution}
+对数等于
+\(\frac{x^2}{x+y}\ln(1-\frac1{2x})
+=\frac{x}{1+y/x}(-\frac1{2x}+O(x^{-2}))\to-1/2\)，
+因此极限为 \(\boxed{e^{-1/2}}\)。
+\end{solution}
+
+\problem{第五章·基础填空(4)}{35}
+若 \(z=(1+xy)^y\)，求 \(\left.dz\right|_{(1,1)}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(1+xy>0\) 邻域取对数：
+\(\ln z=y\ln(1+xy)\)。
+\[
+z_x=\frac{y^2z}{1+xy},\quad
+z_y=z\left(\ln(1+xy)+\frac{xy}{1+xy}\right).
+\]
+在 \((1,1)\) 处 \(z=2\)，故
+\(\boxed{dz=dx+(1+2\ln2)\,dy}\)。
+\end{solution}
+
+\problem{第五章·基础填空(5)}{35}
+已知 \(f\) 可微，\(f(1,2)=2,\ f_x(1,2)=3,\ f_y(1,2)=4\)，令 \(F(x)=f(x,f(x,2x))\)。求 \(F'(1)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(v(x)=f(x,2x)\)，则
+\(v(1)=2,\ v'(1)=f_x(1,2)+2f_y(1,2)=11\)。
+故 \(F'(1)=f_x(1,2)+f_y(1,2)v'(1)=3+4\cdot11=\boxed{47}\)。
+\end{solution}
+
+\problem{第五章·基础填空(6)}{35}
+设 \(z=z(x,y)\) 由 \(x=ze^{y+z}\) 隐式确定，求 \(\left.dz\right|_{(e,0)}\)。
+\end{tcolorbox}
+\begin{solution}
+当 \((x,y)=(e,0)\) 时，方程化为 \(ze^z=e\)。
+右侧为正，要求 \(z>0\)，而 \(ze^z\) 在正半轴严格递增，故唯一取 \(z=1\)。
+因 \(\partial(ze^{y+z})/\partial z=e^{y+z}(1+z)=2e\ne0\)
+在该点成立，存在可微隐函数。全微分为
+\(dx=e^{y+z}(1+z)\,dz+ze^{y+z}\,dy\)，代值后即得
+\(\boxed{dz=dx/(2e)-dy/2}\)。
+\end{solution}
+
+\problem{第五章·基础填空(7)}{35}
+由方程组 \(y=f(x,t),\ F(x,y,t)=0\)（\(f,F\) 有一阶连续偏导数），求 \(dy/dx\)。
+\end{tcolorbox}
+\begin{solution}
+先将 \(y=f(x,t)\) 代入另一式，记 \(H(x,t)=F(x,f(x,t),t)\)。
+若 \(H_t=F_t+F_yf_t\ne0\)，则隐函数定理给出 \(t=t(x)\)，
+且 \(t'=-(F_x+F_y f_x)/(F_t+F_yf_t)\)。
+代入 \(y'=f_x+f_t t'\) 并约去交叉项，
+\[
+\boxed{\frac{dy}{dx}=\frac{f_xF_t-f_tF_x}{F_t+F_yf_t}}.
+\]
+各偏导在对应点取值；当分母为零时，该消元公式不能直接确定 \(y'\)。
+
+当 \(F_t+F_yf_t=0\) 而 \(F_x+F_yf_x\ne0\) 时，沿可微 \(t(x)\) 对 \(H(x,t(x))=0\) 求导会导出矛盾，
+所以此时不存在经过该点的可微 \(t(x)\)。若两项同时为零，一阶方程变成 \(0=0\)，
+还需结合原方程判断分支及其导数。
+\end{solution}
+
+\problem{第五章·基础填空(8)}{35}
+设 \(y=f(x,t)\)，其中 \(t=t(x,y)\) 由 \(G(x,y,t)=0\) 确定，\(f,G\) 可微，求 \(dy/dx\)。
+\end{tcolorbox}
+\begin{solution}
+两式分别微分：
+\(y'=f_x+f_t t'\)，
+\(0=G_x+G_yy'+G_tt'\)。
+消去 \(t'\)，在 \(G_t+G_yf_t\ne0\) 时
+\(\boxed{y'=(f_xG_t-f_tG_x)/(G_t+G_yf_t)}\)。
+
+当分母为零时，导数要由原方程另行确定。取 \(f(x,t)=t\)、\(G(x,y,t)=t-y\)，
+则 \(t=y\)，任意可微 \(y(x)\) 均满足两个方程，导数没有唯一值。
+改取 \(G(x,y,t)=t-y+(y-x)^3\)，两式合并得 \((y-x)^3=0\)，
+于是 \(y=x,\ dy/dx=1\)，但在解上仍有 \(G_t+G_yf_t=0\)。
+\end{solution}
+
+\problem{第五章·基础填空(9)}{35}
+若 \(z=f(y/x)+g(e^x,\sin y)\)，\(f\) 有二阶连续导数、\(g\) 有二阶连续偏导数，求 \(z_{xy}\)（\(x\ne0\)）。
+\end{tcolorbox}
+\begin{solution}
+记 \(u=y/x\)。有
+\(z_y=f'(u)/x+g_2(e^x,\sin y)\cos y\)，
+再对 \(x\) 求导：
+\[
+\boxed{z_{xy}=-\frac{f'(u)}{x^2}-\frac{y f''(u)}{x^3}
++e^x\cos y\,g_{12}(e^x,\sin y)}.
+\]
+
+也可先求 \(z_x=-y f'(u)/x^2+e^xg_1(e^x,\sin y)\)，再对 \(y\) 求导。
+由 \(g_{12}=g_{21}\)，所得各项与上式相同。
+\end{solution}
+
+\problem{第五章·基础填空(10)}{35}
+设 \(f(u,v)\) 有二阶连续偏导数，\(y=f(e^x,\cos x)\)，求 \(y''(0)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=e^x,\ v=\cos x\)。链式法则给
+\[
+y''=f_{uu}(u')^2+2f_{uv}u'v'+f_{vv}(v')^2+f_u u''+f_v v'' .
+\]
+在 \(x=0\)，\((u,v)=(1,1)\)，且
+\(u'=u''=1,\ v'=0,\ v''=-1\)。所以
+\[
+\boxed{y''(0)=f_{uu}(1,1)+f_u(1,1)-f_v(1,1)}.
+\]
+\end{solution}
+
+\problem{第五章·基础填空(11)}{35}
+设 \(z=z(x,y)\) 由 \(e^{2yz}+x+y^2+z=\tfrac74\) 确定，求 \(\left.dz\right|_{(1/2,1/2)}\)。
+\end{tcolorbox}
+\begin{solution}
+在给定点隐函数值为 \(z=0\)，且
+\(F_x=1,\ F_y=2z e^{2yz}+2y=1,\ F_z=2y e^{2yz}+1=2\)。
+所以 \(\boxed{dz=-\frac12dx-\frac12dy}\)。
+
+唯一性来自 \(z+e^z=1\) 的左端对 \(z\) 严格递增，且 \(z=0\) 满足该式。
+在该解处 \(F_z=2\ne0\)，隐函数定理给出附近唯一的可微分支。
+\end{solution}
+
+\problem{第五章·基础填空(12)}{35}
+设 \(f(x,y)=\int_0^{xy}\frac{\sin t}{1+t^2}\,dt\)，求 \(f_{xx}(0,2)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(h(u)=\sin u/(1+u^2)\)。则
+\(f_x=yh(xy)\)，
+\(f_{xx}=y^2h'(xy)\)。
+由 \(h'(0)=1\)，得 \(\boxed{f_{xx}(0,2)=4}\)。
+\end{solution}
+
+\problem{第五章·基础填空(13)}{35}
+设 \(z(x,y)\) 的全微分
+\(dz=(x^2+2xy-y^2)\,dx+(x^2-2xy-y^2)\,dy\)，求 \(z(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(x\) 积分：
+\(z=x^3/3+x^2y-xy^2+C(y)\)。
+对 \(y\) 求导并比较第二系数，得 \(C'(y)=-y^2\)。
+因此
+\(\boxed{z=(x^3-y^3)/3+x^2y-xy^2+C}\)，代回验证两个偏导。
+\end{solution}
+
+\problem{第五章·基础填空(14)}{35}
+设 \(z=z(x,y)>0\) 由 \(z+\ln z-\int_y^x e^{-t^2}\,dt=0\) 确定，求 \(z_{xy}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(z>0\) 时，\(z+\ln z\) 严格递增，且两端极限为
+\(-\infty,+\infty\)，因此每个积分值对应唯一的正 \(z\)。
+因 \(1+1/z>0\)，可用隐函数求导：
+\[
+z_x=\frac{z}{z+1}e^{-x^2},\qquad
+z_y=-\frac{z}{z+1}e^{-y^2}.
+\]
+将 \(z_x\) 对 \(y\) 求导，利用 \((z/(z+1))'=1/(z+1)^2\)
+（此导数对 \(z\) 而言），得
+\(\boxed{z_{xy}=-z\,e^{-x^2-y^2}/(z+1)^3}\)。
+\end{solution}
+
+\problem{第五章·基础填空(15)}{35}
+设 \(z=f(xy,x/y)+g(y/x)\)，其中 \(f\) 有二阶连续偏导数，
+\(g\) 有二阶连续导数，求 \(\displaystyle\frac{\partial^2 z}{\partial x\partial y}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=xy,\ v=x/y,\ w=y/x\)（定义域要求 \(xy\ne0\)）。
+以 \(f_i,f_{ij}\) 表示 \(f\) 在 \((u,v)\) 处的偏导数，
+以 \(g',g''\) 表示 \(g\) 在 \(w\) 处的导数。链式法则给出
+\[
+\begin{aligned}
+z_{xy}={}&f_1u_{xy}+f_2v_{xy}
++f_{11}u_xu_y+f_{12}(u_xv_y+v_xu_y)
++f_{22}v_xv_y\\
+&+g'(w)w_{xy}+g''(w)w_xw_y.
+\end{aligned}
+\]
+这里 \(u_{xy}=1,\ v_{xy}=-y^{-2}\)，且
+\(u_xv_y+v_xu_y=y(-x/y^2)+(1/y)x=0\)，
+故混合偏导 \(f_{12}\) 项恰好抵消，得到
+\[
+\boxed{\frac{\partial^2z}{\partial x\partial y}
+=f_1+xyf_{11}-\frac{f_2}{y^2}
+-\frac{x f_{22}}{y^3}
+-\frac{g'(w)}{x^2}-\frac{y g''(w)}{x^3}}.
+\]
+\end{solution}
+
+\problem{第五章·基础填空(16)}{35}
+曲面 \(z=x^2+y^2-1\) 在 \(P(2,1,4)\) 的切平面和法线。
+\end{tcolorbox}
+\begin{solution}
+\(z_x=4,z_y=2\) 在 \(P\)，切平面
+\[
+\boxed{4(x-2)+2(y-1)-(z-4)=0},
+\]
+即 \(4x+2y-z-6=0\)。
+法线为 \(\boxed{(x,y,z)=(2,1,4)+t(4,2,-1)}\)。
+\end{solution}
+
+\problem{第五章·基础填空(17)}{35}
+曲线 \(L:\{x^2+y^2=10,\ x^2+z^2=10\}\) 在 \(P(3,1,1)\) 的切线与法平面。
+\end{tcolorbox}
+\begin{solution}
+两曲面法向量为
+\((6,2,0),(6,0,2)\)，叉积 \(=(4,-12,-12)\)，可取切向量 \((1,-3,-3)\)。
+切线
+\(\boxed{(x,y,z)=(3,1,1)+t(1,-3,-3)}\)。
+法平面 \(\boxed{x-3y-3z+3=0}\)。
+\end{solution}
+
+\problem{第五章·基础填空(18)}{35}
+若 \(\omega=\frac{(x+ky)\,dx+y\,dy}{(x+y)^2}\) 是某二元函数的全微分，求 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(M=(x+ky)/(x+y)^2,\ N=y/(x+y)^2\)，定义域要求 \(x+y\ne0\)。
+若是全微分，因 \(M,N\) 光滑，必须满足
+\[
+M_y-N_x=\frac{(k-2)(x-y)}{(x+y)^3}=0
+\]
+在定义域的开区域内恒成立，故 \(k=2\)。
+反之，当 \(k=2\)，令 \(s=x+y\)，则
+\[
+\omega=\frac{ds}{s}+\frac{y}{s^2}\,dx-\frac{x}{s^2}\,dy
+=d\left(\ln|x+y|+\frac{x}{x+y}\right).
+\]
+因此 \(\boxed{k=2}\) 确实给出全微分。
+
+实数定义域由 \(x+y>0\) 和 \(x+y<0\) 两个连通分支组成。
+如果同时在两分支上写原函数，每个分支可各自加一个常数。
+\end{solution}
+
+\problem{第五章·基础填空(19)}{35}
+设 \(f(x,y)\) 有连续偏导数，且 \(f_x(1,-2)=1,f_y(1,-2)=-1\)，求 \(f\) 在 \(P(1,-2)\) 增加最快的单位方向。
+\end{tcolorbox}
+\begin{solution}
+因 \(f\) 有连续偏导，在 \(P\) 可微。对任意单位向量 \(\mathbf v\)，
+方向导数为 \(D_{\mathbf v}f(P)=(1,-1)\cdot\mathbf v\le\sqrt2\)。
+由柯西不等式取等条件，达到上界当且仅当 \(\mathbf v\) 与 \((1,-1)\) 同向。
+故唯一的最速上升单位方向为 \(\boxed{(1,-1)/\sqrt2}\)。
+\end{solution}
+
+\problem{第五章·基础填空(20)}{35}
+设 \(u=\ln(x^2+y^2+z^2)\)，求 \(P(1,2,-2)\) 的梯度。
+\end{tcolorbox}
+\begin{solution}
+梯度是
+\(\nabla u=\frac{2(x,y,z)}{x^2+y^2+z^2}\)。
+在 \(P\) 处平方和为 \(9\)，故
+\(\boxed{\operatorname{grad}u(P)=(2/9,4/9,-4/9)}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/20-多元函数微分学基础选择填空.tex
+
+% >>> SOURCE chapters/高等数学/21-多元微分基础解答与综合选择.tex
+% !TeX encoding = UTF-8
+% 李林880题·数学一第五章，原PDF物理36--37页，原印刷29--30页。
+% 本文件9基础解答+7综合选择+7综合填空；基础解答(9)由原书物理第36页补录。
+\section{第五章：基础解答与综合选择、填空}
+
+\problem{第五章·基础解答(1)}{36}
+设 \(u=f(x,y,z)\) 有连续偏导数，\(y=y(x),z=z(x)\) 由 \(e^{xy}-y=0,e^z-xz=0\) 确定，求 \(du/dx\)。
+\end{tcolorbox}
+\begin{solution}
+实数范围内 \(y=e^{xy}>0\)，所以 \(x=\ln y/y\)，该函数在 \(y=e\) 达到最大值 \(1/e\)。
+第二式要求 \(xz=e^z>0\)。若 \(x>0\)，则 \(z>0\)，且 \(x=e^z/z\ge e\)
+（右端在 \(z=1\) 达到最小值），与 \(x\le1/e\) 矛盾。
+因此共同实解必有 \(x<0\)、\(z<0\)。
+
+对每个 \(x<0\)，\(\ln y/y\) 在 \(0<y<1\) 上从 \(-\infty\) 严格增加到 \(0\)，
+\(e^z/z\) 在 \(z<0\) 上从 \(0\) 严格减少到 \(-\infty\)，所以 \(y,z\) 均唯一。
+此时 \(1-xe^{xy}>0\)、\(e^z-x>0\)，隐函数对 \(x\) 可微。
+分别求导，得到 \(y'=ye^{xy}/(1-xe^{xy})\)、\(z'=z/(e^z-x)\)。
+由链式法则，
+\[
+\boxed{\frac{du}{dx}=f_x+\frac{ye^{xy}}{1-xe^{xy}}f_y+\frac{z}{e^z-x}f_z},
+\]
+各偏导在 \((x,y(x),z(x))\) 取值。
+\end{solution}
+
+\problem{第五章·基础解答(2)}{36}
+若 \(y=y(x),z=z(x)\) 满足 \(x^2+y^2+z^2=3x,\ 2x-3y+5z=4\)，求 \(y',z'\)。
+\end{tcolorbox}
+\begin{solution}
+求导得 \(yy'+zz'=(3-2x)/2,\ -3y'+5z'=-2\)。
+用克莱姆法则，在 \(5y+3z\ne0\) 时
+\[
+\boxed{y'=\frac{5(3-2x)/2+2z}{5y+3z},\quad
+z'=\frac{3(3-2x)/2-2y}{5y+3z}}.
+\]
+
+为检查分母为零的情形，令 \(v=5y+3z\)。
+由 \((-3y+5z)^2+v^2=34(y^2+z^2)\) 及题给两式，
+\[
+v^2=-38x^2+118x-16.
+\]
+故实分支的 \(x\) 区间以 \((59\pm13\sqrt{17})/38\) 为两端，
+区间内部 \(v\ne0\)，两种符号分别给出光滑分支。
+在两端 \(v=0\)，而右端多项式的导数非零。
+若 \(y,z\) 都有有限单侧导数，左端的单侧导数将为 \(2vv'=0\)，矛盾。
+又由线性关系 \(-3y+5z=4-2x\)，其中任一个有有限单侧导数便会推出另一个也有，
+所以两个导数在各端点均无有限值。
+\end{solution}
+
+\problem{第五章·基础解答(3)}{36}
+求原点到曲面 \((x-y)^2-z^2=1\) 的最短距离。
+\end{tcolorbox}
+\begin{solution}
+设 \(u=x-y,v=x+y\)，则 \(z^2=u^2-1\ge0\)，
+\(d^2=x^2+y^2+z^2=(3u^2+v^2)/2-1\ge1/2\)。
+等号在 \(u=\pm1,v=z=0\) 取到，故
+\(\boxed{d_{\min}=1/\sqrt2}\)，最近点 \((\pm1/2,\mp1/2,0)\)。
+\end{solution}
+
+\problem{第五章·基础解答(4)}{36}
+求平面 \(x/3+y/4+z/5=1\) 与柱面 \(x^2+y^2=1\) 交线上距 \(xOy\) 面最近的点。
+\end{tcolorbox}
+\begin{solution}
+平面给出 \(z=5(1-x/3-y/4)\)。在单位圆
+\(x/3+y/4\le\sqrt{1/9+1/16}=5/12\)，等号在 \((x,y)=(4/5,3/5)\)。
+因此 \(\boxed{P=(4/5,3/5,35/12)}\)，距离 \(35/12\)。
+\end{solution}
+
+\problem{第五章·基础解答(5)}{36}
+求双曲线 \(xy=4\) 与直线 \(2x+y=1\) 的最短距离。
+\end{tcolorbox}
+\begin{solution}
+用 \(y=4/x\)（\(x\ne0\)）参数化双曲线。到直线的距离是
+\(d(x)=|2x+4/x-1|/\sqrt5\)。
+若 \(x>0\)，算术几何平均不等式给
+\(2x+4/x\ge 2\sqrt8=4\sqrt2\)，且仅在 \(x=\sqrt2\) 取等，
+所以正支最小距离为 \((4\sqrt2-1)/\sqrt5\)。
+若 \(x<0\)，令 \(u=-x>0\)，则 \(2x+4/x=-(2u+4/u)\le-4\sqrt2\)，
+负支最小距离为 \((4\sqrt2+1)/\sqrt5\)。
+比较两支，得 \(\boxed{d_{\min}=(4\sqrt2-1)/\sqrt5}\)，
+在双曲线点 \((\sqrt2,2\sqrt2)\) 达到。
+
+从 \(P=(\sqrt2,2\sqrt2)\) 沿直线的法向量 \((2,1)\) 投影，
+垂足为 \(P-\frac{4\sqrt2-1}{5}(2,1)\)。
+代入 \(2x+y=1\) 可核实，且 \(P\) 到该垂足的距离恰为上述最小值。
+\end{solution}
+
+\problem{第五章·基础解答(6)}{36}
+求 \(z=x^3-3x^2-3y^2\) 在 \(x^2+y^2\le16\) 上的最大值。
+\end{tcolorbox}
+\begin{solution}
+对固定 \(x\)，有 \(z\le x^3-3x^2=g(x)\)，且 \((x,0)\) 可行。
+对 \(-4\le x\le4\)，\(g'=3x(x-2)\)，比较 \(x=-4,0,2,4\)，相应值为 \(-112,0,-4,16\)。
+故 \(\boxed{z_{\max}=16}\)，在 \((4,0)\) 取得。
+\end{solution}
+
+\problem{第五章·基础解答(7)}{36}
+求抛物面 \(z=x^2+y^2\) 与平面 \(x+y+z=4\) 交线上距原点最远与最近的点及距离。
+\end{tcolorbox}
+\begin{solution}
+由 \(x+y=4-z\)、\(x^2+y^2=z\)，得
+\((4-z)^2\le2z\)，即 \((z-2)(z-8)\le0\)。
+因到原点距离的平方为 \(d^2=z+z^2\)，它在 \([2,8]\) 上严格递增，
+只需验证端点可达。在两端，柯西不等式取等，故 \(x=y\)。
+代入 \(x+y=4-z\)，分别得到 \((1,1,2)\)、\((-2,-2,8)\)。
+这两点满足原两式，于是
+\(\boxed{d_{\min}=\sqrt6,\quad d_{\max}=6\sqrt2}\)，分别在上述两点取得。
+\end{solution}
+
+\problem{第五章·基础解答(8)}{36}
+令 \(\xi=x+ay,\eta=x+by\)，将 \(u_{xx}+4u_{xy}+3u_{yy}=0\) 化为 \(u_{\xi\eta}=0\)，求 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\partial_x=\partial_\xi+\partial_\eta\)，
+\(\partial_y=a\partial_\xi+b\partial_\eta\)，原算子化为
+\[
+(1+4a+3a^2)\partial_{\xi\xi}
++[2+4(a+b)+6ab]\partial_{\xi\eta}
++(1+4b+3b^2)\partial_{\eta\eta}.
+\]
+变换可逆要求雅可比行列式 \(b-a\ne0\)。
+要消去两个纯二阶项，\(a,b\) 都须为 \((a+1)(3a+1)=0\)
+所对应的两个根，且互不相同。
+故 \(\boxed{(a,b)=(-1,-1/3)\ \text{或}\ (-1/3,-1)}\)。
+代入后混合项系数为 \(-4/3\ne0\)，原方程恰可约为 \(u_{\xi\eta}=0\)。
+\end{solution}
+
+\problem{第五章·基础解答(9)}{36}
+设 \(f(u)\) 有二阶连续导数，\(z=f(e^x\sin y)\) 满足
+\(z_{xx}+z_{yy}=ze^{2x}\)，求 \(f(u)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=e^x\sin y\)。则 \(u_{xx}+u_{yy}=0\)，且
+\(u_x^2+u_y^2=e^{2x}\)。由复合函数求导法则，
+\[
+z_{xx}+z_{yy}=f''(u)(u_x^2+u_y^2)+f'(u)(u_{xx}+u_{yy})
+=e^{2x}f''(u).
+\]
+题设于是等价于 \(f''(u)=f(u)\)。因 \(e^x\sin y\) 的值域为 \(\mathbb R\)，
+方程对一切实数 \(u\) 成立。故
+\[\boxed{f(u)=C_1e^u+C_2e^{-u}}.\]
+其中 \(C_1,C_2\) 为任意实常数。
+\end{solution}
+
+\problem{第五章·综合选择(1)}{36}
+设 \(f\) 在 \((x_0,y_0)\) 不可微，何项一定不成立？A.该点不连续；B.两个偏导在该点存在且连续；C.偏导存在但至少一个不连续；D.任何方向导数均不存在。
+\end{tcolorbox}
+\begin{solution}
+若两个偏导在邻域存在且在该点连续，则 \(f\) 在该点可微，与题设矛盾。故 \(\boxed{\mathrm B}\) 不可能。
+
+经平移可把 \((x_0,y_0)\) 取为原点。
+函数在原点取零、其余点取一，既不连续也没有任何有限方向导数，
+所以 A、D 可与不可微同时成立。
+再取 \(f(x,y)=xy/(x^2+y^2)\)（原点补零），原点两个偏导均为零，
+但 \(f_x(0,y)=1/y\)（\(y\ne0\)），且 \(f\) 沿 \(x=y\) 不趋零，
+所以 C 也可与不可微同时成立。
+\end{solution}
+
+\problem{第五章·综合选择(2)}{36}
+若 \(f\) 在原点连续，且 \(\lim_{(x,y)\to(0,0)}f(x,y)/(e^{x^2+y^2}-1)=1\)，问原点是否取极值。
+（A）在原点取极小值；（B）在原点取极大值；（C）在原点不取极值；（D）不能确定是否取极值。
+\end{tcolorbox}
+\begin{solution}
+连续性给 \(f(0,0)=0\)；分母对去心邻域为正且商趋 \(1\)，所以 \(f(x,y)>0\)，原点为 \(\boxed{\text{严格极小值点}}\)，选 A。
+\end{solution}
+
+\problem{第五章·综合选择(3)}{36}
+若 \(\lim_{(x,y)\to(0,0)}[f(x,y)-f(0,0)]/(|x|+y^4)=-1\)，判断原点极值。
+（A）取极小值；（B）取极大值；（C）不取极值；（D）无法确定是否取极值。
+\end{tcolorbox}
+\begin{solution}
+去心邻域内 \(|x|+y^4>0\)，而比值充分靠近时为负，故 \(f(x,y)<f(0,0)\)。原点为 \(\boxed{\text{严格极大值点}}\)，选 B。
+\end{solution}
+
+\problem{第五章·综合选择(4)}{36}
+设 \(f(x,y)=y\arctan(1/\sqrt{x^2+y^2})\)（非原点），\(f(0,0)=0\)，判断原点可微性。
+（A）连续但不可微；（B）偏导数存在但不连续；（C）可微；（D）连续但偏导数不存在。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=\sqrt{x^2+y^2}\)，
+\(f-(\pi/2)y=-y\arctan r\)，且 \(|y\arctan r|\le r^2=o(r)\)。
+所以原点可微，全微分为 \(\boxed{(\pi/2)\,dy}\)，选 C。
+
+还可核验两个偏导都连续。写 \(f=(\pi/2)y-y\arctan r\)，在 \(r>0\) 时
+\[
+f_x=-\frac{xy}{r(1+r^2)},\qquad
+f_y=\frac\pi2-\arctan r-\frac{y^2}{r(1+r^2)} .
+\]
+因为 \(|xy|/r\le r/2,\ y^2/r\le r\)，两偏导分别趋于 \(0,\pi/2\)，与原点偏导值一致。
+\end{solution}
+
+\problem{第五章·综合选择(5)}{36--37}
+设 \(f(0,0)=0,\ \lim_{(x,y)\to(0,0)}\frac{f(x,y)-\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}=k\)。当 \(k>-1\) 时判断极值。
+（A）在原点可微；（B）在原点取极小值；（C）在原点取极大值；（D）原点处的两个偏导数都存在。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)，有 \(f=(1+k+o(1))r\)；\(1+k>0\)，所以去心邻域 \(f>0=f(0,0)\)。选 \(\boxed{\mathrm B}\)：严格极小值。
+
+沿 \(y=0\) 的 \(x\) 左、右差商分别趋于 \(-(1+k)\)、\(1+k\)，
+二者不等，故 \(x\) 偏导不存在，函数也不可微。
+当 \(k=-1\) 时仅能推出 \(f=o(r)\)，极值类型无法确定；
+例如 \(r^2,-r^2,xr\) 都满足此时的假设，分别给出极小、极大和无极值。
+\end{solution}
+
+\problem{第五章·综合选择(6)}{37}
+设 \(f(x,y)\) 可微，且 \(f_x>0,f_y<0\) 处处成立，何条件足以使 \(f(x_1,y_1)<f(x_2,y_2)\)？A. \(x_1<x_2,y_1>y_2\)；B. \(x_1>x_2,y_1>y_2\)；C. \(x_1<x_2,y_1<y_2\)；D. \(x_1>x_2,y_1<y_2\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(x\) 增则 \(f\) 增、\(y\) 增则 \(f\) 减，
+\(x_1<x_2,y_1>y_2\) 时
+\(f(x_1,y_1)<f(x_2,y_1)<f(x_2,y_2)\)。选 \(\boxed{\mathrm A}\)。
+
+D 中两个方向的变化都会使 \(f(x_1,y_1)>f(x_2,y_2)\)。
+在 B、C 中，一个变量的作用与另一个相反。
+取 \(f(x,y)=x-\lambda y\)（\(\lambda>0\)），则函数值之差
+是 \((x_1-x_2)-\lambda(y_1-y_2)\)。
+当两坐标差同号时，选取不同的正 \(\lambda\) 可使差值为正或为负，
+所以 B、C 都不是充分条件。
+\end{solution}
+
+\problem{第五章·综合选择(7)}{37}
+若 \(F\in C^2,F(x_0,y_0)=0,F_x(x_0,y_0)=0,F_y(x_0,y_0)>0,F_{xx}(x_0,y_0)<0\)，判断隐函数 \(y(x)\) 在 \(x_0\) 的极值。
+（A）取极小值；（B）取极大值；（C）不取极值；（D）不能确定是否取极值。
+\end{tcolorbox}
+\begin{solution}
+由 \(F_y(x_0,y_0)>0\)，隐函数定理给出 \(C^2\) 函数 \(y=y(x)\)。
+恒等式 \(F(x,y(x))=0\) 的一阶导数为 \(F_x+F_y y'=0\)，
+故 \(y'(x_0)=0\)。再求导，
+\[
+F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_y y''=0 .
+\]
+在 \((x_0,y_0)\) 处含 \(y'\) 的两项消失，
+因而 \(y''(x_0)=-F_{xx}(x_0,y_0)/F_y(x_0,y_0)>0\)，
+得到严格极小值，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第五章·综合填空(1)}{37}
+设 \(z_{yy}=2,z(x,0)=1,z_y(x,0)=x\)，求 \(z(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+固定 \(x\)，先由 \(z_{yy}=2\) 得 \(z_y=2y+A(x)\)。
+取 \(y=0\)，得到 \(A(x)=x\)。
+再对 \(y\) 积分，得 \(z=y^2+xy+B(x)\)，
+而 \(z(x,0)=1\) 给出 \(B(x)=1\)。
+因此 \(\boxed{z=1+xy+y^2}\)，直接求导可核对三个条件。
+\end{solution}
+
+\problem{第五章·综合填空(2)}{37}
+设 \(z\) 有二阶连续偏导数，且 \(z_{yx}=x+y,z(x,0)=x,z(0,y)=y^2\)，求 \(z(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+由二阶偏导连续，可按 \(\partial_y(z_x)=x+y\) 积分：
+\[
+z_x(x,y)=xy+\tfrac12 y^2+A(x).
+\]
+由 \(z(x,0)=x\) 得 \(z_x(x,0)=1\)，故 \(A(x)=1\)。
+再由 \(z(x,y)=z(0,y)+\int_0^x z_x(t,y)\,dt\) 及 \(z(0,y)=y^2\)，
+得 \(\boxed{z=x+\tfrac12 x^2y+\tfrac12 xy^2+y^2}\)。
+复微分确为 \(x+y\)，两条初始条件也满足。
+\end{solution}
+
+\problem{第五章·综合填空(3)}{37}
+\(z=2x/(x^2-y^2)\)，求 \(z\) 关于 \(y\) 的 \(n\) 阶偏导在 \((2,1)\) 处的值。
+\end{tcolorbox}
+\begin{solution}
+部分分式 \(z=(x-y)^{-1}+(x+y)^{-1}\)，
+\[
+\frac{\partial^nz}{\partial y^n}=\frac{n!}{(x-y)^{n+1}}+\frac{(-1)^nn!}{(x+y)^{n+1}}.
+\]
+所以 \(\boxed{n![1+(-1)^n/3^{n+1}]}\)。
+\end{solution}
+
+\problem{第五章·综合填空(4)}{37}
+求椭球 \(x^2+2y^2+3z^2=21\) 上与 \(x+4y+6z=0\) 平行的切平面。
+\end{tcolorbox}
+\begin{solution}
+梯度 \((2x,4y,6z)\) 与 \((1,4,6)\) 平行，切点设 \((t/2,t,t)\)，得 \(21t^2/4=21\)，故 \(t=\pm2\)。
+切平面 \(\boxed{x+4y+6z=\pm21}\)。
+
+还可用柯西不等式直接得到
+\[
+(x+4y+6z)^2\le(x^2+2y^2+3z^2)(1+8+12)=441 .
+\]
+等号要求 \((x,y,z)\) 与 \((1,2,2)\) 共线，结合椭球方程仅得
+\((1,2,2)\) 与 \((-1,-2,-2)\)。它们正是两平行切平面的切点。
+\end{solution}
+
+\problem{第五章·综合填空(5)}{37}
+可微函数满足 \(f(tx,ty)=t^2f(x,y)\)，且 \(f(1,-2)=2,f_x(1,-2)=4\)，求对应图面在 \(P(1,-2,2)\) 的切平面。
+\end{tcolorbox}
+\begin{solution}
+固定 \((x,y)=(1,-2)\)，将 \(f(t,-2t)=2t^2\) 在 \(t=1\) 处求导，
+得到 \(f_x(1,-2)-2f_y(1,-2)=4\)。
+又 \(f_x(1,-2)=4\)，所以 \(f_y(1,-2)=0\)。
+函数图形的切平面方程为
+\[
+z-2=f_x(1,-2)(x-1)+f_y(1,-2)(y+2)=4(x-1).
+\]
+\end{solution}
+
+\problem{第五章·综合填空(6)}{37}
+设 \(u=1+x^2/6+y^2/12+z^2/18,\ \mathbf n=(1,1,1)/\sqrt3\)，求 \(u\) 在 \((1,2,3)\) 沿 \(\mathbf n\) 的方向导数。
+\end{tcolorbox}
+\begin{solution}
+梯度为 \((x/3,y/6,z/9)\)，在该点为 \((1/3,1/3,1/3)\)，与单位向量点乘得 \(\boxed{1/\sqrt3}\)。
+\end{solution}
+
+\problem{第五章·综合填空(7)}{37}
+设 \(u=xy^2z^3\)，求在 \(P(1,2,-1)\) 沿柱面 \(x^2+y^2=5\) 外法线方向的方向导数。
+\end{tcolorbox}
+\begin{solution}
+\(\nabla u(P)=(-4,-4,12)\)，外单位法线为 \((1,2,0)/\sqrt5\)，方向导数 \(\boxed{-12/\sqrt5}\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/21-多元微分基础解答与综合选择.tex
+
+% >>> SOURCE chapters/高等数学/22-多元微分综合证明与约束最值.tex
+% 物理第37页综合解答(4)：已按原书恢复原题框；保留原书 y=g(x,z), z=z(x,y) 与 dy/dx 的歧义，并在解答中明示固定 z 的附加正则条件及反例；属原书勘误题。
+% !TeX encoding = UTF-8
+% 原PDF第37--38页/印刷30--31页，综合解答独立复核。
+\section{第五章：综合解答——隐函数、最值与证明}
+
+\problem{第五章·综合解答(1)}{37}
+已知 \(x+y-z=e^z,\ xe^x=\tan t,\ y=\cos t\)，求 \(\left.z''(t)\right|_{t=0}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(t=0\)，因 \(e^x>0\)，有 \(x=0,y=1\)。
+方程 \(z+e^z=1\) 左侧严格递增，故 \(z=0\)。
+\(xe^x\) 在 \(x=0\) 的导数为 \(1\)，\(z+e^z\) 在 \(z=0\)
+的导数为 \(2\)，故两式在初值附近均确定光滑分支。由 \(xe^x=\tan t\) 有 \(x'(0)=1,x''(0)=-2\)，由 \(y=\cos t\) 有 \(y'(0)=0,y''(0)=-1\)。
+对 \(x+y-z=e^z\) 求导两次：
+\(x'+y'=(1+e^z)z'\)，
+\(x''+y''=(1+e^z)z''+e^z(z')^2\)。
+故 \(z'(0)=1/2\)，\(-3=2z''(0)+1/4\)，
+\(\boxed{z''(0)=-13/8}\)。
+\end{solution}
+
+\problem{第五章·综合解答(2)}{37}
+设 \(f\) 有一阶连续导数，证明 \(z=f(x/y)\) 的充要条件是 \(xz_x+yz_y=0\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(z=f(x/y)\)，则 \(z_x=f'(x/y)/y,\ z_y=-xf'(x/y)/y^2\)，直接得零。
+反过来，固定 \(u=x/y\)，在保持 \(uy,y\) 属于定义域的射线段上
+\(\frac{d}{dy}z(uy,y)=u z_x+z_y=(xz_x+yz_y)/y=0\)，故 \(z\) 沿射线常数，可记为 \(f(u)\)。
+上面沿等比值直线的构造在 \(y\ne0\) 的每一点附近均成立。要使 \(f(u)\)
+在整个定义域上单值，还需同一个 \(u\) 对应的等比值集合连通，
+或各连通分支上的常数相同。例如在 \(y\ne0\) 上取 \(z=\operatorname{sgn}(y)\)，
+则偏微分方程处处成立，但 \((x,y)=(1,1)\) 与 \((-1,-1)\) 比值相同而函数值不同，
+不能共用单一的 \(f\)。
+
+在整个 \(y>0\) 半平面可取 \(f_+(u)=z(u,1)\)；
+在整个 \(y<0\) 半平面可取 \(f_-(u)=z(-u,-1)\)。
+这两个表示由同一等比值半直线上的常值性得到。
+若定义域是两半平面之并，则两分支可合为单一 \(f\) 当且仅当 \(f_+(u)=f_-(u)\) 对所有 \(u\) 成立。
+\end{solution}
+
+\problem{第五章·综合解答(3)}{37}
+隐函数 \(z=z(x,y)\) 由 \(F(1/x-1/y-1/z)=1/z\) 确定，其中 \(F\) 可微。求 \(x^2z_x+y^2z_y\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(w=1/x-1/y-1/z\)。在题设可求偏导的点，\(xyz\ne0\)，
+对等式分别关于 \(x,y\) 求导，得
+\[
+(F'(w)+1)z_x=\frac{z^2}{x^2}F'(w),\qquad
+(F'(w)+1)z_y=-\frac{z^2}{y^2}F'(w).
+\]
+若 \(F'(w)+1=0\)，第一式右侧为 \(-z^2/x^2\ne0\)，矛盾。
+因此第一式乘 \(x^2\)，第二式乘 \(y^2\)，相加并约去
+\(F'(w)+1\)，得到 \(\boxed{x^2z_x+y^2z_y=0}\)。
+\end{solution}
+
+\problem{第五章·综合解答(4)}{37}
+设 $y=g(x,z)$ 与 $z=z(x,y)$ 是由方程
+\[
+f(x-z,xy)=0
+\]
+确定的函数，求 $\dfrac{dy}{dx}$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原题求导约定缺失，须明确条件后才能给出唯一答案。}
+如果按 $y=g(x,z)$ 理解为“固定 $z$，对 $x$ 求偏导”，并假设
+$f\in C^1$，以及在考察点 $x f_2(x-z,xy)\ne0$，其中
+$f_i$ 表示 $f$ 对第 $i$ 个自变量的偏导数，
+则由隐函数求导得
+\[
+0=f_1(x-z,xy)+f_2(x-z,xy)\bigl(y+xg_x(x,z)\bigr),
+\]
+从而
+\[
+\boxed{\left.\frac{dy}{dx}\right|_{z\text{ 固定}}
+=g_x(x,z)=-\frac{f_1(x-z,xy)+y f_2(x-z,xy)}{x f_2(x-z,xy)}}.
+\]
+然而原书又写 $z=z(x,y)$，没有说明沿路径 $z=z(x)$ 时如何变动；
+在该读法下，$dy/dx$ 不一定唯一。反例：取
+$f(u,v)=v-u$，则 $y=1-z/x$（$x\ne0$），沿任意路径 $z=z(x)$ 有
+\[
+\frac{dy}{dx}=\frac z{x^2}-\frac{z'(x)}x.
+\]
+令 $z\equiv1$ 与 $z=x$，可得不同结果。因此盒中的式子
+是\textbf{固定 $z$ 且满足隐函数正则条件}下的答案，
+并非原题字面意义下无条件成立的唯一导数。
+
+更一般地，在同一正则点沿可微路径 \(z=z(x)\) 求导得
+\[
+\frac{dy}{dx}=
+-\frac{f_1(x-z,xy)(1-z'(x))+y f_2(x-z,xy)}{x f_2(x-z,xy)}.
+\]
+上述反例还可写为 \(z=x(1-y)\)，确实同时具备题给的两种隐函数表示。
+在共同点 \((x,y,z)=(1,0,1)\)，两条路径 \(z\equiv 1\)、\(z=x\) 分别给出导数 \(1\)、\(0\)。
+\end{solution}
+
+\problem{第五章·综合解答(5)}{37}
+在 \(x^2+y^2+xy=3\) 上求 \(f=(1+y)^2+(1+x)^2\) 的最大值。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x+y,v=x-y\)。约束化为 \(3u^2+v^2=12\)，
+故 \(-2\le u\le2\)。利用约束消掉 \(v^2\) 后，
+\[
+(1+x)^2+(1+y)^2
+=\tfrac12(u^2+v^2)+2u+2=9-(u-1)^2.
+\]
+上界 \(9\) 当且仅当 \(u=1\) 达到；此时约束给 \(v^2=9\)，
+两种符号都可取，对应 \((2,-1)\) 和 \((-1,2)\)。
+故最大值为 \(\boxed9\)。
+\end{solution}
+
+\problem{第五章·综合解答(6)}{37--38}
+椭球 \(x^2/a^2+y^2/b^2+z^2/c^2=1\)（\(a,b,c>0\)）在第一卦限的切平面与坐标面围成四面体，求最小体积。
+\end{tcolorbox}
+\begin{solution}
+在第一卦限内部，切点 \((x_0,y_0,z_0)\) 的三个坐标都为正。
+切平面方程为 \(xx_0/a^2+yy_0/b^2+zz_0/c^2=1\)，
+三条正半轴上的截距为 \(a^2/x_0,b^2/y_0,c^2/z_0\)。
+四面体体积为三截距之积的 \(1/6\)，即
+\(V=a^2b^2c^2/(6x_0y_0z_0)\)。
+令 \(X=x_0/a,Y=y_0/b,Z=z_0/c\)，则 \(X^2+Y^2+Z^2=1\)，
+由算术几何平均不等式 \(X^2Y^2Z^2\le(1/3)^3\)。
+取等恰在 \(X=Y=Z=1/\sqrt3\)，是可行的第一卦限切点。
+故 \(\boxed{V_{\min}=\sqrt3\,abc/2}\)。
+\end{solution}
+
+\problem{第五章·综合解答(7)}{38}
+设 \(f(x,y)=3x+4y-ax^2-2ay^2-2bxy\)。问 \(a,b\) 满足什么条件时，
+\(f\) 有唯一的极大值和唯一的极小值？
+\end{tcolorbox}
+\begin{solution}
+令 \(A=\begin{pmatrix}a&b\\b&2a\end{pmatrix}\)、\(\Delta=2a^2-b^2\)。
+驻点 \(p=(x_*,y_*)^{\mathsf T}\) 满足
+\(Ap=(3/2,2)^{\mathsf T}\)。当 \(\Delta\ne0\) 时，唯一驻点为
+\[
+x_*=\frac{3a-2b}{\Delta},\qquad
+y_*=\frac{2a-3b/2}{\Delta}.
+\]
+此处 \(f(p)=(17a-12b)/(2\Delta)\)，且对任意位移 \(h\)，
+\(f(p+h)=f(p)-h^{\mathsf T}Ah\)。
+
+若 \(\Delta>0,\ a>0\)，矩阵 \(A\) 正定，\(p\) 是唯一的全局极大点。
+若 \(\Delta>0,\ a<0\)，矩阵 \(A\) 负定，\(p\) 是唯一的全局极小点。
+若 \(\Delta<0\)，二次型不定，在驻点的任意邻域可找到更大与更小的值，故它是鞍点。
+
+若 \(\Delta=0,\ a=0\)，则 \(b=0\)，线性函数 \(3x+4y\) 无驻点。
+若 \(\Delta=0,\ a\ne0\)，则 \(b/a=\pm\sqrt2\)。
+此时 \(A\) 的第二行等于第一行的 \(b/a\) 倍，而右端两分量之比为 \(4/3\)，
+故线性方程组无解，也无极值。
+因此单独要求唯一极大时为 \(\boxed{a>0,\ b^2<2a^2}\)，
+单独要求唯一极小时为 \(\boxed{a<0,\ b^2<2a^2}\)。
+按原印的“和”要求同一组参数同时具备两者时，\(\boxed{\text{无解}}\)。
+\end{solution}
+
+\problem{第五章·综合解答(8)}{38}
+若 \(f(x,y)=e^{-x}(ax+b-y^2)\) 在 \((-1,y_0)\) 取得局部极大值，求 \(a,b,y_0\) 的条件。
+\end{tcolorbox}
+\begin{solution}
+必要性：在 \((-1,y_0)\) 为极大点，必有
+\(f_y=-2ye^{-x}=0\)、\(f_x=e^{-x}(a-ax-b+y^2)=0\)，
+故 \(y_0=0,\ b=2a\)。
+此时 \(f(x,y)=a g(x)-e^{-x}y^2\)，其中 \(g(x)=e^{-x}(x+2)\)。
+因 \(g'(x)=-e^{-x}(x+1)\)，\(g\) 在 \(-1\) 取得严格全局最大。
+若 \(a>0\)，则 \(f\) 在 \((-1,0)\) 取得严格全局最大；
+若 \(a=0\)，所有 \(y=0\) 上的点都达到最大值 \(0\)；
+若 \(a<0\)，沿 \(y=0\) 的切片在 \(x=-1\) 为严格极小，故不满足。
+所以允许非严格极大时条件为 \(\boxed{y_0=0,\ b=2a,\ a\ge0}\)，
+要求严格极大时须 \(a>0\)。
+\end{solution}
+
+\problem{第五章·综合解答(9)}{38}
+设 \(z=z(x,y)\) 由
+\(x^2-6xy+10y^2-2yz-z^2+18=0\) 确定，求 \(z=z(x,y)\) 的极值。
+\end{tcolorbox}
+\begin{solution}
+配方得 \((z+y)^2=(x-3y)^2+2y^2+18\)，因此方程确定两个光滑分支
+\[
+z_\pm(x,y)=-y\pm\sqrt{(x-3y)^2+2y^2+18}.
+\]
+由 \(2y^2+18-(|y|+3)^2=(|y|-3)^2\ge0\)，得
+\(z_+(x,y)\ge -y+|y|+3\ge3\)，
+等号仅在 \((x,y)=(9,3)\) 成立；同理
+\(z_-(x,y)\le -y-|y|-3\le-3\)，
+等号仅在 \((x,y)=(-9,-3)\) 成立。
+故上分支在 \((9,3)\) 取严格极小值 \(\boxed{3}\)，
+下分支在 \((-9,-3)\) 取严格极大值 \(\boxed{-3}\)。
+两个分支的驻点均须满足 \(x=3y\)。
+在此条件下，\(z_\pm\) 的 \(y\) 偏导为
+\(-1\pm2y/\sqrt{2y^2+18}\)。令其为零，分别只得 \(y=3\)
+和 \(y=-3\)，故无其他局部极值。
+\end{solution}
+
+\problem{第五章·综合解答(10)}{38}
+设 \(f\in C^2,\ f>0,\ f'(0)=0\)，证明 \(f''(0)>0,\ f(0)>1\) 是 \(z=f(x)\ln f(y)\) 在原点取极小值的充分条件。
+\end{tcolorbox}
+\begin{solution}
+记 \(m=f(0)>1\)。原点梯度为零；Hessian 的对角元
+\(z_{xx}(0,0)=f''(0)\ln m>0\)、
+\(z_{yy}(0,0)=f''(0)>0\)，交叉项
+\(z_{xy}(0,0)=f'(0)^2/m=0\)。
+Hessian 正定，二阶充分条件证明原点严格局部极小。
+\end{solution}
+
+\problem{第五章·综合解答(11)}{38}
+若 \(dz=(y-x^2)dx+(x-1)dy,\ f(1,1)=-1/3\)，求 \(f\) 在 \(D:\ 0\le x\le7,\ 0\le y\le7-x\) 上的最大值。
+\end{tcolorbox}
+\begin{solution}
+对 \(y\) 积分得 \(f=(x-1)y+h(x)\)，比较 \(dx\) 的系数得
+\(h'(x)=-x^2\)，故 \(h(x)=-x^3/3+C\)。
+由 \(f(1,1)=-1/3\) 得 \(C=0\)。
+当 \(0\le x\le1\)，因 \(x-1\le0\)，取 \(y=0\)，最大不超过零。
+当 \(1\le x\le7\)，取 \(y=7-x\)，得
+\(g(x)=(x-1)(7-x)-x^3/3\)，
+\(g'=8-2x-x^2\)，在区间内唯一内点极大是 \(x=2\)。
+对应 \(y=5\)，故全局最大值 \(\boxed{7/3}\)。
+
+在 \([1,7]\) 上，\(g'(x)=-(x-2)(x+4)\)，所以 \(g\) 在 \([1,2]\) 严格递增，
+在 \([2,7]\) 严格递减。\(g(2)=7/3>0\) 又大于 \(x\le1\) 时的所有可行值。
+因 \(x=2\) 时 \(f\) 对 \(y\) 严格递增，最大值只在 \((2,5)\) 取到。
+\end{solution}
+
+\problem{第五章·综合解答(12)}{38}
+求曲线 \(x^2+xy+y^2=1\) 上的点距原点最长、最短距离。
+\end{tcolorbox}
+\begin{solution}
+二次型对应矩阵 \(\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}\)，特征值 \(1/2,3/2\)，方向为 \(x=-y\) 和 \(x=y\)。
+在约束为 \(1\) 时，距离平方最大 \(2\)、最小 \(2/3\)。
+因此 \(\boxed{d_{\max}=\sqrt2}\)，点 \((\pm1,\mp1)\)；
+\(\boxed{d_{\min}=\sqrt{2/3}}\)，点 \((\pm1/\sqrt3,\pm1/\sqrt3)\)。
+\end{solution}
+
+\problem{第五章·综合解答(13)}{38}
+求椭圆 \(x^2-4xy+5y^2=1\) 的长、短半轴。
+\end{tcolorbox}
+\begin{solution}
+对称矩阵 \(\begin{pmatrix}1&-2\\-2&5\end{pmatrix}\) 特征值 \(3\pm2\sqrt2=(\sqrt2\pm1)^2\)。
+主轴半长等于特征值平方根的倒数，
+\(\boxed{\text{长半轴}=\sqrt2+1,\ \text{短半轴}=\sqrt2-1}\)。
+
+较小特征值 \(3-2\sqrt2\) 可取特征向量 \((1,\sqrt2-1)\)，
+较大特征值 \(3+2\sqrt2\) 可取 \((1,-1-\sqrt2)\)。
+两向量正交，分别沿长轴、短轴，验证了两半轴长度的归属。
+\end{solution}
+
+\problem{第五章·综合解答(14)}{38}
+设 \(x=x(y),z=z(y)\) 由方程组
+\(F(y-x,y-z)=0,\ G(xy,z/y)=0\) 确定，求 \(dx/dy,dz/dy\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(F_i\) 为 \(F\) 在 \((y-x,y-z)\) 处对第 \(i\) 个变量的偏导，
+\(G_i\) 为 \(G\) 在 \((xy,z/y)\) 处的相应偏导。
+对两式关于 \(y\) 求导并整理得
+\[
+\begin{pmatrix}F_1&F_2\\yG_1&G_2/y\end{pmatrix}
+\begin{pmatrix}x'\\z'\end{pmatrix}
+=\begin{pmatrix}F_1+F_2\\zG_2/y^2-xG_1\end{pmatrix}.
+\]
+在 \(y\ne0\) 且 \(\Delta=F_1G_2/y-yF_2G_1\ne0\) 的正则点，
+克莱姆法则给出
+\[
+\boxed{\frac{dx}{dy}=
+\frac{(F_1+F_2)G_2/y-F_2(zG_2/y^2-xG_1)}{\Delta}},
+\quad
+\boxed{\frac{dz}{dy}=
+\frac{F_1(zG_2/y^2-xG_1)-yG_1(F_1+F_2)}{\Delta}}.
+\]
+若 \(\Delta=0\)，不能仅凭上述方程保证可微隐函数或使用此公式。
+\end{solution}
+
+\problem{第五章·综合解答(15)}{38}
+已知曲面 \(e^{2x-z}=f(\pi y-\sqrt2z)\)，\(f\) 可微。
+证明该曲面上任一点的切平面都平行于一条定直线。
+\end{tcolorbox}
+\begin{solution}
+取 \(v=(\pi,2\sqrt2,2\pi)\)。两线性式 \(2x-z\) 与
+\(\pi y-\sqrt2 z\) 沿 \(v\) 平移时均保持不变。
+因此每个曲面点 \(P\) 都位于一条整条落在曲面上的直线 \(P+tv\) 上，
+故切平面包含方向 \(v\)。切平面确实存在：在任一曲面点，
+\(f(\pi y-\sqrt2z)>0\)，由 \(f\) 的连续性可在邻域写成可微图形
+\(x=[z+\ln f(\pi y-\sqrt2z)]/2\)。
+所求定方向可用直线 \(\boxed{(x,y,z)=t(\pi,2\sqrt2,2\pi)}\) 表示。
+\end{solution}
+
+\problem{第五章·综合解答(16)}{38}
+若 \(\alpha,\beta>0,\ 1/\alpha+1/\beta=1\)，在 \(xy=1,\ x,y>0\) 下求 \(x^\alpha/\alpha+y^\beta/\beta\) 的最小值。
+\end{tcolorbox}
+\begin{solution}
+Young 不等式
+\(x^\alpha/\alpha+y^\beta/\beta\ge xy=1\)，等号当 \(x^\alpha=y^\beta\)，结合 \(xy=1\) 得 \(x=y=1\)。
+所以 \(\boxed{f_{\min}=1}\)。
+
+也可令 \(x=e^t,\ y=e^{-t}\)。目标函数成为
+\(e^{\alpha t}/\alpha+e^{-\beta t}/\beta\)，其导数
+\(e^{\alpha t}-e^{-\beta t}\) 仅在 \(t=0\) 为零，
+且二阶导数 \(\alpha e^{\alpha t}+\beta e^{-\beta t}>0\)。
+因此 \(t=0\) 给出唯一的全局最小点。
+\end{solution}
+
+\problem{第五章·综合解答(17)}{38}
+设 \(u=x^2/a^2+y^2/b^2+z^2/c^2\)（\(a,b,c>0\)），求非原点处沿 \(\boldsymbol\ell=(x,y,z)\) 方向的方向导数，判定何时等于梯度的模。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2+z^2}>0\)，则单位方向为 \((x,y,z)/r\)，
+\[
+\boxed{D_{\boldsymbol\ell}u=\frac{2(x^2/a^2+y^2/b^2+z^2/c^2)}r}.
+\]
+由柯西不等式，等号 \(D_{\boldsymbol\ell}u=\|\nabla u\|\) 当且仅当
+\(\nabla u=2(x/a^2,y/b^2,z/c^2)\) 与 \((x,y,z)\) 同向。
+即 \(P\) 所有非零坐标所对应的半轴 \(a,b,c\) 相等；例如任一坐标轴上的非原点必满足。
+\end{solution}
+
+
+\problem{第五章·拓展选择}{38}
+下列哪项条件成立时，能够推出 \(f(x,y)\) 在 \((x_0,y_0)\) 可微，
+且该点全微分 \(df=0\)？
+\par\noindent A. \(f_x(x_0,y_0)=f_y(x_0,y_0)=0\)；
+\par\noindent B. \(\Delta f=\Delta x\Delta y/\sqrt{(\Delta x)^2+(\Delta y)^2}\)；
+\par\noindent C. \(\Delta f=\sin((\Delta x)^2+(\Delta y)^2)/\sqrt{(\Delta x)^2+(\Delta y)^2}\)；
+\par\noindent D. \(\Delta f=((\Delta x)^2+(\Delta y)^2)\sin(1/((\Delta x)^2+(\Delta y)^2))\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=\sqrt{(\Delta x)^2+(\Delta y)^2}\)。可微且全微分为零
+等价于 \(\Delta f=o(r)\)。
+A 只给偏导数存在且为零，不保证可微；B 的 \(\Delta f/r=\Delta x\Delta y/r^2\)
+沿 \(\Delta x=\Delta y\) 为 \(1/2\)；
+C 的 \(\Delta f/r=\sin(r^2)/r^2\to1\)。
+D 满足 \(|\Delta f|/r\le r\to0\)，故 \(\boxed{\mathrm D}\)。
+
+例如把 B 中的增量函数在零增量处补值为零，固定任一坐标增量为零时函数值恒为零，
+故两个偏导确实均为零；沿两个坐标增量相等的直线，其增量与 \(r\) 的比值却为 \(1/2\)。
+这也直接排除了 A。
+\end{solution}
+
+\problem{第五章·拓展解答(I)}{38}
+设 \(f\) 在原点邻域有定义，\(f(0,0)=0\)，且
+\(\displaystyle\lim_{(x,y)\to(0,0)}\frac{f(x,y)}{\sqrt{x^2+y^2}}=1+k\)（\(k\) 为常数）。
+证明 \(f\) 在原点连续。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=\sqrt{x^2+y^2}\)。由假设
+\(f(x,y)=r(1+k+o(1))\to0=f(0,0)\)，故原点连续。
+\end{solution}
+
+\problem{第五章·拓展解答(II)}{38}
+沿用本题条件，证明 \(k\ne-1\) 时 \(f\) 在原点不可微。
+\end{tcolorbox}
+\begin{solution}
+反设原点可微，记 \(f_x(0,0)=a\)。
+沿 \((x,y)=(t,0)\) 与 \((-t,0)\)（\(t\downarrow0\)）分别考察
+\(f(x,y)/r\)，由可微性其极限分别为 \(a\) 与 \(-a\)。
+题设却要求二者都等于 \(1+k\)，故 \(a=1+k=0\)，与 \(k\ne-1\) 矛盾。
+
+同样，沿 \(y\) 轴的右、左差商分别趋于 \(1+k\) 与 \(-(1+k)\)。
+所以当 \(k\ne-1\) 时，不仅全微分不存在，两个两侧偏导数也都不存在。
+\end{solution}
+
+\problem{第五章·拓展解答(III)}{38}
+沿用本题条件，证明 \(k=-1\) 时 \(f\) 在原点可微。
+\end{tcolorbox}
+\begin{solution}
+此时 \(f(x,y)/r\to0\)，即
+\(f(x,y)-f(0,0)=o(r)\)。
+因此 \(f\) 在原点可微，且
+\[\boxed{df(0,0)=0,\quad f_x(0,0)=f_y(0,0)=0}.\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/22-多元微分综合证明与约束最值.tex

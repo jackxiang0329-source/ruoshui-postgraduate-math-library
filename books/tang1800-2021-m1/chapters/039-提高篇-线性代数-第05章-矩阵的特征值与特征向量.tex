@@ -1,0 +1,1608 @@
+% 原书章节合稿：历史分段与解析原文按既有引用顺序内嵌，标记仅用于来源核验。
+% 旧分卷各自的 section 标题降为 subsection，避免目录结构把录入批次误当原书章节。
+\section{提高篇·线性代数·第5章　矩阵的特征值与特征向量}
+\begingroup
+\let\section\subsection
+% BEGIN MERGED: parts/112-提高篇线性代数-五、矩阵的特征值和特征向量1-13-题干优先.tex
+\section{提高篇线性代数：五、矩阵的特征值和特征向量1—13（题干优先）}
+% 原PDF物理148—150页/印刷142—144页，第11题原印四个矩阵选项跨149—150已完整核对。
+
+\problem{提高篇·矩阵的特征值与特征向量1}{148}
+设
+\[
+A=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix},
+\qquad |A|>0,
+\]
+且 $A^*$ 的特征值为 $-1,-2,2$，则 $a_{11}+a_{22}+a_{33}=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量2}{149}
+设三阶矩阵 $A$ 的特征值为 $\lambda_1=-1,\lambda_2=-\frac12,\lambda_3=\frac12$，其对应的特征向量为 $\alpha_1,\alpha_2,\alpha_3$，令 $P=(2\alpha_3,-3\alpha_1,-\alpha_2)$，则 $P^{-1}(A^{-1}+2E)P=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量3}{149}
+设 $\lambda_1,\lambda_2,\lambda_3$ 是三阶矩阵 $A$ 的三个不同特征值，$\alpha_1,\alpha_2,\alpha_3$ 分别是属于特征值 $\lambda_1,\lambda_2,\lambda_3$ 的特征向量，若 $\alpha_1,A(\alpha_1+\alpha_2),A^2(\alpha_1+\alpha_2+\alpha_3)$ 线性无关，则 $\lambda_1,\lambda_2,\lambda_3$ 满足 $\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量4}{149}
+设 $\alpha_1,\alpha_2,\alpha_3$ 是三维线性无关的列向量，$A$ 为三阶方阵，且
+\[
+A\alpha_1=\alpha_1+\alpha_2,\quad
+A\alpha_2=\alpha_2+\alpha_3,\quad
+A\alpha_3=\alpha_3+\alpha_1,
+\]
+则 $|A|=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量5}{149}
+设 $A$ 为三阶实对称矩阵，$\alpha_1=(a,-a,1)^{\mathrm T}$ 是方程组 $AX=0$ 的解，$\alpha_2=(a,1,1-a)^{\mathrm T}$ 是方程组 $(A+E)X=0$ 的解，则 $a=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量6}{149}
+设 $A=\begin{pmatrix}2&-3&1\\1&-2&a-3\\0&0&1\end{pmatrix}$ 有三个线性无关的特征向量，则 $a=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量7}{149}
+设 $A=\begin{pmatrix}2&2&0\\8&2&a\\0&0&6\end{pmatrix}$ 有三个线性无关的特征向量，则 $a=\underline{\qquad}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量8}{149}
+设三阶矩阵 $A$ 的特征值为 $-1,1,2$，其对应的特征向量分别为 $\alpha_1,\alpha_2,\alpha_3$，令 $P=(3\alpha_2,-\alpha_3,2\alpha_1)$，则 $P^{-1}AP$ 等于（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\operatorname{diag}(-1,1,2)$；
+\item $\operatorname{diag}(2,1,-1)$；
+\item $\operatorname{diag}(1,2,-1)$；
+\item $\operatorname{diag}(3,-2,-2)$。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量9}{149}
+设 $A,B$ 为 $n$ 阶矩阵，且 $A,B$ 的特征值相同，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $A,B$ 相似于同一个对角矩阵；
+\item 存在正交矩阵 $Q$，使得 $Q^{\mathrm T}AQ=B$；
+\item $r(A)=r(B)$；
+\item 以上都不对。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量10}{149}
+设 $A$ 是 $n$ 阶矩阵，下列命题错误的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 若 $A^2=E$，则 $-1$ 一定是矩阵 $A$ 的特征值；
+\item 若 $r(E+A)<n$，则 $-1$ 一定是矩阵 $A$ 的特征值；
+\item 若矩阵 $A$ 的各行元素之和为 $-1$，则 $-1$ 一定是矩阵 $A$ 的特征值；
+\item 若 $A$ 是正交矩阵，且 $A$ 的特征值之积小于零，则 $-1$ 一定是矩阵 $A$ 的特征值。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量11}{149--150}
+与矩阵
+\[
+A=\begin{pmatrix}1&1&1\\0&2&2\\0&0&0\end{pmatrix}
+\]
+相似的矩阵为（\quad）（选项跨物理149—150页）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{pmatrix}2&2&-1\\0&2&3\\0&0&5\end{pmatrix}$；
+\item $\begin{pmatrix}1&0&0\\2&1&0\\-1&0&3\end{pmatrix}$；
+\item $\begin{pmatrix}1&2&3\\0&1&-1\\0&0&1\end{pmatrix}$；
+\item $\begin{pmatrix}1&0&0\\0&1&1\\0&1&1\end{pmatrix}$。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量12}{150}
+设 $A$ 为 $n$ 阶矩阵，下列结论正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 矩阵 $A$ 的秩与矩阵 $A$ 的非零特征值的个数相等；
+\item 若 $A\sim B$，则矩阵 $A$ 与矩阵 $B$ 相似于同一个对角矩阵；
+\item 若 $r(A)=r<n$，则 $A$ 经过有限次初等行变换可以化为 $\begin{pmatrix}E_r&O\\O&O\end{pmatrix}$；
+\item 若矩阵 $A$ 可对角化，则 $A$ 的秩与其非零特征值的个数相等。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量13}{150}
+设 $A,B$ 为 $n$ 阶可逆矩阵，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 存在可逆矩阵 $P$，使 $P^{-1}AP=B$；
+\item 存在正交矩阵 $Q$，使 $Q^{\mathrm T}AQ=B$；
+\item $A,B$ 与同一个对角矩阵相似；
+\item 存在可逆矩阵 $P,Q$，使 $PAQ=B$。
+\end{enumerate}
+\end{tcolorbox}
+
+% END MERGED: parts/112-提高篇线性代数-五、矩阵的特征值和特征向量1-13-题干优先.tex
+% BEGIN MERGED: parts/113-提高篇线性代数-特征值与特征向量解答14-18-题干优先.tex
+\section{提高篇线性代数：特征值与特征向量解答14—18（题干优先）}
+% 原PDF物理150页，15题两小问、18题三小问拆框；原印矩阵与条件不删减。
+
+\problem{提高篇·矩阵的特征值与特征向量14}{150}
+设 $A$ 为 $n$ 阶非零矩阵，且 $A^2=A$，$r(A)=r$（$0<r<n$），求 $|5E+A|$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量15（1）}{150}
+设 $A=\begin{pmatrix}0&0&1\\a&1&2\\1&0&0\end{pmatrix}$ 相似于对角矩阵。求 $a$ 及可逆矩阵 $P$，使得 $P^{-1}AP=\Lambda$，其中 $\Lambda$ 为对角矩阵。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量15（2）}{150}
+设 $A=\begin{pmatrix}0&0&1\\a&1&2\\1&0&0\end{pmatrix}$ 相似于对角矩阵。求 $A^{100}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量16}{150}
+设
+\[
+A=\begin{pmatrix}1&-1&1\\x&4&y\\-3&-3&5\end{pmatrix}
+\]
+有三个线性无关的特征向量，且 $\lambda=2$ 为 $A$ 的二重特征值。求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量17}{150}
+设
+\[
+A=\begin{pmatrix}
+1&a&0&2\\
+0&1&2&0\\
+0&0&-1&b\\
+0&0&0&-1
+\end{pmatrix}
+\]
+有四个线性无关的特征向量，求 $A$ 的特征值与特征向量，并求 $A^{2010}$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量18（1）}{150}
+设
+\[
+A=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix},\quad
+\beta=\begin{pmatrix}1\\1\\-2\end{pmatrix},
+\]
+且方程组 $AX=\beta$ 有解但不唯一。求 $a$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量18（2）}{150}
+设
+\[
+A=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix},\quad
+\beta=\begin{pmatrix}1\\1\\-2\end{pmatrix},
+\]
+且方程组 $AX=\beta$ 有解但不唯一。求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量18（3）}{150}
+设
+\[
+A=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix},\quad
+\beta=\begin{pmatrix}1\\1\\-2\end{pmatrix},
+\]
+且方程组 $AX=\beta$ 有解但不唯一。求正交矩阵 $Q$，使 $Q^{\mathrm T}AQ$ 为对角矩阵。
+\end{tcolorbox}
+
+% END MERGED: parts/113-提高篇线性代数-特征值与特征向量解答14-18-题干优先.tex
+% BEGIN MERGED: parts/114-提高篇线性代数-特征值与特征向量解答19-27-题干优先.tex
+\section{提高篇线性代数：特征值与特征向量解答19—27（题干优先）}
+% 原PDF物理151页／印刷145页，19、20、21、23、24、25、26题均含两个小问，逐项拆独立题框；第28题见下一分卷。
+
+\problem{提高篇·矩阵的特征值与特征向量19（1）}{151}
+设矩阵
+\[
+A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&a&1\\0&0&1&2\end{pmatrix}.
+\]若 $A$ 有一个特征值为3，求 $a$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量19（2）}{151}
+设矩阵
+\[
+A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&a&1\\0&0&1&2\end{pmatrix}.
+\]求可逆矩阵 $P$，使得 $P^{\mathrm T}A^2P$ 为对角矩阵。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量20（1）}{151}
+设
+\[
+A=\begin{pmatrix}5&-1&-1\\3&a&-1\\4&-2&b\end{pmatrix}
+\]
+可逆，且 $\alpha=(1,1,1)^{\mathrm T}$ 是 $A^*$ 对应的特征向量。求 $a,b$ 及 $\alpha$ 对应的 $A^*$ 的特征值。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量20（2）}{151}
+设
+\[
+A=\begin{pmatrix}5&-1&-1\\3&a&-1\\4&-2&b\end{pmatrix}
+\]
+可逆，且 $\alpha=(1,1,1)^{\mathrm T}$ 是 $A^*$ 对应的特征向量。判断 $A$ 可否对角化。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量21（1）}{151}
+设 $A$ 为三阶矩阵，$\xi_1,\xi_2,\xi_3$ 是三个线性无关的列向量，且
+\[
+A\xi_1=-\xi_1+2\xi_2+2\xi_3,\quad
+A\xi_2=2\xi_1-\xi_2-2\xi_3,\quad
+A\xi_3=2\xi_1-2\xi_2-\xi_3.
+\]求矩阵 $A$ 的全部特征值。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量21（2）}{151}
+设 $A$ 为三阶矩阵，$\xi_1,\xi_2,\xi_3$ 是三个线性无关的列向量，且
+\[
+A\xi_1=-\xi_1+2\xi_2+2\xi_3,\quad
+A\xi_2=2\xi_1-\xi_2-2\xi_3,\quad
+A\xi_3=2\xi_1-2\xi_2-\xi_3.
+\]求 $|A^*+2E|$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量22}{151}
+设 $A$ 为三阶矩阵，且有三个互异的正特征值。已知矩阵 $B=(A^*)^2-4E$ 的特征值为 $0,5,32$，求 $A^{-1}$ 的特征值并判断 $A^{-1}$ 是否可对角化。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量23（1）}{151}
+设
+\[
+A=\begin{pmatrix}a&1&c\\0&b&0\\-4&c&1-a\end{pmatrix},
+\]
+矩阵 $A$ 的一个特征值为 $\lambda_1=2$，对应特征向量为 $\xi_1=(1,2,2)^{\mathrm T}$。求常数 $a,b,c$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量23（2）}{151}
+设
+\[
+A=\begin{pmatrix}a&1&c\\0&b&0\\-4&c&1-a\end{pmatrix},
+\]
+矩阵 $A$ 的一个特征值为 $\lambda_1=2$，对应特征向量为 $\xi_1=(1,2,2)^{\mathrm T}$。判断 $A$ 是否可对角化；若可以，求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵；若不可以，说明理由。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量24（1）}{151}
+设二维非零向量 $\alpha$ 不是二阶方阵 $A$ 的特征向量。证明 $\alpha,A\alpha$ 线性无关。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量24（2）}{151}
+设二维非零向量 $\alpha$ 不是二阶方阵 $A$ 的特征向量。若 $A^2\alpha+A\alpha-6\alpha=0$，求 $A$ 的特征值，讨论 $A$ 可否对角化。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量25（1）}{151}
+设 $A$ 是三阶矩阵，$\alpha_1,\alpha_2,\alpha_3$ 为三个线性无关的列向量，满足
+\[
+A\alpha_1=\alpha_2+\alpha_3,\quad A\alpha_2=\alpha_1+\alpha_3,\quad
+A\alpha_3=\alpha_1+\alpha_2.
+\]求矩阵 $A$ 的特征值。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量25（2）}{151}
+设 $A$ 是三阶矩阵，$\alpha_1,\alpha_2,\alpha_3$ 为三个线性无关的列向量，满足
+\[
+A\alpha_1=\alpha_2+\alpha_3,\quad A\alpha_2=\alpha_1+\alpha_3,\quad
+A\alpha_3=\alpha_1+\alpha_2.
+\]判断矩阵 $A$ 可否对角化。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量26（1）}{151}
+若 $A$ 可逆且 $A\sim B$，证明 $A^*\sim B^*$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量26（2）}{151}
+若 $A\sim B$，证明：存在可逆矩阵 $P$，使得 $AP\sim BP$。
+\end{tcolorbox}
+
+\problem{提高篇·矩阵的特征值与特征向量27}{151}
+设
+\[
+A=\begin{pmatrix}-1&0&2\\a&1&a-2\\-3&0&4\end{pmatrix}
+\]
+有三个线性无关的特征向量，求 $a$ 及 $A^n$。
+\end{tcolorbox}
+
+% END MERGED: parts/114-提高篇线性代数-特征值与特征向量解答19-27-题干优先.tex
+% BEGIN MERGED: parts/115-提高篇线性代数-矩阵的特征值与特征向量-28-36.tex
+% 2021汤家凤1800题数学一提高篇线性代数，原PDF物理151—153页；原印题干、分问和四个选项，解析后置。
+\section{提高篇线性代数·矩阵的特征值与特征向量（28—36）}
+\problem{提高特征值28（1）}{151--152}
+设方程组
+\[
+\begin{cases}
+x_1+x_2+x_3=1,\\
+2x_1+(a+2)x_2+(a+1)x_3=a+3,\\
+x_1+2x_2+ax_3=3
+\end{cases}
+\]
+有无穷多个解，且
+$\alpha_1=(1,a,0)^{\mathsf T}$，
+$\alpha_2=(-a,1,0)^{\mathsf T}$，
+$\alpha_3=(0,0,a)^{\mathsf T}$
+分别为三阶矩阵 $A$ 属于特征值
+$\lambda_1=1,\lambda_2=-2,\lambda_3=-1$ 的特征向量。
+求矩阵 $A$。
+\end{tcolorbox}
+
+\problem{提高特征值28（2）}{151--152}
+在第28题条件下，求 $|A^*+3E|$。
+\end{tcolorbox}
+
+\problem{提高特征值29（1）}{152}
+设 $A$ 为三阶实对称矩阵，$A$ 的每行元素之和为 $5$，且 $AX=0$ 有非零解。已知 $\lambda_1=2$ 为 $A$ 的特征值，其对应特征向量为 $(-1,0,1)^{\mathsf T}$。
+求 $A$ 的其他特征值与特征向量。
+\end{tcolorbox}
+
+\problem{提高特征值29（2）}{152}
+在第29题条件下，求矩阵 $A$。
+\end{tcolorbox}
+
+\problem{提高特征值30}{152}
+设
+\[
+A=\begin{pmatrix}1&1&0\\1&5&-2\\0&-2&a\end{pmatrix}
+\sim
+B=\begin{pmatrix}1&0&0\\0&b&0\\0&0&6\end{pmatrix}.
+\]
+求 $a,b$ 及正交矩阵 $P$，使 $P^{\mathsf T}AP=B$。
+\end{tcolorbox}
+
+\problem{提高特征值31}{152}
+设 $A,B$ 为 $n$ 阶矩阵，且 $r(A)+r(B)<n$。
+证明 $A,B$ 有公共的特征向量。
+\end{tcolorbox}
+
+\problem{提高特征值32（1）}{152}
+设 $A$ 为 $n$ 阶矩阵，$\alpha_1,\ldots,\alpha_n$ 为 $n$ 维列向量，且 $\alpha_n\ne0$。若
+$A\alpha_1=\alpha_2,\ A\alpha_2=\alpha_3,\ldots,A\alpha_{n-1}=\alpha_n,\ A\alpha_n=0$，
+证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+\end{tcolorbox}
+
+\problem{提高特征值32（2）}{152}
+在第32题条件下，求 $A$ 的特征值与特征向量。
+\end{tcolorbox}
+
+\problem{提高特征值33}{152}
+设 $A$ 为三阶方阵，$A$ 的每行元素之和均为 $5$，
+$AX=0$ 的通解为
+\[
+X=k_1\begin{pmatrix}2\\-1\\3\end{pmatrix}
++k_2\begin{pmatrix}1\\3\\4\end{pmatrix}.
+\]
+令 $\beta=(4,3,-3)^{\mathsf T}$，求 $A\beta$。
+\end{tcolorbox}
+
+\problem{提高特征值34}{152}
+设
+\[
+A=\begin{pmatrix}a&b&2\\-1&0&-1\\0&0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&0&2\\0&2&0\\0&4&-1\end{pmatrix},
+\qquad A\sim B.
+\]
+求 $a,b$ 及可逆矩阵 $P$，使 $P^{-1}AP=B$。
+\end{tcolorbox}
+
+\problem{提高特征值35}{152}
+设
+$A=\begin{pmatrix}1&-1&-a\\2&a&-2\\-a&-1&1\end{pmatrix}$。
+求 $A$ 的特征值与特征向量，并判断矩阵 $A$ 是否可以对角化。若可以，求可逆矩阵 $P$ 及相应对角阵。
+\end{tcolorbox}
+
+\problem{提高特征值36（1）}{152}
+设 $A,B$ 为 $n$ 阶矩阵，且 $|\lambda E-A|=|\lambda E-B|$。若 $A,B$ 都可相似对角化，证明 $A\sim B$。
+\end{tcolorbox}
+
+\problem{提高特征值36（2）}{152}
+设
+\[
+A=\begin{pmatrix}1&-1&0\\0&2&0\\0&0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}2&-1&-1\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+判断 $A,B$ 是否相似；若相似，求可逆矩阵 $P$，使 $P^{-1}AP=B$。
+\end{tcolorbox}
+% END MERGED: parts/115-提高篇线性代数-矩阵的特征值与特征向量-28-36.tex
+\endgroup
+% BEGIN MERGED: solutions/提高篇-线代-特征值1至13独立解析.tex
+% 汤家凤2021数学一·提高篇线性代数第5章特征值与特征向量1—13。
+% 原PDF物理148—150页，13个已存在题框补13个独立中文LaTeX解析，净增原题0。
+% 注意：同特征值不保证相似；非零特征值与秩相等须可对角化。
+\begin{solution}\textbf{提高篇·特征值1.}
+由三阶伴随矩阵的行列式公式，
+\[
+|A^*|=|A|^{2}=(-1)(-2)(2)=4.
+\]
+题设\(|A|>0\)，所以\(|A|=2\)，\(A\)可逆。
+因\(A^*=|A|A^{-1}=2A^{-1}\)，
+若\(\mu\)是\(A^*\)的特征值，则\(2/\mu\)
+是\(A\)的相应特征值。
+所以\(A\)的三个特征值为
+\(-2,-1,1\)，其和等于迹：
+\[
+\boxed{a_{11}+a_{22}+a_{33}=-2}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+注意对三阶矩阵，
+\(|A^*|=|A|^2\) 不要求先知道 \(A\) 的具体元素。
+由三个伴随特征值 \((-1,-2,2)\)，
+得到 \(|A^*|=4\)，故 \(|A|=\pm2\)。
+题给 \(|A|>0\) 是必需的分支选择条件；
+若漏掉它并取 \(-2\)，
+将把 \(A\) 的三个特征值误写为
+\(2,1,-1\)，迹与正确答案不同。
+取 \(|A|=2\)，\(A^{-1}\) 的谱
+\((-\tfrac12,-1,1)\) 对应的 \(A\) 谱是
+\((-2,-1,1)\)，迹恰为 \(-2\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值2.}
+题给\(A\)的特征值及对应向量依次为
+\[
+(-1,\alpha_1),\quad(-\tfrac12,\alpha_2),
+\quad(\tfrac12,\alpha_3).
+\]
+\(P=(2\alpha_3,-3\alpha_1,-\alpha_2)\)
+的列依次属于特征值\(\frac12,-1,-\frac12\)。
+三个特征值互异，\(P\)可逆。
+对相应特征向量，
+\(A^{-1}+2E\)的特征值依次为\(4,1,0\)，故
+\[
+\boxed{P^{-1}(A^{-1}+2E)P
+=\operatorname{diag}(4,1,0)}.
+\]
+各列乘非零常数不改变这个对角阵。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值3.}
+因三个特征值互异，对应特征向量
+\(\alpha_1,\alpha_2,\alpha_3\)构成一组基。
+将题中三个向量在这组基中展开，
+列系数矩阵为
+\[
+C=\begin{pmatrix}
+1&\lambda_1&\lambda_1^2\\
+0&\lambda_2&\lambda_2^2\\
+0&0&\lambda_3^2
+\end{pmatrix}.
+\]
+这三个向量线性无关当且仅当
+\(|C|=\lambda_2\lambda_3^2\ne0\)。
+故
+\[
+\boxed{\lambda_2\ne0,\qquad\lambda_3\ne0}.
+\]
+\(\lambda_1\)不要求非零，且特征值互异已是题设。
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+用“独立特征向量作为基”是严谨前提：
+对三个互异特征值，其特征向量必独立。
+原问题三个向量在该基中的坐标是
+\[
+(1,0,0),\quad(\lambda_1,\lambda_2,0),\quad
+(\lambda_1^2,\lambda_2^2,\lambda_3^2).
+\]
+这三列组成上三角矩阵，
+\[
+\det C=1\cdot\lambda_2\cdot\lambda_3^2.
+\]
+所以 \(\lambda_1=0\) 也不会破坏独立性；
+例如 \((\lambda_1,\lambda_2,\lambda_3)=(0,1,2)\)
+满足题意。不能把三个特征值必须都非零
+当成结论。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值4.}
+令\(P=(\alpha_1,\alpha_2,\alpha_3)\)，
+因为\(\alpha_i\)线性无关，\(P\)可逆。
+由原题对\(A\alpha_i\)的表达，
+\[
+AP=P\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}
+=:PC.
+\]
+所以\(A=PCP^{-1}\)，行列式相同，
+\[
+\boxed{|A|=|C|=2}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+可不用展开九个矩阵元素：
+由 \(A\alpha_1=\alpha_1+\alpha_2\) 等，
+在基 \(P=(\alpha_1,\alpha_2,\alpha_3)\) 下
+\[
+C=\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}.
+\]
+展开第一行：
+\[
+\det C
+=1\begin{vmatrix}1&0\\1&1\end{vmatrix}
++1\begin{vmatrix}1&1\\0&1\end{vmatrix}
+=1+1=2.
+\]
+由 \(AP=PC\) 且 \(P\) 可逆，
+\(\det A=\det C=2\)，并不依赖
+这些向量的具体坐标。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值5.}
+\(A\)是实对称矩阵，
+\(\alpha_1=(a,-a,1)^{\mathsf T}\)
+对应特征值0，
+\(\alpha_2=(a,1,1-a)^{\mathsf T}\)
+对应特征值\(-1\)。
+实对称矩阵不同特征值对应的特征向量正交，
+所以
+\[
+0=\alpha_1^{\mathsf T}\alpha_2
+=a^2-a+1-a=(a-1)^2.
+\]
+因此
+\[
+\boxed{a=1}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+正交条件要使用\emph{不同的实对称特征值}：
+\[
+A\alpha_1=0,\qquad A\alpha_2=-\alpha_2.
+\]
+于是
+\(0=\alpha_1^{\mathsf T}A\alpha_2
+-\alpha_2^{\mathsf T}A\alpha_1
+=-\alpha_1^{\mathsf T}\alpha_2\)。
+代入题给坐标得到
+\(a^2-2a+1=(a-1)^2=0\)，即 \(a=1\)。
+反过来两向量在 \(a=1\) 时非零且正交，
+可取它们的标准化向量为特征基的一部分，
+从而确实能构造满足题意的实对称 \(A\)；
+所以解不是从不可能的特征向量条件推出的。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值6.}
+\[
+A=\begin{pmatrix}2&-3&1\\1&-2&a-3\\0&0&1\end{pmatrix},
+\qquad
+|\lambda E-A|=(\lambda-1)^2(\lambda+1).
+\]
+有三个线性无关特征向量即\(A\)可对角化，
+必须使重特征值\(1\)的特征子空间维数为2。
+\[
+A-E=\begin{pmatrix}1&-3&1\\1&-3&a-3\\0&0&0\end{pmatrix}.
+\]
+其秩为1当且仅当第二行等于第一行，
+即\(a-3=1\)。
+所以
+\[
+\boxed{a=4}.
+\]
+此时另一特征值\(-1\)的特征向量再贡献一维。
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+对 \(a=4\) 的充分性可以直接构造特征基：
+\[
+A=\begin{pmatrix}2&-3&1\\1&-2&1\\0&0&1\end{pmatrix}.
+\]
+重特征值 \(1\) 的特征向量可取
+\[
+u_1=(3,1,0)^{\mathsf T},\qquad
+u_2=(-1,0,1)^{\mathsf T};
+\]
+特征值 \(-1\) 的特征向量可取
+\(u_3=(1,1,0)^{\mathsf T}\)。
+直接代回 \(Au_1=u_1,Au_2=u_2,Au_3=-u_3\)，
+且 \((u_1,u_2,u_3)\) 行列式不为0，
+确实有三个独立特征向量。
+因此 \(a=4\) 是必要且充分的。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值7.}
+矩阵
+\[
+A=\begin{pmatrix}2&2&0\\8&2&a\\0&0&6\end{pmatrix}
+\]
+的特征多项式为
+\((\lambda+2)(\lambda-6)^2\)。
+若有三个线性无关特征向量，
+则\(\dim\ker(A-6E)=2\)，也就是
+\(r(A-6E)=1\)。
+而
+\[
+A-6E=\begin{pmatrix}-4&2&0\\8&-4&a\\0&0&0\end{pmatrix}
+\]
+秩为1当且仅当\(a=0\)。
+故
+\[
+\boxed{a=0}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+当 \(a=0\) 时矩阵可分为
+\[
+A=\begin{pmatrix}2&2&0\\8&2&0\\0&0&6\end{pmatrix}.
+\]
+其中 \(-2\) 特征向量为
+\((1,-2,0)^{\mathsf T}\)，
+重特征值 \(6\) 的两个特征向量可取
+\((1,2,0)^{\mathsf T}\) 与 \((0,0,1)^{\mathsf T}\)。
+它们独立且可直接代回，
+从而 \(a=0\) 时条件充分。
+若 \(a\ne0\)，\((A-6E)\) 的前两行不成比例，
+秩为2，重特征值6只有一个独立特征向量，
+故条件不成立。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值8.}
+\(P=(3\alpha_2,-\alpha_3,2\alpha_1)\)
+的三列依次为\(A\)对应\(1,2,-1\)的特征向量，
+且互异特征值的向量线性无关。
+所以
+\[
+\boxed{P^{-1}AP=\operatorname{diag}(1,2,-1),
+\quad\text{选(C)}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值9.}
+特征值相同并不保证相似。
+例如
+\[
+A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+B=\begin{pmatrix}0&0\\0&0\end{pmatrix}
+\]
+均只有零特征值，但秩分别为1、0，
+既不能相似，秩也不相同。
+所以(A)、(C)都不一定成立，(B)更强也不成立。
+\[
+\boxed{\text{选(D)}}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+区别\emph{特征值多重集相同}和\emph{Jordan结构相同}：
+取
+\[
+A=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\qquad B=O_2.
+\]
+两者特征多项式都为 \(\lambda^2\)，
+但 \(A\ne O\)、\(r(A)=1\)，\(B=O\)、\(r(B)=0\)。
+矩阵相似保持秩，因此它们不相似；
+更不用说正交相似。
+且 \(A\) 只有一维零特征空间而 \(B\) 有二维，
+所以仅谱相同不保证同时对角化。
+(D) 是唯一普遍正确的选择。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值10.}
+(A)为错误命题，因为\(A=E\)满足\(A^2=E\)，
+却没有特征值\(-1\)。
+(B)中\(r(E+A)<n\)直接说明
+\(|E+A|=0\)，从而\(-1\)是特征值。
+(C)中\(A\mathbf1=-\mathbf1\)，
+故\(-1\)是特征值。
+(D)中实正交矩阵的所有非实特征值成共轭对，
+其积为正，实特征值仅为\(\pm1\)；
+若全部特征值之积\(|A|<0\)，
+必有奇数个\(-1\)。
+故仅(A)错误，
+\[
+\boxed{\text{选(A)}}.
+\]
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+对(D)可补严格的特征值计数证明：
+实正交矩阵全部特征值模为1。
+非实特征值由于矩阵实系数按共轭成对出现，
+每一对乘积为 \(|\lambda|^2=1\)。
+实特征值只能是 \(\pm1\)，
+而行列式为全部特征值之积。
+若 \(\det A<0\)，\(-1\) 的代数重数必为奇数，
+至少有一个 \(-1\) 特征值。
+(A) 的反例 \(A=E\) 满足 \(A^2=E\)
+却只有特征值1，故唯一错误项仍为(A)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值11.}
+原矩阵上三角，特征值为\(1,2,0\)，
+三者互异，故可对角化，
+相似于\(\operatorname{diag}(1,2,0)\)。
+题给四个选项中，
+(D)的矩阵
+\[
+D=\begin{pmatrix}1&0&0\\0&1&1\\0&1&1\end{pmatrix}
+\]
+是实对称矩阵，下面的\(2\times2\)块
+特征值为\(2,0\)，另一个特征值为1，
+所以与原矩阵相似。
+其余(A)、(B)、(C)的特征值多重集均不同。
+故
+\[
+\boxed{\text{选(D)}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值12.}
+若 \(A\) 可对角化，设
+\(P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。
+相似变换保持秩，而对角矩阵的秩等于非零对角元的数目，
+故按代数重数计算时，\(r(A)\) 等于非零特征值个数。
+因此 \(\boxed{\text{选(D)}}\)。
+
+对于 (A)、(B)、(C)，统一取
+\[
+J=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+它的秩为 \(1\)，两个特征值均为零，否定 (A)。
+若 \(J\) 可对角化，所得对角矩阵只能为零矩阵，
+与秩为 \(1\) 矛盾。令 \(A=B=J\) 即可否定 (B)。
+又 \(J\) 的第一列为零，任意初等行变换都保持这一性质，
+无法化成 \(\operatorname{diag}(1,0)\)，否定 (C)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值13.}
+\(A,B\)为同阶可逆矩阵，取
+\[
+P=BA^{-1},\qquad Q=E.
+\]
+\(P,Q\)均可逆，且
+\[
+PAQ=(BA^{-1})AE=B.
+\]
+故
+\[
+\boxed{\text{选(D)}}.
+\]
+这说明两个同阶可逆矩阵相互等价，
+并不意味着它们相似或正交相似。
+\medskip
+\noindent\textbf{独立论证与反例补充：}
+通过反例辨析“等价”和“相似”：
+取 \(A=E_n,\ B=2E_n\)，两者可逆，
+但迹、特征值不同，故不可能相似或正交相似。
+然而取 \(P=BA^{-1}=2E_n,\ Q=E_n\)
+则 \(PAQ=B\)。
+这说明左右乘两个可逆矩阵可以将
+任意同阶满秩矩阵互相变换（矩阵等价），
+与存在一个可逆 \(S\) 使
+\(S^{-1}AS=B\) 的相似关系根本不同。
+\end{solution}
+% END MERGED: solutions/提高篇-线代-特征值1至13独立解析.tex
+% BEGIN MERGED: solutions/提高篇-线代-特征值14至18含分问独立解析.tex
+% 汤家凤2021数学一·提高篇线性代数第5章特征值14—18（原PDF物理150页）。
+% 14、16、17单框，15双问，18三问，共8个既存题框的独立LaTeX推导。
+% 15、16、17、18的谱/秩由SymPy独立校核，整书编译与官方答案对照未完成。
+\begin{solution}\textbf{提高篇·特征值14.}
+\(A^2=A\)说明\(A\)是幂等矩阵，且最小多项式
+整除\(t(t-1)\)。其根不同，所以\(A\)可对角化，
+特征值仅有0、1。
+由\(r(A)=r\)知特征值1恰有\(r\)重，
+0有\(n-r\)重。
+因此\(5E+A\)的特征值为
+\(6\)（\(r\)重）和\(5\)（\(n-r\)重），故
+\[
+\boxed{|5E+A|=6^r5^{n-r}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值15（1）.}
+题给
+\[
+A=\begin{pmatrix}0&0&1\\a&1&2\\1&0&0\end{pmatrix},
+\qquad
+|\lambda E-A|=(\lambda-1)^2(\lambda+1).
+\]
+若能对角化，特征值1的特征子空间必须为二维。
+\[
+A-E=\begin{pmatrix}-1&0&1\\a&0&2\\1&0&-1\end{pmatrix}.
+\]
+其秩为1当且仅当第二行是第一行的倍数。
+比较第3列得倍数为2，比较第1列得 \(a=-2\)。此时
+特征值\(-1\)对应向量\((-1,-2,1)^{\mathsf T}\)，
+特征值1可取两线性无关向量
+\((0,1,0)^{\mathsf T}\)、\((1,0,1)^{\mathsf T}\)。
+因此令
+\[
+P=\begin{pmatrix}-1&0&1\\-2&1&0\\1&0&1\end{pmatrix},
+\quad
+\Lambda=\operatorname{diag}(-1,1,1),
+\]
+可直接检查\(AP=P\Lambda\)、\(|P|\ne0\)，所以
+\[
+\boxed{a=-2,\qquad P^{-1}AP=\Lambda}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值15（2）.}
+承第（1）问\(a=-2\)且
+\(A=P\operatorname{diag}(-1,1,1)P^{-1}\)。
+由于100为偶数，
+\[
+A^{100}
+=P\operatorname{diag}((-1)^{100},1,1)P^{-1}
+=\boxed{E_3}.
+\]
+亦可直接验证\(A^2=E_3\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值16.}
+\[
+A=\begin{pmatrix}1&-1&1\\x&4&y\\-3&-3&5\end{pmatrix}.
+\]
+\(\operatorname{tr}A=10\)，且2为二重特征值，
+故第三特征值为6。
+由\(|\lambda E-A|\)的系数比较得
+\[
+|\lambda E-A|=
+(\lambda-2)(\lambda^2-8\lambda+x+3y+16),
+\]
+所以\(x+3y=-4\)。
+又题给三个线性无关的特征向量，
+要求\(\dim\ker(A-2E)=2\)，即\(r(A-2E)=1\)。
+矩阵
+\[
+A-2E=\begin{pmatrix}-1&-1&1\\x&2&y\\-3&-3&3\end{pmatrix}
+\]
+的第二行必须等于第一行的\(-2\)倍，
+得到\(x=2,\ y=-2\)。
+特征值 \(2\) 可取两个线性无关的特征向量
+\[
+(-1,1,0)^{\mathsf T},\qquad (1,0,1)^{\mathsf T}.
+\]
+特征值 \(6\) 的一个特征向量为 \((1,-2,3)^{\mathsf T}\)。
+故
+\[
+\boxed{P=\begin{pmatrix}
+-1&1&1\\1&0&-2\\0&1&3
+\end{pmatrix},\quad
+P^{-1}AP=\operatorname{diag}(2,2,6)}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值17.}
+\(A\)为上三角阵，特征值是
+\(1,1,-1,-1\)。
+要有4个线性无关特征向量，
+每个重特征值的几何重数都必须为2。
+对特征值 \(1\)，末两行先给出 \(x_3=x_4=0\)，
+首行再要求 \(a x_2=0\)。所以特征空间为二维恰当 \(a=0\)。
+对特征值 \(-1\)，前两行在给定 \(x_3,x_4\) 后唯一决定 \(x_1,x_2\)，
+因为相应左上块对角元均为 \(2\)。末两行只要求 \(b x_4=0\)，
+所以特征空间为二维恰当 \(b=0\)。
+取\(a=b=0\)，两个\(1\)特征向量可取
+\(e_1,e_2\)；
+两个\(-1\)特征向量可取
+\[
+v_3=(0,-1,1,0)^{\mathsf T},\qquad
+v_4=(-1,0,0,1)^{\mathsf T}.
+\]
+四向量独立，说明条件充分。
+两个特征空间分别是 \(\operatorname{span}\{e_1,e_2\}\) 和
+\(\operatorname{span}\{v_3,v_4\}\)，各自的非零向量都是相应特征向量。
+此时 \(A^2=E_4\)，所以
+\[
+\boxed{a=b=0,\quad
+\operatorname{spec}(A)=\{1,1,-1,-1\},
+\quad A^{2010}=E_4}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值18（1）.}
+\[
+A=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix},
+\quad \beta=(1,1,-2)^{\mathsf T}.
+\]
+有解但不唯一意味着\(A\)奇异且\(\beta\in\operatorname{im}A\)。
+\[
+|A|=-(a-1)^2(a+2),
+\]
+故仅可能\(a=1\)或\(a=-2\)。
+当\(a=1\)，三行相同，列空间为
+\(\operatorname{span}\{(1,1,1)^{\mathsf T}\}\)，
+\(\beta\)不在其中，故无解。
+当 \(a=-2\)，有 \(A(1,1,1)^{\mathsf T}=0\)，
+而左上二阶子式为 \(-3\ne0\)，故 \(r(A)=2\)。
+由于 \(A\) 对称，其左零空间由\((1,1,1)^{\mathsf T}\)张成，
+而\(\beta\)与它正交，故方程相容且有一维解空间。
+所以
+\[
+\boxed{a=-2}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值18（2）.}
+承第（1）问\(a=-2\)。
+矩阵是实对称矩阵，其三个互异特征值为
+\(-3,0,3\)，相应特征向量可取
+\[
+v_1=(1,-2,1)^{\mathsf T},\
+v_2=(1,1,1)^{\mathsf T},\
+v_3=(-1,0,1)^{\mathsf T}.
+\]
+取它们为列向量组成
+\[
+\boxed{P=
+\begin{pmatrix}1&1&-1\\-2&1&0\\1&1&1\end{pmatrix},
+\quad P^{-1}AP=\operatorname{diag}(-3,0,3)}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值18（3）.}
+上题三个特征向量互相正交，
+且范数分别为\(\sqrt6,\sqrt3,\sqrt2\)。
+将它们单位化，可取正交矩阵
+\[
+\boxed{
+Q=\begin{pmatrix}
+\frac1{\sqrt6}&\frac1{\sqrt3}&-\frac1{\sqrt2}\\
+-\frac2{\sqrt6}&\frac1{\sqrt3}&0\\
+\frac1{\sqrt6}&\frac1{\sqrt3}&\frac1{\sqrt2}
+\end{pmatrix}}.
+\]
+显然\(Q^{\mathsf T}Q=E\)，且
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(-3,0,3)}.
+\]
+\end{solution}
+% END MERGED: solutions/提高篇-线代-特征值14至18含分问独立解析.tex
+% BEGIN MERGED: solutions/提高篇-线代-特征值19至27含分问独立解析.tex
+% 汤家凤2021数一提高篇线性代数特征值19—27，原PDF物理151页。
+% 19/20/21/23/24/25/26双问，22/27单问，合计16个既有分问题框。
+% 谱、特征空间及关键行列式用SymPy独立校验。非官方答案，整书终审未完成。
+\begin{solution}\textbf{提高篇·特征值19（1）.}
+矩阵
+\[
+A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&a&1\\0&0&1&2\end{pmatrix}
+\]
+是两个\(2\times2\)对称块的直和。
+左上块特征值为\(1,-1\)，不含3。
+因此3必须为右下块的特征值，即
+\[
+0=\det\begin{pmatrix}a-3&1\\1&-1\end{pmatrix}
+=2-a.
+\]
+所以
+\[
+\boxed{a=2}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值19（2）.}
+承\(a=2\)。令列向量
+\[
+q_1=\tfrac1{\sqrt2}(1,-1,0,0)^{\mathsf T},\
+q_2=\tfrac1{\sqrt2}(1,1,0,0)^{\mathsf T},
+\]
+\[
+q_3=\tfrac1{\sqrt2}(0,0,1,-1)^{\mathsf T},\
+q_4=\tfrac1{\sqrt2}(0,0,1,1)^{\mathsf T}.
+\]
+它们是\(A\)的标准正交特征向量，
+对应特征值依次为\(-1,1,1,3\)。
+取\(P=(q_1,q_2,q_3,q_4)\)，
+则\(P\)正交、可逆，
+\[
+P^{\mathsf T}A^2P
+=\operatorname{diag}((-1)^2,1^2,1^2,3^2).
+\]
+因此
+\[
+\boxed{P=(q_1,q_2,q_3,q_4),\qquad
+P^{\mathsf T}A^2P=\operatorname{diag}(1,1,1,9)}.
+\]
+若将第（2）问视为独立问题，\(a\) 可以任意取实数。
+令 \(\lambda_\pm=(a+2\pm\sqrt{(a-2)^2+4})/2\)，
+则右下对称块的特征值为 \(\lambda_\pm\)。
+对应特征向量可取 \((1,\lambda_\pm-a)^{\mathsf T}\)，
+两者内积为零，因为 \((\lambda_+-a)(\lambda_--a)=-1\)。
+将它们单位化并嵌入后两坐标，与 \(q_1,q_2\) 组成正交矩阵，
+即可得到对角元 \(1,1,\lambda_-^2,\lambda_+^2\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值20（1）.}
+\(A\)可逆且\(\alpha=(1,1,1)^{\mathsf T}\)
+为\(A^*=|A|A^{-1}\)的特征向量。
+于是\(\alpha\)也是\(A\)的特征向量。
+原\(A\)三行元素和分别为
+\[
+3,\qquad a+2,\qquad b+2.
+\]
+故要求它们相等，得到\(a=b=1\)，
+此时\(A\alpha=3\alpha\)。
+计算\(|A|=12\)，所以
+\[
+A^*\alpha=|A|A^{-1}\alpha
+=\frac{12}{3}\alpha=4\alpha.
+\]
+因此
+\[
+\boxed{a=b=1,\qquad
+\alpha\text{所对应的}A^*\text{特征值为}4}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值20（2）.}
+取上一问得到的\(a=b=1\)，
+\[
+A=\begin{pmatrix}5&-1&-1\\3&1&-1\\4&-2&1\end{pmatrix}.
+\]
+直接计算特征多项式：
+\[
+|\lambda E-A|=(\lambda-3)(\lambda-2)^2.
+\]
+其中\(3\)为单特征值，
+而\(2\)为代数重数2的特征值。
+但
+\[
+A-2E=\begin{pmatrix}
+3&-1&-1\\
+3&-1&-1\\
+4&-2&-1
+\end{pmatrix},
+\qquad r(A-2E)=2.
+\]
+故
+\[
+\dim\ker(A-2E)=3-2=1,
+\quad
+\ker(A-2E)=\operatorname{span}
+\{(1,1,2)^{\mathsf T}\}.
+\]
+二重特征值2只有一维特征空间，连同
+特征值3的一维特征空间，
+总共只能得到两维特征向量空间，
+所以
+\[
+\boxed{A\text{不能对角化}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值21（1）.}
+以\(\xi_1,\xi_2,\xi_3\)构成可逆基矩阵
+\(P=(\xi_1,\xi_2,\xi_3)\)。
+原题给出\(AP=PC\)，其中
+\[
+C=\begin{pmatrix}
+-1&2&2\\2&-1&-2\\2&-2&-1
+\end{pmatrix}.
+\]
+故\(A\sim C\)。
+计算
+\[
+|\lambda E-C|=(\lambda+5)(\lambda-1)^2.
+\]
+因此
+\[
+\boxed{\operatorname{spec}(A)=\{-5,1,1\}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值21（2）.}
+由上一问\(|A|=(-5)\cdot1\cdot1=-5\)，
+\(A\)可逆，\(A^*=|A|A^{-1}\)。
+其特征值为
+\[
+\frac{-5}{-5}=1,\qquad
+\frac{-5}{1}=-5\quad(\text{二重}).
+\]
+故\(A^*+2E\)的特征值为\(3,-3,-3\)，
+\[
+\boxed{|A^*+2E|=3(-3)^2=27}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值22.}
+已知\(A\)的三个特征值互异且均为正数，
+于是\(A\)可逆、可对角化，且\(|A|>0\)。
+\(A^*=|A|A^{-1}\)的特征值也均为正。
+由\((A^*)^2-4E\)的特征值为\(0,5,32\)，
+得到\(A^*\)的三个正特征值为
+\[
+2,\quad3,\quad6.
+\]
+从\(|A^*|=|A|^2=2\cdot3\cdot6=36\)
+及\(|A|>0\)得\(|A|=6\)。
+故\(A\)的三个特征值为
+\(6/2,6/3,6/6\)，即\(3,2,1\)。
+于是
+\[
+\boxed{\operatorname{spec}(A^{-1})
+=\{\tfrac13,\tfrac12,1\}}.
+\]
+它们互异，故\(\boxed{A^{-1}\text{可以对角化}}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值23（1）.}
+\[
+A=\begin{pmatrix}a&1&c\\0&b&0\\-4&c&1-a\end{pmatrix},
+\quad
+\xi=(1,2,2)^{\mathsf T}.
+\]
+由\(A\xi=2\xi\)逐行得到
+\[
+a+2+2c=2,\qquad 2b=4,\qquad
+-4+2c+2(1-a)=4.
+\]
+解线性方程组得
+\[
+\boxed{a=-2,\quad b=2,\quad c=1}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值23（2）.}
+代入上一问参数，得到
+\[
+A=\begin{pmatrix}-2&1&1\\0&2&0\\-4&1&3\end{pmatrix},
+\quad |\lambda E-A|=(\lambda-2)^2(\lambda+1).
+\]
+对重特征值2，
+\(\ker(A-2E)\)有两个独立特征向量
+\((1,4,0)^{\mathsf T}\)与\((1,0,4)^{\mathsf T}\)；
+特征值\(-1\)对应\((1,0,1)^{\mathsf T}\)。
+因此\(A\)可以对角化。
+取
+\[
+\boxed{P=\begin{pmatrix}
+1&1&1\\4&0&0\\0&4&1
+\end{pmatrix},\qquad
+P^{-1}AP=\operatorname{diag}(2,2,-1)}.
+\]
+三个列向量线性无关，且可直接核验\(AP=P\Lambda\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值24（1）.}
+非零向量\(\alpha\)不是矩阵\(A\)的特征向量。
+若\(\alpha,A\alpha\)线性相关，
+则存在标量\(t\)使\(A\alpha=t\alpha\)，
+这恰意味着\(\alpha\)是\(A\)的特征向量，
+与题设矛盾。
+故
+\[
+\boxed{\alpha,A\alpha\text{线性无关}}.
+\]
+它们在二维空间中组成一组基。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值24（2）.}
+在基\((\alpha,A\alpha)\)下，
+有
+\[
+A\alpha=A\alpha,\qquad
+A(A\alpha)=A^2\alpha=6\alpha-A\alpha.
+\]
+故\(A\)相似于
+\[
+C=\begin{pmatrix}0&6\\1&-1\end{pmatrix}.
+\]
+其特征多项式为
+\[
+|\lambda E-C|=\lambda^2+\lambda-6
+=(\lambda-2)(\lambda+3).
+\]
+故
+\[
+\boxed{\operatorname{spec}(A)=\{2,-3\}}.
+\]
+两个实特征值不同，因此
+\(\boxed{A\text{可以对角化}}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值25（1）.}
+取基\(P=(\alpha_1,\alpha_2,\alpha_3)\)，
+由原题
+\(AP=PC\)，其中
+\[
+C=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+=\mathbf1\mathbf1^{\mathsf T}-E.
+\]
+沿\((1,1,1)^{\mathsf T}\)方向特征值为2；
+在与之正交的二维子空间上特征值为\(-1\)。
+故
+\[
+\boxed{\operatorname{spec}(A)=\{2,-1,-1\}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值25（2）.}
+上题给出的\(C=\mathbf1\mathbf1^{\mathsf T}-E\)
+是实对称矩阵，所以可以正交对角化；
+且\(A\sim C\)，从而也可对角化。
+因此
+\[
+\boxed{A\text{可以对角化}}.
+\]
+重特征值\(-1\)的特征空间维数为2。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值26（1）.}
+题设\(A\)可逆且\(A\sim B\)，
+故存在可逆\(S\)，使\(B=S^{-1}AS\)，
+且\(|B|=|A|\)。
+又
+\[
+B^*=|B|B^{-1}
+=|A|S^{-1}A^{-1}S
+=S^{-1}A^*S.
+\]
+因此
+\[
+\boxed{A^*\sim B^*}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值26（2）.}
+直接取 \(P=E\)，便有 \(AP=A\sim B=BP\)。
+此外，若 \(B=S^{-1}AS\)，也可取 \(P=S^{-1}\)，此时
+\[
+AP=AS^{-1},\qquad BP=S^{-1}ASS^{-1}=S^{-1}A.
+\]
+因此
+\[
+S^{-1}(AP)S=S^{-1}A=BP,
+\]
+故 \(AP\sim BP\)。
+\end{solution}
+
+\begin{solution}\textbf{提高篇·特征值27.}
+\[
+A=\begin{pmatrix}-1&0&2\\a&1&a-2\\-3&0&4\end{pmatrix},
+\quad |\lambda E-A|=(\lambda-1)^2(\lambda-2).
+\]
+题设有三个线性无关特征向量，
+故重特征值1的特征空间维数为2，即\(r(A-E)=1\)。
+\[
+A-E=\begin{pmatrix}-2&0&2\\a&0&a-2\\-3&0&3\end{pmatrix}.
+\]
+第二行必须与第一行成比例，
+由首、末分量比例比较得\(a=1\)。
+代入时\(r(A-E)=1\)，所以条件充分。
+此时仅有特征值1、2，并可对角化，
+故
+\[
+A^n=P\operatorname{diag}(1,1,2^n)P^{-1}
+=E+(2^n-1)(A-E).
+\]
+明确写出
+\[
+\boxed{
+a=1,\qquad
+A^n=
+\begin{pmatrix}
+3-2^{n+1}&0&2(2^n-1)\\
+2^n-1&1&1-2^n\\
+-3(2^n-1)&0&3\cdot2^n-2
+\end{pmatrix}
+}
+\]
+当 \(n=0\) 时为单位矩阵。由于 \(A\) 可逆，同一公式也适用于负整数 \(n\)。
+\end{solution}
+% END MERGED: solutions/提高篇-线代-特征值19至27含分问独立解析.tex
+% BEGIN MERGED: solutions/提高篇-线代-特征值28至33含分问独立解析.tex
+% 汤家凤2021数学一提高篇特征值28—33（原PDF物理151—152页）。
+% 既存题框9个（28、29、32各双问）；均给出原创独立LaTeX解析，原题新增0。
+\begin{solution}\textbf{提高特征值28（1）.}
+题设方程组的系数矩阵为
+\[
+M(a)=\begin{pmatrix}
+1&1&1\\2&a+2&a+1\\1&2&a
+\end{pmatrix},
+\qquad d=(1,a+3,3)^{\mathsf T}.
+\]
+直接计算\(|M(a)|=(a-1)^2\)。
+有无穷多解必须\(a=1\)，代入时
+\(r(M)=r(M,d)=2<3\)，故条件充分。
+此时三个特征向量为
+\[
+\alpha_1=(1,1,0)^{\mathsf T},\quad
+\alpha_2=(-1,1,0)^{\mathsf T},\quad
+\alpha_3=(0,0,1)^{\mathsf T},
+\]
+相应特征值依次为\(1,-2,-1\)。
+令\(P=(\alpha_1,\alpha_2,\alpha_3)\)，
+\(|P|=2\ne0\)，故
+\[
+A=P\operatorname{diag}(1,-2,-1)P^{-1}
+=\boxed{\begin{pmatrix}
+-\frac12&\frac32&0\\
+\frac32&-\frac12&0\\
+0&0&-1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值28（2）.}
+承第（1）问，
+\(A\)的特征值为\(1,-2,-1\)，
+故\(|A|=2\)、\(A\)可逆。
+\(A^*=|A|A^{-1}\)的特征值为
+\(2,-1,-2\)。
+所以
+\[
+\boxed{|A^*+3E|
+=(2+3)(-1+3)(-2+3)=10}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值29（1）.}
+矩阵\(A\)实对称，各行元素之和为5，
+故\(v_5=(1,1,1)^{\mathsf T}\)是特征值5的向量。
+\(AX=0\)有非零解，故0是特征值。
+已知特征值2对应向量
+\(v_2=(-1,0,1)^{\mathsf T}\)。
+三个特征值\(0,2,5\)两两不同，
+实对称矩阵的对应特征向量正交，
+故第三个特征值0可取特征向量
+\[
+v_0=(1,-2,1)^{\mathsf T},
+\]
+该向量与\(v_5,v_2\)均正交。
+因此
+\[
+\boxed{\operatorname{spec}(A)=\{0,2,5\},\quad
+E_0=\operatorname{span}\{v_0\},\
+E_2=\operatorname{span}\{v_2\},\
+E_5=\operatorname{span}\{v_5\}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值29（2）.}
+利用实对称矩阵的正交谱分解。
+将第（1）问的\(v_5,v_2,v_0\)单位化，
+\[
+A=5\,\frac{v_5v_5^{\mathsf T}}{3}
++2\,\frac{v_2v_2^{\mathsf T}}{2}
++0\,\frac{v_0v_0^{\mathsf T}}6.
+\]
+展开得
+\[
+\boxed{A=
+\frac13\begin{pmatrix}
+8&5&2\\5&5&5\\2&5&8
+\end{pmatrix}}.
+\]
+其每行和为5，且直接检验
+\(Av_0=0\)、\(Av_2=2v_2\)。
+\end{solution}
+
+\begin{solution}\textbf{提高特征值30.}
+题给\(A\)实对称，且与
+\(B=\operatorname{diag}(1,b,6)\)相似。
+因此1和6均为\(A\)的特征值。
+\[
+\det(A-E)=1-a,\qquad
+\det(A-6E)=4(a-1),
+\]
+所以\(a=1\)。
+由迹相等，
+\(1+5+a=1+b+6\)，得\(b=a-1=0\)。
+代入\(a=1\)：
+\[
+A=\begin{pmatrix}1&1&0\\1&5&-2\\0&-2&1\end{pmatrix}.
+\]
+对应特征值\(1,0,6\)的两两正交向量分别为
+\[
+u_1=(2,0,1)^{\mathsf T},\
+u_0=(-1,1,2)^{\mathsf T},\
+u_6=(-1,-5,2)^{\mathsf T},
+\]
+范数依次为\(\sqrt5,\sqrt6,\sqrt{30}\)。
+因此可取正交矩阵
+\[
+\boxed{P=
+\begin{pmatrix}
+2/\sqrt5&-1/\sqrt6&-1/\sqrt{30}\\
+0&1/\sqrt6&-5/\sqrt{30}\\
+1/\sqrt5&2/\sqrt6&2/\sqrt{30}
+\end{pmatrix},
+\qquad a=1,\quad b=0}.
+\]
+它满足\(P^{\mathsf T}P=E\)，
+\(\boxed{P^{\mathsf T}AP=\operatorname{diag}(1,0,6)=B}\)。
+\end{solution}
+
+\begin{solution}\textbf{提高特征值31.}
+由\(r(A)+r(B)<n\)可得
+\[
+\dim\ker A+\dim\ker B
+=2n-r(A)-r(B)>n.
+\]
+维数公式因此给出
+\[
+\dim(\ker A\cap\ker B)
+\ge n-r(A)-r(B)>0.
+\]
+取非零\(v\in\ker A\cap\ker B\)，
+则\(Av=Bv=0v\)。
+所以
+\[
+\boxed{v\text{是}A,B\text{共同的特征向量，
+对应共同特征值}0}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值32（1）.}
+假设
+\(\sum_{i=1}^{n}c_i\alpha_i=0\)。
+两边作用\(A^{n-1}\)，
+由
+\(A\alpha_i=\alpha_{i+1}\)及
+\(A\alpha_n=0\)，
+得到\(c_1\alpha_n=0\)。
+因\(\alpha_n\ne0\)，所以\(c_1=0\)。
+再作用\(A^{n-2}\)，得到\(c_2\alpha_n=0\)，
+故\(c_2=0\)。
+如此继续，依次得\(c_i=0\)（\(i=1,\ldots,n\)）。
+因此
+\[
+\boxed{\alpha_1,\ldots,\alpha_n\text{线性无关}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值32（2）.}
+第（1）问已知\(\alpha_1,\ldots,\alpha_n\)
+构成\(\mathbb R^n\)的一组基。
+在此基下，矩阵\(A\)的表示是
+\[
+J=\begin{pmatrix}
+0&0&\cdots&0\\
+1&0&\cdots&0\\
+0&1&\ddots&\vdots\\
+\vdots&\ddots&\ddots&0
+\end{pmatrix}.
+\]
+这是单个大小为\(n\)的零特征值Jordan块。
+因此\(A\)的唯一特征值为0，
+代数重数为\(n\)，而
+\(\ker A=\operatorname{span}\{\alpha_n\}\)。
+故
+\[
+\boxed{\operatorname{spec}(A)=\{0\},\qquad
+\text{全部非零特征向量为 }c\alpha_n,\ c\ne0}.
+\]
+当\(n>1\)时\(A\)不可对角化。
+\end{solution}
+
+\begin{solution}\textbf{提高特征值33.}
+原题每行元素之和为5，
+故\(v=(1,1,1)^{\mathsf T}\)满足\(Av=5v\)。
+原齐次方程\(AX=0\)的基础解系为
+\(u_1=(2,-1,3)^{\mathsf T}\)、
+\(u_2=(1,3,4)^{\mathsf T}\)，故
+\(Au_1=Au_2=0\)。
+由直接解线性组合可得
+\[
+\beta=(4,3,-3)^{\mathsf T}
+=8v-u_1-2u_2.
+\]
+于是
+\[
+A\beta=8Av-Au_1-2Au_2
+=8\cdot5v.
+\]
+所以
+\[
+\boxed{A\beta=(40,40,40)^{\mathsf T}}.
+\]
+\end{solution}
+% END MERGED: solutions/提高篇-线代-特征值28至33含分问独立解析.tex
+% BEGIN MERGED: solutions/提高篇-线代-特征值34至36含分问独立解析.tex
+% 汤家凤2021数学一提高篇线性代数特征值34—36，原PDF物理152页（印刷146）。
+% 34、35单问，36双问，共4个既存题框；数值相似变换已以SymPy验AP=PB。
+\begin{solution}\textbf{提高特征值34.}
+原题
+\[
+A=\begin{pmatrix}a&b&2\\-1&0&-1\\0&0&1\end{pmatrix},
+\quad
+B=\begin{pmatrix}1&0&2\\0&2&0\\0&4&-1\end{pmatrix}.
+\]
+\(B\)的三个互异特征值为\(1,2,-1\)。
+因为\(A\sim B\)，\(A\)的特征值相同。
+另一方面\(A\)是分块上三角阵，
+其中左上\(2\times2\)块
+\(\begin{pmatrix}a&b\\-1&0\end{pmatrix}\)
+的特征多项式为\(\lambda^2-a\lambda+b\)，
+第三个特征值恒为1。
+所以这个二阶块必须有特征值\(2,-1\)，即
+\[
+\lambda^2-a\lambda+b
+=(\lambda-2)(\lambda+1)
+=\lambda^2-\lambda-2.
+\]
+故\(\boxed{a=1,\ b=-2}\)。
+代入后可取
+\[
+\boxed{
+P=\begin{pmatrix}
+-2&4&-1\\1&-4&2\\1&-4&1
+\end{pmatrix}}.
+\]
+直接计算\(|P|=-4\ne0\)，并且
+\[
+AP=PB,
+\]
+故
+\[
+\boxed{P^{-1}AP=B}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值35.}
+由题给矩阵
+\[
+A=\begin{pmatrix}1&-1&-a\\2&a&-2\\-a&-1&1\end{pmatrix}
+\]
+计算特征多项式：
+\[
+|\lambda E-A|
+=(\lambda-a)(\lambda-a-1)(\lambda+a-1).
+\]
+因此三个特征值（按代数重数计）是
+\[
+\boxed{\lambda_1=a,\quad
+\lambda_2=a+1,\quad\lambda_3=1-a}.
+\]
+对应的候选特征向量可统一写为
+\[
+v_1=(1,1-2a,1)^{\mathsf T},\
+v_2=(2-a,-4a,a+2)^{\mathsf T},\
+v_3=(1,0,1)^{\mathsf T}.
+\]
+直接相乘可核对\(Av_i=\lambda_i v_i\)。
+将第一列减去第三列后，第一列仅第二个分量 \(1-2a\) 非零。
+沿第一列展开，得到
+\[
+\det(v_1,v_2,v_3)=-(1-2a)\bigl[(2-a)-(a+2)\bigr]
+=-2a(2a-1).
+\]
+当\(a\ne0,\frac12\)时三向量独立，
+所以
+\[
+\boxed{
+P=(v_1,v_2,v_3),\quad
+P^{-1}AP=\operatorname{diag}(a,a+1,1-a)}.
+\]
+若 \(a=0\)，重特征值为 \(1\)；解 \((A-E)x=0\)
+得 \(x_2=0,\ x_1=x_3\)，所以特征空间是
+\(\operatorname{span}\{(1,0,1)^{\mathsf T}\}\)。
+单特征值 \(0\) 的特征空间由 \((1,1,1)^{\mathsf T}\) 张成。
+若 \(a=\tfrac12\)，解 \((A-\tfrac12E)x=0\)
+同样得 \(x_2=0,\ x_1=x_3\)，故二重特征值 \(\tfrac12\) 的特征空间为同一条直线。
+单特征值 \(\tfrac32\) 的特征空间由 \((3,-4,5)^{\mathsf T}\) 张成。
+这两个参数下均不可对角化；全部特征向量均为相应特征空间内的非零向量。
+因此
+\[
+\boxed{A\text{可对角化}\iff
+a\ne0,\ a\ne\frac12}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{提高特征值36（1）.}
+题设\(A,B\)的特征多项式相同，
+故其全部特征值和代数重数相同。
+又二者都可相似对角化，
+所以存在可逆\(P,Q\)和同一个对角矩阵
+\(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，
+使得
+\[
+P^{-1}AP=D,\qquad Q^{-1}BQ=D.
+\]
+从而\(A=PDP^{-1}\)，
+\(B=QDQ^{-1}=(QP^{-1})A(PQ^{-1})\)。
+令\(S=PQ^{-1}\)可得
+\(B=S^{-1}AS\)，故
+\[
+\boxed{A\sim B}.
+\]
+这里特征值排列可通过相应置换矩阵调整为一致。
+\end{solution}
+
+\begin{solution}\textbf{提高特征值36（2）.}
+\[
+A=\begin{pmatrix}1&-1&0\\0&2&0\\0&0&1\end{pmatrix},
+\quad
+B=\begin{pmatrix}2&-1&-1\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+二者特征多项式均为
+\((\lambda-1)^2(\lambda-2)\)。
+并且\(\dim\ker(A-E)=\dim\ker(B-E)=2\)，
+故二者均可对角化。
+由第（1）问，它们相似。
+还可直接给出
+\[
+\boxed{
+P=\begin{pmatrix}
+-1&2&1\\1&-1&-1\\0&0&1
+\end{pmatrix}}.
+\]
+计算\(|P|=-1\ne0\)，
+以及\(AP=PB\)，所以
+\[
+\boxed{P^{-1}AP=B}.
+\]
+\end{solution}
+% END MERGED: solutions/提高篇-线代-特征值34至36含分问独立解析.tex

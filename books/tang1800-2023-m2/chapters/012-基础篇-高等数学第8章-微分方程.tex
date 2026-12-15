@@ -1,0 +1,1269 @@
+% >>> SOURCE chapters/高等数学/43-重积分与微分方程物理54页.tex
+% 原扫描 PDF 物理第54页，印刷第46页。
+% 重积分基础解答22—25；微分方程入门填空1、2、4、6—10及入门选择1。
+% 微分方程入门填空3、5保留原条件，解析说明解的意义与退化情形。
+% 原跨章归属已回归：重积分：基础解答末四题（物理第54页）
+
+
+
+
+
+
+
+
+
+\section{微分方程：入门练习（物理第54页）}
+
+\problem{微分方程入门填空1}{54}
+曲线 $y=f(x)$ 上点 $P(x,y)$ 处切线的斜率等于该点坐标之积的两倍，
+且该曲线过点 $(0,2)$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+题意给出 $y'=2xy$。乘以积分因子 \(e^{-x^2}\)，得到
+\((e^{-x^2}y)'=e^{-x^2}(y'-2xy)=0\)。因此 \(e^{-x^2}y\) 是常数，
+即 \(y=Ce^{x^2}\)，这一步也包含零解。
+代入 $y(0)=2$ 得 $C=2$，故
+$\boxed{f(x)=2e^{x^2}}$。直接求导可验 $f'=2xf$。
+\end{solution}
+
+\problem{微分方程入门填空2}{54}
+设函数 $y=y(x)$ 满足
+$\displaystyle\Delta y=\frac{xy}{1+x^2}\Delta x+o(\Delta x)$，
+且 $y(0)=2$，求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+两边除以 $\Delta x$ 并取极限得
+$y'=\frac{x}{1+x^2}y$。
+乘以 \((1+x^2)^{-1/2}\) 得
+\(\bigl(y(1+x^2)^{-1/2}\bigr)'=0\)，故 \(y=C\sqrt{1+x^2}\)。
+由 $y(0)=2$ 得
+$\boxed{y(x)=2\sqrt{1+x^2}}$，代回微分方程恒成立。
+\end{solution}
+
+\problem{微分方程入门填空3}{54}
+求微分方程 $(1+y^2)\,\mathrm dx-2xy\,\mathrm dy=0$（$x>0$）满足 $y(1)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+因 $1+y^2>0$，在初始点附近可用 $y$ 作参数。原方程等价于
+\[
+\mathrm d\left(\frac{x}{1+y^2}\right)
+=\frac{(1+y^2)\,\mathrm dx-2xy\,\mathrm dy}{(1+y^2)^2}=0.
+\]
+将点 $(1,0)$ 代入得隐式积分曲线 $\boxed{x=1+y^2}$。
+它在 $x>1$ 有两支 $y=\pm\sqrt{x-1}$，都连续到达 $(1,0)$。
+若要求 $y(x)$ 在 $x=1$ 可微，则把 $y(1)=0$ 代入
+$1+y^2-2xyy'=0$ 会得到 $1=0$，故这种意义下无解。
+在参数 \(\tau=y\) 下，\((x,y)=(1+\tau^2,\tau)\)，
+代入得到 \((1+\tau^2)2\tau-2(1+\tau^2)\tau=0\)。
+这也验证该曲线在初始点的切线为竖直线。
+\end{solution}
+
+\problem{微分方程入门填空4}{54}
+求方程 $\displaystyle\frac{dy}{dx}=\frac{2y+x}{x}$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 的区间上化为 $y'-2y/x=1$。
+乘积分因子 $x^{-2}$ 得
+$(y/x^2)'=x^{-2}$，故 $y/x^2=-1/x+C$，
+即 $\boxed{y=Cx^2-x\ (x\ne0)}$。
+求导代回：$2Cx-1=(2(Cx^2-x)+x)/x$。
+\end{solution}
+
+\problem{微分方程入门填空5}{54}
+设 $y_1,y_2$ 为 $y'+P(x)y=Q(x)$ 的两个特解，$p,q$ 为常数，且 $py_1-qy_2$ 为 $y'+P(x)y=0$ 的解，$py_1+qy_2$ 为 $y'+P(x)y=Q(x)$ 的解。求 $p,q$。
+\end{tcolorbox}
+\begin{solution}
+令 $L[y]=y'+P(x)y$。由线性性，$L[py_1-qy_2]=(p-q)Q$，$L[py_1+qy_2]=(p+q)Q$。
+因此 $(p-q)Q=0$ 且 $(p+q-1)Q=0$。
+若 $Q$ 在所考察区间上不恒为零，取一点 $Q(x)\ne0$ 可得 $p-q=0$、$p+q=1$，即
+$\boxed{p=q=1/2}$。
+若 $Q\equiv0$，两个线性组合都是齐次解，任意实数 $p,q$ 均满足题设。
+\end{solution}
+
+\problem{微分方程入门填空6}{54}
+设连续函数 $f(x)$ 满足
+$\displaystyle f(x)-\int_0^x f(x-t)\,dt=e^x$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+换元 $u=x-t$ 得 $\int_0^xf(x-t)\,dt=\int_0^xf(u)\,du$。
+原式给出 $f(x)=e^x+\int_0^xf(u)\,du$，
+由连续性可微并满足 $f'(x)-f(x)=e^x$，且 $f(0)=1$。
+乘积分因子 $e^{-x}$，有 $(e^{-x}f(x))'=1$，
+所以 $\boxed{f(x)=(1+x)e^x}$。
+回代原积分：
+$\int_0^x(1+u)e^u\,du=xe^x$，两边相等。
+\end{solution}
+
+\problem{微分方程入门填空7}{54}
+求微分方程
+$\displaystyle y''-y'=(2x+1)e^x+4x-1$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征方程 $\lambda(\lambda-1)=0$，齐次解为
+$C_1+C_2e^x$。对指数项设特解 $y_1=e^x(Ax^2+Bx)$，
+则 $y_1''-y_1'=e^x(2Ax+B+2A)$，比较系数得 $A=1,B=-1$。
+对多项式项设 $y_2=Dx^2+Ex$，则
+$y_2''-y_2'=-2Dx+(2D-E)$，比较得 $D=-2,E=-3$。
+因此
+\[
+\boxed{y=C_1+C_2e^x+(x^2-x)e^x-2x^2-3x}.
+\]
+两部分分别代入算子 $D^2-D$，恰为题给右端。
+\end{solution}
+
+\problem{微分方程入门填空8}{54}
+设 $y_0=2+3e^{2x}$ 为 $y''+py'+qy=0$ 的特解，
+求该微分方程（$p,q$ 为常数）。
+\end{tcolorbox}
+\begin{solution}
+常数函数与 $e^{2x}$ 同时出现，且系数均非零，
+故常系数特征方程的两根为 $0,2$。
+因此 $\lambda^2+p\lambda+q=\lambda(\lambda-2)$，
+得到 $\boxed{y''-2y'=0}$。
+代入 $y_0$：$12e^{2x}-2(6e^{2x})=0$。
+\end{solution}
+
+\problem{微分方程入门填空9}{54}
+设 $y_0=e^x+2xe^x$ 为 $y''+py'+qy=0$ 的特解，
+求该微分方程（$p,q$ 为常数）。
+\end{tcolorbox}
+\begin{solution}
+将 \(y_0=e^x(1+2x)\) 代回并除以 \(e^x\)，得到
+\((1+p+q)(1+2x)+2(2+p)=0\)。比较 \(x\) 项及常数项，
+有 \(1+p+q=0,\ 2+p=0\)，即 \(p=-2,q=1\)，所以特征根 \(1\) 为二重根。
+特征多项式为 $(\lambda-1)^2=\lambda^2-2\lambda+1$，
+所以 $\boxed{y''-2y'+y=0}$。
+亦可直接计算 $(D-1)^2[e^x(1+2x)]=0$。
+\end{solution}
+
+\problem{微分方程入门填空10}{54}
+求 $y''-(y')^2=y'$ 满足
+$y(0)=-\ln2,\ y'(0)=-\frac12$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$，则 $p'=p(p+1)$。
+分离变量得
+$\ln|p/(p+1)|=x+C$；由 $p(0)=-1/2$ 得
+$p/(p+1)=-e^x$，即 $p=-e^x/(1+e^x)$。
+再积分得 $y=-\ln(1+e^x)+C_1$；
+由 $y(0)=-\ln2$ 得 $C_1=0$。所以
+\[
+\boxed{y(x)=-\ln(1+e^x)}.
+\]
+回代：$y''=-e^x/(1+e^x)^2$，
+$(y')^2+y'=-e^x/(1+e^x)^2$，满足原方程。
+在初值 \(p(0)=-1/2\) 附近可除以 \(p(p+1)\)。
+\(p'=p(p+1)\) 的右端光滑，初值解局部唯一，所得 \(p\) 对全部实数均在 \((-1,0)\) 内，
+故可延拓到全实轴，始终不会与常值解 \(p=0,-1\) 拼接。
+\end{solution}
+
+\problem{微分方程入门选择1}{54}
+设 $y_1=2x-e^x,\ y_2=2x+e^x$ 为
+$y'+a(x)y=b(x)$ 的两个特解，选择正确结论：
+(A) $a(x)=1,b(x)=2x$；
+(B) $a(x)=-1,b(x)=2x$；
+(C) $a(x)=-1,b(x)=2-2x$；
+(D) $a(x)=-1,b(x)=2+2x$。
+\end{tcolorbox}
+\begin{solution}
+两特解相减得 $y_2-y_1=2e^x$，满足齐次方程
+$z'+a(x)z=0$，故 $a(x)=-z'/z=-1$。
+代入 $y_1$ 得
+$b(x)=y_1'-y_1=(2-e^x)-(2x-e^x)=2-2x$。
+故 $\boxed{\text{(C)}}$，代入 $y_2$ 亦相同。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/43-重积分与微分方程物理54页.tex
+
+
+% >>> SOURCE chapters/高等数学/44-微分方程入门解答与基础填空物理55页.tex
+% 原扫描PDF物理第55页（印刷第47页），2023汤家凤1800·数学二。
+% 入门选择2、入门解答1—5、基础填空1—14；共20个独立原书题号。
+\section{微分方程：入门选择与解答（物理第55页）}
+
+\problem{微分方程入门选择2}{55}
+方程 $y''-y=e^x+(x+1)e^{-x}$ 的特解形式为（\quad）。
+(A) $axe^x+(Ax+B)e^{-x}$；
+(B) $ae^x+(Ax+B)e^{-x}$；
+(C) $ae^x+(Ax^2+Bx)e^{-x}$；
+(D) $axe^x+(Ax^2+Bx)e^{-x}$。
+\end{tcolorbox}
+\begin{solution}
+齐次特征方程 $\lambda^2-1=0$ 的根为 $1,-1$，均为单根。
+右端 $e^x$ 与齐次解共振，故其特解应设 $axe^x$；
+右端 $(x+1)e^{-x}$ 的多项式次数为 $1$，又与根 $-1$ 共振，
+故设 $(Ax^2+Bx)e^{-x}$。因此选 $\boxed{\text{(D)}}$。
+验证 $(D^2-1)(xe^x)=2e^x$，
+$(D^2-1)(x^2e^{-x})=(2-4x)e^{-x}$，
+$(D^2-1)(xe^{-x})=-2e^{-x}$，三项系数可唯一确定。
+逐项比较还可求得系数 \(a=1/2,\ A=-1/4,\ B=-3/4\)。
+因此 \(y_p=\frac12xe^x-\frac14(x^2+3x)e^{-x}\)，代回恰得 \(e^x+(x+1)e^{-x}\)。
+\end{solution}
+
+\problem{微分方程入门解答1}{55}
+求微分方程 $y'-2xy=e^{x^2}$ 满足初始条件 $y(0)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+积分因子为 $e^{-x^2}$，故
+\[
+(ye^{-x^2})'=e^{-x^2}(y'-2xy)=1.
+\]
+积分得 $ye^{-x^2}=x+C$。由 $y(0)=1$ 知 $C=1$，
+故 $\boxed{y=(x+1)e^{x^2}}$。
+求导得 $y'=[1+2x(x+1)]e^{x^2}$，代回原方程即得 $e^{x^2}$。
+\end{solution}
+
+\problem{微分方程入门解答2}{55}
+设位于第一象限的曲线 $y=f(x)$ 上任意一点 $P(x,y)$ 的切线在
+$x$ 轴上的截距等于该点法线在 $y$ 轴上截距的相反数，
+且曲线经过点 $(1,0)$，求该曲线。
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$。在第一象限内，切线的横截距为 $x-y/p$，法线的纵截距为 $y+px$，故
+\[
+y=xR(p),\qquad R(p)=\frac{p(1+p)}{1-p}.
+\]
+靠近 $(1,0)$ 时，由 $y/x\to0$ 可知 $p$ 只能趋于 $0$ 或 $-1$。对 $s=y/x>0$，等式可写为
+$p^2+(1+s)p-s=0$，两个根一正一负。导数的介值性保证同一连通解支上不能换根。两支上 $p$ 由 $s$ 光滑给出，故可以对 $y=xR(p)$ 求导，得到
+\[
+\frac{\mathrm d\ln x}{\mathrm dp}
+=\frac{R'(p)}{p-R(p)}
+=\frac1{p-1}-\frac3{2p}-\frac1{2p^2}
+\]
+（在 $R'(p)\ne0$ 处用 $p$ 作参数）。积分得
+$x=C(1-p)|p|^{-3/2}\exp(1/(2p))$，其中靠近该边界点有 $p<1$、$C>0$。正根 $p\to0^+$ 会使 $x\to+\infty$，所以经过 $(1,0)$ 的分支满足 $p\to-1$。由边界值 $x(-1)=1$ 求得 $C=\sqrt e/2$。因此第一象限内经过该边界点的图像可写为
+\[
+\boxed{\begin{aligned}
+x(p)&=\frac{1-p}{2(-p)^{3/2}}\exp\!\left(\frac12+\frac1{2p}\right),\\
+y(p)&=x(p)\frac{p(1+p)}{1-p},\qquad p<-1.
+\end{aligned}}
+\]
+该区间内 $x(p)$ 严格递增且 $y(p)>0$，并可由参数式验证 $\mathrm dy/\mathrm dx=p$，所以两截距满足原条件。端点 $p=-1$ 对应 $(1,0)$，当 $p\to-\infty$ 时 $x\to0^+$，故该图像覆盖 $0<x<1$。
+这里 \(p\) 作参数确实有效：\(R'(p)=(1+2p-p^2)/(1-p)^2<0\) 对 \(p<-1\) 成立。
+又
+\[
+\frac{\mathrm d\ln x}{\mathrm dp}
+=\frac{1+2p-p^2}{2p^2(p-1)}>0\qquad(p<-1).
+\]
+由于 \(x>0\)，故可在整个区间反解 \(p=p(x)\)；将上式代入
+\(\mathrm dy/\mathrm dx=R(p)+xR'(p)/x'(p)\)，正好得到 \(p\)。
+\end{solution}
+
+\problem{微分方程入门解答3}{55}
+求微分方程 $y''+(y')^2=1$ 满足 $y(0)=y'(0)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$，则 $p'=1-p^2$，$p(0)=0$。
+由变量分离 $\operatorname{artanh}p=x+C$ 得
+$p=\tanh x$。积分并使用 $y(0)=0$ 得
+$\boxed{y=\ln\cosh x}$。
+直接检验 $y'=\tanh x$，$y''=\operatorname{sech}^2x$，
+故 $y''+(y')^2=1$，且初值成立。
+也可令 \(w=e^y>0\)。由 \(w''=e^y[y''+(y')^2]=w\)，且
+\(w(0)=1,w'(0)=0\)，得 \(w=\cosh x\)。它处处为正，因而取对数得到全实轴上的唯一解。
+\end{solution}
+
+\problem{微分方程入门解答4}{55}
+求微分方程 $y''+y'-2y=(2x+1)e^x-2$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $1,-2$，齐次解 $C_1e^x+C_2e^{-2x}$。
+对指数项设 $y_1=e^xu(x)$，则
+$y_1''+y_1'-2y_1=e^x(u''+3u')$。
+令 $u=Ax^2+Bx$，比较
+$u''+3u'=6Ax+(2A+3B)=2x+1$，得
+$A=\frac13,\ B=\frac19$。
+常数项 $-2$ 对应特解 $y_2=1$。故
+\[
+\boxed{y=C_1e^x+C_2e^{-2x}
+ +e^x\left(\frac{x^2}{3}+\frac{x}{9}\right)+1}.
+\]
+分别代入线性算子 $D^2+D-2$，恰得题给右端。
+\end{solution}
+
+\problem{微分方程入门解答5}{55}
+设 $f(x)$ 二阶连续可导，且
+$\displaystyle f(x)-4\int_0^x t f(x-t)\,dt=e^x$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+换元 $u=x-t$，令
+$F(x)=\int_0^x(x-u)f(u)\,du$，则
+$F(0)=F'(0)=0$，$F''(x)=f(x)$。
+原方程等价于
+\[
+F''-4F=e^x,\qquad F(0)=F'(0)=0.
+\]
+其通解为 $F=Ae^{2x}+Be^{-2x}-\frac13e^x$。
+初值给出 $A+B=\frac13$、$2A-2B=\frac13$，
+解得 $A=\frac14,\ B=\frac1{12}$。
+因此
+\[
+\boxed{f(x)=F''(x)=e^{2x}+\frac13e^{-2x}-\frac13e^x}.
+\]
+由 $F''-4F=e^x$ 和两项零初值可逆推原积分方程，
+故不存在由求导造成的额外解。
+\end{solution}
+
+\section{微分方程：基础填空1—14（物理第55页）}
+
+\problem{微分方程基础填空1}{55}
+$xy'-2y=x^2\ln x$ 满足 $y(e)=e^2$ 的特解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$ 上除以 $x^3$，得
+$(y/x^2)'=(\ln x)/x$，故
+$y/x^2=\frac12(\ln x)^2+C$。
+代入 $x=e$ 得 $C=\frac12$，所以
+$\boxed{y=\frac{x^2}{2}\bigl[1+(\ln x)^2\bigr]}$。
+求导回代可得 $xy'-2y=x^2\ln x$。
+\end{solution}
+
+\problem{微分方程基础填空2}{55}
+微分方程 $xy'+2y=e^x$ 满足 $y(1)=0$ 的特解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+两边乘 $x$，得到 $(x^2y)'=xe^x$，
+故 $x^2y=(x-1)e^x+C$。由 $y(1)=0$ 得 $C=0$，
+所以 $\boxed{y=(x-1)e^x/x^2}$（取包含 $1$ 的 $x>0$ 区间）。
+\end{solution}
+
+\problem{微分方程基础填空3}{55}
+微分方程 $y'+y\tan x=\cos x$ 的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+在 $\cos x\ne0$ 的区间上，积分因子为 $\sec x$，
+故 $(y\sec x)'=1$，从而
+$\boxed{y=(x+C)\cos x}$。
+代入有 $y'+y\tan x=\cos x$。
+\end{solution}
+
+\problem{微分方程基础填空4}{55}
+微分方程 $\displaystyle\frac{dy}{dx}=\frac1{2x+y^2}$
+的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+将 $x$ 视为 $y$ 的函数，则 $dx/dy=2x+y^2$，
+即 $x_y-2x=y^2$。设多项式特解
+$x_p=Ay^2+By+D$，比较系数得
+$A=-\frac12,\ B=-\frac12,\ D=-\frac14$。
+故
+\[
+\boxed{x=Ce^{2y}-\frac12y^2-\frac12y-\frac14}.
+\]
+求导验证 $dx/dy=2x+y^2$；在 $2x+y^2\ne0$ 处
+可由反函数定理恢复题给 $dy/dx$。
+\end{solution}
+
+\problem{微分方程基础填空5}{55}
+微分方程 $xy'-y[\ln(xy)-1]=0$ 的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+原式要求 $xy>0$，从而 $x\ne0$。令 $u=xy>0$，
+则 $xy'=u'-u/x$，代入得
+$u'=u\ln u/x$。设 $w=\ln u$，有
+$w'=w/x$，故 $w=Cx$，即 $u=e^{Cx}$。
+因此 $\boxed{y=e^{Cx}/x}$（$x\ne0$）。
+其中 $C=0$ 亦包含 $xy\equiv1$ 的解。
+\end{solution}
+
+\problem{微分方程基础填空6}{55}
+微分方程 $y^2\,dx+(x^2-xy)\,dy=0$ 的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+在 $y\ne0$ 处视 $x=x(y)$，有
+$dx/dy=-(x/y)^2+x/y$。令 $v=x/y$，
+则 $y\,dv/dy=-v^2$。
+对 $v\ne0$ 分离变量得 $1/v=\ln|y|+C$，
+所以非零支的通积分为
+\[
+\boxed{\frac yx-\ln|y|=C}\quad(xy\ne0).
+\]
+分离变量时除去了 $v^2$，还须补上特解
+$\boxed{x=0}$；原微分形式亦允许 $\boxed{y=0}$。
+对通积分求微分可直接回代验证。
+
+以上通积分适用于 \(xy\ne0\)。若要求 \(y=y(x)\) 为可微图像，且在
+\(x_0\ne0\) 处取 \(y=0\)，可在该点附近把方程写成
+\(y'=-y^2/(x^2-xy)\)。右端在 \((x_0,0)\) 附近光滑，
+初值唯一性使图像在此处只能沿 \(y=0\)。
+非零支若趋于原点，则 \(y/x=\ln|y|+C\to-\infty\)，所以它也不能在原点
+与 \(y=0\) 拼成关于 \(x\) 的可微图像。
+\end{solution}
+
+\problem{微分方程基础填空7}{55}
+微分方程 $xy'=\sqrt{x^2-y^2}+y$（$x>0$）
+的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y/x$，$t=\ln x$，则 $|v|\le1$ 且
+$\mathrm dv/\mathrm dt=\sqrt{1-v^2}$。在 $-1<v<1$ 上积分得到
+$\arcsin v=t-c$，即 $v=\sin(t-c)$，其中
+$c-\pi/2<t<c+\pi/2$。
+边界还有常值解 $v=\pm1$。由于 $v$ 单调不减，任一含内部点的解在进入正弦段以前只能贴在 $v=-1$，离开正弦段后只能贴在 $v=1$。
+所以全部解可由 $y=xv(\ln x)$ 给出，其中 $v\equiv\pm1$，或将下式限制到所需区间：
+\[
+v(t)=\begin{cases}
+-1,&t\le c-\pi/2,\\
+\sin(t-c),&c-\pi/2<t<c+\pi/2,\\
+1,&t\ge c+\pi/2 .
+\end{cases}
+\]
+两个接点处正弦段导数均为零，拼接所得函数可微，代回满足原方程。
+\end{solution}
+
+\problem{微分方程基础填空8}{55}
+连续函数 $f(x)$ 满足
+$\displaystyle f(x)=3\int_0^x f(x-t)\,dt+2$，则 $f(x)=$\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+换元得 $f(x)=3\int_0^x f(u)\,du+2$，
+故 $f'(x)=3f(x)$ 且 $f(0)=2$。
+解得 $\boxed{f(x)=2e^{3x}}$。
+回代右端 $3\cdot\frac23(e^{3x}-1)+2=2e^{3x}$。
+\end{solution}
+
+\problem{微分方程基础填空9}{55}
+设连续函数 $f(x)$ 满足
+$\displaystyle f(x)=\int_0^{2x}f\!\left(\frac t2\right)dt+e^x$，
+则 $f(x)=$\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+令 $u=t/2$，原式化为
+$f(x)=2\int_0^xf(u)\,du+e^x$，
+从而 $f'-2f=e^x$、$f(0)=1$。
+积分因子 $e^{-2x}$ 给出
+$(e^{-2x}f)'=e^{-x}$，故
+$\boxed{f(x)=2e^{2x}-e^x}$。
+回代积分式直接成立。
+\end{solution}
+
+\problem{微分方程基础填空10}{55}
+设 $f(x)$ 可导，且
+$\displaystyle\int_0^1[f(x)+xf(xt)]\,dt=1$，
+则 $f(x)=$\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+当 $x\ne0$ 时换元 $u=xt$，得
+$\int_0^1xf(xt)\,\mathrm dt=\int_0^xf(u)\,\mathrm du$；
+$x<0$ 时后一积分按从 $0$ 到负数 $x$ 的方向计算。
+$x=0$ 时这两个积分都等于零。因此有
+$f(x)+\int_0^xf(u)\,du=1$。
+令 $x=0$ 得 $f(0)=1$；求导得 $f'+f=0$。
+故 $\boxed{f(x)=e^{-x}}$，回代得
+$e^{-x}+\int_0^xe^{-u}\,du=1$。
+\end{solution}
+
+\problem{微分方程基础填空11}{55}
+微分方程 $y''+4y=4x-8$ 的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $\pm2i$，齐次解
+$C_1\cos2x+C_2\sin2x$。
+设特解 $ax+b$，由 $4(ax+b)=4x-8$
+得 $a=1,b=-2$。故
+$\boxed{y=C_1\cos2x+C_2\sin2x+x-2}$。
+\end{solution}
+
+\problem{微分方程基础填空12}{55}
+设 $y=y(x)$ 过原点，在原点处的切线平行于直线
+$y=2x+1$，又满足 $y''-6y'+9y=e^{3x}$，求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+初值为 $y(0)=0,\ y'(0)=2$。
+齐次特征根 $3$ 为二重根，令 $y=e^{3x}u$，
+则 $y''-6y'+9y=e^{3x}u''$，故 $u''=1$，
+$u=\frac12x^2+C_1x+C_2$。
+初值给出 $C_2=0,C_1=2$，于是
+$\boxed{y=e^{3x}(2x+\frac12x^2)}$。
+\end{solution}
+
+\problem{微分方程基础填空13}{55}
+设微分方程 $y''-3y'+ay=-5e^{-x}$ 的特解形式为
+$Axe^{-x}$，则其通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+直接代入 \(y=Axe^{-x}\) 并消去 \(e^{-x}\)，得到
+\(A[(a+4)x-5]=-5\)。比较常数项知 \(A=1\)，再比较一次项知 \(a=-4\)，
+故 \(-1\) 确为齐次特征根。
+特征方程 $(\lambda+1)(\lambda-4)=0$。
+直接计算 $(D^2-3D-4)(xe^{-x})=-5e^{-x}$，
+故 $A=1$。通解为
+$\boxed{y=C_1e^{4x}+C_2e^{-x}+xe^{-x}}$。
+\end{solution}
+
+\problem{微分方程基础填空14}{55}
+一阶非齐次线性微分方程 $y'+a(x)y=b(x)$ 有特解
+$y_1=e^x-\sqrt{x^2+1}$、$y_2=e^x+\sqrt{x^2+1}$，
+求 $a(x),b(x)$。
+\end{tcolorbox}
+\begin{solution}
+两特解相减得 $z=2\sqrt{x^2+1}$，
+满足齐次方程 $z'+a(x)z=0$，所以
+\[
+\boxed{a(x)=-\frac{x}{x^2+1}}.
+\]
+代入任一特解，例如 $y_2$，得到
+\[
+b=y_2'+ay_2
+=e^x+\frac{x}{\sqrt{x^2+1}}
+-\frac{x}{x^2+1}(e^x+\sqrt{x^2+1})
+=\boxed{\frac{x^2-x+1}{x^2+1}e^x}.
+\]
+代入 $y_1$ 亦得到同一 $b$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/44-微分方程入门解答与基础填空物理55页.tex
+
+
+% >>> SOURCE chapters/高等数学/45-微分方程基础填空选择物理56页.tex
+% 原扫描PDF物理第56页（印刷第48页），2023汤家凤1800·数学二。
+% 基础填空15—18、基础选择1—7；共11个独立原书题号。
+\section{微分方程：基础填空15—18（物理第56页）}
+
+\problem{微分方程基础填空15}{56}
+以 $y=C_1e^{-2x}+C_2e^x+\cos x$ 为通解的二阶常系数
+非齐次线性微分方程为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $-2,1$，故左端算子为
+$(D+2)(D-1)=D^2+D-2$。
+对特解 $\cos x$ 作用，得
+$(D^2+D-2)\cos x=-3\cos x-\sin x$。
+因此所求方程为
+\[
+\boxed{y''+y'-2y=-3\cos x-\sin x}.
+\]
+它的齐次解空间恰由 $e^{-2x},e^x$ 张成，故题给式确为通解。
+\end{solution}
+
+\problem{微分方程基础填空16}{56}
+设 $f(x)$ 在 $[0,+\infty)$ 上连续，其原函数为 $F(x)$，
+满足 $F(0)=0$ 且 $f(x)+2F(x)=2$，求
+$\displaystyle\int_0^{+\infty}x^3f(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+因 $F'=f$，条件化为 $F'+2F=2$，$F(0)=0$。
+解得 $F=1-e^{-2x}$，所以 $f=2e^{-2x}$。
+利用伽马积分或三次分部积分，
+\[
+\int_0^\infty x^3f(x)\,dx
+=2\int_0^\infty x^3e^{-2x}\,dx
+=2\frac{3!}{2^4}
+=\boxed{\frac34}.
+\]
+指数衰减保证反常积分收敛。
+\end{solution}
+
+\problem{微分方程基础填空17}{56}
+微分方程 $(2x+3)y''=4y'$ 的通解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$，则 $(2x+3)p'=4p$。
+在 \(2x+3\ne0\) 的区间上，
+\[
+\left(\frac{p}{(2x+3)^2}\right)'
+=\frac{(2x+3)p'-4p}{(2x+3)^3}=0,
+\]
+故 \(p=C(2x+3)^2\)，其中 \(C=0\) 也允许。积分得
+\[
+\boxed{y=C_1(2x+3)^3+C_2}.
+\]
+常值解对应 $C_1=0$。若区间跨过 $x=-3/2$，则在两侧可以分别选 $C_1^-,C_1^+$，连续性只要求两侧的 $C_2$ 相同。一次、二次导数在接点均为零，这样拼接仍为二阶可导解。
+\end{solution}
+
+\problem{微分方程基础填空18}{56}
+微分方程 $yy''=1+(y')^2$ 满足初始条件
+$y(0)=1,\ y'(0)=0$ 的特解为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+\begin{solution}
+原方程要求 $y$ 不为零。因 $y(0)=1$，在含初始点的解区间上 $y>0$。
+直接求导：
+\[
+\left(\frac{1+(y')^2}{y^2}\right)'
+=\frac{2y'}{y^3}\bigl[yy''-1-(y')^2\bigr]=0 .
+\]
+由初值，该常量为 $1$。故 $1+(y')^2=y^2$，
+再代回原方程得 $y''=y$。由 $y(0)=1$、$y'(0)=0$ 得
+$\boxed{y=\cosh x}$；此函数在全实轴满足原方程和初值。
+\end{solution}
+
+\section{微分方程：基础选择1—7（物理第56页）}
+
+\problem{微分方程基础选择1}{56}
+设 $y_1(x),y_2(x)$ 为一阶非齐次线性微分方程
+$y'+p(x)y=q(x)$ 的两个特解，且
+$ky_1(x)+ly_2(x)$ 为 $y'+p(x)y=0$ 的特解，
+$ky_1(x)-2ly_2(x)$ 为 $y'+p(x)y=q(x)$ 的特解，
+则（\quad）。
+(A) $k=\frac13,l=\frac13$；
+(B) $k=\frac13,l=-\frac13$；
+(C) $k=-\frac13,l=-\frac13$；
+(D) $k=-\frac13,l=\frac13$。
+\end{tcolorbox}
+\begin{solution}
+记 $L[y]=y'+p(x)y$，因 $L[y_1]=L[y_2]=q$，
+由线性性得 $L[ky_1+ly_2]=(k+l)q=0$、
+$L[ky_1-2ly_2]=(k-2l)q=q$。
+方程非齐次，$q$ 不恒为零，因此
+$k+l=0,\ k-2l=1$，解得
+$\boxed{k=\frac13,\ l=-\frac13}$，选 $\boxed{\text{(B)}}$。
+\end{solution}
+
+\problem{微分方程基础选择2}{56}
+以 $y_0=(2+3x)e^{-x}$ 为特解的二阶常系数
+齐次线性微分方程为（\quad）。
+(A) $y''-y'-2y=0$；
+(B) $y''+y'-2y=0$；
+(C) $y''-2y'+y=0$；
+(D) $y''+2y'+y=0$。
+\end{tcolorbox}
+\begin{solution}
+特解含 $e^{-x}$ 与 $xe^{-x}$，故 $-1$ 为二重特征根。
+特征多项式为 $(\lambda+1)^2$，因此选
+$\boxed{\text{(D)}:\ y''+2y'+y=0}$。
+亦可直接计算 $(D+1)^2[(2+3x)e^{-x}]=0$。
+\end{solution}
+
+\problem{微分方程基础选择3}{56}
+设三阶常系数齐次线性微分方程有特解
+$y_1=e^x,\ y_2=2xe^x,\ y_3=3e^{-x}$，则该方程为（\quad）。
+(A) $y'''-y''-y'+y=0$；
+(B) $y'''+y''-y'-y=0$；
+(C) $y'''+2y''-y'-2y=0$；
+(D) $y'''-2y''-y'+2y=0$。
+\end{tcolorbox}
+\begin{solution}
+由 $e^x,xe^x$ 知特征根 $1$ 至少为二重根，
+由 $e^{-x}$ 知另有特征根 $-1$。
+三阶特征多项式因此为
+$(\lambda-1)^2(\lambda+1)
+=\lambda^3-\lambda^2-\lambda+1$。
+故选 $\boxed{\text{(A)}}$。
+三个给定特解线性无关，确实张成全部齐次解空间。
+\end{solution}
+
+\problem{微分方程基础选择4}{56}
+微分方程 $y''-4y=e^{2x}+x$ 的特解形式为（\quad）。
+(A) $ae^{2x}+bx+c$；
+(B) $ax^2e^{2x}+bx+c$；
+(C) $axe^{2x}+bx^2+cx$；
+(D) $axe^{2x}+bx+c$。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $\pm2$，指数强迫项 $e^{2x}$
+与齐次解共振一次，应设 $axe^{2x}$。
+多项式强迫项 $x$ 与特征根 $0$ 不共振，
+应设 $bx+c$。故选 $\boxed{\text{(D)}}$。
+检验 $(D^2-4)(xe^{2x})=4e^{2x}$，
+$(D^2-4)(bx+c)=-4bx-4c$，均能匹配右端。
+\end{solution}
+
+\problem{微分方程基础选择5}{56}
+微分方程 $y''-y'-6y=(x+1)e^{-2x}$ 的特解形式为（\quad）。
+(A) $(ax+b)e^{-2x}$；
+(B) $ax^2e^{-2x}$；
+(C) $(ax^2+bx)e^{-2x}$；
+(D) $x^2(ax+b)e^{-2x}$。
+\end{tcolorbox}
+\begin{solution}
+齐次特征多项式
+$\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)$，
+故 $-2$ 是单根。右端为一次多项式乘 $e^{-2x}$，
+须乘额外的 $x$，设
+$\boxed{(ax^2+bx)e^{-2x}}$，选 $\boxed{\text{(C)}}$。
+计算 $(D^2-D-6)[e^{-2x}u]
+=e^{-2x}(u''-5u')$，令 \(u=ax^2+bx\)，有 \(u''-5u'=-10ax+2a-5b\)。
+比较系数得 \(a=-1/10,\ b=-6/25\)。两者均非零，且代回确得 \(x+1\)。
+\end{solution}
+
+\problem{微分方程基础选择6}{56}
+微分方程 $y''-4y=x+2$ 的通解为（\quad）。
+(A) $(C_1+C_2x)e^{2x}-\frac14x-\frac12$；
+(B) $(C_1+C_2x)e^{-2x}-\frac14x-\frac12$；
+(C) $C_1e^{-2x}+C_2e^{2x}-\frac14x$；
+(D) $C_1e^{-2x}+C_2e^{2x}-\frac14x-\frac12$。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $\pm2$，齐次解
+$C_1e^{-2x}+C_2e^{2x}$。
+设一次多项式特解 $y_p=ax+b$，则
+$-4(ax+b)=x+2$，得 $a=-\frac14,b=-\frac12$。
+所以
+$\boxed{y=C_1e^{-2x}+C_2e^{2x}-\frac14x-\frac12}$，
+选 $\boxed{\text{(D)}}$。
+\end{solution}
+
+\problem{微分方程基础选择7}{56}
+设 $y=y(x)$ 为微分方程
+$2xy\,dx+(x^2-1)\,dy=0$ 满足初始条件
+$y(0)=1$ 的特解，则
+$\displaystyle\int_0^{1/2}y(x)\,dx=$（\quad）。
+(A) $-\ln3$；(B) $\ln3$；
+(C) $-\frac12\ln3$；(D) $\frac12\ln3$。
+\end{tcolorbox}
+\begin{solution}
+左端恰为 $d[(x^2-1)y]$，
+故 $(x^2-1)y=C$。由 $y(0)=1$ 得 $C=-1$，
+于是 $y(x)=1/(1-x^2)$（$|x|<1$）。
+因此
+\[
+\int_0^{1/2}y(x)\,dx
+=\left[\frac12\ln\frac{1+x}{1-x}\right]_0^{1/2}
+=\boxed{\frac12\ln3},
+\]
+选 $\boxed{\text{(D)}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/45-微分方程基础填空选择物理56页.tex
+
+
+% >>> SOURCE chapters/高等数学/46-微分方程基础选择解答物理57页.tex
+% 原书：2023汤家凤接力题典1800·数学二，扫描PDF物理第57页（印刷第49页）。
+% 题型：微分方程基础选择8，基础解答1—20；共21个原书独立题号。
+% 每个题框与一个独立solution一一对应；扫描第57页逐题核对。
+\section{微分方程：基础选择8（物理第57页）}
+\problem{微分方程基础选择8}{57}
+设 $\varphi_1(x),\varphi_2(x)$ 为一阶非齐次线性微分方程
+$y'+P(x)y=Q(x)$ 的两个线性无关的特解，则该方程的通解为（\quad）。
+(A) $C[\varphi_1(x)+\varphi_2(x)]$；
+(B) $C[\varphi_1(x)-\varphi_2(x)]$；
+(C) $C[\varphi_1(x)-\varphi_2(x)]+\varphi_2(x)$；
+(D) $[\varphi_1(x)-\varphi_2(x)]+C\varphi_2(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 $L[y]=y'+P(x)y$。由于 $L[\varphi_1]=L[\varphi_2]=Q$，
+差 $\varphi_1-\varphi_2$ 满足齐次方程。两个特解线性无关，
+故此差不恒为零；一阶齐次解空间维数为一，因而
+\[
+\boxed{y=\varphi_2(x)+C[\varphi_1(x)-\varphi_2(x)]},
+\]
+选择 $\boxed{\mathrm{(C)}}$。代回 $L$ 得 $Q+C(Q-Q)=Q$。
+若在连通区间上看选项，(A) 与 (D) 的左端分别为 \(2CQ\) 与 \(CQ\)，
+只在某个固定 \(C\) 值给出特解；(B) 的左端恒为零。(C) 则对任意实数 \(C\) 保留右端 \(Q\)。
+\end{solution}
+
+\section{微分方程：基础解答1—20（物理第57页）}
+\problem{微分方程基础解答1}{57}
+求微分方程 $\displaystyle\frac{dy}{dx}=1+x+y+xy$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+右端为 $(1+x)(1+y)$，分离变量并积分：
+$\frac{dy}{1+y}=(1+x)\,dx$，故
+$\ln|1+y|=x+\frac{x^2}{2}+C_0$。
+吸收指数常数，得
+\[
+\boxed{y=Ce^{x+x^2/2}-1,\quad C\in\mathbb R}.
+\]
+$C=0$ 包含分离变量时可能漏掉的常值解 $y=-1$；
+求导回代得 $y'=(1+x)(y+1)$。
+\end{solution}
+
+\problem{微分方程基础解答2}{57}
+求微分方程 $\displaystyle xy'=y\ln\frac yx$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 且 $y/x>0$ 的区间，设 $u=y/x>0$，
+则 $y'=u+xu'$，代入得 $xu'=u(\ln u-1)$。
+令 $v=\ln u$，便有 $xv'=v-1$，所以
+$(v-1)/x=C$，即 $v=1+Cx$。于是
+\[
+\boxed{y=xe^{1+Cx}}\qquad(x\ne0,\ y/x>0).
+\]
+直接代入：$xy'=xe^{1+Cx}(1+Cx)=y\ln(y/x)$。
+\end{solution}
+
+\problem{微分方程基础解答3}{57}
+求微分方程 $(y-x^3)\,dx-2x\,dy=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+当 $x\ne0$ 时，方程化为
+$y'-\frac{1}{2x}y=-\frac{x^2}{2}$。
+齐次解为 $C\sqrt{|x|}$；取多项式特解 $Ax^3$，
+有 $(3-\frac12)Ax^2=-x^2/2$，故 $A=-1/5$。
+\[
+\boxed{y=C\sqrt{|x|}-\frac{x^3}{5}\quad(x>0\text{ 或 }x<0)}.
+\]
+求导可核验 $2xy'=y-x^3$。
+如果解区间包含 $x=0$，原方程先给 $y(0)=0$。
+两侧的 $\sqrt{|x|}$ 项若有任一非零系数，则相应差商无有限极限。
+故跨过 $0$ 的可微图像只有 $\boxed{y=-x^3/5}$，代入也满足 $x=0$ 处的方程。
+\end{solution}
+
+\problem{微分方程基础解答4}{57}
+求微分方程 $y^2\,dx+(2xy+y^2)\,dy=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+注意
+$d(xy^2+\frac13y^3)
+=y^2\,dx+(2xy+y^2)\,dy$。
+因此原方程是全微分方程，通解为
+\[
+\boxed{xy^2+\frac13y^3=C}.
+\]
+此隐式关系也包含 $y\equiv0$（取 $C=0$），
+没有在推导中除以 $y$。
+\end{solution}
+
+\problem{微分方程基础解答5}{57}
+求微分方程 $\displaystyle\cos y\,\frac{dy}{dx}
+-\cos x\sin^2y=\sin y$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\sin y$，则 $u'=\cos y\,y'$，
+方程成为 $u'=u+\cos x\,u^2$。
+若 $u\equiv0$，得到常值解 $y\equiv k\pi$。
+若 $u\ne0$，设 $v=1/u$，则
+$v'+v=-\cos x$。积分因子为 $e^x$，
+\[
+(e^xv)'=-e^x\cos x,\quad
+e^xv=C-\frac{e^x}{2}(\sin x+\cos x).
+\]
+故非零分支的隐式通解为
+\[
+\boxed{\frac1{\sin y}=Ce^{-x}-\frac{\sin x+\cos x}{2}},
+\quad \sin y\ne0.
+\]
+在 \(|\sin y|<1\) 的点，可由局部反正弦分支恢复可微解；
+应选定其中一支，不能在内部任意变换反正弦分支。
+若解区间内有 \(\sin y=\pm1\)，原方程在该点要求
+\(\cos x=-\sin y\)。再由 \(u'=u+\cos x\,u^2\) 得 \(u'=u''=0\)，
+把该光滑方程再求导得到 \(u^{(3)}=-\cos x=u=\pm1\)。
+因此 \(u=\pm1\) 在该点附近必有一侧越出 \([-1,1]\)，与 \(u=\sin y\) 矛盾。
+故这些点不能是实解开区间的内点。上述非零分支和 \(y\equiv k\pi\) 给出所有解。
+\end{solution}
+
+\problem{微分方程基础解答6}{57}
+求微分方程 $\displaystyle xy\,\frac{dy}{dx}=x^2+y^2$
+满足初始条件 $y(e)=2e$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $u=y^2$，则 $\frac x2u'=x^2+u$，即
+$u'-\frac2xu=2x$。在 $x>0$ 上乘积分因子 $x^{-2}$，
+得 $(u/x^2)'=2/x$，故
+$u=x^2(2\ln x+C)$。
+由 $u(e)=4e^2$ 得 $C=2$；选取初值对应的正根：
+\[
+\boxed{y=x\sqrt{2(1+\ln x)},\qquad x>e^{-1}}.
+\]
+回代 $xyy'=x^2+y^2$，且 $y(e)=2e$。
+
+当 \(x\downarrow e^{-1}\) 时解趋于 \(0\)。任何连续延拓都须在
+\(x=e^{-1}\) 取 \(y=0\)，但此时代入原方程会得到 \(0=e^{-2}\)。
+因此 \((e^{-1},+\infty)\) 是包含初值点的最大实解区间。
+\end{solution}
+
+\problem{微分方程基础解答7}{57}
+求微分方程 $x^2y'+xy=y^2$ 满足初始条件
+$y(1)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在初值邻域 $x\ne0,y\ne0$，设 $v=1/y$。
+方程化为 $v'-v/x=-1/x^2$，
+从而 $(v/x)'=-1/x^3$。积分得
+$v=\frac1{2x}+Cx$；由 $v(1)=1$ 得 $C=\frac12$。
+因此
+\[
+\boxed{y=\frac{2x}{1+x^2}}
+\quad\text{（含初值的正半轴上）}.
+\]
+求导得 $x^2y'+xy=4x^2/(1+x^2)^2=y^2$。
+若要求在整个实轴上求可微解，右侧差商给出 \(y(0)=0,\ y'(0)=2\)。
+在 \(x<0\) 上，一阶方程的解若有零点则恒零，但恒零与左侧差商为 \(2\) 不相容。
+因此同样使用倒数代换，左半轴可取 \(y=2x/(1+Bx^2)\)。
+这类解在 \(0\) 可一阶拼接，且要在整个负半轴无极点需 \(B\ge0\)。
+所以全实轴延拓一般不唯一。
+\end{solution}
+
+\problem{微分方程基础解答8}{57}
+求微分方程 $\displaystyle\frac{dy}{dx}=\frac1{2x+y}$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+在 $2x+y\ne0$ 的解段上反解 $x$ 为 $y$ 的函数：
+$\frac{dx}{dy}=2x+y$。
+由 $(xe^{-2y})'=ye^{-2y}$，
+\[
+xe^{-2y}=-\left(\frac y2+\frac14\right)e^{-2y}+C.
+\]
+故隐式通解为
+\[
+\boxed{4x+2y+1=Ce^{2y}},\qquad 2x+y\ne0.
+\]
+隐式求导得 $4+2y'=2Ce^{2y}y'$，
+代入等式即 $y'=1/(2x+y)$。
+\end{solution}
+
+\problem{微分方程基础解答9}{57}
+求微分方程 $\displaystyle\frac{dy}{dx}=\frac1{(x+y)^2}$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+设 $u=x+y$，则 $u'=1+1/u^2$，
+故 $dx/du=u^2/(1+u^2)$。
+积分得 $x=u-\arctan u+C$，整理为
+\[
+\boxed{\arctan(x+y)-y=C},\qquad x+y\ne0.
+\]
+求导：$(1+y')/[1+(x+y)^2]-y'=0$，
+即 $y'=1/(x+y)^2$。
+\end{solution}
+
+\problem{微分方程基础解答10}{57}
+设 $y=e^x$ 为微分方程 $xy'+P(x)y=x$ 的解，
+求此方程满足初始条件 $y(\ln2)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+将 $e^x$ 代入，得 $xe^x+P(x)e^x=x$，
+所以 $P(x)=x(e^{-x}-1)$。
+对 $x\ne0$，方程为 $y'+(e^{-x}-1)y=1$，
+积分因子为 $\mu=e^{-e^{-x}-x}$。
+由 $(\mu y)'=\mu$，又
+$\int\mu\,dx=e^{-e^{-x}}+C$，
+\[
+y=e^x\bigl(1+Ce^{e^{-x}}\bigr).
+\]
+代 $x=\ln2$ 得 $C=-e^{-1/2}$，故
+\[
+\boxed{y=e^x\left[1-\exp\!\left(e^{-x}-\frac12\right)\right]}.
+\]
+该表达式光滑，并满足原方程在 \(x=0\) 的等式 \(0=0\)。
+若要求解在包含零点的区间上可微，两侧分别可用通式 \(e^x(1+C_\pm e^{e^{-x}})\)；
+它们在零点的极限分别为 \(1+eC_\pm\)。连续性迫使两常数相同，
+因此含初值的正支有唯一的全实轴可微延拓。
+\end{solution}
+
+\problem{微分方程基础解答11}{57}
+设 $f(x)$ 在 $[0,1]$ 上连续且满足
+$f(0)=1,\ f'(x)-f(x)=a(x-1)$。
+求由 $y=f(x),x=0,x=1,y=0$ 围成的平面区域绕
+$x$ 轴旋转一周所得旋转体的体积最小时的 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+解一阶线性方程：$f(x)=Ce^x-ax$；
+由 $f(0)=1$ 得 $C=1$。即 $f(x)=e^x-ax$。
+旋转体积按截面圆盘法（不受 $f$ 的正负影响）为
+\[
+V(a)=\pi\int_0^1(e^x-ax)^2\,dx.
+\]
+其二阶导数 $V''(a)=2\pi\int_0^1x^2\,dx=2\pi/3>0$。
+一阶条件为
+$a=\frac{\int_0^1xe^x\,dx}{\int_0^1x^2\,dx}
+=\frac{1}{1/3}=3$，是唯一全局最小值。
+\[
+\boxed{f(x)=e^x-3x}.
+\]
+
+这里体积包含 $[0,1]$ 上曲线与横轴之间的全部区域。
+在最优参数 $a=3$ 下，$f(0)>0$、$f(1)=e-3<0$，两部分的旋转截面
+分属不同的 $x$ 值，体积可以相加。若另外要求曲线在整个区间内非负，
+由 $e^x/x$ 在 $(0,1]$ 单调递减知须有 $a\le e$；
+此时 $V(a)$ 在 $a\le e$ 上递减，受限问题的最优参数为 $a=e$。
+\end{solution}
+
+\problem{微分方程基础解答12}{57}
+设 $x>0$ 时 $f(x)$ 可导，且满足
+$\displaystyle f(x)=1+\frac1x\int_1^x f(t)\,dt$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+两边乘 $x$，得 $xf(x)=x+\int_1^x f(t)\,dt$。
+求导得到 $f+xf'=1+f$，即 $xf'=1$，
+所以 $f(x)=\ln x+C$。
+原积分方程在 $x=1$ 给出 $f(1)=1$，故
+\[
+\boxed{f(x)=1+\ln x}\quad(x>0).
+\]
+回代：$\int_1^x(1+\ln t)\,dt=x\ln x$，完全符合。
+\end{solution}
+
+\problem{微分方程基础解答13}{57}
+设 $\displaystyle f(x)=e^x-\int_0^x(x-t)f(t)\,dt$，
+其中 $f(x)$ 连续，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+由连续性可两次求导：
+$f'=e^x-\int_0^x f(t)\,dt$，
+$f''=e^x-f$。原式及其一阶导数在 $x=0$
+给出 $f(0)=f'(0)=1$。
+解 $f''+f=e^x$，特解为 $e^x/2$，
+齐次解为 $A\cos x+B\sin x$。
+初值决定 $A=B=1/2$，故
+\[
+\boxed{f(x)=\frac{e^x+\cos x+\sin x}{2}}.
+\]
+其满足 $f''+f=e^x$ 和上述两项初值，
+两次积分即可恢复原积分方程。
+\end{solution}
+
+\problem{微分方程基础解答14}{57}
+设当 $x>0$ 时 $f(x)$ 满足
+$\displaystyle\int_1^x f(t)\,dt-f(x)=x$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+若将原式中的定积分按通常黎曼积分理解，\(f\) 在正半轴每个紧区间上可积，
+故原函数 \(x\mapsto\int_1^x f(t)\,\mathrm dt\) 连续。
+原等式先推出 \(f(x)=\int_1^x f(t)\,\mathrm dt-x\) 连续，
+再由微积分基本定理得到 \(f\) 可导。求导得 $f-f'=1$，
+故 $f'=f-1$，其通解为 $f=1+Ce^x$。
+令 $x=1$，原式左边为 $-f(1)$，故 $f(1)=-1$，
+于是 $C=-2e^{-1}$。
+\[
+\boxed{f(x)=1-2e^{x-1}}\quad(x>0).
+\]
+回代 $\int_1^x f(t)\,dt=(x-1)-2(e^{x-1}-1)$，
+减去 $f(x)$ 恰为 $x$。
+\end{solution}
+
+\problem{微分方程基础解答15}{57}
+设二阶常系数齐次线性微分方程以
+$y_1=e^{2x}$、$y_2=2e^{-x}-3e^{2x}$ 为特解，
+求该微分方程。
+\end{tcolorbox}
+\begin{solution}
+由线性性，$e^{2x}$ 和
+$\frac12(y_2+3y_1)=e^{-x}$ 都是特解，
+且线性无关。因此特征根为 $2,-1$，
+特征多项式 $(\lambda-2)(\lambda+1)=\lambda^2-\lambda-2$。
+\[
+\boxed{y''-y'-2y=0}.
+\]
+直接回代两个给定函数均为零。
+\end{solution}
+
+\problem{微分方程基础解答16}{57}
+求微分方程 $y''+2y'-3y=(2x+1)e^x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征方程 $(\lambda-1)(\lambda+3)=0$，
+故 $y_h=C_1e^x+C_2e^{-3x}$。
+令特解 $y_p=e^xv$，则
+$y_p''+2y_p'-3y_p=e^x(v''+4v')$。
+取 $v=Ax^2+Bx$，比较 $v''+4v'=2x+1$：
+$8A=2,\ 2A+4B=1$，得 $A=1/4,B=1/8$。
+因此
+\[
+\boxed{y=C_1e^x+C_2e^{-3x}
++e^x\left(\frac{x^2}{4}+\frac{x}{8}\right)}.
+\]
+\end{solution}
+
+\problem{微分方程基础解答17}{57}
+求微分方程 $y''-2y'-e^{2x}=0$ 满足初始条件
+$y(0)=1,\ y'(0)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y'$，则 $(ve^{-2x})'=1$，
+故 $v=e^{2x}(x+C)$。由 $v(0)=1$ 得 $C=1$。
+积分得 $y=e^{2x}(\frac x2+\frac14)+C_2$，
+由 $y(0)=1$ 得 $C_2=3/4$。
+\[
+\boxed{y=\frac{(2x+1)e^{2x}+3}{4}}.
+\]
+求导 $y'=e^{2x}(x+1)$，可验初值及 $y''-2y'=e^{2x}$。
+\end{solution}
+
+\problem{微分方程基础解答18}{57}
+求微分方程 $y''+4y'+4y=e^{ax}$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根 $-2$ 为二重根，
+$y_h=(C_1+C_2x)e^{-2x}$。
+若 $a\ne-2$，设 $y_p=Ae^{ax}$，则
+$(a+2)^2A=1$。
+若 $a=-2$，因二重共振设
+$y_p=Ax^2e^{-2x}$，代回得 $2A=1$。
+综上
+\[
+\boxed{
+y=\begin{cases}
+(C_1+C_2x)e^{-2x}+\dfrac{e^{ax}}{(a+2)^2},&a\ne-2,\\[3pt]
+e^{-2x}(C_1+C_2x+\dfrac{x^2}{2}),&a=-2.
+\end{cases}}
+\]
+
+也可统一令 \(v=e^{2x}y\)。左端恰为 \(e^{-2x}v''\)，故
+\(v''=e^{(a+2)x}\)。当 \(a\ne-2\) 时连续积分两次得到
+\(v=C_1+C_2x+e^{(a+2)x}/(a+2)^2\)；当 \(a=-2\) 时则有
+\(v=C_1+C_2x+x^2/2\)。这也直接验证两类解都包含两项独立积分常数。
+\end{solution}
+
+\problem{微分方程基础解答19}{57}
+求微分方程 $y''+y=x^2+3+\cos x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次解 $C_1\cos x+C_2\sin x$。
+对 $x^2+3$，特解为 $x^2+1$，因为
+$(D^2+1)(x^2+1)=x^2+3$。
+对共振强迫 $\cos x$，取特解
+$\frac x2\sin x$，因
+$(D^2+1)(x\sin x)=2\cos x$。
+故
+\[
+\boxed{y=C_1\cos x+C_2\sin x+x^2+1+\frac x2\sin x}.
+\]
+\end{solution}
+
+\problem{微分方程基础解答20}{57}
+设 $f(x)$ 在 $[0,+\infty)$ 上连续，且 $f(0)>0$。
+设 $f(x)$ 在 $[0,x]$ 上的平均值等于 $f(0)$
+与 $f(x)$ 的几何平均数，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 $a=f(0)>0$。条件为
+$\int_0^x f(t)\,dt=x\sqrt{a f(x)}$（$x>0$）。
+实数几何平均要求 $f(x)\ge0$。又 $f$ 在零点邻域正，
+故积分起初为正；若 $f$ 首次在 $x_0>0$ 取零，
+则左端为正而右端为零，矛盾。于是 $f(x)>0$。
+设 $u(x)=\sqrt{f(x)/a}>0$，则
+$\int_0^x u(t)^2dt=xu(x)$。
+右端给出 $u$ 在 $x>0$ 可导，求导得
+$u^2=u+xu'$，即 $xu'=u(u-1)$。
+由于 \(u>0\)，取 \(v=1-1/u\)，直接算得 \(xv'=v\)。
+因此 \((v/x)'=0\) 对 \(x>0\) 成立，得到 \(1-1/u=Cx\)，其中 \(C=0\) 对应 \(u\equiv1\)，
+所以 $u=1/(1-Cx)$。
+由 $u>0$ 且定义于整个 $[0,+\infty)$，须 $C\le0$。
+令 $b=-C\ge0$，得
+\[
+\boxed{f(x)=\frac{a}{(1+bx)^2},\quad a>0,\ b\ge0}.
+\]
+反验：$\int_0^x f(t)dt=ax/(1+bx)
+=x\sqrt{a f(x)}$，$b=0$ 亦成立。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/46-微分方程基础选择解答物理57页.tex
+
+
+% >>> SOURCE chapters/高等数学/47-微分方程基础解答物理58页.tex
+% 原书：2023汤家凤接力题典1800·数学二，扫描PDF物理第58页（印刷第50页）。
+% 微分方程基础解答21—26；第21题题干从前一页续接，共6个独立原书题号。
+\section{微分方程：基础解答21—26（物理第58页）}
+
+\problem{微分方程基础解答21}{57--58}
+设曲线 $L$ 位于平面第一象限内，$L$ 上任意一点 $M$
+处的切线与 $y$ 轴总相交，交点为 $A$，
+已知 $|MA|=|OA|$，且 $L$ 经过点
+$\bigl(\frac32,\frac32\bigr)$，求 $L$ 的方程。
+\end{tcolorbox}
+\begin{solution}
+设 $M=(x,y)$，其中 $x,y>0$，切线的纵截距为
+$A=(0,y-xy')$。故
+$|MA|^2=x^2(1+y'^2)$，$|OA|^2=(y-xy')^2$。
+由题设平方并消去 $x^2y'^2$ 得
+$y^2-2xyy'=x^2$，即
+\[
+y'=\frac{y^2-x^2}{2xy}.
+\]
+令 $u=y/x$，则 $y'=u+xu'$，
+故 $xu'=-(u^2+1)/(2u)$。
+积分 $2u\,du/(1+u^2)=-dx/x$ 得
+$x(1+u^2)=C$，即 $x^2+y^2=Cx$。
+代入 $(3/2,3/2)$ 得 $C=3$。因此
+\[
+\boxed{L:\ x^2+y^2=3x,\quad x>0,\ y>0}.
+\]
+此圆弧的切线纵截距为
+$y-xy'=(x^2+y^2)/(2y)>0$，
+并满足原始（非平方）长度等式。
+\end{solution}
+
+\problem{微分方程基础解答22}{58}
+一半球形雪堆融化速度与半球的表面积成正比，
+比例系数为 $k>0$。设融化过程中形状不变，
+半径为 $r_0$ 的雪堆融化3小时后体积为原来的
+$\frac18$，求全部融化需要的时间。
+\end{tcolorbox}
+\begin{solution}
+半球体积 $V=\frac23\pi r^3$，
+其表面积与 $r^2$ 成正比（若仅计暴露曲面为 $2\pi r^2$）。
+设 $-dV/dt=kr^2c$，其中 $c>0$ 为固定面积系数。
+由 $dV/dr=2\pi r^2$，得
+$dr/dt=-kc/(2\pi)$，即半径随时间匀速缩小。
+3小时后 $V/V_0=1/8$，故 $r/r_0=1/2$，
+说明半径在3小时内缩小一半。
+所以总融化时间为
+\[
+\boxed{T=6\text{ 小时}}.
+\]
+不论是否把底面计入面积，比例系数只改变融化速率，
+不改变由已知3小时观测确定的总时间。
+\end{solution}
+
+\problem{微分方程基础解答23}{58}
+求微分方程 $xy''+3y'=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y'$，在 $x\ne0$ 的区间有
+$xv'+3v=0$，即 $(x^3v)'=0$。
+故 $v=Cx^{-3}$，积分得
+\[
+\boxed{y=C_1+\frac{C_2}{x^2}},\qquad x\ne0.
+\]
+求导回代得 $xy''+3y'=0$。
+若要求解区间包含 $x=0$，连续性迫使两侧的 $x^{-2}$ 项系数为零，
+且两侧常数相同。因而跨越该点的二阶可导解恰为常数解。
+\end{solution}
+
+\problem{微分方程基础解答24}{58}
+求满足初始条件
+$y''+2x(y')^2=0,\ y(0)=1,\ y'(0)=1$
+的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y'$，则 $v'=-2xv^2$。
+初值 $v(0)=1$ 保证初值邻域 $v\ne0$，
+故 $(1/v)'=2x$，积分得 $1/v=x^2+C$。
+由初值知 $C=1$，所以
+$y'=1/(1+x^2)$，再积分并用 $y(0)=1$ 得
+\[
+\boxed{y=1+\arctan x}.
+\]
+直接验算 $y''=-2x/(1+x^2)^2$，
+$2x(y')^2=2x/(1+x^2)^2$。
+\end{solution}
+
+\problem{微分方程基础解答25}{58}
+求微分方程 $yy''=(y')^2$ 满足初始条件
+$y(0)=y'(0)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在 $y\ne0$ 的初值邻域，
+\[
+\left(\frac{y'}y\right)'
+=\frac{yy''-(y')^2}{y^2}=0.
+\]
+故 $y'/y=C$，由 $y'(0)/y(0)=1$ 得 $C=1$。
+解 $y'=y$ 且 $y(0)=1$，得
+\[
+\boxed{y=e^x}.
+\]
+代入 $yy''=(y')^2=e^{2x}$，初值亦成立。
+
+对任一包含 \(0\) 的解，在包含 \(0\) 的正值分支上，上述计算强制
+\(y=e^x\)。若该分支在原解区间内有有限端点，连续性会给出端点值
+\(e^x>0\)，与该分支在此终止矛盾。由于 \(e^x\) 在实轴上处处满足方程，
+它给出初值问题唯一的全实轴解。
+\end{solution}
+
+\problem{微分方程基础解答26}{58}
+设单位质点在水平面内作直线运动，初速度
+$v|_{t=0}=v_0$。已知阻力与速度成正比（比例系数为1），
+问 $t$ 为多少时此质点的速度为 $v_0/3$？
+并求到此时刻该质点所经过的路程。
+\end{tcolorbox}
+\begin{solution}
+沿运动方向取正，单位质量下牛顿第二定律为
+$dv/dt=-v$，由 $v(0)=v_0$ 得
+$v(t)=v_0e^{-t}$。当 $v(t)=v_0/3$ 时，
+$e^{-t}=1/3$，所以
+\[
+\boxed{t=\ln3}.
+\]
+设 $v_0>0$ 为初速大小，则该段路程
+\[
+s=\int_0^{\ln3}v_0e^{-t}\,dt
+=v_0(1-e^{-\ln3})
+=\boxed{\frac{2v_0}{3}}.
+\]
+若题意中的 \(v_0\) 表示有向初速度且 \(v_0\ne0\)，时间同为 \(\ln3\)，
+路程应为 \(2|v_0|/3\)。若 \(v_0=0\)，质点始终静止，任意 \(t\ge0\) 都满足速度条件，
+所经路程为零。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/47-微分方程基础解答物理58页.tex

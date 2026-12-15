@@ -1,0 +1,1261 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/114-参数估计-选择1015至1021.tex
+\section{参数估计：选择题1015—1021}
+
+\problem{选择1015}{517}
+设 $\hat\theta_1$ 为参数 $\theta$ 的矩估计，$\hat\theta_2$ 为极大似然估计。下列说法正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\hat\theta_1=\hat\theta_2$；
+\item $\hat\theta_1\ne\hat\theta_2$；
+\item 两者可能相等，也可能不相等；
+\item $E\hat\theta_2=E\hat\theta_1$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}对于独立指数样本 $X_i\sim \mathrm E(\lambda)$，矩方程
+$\bar X=1/\lambda$ 给出 $\hat\lambda_M=1/\bar X$；对数似然
+$\ell(\lambda)=n\ln\lambda-\lambda\sum_iX_i$ 的唯一极大点也是
+$\hat\lambda_L=1/\bar X$。所以“总不相等”错误。
+而对 $X_i\sim\mathrm U[0,\theta]$，$\theta>0$，矩估计为
+$2\bar X$，极大似然估计为 $M=\max_iX_i$。其中 $E(2\bar X)=\theta$，而
+\[
+ EM=\int_0^\theta \bigl[1-(x/\theta)^n\bigr]\,\mathrm dx
+ =\frac{n\theta}{n+1}\ne\theta .
+\]
+故两者有时相等、有时不相等，期望也可能不同，排除(A)、(B)、(D)。
+\end{solution}
+
+\problem{选择1016}{517}
+总体 $X\sim N(\mu,\sigma^2)$，$\mu$ 已知。用上侧临界值
+$P\{\chi^2_\nu>\chi^2_{\gamma}(\nu)\}=\gamma$，
+求 $\sigma^2$ 的置信度 $1-\alpha$ 的置信区间（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\bigl((n-1)S^2/\chi^2_{\alpha/2}(n-1),\;
+ (n-1)S^2/\chi^2_{1-\alpha/2}(n-1)\bigr)$；
+\item 与(A)相同分子，但两个分母自由度均为$n$；
+\item 分子为 $\sum_i(X_i-\mu)^2$，两个分母自由度均为$n-1$；
+\item 分子为 $\sum_i(X_i-\mu)^2$，两个分母自由度均为$n$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}因总体均值$\mu$已知而无需用样本均值估计它，
+\[
+ Q=\frac1{\sigma^2}\sum_{i=1}^{n}(X_i-\mu)^2\sim\chi^2(n),
+\]
+故
+\[
+ P\!\left(\chi^2_{1-\alpha/2}(n)<Q<
+ \chi^2_{\alpha/2}(n)\right)=1-\alpha.
+\]
+利用临界值均正、解出$\sigma^2$，
+\[
+ \boxed{\left(
+ \frac{\sum_i(X_i-\mu)^2}{\chi^2_{\alpha/2}(n)},\;
+ \frac{\sum_i(X_i-\mu)^2}{\chi^2_{1-\alpha/2}(n)}
+ \right)}.
+\]
+这给出书后选项 (D)。但对 $n>1$，即使 $\mu$ 已知，也有
+\[
+ \frac{(n-1)S^2}{\sigma^2}
+ =\sum_{i=1}^{n}\frac{(X_i-\bar X)^2}{\sigma^2}
+ \sim\chi^2(n-1).
+\]
+对这个枢轴量同样取两侧各 $\alpha/2$ 的分位数，再解出 $\sigma^2$，即得到 (A)，其覆盖率也恰为 $1-\alpha$。因此题目若只要求给定覆盖率，(A)、(D) 都成立。若额外要求在平方和中使用已知的 $\mu$，才唯一选 (D)。
+\end{solution}
+
+\problem{选择1017}{517}
+设总体 $X\sim N(\mu,\sigma^2)$，下列说法正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\mu$ 的置信区间以 $\bar X$ 为中心，半径与 $\bar X$ 的值无关；
+\item $\mu$ 的置信区间以 $\bar X$ 为中心，半径与 $\bar X$ 的值有关；
+\item $\sigma^2$ 的置信区间以 $S^2$ 为中心，半径与 $S^2$ 的值无关；
+\item $\sigma^2$ 的置信区间以 $S^2$ 为中心，半径与 $S^2$ 的值有关。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A（按原书通常的等尾区间）。}若$\sigma$已知，$\mu$ 的区间为
+$\bar X\pm z_{1-\alpha/2}\sigma/\sqrt n$；若$\sigma$未知，通常为
+$\bar X\pm t_{\alpha/2}(n-1)S/\sqrt n$。两种情况下半径都不含$\bar X$，
+因而不随其数值直接变化。
+相反，$\sigma^2$ 的等尾置信区间是
+$\bigl((n-1)S^2/\chi^2_{\alpha/2}(n-1),\;
+(n-1)S^2/\chi^2_{1-\alpha/2}(n-1)\bigr)$；
+其上下端点一般\emph{并非关于$S^2$对称}，不能说它“以$S^2$为中心”，
+故(C)、(D)都错误。题意依赖等尾约定。例如 $\sigma$ 已知，若在正态枢轴量两端分别分配不同的尾概率 $\alpha_1,\alpha_2>0$、$\alpha_1+\alpha_2=\alpha$，则仍有覆盖率 $1-\alpha$，但得到的区间两端 $\bar X-z_{1-\alpha_2}\sigma/\sqrt n$ 与 $\bar X-z_{\alpha_1}\sigma/\sqrt n$ 不关于 $\bar X$ 对称。
+\end{solution}
+
+\problem{选择1018}{518}
+设 $\hat\theta$ 是 $\theta$ 的无偏估计且 $D\hat\theta>0$。
+判断 $2\hat\theta+1$ 对 $2\theta+1$、$\hat\theta^2$ 对 $\theta^2$
+是否无偏：（A）都无偏；（B）前者无偏后者非无偏；
+（C）前者非无偏后者无偏；（D）都非无偏。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}期望线性性直接给
+$E(2\hat\theta+1)=2E\hat\theta+1=2\theta+1$。
+但根据方差恒等式
+\[
+ E(\hat\theta^2)=(E\hat\theta)^2+D\hat\theta
+ =\theta^2+D\hat\theta>\theta^2.
+\]
+因此平方变换使估计发生正偏差，而仿射变换保持无偏。
+\end{solution}
+
+\problem{选择1019}{518}
+总体 $X\sim N(\mu,\sigma^2)$，$\mu$ 已知，$n>1$ 个独立样本。
+下列哪一个\textbf{不是} $\sigma^2$ 的无偏估计（\quad）？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $S^2$；
+\item $\frac1{n-1}\sum_{i=2}^n X_i(X_i-X_{i-1})$；
+\item $\frac1{n-1}\sum_{i=1}^n(X_i-\mu)^2$；
+\item $\frac1n\sum_{i=1}^n(X_i-\mu)^2$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}由独立同分布，
+$EX_i^2=\mu^2+\sigma^2$、$EX_iX_{i-1}=\mu^2$，故(B)每项期望为
+$\sigma^2$，除以$n-1$恰无偏。
+(A)为常见无偏样本方差；(D)直接平均$n$个均值$\sigma^2$的平方偏差，也无偏。
+而(C)有
+\[
+ E\left[\frac1{n-1}\sum_i(X_i-\mu)^2\right]
+ =\frac n{n-1}\sigma^2\ne\sigma^2.
+\]
+对已知$\mu$的平方偏差总和，正确归一化分母应为$n$而不是$n-1$。
+\end{solution}
+
+\problem{选择1020}{518}
+$X_i\stackrel{\rm iid}{\sim}N(0,\sigma^2)$，$n>1$。
+下列哪一个是 $\sigma^2$ 的无偏估计且方差最小（\quad）？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $X_1^2$；
+\item $\bar X^2$；
+\item $S^2$；
+\item $\frac1n\sum_{i=1}^n X_i^2$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}正态四阶矩$EX_i^4=3\sigma^4$给
+$D(X_1^2)=2\sigma^4$。
+$\bar X\sim N(0,\sigma^2/n)$，所以$E\bar X^2=\sigma^2/n$，
+(B)并非无偏。
+对样本方差，$(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，因此
+$DS^2=2\sigma^4/(n-1)$。
+而(D)是$n$个独立平方的平均，有
+\[
+ E\left(\frac1n\sum_iX_i^2\right)=\sigma^2,\quad
+ D\left(\frac1n\sum_iX_i^2\right)=\frac{2\sigma^4}{n}.
+\]
+因$n>1$，此方差严格小于(A)、(C)的方差，故在四个选项中最小。
+\end{solution}
+
+\problem{选择1021}{519}
+$X_1,\ldots,X_n$（$n>1$）是来自 $N(\mu,\sigma^2)$ 的简单随机样本，$\sigma^2$ 未知。记
+$\bar X=n^{-1}\sum_{i=1}^nX_i$、$S^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\bar X)^2$，$t_\gamma(n-1)$ 为上侧概率 $\gamma$ 的 $t$ 分位点。
+求 $e^\mu$ 的置信度 $1-\alpha$ 的区间（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\bigl(e^{\bar X}-\frac S{\sqrt n}t_{\alpha/2}(n-1),\ e^{\bar X}+\frac S{\sqrt n}t_{\alpha/2}(n-1)\bigr)$；
+\item $\bigl(e^{\bar X}-\frac S{\sqrt n}t_{1-\alpha/2}(n-1),\ e^{\bar X}+\frac S{\sqrt n}t_{1-\alpha/2}(n-1)\bigr)$；
+\item $\bigl(\exp\{\bar X-\frac S{\sqrt n}t_{\alpha/2}(n-1)\},\ \exp\{\bar X+\frac S{\sqrt n}t_{\alpha/2}(n-1)\}\bigr)$；
+\item $\bigl(\exp\{\bar X-\frac S{\sqrt n}t_{1-\alpha/2}(n-1)\},\ \exp\{\bar X+\frac S{\sqrt n}t_{1-\alpha/2}(n-1)\}\bigr)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}学生化统计量
+\[
+ T=\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1).
+\]
+由双侧分位构造置信事件
+$\bar X-t_{\alpha/2}(n-1)S/\sqrt n<\mu<
+ \bar X+t_{\alpha/2}(n-1)S/\sqrt n$，其覆盖率为$1-\alpha$。
+指数函数严格递增，事件逐点等价于
+\[
+ \boxed{\left(
+ \exp\{\bar X-\tfrac{S}{\sqrt n}t_{\alpha/2}(n-1)\},
+ \ \exp\{\bar X+\tfrac{S}{\sqrt n}t_{\alpha/2}(n-1)\}
+ \right)}.
+\]
+不能把指数后的中心直接加减原尺度的误差量；(A)、(B)不保覆盖事件，
+(D)则把上侧分位点的尾概率反用。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/114-参数估计-选择1015至1021.tex
+
+% >>> SOURCE chapters/概率论/115-参数估计-填空1022至1028.tex
+\section{参数估计：填空题1022—1028}
+
+\problem{填空1022}{519}
+某样本观察值为 $1,0,0,1,1,0$。求总体均值的矩估计值与总体方差的矩估计值。
+\end{tcolorbox}
+\begin{solution}
+样本容量为6，观察值和为3，平方和同为3。第一样本原点矩
+$m_1=3/6=1/2$，第二原点矩$m_2=3/6=1/2$。
+矩估计将总体均值与方差分别以$m_1$及$m_2-m_1^2$代替，故
+\[
+ \boxed{\hat\mu_M=\frac12,\qquad
+ \widehat{\sigma^2}_M=\frac12-\left(\frac12\right)^2=\frac14}.
+\]
+这里是分母为$n$的矩估计，不可误换成分母为$n-1$的无偏样本方差$3/10$。
+\end{solution}
+
+\problem{填空1023}{519}
+总体密度为 $f(x)=\lambda e^{-\lambda x}$（$x>0$，其余为0），
+$\lambda>0$未知。求简单随机样本$X_1,\ldots,X_n$的
+$\lambda$极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+在所有样本观察值均为正（以概率1成立）时，似然函数
+\[
+ L(\lambda)=\prod_{i=1}^n\lambda e^{-\lambda X_i}
+ =\lambda^n e^{-\lambda\sum_i X_i}.
+\]
+其对数的一阶导数为
+$n/\lambda-\sum_iX_i$，二阶导数为$-n/\lambda^2<0$。
+故唯一极大点为
+\[
+ \boxed{\hat\lambda_L=\frac n{\sum_i X_i}=\frac1{\bar X}}.
+\]
+\end{solution}
+
+\problem{填空1024}{520}
+总体$X\sim N(\mu,1)$，抽取容量$n$的独立样本，
+要求总体均值$\mu$的双侧置信度$0.90$置信区间长度$l\le1$。
+问$n$至少取多少。
+\end{tcolorbox}
+\begin{solution}
+方差已知为1，通常等尾区间为
+$\bar X\pm z_{0.95}/\sqrt n$，
+其中$z_{0.95}=\Phi^{-1}(0.95)\approx1.64485362695$。
+长度$l=2z_{0.95}/\sqrt n$，因此
+\[
+ n\ge(2z_{0.95})^2=4z_{0.95}^2\approx10.822\ldots .
+\]
+$n$为正整数，故
+\[
+ \boxed{n_{\min}=11}.
+\]
+直接检查$n=10$长度约1.0403大于1，而$n=11$长度约0.9919小于1。
+\end{solution}
+
+\problem{填空1025}{520}
+从一批螺丝帽中随机抽16个，测得无偏样本方差
+$s^2=0.00493$（平方毫米）。假定总体正态，求总体标准差$\sigma$
+的置信度$0.99$的置信区间。
+\end{tcolorbox}
+\begin{solution}
+正态样本满足 $Q=(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，
+此处$n=16$、自由度15。采用原书\emph{上侧尾概率}记号
+$P(\chi^2_\nu>\chi^2_\gamma(\nu))=\gamma$。
+等尾覆盖事件为
+\[
+ P\!\left(\chi^2_{0.995}(15)<Q<
+ \chi^2_{0.005}(15)\right)=0.99.
+\]
+将正的$\sigma$解出，得到
+\[
+ \boxed{\left(
+ \sqrt{\frac{15\cdot0.00493}{\chi^2_{0.005}(15)}},\quad
+ \sqrt{\frac{15\cdot0.00493}{\chi^2_{0.995}(15)}}\right)
+ \quad\text{毫米}.}
+\]
+代入右尾分位数 $\chi^2_{0.005}(15)\approx32.80132$、$\chi^2_{0.995}(15)\approx4.60092$，得数值区间 $\boxed{(0.04748,\,0.12678)}$ 毫米。
+\end{solution}
+
+\problem{填空1026}{520}
+$X_1,\ldots,X_4$是总体均值$\mu\ne0$的简单随机样本。
+若$2X_1+aX_2-bX_3$和$2bX_2-3X_3-aX_4$
+都为$\mu$的无偏估计，求$a,b$。
+\end{tcolorbox}
+\begin{solution}
+两线性组合期望分别为$(2+a-b)\mu$、
+$(2b-3-a)\mu$。因$\mu\ne0$，同时无偏等价于
+\[
+ 2+a-b=1,\qquad 2b-3-a=1.
+\]
+第一式给$a=b-1$，代入第二式得$b+1=4$，
+于是
+\[
+ \boxed{a=2,\qquad b=3}.
+\]
+反代验证系数和均为1：第一组$2+2-3=1$，
+第二组$6-3-2=1$。
+\end{solution}
+
+\problem{填空1027}{520}
+总体$X\sim\mathrm B(m,p)$，$\bar X,S^2$是简单随机样本的
+样本均值和无偏样本方差。若$\bar X-kS^2$为$mp^2$的无偏估计，
+求常数$k$。
+\end{tcolorbox}
+\begin{solution}
+由二项分布矩公式，$E\bar X=mp$、$ES^2=mp(1-p)$，
+故无偏要求
+\[
+ mp-kmp(1-p)=mp^2.
+\]
+在通常非退化参数$0<p<1,m\ge1$下，可约去$mp(1-p)>0$，
+得$\boxed{k=1}$。
+无偏性要求等式对参数空间中每个 $p$ 都成立。只要参数空间包含任一 $0<p<1$，就能确定 $k=1$，而该值也适用于 $p=0,1$。若只考察一个退化端点，任何 $k$ 都满足该点的等式。
+\end{solution}
+
+\problem{填空1028}{521}
+总体密度
+\[
+ f_\theta(x)=\begin{cases}
+ \dfrac{3x^2}{\theta^3},&0<x<\theta,\\
+ 0,&\text{其他},
+ \end{cases}
+ \qquad\theta>0.
+\]
+求来自该总体的简单随机样本对$\theta$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+密度归一化$\int_0^\theta3x^2/\theta^3\,dx=1$。
+其总体均值
+\[
+ E_\theta X=\int_0^\theta x\frac{3x^2}{\theta^3}\,dx
+ =\frac{3\theta}{4}.
+\]
+令总体第一矩等于样本第一矩$\bar X$，
+即$\bar X=3\theta/4$，解得
+\[
+ \boxed{\hat\theta_M=\frac43\bar X}.
+\]
+所求只涉及矩方程。若同时考察似然，原题密度在 $x=\theta$ 处取0。对 $M=\max_i x_i$ 和所有 $x_i>0$ 的样本，似然仅在 $\theta>M$ 时为正，且正比于 $\theta^{-3n}$。它在 $\theta\downarrow M$ 时趋于上确界，但不取到。若改用在上端点取正值的密度版本，才会在 $\theta=M$ 处取到最大值。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/115-参数估计-填空1022至1028.tex
+
+% >>> SOURCE chapters/概率论/116-参数估计-解答1029至1032.tex
+\section{参数估计：解答题1029—1032}
+
+\problem{解答1029（矩估计）}{521}
+总体$X\sim\mathrm B(1,p)$，$X_1,\ldots,X_n$是简单随机样本。
+求$p$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+伯努利分布$EX=p$。以样本第一原点矩$\bar X$代替总体均值，
+矩方程为$\bar X=p$，从而
+\[
+ \boxed{\hat p_M=\bar X=\frac1n\sum_{i=1}^nX_i}.
+\]
+该估计始终位于$[0,1]$并且$E\hat p_M=p$，故同时无偏。
+\end{solution}
+
+\problem{解答1029（极大似然）}{521}
+沿用上题，求$p$的极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+设$K=\sum_iX_i$，因样本取0或1，似然为
+$L(p)=p^K(1-p)^{n-K}$，$0\le p\le1$。
+当$0<K<n$时，
+$\ell'(p)=K/p-(n-K)/(1-p)$，令其为0得$p=K/n$，
+且$\ell''(p)<0$。若$K=0$或$K=n$，闭区间上的极大点分别为0或1。
+综上，
+\[
+ \boxed{\hat p_L=\frac Kn=\bar X=\hat p_M}.
+\]
+\textbf{参数空间备注：}若规定严格$0<p<1$，而全部样本均为0或1，
+似然的上确界仅在被排除的边界取到，此时严格意义上MLE不存在，
+不能无条件称$\bar X$在开区间参数空间总是极大点。
+\end{solution}
+
+\problem{解答1030（矩估计）}{521}
+总体服从几何分布
+$P(X=k)=p(1-p)^{k-1}$，$k=1,2,\ldots$，
+$X_1,\ldots,X_n$为简单随机样本。求$p$的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+对取值自1起的几何分布，$EX=1/p$。
+令样本均值$\bar X=1/p$，解得
+\[
+ \boxed{\hat p_M=\frac1{\bar X}=\frac n{\sum_{i=1}^nX_i}}.
+\]
+因为每个样本值$\ge1$，故$0<\hat p_M\le1$。
+\end{solution}
+
+\problem{解答1030（极大似然）}{521}
+沿用上题，求$p$的极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令$S=\sum_iX_i$，似然为
+$L(p)=p^n(1-p)^{S-n}$。
+在$S>n$时，求导
+\[
+ \ell'(p)=\frac np-\frac{S-n}{1-p}=0
+ \iff \hat p=\frac nS,
+\]
+二阶导数严格为负，故为唯一极大点。
+当$S=n$（全部观察值为1），$L(p)=p^n$在允许$p=1$时
+于该点取最大。于是若参数空间为$(0,1]$，
+\[
+ \boxed{\hat p_L=\frac nS=\frac1{\bar X}=\hat p_M}.
+\]
+若题目把参数空间限定为开区间$(0,1)$，
+全1样本时极大值不在参数空间内，MLE不存在；须注明边界约定。
+\end{solution}
+
+\problem{解答1031（矩估计）}{522}
+总体分布函数
+\[
+ F_\beta(x)=\begin{cases}0,&x\le1,\\1-x^{-\beta},&x>1,\end{cases}
+ \qquad\beta>1.
+\]
+设$X_1,\ldots,X_n$为简单随机样本，求$\beta$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+密度为 $f_\beta(x)=\beta x^{-\beta-1}$（$x>1$）。
+由$\beta>1$，
+\[
+ E_\beta X=\beta\int_1^\infty x^{-\beta}\,\mathrm dx
+ =\frac{\beta}{\beta-1}.
+\]
+用$\bar X$替代总体均值，矩方程
+$\bar X=\beta/(\beta-1)$，解出
+\[
+ \boxed{\hat\beta_M=\frac{\bar X}{\bar X-1}}.
+\]
+样本几乎必然每项大于1，故$\bar X>1$，从而估计量$>1$，满足原题参数约束。
+\end{solution}
+
+\problem{解答1031（极大似然）}{522}
+沿用上题，在原参数空间$\beta>1$内求$\beta$的极大似然估计，并审查边界。
+\end{tcolorbox}
+\begin{solution}
+所有观测值$x_i>1$时，
+$L(\beta)=\beta^n\prod_i x_i^{-(\beta+1)}$，
+记$A=\sum_i\ln x_i>0$，则
+\[
+ \ell'(\beta)=\frac n\beta-A,\qquad
+ \ell''(\beta)=-\frac n{\beta^2}<0.
+\]
+无约束驻点为$\beta_*=n/A$。
+\emph{如果$A<n$}，该点严格大于1，位于参数空间内，因此
+\[
+ \boxed{\hat\beta_L=\frac n{\sum_i\ln X_i}
+ \quad\text{（当 }\sum_i\ln X_i<n\text{）}}.
+\]
+\textbf{重要原题条件漏洞：}当$A\ge n$时，$\ell'(\beta)<0$
+对每个$\beta>1$成立（$A=n$时在1处才为0）。
+对数似然的上确界只在$\beta\downarrow1$时逼近，
+\emph{并不在开参数空间内取到}，严格的MLE不存在。
+原书直接写$n/\sum_i\ln X_i$而没有核对$\beta>1$，
+会给出不合法的估计值。若另把$\beta=1$纳入参数空间，
+受约束MLE才可统一写成$\max\{1,n/A\}$。
+原模型中 $P(\ln X_i>y)=e^{-\beta y}$（$y\ge0$），所以 $A$ 服从形状 $n$、率 $\beta$ 的 Gamma 分布。无极大点的样本事件有正概率，具体为
+\[
+ P_\beta(A\ge n)=e^{-n\beta}\sum_{j=0}^{n-1}\frac{(n\beta)^j}{j!}>0.
+\]
+\end{solution}
+
+\problem{解答1032（I）}{522}
+$X_1,\ldots,X_n$（$n>1$）为泊松总体$\mathrm P(\lambda)$的
+简单随机样本，$\lambda$未知。求极大似然估计量$\hat\lambda$。
+\end{tcolorbox}
+\begin{solution}
+样本值为非负整数，$S=\sum_iX_i$。
+由泊松概率质量函数，
+\[
+ L(\lambda)=\prod_{i=1}^n\frac{e^{-\lambda}\lambda^{X_i}}{X_i!}
+ =\frac{e^{-n\lambda}\lambda^S}{\prod_i X_i!}.
+\]
+若$S>0$，则
+$\ell'(\lambda)=-n+S/\lambda$、
+$\ell''(\lambda)=-S/\lambda^2<0$，故
+$\hat\lambda=S/n=\bar X$为唯一极大点；
+若$S=0$，在允许$\lambda=0$的泊松参数约定下极大点为0。
+因此按$\lambda\ge0$约定
+\[
+ \boxed{\hat\lambda_L=\bar X}.
+\]
+如果严格$\lambda>0$且观测全零，则只存在$\lambda\downarrow0$的上确界，
+此时极大值不在参数空间内，必须单独标记。
+\end{solution}
+
+\problem{解答1032（II）}{522}
+沿用上题，证明$n\hat\lambda\sim\mathrm P(n\lambda)$。
+\end{tcolorbox}
+\begin{solution}
+由第一问，$n\hat\lambda=\sum_{i=1}^nX_i$。
+因为各$X_i$独立并服从参数$\lambda$的泊松分布，其概率生成函数为
+$G_{X_i}(z)=\exp[\lambda(z-1)]$，故总和的概率生成函数
+\[
+ G_{\sum_iX_i}(z)=\prod_{i=1}^nG_{X_i}(z)
+ =\exp[n\lambda(z-1)].
+\]
+这正是参数$n\lambda$泊松分布的概率生成函数，
+所以$\boxed{n\hat\lambda\sim\mathrm P(n\lambda)}$。
+这里采用第一问在全零样本上取 $\hat\lambda=0$ 的定义，因而 $n\hat\lambda$ 是在整个样本空间定义的随机变量。若参数空间取 $\lambda>0$，全零样本的概率是 $e^{-n\lambda}>0$，严格意义的 MLE 在此事件上不存在；上述分布属于作过边界扩展的估计量。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/116-参数估计-解答1029至1032.tex
+
+% >>> SOURCE chapters/概率论/117-参数估计-解答1033至1035.tex
+\section{参数估计：解答题1033—1035}
+
+\problem{解答1033（I）}{523}
+设$Y=\ln X\sim\mathrm E(\lambda)$，未知参数$\lambda>1$。
+求$EX$。
+\end{tcolorbox}
+\begin{solution}
+因为$Y\ge0$、$X=e^Y$，故$X\ge1$。
+指数密度$f_Y(y)=\lambda e^{-\lambda y}$（$y>0$），于是
+\[
+ EX=E(e^Y)
+ =\int_0^\infty e^y\lambda e^{-\lambda y}\,\mathrm dy
+ =\lambda\int_0^\infty e^{-(\lambda-1)y}\,\mathrm dy
+ =\boxed{\frac{\lambda}{\lambda-1}}.
+\]
+积分在且仅在$\lambda>1$时有限；本题特别规定的参数约束
+正是为了使$EX$存在。
+\end{solution}
+
+\problem{解答1033（II）}{523}
+沿用上题，设$X_1,\ldots,X_n$为来自$X$的简单随机样本，
+求 $EX$ 的极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+令$Y_i=\ln X_i$，其为速率$\lambda$的独立指数样本。
+记$A=\sum_{i=1}^n\ln X_i$。对数似然（去掉与参数无关的项）为
+$\ell(\lambda)=n\ln\lambda-\lambda A$，其导数
+$\ell'(\lambda)=n/\lambda-A$、二阶导数$-n/\lambda^2<0$。
+若$0<A<n$，唯一极大点$\hat\lambda=n/A$满足$\hat\lambda>1$。
+由极大似然估计的不变性，$EX=g(\lambda)=\lambda/(\lambda-1)$的估计为
+\[
+ \boxed{\widehat{EX}_L
+ =g(\hat\lambda)=\frac{n}{n-\sum_i\ln X_i}
+ =\frac1{1-\overline{\ln X}}}
+ \quad\text{当 }\sum_i\ln X_i<n.
+\]
+\textbf{原题重要边界：}若$A\ge n$，$\ell$在$\lambda>1$上递减，
+只有$\lambda\downarrow1$的上确界而无极大点。
+此时严格意义上的$\widehat{EX}_L$不存在；
+不能把分母$n-A\le0$的式子冒充正的有限数学期望的估计。
+例如事件 $Y_i\ge1$ 对所有 $i$ 都成立时，必有 $A\ge n$；该事件的概率为 $e^{-n\lambda}>0$。从目标参数直接看，$m=EX=\lambda/(\lambda-1)$ 把 $\lambda\downarrow1$ 映到 $m\to\infty$，所以在这种样本下也没有有限的 $m$ 使似然达到最大。
+\end{solution}
+
+\problem{解答1034（矩估计）}{523}
+总体具有移位指数密度
+\[
+ f(x;\mu,\theta)=\begin{cases}
+ \theta^{-1}e^{-(x-\mu)/\theta},&x\ge\mu,\\
+ 0,&x<\mu,
+ \end{cases}
+ \qquad\theta>0,\ \mu\in\mathbb R.
+\]
+用简单随机样本求$\mu,\theta$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+写$X=\mu+Y$，其中$Y$为均值$\theta$、方差$\theta^2$的指数变量。
+因此$EX=\mu+\theta$、$DX=\theta^2$。
+设样本第一、二原点矩$m_1=\bar X$、
+$m_2=n^{-1}\sum_iX_i^2$，矩方程
+$\bar X=\mu+\theta$、$m_2-\bar X^2=\theta^2$。
+取$\theta>0$的正根，
+\[
+ \boxed{\hat\theta_M
+ =\sqrt{\frac1n\sum_{i=1}^n(X_i-\bar X)^2},\qquad
+ \hat\mu_M=\bar X-\hat\theta_M}.
+\]
+\textbf{退化样本说明：}若所有观测值相等，方差型矩估计给$\hat\theta_M=0$，
+位于参数空间$\theta>0$之外；矩方程此时没有内部解。
+通常的式子是\emph{形式矩估计}，不能隐瞒这一边界。
+\end{solution}
+
+\problem{解答1034（极大似然）}{523}
+沿用上题，求$\mu,\theta$的极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+令$m=X_{(1)}=\min_iX_i$。在$\mu\le m$时
+\[
+ L(\mu,\theta)
+ =\theta^{-n}\exp\!\left(-\frac{\sum_iX_i-n\mu}{\theta}\right),
+\]
+否则$L=0$。固定$\theta>0$后，似然关于$\mu$单调递增，
+故极大点必满足$\hat\mu_L=m$。
+将其代入，令$B=\sum_i(X_i-m)=n(\bar X-m)$，
+则$\ell(\theta)=-n\ln\theta-B/\theta$。
+当$B>0$时，$\ell'=-n/\theta+B/\theta^2$，
+在$\theta=B/n$处由正变负，故
+\[
+ \boxed{\hat\mu_L=X_{(1)},\qquad
+ \hat\theta_L=\bar X-X_{(1)}}.
+\]
+当全部样本相等时$B=0$，似然随$\theta\downarrow0$无界增大，
+不存在有限极大点。若 $n\ge2$，连续独立样本全部相等的概率为0；若 $n=1$，则必然落在这个无极大点的情形。
+\end{solution}
+
+\problem{解答1035（I）}{524}
+总体密度为
+\[
+ f(x)=\begin{cases}
+ bx,&0\le x<1,\\
+ ax,&1\le x\le2,\\
+ 0,&\text{其他}.
+ \end{cases}
+\]
+已观察到样本$0.5,0.8,1.5,1.5$。
+求$a,b$的极大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+密度归一化要求
+$\frac b2+\frac{3a}2=1$，故
+$b+3a=2$，并需$a,b\ge0$。
+样本的前两项来自$(0,1)$、后两项来自$(1,2)$，所以
+\[
+ L(a,b)=(0.5b)(0.8b)(1.5a)^2
+ =0.9a^2b^2.
+\]
+由于$a,b$均非负，极大化$L$等价于极大化$ab=a(2-3a)$，
+其中$0\le a\le2/3$。该二次式在
+$a=1/3$处取得唯一最大值，故$b=2-3a=1$，
+\[
+ \boxed{\hat a_L=\frac13,\qquad\hat b_L=1}.
+\]
+核验$\hat b+3\hat a=2$且密度非负，满足合法性。
+\end{solution}
+
+\problem{解答1035（II）}{524}
+沿用上题，令$Y=e^X$，求
+$p=P(Y<2)$的极大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+事件$Y<2$等价于$X<\ln2$。因为$0<\ln2<1$，
+密度在该区间是$bx$，所以
+\[
+ p=P(X<\ln2)
+ =\int_0^{\ln2}bx\,\mathrm dx
+ =\frac b2(\ln2)^2.
+\]
+由极大似然不变性，将第一问的$\hat b_L=1$代入，得到
+\[
+ \boxed{\hat p_L=\frac{(\ln2)^2}{2}}.
+\]
+此数约为$0.24023$，严格落在$[0,1]$，与概率范围一致。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/117-参数估计-解答1033至1035.tex
+
+% >>> SOURCE chapters/概率论/118-参数估计-解答1036至1040.tex
+\section{参数估计：解答题1036—1040}
+
+\problem{解答1036}{524}
+来自$N(\mu,\sigma^2)$的独立简单随机样本$X_1,\ldots,X_n$，
+$n>1$。确定常数$c$，使
+$c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2$为$\sigma^2$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+由于相邻两个观测独立并具有同一均值与方差，
+\[
+ E(X_{i+1}-X_i)^2
+ =D(X_{i+1}-X_i)+[E(X_{i+1}-X_i)]^2
+ =2\sigma^2.
+\]
+因此
+\[
+ E\!\left[c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2\right]
+ =2c(n-1)\sigma^2.
+\]
+假定$\sigma^2>0$，无偏要求该值恰等于$\sigma^2$，故
+\[
+ \boxed{c=\frac1{2(n-1)}}.
+\]
+相邻差值实际上有
+$\operatorname{Cov}(X_{i+1}-X_i,X_{i+2}-X_{i+1})=-\sigma^2$（$1\le i\le n-2$），因为共有的 $X_{i+1}$ 在两项中的符号相反。求期望只用了线性性。
+\end{solution}
+
+\problem{解答1037}{525}
+总体$X\sim N(\mu,\sigma^2)$，$n>1$个独立样本，
+求常数$k$，使
+$k\sum_{i=1}^{n}|X_i-\bar X|$为$\sigma$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+对固定$i$，$X_i-\bar X$为正态线性组合，
+均值为0。利用独立性与
+$\operatorname{Cov}(X_i,\bar X)=\sigma^2/n$，得
+\[
+ D(X_i-\bar X)
+ =DX_i+D\bar X-2\operatorname{Cov}(X_i,\bar X)
+ =\sigma^2\left(1-\frac1n\right).
+\]
+若$Z\sim N(0,\tau^2)$，则由高斯密度直接积分
+$E|Z|=\tau\sqrt{2/\pi}$，所以
+\[
+ E\sum_{i=1}^n|X_i-\bar X|
+ =n\sigma\sqrt{\frac{2(n-1)}{\pi n}}.
+\]
+令此数乘以$k$后等于$\sigma$，有
+\[
+ \boxed{k=\sqrt{\frac{\pi}{2n(n-1)}}}.
+\]
+不需要错误地假设各残差$X_i-\bar X$相互独立；
+它们实际上满足和为0，只使用期望线性性即可。
+\end{solution}
+
+\problem{解答1038（I）}{525}
+总体密度为
+\[
+ f_\theta(x)=\begin{cases}
+ \dfrac{x}{\theta}e^{-x^2/(2\theta)},&x>0,\\
+ 0,&x\le0,
+ \end{cases}
+ \qquad\theta>0.
+\]
+从该总体独立抽取$X_1,\ldots,X_n$，求$\theta$的极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+正样本情形的对数似然为
+\[
+ \ell(\theta)=\sum_{i=1}^n\ln X_i-n\ln\theta
+ -\frac1{2\theta}\sum_{i=1}^nX_i^2.
+\]
+求导得到
+$\ell'(\theta)=-n/\theta+(\sum_iX_i^2)/(2\theta^2)$，
+驻点为
+$\hat\theta=\sum_iX_i^2/(2n)$。
+当$\theta$从0增至该点时一阶导数为正，超过该点后为负；
+且两端对数似然趋向$-\infty$，所以这是唯一全局极大值点：
+\[
+ \boxed{\hat\theta_L=\frac1{2n}\sum_{i=1}^nX_i^2}.
+\]
+\end{solution}
+
+\problem{解答1038（II）}{525}
+沿用上题，证明$\hat\theta_L$是$\theta$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+由密度作变换$U=X^2/(2\theta)$，当$x>0$时
+$du=(x/\theta)\,dx$，故
+$f_U(u)=e^{-u}$（$u>0$），即$U\sim\mathrm E(1)$。
+于是 $EU=1$，从而$EX^2=2\theta$。
+由简单随机样本的期望线性性，
+\[
+ E_\theta\hat\theta_L
+ =\frac1{2n}\sum_{i=1}^nEX_i^2
+ =\frac{n\cdot2\theta}{2n}
+ =\boxed{\theta}.
+\]
+这验证了对全部$\theta>0$均无偏，而非只在某个固定参数值成立。
+
+进一步，$2U\sim\chi^2(2)$，因此由样本独立性
+\[
+\frac{2n\hat\theta_L}{\theta}=\sum_{i=1}^n \frac{X_i^2}{\theta}
+\sim\chi^2(2n),\qquad
+D_\theta\hat\theta_L=\frac{\theta^2}{n}.
+\]
+\end{solution}
+
+\problem{解答1039（I）}{526}
+$X_i\stackrel{\rm iid}{\sim}\mathrm E(1/\theta)$，
+$i=1,\ldots,n$，$n>1$、$\theta>0$。
+设$M=\min_{1\le i\le n}X_i$，证明$M$服从指数分布。
+\end{tcolorbox}
+\begin{solution}
+每个$X_i$的生存函数为
+$P(X_i>t)=e^{-t/\theta}$（$t\ge0$）。
+由于样本独立，
+\[
+ P(M>t)=P(X_1>t,\ldots,X_n>t)
+ =\prod_{i=1}^ne^{-t/\theta}=e^{-nt/\theta}.
+\]
+故$M$的分布函数为$1-e^{-nt/\theta}$（$t\ge0$），
+对应密度
+$f_M(t)=(n/\theta)e^{-nt/\theta}$，即
+\[
+ \boxed{M\sim\mathrm E(n/\theta)}.
+\]
+\end{solution}
+
+\problem{解答1039（II）}{526}
+沿用上题，确定$c$，使$Z=cM$为$\theta$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+速率$n/\theta$的指数分布均值为$\theta/n$，
+故 $EM=\theta/n$。因此
+\[
+ EZ=c\,EM=\frac{c\theta}{n}=\theta
+ \quad\Longrightarrow\quad
+ \boxed{c=n,\qquad Z=nM}.
+\]
+\end{solution}
+
+\problem{解答1039（III）}{526}
+沿用上题，比较无偏估计量$Z=nM$和$\bar X$谁更有效。
+\end{tcolorbox}
+\begin{solution}
+由指数分布方差公式
+$DM=(\theta/n)^2$，所以
+$DZ=n^2DM=\theta^2$。
+另一方面独立样本均值
+$E\bar X=\theta$、$D\bar X=\theta^2/n$。
+因$n>1$，有
+\[
+ D\bar X=\frac{\theta^2}{n}<\theta^2=DZ.
+\]
+两估计量都无偏，以方差较小为更有效的准则，
+$\boxed{\bar X\text{ 比 }Z=nM\text{ 更有效}}$。
+\end{solution}
+
+\problem{解答1040（I）}{526}
+$X_i\stackrel{\rm iid}{\sim}N(\mu,\sigma^2)$，
+$n>1$，其中$\mu$已知。令
+\[
+ S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2,\qquad
+ S_0^2=\frac1n\sum_i(X_i-\mu)^2.
+\]
+证明二者都是$\sigma^2$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+标准样本方差恒等式
+$E\sum_i(X_i-\bar X)^2=(n-1)\sigma^2$，
+故$ES^2=\sigma^2$。
+又因$\mu$是已知真实总体均值，
+$E(X_i-\mu)^2=\sigma^2$，从而
+\[
+ ES_0^2=\frac1n\sum_iE(X_i-\mu)^2=\sigma^2.
+\]
+因此
+$\boxed{ES^2=ES_0^2=\sigma^2}$。
+\end{solution}
+
+\problem{解答1040（II）}{526}
+沿用上题，证明$S_0^2$比$S^2$更有效。
+\end{tcolorbox}
+\begin{solution}
+对独立正态样本，两个枢轴量满足
+\[
+ \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1),\qquad
+ \frac{nS_0^2}{\sigma^2}\sim\chi^2(n).
+\]
+由于$D\chi^2(k)=2k$，得
+\[
+ \boxed{D S^2=\frac{2\sigma^4}{n-1},\qquad
+ D S_0^2=\frac{2\sigma^4}{n}}.
+\]
+对$n>1$且$\sigma>0$，
+$DS_0^2<DS^2$，二者均无偏，故$S_0^2$更有效。
+均值已知使得中心化平方和不再损失一个自由度，这正是改进来源。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/118-参数估计-解答1036至1040.tex
+
+% >>> SOURCE chapters/概率论/119-参数估计-解答1041至1044.tex
+\section{参数估计：解答题1041—1044}
+
+\problem{解答1041}{527}
+设总体$X$的方差$\sigma^2>0$，$X_1,\ldots,X_n$为容量$n>1$
+的简单随机样本，无偏样本方差
+$S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。
+证明样本标准差$S$不是$\sigma$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+由样本方差恒等式，$ES^2=\sigma^2<\infty$。
+平方根在 $[0,\infty)$ 上严格凹，Jensen不等式给
+\[
+ ES=E\sqrt{S^2}\le\sqrt{ES^2}=\sigma.
+\]
+必须证明严格小于号。若$S^2$几乎必然为常数，则由其均值该常数必为$\sigma^2>0$。
+另一方面，总体分布在实轴上必存在任意短的区间$I_\delta$
+使$P(X\in I_\delta)>0$；因为实数轴可被可数个长度$\delta$
+的区间覆盖。独立抽样使
+$P(X_1,\ldots,X_n\in I_\delta)=P(X\in I_\delta)^n>0$。
+在此事件上，每个$|X_i-\bar X|\le\delta$，所以
+$0\le S^2\le n\delta^2/(n-1)$。
+取$\delta$足够小使该上界严格小于$\sigma^2$，
+与“$S^2=\sigma^2$几乎必然”矛盾。
+因此$S^2$非退化，严格Jensen不等式成立：
+\[
+ \boxed{ES<\sigma}.
+\]
+所以样本标准差存在严格向下偏差；该证明不要求总体正态。
+\end{solution}
+
+\problem{解答1042（I）}{527}
+$X_i$为独立同分布简单随机样本，$EX_i=\mu$、$DX_i=\sigma^2$。
+正常数$c_i$满足$\sum_{i=1}^nc_i=1$。
+证明$T=\sum_{i=1}^nc_iX_i$是$\mu$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+由期望的线性性，
+\[
+ ET=\sum_{i=1}^nc_iEX_i
+ =\mu\sum_{i=1}^nc_i
+ =\boxed{\mu}.
+\]
+无需变量间独立性就可得无偏；但第二问比较方差时需要简单随机样本的独立性。
+\end{solution}
+
+\problem{解答1042（II）}{527}
+沿用上题，证明所有满足$\sum_i c_i=1$的正权重中，
+$c_1=\cdots=c_n=1/n$使$DT$最小。
+\end{tcolorbox}
+\begin{solution}
+由独立性，
+$DT=\sigma^2\sum_{i=1}^nc_i^2$。
+根据Cauchy--Schwarz不等式
+\[
+ \left(\sum_{i=1}^nc_i\right)^2
+ \le n\sum_{i=1}^nc_i^2
+ \quad\Longrightarrow\quad
+ \sum_{i=1}^nc_i^2\ge\frac1n.
+\]
+故
+\[
+ \boxed{DT\ge\frac{\sigma^2}{n}=D\bar X}.
+\]
+当所有$c_i=1/n$时取到等号；若$\sigma^2>0$，
+该等号条件也是唯一的最小方差权重。
+本结论实际上允许$c_i$为任意实数且和为1，正性不是证明所必需。
+\end{solution}
+
+\problem{解答1043（I）}{528}
+分别从$N(\mu_1,\sigma^2)$、$N(\mu_2,\sigma^2)$
+独立抽取容量$n_1,n_2$（均大于1）的样本，样本无偏方差为
+$S_1^2,S_2^2$。令$Z=aS_1^2+bS_2^2$，$a,b>0$且$a+b=1$。
+证明$Z$无偏估计$\sigma^2$。
+\end{tcolorbox}
+\begin{solution}
+对任意具有有限二阶矩的简单随机样本，无偏样本方差满足
+$ES_i^2=\sigma^2$（$i=1,2$），与两个总体的均值是否相同无关。
+故
+\[
+ EZ=aES_1^2+bES_2^2
+ =(a+b)\sigma^2=\boxed{\sigma^2}.
+\]
+因此任意满足题设权重约束的$Z$都是$\sigma^2$的无偏估计。
+\end{solution}
+
+\problem{解答1043（II）}{528}
+沿用上题，求使$DZ$最小的权重$a,b$。
+\end{tcolorbox}
+\begin{solution}
+正态样本有
+$DS_i^2=2\sigma^4/(n_i-1)$。
+两份样本独立，因此
+\[
+ DZ=2\sigma^4\left(\frac{a^2}{n_1-1}+
+ \frac{b^2}{n_2-1}\right).
+\]
+将$b=1-a$代入，对$a$求导，驻点满足
+$a/(n_1-1)=(1-a)/(n_2-1)$，解出
+\[
+ \boxed{a=\frac{n_1-1}{n_1+n_2-2},\qquad
+ b=\frac{n_2-1}{n_1+n_2-2}}.
+\]
+目标函数的二阶导数
+$4\sigma^4(1/(n_1-1)+1/(n_2-1))>0$，
+所以这是唯一全局最小点，且两个权重均严格为正。
+代回得到最小方差
+$\boxed{(DZ)_{\min}=2\sigma^4/(n_1+n_2-2)}$。
+\end{solution}
+
+\problem{解答1044（I）}{528}
+总体密度为
+\[
+ f_\mu(x)=\begin{cases}
+ \dfrac1{\sqrt{2\pi}\,x}
+ \exp\!\left[-\frac12(\ln x-\mu)^2\right],&x>0,\\
+ 0,&x\le0,
+ \end{cases}
+\]
+未知参数$\mu\in\mathbb R$。求$EX$和$E(\ln X)$。
+\end{tcolorbox}
+\begin{solution}
+令$Y=\ln X$，作变换$x=e^y$、$dx=e^y\,dy$，
+得
+$f_Y(y)=\exp[-(y-\mu)^2/2]/\sqrt{2\pi}$，
+故$Y\sim N(\mu,1)$。立即得到
+\[
+ \boxed{E(\ln X)=EY=\mu}.
+\]
+又标准正态矩母函数或配方高斯积分给
+$E(e^Y)=\exp(\mu+1/2)$，所以
+\[
+ \boxed{EX=e^{\mu+1/2}}.
+\]
+两项均有限。
+\end{solution}
+
+\problem{解答1044（II）}{528}
+沿用上题，由样本$X_1,\ldots,X_n$分别求$\mu$的矩估计与极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+由(I)的总体第一矩$EX=e^{\mu+1/2}$，
+令其等于样本第一原点矩$\bar X>0$，
+可解得
+\[
+ \boxed{\hat\mu_M=\ln\bar X-\frac12}.
+\]
+另一方面设$Y_i=\ln X_i\sim N(\mu,1)$，
+对数似然去掉与$\mu$无关的项后为
+$-\frac12\sum_i(Y_i-\mu)^2$。
+其一阶导数$\sum_i(Y_i-\mu)$在
+$\mu=\frac1n\sum_iY_i$时为0，二阶导数恒为$-n<0$，
+所以
+\[
+ \boxed{\hat\mu_L=\frac1n\sum_{i=1}^n\ln X_i}.
+\]
+这两个估计量一般不相等，不能把
+$\overline{\ln X}$混同于$\ln\bar X$。
+\end{solution}
+
+\problem{解答1044（III）}{528}
+沿用上题，判断$\hat\mu_L$是否为$\mu$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+每个$Y_i=\ln X_i$服从$N(\mu,1)$，因此
+$EY_i=\mu$。由期望线性性
+\[
+ E\hat\mu_L
+ =E\left(\frac1n\sum_{i=1}^nY_i\right)
+ =\frac1n\sum_{i=1}^nEY_i
+ =\boxed{\mu}.
+\]
+故$\hat\mu_L$确为无偏估计；
+其方差还可算得$D\hat\mu_L=1/n$，
+从而样本量增大时精度提高。
+
+作为对照，矩估计存在严格负偏。由于
+$\ln\bar X\ge n^{-1}\sum_i\ln X_i$、$\max(0,\ln\bar X)\le\bar X$，
+其对数可积。严格凹性与 $\bar X$ 的非退化性给出
+\[
+E\hat\mu_M=E\ln\bar X-\tfrac12
+<\ln E\bar X-\tfrac12=\mu.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率论/119-参数估计-解答1041至1044.tex
+
+% >>> SOURCE chapters/概率论/120-参数估计-解答1045至1048.tex
+\section{参数估计：解答题1045—1048}
+
+\problem{解答1045（I-a）}{529}
+设$X_1,\ldots,X_n$独立同分布，密度$f_\theta(x)=\frac{1}{2\theta}e^{-|x|/\theta}$（$x\in\mathbb R$、$\theta>0$）。利用原点矩求$\theta$的矩估计。
+\end{tcolorbox}
+\begin{solution}
+奇函数积分给$EX=0$，所以一阶原点矩不能识别$\theta$。利用偶性及分部积分，
+\[EX^2=\frac1\theta\int_0^\infty x^2 e^{-x/\theta}\,dx
+=\theta^2\int_0^\infty t^2e^{-t}\,dt=2\theta^2.\]
+令$EX^2=n^{-1}\sum_iX_i^2$，由$\theta>0$取非负平方根，得
+\[\boxed{\widehat\theta_M=\sqrt{\frac{1}{2n}\sum_{i=1}^nX_i^2}}.\]
+注意本估计来自二阶原点矩，而不是把$EX=0$直接解参数。
+\end{solution}
+
+\problem{解答1045（I-b）}{529}
+沿用1045题，判断$\widehat\theta_M^2$是否为$\theta^2$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+由独立同分布及二阶原点矩公式，
+\[E(\widehat\theta_M^2)=\frac1{2n}\sum_{i=1}^nEX_i^2
+=\frac1{2n}\,n\,2\theta^2=\boxed{\theta^2}.\]
+因此其平方是$\theta^2$的无偏估计；该等式本身不蕴含$\widehat\theta_M$对$\theta$无偏。
+\end{solution}
+
+\problem{解答1045（I-c）}{529}
+沿用1045题，判断$\widehat\theta_M$是否为$\theta$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+平方根在正数区间严格凹；而
+$Y=\frac1{2n}\sum_iX_i^2$为非退化随机变量（例如$X_1^2$连续非退化且样本独立）。故严格Jensen给
+\[E\widehat\theta_M=E\sqrt{Y}<\sqrt{EY}
+=\sqrt{\theta^2}=\theta.\]
+估计量严格向下有偏。此论证对$n\ge1$均成立，且无需假定$E\widehat\theta_M$为某个不存在的闭式。
+\end{solution}
+
+\problem{解答1045（II-a）}{529}
+沿用1045题，求参数$\theta>0$的极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+令$S=\sum_i|x_i|$。对$\theta>0$，
+\[\ell(\theta)=-n\ln(2\theta)-S/\theta,\qquad
+\ell'(\theta)=(S-n\theta)/\theta^2.\]
+若$S>0$，导数先正后负，得到唯一最大点
+\[\boxed{\widehat\theta_L=\frac1n\sum_i|X_i|}.\]
+若所有观测均为0，则似然$(2\theta)^{-n}$在$\theta\downarrow0$时无界，因$\theta=0$不在参数空间内，严格MLE不存在；该事件在连续总体下概率为0。
+\end{solution}
+
+\problem{解答1045（II-b）}{529}
+沿用1045题，判断极大似然估计量$\widehat\theta_L$是否无偏。
+\end{tcolorbox}
+\begin{solution}
+变量$R=|X|$服从尺度参数$\theta$的指数分布，密度为
+$\theta^{-1}e^{-r/\theta}$（$r>0$）。因此$E|X|=\theta$，且
+\[E\widehat\theta_L=\frac1n\sum_iE|X_i|
+=\boxed{\theta}.\]
+故在几乎必然存在MLE的样本集合上，采用上述自然定义所得估计量无偏。
+\end{solution}
+
+\problem{解答1046（I）}{529}
+设$F_\alpha(x)=0$（$x<\alpha$），$F_\alpha(x)=1-(\alpha/x)^2$（$x\ge\alpha$），$\alpha>0$。由简单随机样本求$\alpha$的MLE。
+\end{tcolorbox}
+\begin{solution}
+由分布函数可得密度$f_\alpha(x)=2\alpha^2x^{-3}\mathbf1_{\{x\ge\alpha\}}$。样本似然为
+\[L(\alpha)=\frac{2^n\alpha^{2n}}{\prod_i x_i^3}
+\mathbf1_{\{0<\alpha\le x_{(1)}\}},\quad x_{(1)}=\min_i x_i.\]
+在许可区间内严格随$\alpha$递增，因此
+\[\boxed{\widehat\alpha=X_{(1)}=\min_iX_i}.\]
+参数决定样本支持集，不可仅求对数似然导数而忽略$\alpha\le x_{(1)}$。
+\end{solution}
+
+\problem{解答1046（II）}{529}
+沿用1046题，证明$\frac{2n-1}{2n}\widehat\alpha$是$\alpha$的无偏估计。
+\end{tcolorbox}
+\begin{solution}
+对$z\ge\alpha$，极小次序统计量的生存函数为
+\[P(X_{(1)}>z)=P(X_1>z)^n=(\alpha/z)^{2n}.\]
+故$f_{X_{(1)}}(z)=2n\alpha^{2n}z^{-2n-1}$，且
+\[E\widehat\alpha=2n\alpha^{2n}\int_\alpha^\infty z^{-2n}\,dz
+=\frac{2n\alpha}{2n-1}.\]
+于是$\boxed{E[(2n-1)\widehat\alpha/(2n)]=\alpha}$，其中$n\ge1$且期望收敛。
+
+对 $n>1$，由同一密度可得
+$E\widehat\alpha^2=2n\alpha^2/(2n-2)$，故
+\[
+D\left(\frac{2n-1}{2n}\widehat\alpha\right)
+=\frac{\alpha^2}{4n(n-1)}.
+\]
+当 $n=1$ 时，二阶矩积分发散，此时无偏估计的方差无穷。
+\end{solution}
+
+\problem{解答1047（I-a）}{530}
+从编号$1,\ldots,N$的$N$张卡片中有放回抽取$n$次，$N$为未知正整数。求$N$的一阶矩估计。
+\end{tcolorbox}
+\begin{solution}
+离散均匀总体有
+\[EX=\frac1N\sum_{k=1}^Nk=\frac{N+1}{2}.\]
+令$\overline X=(N+1)/2$，解得原题所用未经整数化矩估计
+\[\boxed{\widehat N_M=2\overline X-1}.\]
+它是实数值的矩估计，可能不是整数；若再四舍五入就是另一估计量，期望性质一般需要重新计算。
+\end{solution}
+
+\problem{解答1047（I-b）}{530}
+沿用1047题，求$N$的极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+令$m=\max_i x_i$。给定样本的似然为$L(N)=N^{-n}$，定义域是正整数$N\ge m$；在此集合上$N^{-n}$严格递减，所以
+\[\boxed{\widehat N_L=\max_{1\le i\le n}X_i}.\]
+不允许取$N<m$，因为那时至少有一个观测点落在不可能的支持集外。
+\end{solution}
+
+\problem{解答1047（II-a）}{530}
+沿用1047题，求$E\widehat N_M$。
+\end{tcolorbox}
+\begin{solution}
+期望的线性性给
+\[E\widehat N_M=2E\bar X-1
+=2EX-1=N.\]
+所以$\boxed{E\widehat N_M=N}$；这个结论针对原题的未经整数化矩估计。
+\end{solution}
+
+\problem{解答1047（II-b）}{530}
+沿用1047题，求$E\widehat N_L$的精确公式。
+\end{tcolorbox}
+\begin{solution}
+令$M=\max_iX_i$。对$1\le k\le N$有
+\[P(M\le k)=(k/N)^n.\]
+用正整数随机变量的尾和公式及$M\le N$，
+\[EM=\sum_{k=1}^NP(M\ge k)
+=N-\sum_{k=1}^{N-1}P(M\le k)
+=\boxed{N-\sum_{k=1}^{N-1}(k/N)^n}.\]
+当$N>1$时每个被减项为正，故MLE对有限$n$向下有偏。
+\end{solution}
+
+\problem{解答1047（II-c）}{530}
+沿用1047题，求$\lim_{n\to\infty}E\widehat N_L$。
+\end{tcolorbox}
+\begin{solution}
+由上题公式，固定未知但有限的正整数$N$，每个$k=1,\ldots,N-1$均满足$0\le k/N<1$。
+有限项极限可逐项交换，因而
+\[\lim_{n\to\infty}E\widehat N_L
+=N-\sum_{k=1}^{N-1}\lim_{n\to\infty}(k/N)^n
+=\boxed N.\]
+当$N=1$时空和为0，结论也成立。
+\end{solution}
+
+\problem{解答1048（I）}{530}
+正态总体$X\sim N(0,\sigma^2)$，$\sigma^2>0$未知。求$\sigma^2$的MLE并判断其无偏性。
+\end{tcolorbox}
+\begin{solution}
+记$v=\sigma^2$。去常数的对数似然为
+$\ell(v)=-\frac n2\ln v-\frac1{2v}\sum_ix_i^2$，其导数为$(\sum_ix_i^2-nv)/(2v^2)$。
+当$\sum_i x_i^2>0$时有唯一最大值点
+\[\boxed{\widehat v=\frac1n\sum_iX_i^2}.\]
+由于均值已知为0，$EX_i^2=v$，故$E\widehat v=v$，即无偏。若全部观测为0，开参数空间$v>0$上MLE不存在；其发生概率为0。
+\end{solution}
+
+\problem{解答1048（II）}{530}
+沿用1048题，求$D\widehat{\sigma^2}$。
+\end{tcolorbox}
+\begin{solution}
+正态四阶矩为$EX^4=3\sigma^4$，且$EX^2=\sigma^2$，从而
+$D(X^2)=3\sigma^4-\sigma^4=2\sigma^4$。
+独立性使交叉协方差为0，因此
+\[D\widehat{\sigma^2}=\frac1{n^2}\sum_iD(X_i^2)
+=\boxed{\frac{2\sigma^4}{n}}.\]
+等价地，$\sum_iX_i^2/\sigma^2\sim\chi^2(n)$。
+\end{solution}
+
+\problem{解答1048（III）}{530}
+沿用1048题，判断$\widehat{\sigma^2}$是否为$\sigma^2$的一致估计。
+\end{tcolorbox}
+\begin{solution}
+由1048（I）（II）已经独立得出无偏性及方差$2\sigma^4/n$。对任意$\varepsilon>0$，切比雪夫不等式给
+\[P\bigl(|\widehat{\sigma^2}-\sigma^2|\ge\varepsilon\bigr)
+\le\frac{2\sigma^4}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.\]
+故估计量依概率收敛于$\sigma^2$，是$\boxed{\text{一致估计}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/120-参数估计-解答1045至1048.tex
+
+% >>> SOURCE chapters/概率论/121-参数估计-区间1049至1051.tex
+\section{参数估计：区间题1049—1051}
+
+\problem{区间1049（均值区间）}{531}
+从正态总体抽取9个试件，测得抗弯强度（单位为千克）$41,44,43,44,40,43,39,40,44$，求总体均值$\mu$的95\%置信区间。
+\end{tcolorbox}
+\begin{solution}
+样本均值$\bar x=42$，以$n-1$为分母的无偏样本方差为$s^2=4$。总体方差未知，因正态抽样，
+\[T=\frac{\bar X-\mu}{S/\sqrt9}\sim t(8).\]
+取上侧2.5\%临界值$t_{0.025}(8)=2.3060$，
+\[\mu\in\bar x\pm t_{0.025}(8)\frac{s}{3}
+=42\pm\frac23\cdot2.3060.\]
+数值区间为$\boxed{(40.463,43.537)}$（两位小数为$(40.46,43.54)$）。
+\end{solution}
+
+\problem{区间1049（方差区间）}{531}
+沿用1049题的9个正态样本，求总体方差$\sigma^2$的90\%置信区间。
+\end{tcolorbox}
+\begin{solution}
+正态样本满足$8S^2/\sigma^2\sim\chi^2(8)$。记$\chi^2_{p,\nu}$为右侧尾概率$p$的分位数。90\%置信区间为
+\[\left(\frac{8s^2}{\chi^2_{0.05,8}},
+\frac{8s^2}{\chi^2_{0.95,8}}\right).\]
+代入$8s^2=32$、$\chi^2_{0.05,8}=15.5073$、$\chi^2_{0.95,8}=2.73264$，得
+$\boxed{(2.0635,11.7103)}$ 平方千克。端点以右尾记号书写，避免错误倒置。
+\end{solution}
+
+\problem{区间1050}{531}
+两品种A、B各在9个地区测得亩产：$\bar x=92,s_x^2=32$及$\bar y=89,s_y^2=18$；题称总体正态、方差相等。求$\mu_A-\mu_B$的95\%置信区间。
+\end{tcolorbox}
+\begin{solution}
+\textbf{必要条件审校：}若两组抽样相互独立，则合并方差
+\[s_p^2=\frac{8\cdot32+8\cdot18}{16}=25,\qquad \nu=16.\]
+因而独立双样本$t$区间是
+\[\bar x-\bar y\pm t_{0.025}(16)s_p\sqrt{\frac19+\frac19}
+=3\pm 2.119905\cdot5\sqrt{\frac29},\]
+即$\boxed{(-1.9967,7.9967)}$（约$(-2,8)$）。
+原题只说两个品种分别测量9个地区，未明确两组是否独立或是否来自相同地区。若是配对观察且各对差值满足配对 $t$ 区间的正态独立假设，差值样本方差为$s_D^2=s_x^2+s_y^2-2s_{xy}$，题中未给$s_{xy}$，无法由给定统计量唯一确定配对$t$区间。例如两组中心化观测成正比例或负比例时，$s_{xy}$ 分别为 $24$ 或 $-24$，对应的 $s_D^2$ 分别为 $2$ 和 $98$。两种配对均可保留题给的边际样本方差，却会在 $3\pm t_{0.025}(8)s_D/3$ 中给出不同的区间宽度。
+\end{solution}
+
+\problem{区间1051}{532}
+两台车床分别取6、9件，样本方差$s_1^2=0.245,s_2^2=0.357$，两总体均正态，求$\sigma_1^2/\sigma_2^2$的90\%置信区间。
+\end{tcolorbox}
+\begin{solution}
+\textbf{条件说明：}需两车床抽样\textbf{相互独立}，方能用双总体$F$枢轴量。
+\[\frac{(S_1^2/\sigma_1^2)}{(S_2^2/\sigma_2^2)}\sim F(5,8).\]
+记$F_{p;(5,8)}$为左尾概率$p$的分位数，区间为
+\[\left(\frac{s_1^2/s_2^2}{F_{0.95;(5,8)}},\frac{s_1^2/s_2^2}{F_{0.05;(5,8)}}\right).\]
+$F_{0.95;(5,8)}\approx3.68750$、$F_{0.05;(5,8)}\approx0.207541$，给出
+\[\boxed{(0.186108,3.306690)}.\]
+两个端点的分母顺序来自先把 $s_1^2/s_2^2$ 除以未知的方差比，再解分位数之间的不等式。书后查表将上分位数分别近似为 $3.69$ 和 $4.82$（后者取倒数），所以给出约 $(0.186,3.308)$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/121-参数估计-区间1049至1051.tex

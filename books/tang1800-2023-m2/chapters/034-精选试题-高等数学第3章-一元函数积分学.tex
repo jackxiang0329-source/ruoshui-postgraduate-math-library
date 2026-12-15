@@ -1,0 +1,947 @@
+% >>> SOURCE chapters/高等数学/118-精选试题积分学开篇物理134页.tex
+% 《2023汤家凤1800题·数学二》原PDF物理134页，积分填空1—9、10(1)(2)、11—16。
+\section{精选试题·一元函数积分学（物理134页）}
+\problem{精选试题一元积分1}{134}
+设 $f'(x)$ 的一个原函数为 $\ln^2x$，求 $\int xf'(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+因 $f'(x)=(\ln^2x)'=2\ln x/x$（$x>0$），所以
+$\int xf'(x)dx=\int2\ln x\,dx=\boxed{2x\ln x-2x+C}$。
+\end{solution}
+
+\problem{精选试题一元积分2}{134}
+设 $F$ 是 $f$ 的一个原函数，且 $f(x)=F(x)/\sqrt{1+x^2}$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+设 \(H(x)=\ln(x+\sqrt{1+x^2})\)，则 \(H'=1/\sqrt{1+x^2}\)，且对所有实数 \(x\)，对数真数为正。
+由 \(F'=F/\sqrt{1+x^2}\) 得 \((e^{-H}F)'=0\)，所以 \(F=C e^H\)。
+这一步无需除以 \(F\)，故涵盖恒零解以及任意初值。
+反验 \(F'=Ce^H/\sqrt{1+x^2}\)，故
+\[
+\boxed{f(x)=C\,\frac{x+\sqrt{1+x^2}}{\sqrt{1+x^2}}}.
+\]
+\end{solution}
+
+\problem{精选试题一元积分3}{134}
+设 $f'(\sin^2t)=\cos2t+\tan^2t$，求 $f(x)$（$0<x<1$）。
+\end{tcolorbox}
+\begin{solution}
+任取 $0<x<1$，令 $t=\arcsin\sqrt x\in(0,\pi/2)$。
+由 $\sin^2t=x$，有 $\cos2t=1-2x$、$\tan^2t=x/(1-x)$，故
+\[
+f'(x)=1-2x+\frac{x}{1-x}=-2x+\frac1{1-x}.
+\]
+积分得 $\boxed{f(x)=-x^2-\ln(1-x)+C\quad(0<x<1)}$。
+\end{solution}
+
+\problem{精选试题一元积分4}{134}
+计算 $\int\frac{dx}{(5-x)\sqrt{1-x}}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\sqrt{1-x}$，则 $x=1-u^2$、$dx=-2u\,du$、$5-x=4+u^2$。积分为 $-2\int du/(4+u^2)$，所以
+$\boxed{-\arctan(\sqrt{1-x}/2)+C}$（$x<1$）。
+\end{solution}
+
+\problem{精选试题一元积分5}{134}
+计算 $\int\frac{x^3}{\sqrt{x^2+1}}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x^2+1$，则 $x^3dx=(u-1)du/2$，故
+\[
+\frac12\int(u^{1/2}-u^{-1/2})\,\mathrm du
+=\boxed{\frac13(x^2+1)^{3/2}-\sqrt{x^2+1}+C}.
+\]
+\end{solution}
+
+\problem{精选试题一元积分6}{134}
+设 $f(x)=x+\int_0^af(x)\,dx$，$a\ne1$，求 $\int_0^af(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+记 $I=\int_0^af(x)dx$，则 $f(x)=x+I$，积分得 $I=a^2/2+aI$。因 $a\ne1$，所以 $\boxed{I=a^2/[2(1-a)]}$。
+
+这里按有向积分计算，\(\int_0^a x\,\mathrm dx=a^2/2\) 对负 \(a\)
+也成立。把 \(I=a^2/[2(1-a)]\) 代入 \(f(x)=x+I\)，其积分确实回到 \(I\)，
+所以这一常数及相应的函数均由题设唯一确定。
+\end{solution}
+
+\problem{精选试题一元积分7}{134}
+设闭曲线 $L$ 的极坐标方程为 $r=\cos3\theta$，$-\pi/6\le\theta\le\pi/6$，求围成的平面图形面积。
+\end{tcolorbox}
+\begin{solution}
+曲线围成一瓣，且 $r\ge0$。极坐标面积
+$S=\frac12\int_{-\pi/6}^{\pi/6}\cos^23\theta\,d\theta
+=\frac12\cdot\frac\pi6=\boxed{\pi/12}$。
+\end{solution}
+
+\problem{精选试题一元积分8}{134}
+求 $D=\{(x,y):(x^2+y^2)^2\le x^2-y^2\}$ 的面积。
+\end{tcolorbox}
+\begin{solution}
+极坐标下区域为 $r^2\le\cos2\theta$、$\cos2\theta\ge0$，具有两瓣。单瓣面积
+$\frac12\int_{-\pi/4}^{\pi/4}\cos2\theta\,d\theta=1/2$，故总面积 $\boxed1$。
+取 \(r\ge0\)。除原点外两个角区分别为
+\([-\pi/4,\pi/4]\) 与 \([3\pi/4,5\pi/4]\)，同一正半径点不会重复计数。
+除以 \(r^2\) 前需单列原点，它属于原区域且不影响面积。
+\end{solution}
+
+\problem{精选试题一元积分9}{134}
+令 $P=\int_{-1}^1\ln|x+\sqrt{x^2+1}|dx$、$Q=\int_{-1}^1(x^3\cos x-e^{-x})dx$、$R=\int_{-1}^1\sqrt{1+x^2}\,dx$，比较三者大小。（A）\(P<Q<R\)；（B）\(Q<R<P\)；（C）\(Q<P<R\)；（D）\(R<P<Q\)。
+\end{tcolorbox}
+\begin{solution}
+$P=\int_{-1}^1\operatorname{arsinh}x\,dx=0$，因被积函数为奇函数；$Q=-\int_{-1}^1e^{-x}dx<0$，奇项积分为零；$R>0$。故 $\boxed{Q<P<R}$，选 C。
+\end{solution}
+
+\problem{精选试题一元积分10（1）}{134}
+判断下列广义积分何者收敛：（A）$\int_1^\infty e^{-x}dx$；（B）$\int_1^\infty\ln x/x\,dx$；（C）$\int_e^\infty dx/(x\ln x)$；（D）$\int_{-\infty}^{-1}e^{-x}dx$。
+\end{tcolorbox}
+\begin{solution}
+（A）积分为 $e^{-1}$，收敛；（B）的原函数为 $(\ln x)^2/2$，发散；（C）为 $\ln\ln x$，发散；（D）在 $x\to-\infty$ 时指数增长，发散。因此选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{精选试题一元积分10（2）}{134}
+判断下列广义积分何者发散：（A）$\int_{-1}^1dx/\sqrt{1-x^2}$；（B）$\int_{-1}^1dx/\sqrt[3]{x^4}$；（C）$\int_1^\infty(\ln x)^2/x^2\,dx$；（D）$\int_0^\infty x^{10}e^{-x^2}dx$。
+\end{tcolorbox}
+\begin{solution}
+（A）为 $\pi$，端点奇性可积；（B）在零点行为 $|x|^{-4/3}$，不满足局部可积判据，发散；（C）代换 $u=\ln x$ 后为 Gamma 型收敛积分；（D）近零有限、无穷端由 Gaussian 衰减保证收敛。选 $\boxed{\mathrm B}$。
+（C）的换元积分为 \(\int_0^\infty u^2e^{-u}\,\mathrm du=2\)，由两次分部积分得到。
+（D）在 \([0,1]\) 连续。因 \(x^{10}e^{-x^2/2}\) 在 \([1,\infty)\) 有界，
+其尾部可由常数倍的 \(e^{-x^2/2}\le e^{-x/2}\) 控制。
+\end{solution}
+
+\problem{精选试题一元积分11}{134}
+设 $f'(\ln x)=1+x$（$x>0$）且 $f(0)=1$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\ln x$，则 $f'(t)=1+e^t$ 对任意 $t\in\mathbb R$ 成立。积分得 $f(t)=t+e^t+C$。由 $f(0)=1$ 得 $C=0$，故 $\boxed{f(x)=x+e^x}$。
+\end{solution}
+
+\problem{精选试题一元积分12}{134}
+设 $f'(x)=\frac{1-x^2}{(1+x^2)^2}$ 且 $f(0)=1$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+$\frac{d}{dx}\frac{x}{1+x^2}=\frac{1-x^2}{(1+x^2)^2}$。所以 $f(x)=x/(1+x^2)+C$，由 $f(0)=1$ 得 $\boxed{f(x)=1+x/(1+x^2)}$。
+\end{solution}
+
+\problem{精选试题一元积分13}{134}
+设 $f'(\ln x)=\begin{cases}e,&1\le x\le e,\\x,&x>e,\end{cases}$，且 $f(1)=e$，求 $f(x)$（在给定条件能确定的范围内）。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\ln x$，由条件 $f'(t)=e$（$0\le t\le1$），$f'(t)=e^t$（$t>1$）。由 $f(1)=e$ 得 $f(t)=et$（$0\le t\le1$）；对 $t>1$，积分并在1连续拼接得 $f(t)=e^t$。所以
+$\boxed{f(x)=\begin{cases}ex,&0\le x\le1,\\e^x,&x>1.\end{cases}}$。
+题设不限制 $x<0$ 的函数值。
+若要求 \(f\) 在全实轴可导，任何补写的负半轴分支都需与 \(f(0)=0\)、\(f'(0)=e\) 匹配。
+例如延拓为 \(ex\) 或 \(ex+x^2\)（\(x<0\)）都可以，因此负半轴仍不唯一。
+\end{solution}
+
+\problem{精选试题一元积分14}{134}
+设 $x>0$，可微函数 $y=f(x)$ 与其反函数 $x=g(y)$ 满足
+$\int_0^{f(x)}g(t)dt=\frac13(x^{3/2}-8)$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+由于 \(f\) 在 \((0,\infty)\) 上连续且一一对应于其值域，
+它严格单调且反函数 \(g\) 在该值域连续。积分上下限都在该值域内，
+故可用微积分基本定理和链式法则。
+对 $x$ 求导，由 $g(f(x))=x$ 得
+$x f'(x)=\tfrac12\sqrt x$，故 $f(x)=\sqrt x+C$，且严格递增。
+原积分要求 $0$ 在 $g$ 的定义域中。令 $x_0=g(0)>0$，
+在原式中代入 $x=x_0$，有 $0=(x_0^{3/2}-8)/3$，故 $x_0=4$。
+由 $f(4)=0$ 得 $C=-2$，所以 $\boxed{f(x)=\sqrt x-2\quad(x>0)}$。
+其反函数为 $g(t)=(t+2)^2$（$t>-2$），
+代回原式得 $\int_0^{\sqrt x-2}(t+2)^2\,dt=(x^{3/2}-8)/3$。
+\end{solution}
+
+\problem{精选试题一元积分15}{134}
+设 $f$ 在 $[0,\infty)$ 可导且 $f(0)=0$，其反函数为 $g$。若 $\int_0^{f(x)}g(t)dt=x^2e^x$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+求导得 $g(f(x))f'(x)=x f'(x)=(x^2+2x)e^x$。对 $x>0$ 有 $f'(x)=(x+2)e^x$，积分 $f(x)=(x+1)e^x+C$。由 $f(0)=0$ 得 $C=-1$。故 $\boxed{f(x)=(x+1)e^x-1}$，此函数在 \([0,\infty)\) 严格递增且从 \(0\) 增至 \(+\infty\)，故反函数在 \([0,\infty)\) 连续存在。
+设 \(H(x)=\int_0^{f(x)}g(t)\,\mathrm dt\)，则 \(H(0)=0\)，且
+\(H'(x)=x(x+2)e^x=(x^2e^x)'\)，由初值即得原式。
+\end{solution}
+
+\problem{精选试题一元积分16}{134--135}
+设 $f$ 在 $\mathbb R$ 可微，$f(0)=0$，$f'(\ln x)=\begin{cases}1,&0<x\le1,\\\sqrt x,&x>1.\end{cases}$。求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\ln x$，则 $f'(t)=1$（$t\le0$）、$e^{t/2}$（$t>0$）。结合 $f(0)=0$，积分得到
+$\boxed{f(x)=\begin{cases}x,&x\le0,\\2e^{x/2}-2,&x>0.\end{cases}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/118-精选试题积分学开篇物理134页.tex
+
+
+% >>> SOURCE chapters/高等数学/119-精选试题不定积分定积分物理135页.tex
+% 2023汤家凤1800数学二PDF物理135页精选积分17—37（共21项）。
+\section{精选试题·不定积分、定积分及积分方程（物理135页）}
+\problem{精选试题一元积分17}{135}
+计算不定积分 $\int\frac{dx}{x\ln x\sqrt{1+\ln^2x}}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\ln x$，则积分变为 $\int du/[u\sqrt{1+u^2}]$。其原函数为
+$\boxed{\ln\left|\frac{\ln x}{1+\sqrt{1+\ln^2x}}\right|+C}$，在 $x>0,x\ne1$ 的定义区间上成立。
+也可令 \(v=\sqrt{1+u^2}\)，则 \(\mathrm du/[u\sqrt{1+u^2}]=\mathrm dv/(v^2-1)\)。
+分式积分为 \(\tfrac12\ln[(v-1)/(v+1)]\)，用 \((v-1)(v+1)=u^2\) 即得所列结果。两区间的积分常数各自独立。
+\end{solution}
+
+\problem{精选试题一元积分18}{135}
+计算 $\int\frac{x^{14}}{(x^5+1)^4}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x^5+1$，则 $x^{14}dx=(u-1)^2du/5$，所以
+$\frac15\int(u^{-2}-2u^{-3}+u^{-4})du
+=\boxed{\frac15\left(-\frac1{x^5+1}+\frac1{(x^5+1)^2}-\frac1{3(x^5+1)^3}\right)+C}$。
+\end{solution}
+
+\problem{精选试题一元积分19}{135}
+计算 $\int dx/[x\ln^2x]$。
+\end{tcolorbox}
+\begin{solution}
+置 $u=\ln x$，则积分 $\int u^{-2}du=\boxed{-1/\ln x+C}$（$x>0,x\ne1$）。
+\end{solution}
+
+\problem{精选试题一元积分20}{135}
+计算 $\int x^3e^{x^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x^2$，则 $x^3dx=u\,du/2$，于是积分为 $\frac12\int ue^u du=\boxed{\frac12(x^2-1)e^{x^2}+C}$。
+\end{solution}
+
+\problem{精选试题一元积分21}{135}
+计算 $\int\sin^4x\cos^3x\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\sin x$，$\cos^3x\,dx=(1-u^2)du$。故 $\int(u^4-u^6)du=\boxed{\sin^5x/5-\sin^7x/7+C}$。
+\end{solution}
+
+\problem{精选试题一元积分22}{135}
+计算 $\int dx/(\sin2x+2\sin x)$。
+\end{tcolorbox}
+\begin{solution}
+设 $t=\tan(x/2)$，则 $\sin x=2t/(1+t^2)$、$1+\cos x=2/(1+t^2)$、$dx=2dt/(1+t^2)$。原积分变为 $\int(1+t^2)/(4t)\,dt$，因此
+$\boxed{\frac18\tan^2(x/2)+\frac14\ln|\tan(x/2)|+C}$，限于原被积函数无奇点的连通区间。
+原分母为 \(2\sin x(1+\cos x)\)，零点恰为 \(x=k\pi\)。
+半角代换的极点也在这些零点中，故结果在每个区间 \((k\pi,(k+1)\pi)\) 内有效。
+\end{solution}
+
+\problem{精选试题一元积分23}{135}
+计算 $\int(\ln x/x)^2dx$。
+\end{tcolorbox}
+\begin{solution}
+两次分部积分得
+$\boxed{-\frac{(\ln x)^2+2\ln x+2}{x}+C}$（$x>0$）。
+\end{solution}
+
+\problem{精选试题一元积分24}{135}
+计算 $\int\frac{x-1}{2x^2+x-1}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$2x^2+x-1=(2x-1)(x+1)$，而
+$\frac{x-1}{(2x-1)(x+1)}=-\frac1{3(2x-1)}+\frac2{3(x+1)}$。逐项积分得
+$\boxed{-\frac16\ln|2x-1|+\frac23\ln|x+1|+C}$。
+\end{solution}
+
+\problem{精选试题一元积分25}{135}
+计算 $\int\frac{x+1}{x(1+xe^x)}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+恒等变形
+$\frac{x+1}{x(1+xe^x)}=1+\frac1x-\frac{(x+1)e^x}{1+xe^x}$。
+积分得 $\boxed{x+\ln|x|-\ln|1+xe^x|+C}$，在分母不为零的连通区间内成立。
+因为 \(xe^x\) 的最小值为 \(-1/e\)，所以 \(1+xe^x>0\) 在全实轴成立。
+被积函数只排除 \(x=0\)，两侧的积分常数可以不同。
+\end{solution}
+
+\problem{精选试题一元积分26}{135}
+计算 $\int\frac{1+\ln(1-x)}{x^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+分开常数项并对 $\ln(1-x)/x^2$ 用分部积分，
+$\int\frac{\ln(1-x)}{x^2}dx
+=-\frac{\ln(1-x)}x-\int\frac{dx}{x(1-x)}$。
+因 $\int dx/[x(1-x)]=\ln|x|-\ln|1-x|$，故结果
+$\boxed{-\frac{1+\ln(1-x)}x-\ln|x|+\ln(1-x)+C}$，需 $x<1,x\ne0$。
+\end{solution}
+
+\problem{精选试题一元积分27}{135}
+计算 $\int dx/[x^2\sqrt{x^2-4}]$。
+\end{tcolorbox}
+\begin{solution}
+直接验算
+$\frac d{dx}\frac{\sqrt{x^2-4}}x=\frac4{x^2\sqrt{x^2-4}}$，所以
+$\boxed{\frac{\sqrt{x^2-4}}{4x}+C}$，$|x|>2$。
+\end{solution}
+
+\problem{精选试题一元积分28}{135}
+计算 $\int\cos(\ln x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\ln x\)（\(x>0\)）。求导可验证 \(e^t\cos t\) 的一个原函数为
+\[
+\tfrac12 e^t(\cos t+\sin t).
+\]
+换回原变量，得
+\[
+\boxed{\frac x2[\cos(\ln x)+\sin(\ln x)]+C}.
+\]
+\end{solution}
+
+\problem{精选试题一元积分29}{135}
+求 $\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sin^3\frac{i-1}{n}$。
+\end{tcolorbox}
+\begin{solution}
+连续函数 \(\sin^3 t\) 的左端点黎曼和趋于 \(\int_0^1\sin^3t\,\mathrm dt\)。
+其原函数为 \(-\cos t+\tfrac13\cos^3t\)，故极限为
+$\boxed{\frac23-\cos1+\frac13\cos^31}$。
+\end{solution}
+
+\problem{精选试题一元积分30}{135}
+设连续函数 $f$ 满足 $\int_0^x t f(x-t)\,dt=1-\cos x$，求 $\int_0^{\pi/2}f(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+换元 $u=x-t$，左端为 $\int_0^x(x-u)f(u)du$。对 $x$ 两次求导，得到 $f(x)=(1-\cos x)''=\cos x$。因此 $\boxed{\int_0^{\pi/2}f(x)dx=1}$。
+\end{solution}
+
+\problem{精选试题一元积分31}{135}
+设 $f(x)=1/(1+x^2)+x^3\int_0^1f(x)\,dx$，求 $\int_0^1f(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+记 $I=\int_0^1f$，对原式积分有 $I=\pi/4+I/4$，故 $\boxed{I=\pi/3}$。
+\end{solution}
+
+\problem{精选试题一元积分32}{135}
+已知 $f(x)=x^2-x\int_0^2f(x)\,dx+2\int_0^1f(x)\,dx$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 $A=\int_0^2f$、$B=\int_0^1f$。积分原式得
+$A=8/3-2A+4B$，$B=1/3-A/2+2B$。
+解得 $A=4/3,B=1/3$，故 $\boxed{f(x)=x^2-\frac43x+\frac23}$。
+
+所解方程组可写成 \(3A-4B=8/3,\ A/2-B=1/3\)，
+系数行列式为 \(-1\ne0\)。
+直接计算候选多项式的两个定积分分别为 \(4/3,1/3\)，
+故代回原式也成立。
+\end{solution}
+
+\problem{精选试题一元积分33}{135}
+计算 $\int_0^{\pi/2}\frac{x}{1+\cos x}dx$。
+\end{tcolorbox}
+\begin{solution}
+因 $(\tan(x/2))'=1/(1+\cos x)$，分部积分得
+$I=[x\tan(x/2)]_0^{\pi/2}-\int_0^{\pi/2}\tan(x/2)dx
+=\pi/2-\ln2$。故 $\boxed{\pi/2-\ln2}$。
+\end{solution}
+
+\problem{精选试题一元积分34}{135}
+计算 $\int_0^{\pi/2}\frac{\sin x-\cos x}{1+\sin2x}dx$。
+\end{tcolorbox}
+\begin{solution}
+由于 $1+\sin2x=(\sin x+\cos x)^2$，且 $\sin x+\cos x>0$
+在 $[0,\pi/2]$ 上成立，被积函数恰为
+$[1/(\sin x+\cos x)]'$。两端的原函数值同为 $1$，故积分为 $\boxed{0}$。
+\end{solution}
+
+\problem{精选试题一元积分35}{135}
+计算 $\int_0^1 x\arcsin x\,dx$。
+\end{tcolorbox}
+\begin{solution}
+分部积分
+$I=[x^2\arcsin x/2]_0^1-\frac12\int_0^1\frac{x^2}{\sqrt{1-x^2}}dx
+=\frac\pi4-\frac12\cdot\frac\pi4
+=\boxed{\pi/8}$。
+分部积分可先在 \([0,r]\)（\(r<1\)）进行，再令 \(r\uparrow1\)。
+剩余积分代入 \(x=\sin\theta\) 变为 \(\int_0^{\pi/2}\sin^2\theta\,\mathrm d\theta=\pi/4\)，因此端点奇性可积。
+\end{solution}
+
+\problem{精选试题一元积分36}{135}
+计算 $\int_{-a}^a(x-a)\sqrt{a^2-x^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$x\sqrt{a^2-x^2}$ 为奇函数，积分为零。其余为 $-a$ 乘半径 $a$ 的半圆面积 $\pi a^2/2$，故 $\boxed{-\pi a^3/2}$。
+若将原式理解为允许 \(a<0\) 的有向积分，令 \(r=|a|\)，则积分区间反向，结果为
+\(-\pi r^3/2\)。因此对所有实 \(a\)，有向积分的统一结果是 \(-\pi|a|^3/2\)，包括 \(a=0\)。
+\end{solution}
+
+\problem{精选试题一元积分37}{135}
+计算 $\int_{-\pi/2}^{\pi/2}(x+\cos x^2)\sin x\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$\cos x^2\sin x$ 是奇函数，积分为零；$x\sin x$ 是偶函数，故
+$I=2\int_0^{\pi/2}x\sin xdx
+=2[-x\cos x+\sin x]_0^{\pi/2}=\boxed2$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/119-精选试题不定积分定积分物理135页.tex
+
+
+% >>> SOURCE chapters/高等数学/120-精选试题对称定积分反常积分物理136页.tex
+% 2023汤家凤1800数学二物理136页精选积分38—58共21道；参数、收敛边界明确。
+\section{精选试题·对称性定积分与反常积分（物理136页）}
+\problem{精选试题一元积分38}{136}
+计算 $\int_{-2}^2(x^3\cos(x/2)+\frac12)\sqrt{4-x^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$x^3\cos(x/2)\sqrt{4-x^2}$ 为奇函数，积分为零；剩余为半径2的半圆面积的一半，故 $\boxed{\pi}$。
+\end{solution}
+
+\problem{精选试题一元积分39}{136}
+计算 $\int_{-\pi/2}^{\pi/2}\frac{x+\sin^2x}{(1+\cos x)^2}dx$。
+\end{tcolorbox}
+\begin{solution}
+含 $x$ 的部分为奇函数，积分为零；$\sin^2x/(1+\cos x)^2=(1-\cos x)/(1+\cos x)=\tan^2(x/2)$。因此
+$I=\int_{-\pi/2}^{\pi/2}[\sec^2(x/2)-1]dx=[2\tan(x/2)-x]_{-\pi/2}^{\pi/2}=\boxed{4-\pi}$。
+\end{solution}
+
+\problem{精选试题一元积分40}{136}
+计算 $\int_{-\pi/2}^{\pi/2}\sqrt{\cos x-\cos^3x}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$\sqrt{\cos x-\cos^3x}=|\sin x|\sqrt{\cos x}$（区间上 $\cos x\ge0$），故
+$I=2\int_0^{\pi/2}\sin x\sqrt{\cos x}dx=\boxed{4/3}$。
+\end{solution}
+
+\problem{精选试题一元积分41}{136}
+设连续正函数 $f$ 满足 $f(x)f(-x)=1$，求 $\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+f(x)}dx$。
+\end{tcolorbox}
+\begin{solution}
+由 $f(-x)=1/f(x)$，有
+$\frac1{1+f(x)}+\frac1{1+f(-x)}=1$。将积分的正负半轴配对，得
+$I=\int_0^{\pi/2}\cos x\,dx=\boxed1$。
+\end{solution}
+
+\problem{精选试题一元积分42}{136}
+计算 $\int_{-1}^2 xe^{-|x|}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+在 $[-1,0]$ 为 $\int xe^x dx$，值 $-1+2/e$；在 $[0,2]$ 为 $\int xe^{-x}dx$，值 $1-3/e^2$。相加为 $\boxed{2/e-3/e^2}$。
+\end{solution}
+
+\problem{精选试题一元积分43}{136}
+计算 $\int_0^3\frac{dx}{\sqrt{x}(1+x)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\sqrt x$，$dx=2t\,dt$，积分为
+$2\int_0^{\sqrt3}\frac{dt}{1+t^2}=2\arctan\sqrt3=\boxed{2\pi/3}$。
+积分先从 \(\varepsilon>0\) 起算，再令 \(\varepsilon\downarrow0\)。
+换元后的下限是 \(\sqrt\varepsilon\)，且新被积函数在零处连续，因此反常积分收敛。
+\end{solution}
+
+\problem{精选试题一元积分44}{136}
+计算 $\int_0^{\pi/4}\frac{dx}{1+\cos2x}$。
+\end{tcolorbox}
+\begin{solution}
+利用 $1+\cos2x=2\cos^2x$，积分为
+$\frac12[\tan x]_0^{\pi/4}=\boxed{1/2}$。
+\end{solution}
+
+\problem{精选试题一元积分45}{136}
+计算 $\int_0^{\pi/2}\frac{dx}{(\cos x+2\sin x)^2}$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\tan x$，则 $dx=dt/(1+t^2)$、$(\cos x+2\sin x)^2=(1+2t)^2/(1+t^2)$，故
+$I=\int_0^\infty\frac{dt}{(1+2t)^2}=\boxed{1/2}$。
+\end{solution}
+
+\problem{精选试题一元积分46}{136}
+计算 $\int_0^1\frac{\ln(1+x)}{(2-x)^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+分部积分取 $u=\ln(1+x)$、$dv=dx/(2-x)^2$，得到
+$I=\ln2-\int_0^1\frac{dx}{(1+x)(2-x)}$。分式分解为 $\frac13[\frac1{1+x}+\frac1{2-x}]$，后积分为 $2\ln2/3$，所以 $\boxed{\ln2/3}$。
+\end{solution}
+
+\problem{精选试题一元积分47}{136}
+计算 $\int_0^{1/\sqrt3}\frac{dx}{(2x^2+1)\sqrt{1+x^2}}$。
+\end{tcolorbox}
+\begin{solution}
+置 $x=\sinh t$，积分变为 $\int_0^{\operatorname{arsinh}(1/\sqrt3)}dt/\cosh2t$。由 $(\arctan\sinh u)'=1/\cosh u$，得
+$I=\frac12\arctan[\sinh(2t)]_0^{\ln\sqrt3}
+=\boxed{\frac12\arctan(4/3)}$。
+
+还可令 \(u=x/\sqrt{1+x^2}\)，则
+\(\mathrm du=\mathrm dx/(1+x^2)^{3/2}\)，并且
+\((2x^2+1)/(1+x^2)=1+u^2\)。
+上限 \(x=1/\sqrt3\) 对应 \(u=1/2\)，
+故原积分等于 \(\int_0^{1/2}(1+u^2)^{-1}\,\mathrm du=\arctan(1/2)\)。
+由 \(\tan(2\arctan(1/2))=4/3\) 且 \(0<2\arctan(1/2)<\pi/2\)，
+这与原结果相同。
+\end{solution}
+
+\problem{精选试题一元积分48}{136}
+计算 $\int_0^1\frac{\arctan x}{(1+x^2)^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+设 $t=\arctan x$，则 $dx/(1+x^2)^2=\cos^2t\,dt$，所以
+\[
+\begin{aligned}
+I&=\int_0^{\pi/4}t\cos^2t\,\mathrm dt\\
+&=\left[\frac{t^2}4+\frac{t\sin2t}4+\frac{\cos2t}8\right]_0^{\pi/4}
+=\boxed{\pi^2/64+\pi/16-1/8}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{精选试题一元积分49}{136}
+计算 $\int_0^1\frac{dx}{(x+1)\sqrt{x^2+1}}$。
+\end{tcolorbox}
+\begin{solution}
+令 $x=\tan t$，$t\in[0,\pi/4]$，积分为
+$\int_0^{\pi/4}\frac{dt}{\sin t+\cos t}
+=\frac1{\sqrt2}\int_{-\pi/4}^0\sec u\,du
+=\boxed{\frac1{\sqrt2}\ln(1+\sqrt2)}$。
+\end{solution}
+
+\problem{精选试题一元积分50}{136}
+计算 $\int_{-1}^1\frac{x^2}{1+\sqrt{1-x^2}}dx$。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 处有 $\frac{x^2}{1+\sqrt{1-x^2}}=1-\sqrt{1-x^2}$，等式在0连续延拓。故
+$I=2-\frac\pi2=\boxed{2-\pi/2}$。
+\end{solution}
+
+\problem{精选试题一元积分51}{136}
+计算 $\int_0^\pi\frac{x\sin^3x}{1+\cos^2x}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+设 $g(x)=\sin^3x/(1+\cos^2x)$，则 $g(\pi-x)=g(x)$，于是 $I=\frac\pi2\int_0^\pi g(x)dx$。令 $u=\cos x$，有
+$\int_0^\pi g=\int_{-1}^1(1-u^2)/(1+u^2)du=\pi-2$。
+故 $\boxed{I=\frac\pi2(\pi-2)}$。
+\end{solution}
+
+\problem{精选试题一元积分52}{136}
+计算 $\int_0^\pi\frac{x|\sin x\cos x|}{1+\sin^4x}dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=|\sin x\cos x|/(1+\sin^4x)$，则 $g(\pi-x)=g(x)$，所以
+$I=\frac\pi2\int_0^\pi g(x)dx
+=\pi\int_0^{\pi/2}\frac{\sin x\cos x}{1+\sin^4x}dx$。
+置 $u=\sin^2x$ 得 $I=\frac\pi2\int_0^1du/(1+u^2)=\boxed{\pi^2/8}$。
+\end{solution}
+
+\problem{精选试题一元积分53}{136}
+计算 $\int_0^{2\pi}(\sin x+\cos x)\sqrt{1-\sin2x}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+$1-\sin2x=(\sin x-\cos x)^2$，令 $u=\sin x-\cos x$，有 $du=(\cos x+\sin x)dx$，被积式为 $u'|u|=\frac d{dx}[\frac12u|u|]$。两端 $u(0)=u(2\pi)$，故 $\boxed0$。
+\end{solution}
+
+\problem{精选试题一元积分54}{136}
+计算 $\int_1^\infty\frac{dx}{x\sqrt{2x^2-1}}$。
+\end{tcolorbox}
+\begin{solution}
+置 $\sqrt2x=\sec t$，$x=1$ 对应 $t=\pi/4$，$x\to\infty$ 对应 $t\to\pi/2$。有 $dx/x=\tan t\,dt$、$\sqrt{2x^2-1}=\tan t$，原积分为 $\int_{\pi/4}^{\pi/2}dt=\boxed{\pi/4}$。
+\end{solution}
+
+\problem{精选试题一元积分55}{136}
+计算 $\int_0^{\pi/2}\frac{dx}{1+\cot^3x}$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=1/(1+\cot^3x)$，则 $g(\pi/2-x)=1-g(x)$。积分对称配对后 $2I=\int_0^{\pi/2}dx=\pi/2$，故 $\boxed{\pi/4}$。
+零点处只需按极限补为 \(0\)，右端点的值是 \(1\)。
+反射恒等式在开区间成立，连续延拓后亦可直接积分配对。
+\end{solution}
+
+\problem{精选试题一元积分56}{136}
+计算 $\int_0^\pi x\ln(\sin x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+在两端 \(\sin x\) 分别与 \(x\)、\(\pi-x\) 等价，因此 \(\ln(\sin x)\) 的奇性可积。
+记 \(J=\int_0^{\pi/2}\ln(\sin x)\,\mathrm dx\)，由反射同样有 \(J=\int_0^{\pi/2}\ln(\cos x)\,\mathrm dx\)。
+用倍角公式得
+\[
+2J=\int_0^{\pi/2}\ln(\sin 2x)\,\mathrm dx-\frac{\pi}{2}\ln2
+=J-\frac{\pi}{2}\ln2.
+\]
+故 \(\int_0^\pi\ln(\sin x)\,\mathrm dx=2J=-\pi\ln2\)。
+再对原积分作 \(x\mapsto\pi-x\)，与原式相加得
+\(\boxed{I=-\frac{\pi^2}{2}\ln2}\)。
+\end{solution}
+
+\problem{精选试题一元积分57}{136}
+计算 $\int_1^\infty\frac{dx}{e^{1+x}+e^{3-x}}$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x-1$，分母化为 $2e^2\cosh t$。所以
+$I=\frac1{2e^2}\int_0^\infty\operatorname{sech}t\,dt
+=\frac1{2e^2}\cdot\frac\pi2=\boxed{\pi/(4e^2)}$。
+\end{solution}
+
+\problem{精选试题一元积分58}{136}
+计算 $\int_1^\infty\frac{dx}{x(x^2+1)}$。
+\end{tcolorbox}
+\begin{solution}
+分解为 $1/[x(x^2+1)]=1/x-x/(x^2+1)$，所以
+$I=\left[\ln x-\frac12\ln(x^2+1)\right]_1^\infty
+=\boxed{\frac12\ln2}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/120-精选试题对称定积分反常积分物理136页.tex
+
+
+% >>> SOURCE chapters/高等数学/121-精选试题积分证明与面积物理137页.tex
+% 汤家凤2023数学二原扫描物理137页精选积分59—76（63、66题原表达待二审）。
+\section{精选试题·积分不等式证明及面积（物理137页）}
+\problem{精选试题一元积分59}{137}
+计算 $\int_1^\infty\frac{\ln x}{x^2}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+分部积分取 $u=\ln x,dv=x^{-2}dx$，则边界项 $[-\ln x/x]_1^\infty=0$，剩余 $\int_1^\infty x^{-2}dx=\boxed1$。
+\end{solution}
+
+\problem{精选试题一元积分60}{137}
+证明 $\int_0^1x^m(1-x)^n dx=\int_0^1x^n(1-x)^m dx$，并计算 $\int_0^1x(1-x)^{50}dx$。
+\end{tcolorbox}
+\begin{solution}
+作 $t=1-x$ 即得对称性。第二积分按 Beta 函数或分部积分有
+$\int_0^1x(1-x)^{50}dx=\frac1{51}-\frac1{52}=\boxed{1/(51\cdot52)}$。
+上述换元适用于 \(m,n>-1\) 的实参数，也适用于非负整数。
+如果没有可积性约定，则先分别核查 \(0,1\) 两端；所给数值题中两个指数为 \(1,50\)，均满足。
+\end{solution}
+
+\problem{精选试题一元积分61}{137}
+设 $f(x)=\begin{cases}x\sin x,&x>0,\\-1,&x\le0,\end{cases}$，求 $\int_0^{2\pi}f(x-\pi)dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x-\pi$，则积分等于
+$\int_{-\pi}^0(-1)du+\int_0^\pi u\sin u\,du
+=-\pi+[-u\cos u+\sin u]_0^\pi=\boxed0$。
+\end{solution}
+
+\problem{精选试题一元积分62}{137}
+设 $f(x)=\begin{cases}\sqrt{1-x^2},&x\le0,\\1/\sqrt{1-x^2},&x>0,\end{cases}$，计算 $\int_1^3f(x-2)dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x-2\in[-1,1]$。负半轴积分为单位圆四分之一面积 $\pi/4$；正半轴积分为 $\arcsin t|_0^1=\pi/2$。故 $\boxed{3\pi/4}$。
+此处第二区间应按反常积分解释，先在 \([0,r]\) 上积分，再取 \(r\uparrow1\)。
+虽然原印未单列实数定义域，换元用到的 \(t\) 均在 \([-1,1)\) 内。
+\end{solution}
+
+\problem{精选试题一元积分63}{137}
+设 $f'(x)=\arcsin(x-1)^2$ 且 $f(0)=0$，求 $I=\int_0^1f(x)\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+由分部积分与初值，
+$I=\int_0^1 (1-x) f'(x)\,\mathrm dx$。令 $u=1-x$。
+\begin{itemize}[nosep]
+\item 若原印平方作用于 $x-1$，再令 $v=u^2$，得到
+\[
+I=\frac12\int_0^1\arcsin v\,\mathrm dv
+=\frac12\bigl[v\arcsin v+\sqrt{1-v^2}\bigr]_0^1
+=\boxed{\frac\pi4-\frac12}.
+\]
+\item 若平方作用于反正弦值，则用奇性及 $u=\sin t$ 得
+\[
+I=\int_0^{\pi/2}t^2\sin t\cos t\,\mathrm dt
+=\boxed{\frac{\pi^2}{16}-\frac14}.
+\]
+后一步用 $2\sin t\cos t=\sin2t$ 并分部积分两次。
+\end{itemize}
+\end{solution}
+
+\problem{精选试题一元积分64}{137}
+若 $f$ 连续，证明 $\int_0^\pi x f(\sin x)dx=\frac\pi2\int_0^\pi f(\sin x)dx$，再计算 $\int_0^\pi\frac{x\sin x}{3\sin^2x+4\cos^2x}dx$。
+\end{tcolorbox}
+\begin{solution}
+记 $I=\int_0^\pi xf(\sin x)dx$，作 $x\mapsto\pi-x$ 得 $I=\int_0^\pi(\pi-x)f(\sin x)dx$，两式相加即证。取 $f(u)=u/(3u^2+4(1-u^2))$，积分变为
+$\frac\pi2\int_0^\pi\frac{\sin x}{4-\cos^2x}dx
+=\frac\pi2\int_{-1}^1\frac{du}{4-u^2}
+=\boxed{\frac\pi4\ln3}$。
+\end{solution}
+
+\problem{精选试题一元积分65}{137}
+设 $f$ 在 $[0,1]$ 可积且 $|f(x)-f(y)|\le|\arctan x-\arctan y|$，$f(1)=0$。证明 $|\int_0^1f(x)dx|\le\frac12\ln2$。
+\end{tcolorbox}
+\begin{solution}
+取 $y=1$，得 $|f(x)|\le\pi/4-\arctan x$。因此
+$\left|\int_0^1f\right|\le\int_0^1(\pi/4-\arctan x)dx
+=\pi/4-[x\arctan x-\frac12\ln(1+x^2)]_0^1
+=\boxed{\frac12\ln2}$。
+两种符号的 \(f(x)=\pm[\pi/4-\arctan x]\) 均满足题设且取到等号。
+因此常数 \(\frac12\ln2\) 最优。
+
+题设的差值估计还推出 \(f\) 连续。若取等号，则非负连续函数
+\(\pi/4-\arctan x-|f(x)|\) 的积分为零，故它处处为零。
+由于 \(\pi/4-\arctan x>0\) 在 \([0,1)\) 上成立，
+连续性使 \(f\) 在该区间符号固定，故取等者恰为上述两种函数。
+\end{solution}
+
+\problem{精选试题一元积分67}{137}
+证明 $\int_0^\infty e^{-x^2}dx<1+\frac1{2e}$。
+\end{tcolorbox}
+\begin{solution}
+在 $(0,1]$ 上 $e^{-x^2}<1$，故该段积分小于1；在 $x>1$ 有 $e^{-x^2}<xe^{-x^2}$，故
+$\int_1^\infty e^{-x^2}dx<\int_1^\infty xe^{-x^2}dx=1/(2e)$。相加即得严格不等式。
+\end{solution}
+
+\problem{精选试题一元积分68}{137}
+设 $f,g$ 是 $[a,b]$ 上连续的增函数，$0<a<b$。证明
+$(\int_a^bf)(\int_a^bg)\le(b-a)\int_a^bf(x)g(x)dx$。
+\end{tcolorbox}
+\begin{solution}
+因 $f,g$ 同向单调，任意 $x,y$ 均有 $(f(x)-f(y))(g(x)-g(y))\ge0$。在正方形 $[a,b]^2$ 积分展开得到
+$2(b-a)\int_a^bfg-2(\int_a^bf)(\int_a^bg)\ge0$，即证。
+
+若其中一个函数恒定，则恒取等。反之，若两个函数都非恒定且非减，
+就有 \(f(b)>f(a)\)、\(g(b)>g(a)\)。
+由连续性，在 \(x\) 靠近 \(b\)、\(y\) 靠近 \(a\) 的一块正面积矩形上，
+被积乘积严格为正，故原不等式严格。
+\end{solution}
+
+\problem{精选试题一元积分69}{137}
+设 $f$ 在 $[0,1]$ 可导且 $|f'(x)|<M$。证明
+$\left|\int_0^1f(x)dx-\frac1n\sum_{k=1}^nf(k/n)\right|\le\frac M{2n}$。
+\end{tcolorbox}
+\begin{solution}
+由中值定理，$|f(x)-f(k/n)|\le M(k/n-x)$，$x\in[(k-1)/n,k/n]$。各段积分误差至多
+$\int_{(k-1)/n}^{k/n}M(k/n-x)dx=M/(2n^2)$。求和 $n$ 段再取绝对值，得所需上界。
+\end{solution}
+
+\problem{精选试题一元积分70}{137}
+设 $f$ 在 $[0,2\pi]$ 连续可微，$f'(x)\ge0$。证明任意正整数 $n$ 满足
+$|\int_0^{2\pi}f(x)\sin nx\,dx|\le\frac2n[f(2\pi)-f(0)]$。
+\end{tcolorbox}
+\begin{solution}
+分部积分并用 $\cos2n\pi=\cos0=1$ 得
+$\int_0^{2\pi}f\sin nx\,dx
+=\frac1n\int_0^{2\pi}f'(x)(\cos nx-1)dx$。
+因为 $0\le1-\cos nx\le2$、$f'\ge0$，故绝对值不超过 $\frac2n\int_0^{2\pi}f'=\frac2n[f(2\pi)-f(0)]$。
+\end{solution}
+
+\problem{精选试题一元积分71}{137}
+设 $f$ 在 $\mathbb R$ 是导数连续的函数，且 $|f(x)-f'(x)|\le1$。证明 $|f(x)|\le1$。
+\end{tcolorbox}
+\begin{solution}
+题设的原印条件不足。取 \(f(x)=e^x\)，则 \(f\) 的导数连续且 \(f-f'=0\)，但 \(f(x)>1\) 对所有 \(x>0\) 成立。
+若补充 \(\lim_{T\to+\infty}e^{-T}f(T)=0\)（例如 \(f\) 在正半轴有界），则结论成立。
+令 \(h=f'-f\)，有 \(|h|\le1\)。由 \((e^{-t}f(t))'=e^{-t}h(t)\) 得
+\[
+e^{-T}f(T)-e^{-x}f(x)=\int_x^T e^{-t}h(t)\,\mathrm dt.
+\]
+取 \(T\to+\infty\)，按绝对值估计得
+\( |f(x)|\le e^x\int_x^\infty e^{-t}\,\mathrm dt=1\)。
+
+事实上，原不等式本身保证 \(L=\lim_{T\to+\infty}e^{-T}f(T)\) 存在并有限，
+因为 \((e^{-t}f(t))'=e^{-t}h(t)\) 在正半轴绝对可积。
+同一恒等式给出
+\[
+f(x)=Le^x-e^x\int_x^{+\infty}e^{-t}h(t)\,\mathrm dt,
+\qquad |f(x)-Le^x|\le1.
+\]
+在原条件下，\(L=0\) 与全实轴上 \(|f(x)|\le1\) 等价；
+若 \(L\ne0\)，指数项使 \(f\) 在正半轴无界。
+\end{solution}
+
+\problem{精选试题一元积分72}{137}
+设 $f$ 在 $[a,b]$ 二阶可导且 $f''(x)<0$，证明 $\int_a^bf(x)dx\ge\frac{b-a}2[f(a)+f(b)]$。
+\end{tcolorbox}
+\begin{solution}
+由 $f''<0$，$f$ 为严格凹函数，位于端点连接弦的上方：
+$f(x)\ge\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b)$。对 $[a,b]$ 积分，右侧两权重积分均为 $(b-a)/2$，得所证。
+\end{solution}
+
+\problem{精选试题一元积分73}{137}
+设 $f$ 在 $[0,2]$ 上二阶连续可微，且 $f(1)=0$。证明
+\[
+\left|\int_0^2 f(x)\,dx\right|\le \frac M3,
+\qquad M=\max_{0\le x\le1}|f''(x)|.
+\]
+最大值的取值范围沿用原印。
+\end{tcolorbox}
+\begin{solution}
+原印命题不成立。取 $f(x)=\max(x-1,0)^3$，它在 $[0,2]$ 上二阶
+连续可微且 $f(1)=0$，但 $M=0$ 而 $\int_0^2 f(x)\,dx=1/4$。
+若把取最大值的区间改为 $[0,2]$，令 $M_* = \max_{[0,2]}|f''|$，
+则由 Taylor 公式
+\[
+\bigl|f(x)-f'(1)(x-1)\bigr|\le \tfrac12 M_*(x-1)^2.
+\]
+在 $[0,2]$ 积分时线性项为零，故
+$\bigl|\int_0^2 f(x)\,dx\bigr|\le M_*/3$。
+扩充区间后的常数 \(1/3\) 可以取到，比如 \(f(x)=\tfrac12(x-1)^2\)，
+此时 \(M_*=1\)，而积分正好等于 \(1/3\)。
+\end{solution}
+
+\problem{精选试题一元积分74}{137}
+求曲线 $y=\int_0^x\sqrt{\sin t}\,dt$（$0\le x\le\pi$）的弧长。
+\end{tcolorbox}
+\begin{solution}
+$y'=\sqrt{\sin x}$，弧长为 $\int_0^\pi\sqrt{1+\sin x}dx$。因 $1+\sin x=(\sin(x/2)+\cos(x/2))^2$，且在此区间二者非负，故
+$L=\int_0^\pi[\sin(x/2)+\cos(x/2)]dx=\boxed4$。
+\end{solution}
+
+\problem{精选试题一元积分75}{137}
+设 $D=\{(x,y):0\le x,y\le1\}$，$S(t)$ 为 $D$ 中位于直线 $x+y=t$ 左下方的面积（$t\ge0$）。求 $\int_0^xS(t)\,\mathrm dt$（$x\ge0$）。
+\end{tcolorbox}
+\begin{solution}
+当 $0\le t\le1$ 时，截得的直角三角形面积为 $t^2/2$；当 $1<t\le2$ 时，从正方形面积中扣去右上角直角三角形；当 $t>2$ 时，整个正方形都在直线左下方。故
+\[
+S(t)=\begin{cases}
+t^2/2,&0\le t\le1,\\
+1-(2-t)^2/2,&1<t\le2,\\
+1,&t>2.
+\end{cases}
+\]
+在各段积分，接点处沿用前一段的积分值，得到
+\[
+\boxed{\int_0^x S(t)\,\mathrm dt=\begin{cases}
+x^3/6,&0\le x\le1,\\
+x-1+(2-x)^3/6,&1<x\le2,\\
+x-1,&x>2.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{精选试题一元积分76}{137}
+求 $y=2e^{-x}$（$x\ge0$）与 $x$ 轴围成图形的面积。
+\end{tcolorbox}
+\begin{solution}
+面积为反常积分
+$\int_0^\infty2e^{-x}dx=[-2e^{-x}]_0^\infty=\boxed2$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/121-精选试题积分证明与面积物理137页.tex
+
+
+% >>> SOURCE chapters/高等数学/146-历史补录精选积分不等式66物理137页.tex
+% 源PDF物理137页（印刷129页），精选试题一元函数积分66。
+\section{精选试题：对称积分与柯西不等式}
+\problem{精选试题一元积分66}{137}
+证明
+\[
+\left(\int_0^\pi x\,a^{\sin x}\,dx\right)
+\left(\int_0^{\pi/2}a^{-\cos x}\,dx\right)
+\ge\frac{\pi^3}{4},
+\qquad a>0\text{ 为常数}.
+\]
+\end{tcolorbox}
+\begin{solution}
+先利用 $x\mapsto\pi-x$ 变换，由
+$\sin(\pi-x)=\sin x$ 得
+\[
+\int_0^\pi x\,a^{\sin x}\,dx
+=\frac{\pi}{2}\int_0^\pi a^{\sin x}\,dx
+=\pi\int_0^{\pi/2}a^{\sin x}\,dx.
+\]
+又令 $t=\pi/2-x$，得
+$\int_0^{\pi/2}a^{-\cos x}\,dx
+=\int_0^{\pi/2}a^{-\sin t}\,dt$。
+因此原式左端化为
+\[
+\pi\left(\int_0^{\pi/2}a^{\sin x}\,dx\right)
+   \left(\int_0^{\pi/2}a^{-\sin x}\,dx\right).
+\]
+对正函数 $u(x)=a^{\sin x}$ 与 $1/u(x)$
+运用柯西--施瓦茨不等式：
+\[
+\left(\int_0^{\pi/2}u(x)\,dx\right)
+\left(\int_0^{\pi/2}\frac{dx}{u(x)}\right)
+\ge\left(\int_0^{\pi/2}1\,dx\right)^2
+=\frac{\pi^2}{4}.
+\]
+乘以 $\pi$ 即得所证。等号要求 $u(x)$ 为常值；
+由于 $\sin x$ 非常值，故等号当且仅当 $\boxed{a=1}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/146-历史补录精选积分不等式66物理137页.tex
+
+\section{精选试题：一元函数积分学（原书物理第138页末题）}
+% 由后卷35移回本章，源PDF第138页
+\problem{精选试题一元积分77}{138}
+设 $f$ 是 $\mathbb R$ 上连续非负函数且 $f(x)\int_0^xf(x-t)dt=\sin^4x$。求 $f$ 在 $[0,\pi]$ 上的平均值。
+\end{tcolorbox}
+\begin{solution}
+记 $F(x)=\int_0^x f(u)\,du$。换元可知
+$\int_0^xf(x-t)\,dt=F(x)$，原条件即 $F'(x)F(x)=\sin^4x$。
+若等式按原印定义域在全实轴成立，则 $x<0$ 时 $F(x)\le0$，
+且 $F'(x)=f(x)\ge0$。在 $x=-\pi/2$ 处左端非正、右端为 $1$，矛盾。
+所以 $\boxed{\text{按原印的全实轴条件不存在这样的 }f}$。
+
+若把积分等式的适用范围修订为 $0\le x\le\pi$，则
+$F(x)^2=2\int_0^x\sin^4u\,du$，由 $F\ge0$ 取非负平方根。
+这确实给出连续非负的 $f$：在 $x>0$ 取 $f(x)=\sin^4x/F(x)$，
+由 $F(x)\sim\sqrt{2/5}\,x^{5/2}$ 知 $f(x)\to0$，可令 $f(0)=0$。
+在此修订条件下，$F(\pi)^2=2\cdot 3\pi/8=3\pi/4$，
+所求平均值为 $\boxed{F(\pi)/\pi=\sqrt3/(2\sqrt\pi)}$。
+\end{solution}
+
+% 由后卷35移回本章，源PDF第138页
+\problem{精选试题一元积分78}{138}
+设抛物线 $y=ax^2+bx+c$（$a<0$）经过 $(0,0)$ 和 $(1,2)$，且与抛物线 $y=-x^2+2x$ 围成的图形面积最小，求 $a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+过两点给出 $c=0$、$b=2-a$。两抛物线的纵坐标差为
+$\Delta(x)=(a+1)x^2-ax$。当 $a=-1$，两曲线只在原点相交，不能围成有界区域；当 $a\ne-1$，另一交点横坐标为 $r=a/(a+1)\ne0$。
+在 $0$ 与 $r$ 之间，面积为
+\[
+S=|a+1|\int_0^{|r|}t(|r|-t)\,\mathrm dt
+=\frac{|a|^3}{6(a+1)^2}.
+\]
+对原印允许的 $-1<a<0$，有 $S>0$ 且 $a\to0^-$ 时 $S\to0$。因此原题的面积下确界为 $0$，\textbf{没有达到最小值的参数}。
+
+若另要求第二个交点在 $x>0$，则 $a<-1$。令 $s=-a>1$，有
+$S=s^3/[6(s-1)^2]$、$S'=s^2(s-3)/[6(s-1)^3]$。因此在这个附加条件下，唯一最优参数为 $\boxed{a=-3,\ b=5,\ c=0}$，面积为 $9/8$。
+有界区域的面积推导可统一写成 \(x=\operatorname{sgn}(r)t\)（\(0\le t\le|r|\)），
+于是 \(|\Delta(x)|=|a+1|t(|r|-t)\)，同时覆盖另一交点位于原点左右两侧的情形。
+\end{solution}
+
+\problem{精选试题一元积分79}{138}
+设 $f(x)=\int_{-1}^x(1-|t|)dt$（$x>-1$）。求曲线 $y=f(x)$ 与 $x$ 轴围成的平面区域面积。
+\end{tcolorbox}
+\begin{solution}
+分段积分得
+\[
+f(x)=\begin{cases}
+(1+x)^2/2,&-1<x\le0,\\
+1/2+x-x^2/2,&0<x\le1,\\
+1-(x-1)^2/2,&x>1.
+\end{cases}
+\]
+原印定义域为 $x>-1$。函数在 $x=-1$ 有连续延拓值 $0$，
+而曲线在原定义域内仅与横轴交于 $x=1+\sqrt2$。
+按通常以曲线闭包围域的理解，面积为
+\[
+\int_{-1}^0\frac{(1+x)^2}{2}\,dx
++\int_0^1(1/2+x-x^2/2)\,dx
++\int_1^{1+\sqrt2}\left(1-\frac{(x-1)^2}{2}\right)dx
+=\boxed{1+\frac{2\sqrt2}{3}}.
+\]
+\end{solution}
+
+% 由后卷35移回本章，源PDF第138页
+\problem{精选试题一元积分80}{138}
+求曲线 $y=xe^{-x}$（$x\ge0$）绕 $x$ 轴旋转一周所成无界旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+由圆盘法，
+$V=\pi\int_0^\infty x^2e^{-2x}dx=\pi\cdot2!/2^3=\boxed{\pi/4}$。
+\end{solution}
+
+% 由后卷35移回本章，源PDF第138页
+\problem{精选试题一元积分81}{138}
+由 $y$ 轴、$y=x^2$（$x\ge0$）、$y=a$（$0<a<1$）围成的区域和由 $y=a,y=x^2,x=1$ 围成的区域，分别绕 $x$ 轴旋转，若体积相等，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+第一体积 $V_1=\pi\int_0^{\sqrt a}(a^2-x^4)dx=\frac{4\pi}5a^{5/2}$。第二体积
+$V_2=\pi\int_{\sqrt a}^1(x^4-a^2)dx
+=\pi(\frac15-a^2+\frac45a^{5/2})$。
+$V_1=V_2$ 等价于 $a^2=1/5$，在 $0<a<1$ 得 $\boxed{a=1/\sqrt5}$。
+\end{solution}
+
+% 由后卷35移回本章，源PDF第138页
+\problem{精选试题一元积分82}{138}
+设 $y=a\sqrt x$（$a>0$）与 $y=\frac12\ln x$ 在点 $(x_0,y_0)$ 处有公共切线。(1) 求 $a$ 与切点；(2) 求两曲线与 $x$ 轴围成的平面区域绕 $x$ 轴所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+切线斜率相等给出 $a/(2\sqrt{x_0})=1/(2x_0)$，即 $a=1/\sqrt{x_0}$。纵坐标相等给出 $1=\frac12\ln x_0$，故 $\boxed{x_0=e^2,\ y_0=1,\ a=e^{-1}}$。
+曲线 $y=\frac12\ln x$ 在 $x=1$ 与横轴相交，旋转体由 $0\le x\le e^2$ 的 $a\sqrt x$ 圆盘减去 $1\le x\le e^2$ 的 $\frac12\ln x$ 圆盘，故
+$V=\pi[\int_0^{e^2}e^{-2}x\,dx-\frac14\int_1^{e^2}(\ln x)^2dx]
+=\pi[e^2/2-(e^2-1)/2]=\boxed{\pi/2}$。
+在 \(x>0\) 上令 \(s=\sqrt x\)，两曲线的高度差为 \(s/e-\ln s\)。
+其导数 \(1/e-1/s\) 只在 \(s=e\) 为零且由负变正，故高度差非负并仅在切点为零。
+因此所列圆盘与圆环的上下边界及范围确实覆盖整个有界区域。
+
+其中 \(0\le x\le1\) 的截面是外半径 \(a\sqrt x\) 的圆盘，
+\(1\le x\le e^2\) 的截面是外半径 \(a\sqrt x\)、内半径
+\(\tfrac12\ln x\) 的圆环。用
+\(\int(\ln x)^2\,\mathrm dx=x[(\ln x)^2-2\ln x+2]+C\)
+得到 \(\int_1^{e^2}(\ln x)^2\,\mathrm dx=2e^2-2\)，与体积公式一致。
+\end{solution}

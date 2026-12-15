@@ -1,0 +1,527 @@
+% >>> SOURCE chapters/高等数学/122-精选试题积分应用与多元微分开篇物理138页.tex
+% 2023汤家凤1800数学二PDF物理138页精选积分77、79—82及多元微分1—10；第78题参数域面积极小缺条件待勘误。
+\section{精选试题·多元函数微分学（物理138页）}
+
+
+
+
+
+
+
+
+
+
+\problem{精选试题多元微分1}{138}
+设 $f(x,y,z)=e^xyz^2$，其中 $z=z(x,y)$
+由 $x+y+z+xyz=0$ 确定，求原印所记的 $f'_x(0,1,-1)$。
+\end{tcolorbox}
+\begin{solution}
+按题意对复合函数 $F(x,y)=f(x,y,z(x,y))$ 求偏导。
+隐函数方程对 $x$ 求导给出
+\[
+1+yz+(1+xy)z_x=0 .
+\]
+在 $(x,y,z)=(0,1,-1)$，有 $1+xy=1$ 及 $1+yz=0$，故 $z_x=0$。
+于是 $F_x=e^xyz^2+2e^xyz\,z_x$，代入得 $\boxed{F_x(0,1)=1}$。
+若将原记号理解为三元函数固定 $z$ 后的偏导，此点恰也得到 $1$。
+\end{solution}
+
+\problem{精选试题多元微分2}{138}
+设 $z=(y/x)^{x/y}$（$x,y>0$），求 $\left.\partial z/\partial x\right|_{(1,2)}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln z=(x/y)\ln(y/x)$，故
+$z_x=z[\ln(y/x)-1]/y$。在 $(1,2)$ 有 $z=\sqrt2$，所以 $\boxed{z_x(1,2)=\frac{\sqrt2}2(\ln2-1)}$。
+\end{solution}
+
+\problem{精选试题多元微分3}{138}
+由 $2\sin(x+2y-3z)=x+2y-3z$ 隐式确定 $z(x,y)$，求 $z_x+z_y$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x+2y-3z$。因为 $2\sin u=u$ 是只含 $u$ 的方程，
+且非零解析函数 $2\sin u-u$ 的零点都是孤立的，连续的 $u(x,y)$
+在任一连通的小邻域内必为常数。故 $1-3z_x=0$、$2-3z_y=0$，
+得到 $\boxed{z_x+z_y=1}$。
+也可在任一候选根处验证隐函数定理。若同时 \(2\sin u=u\) 和 \(2\cos u=1\)，则 \(u^2=3\)，
+但 \(2\cos u=1\) 在 \(|u|\le2\) 中仅给出 \(u=\pm\pi/3\)，矛盾。
+因此每个候选根均为单根，所有局部分支的结果一致。
+
+还可数出实根。令 \(G(u)=2\sin u-u\)。任一实根都在 \([-2,2]\)。
+在 \((0,2)\) 上 \(G''(u)=-2\sin u<0\)，且 \(G'\) 在 \(\pi/3\)
+由正变负。又 \(G(0)=0\)、\(G(2)<0\)，故除 \(0\) 外恰有一正根。
+由奇性另有一个负根。对每个根 \(u_0\)，
+\(z=(x+2y-u_0)/3\) 都是相应的分支，三者给出同一导数和。
+\end{solution}
+
+\problem{精选试题多元微分4}{138}
+设 $f$ 可微，$f(1,2)=2,f_x(1,2)=3,f_y(1,2)=4$，$\varphi(x)=f(x,f(x,2x))$。求 $\varphi'(1)$。
+\end{tcolorbox}
+\begin{solution}
+链式法则
+$\varphi'(x)=f_x(x,f(x,2x))+f_y(x,f(x,2x))[f_x(x,2x)+2f_y(x,2x)]$。在1处内层 $f(1,2)=2$，故
+$\boxed{\varphi'(1)=3+4(3+8)=47}$。
+\end{solution}
+
+\problem{精选试题多元微分5}{138}
+设 $\lim_{(x,y)\to(0,0)}\frac{f(x,y)+3x-4y}{x^2+y^2}=2$，求 $2f_x(0,0)+f_y(0,0)$。
+\end{tcolorbox}
+\begin{solution}
+原印的穿孔极限只给出
+\[
+f(x,y)=-3x+4y+2(x^2+y^2)+o(x^2+y^2)\qquad ((x,y)\ne(0,0)),
+\]
+不能限制 $f(0,0)$ 的取值。例如在原点外令
+$f(x,y)=-3x+4y+2(x^2+y^2)$，另设 $f(0,0)=1$，题给极限仍为 $2$，
+但两个偏导数都不存在。
+若按“求偏导”的题意假定其中一个偏导存在，或补充 $f$ 在原点连续，
+则 $f(0,0)=0$，沿两条坐标轴作差商即得
+$f_x(0,0)=-3$、$f_y(0,0)=4$，此时 $\boxed{2f_x(0,0)+f_y(0,0)=-2}$。
+在补充 \(f(0,0)=0\) 后，所给展开还直接给出
+\(f(x,y)-(-3x+4y)=O(x^2+y^2)=o(\sqrt{x^2+y^2})\)，所以此时其实在原点可微。
+\end{solution}
+
+\problem{精选试题多元微分6}{138}
+由 $x=ze^{y+z}$ 隐式确定 $z(x,y)$，求 $\left.dz\right|_{(x,y)=(e,0)}$。
+\end{tcolorbox}
+\begin{solution}
+在 $(e,0)$ 有 $ze^z=e$，唯一实解 $z=1$。全微分：
+$dx=e^{y+z}[(1+z)dz+z\,dy]$，代入得 $dx=e(2dz+dy)$，所以 $\boxed{dz=\frac1{2e}dx-\frac12dy}$。
+\end{solution}
+
+\problem{精选试题多元微分7}{138}
+若二元函数 $f(x,y)$ 在 $(x_0,y_0)$ 处的两个偏导数均存在，下列何者必然成立：（A）有极限；（B）连续；（C）可微；（D）以上结论均不成立。
+\end{tcolorbox}
+\begin{solution}
+偏导数只约束沿两个坐标方向的差商，不保证二维连续、极限或可微。例如 $f(x,y)=xy/(x^2+y^2)$（原点置0）在原点两偏导数均为0，但沿 $y=x$ 趋1/2，沿坐标轴为0，极限不存在。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{精选试题多元微分8}{138}
+设 $f(x,y)=\begin{cases}y\arctan[1/\sqrt{x^2+y^2}],&(x,y)\ne(0,0),\\0,&(0,0).\end{cases}$，讨论原点的连续性、偏导数和可微性。
+\end{tcolorbox}
+\begin{solution}
+因 $|f(x,y)|\le\frac\pi2|y|$，原点连续。沿 $y=0$，$f=0$，所以 $f_x(0,0)=0$；沿 $x=0$，$f(0,h)/h=\arctan(1/|h|)\to\pi/2$，所以 $f_y(0,0)=\pi/2$。又
+$f(x,y)-\frac\pi2y
+=y[\arctan(1/r)-\frac\pi2]=-y\arctan r$，其绝对值 $\le|y|r=o(r)$，故原点可微，$\boxed{df=(\pi/2)dy}$。
+\end{solution}
+
+\problem{精选试题多元微分9}{138}
+设 $f$ 二阶连续可偏导，$f_{xx}=f_{yy}$，$f(x,2x)=x^2$，$f_x(x,2x)=x$。求 $f_{xx}(x,2x)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f(x,2x)=x^2$ 得 $f_x+2f_y=2x$，故 $f_y(x,2x)=x/2$。再沿直线求导：
+$f_{xx}+2f_{xy}=1$，
+$f_{xy}+2f_{yy}=1/2$。设 $A=f_{xx}=f_{yy}$、$B=f_{xy}$，联立 $A+2B=1$、$2A+B=1/2$ 得 $\boxed{A=0}$。
+
+同时有 \(f_{xy}(x,2x)=1/2\)、\(f_{yy}(x,2x)=0\)。
+例如 \(f(x,y)=xy/2\) 满足题设全部条件，并取到上述二阶偏导值。
+\end{solution}
+
+\problem{精选试题多元微分10}{138}
+设 $z=\arctan\frac{x+y}{x-y}$，求全微分 $dz$。
+\end{tcolorbox}
+\begin{solution}
+置 $u=(x+y)/(x-y)$，有
+$du=[-2y\,dx+2x\,dy]/(x-y)^2$，
+$1+u^2=2(x^2+y^2)/(x-y)^2$。
+故 $\boxed{dz=\frac{-y\,dx+x\,dy}{x^2+y^2}}$，原表达式要求 $x\ne y$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/122-精选试题积分应用与多元微分开篇物理138页.tex
+
+
+% >>> SOURCE chapters/高等数学/123-精选试题多元微分求导与隐函数物理139页.tex
+% 源：原PDF物理139页（印刷131页），精选多元微分11—28；依原扫描校对；独立解答，未做出版社答案二审。
+\section{精选试题·多元微分学（物理139页）}
+\problem{精选试题多元微分11}{139}
+设 $z=(x^2+y^2)e^{-\arctan(y/x)}$，求 $dz$ 与
+$\partial^2z/\partial x\partial y$。
+\end{tcolorbox}
+\begin{solution}
+记 $S=x^2+y^2$、$\theta=\arctan(y/x)$，其中 $x\ne0$。
+由 $\theta_x=-y/S$、$\theta_y=x/S$，得到
+$z_x=e^{-\theta}(2x+y)$、$z_y=e^{-\theta}(2y-x)$，所以
+\[
+\boxed{dz=e^{-\theta}[(2x+y)\,dx+(2y-x)\,dy]}.
+\]
+再对 $z_x$ 求 $y$ 偏导，得
+\[
+\boxed{z_{xy}=e^{-\theta}\left(1-\frac{x(2x+y)}{x^2+y^2}\right)}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分12}{139}
+设 $z=x^2\arctan(y/x)-y^2\arctan(x/y)$。求 $dz|_{(1,1)}$ 及 $z_{xy}$（$xy\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+直接求导：
+\[
+z_x=2x\arctan(y/x)-y,\qquad z_y=x-2y\arctan(x/y).
+\]
+故 $z_x(1,1)=\pi/2-1$，$z_y(1,1)=1-\pi/2$，从而
+\[
+\boxed{dz|_{(1,1)}=(\pi/2-1)\,dx+(1-\pi/2)\,dy}.
+\]
+再对 $y$ 求导，得到
+\[
+\boxed{z_{xy}=\frac{2x^2}{x^2+y^2}-1=\frac{x^2-y^2}{x^2+y^2}}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分13}{139}
+设 $z=f(e^x\sin y,x^2+y^2)$，其中 $f$ 具有二阶连续偏导数，求 $z_{xy}$。
+\end{tcolorbox}
+\begin{solution}
+记 $u=e^x\sin y$、$v=x^2+y^2$，所有 $f$ 的偏导均取于 $(u,v)$。由 $u_x=u,\ u_y=e^x\cos y,\ v_x=2x,\ v_y=2y$，
+\[
+z_x=u f_u+2xf_v.
+\]
+故
+\[
+\boxed{z_{xy}=e^x\cos y\,f_u+e^{2x}\sin y\cos y\,f_{uu}
++2e^x(y\sin y+x\cos y)f_{uv}+4xyf_{vv}}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分14}{139}
+已知 $u(x,y)=y f(x/y)+xg(y/x)$，其中 $f,g$ 有二阶连续导数，求 $xu_{xx}+yu_{xy}$。
+\end{tcolorbox}
+\begin{solution}
+该函数为齐次一次函数：$u(tx,ty)=t u(x,y)$（在同一适用定义域内）。欧拉公式给出 $xu_x+yu_y=u$。对 $x$ 求导：
+$u_x+xu_{xx}+yu_{yx}=u_x$。故由混合偏导交换，
+\[
+\boxed{xu_{xx}+yu_{xy}=0}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分15}{139}
+设 $z=f(y/x)+g(e^x,\sin y)$，其中 $f$ 二阶连续可导，$g$ 二阶连续可偏导，求 $z_{xy}$。
+\end{tcolorbox}
+\begin{solution}
+记 $q=y/x$，$g$ 的第一、第二变量为 $u,v$。先求
+$z_x=-yf'(q)/x^2+e^x g_u(e^x,\sin y)$，然后求 $y$ 偏导：
+\[
+\boxed{z_{xy}=-\frac{f'(y/x)}{x^2}-\frac{y}{x^3}f''(y/x)
++e^x\cos y\,g_{uv}(e^x,\sin y)}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分16}{139}
+设 $z=f(u,x,y)$，$u=xe^y$，其中 $f$ 具有二阶偏导数，求 $z_{xy}$。
+\end{tcolorbox}
+\begin{solution}
+以 $f_1,f_2,f_3$ 表示对 $(u,x,y)$ 的偏导，则
+$z_x=e^y f_1+f_2$。注意 $u_y=xe^y$，继续求导：
+\[
+\boxed{z_{xy}=e^y f_1+xe^{2y}f_{11}+e^yf_{13}
++xe^yf_{21}+f_{23}},
+\]
+各偏导均在 $(xe^y,x,y)$ 处取值。
+上式在二阶链式法则可用时成立，例如 \(f\) 有连续二阶偏导。
+仅要求各二阶偏导存在还不够。令
+\[
+f(u,v,w)=H(u-1,w),\qquad
+H(s,t)=
+\begin{cases}s^3t^3/(s^2+t^2)^2,&(s,t)\ne(0,0),\\0,&(s,t)=(0,0).\end{cases}
+\]
+\(H\) 光滑于去心平面，且两条轴上两个一阶偏导都为零，所以原点的全部二阶偏导均存在且为零。
+然而 \(z_x(1,y)=e^y H_s(e^y-1,y)\)。由
+\(H_s(s,t)=s^2t^3(3t^2-s^2)/(s^2+t^2)^3\) 可得
+\(z_x(1,y)/y\to1/4\)，故 \(z_{xy}(1,0)=1/4\)，与仅按坐标偏导代入所得的零不同。
+
+这里 \(|H(s,t)|\le C(s^2+t^2)\)，故 \(H\) 在原点可微且微分为零。
+所以反例中求 \(z_x(1,0)\) 的一阶链式法则确实成立。
+当 \(y\ne0\)，记 \(r=(e^y-1)/y\)，则
+\[
+\frac{H_s(e^y-1,y)}y=\frac{r^2(3-r^2)}{(1+r^2)^3}\longrightarrow \frac14
+\]
+（\(r\to1\)），故二阶差商的反例也适用于双侧趋近。
+\end{solution}
+
+\problem{精选试题多元微分17}{139}
+设 $z=f(2x-y,y\sin x)$，其中 $f(u,v)$ 具有连续的二阶偏导数，求 $z_{xy}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=2x-y,\ v=y\sin x$。有 $u_x=2,u_y=-1,v_x=y\cos x,v_y=\sin x,v_{xy}=\cos x$。链式法则给出
+\[
+\boxed{z_{xy}=-2f_{uu}+(2\sin x-y\cos x)f_{uv}
++y\sin x\cos x\,f_{vv}+\cos x\,f_v}.
+\]
+$f$ 的导数均在 $(2x-y,y\sin x)$ 处求值。
+\end{solution}
+
+\problem{精选试题多元微分18}{139}
+设 $f(u,v)$ 有二阶连续偏导数，满足 $f_{uu}+f_{vv}=1$。又 $g(x,y)=f(xy,(x^2-y^2)/2)$，求 $g_{xx}+g_{yy}$。
+\end{tcolorbox}
+\begin{solution}
+设 $u=xy,v=(x^2-y^2)/2$。有
+$\Delta u=\Delta v=0$、$\nabla u\cdot\nabla v=0$ 且
+$|\nabla u|^2=|\nabla v|^2=x^2+y^2$。
+复合函数的拉普拉斯算子因此满足
+\[
+\Delta g=(x^2+y^2)(f_{uu}+f_{vv})
+=\boxed{x^2+y^2}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分19}{139}
+设 $z=yf(x^2-y^2)$，求 $\dfrac1x z_x+\dfrac1y z_y$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x^2-y^2$，则 $z_x=2xyf'(t)$、$z_y=f(t)-2y^2f'(t)$，故
+\[
+\frac1xz_x+\frac1yz_y=2yf'(t)+\frac{f(t)}y-2yf'(t)
+=\boxed{\frac{f(x^2-y^2)}y}=\frac{z}{y^2},
+\]
+其中 $xy\ne0$。
+\end{solution}
+
+\problem{精选试题多元微分20}{139}
+设 $z=z(x,y)$ 由方程 $F(y/x,z/x)=0$ 确定，其中 $F$ 可微，求 $xz_x+yz_y$。
+\end{tcolorbox}
+\begin{solution}
+在可以由该方程局部确定单值可微函数 $z$ 的常规非退化分支上，$z$ 关于 $(x,y)$ 为一次齐次函数（$x\ne0$）：将 $(x,y,z)$ 同乘 $t$ 不改变 $y/x,z/x$。欧拉恒等式给出
+\[
+\boxed{xz_x+yz_y=z}.
+\]
+严格成立需局部隐函数的唯一性与可微性。
+更明确地，若 \(F\) 的第二个变量偏导不为零，可局部写 \(z/x=\psi(y/x)\)，于是
+\(z=x\psi(y/x)\)，直接求导亦得 \(xz_x+yz_y=z\)。
+若方程没有局部唯一性，例如 \(F\equiv0\)，任意可微 \(z\) 均满足方程，结论未必成立。
+\end{solution}
+
+\problem{精选试题多元微分21}{139}
+设 $z=xf(x,u,v)$，其中 $u=\ln\cos x,\ v=x^{\sin y}$，$f$ 连续可偏导，求 $z_x$ 与 $z_y$（在原式实数定义域内）。
+\end{tcolorbox}
+\begin{solution}
+记 $f_1,f_2,f_3$ 分别表示对其三个自变量的偏导，且 $u_x=-\tan x$、$v_x=v\sin y/x$、$v_y=v(\ln x)\cos y$。由乘积法则和链式法则，
+\[
+\boxed{z_x=f+xf_1-x\tan x\,f_2+v\sin y\,f_3},\qquad
+\boxed{z_y=xv\ln x\cos y\,f_3}.
+\]
+$f$ 及各偏导在 $(x,\ln\cos x,x^{\sin y})$ 处取值。
+\end{solution}
+
+\problem{精选试题多元微分22}{139}
+设 $z=f(x,y)$ 由方程 $z-y-x+xe^{z-y-x}=0$ 所确定，求 $dz$。
+\end{tcolorbox}
+\begin{solution}
+记 $w=z-x-y$，则 $w+xe^w=0$。全微分有
+\[
+(1+xe^w)\,dw+e^w\,dx=0.
+\]
+在 $1+xe^w\ne0$ 的局部分支上
+$dw=-e^w(1+xe^w)^{-1}dx$。故
+\[
+\boxed{dz=\left(1-\frac{e^{z-x-y}}{1+xe^{z-x-y}}\right)dx+dy}.
+\]
+若 \(1+xe^w=0\)，由原方程得 \(w=1,\ x=-e^{-1}\)。
+此时若存在可微分支，对 \(x\) 求导会得到 \(0\cdot w_x+e=0\)，矛盾。
+故该点不存在对 \(x\) 可微的解支。
+\end{solution}
+
+\problem{精选试题多元微分23}{139}
+设 $\varphi(u,v,w)$ 有一阶连续偏导数，$z=z(x,y)$ 由 $\varphi(bz-cy,cx-az,ay-bx)=0$ 确定，求 $az_x+bz_y$。
+\end{tcolorbox}
+\begin{solution}
+沿方向 $(dx,dy)=(a,b)\,dt$ 考察三个自变量的微分。设 $D=az_x+bz_y$，则
+\[
+du=b(D-c)\,dt,\quad dv=-a(D-c)\,dt,\quad dw=0.
+\]
+隐式微分得 $(b\varphi_u-a\varphi_v)(D-c)=0$。
+当 $b\varphi_u-a\varphi_v\ne0$（恰为确定 $z$ 的隐函数条件）时，
+\[
+\boxed{az_x+bz_y=c}.
+\]
+若系数为零，原方程一般不能确定此方向导数。
+例如 \(\varphi\equiv0\)、\(a=1,b=0,c=1\) 时，取 \(z\equiv0\) 即有 \(az_x+bz_y=0\ne c\)。
+
+正则条件是充分条件。即使 \(b\varphi_u-a\varphi_v=0\)，若原式仍
+局部唯一确定可微的 \(z(x,y)\)，也有同一结论。
+同时平移 \((x,y,z)\mapsto(x+at,y+bt,z+ct)\)，三个自变量都保持不变，
+故由局部唯一性得到 \(z(x+at,y+bt)=z(x,y)+ct\)。
+对 \(t\) 在 \(0\) 求导即得 \(az_x+bz_y=c\)。
+\end{solution}
+
+\problem{精选试题多元微分24}{139}
+设 $z=z(x,y)$ 由 $f(y-x,yz)=0$ 确定，其中 $f$ 具有连续的二阶偏导数，求 $z_x$ 及 $z_{xx}$。
+\end{tcolorbox}
+\begin{solution}
+记 $u=y-x,v=yz$，并约定 $f$ 的偏导在 $(u,v)$ 处取值。对 $x$ 求导，
+$-f_u+yf_vz_x=0$，故在 $yf_v\ne0$ 时
+\[
+\boxed{z_x=\frac{f_u}{yf_v}}.
+\]
+再次求导，利用 $u_x=-1,v_x=yz_x$，得到
+$f_{uu}-2yz_xf_{uv}+y^2z_x^2f_{vv}+yf_vz_{xx}=0$，因此
+\[
+\boxed{z_{xx}=-\frac{f_{uu}f_v^2-2f_uf_{uv}f_v+f_u^2f_{vv}}
+{yf_v^3}}.
+\]
+\end{solution}
+
+\problem{精选试题多元微分25}{139}
+设 $z=z(x,y)$ 由 $x^2+y^2+z^2=xyf(z^2)$ 确定，其中 $f$ 可微。求 $xz_x+yz_y$ 的最简表达式。
+\end{tcolorbox}
+\begin{solution}
+沿 $(x,y)$ 的径向微分算子 $E=x\partial_x+y\partial_y$ 对等式两边作用：
+\[
+2(x^2+y^2)+2zEz=2xy f(z^2)+2xy\,z f'(z^2)Ez.
+\]
+由原式消去 $xyf(z^2)=x^2+y^2+z^2$，即
+$2z[1-xyf'(z^2)]Ez=2z^2$。因此当 $z[1-xyf'(z^2)]\ne0$ 时
+\[
+\boxed{xz_x+yz_y=\frac{z}{1-xyf'(z^2)}}.
+\]
+$z=0$ 或退化点不能未经检查直接相除。
+若在 \((x_0,y_0)\) 有 \(z=0\) 且 \(1-x_0y_0 f'(0)\ne0\)，仍可确定径向导数为零。
+沿径向记 \(w(t)=z(tx_0,ty_0)\)，原式与 \(t=1\) 时的关系相减可得
+\(w(t)^2=t^2x_0y_0[f(w(t)^2)-f(0)]\)。
+若有 \(t\to1\) 的点满足 \(w(t)\ne0\)，相除并取极限就推出 \(1=x_0y_0 f'(0)\)，与假设矛盾。
+所以在这条径线上 \(w\) 局部恒为零，\(xz_x+yz_y=w'(1)=0\)。
+
+最后排查 \(z=0\) 且 \(1-x_0y_0f'(0)=0\) 的情形。
+此时 \(x_0y_0\ne0\)。若有开邻域上的可微解支，对原方程在该点
+分别求偏导，得到 \(2x_0=y_0f(0)\)、\(2y_0=x_0f(0)\)。
+因而 \(y_0=\sigma x_0\)、\(f(0)=2\sigma\)，其中 \(\sigma=\pm1\)。
+定义 \(q(s)=(f(s)-f(0))/s\)（\(s\ne0\)）、\(q(0)=f'(0)\)。
+原式在该邻域可写为
+\[
+(x-\sigma y)^2=z^2[xyq(z^2)-1].
+\]
+固定 \(y=y_0\)、取 \(x=x_0+h\)，可微性给出 \(z=O(|h|)\)，
+而方括号趋零。于是左端 \(h^2\) 等于 \(o(h^2)\)，矛盾。
+结合前面的分类，可知在任一开邻域上的可微解支上，
+\(1-xyf'(z^2)\ne0\)，且框中公式也包含 \(z=0\) 时的值 \(0\)。
+\end{solution}
+
+\problem{精选试题多元微分26}{139}
+设 $z=z(x,y)$ 由 $x=f(y+z,y+x)$ 确定，其中 $f$ 具有二阶连续偏导数，求 $dz$。
+\end{tcolorbox}
+\begin{solution}
+记 $u=y+z,v=y+x$。对方程全微分：
+$dx=f_u(dy+dz)+f_v(dy+dx)$。整理可得
+\[
+\boxed{dz=\frac{1-f_v}{f_u}\,dx-\frac{f_u+f_v}{f_u}\,dy},
+\]
+其中 $f_u\ne0$，且偏导在 $(y+z,y+x)$ 处计算。
+
+若某解点 \(f_u=0\) 且存在可微解支，分别固定 \(y\) 或 \(x\) 求导，
+会同时得到 \(1=f_v\)、\(0=f_v\)，矛盾。
+因此可微解支上的分母一定非零；非零时也可由隐函数定理保证局部可微解支。
+\end{solution}
+
+\problem{精选试题多元微分27}{139}
+若 $z_{xy}=x+y$，且 $z(x,0)=x,\ z(0,y)=y^2$，求 $z(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+先对 $y$ 积分，再对 $x$ 积分，得
+$z(x,y)=\frac12x^2y+\frac12xy^2+A(x)+B(y)$。
+代入两条边界条件，定出 $A(x)=x$、$B(y)=y^2$（常数合并后）。故
+\[
+\boxed{z(x,y)=x+y^2+\frac{xy(x+y)}2}.
+\]
+混合偏导直接回代为 $x+y$，两条边界值亦满足。
+\end{solution}
+
+\problem{精选试题多元微分28}{139}
+设 $z=f(x,y)$ 二阶连续可偏导，$z_{yy}=2$，且 $f(x,0)=1,\ f_y(x,0)=x$，求 $f(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+对 $y$ 积分两次：$f(x,y)=y^2+A(x)y+B(x)$。由 $f(x,0)=1$ 得 $B(x)=1$，由 $f_y(x,0)=x$ 得 $A(x)=x$，故
+\[
+\boxed{f(x,y)=1+xy+y^2}.
+\]
+显然满足 $f_{yy}=2$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/123-精选试题多元微分求导与隐函数物理139页.tex
+
+\section{精选试题：多元函数微分学（原书物理第140页末题）}
+% 由后卷36移回本章，源PDF第140页
+\problem{精选试题多元微分29}{139--140}
+设 $f(x,y)$ 二阶连续可偏导，$g(x,y)=f(e^{xy},x^2+y^2)$，且在 $(x,y)\to(1,0)$ 时
+\[
+f(x,y)=1-x-y+o\!\left(\sqrt{(x-1)^2+y^2}\right).
+\]
+证明 $g$ 在 $(0,0)$ 处取极值，判断极大或极小，并求极值。
+\end{tcolorbox}
+\begin{solution}
+由展开知 $f(1,0)=0$，故 $g(0,0)=0$。当 $(x,y)\to(0,0)$，令 $r=\sqrt{x^2+y^2}$，有
+$e^{xy}=1+xy+O(r^4)$，且
+$\sqrt{(e^{xy}-1)^2+(x^2+y^2)^2}=O(r^2)$。
+因此
+\[
+g(x,y)=-xy-x^2-y^2+o(r^2)
+=-\Bigl(x+\frac y2\Bigr)^2-\frac34y^2+o(r^2).
+\]
+负定二次型压倒高阶余项，故原点取严格极大值
+$\boxed{g(0,0)=0}$。
+定量地，\(x^2+xy+y^2\ge(x^2+y^2)/2\)。
+在足够小的去心邻域，把余项控制为绝对值至多 \(r^2/4\)，就有 \(g(x,y)\le-r^2/4<0\)。
+\end{solution}
+
+% 由后卷36移回本章，源PDF第140页
+\problem{精选试题多元微分30}{140}
+求 $z=f(x,y)=x^3+y^3-3xy$ 在闭矩形 $D=\{(x,y):0\le x\le2,-1\le y\le2\}$ 上的最大值、最小值。
+\end{tcolorbox}
+\begin{solution}
+内部驻点由 $y=x^2,\ x=y^2$ 得 $(0,0)$、$(1,1)$（前者在边界），$(1,1)$ 的函数值为 $-1$。四条边分别考察：
+$x=0$ 时 $f=y^3$，极值为 $-1,8$；
+$x=2$ 时 $f=8+y^3-6y$，驻点 $y=\pm\sqrt2$ 中，只有 $y=\sqrt2$ 位于 $[-1,2]$；此边最大值在 $y=-1$ 处取得，为 $13$；
+$y=-1$ 时 $f=x^3+3x-1$ 单调增；
+$y=2$ 时 $f=x^3-6x+8$，驻点 $x=\sqrt2$。
+比较边界、角点及内部值得
+\[
+\boxed{\min_Df=-1},\qquad \boxed{\max_Df=13}.
+\]
+最小值可在 $(0,-1)$ 和 $(1,1)$ 取得，最大值在 $(2,-1)$ 取得。
+边 \(x=2\) 或 \(y=2\) 上的内部候选最小值为 \(8-4\sqrt2>-1\)。
+四个顶点的值依次为 \(-1,8,13,4\)（按 \((0,-1),(0,2),(2,-1),(2,2)\) 排列），
+这与内部值 \(-1\) 及其他边的单调性一起覆盖全部候选点。
+\end{solution}
+
+% 由后卷36移回本章，源PDF第140页
+\problem{精选试题多元微分31}{140}
+求 $f(x,y)=4x-4y-x^2-y^2$ 在区域 $D:x^2+y^2\le18$ 上的最大值和最小值。
+\end{tcolorbox}
+\begin{solution}
+配方：
+\[
+f(x,y)=8-(x-2)^2-(y+2)^2.
+\]
+点 $(2,-2)$ 落在圆盘内，距其最远的圆周点为 $(-3,3)$，两点间距离 $5\sqrt2$。故
+\[
+\boxed{\max_Df=8\ ((2,-2))},\qquad
+\boxed{\min_Df=8-(5\sqrt2)^2=-42\ ((-3,3))}.
+\]
+\end{solution}
+
+% 由后卷36移回本章，源PDF第140页
+\problem{精选试题多元微分32}{140}
+求 $z=x^2+2y^2-x^2y^2$ 在 $D=\{(x,y):x^2+y^2\le4,\ y\ge0\}$ 上的最小值与最大值。
+\end{tcolorbox}
+\begin{solution}
+令 $s=x^2\ge0,t=y^2\ge0$，则 $s+t\le4$ 且 $z=s(1-t)+2t$。当 $0\le t\le1$ 时，对 $s$ 单调不减，故 $2t\le z\le (4-t)(1-t)+2t=t^2-3t+4\le4$；当 $1\le t\le4$，对 $s$ 单调不增，故 $t^2-3t+4\le z\le2t\le8$。而 $t^2-3t+4=(t-\frac32)^2+\frac74>0$。综上
+\[
+\boxed{\min_D z=0\ ((x,y)=(0,0))},\qquad
+\boxed{\max_D z=8\ ((x,y)=(0,2))}.
+\]
+\end{solution}
+
+% 由后卷36移回本章，源PDF第140页
+\problem{精选试题多元微分33}{140}
+求 $u=x^2+y^2+z^2$ 在约束 $x^2+y^2=z,\ x+y+z=4$ 下的最小值和最大值。
+\end{tcolorbox}
+\begin{solution}
+由第一个约束 $z\ge0$，且 $u=z+z^2$ 在 $z\ge0$ 严格递增。又 $x+y=4-z$，实数 $x,y$ 存在且满足 $x^2+y^2=z$ 当且仅当
+$(x+y)^2\le2(x^2+y^2)$，即
+$(4-z)^2\le2z$，等价于
+$z^2-10z+16\le0$，得 $2\le z\le8$。
+两端均能取到（$x=y=1,z=2$；$x=y=-2,z=8$），故
+\[
+\boxed{u_{\min}=6},\qquad \boxed{u_{\max}=72}.
+\]
+充分性也可由显式构造得到：取
+\(x,y=\bigl(4-z\pm\sqrt{2z-(4-z)^2}\bigr)/2\)，则两个约束均成立。
+根号恰在 \(2\le z\le8\) 时为实。
+\end{solution}

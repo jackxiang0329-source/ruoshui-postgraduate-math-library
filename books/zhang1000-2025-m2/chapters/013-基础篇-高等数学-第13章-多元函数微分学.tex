@@ -1,0 +1,293 @@
+% 本章主卷与后补题已按原书页码归并；已录题干与既有解答保留。
+\section{基础高等数学第13章：基础高数第13章-多元微分}
+
+\subsection{原书 PDF 物理第33页}
+% >>> SOURCE chapters/高等数学/13-多元函数微分学原书物理33页.tex
+% 真实原题：2025张宇1000题数学二习题分册 PDF物理第33页，印刷第22页。
+% 原来源分节标题：多元函数微分学：物理33页原题1至11及完整解析
+\problem{第13章·1}{33}
+设 $z=\arctan[xy+\cos(x+y)]$，求全微分 $dz|_{(0,\pi)}$。
+\end{tcolorbox}
+\begin{solution}
+记 $w=xy+\cos(x+y)$，有 $w(0,\pi)=-1$、$w_x=y-\sin(x+y)$、$w_y=x-\sin(x+y)$。因 $z_i=w_i/(1+w^2)$，代入该点得 $z_x(0,\pi)=\pi/2$、$z_y(0,\pi)=0$，故 $\boxed{dz|_{(0,\pi)}=\frac\pi2\,dx}$。
+\end{solution}
+
+
+\problem{第13章·2}{33}
+设可导函数 $f$，$z=f(\cos y-\cos x)+xy$，求 $\displaystyle\frac1{\sin x}\frac{\partial z}{\partial x}+\frac1{\sin y}\frac{\partial z}{\partial y}$（$\sin x\sin y\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+设 $u=\cos y-\cos x$。链式法则给 $z_x=f'(u)\sin x+y$、$z_y=-f'(u)\sin y+x$。分别除以 $\sin x$ 与 $\sin y$ 后，含 $f'(u)$ 的两项相消，得到 $\boxed{\frac{y}{\sin x}+\frac{x}{\sin y}}$。
+\end{solution}
+
+
+\problem{第13章·3}{33}
+设 $f$ 可导，$z=yf(x^{y^2})$，求 $2x\,z_x+y\,z_y$。
+\end{tcolorbox}
+\begin{solution}
+按实数可变指数的通常定义取 $x>0$。令
+$u=x^{y^2}=\exp(y^2\ln x)$，则
+\[
+u_x=\frac{y^2u}{x},\qquad u_y=2yu\ln x .
+\]
+由 $z=yf(u)$ 及链式法则，
+$z_x=y^3u f'(u)/x$、$z_y=f(u)+2y^2u\ln x\,f'(u)$。因此
+\[
+\boxed{2xz_x+yz_y
+=yf(x^{y^2})+2y^3x^{y^2}(1+\ln x)\,f'(x^{y^2})}.
+\]
+原印未另列底数范围，上式的含对数形式在 $x>0$ 的实数开放定义域内成立。
+\end{solution}
+
+
+\problem{第13章·4}{33}
+由 $(x+1)z+2y\ln z-\arctan(xy)=1$ 确定 $z=z(x,y)$，求 $\left.z_x\right|_{(0,2)}$。
+\end{tcolorbox}
+\begin{solution}
+代入 $(x,y)=(0,2)$，有 $z+4\ln z=1$。函数 $z+4\ln z$ 在 $z>0$ 严格递增，故唯一解为 $z=1$。记 $F=(x+1)z+2y\ln z-\arctan(xy)-1$。对 $x$ 偏微分时保持 $y$ 不变，
+\[
+F_x=z-\frac{y}{1+x^2y^2},\qquad
+F_z=x+1+\frac{2y}{z}.
+\]
+在 $(0,2,1)$ 上 $F_x=-1,\ F_z=5$，由隐函数定理可得
+$\boxed{z_x(0,2)=-F_x/F_z=\frac15}$。特别要注意对 $2y\ln z$ 求导时的 $2y/z$ 因子，不能漏掉。
+\end{solution}
+
+
+\problem{第13章·5}{33}
+设 $F(x,y)=\displaystyle\int_0^{x-y}(x-y-t)e^t\,dt$，求 $F_{xx}+F_{yy}$。
+\end{tcolorbox}
+\begin{solution}
+设 $u=x-y$，则对变限积分先求导：
+$H(u)=\int_0^u(u-t)e^t\,dt$，有 $H'(u)=\int_0^u e^t\,dt=e^u-1$、$H''(u)=e^u$。因为 $u_x=1,u_y=-1$，所以 $F_{xx}=H''(u)$、$F_{yy}=H''(u)$，故 $\boxed{F_{xx}+F_{yy}=2e^{x-y}}$。
+\end{solution}
+
+
+\problem{第13章·6}{33}
+设 $f(x,\sin x)=x+\sin x$，且 $f_x(x,y)=1+2\cos x$，求 $\left.f_y(x,y)\right|_{y=\sin x}$。
+\end{tcolorbox}
+\begin{solution}
+固定 \(y\) 对 \(x\) 积分，得 \(f(x,y)=x+2\sin x+C(y)\)。
+代入 \(y=\sin x\)，有 \(C(\sin x)=-\sin x\)。正弦函数的值域为
+\([-1,1]\)，故 \(C(y)=-y\) 对该区间内所有 \(y\) 成立。
+当 \(|\sin x|<1\) 时，直接得到 \(f_y(x,\sin x)=-1\)。
+在 \(\sin x=\pm1\) 的点，已知区间一侧的差商为 \(-1\)，
+因此只要所求二侧偏导存在，也必等于 \(\boxed{-1}\)；
+若只给题面所列条件，二侧偏导在端点未必存在。
+例如取 \(C(y)=-y+\max\{y-1,0\}\)，仍满足题给两式，
+但 \(C\) 在 \(y=1\) 处不可导。
+
+在 \(y=-1\) 处也可构造反例：取 \(C(y)=-y+\max\{-1-y,0\}\)，
+仍有 \(C(y)=-y\)（\(-1\le y\le1\)），但 \(C\) 在 \(-1\) 左、右导数分别为 \(-2,-1\)。
+因此两个端点都需要额外的二侧偏导存在条件。
+\end{solution}
+
+
+\problem{第13章·7}{33}
+已知 $f$ 在 $(0,1)$ 邻域一阶偏导连续、$f(0,1)=0$、$f_y(0,1)=1$。考察隐式方程
+$f\left(x,\int_1^t\ln u\,du\right)=0$，选择可确定的局部函数及其导数。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 在 $(0,1)$ 附近可确定 $t=t(x)$，且 $t'(0)=-f_x(0,1)$。
+\item 在 $(0,1)$ 附近可确定 $t=t(x)$，且 $t'(0)=-1$。
+\item 在 $(0,e)$ 附近可确定 $t=t(x)$，且 $t'(0)=-f_x(0,1)$。
+\item 在 $(0,e)$ 附近可确定 $t=t(x)$，且 $t'(0)=-1$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 \(L(t)=\int_1^t\ln u\,\mathrm du=t\ln t-t+1\)（\(t>0\)），
+则 \(L(t)=1\iff t=e\)。令 \(G(x,t)=f(x,L(t))\)，有
+\(G(0,e)=f(0,1)=0\)，且 \(G_t(0,e)=f_y(0,1)\ln e=1\)。
+隐函数定理给出在 \((0,e)\) 附近唯一的可导分支 \(t=t(x)\)，且
+\[
+\boxed{t'(0)=-\frac{G_x(0,e)}{G_t(0,e)}=-f_x(0,1)}.
+\]
+由此选 C。\((0,1)\) 无保证是方程的解点，例如 \(f(x,y)=y-1\)；
+\(t'(0)\) 也不必为 \(-1\)，同一例子给出 \(t'(0)=0\)。
+\end{solution}
+
+
+\problem{第13章·8}{33}
+设 $f(u,v)$ 具有二阶连续偏导数，$g(x,y)=xy-f(y/x,x/y)$（$xy\ne0$），求
+$x^2g_{xx}+2xyg_{xy}+y^2g_{yy}$。
+\end{tcolorbox}
+\begin{solution}
+引入齐次微分算子 $D=x\partial_x+y\partial_y$。两个比值 $y/x$、$x/y$ 都是零次齐次量，故 $D[f(y/x,x/y)]=0$，而 $D(xy)=2xy$。所以 $Dg=2xy$，再次作用得到 $D^2g=4xy$。另一方面
+$D^2g=x^2g_{xx}+2xyg_{xy}+y^2g_{yy}+Dg$。相减得
+$\boxed{x^2g_{xx}+2xyg_{xy}+y^2g_{yy}=2xy}$。
+\end{solution}
+
+
+\problem{第13章·9（1）}{33}
+设 $z=xy f(y/x)$，其中 $x,y>0$、$f$ 可导，且 $xz_x+yz_y=y^2(\ln y-\ln x)$，求 $f(u)$。
+\end{tcolorbox}
+\begin{solution}
+因 $y/x$ 是零次齐次量，$z=xy f(y/x)$ 为二次齐次函数。由欧拉公式，$xz_x+yz_y=2z=2xy f(y/x)$。又题设右端为 $y^2\ln(y/x)$。令 $u=y/x>0$，两边除以 $xy$ 得 $2f(u)=u\ln u$，故 $\boxed{f(u)=\frac u2\ln u,\quad u>0}$。
+\end{solution}
+
+
+\problem{第13章·9（2）}{33}
+沿用上一小问 $f(u)=\frac u2\ln u$，计算它与 $x$ 轴围成图形的面积以及绕 $x$ 轴旋转一周所得体积。
+\end{tcolorbox}
+\begin{solution}
+当 $0<x<1$ 时 $f(x)<0$；且 $f(1)=0$、$f(x)\to0$ 当 $x\to0^+$，补上端点后可视为一块有限曲边区域。面积
+$S=-\frac12\int_0^1x\ln x\,dx=\frac18$。绕 $x$ 轴旋转用圆盘法：
+\[
+V=\pi\int_0^1f(x)^2\,dx
+=\frac\pi4\int_0^1x^2(\ln x)^2\,dx
+=\frac\pi4\frac{2}{27}=\frac\pi{54}.
+\]
+因此 $\boxed{S=\frac18,\quad V=\frac\pi{54}}$。
+
+例如令 \(x=e^{-t}\)，则
+\[
+\int_0^1x^2(\ln x)^2\,\mathrm dx
+=\int_0^\infty t^2e^{-3t}\,\mathrm dt
+=\frac23\int_0^\infty te^{-3t}\,\mathrm dt
+=\frac2{27}.
+\]
+两次分部积分的无穷远边界项均为零，因此也验证了积分在 \(x=0\) 收敛。
+\end{solution}
+
+
+\problem{第13章·10}{33}
+设 $Q(x,y)=x/y^2$（$y>0$），$P(x,y)\,dx+Q(x,y)\,dy$ 是某二元函数的全微分，则 $P(x,y)$ 可取为（\quad）。
+\par (A) $\displaystyle y^2-\frac{x^2}{y^3}$\qquad
+(B) $\displaystyle x^2-\frac1y$\qquad
+(C) $\displaystyle \frac1{y^2}-\frac{x^2}{y^3}$\qquad
+(D) $\displaystyle \frac1{x^2}-\frac1y$。
+\end{tcolorbox}
+\begin{solution}
+若存在势函数 $U$，则 $U_y=x/y^2$。对每个固定的 $x$，
+在连通的区间 $y>0$ 上积分，得到 $U(x,y)=-x/y+h(x)$，
+其中 $h$ 对 $x$ 可导（可取 $h(x)=U(x,1)+x$）。
+因此所求只能是 $P=U_x=-1/y+h'(x)$。
+选项 B 对应 $h(x)=x^3/3$，直接求导即得到题给的两个分量。
+选项 A、C 的 $P+1/y$ 随 $y$ 变化；D 在整条 $x=0$ 上无定义。
+所以在题给半平面 $y>0$ 上，选 $\boxed{\mathrm B}$。
+若另行限制 $x\ne0$，D 对应势函数 $-x/y-1/x$，也可成立。
+\end{solution}
+
+
+\problem{第13章·11}{33}
+设 $z=x^y$，求在点 $(1,2)$ 处的全微分 $dz$。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$，有 $z=e^{y\ln x}$，从而 $z_x=yx^{y-1}$、$z_y=x^y\ln x$。代入 $(1,2)$ 得 $z_x=2,\ z_y=0$，所以 $\boxed{dz|_{(1,2)}=2\,dx}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/13-多元函数微分学原书物理33页.tex
+
+\subsection{原书 PDF 物理第34页}
+% >>> SOURCE chapters/高等数学/14-多元函数极值原书物理34页.tex
+% 原始PDF：2025张宇1000题数学二，物理第34页，原书印刷第23页。
+% 原来源分节标题：多元函数极值：物理第34页原题12至19与完整证明
+\problem{第13章·12}{34}
+设 $f(x,y)$ 在有界闭区域 $D$ 上连续、在内部有一阶偏导数，边界 $\partial D$ 上恒有 $f=0$，且在内部满足 $f_x+f_y=f$。判断原书四个选项中必然成立的一项：A 内部有正最大值；B 内部有负最小值；C 只在边界取最大值；D 在边界可以取最小值。
+\end{tcolorbox}
+\begin{solution}
+若 $f$ 在 $D$ 上取得正最大值，因边界恒为零，最大值必在内点取得。
+沿两条坐标直线应用一元函数极值的必要条件，可知该点 $f_x=f_y=0$，与 $f_x+f_y=f>0$ 矛盾。
+同理，负最小值也不能在内部取得。由闭有界区域上连续函数的最值定理，得 $f\equiv0$。
+因此边界可取最小值 $0$，选择 $\boxed{\mathrm D}$。
+\end{solution}
+
+
+\problem{第13章·13}{34}
+求二元函数 $f(x,y)=(y-x)(y-x^2)$ 的所有局部极值。
+\end{tcolorbox}
+\begin{solution}
+展开并求梯度得 $f_x=3x^2-(1+2x)y$、$f_y=2y-x-x^2$。解方程 $f_x=f_y=0$ 得三个驻点：
+$(0,0)$、$(1,1)$、$(1/2,3/8)$。Hessian 为
+\[
+H=\begin{pmatrix}6x-2y&-1-2x\\-1-2x&2\end{pmatrix}.
+\]
+前两点的行列式均为 $-1<0$，都是鞍点。在 $(1/2,3/8)$ 处，$f_{xx}=9/4>0$，$\det H=1/2>0$，故为严格局部极小点；其值为
+$f(1/2,3/8)=(-1/8)(1/8)=-1/64$。故唯一的局部极小值为 $\boxed{-1/64}$，在 $(1/2,3/8)$ 处取得。无局部极大点。
+\end{solution}
+
+
+\problem{第13章·14}{34}
+求 $f(x,y)=x^3+y^3-3xy$ 的所有局部极值。
+\end{tcolorbox}
+\begin{solution}
+有 $f_x=3x^2-3y$，$f_y=3y^2-3x$，故驻点只有 $(0,0)$ 和 $(1,1)$。
+\[
+H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}.
+\]
+在 $(0,0)$ 处 $\det H=-9<0$，为鞍点；在 $(1,1)$ 处 $f_{xx}=6>0$、$\det H=27>0$，为严格局部极小点。值为 $1+1-3=-1$。故 $\boxed{\text{唯一局部极小值 }-1\text{，在 }(1,1)\text{ 取得}}$；没有局部极大值。
+\end{solution}
+
+
+\problem{第13章·15}{34}
+求 $f(x,y)=x^3-3xy-y^2-y-9$ 的所有局部极值。
+\end{tcolorbox}
+\begin{solution}
+一阶导数为 $f_x=3x^2-3y$、$f_y=-3x-2y-1$。消元得 $y=x^2$、$2x^2+3x+1=0$，故驻点 $(x,y)=(-1,1),(-1/2,1/4)$。Hessian
+$H=\begin{pmatrix}6x&-3\\-3&-2\end{pmatrix}$。
+在 $(-1,1)$ 处 $\det H=3>0$ 且 $f_{xx}=-6<0$，故为严格局部极大点，$f(-1,1)=-9$。另一点 Hessian 行列式 $-3<0$，为鞍点。因此 $\boxed{\text{唯一局部极大值为 }-9\text{，在 }(-1,1)\text{ 取得}}$，无局部极小值。
+\end{solution}
+
+
+\problem{第13章·16}{34}
+在实数约束 $x+y=2$ 下，求 $f(x,y)=xy$ 的极值。
+\end{tcolorbox}
+\begin{solution}
+令 $y=2-x$，则
+$xy=x(2-x)=1-(x-1)^2\le1$，等号仅当 $x=y=1$。约束直线无限延伸，$x\to+\infty$ 时乘积趋 $-\infty$，不存在最小值。故 $\boxed{\max_{\{x+y=2\}}xy=1,\quad(x,y)=(1,1)}$，无最小值。
+\end{solution}
+
+
+\problem{第13章·17}{34}
+已知 $e^x+y^2+|z|=3$，其中 $x,y,z$ 为实数。若 $e^x y^2|z|\le k$ 恒成立，求 $k$ 的范围。
+\end{tcolorbox}
+\begin{solution}
+令 $a=e^x>0$、$b=y^2\ge0$、$c=|z|\ge0$，则 $a+b+c=3$。由 AM--GM 不等式
+$abc\le[(a+b+c)/3]^3=1$。等号在 $a=b=c=1$ 时成立，可取 $x=0,y=\pm1,z=\pm1$ 实现，因而上界1可取得。故必须且只需
+$\boxed{k\ge1}$。
+\end{solution}
+
+
+\problem{第13章·18}{34}
+求
+$g(x,y)=\pi x^2+y^2+\dfrac{\sqrt3}{9}(1-\pi x-2y)^2$
+在 $D=\{(x,y):\pi x+2y\le1,\ x\ge0,\ y\ge0\}$ 上的最小值。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=1-\pi x-2y\)。在题给区域内 \(x,y,s\ge0\)，且 \(\pi x+2y+s=1\)。
+由 Cauchy--Schwarz 不等式，
+\[
+1=(\pi x+2y+s)^2
+\le
+\left(\pi x^2+y^2+\frac{s^2}{3\sqrt3}\right)(\pi+4+3\sqrt3).
+\]
+左侧平方和的加权二次式即 \(g(x,y)\)，所以 \(g\ge1/(\pi+4+3\sqrt3)\)。
+取 \(d=\pi+4+3\sqrt3\) 时，\(x=1/d,\ y=2/d,\ s=3\sqrt3/d\)
+满足原约束，也满足 Cauchy--Schwarz 的等号条件。
+故 \(\boxed{\min_D g=1/(\pi+4+3\sqrt3)}\)，且在该点唯一取得。
+\end{solution}
+
+
+\problem{第13章·19（1）}{34}
+设 $f(x,y)=2e^{x^2y}-e^x-e^{-x}$，对固定的实数 $y$ 求
+$\displaystyle\lim_{x\to0}\frac{f(x,y)}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+当 $x\to0$ 时，$e^{x^2y}=1+x^2y+O(x^4)$（$y$ 固定），且
+$e^x+e^{-x}=2+x^2+O(x^4)$。故
+$f(x,y)=x^2(2y-1)+O(x^4)$，所以
+$\boxed{\lim_{x\to0}f(x,y)/x^2=2y-1}$。
+\end{solution}
+
+
+\problem{第13章·19（2）}{34}
+沿用 $f(x,y)=2e^{x^2y}-e^x-e^{-x}$，判断 $(0,0)$ 是否为极值点，若是求极值并说明是否严格。
+\end{tcolorbox}
+\begin{solution}
+注意 $f(x,y)=2[e^{x^2y}-\cosh x]$，且沿直线 $x=0$ 恒有 $f(0,y)=0$。另一方面，取 $|x|\le1$、$|y|\le1/4$，则
+$e^{x^2y}\le e^{x^2/4}\le1+x^2/2\le\cosh x$。
+中间的不等式可由 $0\le t=x^2/4\le1/4$ 上 $e^t\le1+2t$ 证明（函数 $1+2t-e^t$ 初值0且导数 $2-e^t>0$）。故在该邻域 $f(x,y)\le0$，而 $f(0,0)=0$。因此 $(0,0)$ 是 $\boxed{\text{局部极大点，极大值 }0}$；由于邻近的所有 $(0,y)$ 都取0，所以是\textbf{非严格}局部极大点。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/14-多元函数极值原书物理34页.tex

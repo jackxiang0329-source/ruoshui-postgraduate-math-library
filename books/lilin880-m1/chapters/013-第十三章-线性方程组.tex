@@ -1,0 +1,633 @@
+% 原书章节重排：第十三章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/线性代数/08-线性方程组基础选择填空与解答.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第72–73页（印刷65–66页）第十三章线性方程组。
+% 基础选择(5)保留四个原选项，并区分选项 A 的两种读法。
+\section{第十三章：线性方程组基础选择填空与解答}
+
+\problem{第十三章·基础选择(1)}{72}
+已知 \(\eta_1,\eta_2\) 是非齐次线性方程组 \(Ax=b\) 的两个不同解，\(\xi_1,\xi_2\) 是对应齐次方程的基础解系。设 \(k_1,k_2\) 为任意常数，选出 \(Ax=b\) 的通解。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(k_1\xi_1+k_2(\xi_1+\xi_2)+(\eta_1-\eta_2)/2\)；
+\item \(k_1\xi_1+k_2(\xi_1-\xi_2)+(\eta_1+\eta_2)/2\)；
+\item \(k_1\xi_1+k_2(\eta_1+\eta_2)+(\eta_1-\eta_2)/2\)；
+\item \(k_1\xi_1+k_2(\eta_1-\eta_2)+(\eta_1+\eta_2)/2\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\((\eta_1+\eta_2)/2\) 是特解，\(\xi_1,\xi_1-\xi_2\) 线性无关且张成 \(\ker A\)，故 B 恒为通解。
+A、C 取 \(k_1=k_2=0\) 只得到齐次解。D 中的 \(\eta_1-\eta_2\) 虽是非零齐次解，却可能等于 \(\xi_1\)（例如取 \(\eta_2=\eta_1-\xi_1\)），此时不能张成二维核空间。故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第十三章·基础选择(2)}{72}
+设 \(A\) 为 \(n\) 阶方阵，比较方程组（I）\(Ax=0\) 与（II）\(A^{\mathsf T}Ax=0\)。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item 两组同解；
+\item （II）的解都是（I）的解，反向不成立；
+\item 两个方向的包含关系均不成立；
+\item （I）的解都是（II）的解，反向不成立。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+显然 \(Ax=0\) 蕴含 \(A^{\mathsf T}Ax=0\)；反向若 \(A^{\mathsf T}Ax=0\)，左乘 \(x^{\mathsf T}\) 得 \(\|Ax\|^2=0\)，故 \(Ax=0\)。二者完全同解，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十三章·基础选择(3)}{72}
+设 \(A\) 为 \(n\) 阶矩阵，对任意 \(n\) 维列向量 \(\alpha\)，均有 \(A^*\alpha=0\)，其中 \(A^*\) 为伴随矩阵。
+问 \(Ax=0\) 的基础解系含有的向量个数 \(k\) 满足哪项。
+
+A. \(k=0\)；B. \(k=1\)；C. \(k>1\)；D. \(k=n\)。
+\end{tcolorbox}
+\begin{solution}
+依次取 \(\alpha\) 为标准基向量，得 \(A^*=O\)，即所有 \((n-1)\) 阶余子式均为零。
+对可满足题设的 \(n\ge2\)，因此 \(r(A)\le n-2\)，而
+\[
+k=\dim\ker A=n-r(A)\ge2.
+\]
+D 并非恒真，例如 \(A=\operatorname{diag}(1,0,0)\) 满足题设而 \(k=2\ne3\)。
+故选 \(\boxed{\mathrm C}\)。按一阶伴随矩阵为 \((1)\) 的约定，\(n=1\) 时题设无实例。
+\end{solution}
+
+
+\problem{第十三章·基础选择(4)}{72}
+设三元齐次方程组的系数矩阵
+\(A=\begin{pmatrix}\lambda&1&\lambda^2\\1&\lambda&1\\1&1&\lambda\end{pmatrix}\)。
+若存在三阶非零矩阵 \(B\)，使 \(AB=O\)，选择成立的一项。
+
+A. \(\lambda=-2,\ |B|=0\)；B. \(\lambda=-2,\ |B|\ne0\)；
+C. \(\lambda=1,\ |B|=0\)；D. \(\lambda=1,\ |B|\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(B\ne O\)，有一列 \(b_j\ne0\)，由 \(AB=O\) 得 \(Ab_j=0\)，故 \(A\) 奇异。
+将第一列减第二列，并将第三列减第二列，可把行列式化为
+\[
+\det A=(\lambda-1)^2
+\begin{vmatrix}1&1&\lambda+1\\-1&\lambda&-1\\0&1&1\end{vmatrix}
+=(\lambda-1)^2.
+\]
+故 \(\lambda=1\)，此时 \(A\) 是秩为1的全1矩阵。\(\operatorname{im}B\subseteq\ker A\) 给 \(1\le r(B)\le2\)，故 \(|B|=0\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第十三章·基础选择(5)}{72}
+设方程组
+\[
+\begin{cases}
+2x_1-3x_2+x_3=b_1,\\
+x_1-2x_2+x_3=b_2,\\
+2x_1+kx_2+3x_3=b_3
+\end{cases}
+\]
+有解，则原书选项为：
+A. 当 \(k\ne-5\) 时，\((b_1,b_2,b_3)^{\mathsf T}\) 为任意非零列向量；
+B. 当 \(k=-5\) 时，\((b_1,b_2,b_3)^{\mathsf T}\) 为任意列向量；
+C. 当 \(k=-5\) 时，\(b_1+b_3=4b_2\)；
+D. 当 \(k\ne-5\) 时，\(b_1+b_3=4b_2\)。
+\end{tcolorbox}
+\begin{solution}
+系数矩阵
+\[
+M=\begin{pmatrix}2&-3&1\\1&-2&1\\2&k&3\end{pmatrix},
+\qquad \det M=-k-5.
+\]
+当 \(k\ne-5\) 时，\(M\) 可逆，任意右端向量（包括零向量）均有唯一解。
+当 \(k=-5\) 时，\(r(M)=2\)，且
+\[
+(1,-4,1)M=0.
+\]
+相容的充要条件为
+\[
+(1,-4,1)\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix}=0,
+\quad\text{即}\quad b_1+b_3=4b_2,
+\]
+故 C 成立，B、D 不成立。A 的字面若要求右端为非零向量，则零向量即反例，此时单选 C；
+若把 A 理解为“任意非零右端均有解”，则该陈述也成立，只是遗漏了零右端。
+两种读法的区别来自原印“为任意非零列向量”的措辞。
+\end{solution}
+
+\problem{第十三章·基础选择(6)}{72}
+设 \(A_{m\times n},B_{n\times m}\) 为实矩阵，选出成立的一项。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item 当 \(m>n\) 时，\(AB\) 必可逆；
+\item 当 \(m>n\) 时，\(|AB|=0\)；
+\item 当 \(n>m\) 时，\(r(AB)<m\)；
+\item 当 \(n>m\) 时，\(ABx=0\) 必有唯一解。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(AB\) 为 \(m\) 阶方阵，但 \(r(AB)\le n<m\)，故奇异，
+\(\boxed{|AB|=0}\)，B 成立。若 \(n>m\)，取 \(A=(E_m\ O)\)、\(B=(E_m\ O)^{\mathsf T}\) 可使 \(AB=E_m\)，排除 C；
+取 \(A=O\) 可使齐次方程有非零解，排除 D。
+\end{solution}
+
+
+\problem{第十三章·基础填空（原印无编号）}{73}
+设方程组
+\[
+\begin{cases}x_1+2x_2+x_3=3,\\
+2x_1+(k+4)x_2-5x_3=6,\\
+-x_1-2x_2+kx_3=-3
+\end{cases}
+\]
+有无穷多解，求 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+第二式减去第一式的两倍，第三式加上第一式，得到
+\[
+x_1+2x_2+x_3=3,\qquad kx_2-7x_3=0,\qquad (k+1)x_3=0.
+\]
+后两式是相容的齐次约束。在 \(k=0\) 或 \(k=-1\) 时，它们只给出一个独立约束，故有一个自由变量；
+其余 \(k\) 使 \(x_2=x_3=0\)，解唯一。答案为 \(\boxed{k=0\text{ 或 }-1}\)。
+\end{solution}
+
+
+\problem{第十三章·基础解答(1)}{73}
+求
+\[
+\begin{cases}
+2x_1-x_2+4x_3-3x_4=-4,\\
+x_1+x_3-x_4=-3,\\
+3x_1+x_2+x_3=1,\\
+7x_1+7x_3-3x_4=3
+\end{cases}
+\]
+的通解。
+\end{tcolorbox}
+\begin{solution}
+由第二式得 \(x_1=-3-x_3+x_4\)。代入第四式，得到 \(-21+4x_4=3\)，即 \(x_4=6\)，于是 \(x_1=3-x_3\)。
+再由第三式得 \(x_2=2x_3-8\)。将这些式子代入第一式，其左端恒为 \(-4\)，故第一式没有额外限制。
+令 \(x_3=t\)，得到全体解
+\[
+\boxed{x=(3,-8,0,6)^{\mathsf T}+t(-1,2,1,0)^{\mathsf T}},\quad t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{第十三章·基础解答(2)}{73}
+讨论方程组
+\[
+\begin{cases}
+2x_1+\lambda x_2-x_3=1,\\
+\lambda x_1-x_2+x_3=2,\\
+4x_1+5x_2-5x_3=-1
+\end{cases}
+\]
+何时无解、唯一解、无穷多解；无穷多解时求通解。
+\end{tcolorbox}
+\begin{solution}
+先由第二式消去 \(x_3\)。取 \(x_3=2-\lambda x_1+x_2\)，代入第一式和第三式，得到
+\[
+(\lambda+2)x_1+(\lambda-1)x_2=3,\qquad
+(5\lambda+4)x_1=9.
+\]
+若 \(\lambda=-4/5\)，第二式无解。
+若 \(\lambda=1\)，只要求 \(x_1=1,\ x_3=1+x_2\)，故
+\(\boxed{x=(1,-1,0)^{\mathsf T}+t(0,1,1)^{\mathsf T}}\)，\(t\in\mathbb R\)。
+其余 \(\lambda\) 下依次解出
+\[
+\boxed{x_1=\frac9{5\lambda+4},\quad x_2=\frac6{5\lambda+4},\quad
+x_3=\frac{\lambda+14}{5\lambda+4}},
+\]
+故此时唯一。
+\end{solution}
+
+
+\problem{第十三章·基础解答(3)(I)}{73}
+设方程组①为 \(x_1+x_2=0,\ x_2-x_4=0\)，方程组②为 \(x_1-x_2+x_3=0,\ x_2-x_3+x_4=0\)。求各自的基础解系。
+\end{tcolorbox}
+\begin{solution}
+①令 \(x_3=s,x_4=t\)，则 \(x=(-t,t,s,t)^{\mathsf T}\)，故基础解系可取
+\(\boxed{(0,0,1,0)^{\mathsf T},\ (-1,1,0,1)^{\mathsf T}}\)。
+②令 \(x_3=s,x_4=t\)，第二式给出 \(x_2=s-t\)，再由第一式得 \(x_1=x_2-s=-t\)。
+故 \(x=(-t,s-t,s,t)^{\mathsf T}\)，基础解系可取
+\(\boxed{(0,1,1,0)^{\mathsf T},\ (-1,-1,0,1)^{\mathsf T}}\)。
+每组两个向量均线性无关，零空间均为二维。
+\end{solution}
+
+
+\problem{第十三章·基础解答(3)(II)}{73}
+沿用①②两个齐次方程组，求共同的非零解。
+\end{tcolorbox}
+\begin{solution}
+由①，公共解必为 \(x=(-t,t,s,t)^{\mathsf T}\)。代入②，其第一式化为 \(s-2t=0\)，第二式化为 \(2t-s=0\)，所以二者只增加同一约束 \(s=2t\)。排除零向量得
+\[
+\boxed{x=t(-1,1,2,1)^{\mathsf T}},\qquad t\in\mathbb R\setminus\{0\}.
+\]
+\end{solution}
+
+
+\problem{第十三章·基础解答(4)}{73}
+设①为 \(x_1+x_2=0,\ x_2-x_4=0\)。方程组② \(Ax=0\) 的基础解系为 \(\alpha_1=(-1,2,2,1)^{\mathsf T},\ \alpha_2=(0,-1,-1,0)^{\mathsf T}\)。求两组共同的非零解。
+\end{tcolorbox}
+\begin{solution}
+②的解为 \(x=t\alpha_1+s\alpha_2\)。代入①的两个方程均得到 \(t=s\)，因此公共解为
+\[
+\boxed{x=t(\alpha_1+\alpha_2)=t(-1,1,1,1)^{\mathsf T},\quad t\ne0}.
+\]
+\end{solution}
+
+
+\problem{第十三章·基础解答(5)(I)}{73}
+求方程组①
+\(x_1-x_4=-2,\ x_2-x_4=-4,\ -4x_2-x_3+6x_4=21\)
+的通解。
+\end{tcolorbox}
+\begin{solution}
+令 \(x_4=t\)，则 \(x_1=t-2,\ x_2=t-4\)，由第三式
+\(-4(t-4)-x_3+6t=21\) 得 \(x_3=2t-5\)。
+所以
+\[
+\boxed{x=(-2,-4,-5,0)^{\mathsf T}+t(1,1,2,1)^{\mathsf T},\quad t\in\mathbb R}.
+\]
+\end{solution}
+
+
+\problem{第十三章·基础解答(5)(II)}{73}
+沿用①，另有②
+\(x_1+ax_2-x_3-x_4=-5,\ bx_2-x_3-2x_4=-11,\ x_3-2x_4=-c+1\)。
+求 \(a,b,c\) 使两个方程组同解。
+\end{tcolorbox}
+\begin{solution}
+若两个方程组同解，①的通解 \((t-2,t-4,2t-5,t)^{\mathsf T}\) 必须使②对任意 \(t\) 成立。逐式代入并比较 \(t\) 的系数与常数项，得
+\[
+(a-2)t+8-4a=0,\qquad(b-4)t+16-4b=0,\qquad -5=-c+1.
+\]
+所以 \(a=2,\ b=4,\ c=6\)。反过来，取这三个值，从②的第三式得 \(x_3=2x_4-5\)，代入第二式得 \(x_2=x_4-4\)，再从第一式得 \(x_1=x_4-2\)。因此②的全体解与①相同，所求为 \(\boxed{(a,b,c)=(2,4,6)}\)。
+\end{solution}
+
+
+\problem{第十三章·基础解答(6)}{73}
+设 \(A\) 为 \(n\) 阶方阵，\(|A|=0\)，代数余子式 \(A_{11}\ne0\)，求 \(A^*x=0\) 的基础解系及通解（\(A^*\) 为伴随矩阵）。
+\end{tcolorbox}
+\begin{solution}
+\(A_{11}\ne0\) 是一个非零的 \(n-1\) 阶子式，结合 \(|A|=0\) 得 \(r(A)=n-1\)，所以 \(r(A^*)=1\)。
+由 \(A^*A=|A|E=O\)，有 \(\operatorname{im}A\subseteq\ker A^*\)。两者维数都是 \(n-1\)，故相等。又因 \(A_{11}\ne0\)，第 \(2,\ldots,n\) 列限制到第 \(2,\ldots,n\) 行后仍线性无关。
+记这几列为 \(a_2,\ldots,a_n\)，则它们就是一组基础解系，通解为
+\[
+\boxed{x=\sum_{j=2}^{n}c_j a_j},\qquad c_j\in\mathbb R.
+\]
+这里 \(r(A^*)=1\) 也可由 \(A A^*=O\) 推出：\(A^*\) 非零且列空间含于一维的 \(\ker A\)。
+\end{solution}
+
+
+\problem{第十三章·基础解答(7)}{73}
+设 \(A=(\alpha_1,\alpha_2,\alpha_3)\) 为 \(4\times3\) 矩阵，\(Ax=\beta\) 的通解为
+\(x=(1,2,-1)^{\mathsf T}+k(1,-2,3)^{\mathsf T}\)。
+令 \(B=(\alpha_1,\alpha_2,\alpha_3,\beta+\alpha_3)\)，求 \(By=\alpha_1-\alpha_2\) 的通解。
+\end{tcolorbox}
+\begin{solution}
+由通解得 \(A(1,-2,3)^{\mathsf T}=0\)，且 \(\beta+\alpha_3=A(1,2,0)^{\mathsf T}\)。
+于是
+\(By=A(y_1+y_4,y_2+2y_4,y_3)^{\mathsf T}\)。
+右侧 \(A(1,-1,0)^{\mathsf T}\)，故括号内向量可相差 \(t(1,-2,3)^{\mathsf T}\)。
+取 \(y_4=s\)，得
+\[
+\boxed{y=(1+t-s,\ -1-2t-2s,\ 3t,\ s)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{第十三章·综合选择(1)}{73}
+设平面上三个不同点 \(P_i=(x_i,y_i)\)，记
+\[
+A=\begin{pmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{pmatrix}.
+\]
+求三点共线的充要条件。
+
+A. \(r(A)=1\)；B. \(r(A)=2\)；C. \(|A|=0\)；D. \(|A|\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+三点共线当且仅当存在实数 \(u,v,w\)，其中 \((u,v)\ne(0,0)\)，使三点都满足 \(ux+vy+w=0\)。
+若 \(A(u,v,w)^{\mathsf T}=0\) 且 \((u,v,w)\ne(0,0,0)\)，则前两分量不能同时为零，否则第三列全为1将推出 \(w=0\)。因此三点共线等价于 \(A\) 有非零零向量，即 \(\det A=0\)。
+任取两不同行，因末分量同为1而坐标不同，它们线性无关，故 \(r(A)\ge2\)。于是 \(\det A=0\) 也等价于 \(r(A)=2\)。原印 \(\boxed{\mathrm B,\ \mathrm C}\) 都是充要条件。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/08-线性方程组基础选择填空与解答.tex
+
+% >>> SOURCE chapters/线性代数/09-线性方程组综合与拓展.tex
+% !TeX encoding = UTF-8
+% 《李林880题 数学一》第十三章综合，原PDF物理第74–75页。
+% 物理第74--75页按原印首轮核验，综合解答(3)的参数三支均有解。
+\section{第十三章：线性方程组综合选择、填空与证明}
+
+\problem{第十三章·综合选择(2)}{74}
+设 \(A\) 为 \(m\times n\) 矩阵，\(m<n\)，且 \(A\) 的行向量组线性无关；\(b_1,b_2\) 分别为 \(m,n\) 维非零向量。判断下列选项中的错误项。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(A^{\mathsf T}x=0\) 只有零解；
+\item \(A^{\mathsf T}Ax=0\) 必有非零解；
+\item \(Ax=b_1\) 必有无穷多个解；
+\item \(A^{\mathsf T}x=b_2\) 必有唯一解。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由行向量组无关知 \(r(A)=m\)。\(A^{\mathsf T}\) 列满秩，所以 \(A^{\mathsf T}x=0\) 只有零解（A真）。\(A^{\mathsf T}Ax=0\) 与 \(Ax=0\) 同解，零空间维数 \(n-m>0\)（B真）。\(A:\mathbb R^n\to\mathbb R^m\) 满射，因此 \(Ax=b_1\) 有解且有 \(n-m\) 个自由参数（C真）。而 \(A^{\mathsf T}x=b_2\) 仅当 \(b_2\in\operatorname{col}(A^{\mathsf T})\) 有解，并非必有唯一解，故错误为 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第十三章·综合选择(3)}{74}
+设 \(A\) 为 \(m\times n\) 矩阵。非齐次线性方程组 \(Ax=b\) 有无穷多解的充分必要条件是哪项？
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \(r(A\mid b)<n\)；
+\item \(Ax=0\) 有非零解；
+\item \(Ax=b\) 有两个不同解；
+\item \(A\) 的列向量组线性相关。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若有两个不同解 \(x_1,x_2\)，则 \(x_t=x_1+t(x_2-x_1)\) 对每个 \(t\in\mathbb R\) 都是解，且彼此不同，因此有无穷多解。反向显然成立。故 \(\boxed{\mathrm C}\)。例如取 \(A=O_{1\times 2}\)、\(b=(1)\)，A、B、D 三个条件均成立，但非齐次组无解。
+\end{solution}
+
+
+\problem{第十三章·综合选择(4)}{74}
+三个不同平面 \(\ell_i:a_{i1}x+a_{i2}y+a_{i3}z=b_i\) 交于同一条直线。求系数矩阵 \(A\) 与增广矩阵 \(\bar A\) 的秩。
+
+A. \(r(A)=r(\bar A)=2\)；B. \(r(A)=2,\ r(\bar A)=3\)；
+C. \(r(A)=1,\ r(\bar A)=2\)；D. \(r(A)=r(\bar A)=1\)。
+\end{tcolorbox}
+\begin{solution}
+三平面的公共解集是一条仿射直线，维数为1，所以
+\(3-r(A)=1\)，即 \(r(A)=2\)。公共解存在，故 \(r(\bar A)=r(A)=2\)。
+因此 \(\boxed{r(A)=r(\bar A)=2}\)，选 A。
+\end{solution}
+
+
+\problem{第十三章·综合选择(5)}{74}
+设 \(A^{\mathsf T}=(\alpha_1,\ldots,\alpha_{n-1})\) 为 \(n\times(n-1)\) 矩阵，\(r(A)=n-1\)。向量 \(\beta_1\ne\beta_2\) 均与所有 \(\alpha_i\) 正交。选出 \(Ax=0\) 的通解，其中 \(k\) 为任意常数。
+
+A. \(k(\beta_1-\beta_2)\)；B. \(k(\beta_1+\beta_2)\)；
+C. \(k\beta_1\)；D. \(k\beta_2\)。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 的行空间由 \(n-1\) 个无关向量 \(\alpha_i\) 张成，其正交补维数为1，恰为 \(\ker A\)。两个 \(\beta_i\) 均属于该一维核空间，且 \(\beta_1-\beta_2\ne0\)。
+因此 \(\boxed{x=k(\beta_1-\beta_2),\ k\in\mathbb R}\)，选 A。
+若 \(\beta_2=-\beta_1\ne0\)，B 不能张成核；C、D 则分别可能因 \(\beta_1=0\)、\(\beta_2=0\) 而失效。
+\end{solution}
+
+
+\problem{第十三章·综合填空(1)}{74}
+设 \(\alpha_1,\alpha_2,\alpha_3,\beta\) 是三维列向量，
+\(A=(\beta-\alpha_1-2\alpha_2-3\alpha_3,\alpha_1,\alpha_2,\alpha_3)\)，求 \(Ax=\beta\) 的一个特解。
+\end{tcolorbox}
+\begin{solution}
+直接按列组合：
+\((\beta-\alpha_1-2\alpha_2-3\alpha_3)+\alpha_1+2\alpha_2+3\alpha_3=\beta\)。
+故可取 \(\boxed{x=(1,1,2,3)^{\mathsf T}}\)。
+\end{solution}
+
+
+\problem{第十三章·综合填空(2)}{74}
+设实三阶矩阵 \(A=(a_{ij})\)，其每个代数余子式 \(A_{ij}=a_{ij}\)，且 \(a_{33}=1,|A|=1\)。求 \(Ax=(0,0,1)^{\mathsf T}\) 的解。
+\end{tcolorbox}
+\begin{solution}
+条件 \(A_{ij}=a_{ij}\) 意味着 \(A^* =A^{\mathsf T}\)。由 \(|A|=1\) 得 \(A^{-1}=A^*=A^{\mathsf T}\)，所以 \(A\) 正交。
+因此 \(x=A^{\mathsf T}e_3=(a_{31},a_{32},a_{33})^{\mathsf T}\)，且第3行平方范数
+\(a_{31}^2+a_{32}^2+1=1\)，故 \(a_{31}=a_{32}=0\)。结论 \(\boxed{x=(0,0,1)^{\mathsf T}}\)。
+\end{solution}
+
+
+\problem{第十三章·综合解答(1)}{74}
+设 \(A\) 为 \(m\times n\) 矩阵，\(r(A)=n-2\)。非齐次方程 \(Ax=b\) 的三个解 \(\alpha_1,\alpha_2,\alpha_3\) 满足
+\[
+\alpha_1+\alpha_2=(1,2,3,4)^{\mathsf T},\
+\alpha_2+2\alpha_3=(-2,1,5,3)^{\mathsf T},\
+2\alpha_3+3\alpha_1=(11,5,-6,7)^{\mathsf T}.
+\]
+求通解。
+\end{tcolorbox}
+\begin{solution}
+三个解均为四维列向量，故 \(n=4\)，且 \(\dim\ker A=2\)。
+把三条向量等式的右端依次记为 \(u,v,w\)，消去 \(\alpha_2,\alpha_3\) 得
+\[
+\alpha_1=\frac{w-v+u}{4}
+=\tfrac12(7,3,-4,4)^{\mathsf T}.
+\]
+再代回得 \(\alpha_2=\tfrac12(-5,1,10,4)^{\mathsf T}\)、
+\(\alpha_3=\tfrac14(1,1,0,2)^{\mathsf T}\)。
+于是 \(\alpha_2-\alpha_1=(-6,-1,7,0)^{\mathsf T}\) 与
+\(4(\alpha_3-\alpha_1)=(-13,-5,8,-6)^{\mathsf T}\) 属于 \(\ker A\)。
+前者末坐标为零，后者末坐标非零，二者线性无关，恰组成二维核的一组基。
+故通解为
+\[
+\boxed{x=\tfrac12(7,3,-4,4)^{\mathsf T}
++s(-6,-1,7,0)^{\mathsf T}+t(-13,-5,8,-6)^{\mathsf T}},
+\qquad s,t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{第十三章·综合解答(2)(I)}{74}
+设 \(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\) 为四阶矩阵，\(Ax=\beta\) 的通解为 \(x=(1,2,2,1)^{\mathsf T}+k(1,-2,4,0)^{\mathsf T}\)，令 \(B=(\alpha_3,\alpha_2,\alpha_1,\beta-\alpha_4)\)。证明 \(r(B)=2\)。
+\end{tcolorbox}
+\begin{solution}
+由齐次解有 \(\alpha_1-2\alpha_2+4\alpha_3=0\)，故 \(\alpha_1=2\alpha_2-4\alpha_3\)；由特解有
+\(\beta-\alpha_4=\alpha_1+2\alpha_2+2\alpha_3=4\alpha_2-2\alpha_3\)。
+因此 \(B\) 的每列都由 \(\alpha_2,\alpha_3\) 表示。又 \(Ax=\beta\) 通解只有一维自由参数，\(r(A)=3\)，故 \(\alpha_2,\alpha_3\) 不能相关（否则 \(\alpha_1\) 也落在其一维张成空间内，\(r(A)\le2\)）。于是 \(\boxed{r(B)=2}\)。
+\end{solution}
+
+
+\problem{第十三章·综合解答(2)(II)}{74}
+沿用上一题的 \(A,B\)，求 \(By=\alpha_1-\alpha_2\) 的通解。
+\end{tcolorbox}
+\begin{solution}
+将列表示式代入
+\(By=y_1\alpha_3+y_2\alpha_2+y_3(2\alpha_2-4\alpha_3)+y_4(4\alpha_2-2\alpha_3)\)。
+目标 \(\alpha_1-\alpha_2=\alpha_2-4\alpha_3\)。
+比较独立的 \(\alpha_2,\alpha_3\) 系数，得
+\(y_1-4y_3-2y_4=-4,\ y_2+2y_3+4y_4=1\)。
+令 \(y_3=s,y_4=t\)，得到
+\[
+\boxed{y=(-4+4s+2t,\ 1-2s-4t,\ s,\ t)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{第十三章·综合解答(3)}{74}
+设 \(A\) 为 \(3\times4\) 矩阵，\(r(A)=1\)。若向量组
+\[
+\begin{aligned}
+\alpha_1&=(1,2,0,2)^{\mathsf T},&
+\alpha_2&=(-1,-1,1,a)^{\mathsf T},\\
+\alpha_3&=(1,-1,a,5)^{\mathsf T},&
+\alpha_4&=(2,a,-3,-5)^{\mathsf T}
+\end{aligned}
+\]
+与齐次方程组 \(Ax=0\) 的基础解系等价，求 \(Ax=0\) 的通解。
+\end{tcolorbox}
+\begin{solution}
+由 \(r(A)=1\) 得 \(\dim\ker A=3\)。四向量张成 \(\ker A\)，故以四向量为列的矩阵 \(V\) 的行列式必须为零。计算得
+\[
+\det V=-(a-4)(a-1)(a+3).
+\]
+取第 \(1,2,4\) 行与第 \(1,3,4\) 列，得子式 \(39-3a\)，在 \(a=-3,1,4\) 时均非零。因此三个值均使列空间恰为三维。分别解 \(V^{\mathsf T}n=0\) 得一组法向量
+\[
+\begin{array}{c|rrr r}
+a & n_1 & n_2 & n_3 & n_4\\ \hline
+-3 &4&-3&4&1\\
+1 &-2&0&-3&1\\
+4 &4&-3&-3&1
+\end{array}
+\]
+逐列点乘可验证表中各 \(n\) 均垂直于相应的四列。由维数相同，\(\ker A=\{x:n^{\mathsf T}x=0\}\)。以 \(x_1=s,x_2=t,x_3=u\) 为自由变量，通解为
+\[
+\boxed{
+x=\begin{cases}
+(s,t,u,-4s+3t-4u)^{\mathsf T},&a=-3,\\
+(s,t,u,2s+3u)^{\mathsf T},&a=1,\\
+(s,t,u,-4s+3t+3u)^{\mathsf T},&a=4,
+\end{cases}\quad s,t,u\in\mathbb R.}
+\]
+\end{solution}
+
+\problem{第十三章·综合解答(4)}{74}
+平面上三条互不相同的直线分别为
+\[
+\begin{cases}
+\ell_1:\ ax+2by+3c=0,\\
+\ell_2:\ bx+2cy+3a=0,\\
+\ell_3:\ cx+2ay+3b=0.
+\end{cases}
+\]
+证明：三条直线交于同一点的充要条件是 $a+b+c=0$。
+\end{tcolorbox}
+\begin{solution}
+若三线有公共点 $(x,y)$，则向量 $(x,y,1)^{\mathsf T}$
+是齐次方程组
+\[
+\begin{pmatrix}
+a&2b&3c\\b&2c&3a\\c&2a&3b
+\end{pmatrix}
+\begin{pmatrix}x\\y\\1\end{pmatrix}=0
+\]
+的非零解。因此系数行列式为零。直接展开并因式分解：
+\[
+-6(a+b+c)\bigl(a^2+b^2+c^2-ab-bc-ca\bigr)=0.
+\]
+第二因子等于
+$\frac12[(a-b)^2+(b-c)^2+(c-a)^2]$，
+对实数 $a,b,c$ 仅当 $a=b=c$ 时为零；
+此时三条方程表示同一条直线，或全部退化，
+与题设“三条互不相同的直线”矛盾。
+所以必要条件为 $a+b+c=0$。
+
+反过来，若 $a+b+c=0$，把
+$\boxed{(x,y)=(3,\frac32)}$ 代入每条方程，
+左边均为 $3(a+b+c)=0$。
+故三线有公共点；三条直线互不相同，
+其公共点只能有一个。
+充要条件得证。
+\end{solution}
+
+\problem{第十三章·综合解答(5)}{74--75}
+设
+\[
+A=\begin{pmatrix}
+1&-2&3\\
+a_{21}&a_{22}&a_{23}\\
+a_{31}&a_{32}&a_{33}
+\end{pmatrix}
+\]
+有特征向量
+\[
+\alpha_1=(1,2,1)^{\mathsf T},\quad
+\alpha_2=(-1,1,1)^{\mathsf T},\quad
+\alpha_3=(-1,3,2)^{\mathsf T},
+\]
+且 \(r(A)=1\)。求方程组
+\[
+\begin{cases}
+x_1-2x_2+3x_3=-1,\\
+a_{21}x_1+a_{22}x_2+a_{23}x_3=3,\\
+a_{31}x_1+a_{32}x_2+a_{33}x_3=2
+\end{cases}
+\]
+的通解。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=(1,-2,3)\)。由于 \(r\alpha_1=r\alpha_2=0\)，
+而 \(r\alpha_3=-1\)，且 \(r(A)=1\)，矩阵 \(A\) 的每一行
+都是 \(r\) 的倍数。因此
+\(A\alpha_1=A\alpha_2=0\)，
+\(\ker A=\operatorname{span}\{\alpha_1,\alpha_2\}\)；
+又因 \(\alpha_3\) 是非零特征值对应的特征向量，
+\(\operatorname{im}A=\operatorname{span}\{\alpha_3\}\)。
+结合第一行固定为 \(r\)，得到
+\[
+A=-\alpha_3r
+=\begin{pmatrix}
+1&-2&3\\
+-3&6&-9\\
+-2&4&-6
+\end{pmatrix}.
+\]
+于是第二、三行方程分别为第一行方程的
+\(-3\) 倍、\(-2\) 倍，右端也相容。
+方程组等价于
+\(x_1-2x_2+3x_3=-1\)，故
+\[
+\boxed{x=(-1,0,0)^{\mathsf T}
++s(2,1,0)^{\mathsf T}
++t(-3,0,1)^{\mathsf T},\quad s,t\in\mathbb R}.
+\]
+\end{solution}
+
+\problem{第十三章·综合解答(6)}{75}
+设实三阶矩阵 \(A=(a_{ij})\) 满足 \(A_{ij}=a_{ij}\)（\(A_{ij}\) 为代数余子式），且 \(a_{33}\ne0\)。记 \(b=(a_{13},a_{23},a_{33})^{\mathsf T}\)，求 \(Ax=b\) 的解。
+\end{tcolorbox}
+\begin{solution}
+因为 \(A^*=A^{\mathsf T}\)，若 \(|A|=0\)，则 \(AA^{\mathsf T}=0\) 蕴含实矩阵 \(A=O\)，与 \(a_{33}\ne0\) 矛盾。所以 \(A\) 可逆。由 \(AA^{\mathsf T}=|A|E\) 取行列式得 \(|A|^2=|A|^3\)，即 \(|A|=1\)，于是 \(AA^{\mathsf T}=E\)。
+\(b\) 恰为 \(A\) 的第3列，因此 \(\boxed{x=e_3=(0,0,1)^{\mathsf T}}\)，唯一。
+\end{solution}
+
+
+\problem{第十三章·综合解答(7)}{75}
+设 \(A\) 为任意实 \(m\times n\) 矩阵，\(b\in\mathbb R^m\)。证明正规方程 \(A^{\mathsf T}Ax=A^{\mathsf T}b\) 必有解。
+\end{tcolorbox}
+\begin{solution}
+令 \(M=A^{\mathsf T}A\)。由于 \(x^{\mathsf T}Mx=\|Ax\|^2\)，从 \(Mx=0\) 可推出 \(Ax=0\)，而 \(Ax=0\) 显然推出 \(Mx=0\)。于是 \(\ker M=\ker A\)。
+\(M\) 是实对称矩阵，其列空间为 \((\ker M)^\perp\)。对 \(x\in\ker M\)，有 \(x^{\mathsf T}A^{\mathsf T}b=(Ax)^{\mathsf T}b=0\)，所以 \(A^{\mathsf T}b\) 属于该列空间。故原方程对任意右端 \(b\in\mathbb R^m\) 都相容。
+\end{solution}
+
+
+\problem{第十三章·拓展解答(1)}{75}
+设 \(A\) 为 \(5\times4\) 矩阵且 \(r(A)=2\)。已知 \(\alpha_1,\alpha_2,\alpha_3\) 为 \(Ax=b\) 的三个解，且
+\(\alpha_1+\alpha_2=(4,6,-8,4)^{\mathsf T},\
+\alpha_3=(1,2,-1,1)^{\mathsf T}\)，另有 \((0,1,-3,0)^{\mathsf T}\) 为 \(Ax=0\) 的解。求 \(Ax=b\) 的通解。
+\end{tcolorbox}
+\begin{solution}
+设 \(v=\alpha_1+\alpha_2\)，\(w=\alpha_3\)。则 \(Av=2b,Aw=b\)，故
+\(h=v-2w=(2,2,-6,2)^{\mathsf T}=2(1,1,-3,1)^{\mathsf T}\in\ker A\)。
+而 \(g=(0,1,-3,0)^{\mathsf T}\in\ker A\)，\(g,h\) 线性无关。
+由于 \(\dim\ker A=4-2=2\)，它们构成基础解系。于是
+\[
+\boxed{x=(1,2,-1,1)^{\mathsf T}+s(1,1,-3,1)^{\mathsf T}
++t(0,1,-3,0)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{第十三章·拓展解答(2)(I)}{75}
+设 \(A\) 为三阶方阵，非齐次方程 \(Ax=\beta\) 的通解为
+\(x=k_1(1,2,-2)^{\mathsf T}+k_2(2,1,2)^{\mathsf T}+(1,1,1)^{\mathsf T}\)，\(\beta=(3,3,3)^{\mathsf T}\)。证明任何三维向量均能由 \(A\) 的三个特征向量表示。
+\end{tcolorbox}
+\begin{solution}
+记 \(v_1=(1,2,-2)^{\mathsf T}\)、\(v_2=(2,1,2)^{\mathsf T}\)、\(w=(1,1,1)^{\mathsf T}\)。由给定的通解有 \(Av_1=Av_2=0\)，且 \(Aw=\beta=3w\)。
+\(v_1,v_2\) 不成比例；若 \(c_1v_1+c_2v_2+c_3w=0\)，两边乘 \(A\) 得 \(3c_3w=0\)，于是 \(c_3=0\)，继而 \(c_1=c_2=0\)。所以三个特征向量构成一组基，任意三维向量均可由它们线性表示。
+\end{solution}
+
+
+\problem{第十三章·拓展解答(2)(II)}{75}
+沿用上一小题，求 \(A\alpha\)，其中 \(\alpha=(1,2,-1)^{\mathsf T}\)。
+\end{tcolorbox}
+\begin{solution}
+记上一问的三个向量为 \(v_1,v_2,w\)。因为
+\[
+(1,2,-1)^{\mathsf T}-w=(0,1,-2)^{\mathsf T}
+=\tfrac23v_1-\tfrac13v_2,
+\]
+而 \(Av_1=Av_2=0,\ Aw=\beta\)，故 \(\boxed{A\alpha=\beta=(3,3,3)^{\mathsf T}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/09-线性方程组综合与拓展.tex

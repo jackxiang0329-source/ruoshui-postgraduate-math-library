@@ -1,0 +1,1265 @@
+% >>> SOURCE chapters/高等数学/15-导数微分基础解答8至16与中值定理填空物理23页.tex
+% 原始PDF：2023《汤家凤接力题典1800》数学二，物理第23页（印刷第15页）。
+% 包括上一节基础解答8—16与下一节入门填空1—3；入门填空4见校勘记录。
+% 原跨章节“导数微分基础解答：第23页第8—16题”已按原书题号移至前一章。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{中值定理与微分学应用：入门填空第1—3题}
+
+\problem{中值定理入门填空1}{23}
+$f(x)=x^2-3x+4$ 在 $[1,2]$ 上满足罗尔定理条件，
+求中值 $\xi$。
+\end{tcolorbox}
+\begin{solution}
+$f(1)=f(2)=2$，且 $f'(x)=2x-3$。
+由 $f'(\xi)=0$ 得唯一中值
+$\boxed{\xi=3/2\in(1,2)}$。
+\end{solution}
+
+\problem{中值定理入门填空2}{23}
+设 $f$ 可导，且 $\lim_{x\to+\infty}f'(x)=2$，
+求 $\displaystyle\lim_{x\to+\infty}[f(x+1)-f(x-1)]$。
+\end{tcolorbox}
+\begin{solution}
+由拉格朗日中值定理，对每个足够大的 $x$，存在
+$\xi_x\in(x-1,x+1)$ 使
+$f(x+1)-f(x-1)=2f'(\xi_x)$。
+当 $x\to+\infty$ 时 $\xi_x\to+\infty$，因而
+$\boxed{\lim_{x\to+\infty}[f(x+1)-f(x-1)]=4}$。
+\end{solution}
+
+\problem{中值定理入门填空3}{23}
+设 $f(x)=\ln(1+x)$。当 $x>0$ 时由拉格朗日中值定理，
+$f(x)=f'(\theta x)x$（$0<\theta<1$）。求
+$\displaystyle\lim_{x\to0^+}\theta$。
+\end{tcolorbox}
+\begin{solution}
+题设等式为
+$\ln(1+x)=x/(1+\theta x)$，故
+$\theta=\frac1x(\frac{x}{\ln(1+x)}-1)$。
+由于 $\ln(1+x)=x-x^2/2+O(x^3)$，
+$\frac{x}{\ln(1+x)}=1+\frac x2+O(x^2)$，得到
+$\boxed{\lim_{x\to0^+}\theta=\frac12}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/15-导数微分基础解答8至16与中值定理填空物理23页.tex
+
+
+% >>> SOURCE chapters/高等数学/155-历史回补中值定理入门填空4原PDF23页.tex
+% 原PDF物理23页，原书印刷15页；原命题确为发散至负无穷
+\section{历史漏题：分母四阶小量的扩展极限}
+\problem{中值定理入门填空4}{23}
+计算
+\[
+\lim_{x\to0}\frac{e^{-x^2}+x^2-2}{x^3\sin2x}
+=\underline{\qquad}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由指数函数和正弦函数在 $0$ 处的泰勒公式，
+\[
+e^{-x^2}=1-x^2+\frac{x^4}{2}+O(x^6),\qquad
+\sin2x=2x+O(x^3).
+\]
+因此分子为
+\[
+e^{-x^2}+x^2-2=-1+\frac{x^4}{2}+O(x^6)
+\xrightarrow[x\to0]{}-1,
+\]
+而分母
+\[
+x^3\sin2x=2x^4+O(x^6)>0
+\]
+在充分小的 $0<|x|$ 区域恒成立。所以
+\[
+\boxed{\lim_{x\to0}
+\frac{e^{-x^2}+x^2-2}{x^3\sin2x}=-\infty}
+\]
+是在扩展实数意义下成立的双侧无穷极限。
+按物理第23页的原印常数 $-2$，答案为 $-\infty$。
+如果另作条件改写，将常数项改为 $-1$，分子才为
+$x^4/2+O(x^6)$，相应有限极限为 $1/4$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/155-历史回补中值定理入门填空4原PDF23页.tex
+
+
+% >>> SOURCE chapters/高等数学/16-中值定理填空选择证明物理24页精选.tex
+% 2023汤家凤1800·数学二，原PDF物理第24页，书内第16页。
+% 严格根据页图识别：入门填空5—11、选择1—4及6、解答1—2。选择5的原印选项歧义见解析。
+\section{中值定理与一元微分学应用：物理第24页}
+
+\problem{中值定理入门填空5}{24}
+求 $\displaystyle\lim_{x\to0}\frac{\arcsin x-x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+泰勒展开 $\arcsin x=x+\frac{x^3}{6}+O(x^5)$，故 $\boxed{1/6}$。
+\end{solution}
+
+\problem{中值定理入门填空6}{24}
+求 $\displaystyle\lim_{x\to0}
+\frac{e^{-x^2/2}-1+x^2/2}{x^2\ln^2(1+2x)}$。
+\end{tcolorbox}
+\begin{solution}
+$e^{-x^2/2}-1+x^2/2=x^4/8+O(x^6)$；
+$x^2\ln^2(1+2x)=4x^4+O(x^5)$，
+故极限为 $\boxed{1/32}$。
+\end{solution}
+
+\problem{中值定理入门填空7}{24}
+求 $y=e^{-(x-1)^2}$ 的凸区间与凹区间。
+\end{tcolorbox}
+\begin{solution}
+$y''=[4(x-1)^2-2]e^{-(x-1)^2}$。
+按本题册在基础解答 23 采用的术语，\(y''>0\) 对应凹，\(y''<0\) 对应凸。
+所求区间为
+\[
+\begin{aligned}
+\text{凹区间：}&\quad (-\infty,1-1/\sqrt2),\quad(1+1/\sqrt2,+\infty),\\
+\text{凸区间：}&\quad(1-1/\sqrt2,1+1/\sqrt2).
+\end{aligned}
+\]
+不同教材对上凸、下凸的名称可能相反，
+以上二阶导数符号和区间为精确结论。
+\end{solution}
+
+\problem{中值定理入门填空8}{24}
+求 $\displaystyle y=\frac{2x^2+3x+2}{x+1}$ 的斜渐近线。
+\end{tcolorbox}
+\begin{solution}
+将原函数写为 $2x+1+1/(x+1)$，余项当 $x\to\pm\infty$
+趋于零，所以 $\boxed{y=2x+1}$。
+\end{solution}
+
+\problem{中值定理入门填空9}{24}
+求数列 $\{\sqrt[n]{n}\}_{n\ge1}$ 的最大项。
+\end{tcolorbox}
+\begin{solution}
+令 $h(u)=u^{1/u}$，则
+$(\ln h)'=(1-\ln u)/u^2$，
+\(h\) 在 \((0,e)\) 严格递增，在 \((e,\infty)\) 严格递减。
+因为 \(2<e<3\)，整数自变量的唯一候选是 \(2,3\)。
+取六次方得 \((2^{1/2})^6=8<9=(3^{1/3})^6\)，所以最大项是
+$\boxed{a_3=\sqrt[3]3}$。
+\end{solution}
+
+\problem{中值定理入门填空10}{24}
+求 $f(x)=xe^{-2x}$ 在 $\mathbb R$ 上的最大值。
+\end{tcolorbox}
+\begin{solution}
+$f'=e^{-2x}(1-2x)$，在 $x=1/2$ 左侧正、
+右侧负，故最大值 $\boxed{1/(2e)}$。
+\end{solution}
+
+\problem{中值定理入门填空11}{24}
+曲线 $\displaystyle x=a(t-\sin t),\quad y=a(1-\cos t)$
+（$a>0$），求 $t=\pi/2$ 处的曲率。
+\end{tcolorbox}
+\begin{solution}
+曲率 $\kappa=|x'y''-y'x''|/(x'^2+y'^2)^{3/2}$。
+$t=\pi/2$ 时 $(x',y')=(a,a)$，
+$(x'',y'')=(a,0)$，故
+$\boxed{\kappa=1/(2\sqrt2\,a)}$。
+\end{solution}
+
+\problem{中值定理入门选择1}{24}
+设 $f$ 连续，且
+$\displaystyle\lim_{x\to1}\frac{f(x)-2}{(x-1)^2}=-1$。
+原书选项 A：$x=1$ 为极大值点；
+B：为极小值点；C：非极值点；D：$(1,2)$ 为拐点。
+\end{tcolorbox}
+\begin{solution}
+连续性得 $f(1)=2$；极限为负表示在1的
+去心邻域 $f(x)-2<0$，因此是严格局部极大值，
+$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{中值定理入门选择2}{24}
+设 $f'(1)=0$，且
+$\displaystyle\lim_{x\to1}\frac{f'(x)}{(x-1)^3}=2$。
+原书选项 A：极大值；B：极小值；C：非极值；D：拐点。
+\end{tcolorbox}
+\begin{solution}
+对足够靠近1的 $x\ne1$，
+$f'(x)$ 与 $(x-1)^3$ 同号，故左侧递减、
+右侧递增，$x=1$ 是严格局部极小值点，
+$\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{中值定理入门选择3}{24}
+设 \(f\) 连续二阶可导，
+$\displaystyle\lim_{x\to0}\frac{f(x)-1}{x^2}=2$。
+原书选项 A：极大值；B：极小值；C：非极值；D：拐点。
+\end{tcolorbox}
+\begin{solution}
+连续性给 $f(0)=1$。商式趋于正数2，
+故在0的去心邻域 $f(x)>f(0)$，
+严格局部极小值，$\boxed{\mathrm B}$。
+又
+\[
+\frac{f(x)-f(0)}x=x\,\frac{f(x)-1}{x^2}\longrightarrow0,
+\]
+故 \(f'(0)=0\)。将 \(f\) 在零点展开到二阶，已知商的极限为 \(f''(0)/2\)，
+所以 \(f''(0)=4\)。
+\end{solution}
+
+\problem{中值定理入门选择4}{24}
+求 $\displaystyle\lim_{x\to+\infty}x^2
+\left(\sin\frac1{x-1}-\sin\frac1{x+1}\right)$，
+原书选项 A：1；B：$-1$；C：2；D：$-2$。
+\end{tcolorbox}
+\begin{solution}
+设 \(u=1/(x-1)\)、\(v=1/(x+1)\)（取 \(x>1\)）。
+对正弦在 \([v,u]\) 上用中值定理，
+\(\sin u-\sin v=\cos\xi_x(u-v)\)，其中 \(v<\xi_x<u\)。
+因为 \(\xi_x\to0\) 且 \(u-v=2/(x^2-1)\)，
+故极限为 $\boxed{2}$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{中值定理入门选择5}{24}
+方程 $xe^{-x}=a$ 有唯一实根，则 $a$ 为（\quad）。
+(A) $\frac1e$；(B) $-\frac1e$；
+(C) $\frac2e$；(D) $-\frac2e$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=xe^{-x}$，则 $g'(x)=(1-x)e^{-x}$，故 $g$ 在 $(-\infty,1]$ 严格递增，在 $[1,\infty)$ 严格递减。又
+\[
+ \lim_{x\to-\infty}g(x)=-\infty,\quad
+ g(0)=0,\quad g(1)=1/e,\quad \lim_{x\to+\infty}g(x)=0^+ .
+\]
+于是 $a\le0$ 时只有一个根，$0<a<1/e$ 时有两个根，$a=1/e$ 时只有 $x=1$，$a>1/e$ 时无根。恰有一个根的充要条件是
+\[
+ \boxed{a\in(-\infty,0]\cup\{1/e\}}.
+\]
+因此原印四个选项中 (A)、(B)、(D) 均成立，(C) 无实根。
+\end{solution}
+
+\problem{中值定理入门选择6}{24}
+设 $f''(x)>0$ 且 $f(0)=0$，下列哪一项正确？
+\[
+\begin{array}{ll}
+\text{(A)}\ -f(-1)<f(1)<f'(0) & \text{(B)}\ -f(-1)<f'(0)<f(1)\\
+\text{(C)}\ f(1)<-f(-1)<f'(0) & \text{(D)}\ f(1)<f'(0)<-f(-1)
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+分别在 \([-1,0]\)、\([0,1]\) 对 \(f\) 用拉格朗日中值定理。
+存在 \(\xi_-\in(-1,0)\)、\(\xi_+\in(0,1)\)，使
+\[
+-f(-1)=f'(\xi_-),\qquad f(1)=f'(\xi_+),
+\]
+其中用到了 \(f(0)=0\)。由 \(f''>0\)，\(f'\) 严格递增，
+故 \(\boxed{-f(-1)<f'(0)<f(1)}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{中值定理入门解答1}{24}
+$f$ 在 $[0,2]$ 连续、在 $(0,2)$ 可导，
+$f(0)=1$、$f(1)+2f(2)=3$。
+证明存在 $\xi\in(0,2)$ 使 $f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+由 $f(0)=\tfrac13f(1)+\tfrac23f(2)$，
+$f(0)$ 介于 $f(1)$、$f(2)$ 之间。
+介值定理保证有 $c\in[1,2]$ 使
+$f(c)=f(0)$。于 $[0,c]$ 应用罗尔定理得
+$\xi\in(0,c)\subset(0,2)$ 使
+$\boxed{f'(\xi)=0}$。
+\end{solution}
+
+\problem{中值定理入门解答2}{24}
+设 $f$ 二阶可导，
+$\displaystyle\lim_{x\to0}\frac{f(x)-1}{x}=0$，
+且 $f(1)=1$。证明存在 $\xi\in(0,1)$
+使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+可导性及极限给 $f(0)=1$、
+$f'(0)=0$。由 $f(0)=f(1)$，
+罗尔定理给某个 $c\in(0,1)$ 满足 $f'(c)=0$。
+再将罗尔定理应用于 $f'$ 在 $[0,c]$ 上
+（其端点值均为0），得到
+$\xi\in(0,c)$ 使 $\boxed{f''(\xi)=0}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/16-中值定理填空选择证明物理24页精选.tex
+
+
+% >>> SOURCE chapters/高等数学/17-中值定理入门解答与基础填空原书物理25页.tex
+% 原PDF：2023汤家凤接力题典1800数学二，物理25页（印刷17页）。
+% 连续逐题录入入门解答3—12与基础填空1—9；每题保留源编号。
+\section{中值定理入门解答与基础练习填空：物理第25页}
+\problem{中值定理入门解答3}{25}
+设$f$在$[a,b]$连续、$(a,b)$可导，$0<a<b$。证明存在$\xi\in(a,b)$，使
+$f(b)-f(a)=\xi f'(\xi)\ln(b/a)$。
+\end{tcolorbox}
+\begin{solution}
+在$[a,b]$对$f(x)$与$\ln x$应用柯西中值定理：存在$\xi\in(a,b)$，
+$\frac{f(b)-f(a)}{\ln b-\ln a}=\frac{f'(\xi)}{1/\xi}$。
+整理即为待证等式。
+\end{solution}
+\problem{中值定理入门解答4}{25}
+设$f$在$[a,b]$连续、$(a,b)$可导，且$f(a)=f(b)=0$。
+证明存在$\xi\in(a,b)$使$f'(\xi)-2f(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+令$F(x)=e^{-2x}f(x)$，则$F(a)=F(b)=0$。
+罗尔定理给出$F'(\xi)=e^{-2\xi}[f'(\xi)-2f(\xi)]=0$，
+指数因子严格为正，结论成立。
+\end{solution}
+\problem{中值定理入门解答5}{25}
+设$f$在$[0,1]$连续、$(0,1)$可导，且$f(1)=0$。
+证明存在$\xi\in(0,1)$，使$\xi f'(\xi)+f(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+取$F(x)=xf(x)$，由连续性$F(0)=0$，又$F(1)=0$。
+罗尔定理给出$\xi\in(0,1)$满足
+$F'(\xi)=f(\xi)+\xi f'(\xi)=0$。
+\end{solution}
+\problem{中值定理入门解答6}{25}
+求$\displaystyle\lim_{x\to0}\frac{\sqrt{1+x\cos x}-\sqrt{1+\sin x}}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+有理化后原式为
+$\frac{x\cos x-\sin x}{x^3[\sqrt{1+x\cos x}+\sqrt{1+\sin x}]}$。
+由$x\cos x=x-\tfrac12x^3+O(x^5)$及
+$\sin x=x-\tfrac16x^3+O(x^5)$，分子$=-x^3/3+O(x^5)$，
+分母括号趋2，故$\boxed{-1/6}$。
+\end{solution}
+\problem{中值定理入门解答7}{25}
+求$\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}+\sqrt{1-x}-2}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+设 \(s=\sqrt{1+x}+\sqrt{1-x}\)，取 \(0<|x|<1\)。
+先利用 \(s^2=2+2\sqrt{1-x^2}\)，再有理化 \(\sqrt{1-x^2}-1\)，得到
+\[
+\frac{s-2}{x^2}
+=\frac{s^2-4}{x^2(s+2)}
+=\frac{2(\sqrt{1-x^2}-1)}{x^2(s+2)}
+=-\frac{2}{(1+\sqrt{1-x^2})(s+2)} .
+\]
+当 \(x\to0\) 时 \(s\to2\)，故极限为 \(\boxed{-1/4}\)。
+\end{solution}
+\problem{中值定理入门解答8}{25}
+证明$x>0$时$\frac{x}{1+x}<\ln(1+x)<x$。
+\end{tcolorbox}
+\begin{solution}
+在$0<t<x$上有$\frac1{1+x}<\frac1{1+t}<1$。
+逐项从0到$x$积分得到严格不等式。
+\end{solution}
+\problem{中值定理入门解答9}{25}
+证明$x>0$时$e^x>1+x$。
+\end{tcolorbox}
+\begin{solution}
+令$g(x)=e^x-1-x$，则$g(0)=0$，
+且$g'(x)=e^x-1>0$（$x>0$），故$g(x)>0$。
+\end{solution}
+\problem{中值定理入门解答10}{25}
+讨论方程$\ln x=x/e-1$的实根个数。
+\end{tcolorbox}
+\begin{solution}
+在$x>0$设$h(x)=\ln x-x/e+1$。
+$h'(x)=1/x-1/e$，故先增后减，唯一最大值点$x=e$。
+$h(e)=1-1+1=1$，并非零；当$x\to0^+$与$x\to\infty$，
+$h(x)\to-\infty$，且严格单调，故方程恰有
+$\boxed{2\text{个正实根}}$，分别在$(0,e)$、$(e,+\infty)$。
+\end{solution}
+\problem{中值定理入门解答11}{25}
+当$x>0$时，方程$kx+1/x^2=1$恰有一个根，求实数$k$的取值。
+\end{tcolorbox}
+\begin{solution}
+等价于$k=h(x):=1/x-1/x^3$（$x>0$）。
+$h'(x)=(3-x^2)/x^4$；$h$在$(0,\sqrt3)$增，
+在$(\sqrt3,\infty)$减，且
+$h(0^+)=-\infty,\ h(\sqrt3)=2/(3\sqrt3),\ h(\infty)=0^+$。
+所以$k\le0$时左支恰有一根（右支值严格正），
+$0<k<2/(3\sqrt3)$时有两根，取峰值时只有一个不同的正根 \(x=\sqrt3\)，
+大于峰值时无根。故
+$\boxed{k\in(-\infty,0]\cup\{2/(3\sqrt3)\}}$。
+\end{solution}
+\problem{中值定理入门解答12}{25}
+求曲线$y=2x\arctan x$的斜渐近线。
+\end{tcolorbox}
+\begin{solution}
+$x\to+\infty$时$\arctan x=\pi/2-1/x+O(x^{-3})$，
+故$y=\pi x-2+O(x^{-2})$。
+$x\to-\infty$时$\arctan x=-\pi/2-1/x+O(x^{-3})$，
+故$y=-\pi x-2+O(x^{-2})$。
+因此两条斜渐近线为$\boxed{y=\pi x-2,\ y=-\pi x-2}$。
+\end{solution}
+\section{基础练习：填空题1—9}
+\problem{中值定理基础填空1}{25}
+已知$\lim_{x\to\infty}f'(x)=A$，求
+$\lim_{x\to\infty}[f(x+1)-f(x-1)]$。
+\end{tcolorbox}
+\begin{solution}
+中值定理使差值等于$2f'(\xi_x)$，
+$\xi_x\in(x-1,x+1)$，故极限$\boxed{2A}$。
+\end{solution}
+\problem{中值定理基础填空2}{25}
+$f(x)=\ln(1+x)$，$a>0$，$f(a)=a f'(a\theta)$，求$\lim_{a\to0^+}\theta$。
+\end{tcolorbox}
+\begin{solution}
+由 \(\ln(1+a)=a/(1+a\theta)\) 得
+\[
+\theta=\frac{a-\ln(1+a)}{a\ln(1+a)}
+=\frac{a^2/2+O(a^3)}{a^2+O(a^3)}\longrightarrow\boxed{\frac12}.
+\]
+这里 \(a>0\) 时 \(\ln(1+a)>0\)，可作上述除法。
+\end{solution}
+\problem{中值定理基础填空3}{25}
+求$\displaystyle\lim_{x\to0}
+\frac{\sqrt{1+x}+\sqrt{1-x}-2}{e^{-x^2}-1}$。
+\end{tcolorbox}
+\begin{solution}
+分子$=-x^2/4+O(x^4)$，分母$=-x^2+O(x^4)$，
+故$\boxed{1/4}$。
+\end{solution}
+\problem{中值定理基础填空4}{25}
+求$\displaystyle\lim_{x\to0}
+\frac{e^{-x^2/2}-1+x^2/2}{x^2-\sin^2 x}$。
+\end{tcolorbox}
+\begin{solution}
+分子$=x^4/8+O(x^6)$，
+分母由$\sin x=x-x^3/6+O(x^5)$得到
+$x^2-\sin^2 x=x^4/3+O(x^6)$，故$\boxed{3/8}$。
+\end{solution}
+\problem{中值定理基础填空5}{25}
+已知$f(x)=x^3-3x+k$有两个不同的实零点，求$k$。
+\end{tcolorbox}
+\begin{solution}
+出现恰好两个不同零点必有一个二重零点，故
+$f(x)=f'(x)=0$。由$f'(x)=3(x^2-1)$，
+重根为$\pm1$；代入得$k=2$或$k=-2$。
+反验：\(k=2\) 时，\(f(x)=(x-1)^2(x+2)\)；
+\(k=-2\) 时，\(f(x)=(x+1)^2(x-2)\)。
+两种参数都恰有两个不同零点，故 \(\boxed{k=\pm2}\)。
+\end{solution}
+\problem{中值定理基础填空6}{25}
+曲线$y=\int_0^x e^{-t^2}\,\mathrm dt$的水平渐近线为何？
+\end{tcolorbox}
+\begin{solution}
+令 \(I=\int_0^\infty e^{-t^2}\,\mathrm dt\)。当 \(t\ge1\) 时 \(e^{-t^2}\le e^{-t}\)，故 \(I\) 收敛。
+将两份积分相乘，对第一象限用极坐标，得到
+\[
+I^2=\int_0^{\pi/2}\int_0^\infty e^{-r^2}r\,\mathrm dr\,\mathrm d\theta
+=\frac{\pi}{4}.
+\]
+这里被积函数非负，也可先在有界区域积分再取单调极限。因 \(I>0\)，有 \(I=\sqrt\pi/2\)。
+\(e^{-t^2}\) 是偶函数，故两端极限分别为 \(\pm I\)，水平渐近线为 \(\boxed{y=\pm\sqrt\pi/2}\)。
+\end{solution}
+\problem{中值定理基础填空7}{25}
+求$y=\frac{x^2+1}{x}e^{1/x}$的斜渐近线。
+\end{tcolorbox}
+\begin{solution}
+$x\to\pm\infty$时$e^{1/x}=1+1/x+O(x^{-2})$，
+故$(x+1/x)e^{1/x}=x+1+O(x^{-1})$，
+两端斜渐近线均为$\boxed{y=x+1}$。
+\end{solution}
+\problem{中值定理基础填空8}{25}
+求$y=e^{-(x-1)^2}$的拐点。
+\end{tcolorbox}
+\begin{solution}
+$y''=[4(x-1)^2-2]e^{-(x-1)^2}$；
+二阶导数在$x=1\pm1/\sqrt2$处变号，
+故拐点为$\boxed{(1-1/\sqrt2,e^{-1/2}),\
+(1+1/\sqrt2,e^{-1/2})}$。
+\end{solution}
+\problem{中值定理基础填空9}{25}
+曲线$x=\sin t,\ y=\cos t$在$t=\pi/4$处的曲率为何？
+\end{tcolorbox}
+\begin{solution}
+它是单位圆，曲率恒为1。亦可代入参数曲率公式：
+$|x'y''-y'x''|/(x'^2+y'^2)^{3/2}=1$，
+故$\boxed{1}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/17-中值定理入门解答与基础填空原书物理25页.tex
+
+
+% >>> SOURCE chapters/高等数学/18-中值定理基础选择原书物理26至28页.tex
+% 原PDF物理26—28页：基础选择1—16、18—19，共18题；17与20在既有章节已录入，严禁重复计数。
+\section{中值定理基础选择：物理第26—28页}
+\problem{中值定理基础选择1}{26}
+$f$在0处连续，$\displaystyle\lim_{x\to0}\frac{f(x)-2}{e^{x^2}-1}=-1$。
+判断在$x=0$取极小值$-1$（A）、极大值$-1$（B）、极小值2（C）、极大值2（D）。
+\end{tcolorbox}
+\begin{solution}
+由连续性$f(0)=2$。又$e^{x^2}-1>0$对$x\ne0$成立，商式近0为负，
+故$f(x)<2$在去心邻域成立，0是严格极大值点，选$\boxed{\mathrm D}$。
+\end{solution}
+\problem{中值定理基础选择2}{26}
+$f'(x)<f(x)$，$f(0)=1$。判断
+(A) $f(-1)<1/e,f(1)<e$；
+(B) $f(-1)>1/e,f(1)>e$；
+(C) $f(-1)>1/e,f(1)<e$；
+(D) $f(-1)<1/e,f(1)>e$。
+\end{tcolorbox}
+\begin{solution}
+$g(x)=e^{-x}f(x)$有
+$g'(x)=e^{-x}[f'(x)-f(x)]<0$。
+故$g(-1)>g(0)=1>g(1)$，即
+$f(-1)>e^{-1},\ f(1)<e$，选$\boxed{\mathrm C}$。
+\end{solution}
+\problem{中值定理基础选择3}{26}
+$f$连续，$\displaystyle\lim_{x\to0}(f(x)-1)/x^2=-2$。
+判断0处不可导(A)、可导且$f'(0)\ne0$(B)、极小(C)、极大(D)。
+\end{tcolorbox}
+\begin{solution}
+$f(0)=1$，且$x^2>0$，商式为负说明
+$f(x)<f(0)$对足够小的非零$x$成立，
+为严格局部极大值，\(\boxed{\mathrm D}\)。
+另外 \(f'(0)=\lim_{x\to0}x[(f(x)-1)/x^2]=0\)，据此也可排除 (A)、(B)。
+\end{solution}
+\problem{中值定理基础选择4}{26}
+$\displaystyle\lim_{x\to a}(f(x)-f(a))/(x-a)^2=-1$。
+选项：(A)可导且$f'(a)\ne0$；(B)取极大；(C)不取极值；(D)不可导。
+\end{tcolorbox}
+\begin{solution}
+$f(x)-f(a)=-(x-a)^2[1+o(1)]<0$，故局部极大，
+选$\boxed{\mathrm B}$。另差商$\to0$，说明$f'(a)=0$。
+\end{solution}
+\problem{中值定理基础选择5}{26}
+设$f'(0)=0$，且$\displaystyle\lim_{x\to0}f'(x)/\ln^3(1+x)=2$。
+判断$f(0)$非极值(A)、极小(B)、极大(C)、拐点(D)。
+\end{tcolorbox}
+\begin{solution}
+$\ln(1+x)$近0与$x$同号，故$\ln^3(1+x)$左负右正。
+极限为正，$f'(x)$同号，因而$f$左减右增，
+0为严格极小值点，选$\boxed{\mathrm B}$。
+\end{solution}
+\problem{中值定理基础选择6}{26}
+设$f$二阶连续可导，$\displaystyle\lim_{x\to1}
+\frac{f''(x)}{\sin^3(\pi x)}=2$。
+判断$x=1$极大(A)、极小(B)、$(1,f(1))$为拐点(C)、二者皆非(D)。
+\end{tcolorbox}
+\begin{solution}
+在1附近，$\sin(\pi x)=-\pi(x-1)+O((x-1)^3)$；
+故$f''(x)$在1左侧为正，右侧为负，连续性给$f''(1)=0$。
+凹凸性变化，$(1,f(1))$为拐点，$\boxed{\mathrm C}$。
+下文由 \(f'\) 在 \(1\) 两侧的行为判断极值。
+事实上，若 \(f'(1)=0\)，则 \(f'\) 在 \(1\) 左侧严格递增、右侧严格递减，
+所以在 \(1\) 附近两侧均有 \(f'<0\)；若 \(f'(1)\ne0\)，费马定理也排除极值。
+\end{solution}
+\problem{中值定理基础选择7}{26}
+设$f$二阶连续可导、$f'(0)=0$，
+$\displaystyle\lim_{x\to0}\frac{f''(x)}{|x|+x^3}=-1$。
+判断0处极大(A)、极小(B)、拐点(C)、二者皆非(D)。
+\end{tcolorbox}
+\begin{solution}
+$|x|+x^3=|x|(1+x^2\operatorname{sgn}x)>0$近0，
+故$f''(x)<0$在0的去心邻域成立。
+$f'$严格递减且$f'(0)=0$，左正右负，0为严格极大值点，
+$\boxed{\mathrm A}$；凹凸性未变。
+\end{solution}
+\problem{中值定理基础选择8}{26--27}
+设$f''$连续、$f'(0)=0$，
+$\displaystyle\lim_{x\to0}f''(x)/|x|=1$。
+判断$f(0)$是极大(A)、极小(B)、拐点(C)、都不是(D)。
+\end{tcolorbox}
+\begin{solution}
+近0两侧$f''(x)>0$，故$f'$严格增，
+又$f'(0)=0$，所以左侧$f'<0$、右侧$f'>0$。
+0为严格极小值点，$\boxed{\mathrm B}$。
+\end{solution}
+\problem{中值定理基础选择9}{27}
+$f$二阶可导，$f'(x)>0,f''(x)>0$，$\Delta x<0$，
+$\Delta y=f(x+\Delta x)-f(x)$。
+比较$\Delta y$与$dy=f'(x)\Delta x$：
+(A)$\Delta y>dy>0$；
+(B)$\Delta y<dy<0$；
+(C)$dy>\Delta y>0$；
+(D)$dy<\Delta y<0$。
+\end{tcolorbox}
+\begin{solution}
+令 \(h=\Delta x<0\)，在 \([x+h,x]\) 应用拉格朗日中值定理，
+得到 \(\xi\in(x+h,x)\) 使 \(\Delta y=f'(\xi)h\)，而 \(dy=f'(x)h\)。
+由 \(f'>0\) 与 \(f''>0\) 知 \(0<f'(\xi)<f'(x)\)。
+乘以负数 \(h\) 后两个不等号反向，得到
+\(\boxed{dy<\Delta y<0}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+\problem{中值定理基础选择10}{27}
+$f$在$[0,a]$连续、$(0,a)$二阶可导，$f(0)=0$、
+$f''(x)<0$。判断$f(x)/x$在$(0,a]$上增(A)、减(B)、恒零(C)、非单调(D)。
+\end{tcolorbox}
+\begin{solution}
+记 \(0<u<v\le a\)。分别在 \([0,u]\) 和 \([u,v]\) 对 \(f\) 用中值定理，
+得到 \(\alpha\in(0,u)\)、\(\beta\in(u,v)\)，使
+\[
+\frac{f(u)}{u}=f'(\alpha),\qquad
+\frac{f(v)-f(u)}{v-u}=f'(\beta).
+\]
+由 \(f''<0\)，\(f'\) 在 \((0,a)\) 递减，故前一斜率严格大于后一斜率。
+整理得 \(vf(u)>uf(v)\)，即 \(f(u)/u>f(v)/v\)。
+这也覆盖 \(v=a\)，故 \(f(x)/x\) 在 \((0,a]\) 严格递减，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+\problem{中值定理基础选择11}{27}
+$f$在$\mathbb R$二阶可导，$f''(x)<0$，
+$\lim_{x\to0}f(x)/x=1$。
+判断$f$在$(-\infty,0)$上增且正(A)、增且负(B)、减且正(C)、减且负(D)。
+\end{tcolorbox}
+\begin{solution}
+极限蕴含$f(0)=0,f'(0)=1$。
+由$f''<0$，当$x<0$时$f'(x)>f'(0)=1>0$；
+因单调递增且$x<0$，$f(x)<f(0)=0$。
+选$\boxed{\mathrm B}$。
+\end{solution}
+\problem{中值定理基础选择12}{27}
+$f$在0附近二阶连续可导且
+$\displaystyle\lim_{x\to0}f'(x)/\sin x=1$。
+判断0为零点(A)、拐点(B)、极大(C)、极小(D)。
+\end{tcolorbox}
+\begin{solution}
+比值极限给出 \(f'(x)\to0\)，由 \(f'\) 连续知 \(f'(0)=0\)。
+因 \(\sin x/x\to1\)，由导数定义，
+\[
+f''(0)=\lim_{x\to0}\frac{f'(x)-f'(0)}{x}
+=\lim_{x\to0}\frac{f'(x)}{\sin x}\frac{\sin x}{x}=1.
+\]
+所以 \(0\) 为严格局部极小值点，选 \(\boxed{\mathrm D}\)。
+由 \(f''\) 连续，\(f''\) 在 \(0\) 附近为正，凹凸性没有改变。
+加任意常数不改变题设，故 \(f(0)\) 无法由该极限确定。
+\end{solution}
+\problem{中值定理基础选择13}{27}
+曲线$y=x^2+ax+b$与$2y=xy^3-1$在点$(1,-1)$处切线相同。
+求$(a,b)$：A$(1,1)$、B$(-1,-1)$、C$(2,1)$、D$(-2,-1)$。
+\end{tcolorbox}
+\begin{solution}
+代入点得$a+b=-2$。对$2y=xy^3-1$隐式求导：
+$(2-3xy^2)y'=y^3$，在$(1,-1)$得$y'=1$。
+另一曲线斜率为$2+a$，故$a=-1,b=-1$，
+选$\boxed{\mathrm B}$。
+隐式方程对 \(y\) 的偏导在 \((1,-1)\) 为 \(-1\ne0\)，该点确有局部图像和切线。
+代回 \(a=b=-1\)，抛物线也过此点，两者的公共切线为 \(y=x-2\)。
+\end{solution}
+\problem{中值定理基础选择14}{27}
+设$f$在$\mathbb R$有定义、$x_0\ne0$为$f$的极大值点。
+判断：(A)$x_0$必为驻点；(B)$-x_0$是$-f(-x)$极小点；
+(C)$-x_0$是$-f(x)$极小点；(D)$f(x)\le f(x_0)$对所有$x$成立。
+\end{tcolorbox}
+\begin{solution}
+$x\mapsto-x$把$x_0$附近映射到$-x_0$附近，
+同时取负号将局部最大变为局部最小，
+故(B)必然成立。未假设可导，极值也未必是全局极值。
+选$\boxed{\mathrm B}$。
+例如 \(f(x)=-|x-x_0|\) 在 \(x_0\) 取严格局部极大、在该点不可导，
+且 \(-x_0\ne x_0\) 时 \(-f(x)=|x-x_0|\) 在 \(-x_0\) 不取极小，排除 (A)、(C)。
+取 \(g(x)=(x-x_0)^4-(x-x_0)^2\)，则 \(x_0\) 是严格局部极大值点，
+但 \(g(x_0+2)=12>g(x_0)=0\)，排除 (D)。
+\end{solution}
+\problem{中值定理基础选择15}{27}
+设$f'(x_0)=f''(x_0)=0,f'''(x_0)>0$。
+判断$f'$极大(A)、$f$极大(B)、$f$极小(C)、$(x_0,f(x_0))$为拐点(D)。
+\end{tcolorbox}
+\begin{solution}
+设 \(c=f'''(x_0)>0\)。由 \(f''(x_0)=0\)，有
+\[
+\frac{f''(x_0+h)}{h}\longrightarrow c .
+\]
+因此对足够小的非零 \(h\)，\(f''(x_0+h)\) 与 \(h\) 同号。
+曲线在 \(x_0\) 左右凹凸性不同，故 \((x_0,f(x_0))\) 为拐点，选 \(\boxed{\mathrm D}\)。
+同时 \(f'\) 在左侧严格递减、右侧严格递增，故 \(f'(x_0)=0\) 是 \(f'\) 的严格局部极小值。
+在 \(x_0\) 两侧的去心近邻内都有 \(f'(x)>0\)，
+由中值定理得 \(f\) 在 \(x_0\) 附近严格递增，故 \(f\) 在该点无局部极值。
+\end{solution}
+\problem{中值定理基础选择16}{27}
+$f(x)=x^3+ax^2+bx$在$x=1$有极小值$-2$。
+原选项：(A)$(1,2)$、(B)$(-1,-2)$、
+(C)$(0,-3)$、(D)$(0,3)$；求$(a,b)$。
+\end{tcolorbox}
+\begin{solution}
+$f(1)=1+a+b=-2$，
+$f'(1)=3+2a+b=0$，解得$a=0,b=-3$。
+又$f''(1)=6>0$，确为严格极小值，
+故$\boxed{\mathrm C}$。
+\end{solution}
+\problem{中值定理基础选择19}{28}
+$f$在0附近连续，
+$\displaystyle\lim_{x\to0}\frac{f(x)}{1-\cos x}=2$。
+判断0处不可导(A)、可导但$f'(0)\ne0$(B)、极大(C)、极小(D)。
+\end{tcolorbox}
+\begin{solution}
+由 \(1-\cos x\to0\) 及比值极限有限，得 \(f(x)\to0\)。
+连续性给 \(f(0)=0\)。
+对充分小的 \(x\ne0\)，\(1-\cos x>0\) 且比值为正，
+故 \(f(x)>f(0)\)，选 \(\boxed{\mathrm D}\)。
+另外，
+\[
+\frac{f(x)-f(0)}x=\frac{f(x)}{1-\cos x}\frac{1-\cos x}{x}\longrightarrow0,
+\]
+所以 \(f\) 在 \(0\) 可导且 \(f'(0)=0\)，可同时排除 (A)、(B)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/18-中值定理基础选择原书物理26至28页.tex
+
+
+% >>> SOURCE chapters/高等数学/03-中值定理与不等式-原题证明.tex
+\section{中值定理及一元函数微分学应用：选择与证明题}
+\noindent\textbf{来源：}《2023汤家凤接力题典1800 数二 题目册》
+原PDF物理第27--29页。此为按原卷编号精选补录，
+未录入的题号、字迹含糊的式子和图形题均列入待审，
+不代表本章或第2批完整。
+
+\problem{选择17}{27}
+设函数 $f$ 在 $[0,1]$ 上二阶可导，且 $f''(x)>0$（$x\in[0,1]$）。
+比较 $f'(0)$、$f'(1)$ 与 $f(1)-f(0)$ 的大小。
+\[
+\begin{array}{ll}
+\text{(A)}\ f'(0)>f(1)-f(0)>f'(1) & \text{(B)}\ f'(0)<f'(1)<f(1)-f(0)\\
+\text{(C)}\ f'(0)>f'(1)>f(1)-f(0) & \text{(D)}\ f'(0)<f(1)-f(0)<f'(1)
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+由 $f''>0$ 知 $f'$ 在 $[0,1]$ 上严格递增。
+拉格朗日中值定理给出某 $\xi\in(0,1)$ 满足
+$f(1)-f(0)=f'(\xi)$。于是
+\[
+\boxed{f'(0)<f(1)-f(0)<f'(1)}.
+\]
+故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{选择20}{28}
+已知 $f$ 在 $0$ 附近连续，且 $f'(0)>0$。
+下列哪项必成立？
+(A) $f$ 在某右邻域单调增加；
+(B) $f$ 在某左邻域单调减少；
+(C) 在某左邻域恒有 $f(x)>f(0)$；
+(D) 在某右邻域恒有 $f(x)>f(0)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(0)>0$ 的定义，存在 $\delta>0$，
+使 $0<|x|<\delta$ 时
+\[
+\frac{f(x)-f(0)}{x}>0.
+\]
+对 $0<x<\delta$，必有 $f(x)>f(0)$，故选 $\boxed{\mathrm{(D)}}$。
+对 \(-\delta<x<0\)，同一差商反而推出 \(f(x)<f(0)\)，排除 (C)。
+又 \(f'(0)>0\) 已排除某左邻域单调减少：否则固定其中 \(x<0\)，
+令 \(t\to0^-\) 且 \(x<t\)，会得到 \(f(x)\ge f(0)\)。
+为排除 (A)，取 \(f(0)=0\)，在 \(x\ne0\) 时令 \(f(x)=x+2x^2\sin(1/x)\)。
+有 \(f'(0)=1\)，但 \(f'((2n\pi)^{-1})=-1\)，故 \(f\) 在任何右邻域都不是单调增加。
+\end{solution}
+
+\problem{解答1}{28}
+设 $f\in C[0,2]$，在 $(0,2)$ 内可导，
+且 $f(0)=1$、$f(1)=2$、$f(2)=-1$。
+证明存在 $\xi\in(0,2)$ 使 $f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+连续函数在 $[0,2]$ 上取到最大值。
+由于 $f(1)=2>f(0),f(2)$，最大值不可能只在端点取得，
+故存在内点 $\xi\in(0,2)$ 是最大值点。
+由费马定理 $f'(\xi)=\boxed0$。
+\end{solution}
+
+\problem{解答3}{28}
+设 $f$ 在 $[0,1]$ 上二阶可导。
+连接 $A(0,f(0))$ 与 $B(1,f(1))$ 的线段又与
+曲线 $y=f(x)$ 相交于 $C(c,f(c))$，其中 $0<c<1$。
+证明存在 $\xi\in(0,1)$ 使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+定义弦线的纵坐标
+$\ell(x)=f(0)+x[f(1)-f(0)]$，并令 $h=f-\ell$。
+题设保证 $h(0)=h(c)=h(1)=0$。
+在 $[0,c]$、$[c,1]$ 上分别用罗尔定理，
+得 $u\in(0,c)$、$v\in(c,1)$ 使 $h'(u)=h'(v)=0$。
+再对 $h'$ 在 $[u,v]$ 应用罗尔定理，
+得某 $\xi\in(u,v)$ 满足
+$h''(\xi)=0$。因为 $\ell''=0$，
+所以 $\boxed{f''(\xi)=0}$。
+\end{solution}
+
+\problem{解答6}{28}
+证明方程 $e^x=-x^2+ax+b$ 不可能有三个不同的实根，
+其中 $a,b$ 是常数。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=e^x+x^2-ax-b$，
+则 $h''(x)=e^x+2>0$。
+若有三个不同的零点 $x_1<x_2<x_3$，
+连续两次应用罗尔定理，将得到某 $\xi\in(x_1,x_3)$
+使 $h''(\xi)=0$，与严格正性矛盾。
+所以实根数至多为 $\boxed2$。
+\end{solution}
+
+\problem{解答8}{28}
+设 $f,g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，
+且 $f(a)=f(b)=0$。
+证明存在 $\xi\in(a,b)$，使
+\[
+f'(\xi)+2f(\xi)g'(\xi)=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $H(x)=f(x)e^{2g(x)}$。则 $H$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，
+且 $H(a)=H(b)=0$。由罗尔定理，存在 $\xi\in(a,b)$ 使
+\[
+0=H'(\xi)=e^{2g(\xi)}[f'(\xi)+2f(\xi)g'(\xi)] .
+\]
+指数因子为正，故 $f'(\xi)+2f(\xi)g'(\xi)=0$。
+\end{solution}
+
+\problem{解答9}{28}
+设 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，
+其中 $0<a<b$ 且 $f(a)=f(b)=0$。
+证明存在 $\xi\in(a,b)$，使
+$f'(\xi)+2\xi f(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+令 $H(x)=e^{x^2}f(x)$。由 $f(a)=f(b)=0$ 得 $H(a)=H(b)=0$。
+在 $[a,b]$ 上应用罗尔定理，存在 $\xi\in(a,b)$ 使
+\[
+0=H'(\xi)=e^{\xi^2}\bigl[f'(\xi)+2\xi f(\xi)\bigr].
+\]
+除以正的指数因子即得所证。
+\end{solution}
+
+\problem{解答10}{28}
+设 $f$ 在 $[0,\pi]$ 上连续、在 $(0,\pi)$ 内可导。
+证明存在 $\xi\in(0,\pi)$ 使
+$f'(\xi)=-f(\xi)\cot\xi$。
+\end{tcolorbox}
+\begin{solution}
+取 $H(x)=f(x)\sin x$，
+则 $H(0)=H(\pi)=0$。
+由罗尔定理存在 $\xi\in(0,\pi)$ 使
+\[
+0=H'(\xi)=f'(\xi)\sin\xi+f(\xi)\cos\xi.
+\]
+因 $\sin\xi>0$，除以 $\sin\xi$ 得所证。
+\end{solution}
+
+\problem{解答13}{28}
+设 $f,g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，
+并且 $g'(x)\ne0$（$a<x<b$）。
+证明存在 $\xi\in(a,b)$，使
+\[
+\frac{f(a)-f(\xi)}{g(\xi)-g(b)}
+=\frac{f'(\xi)}{g'(\xi)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $H(x)=[f(x)-f(a)][g(x)-g(b)]$。两端点都有 $H=0$，
+由罗尔定理，存在 $\xi\in(a,b)$ 使
+\[
+f'(\xi)[g(\xi)-g(b)]+[f(\xi)-f(a)]g'(\xi)=0 .
+\]
+题设给出 $g'(\xi)\ne0$。若 $g(\xi)=g(b)$，对 $g$ 在 $[\xi,b]$
+上用罗尔定理将得到 $(\xi,b)$ 内有一点导数为零，矛盾。
+因此两处分母均非零，整理即得所证。
+\end{solution}
+
+\problem{解答14}{29}
+设 $f$ 在 $[1,2]$ 上连续、在 $(1,2)$ 内可导。
+证明存在 $\xi\in(1,2)$ 使
+$\xi f'(\xi)-f(\xi)=f(2)-2f(1)$。
+\end{tcolorbox}
+\begin{solution}
+对 $F(x)=f(x)/x$ 与 $G(x)=1/x$
+应用柯西中值定理，
+\[
+\frac{F(2)-F(1)}{G(2)-G(1)}
+=\frac{F'(\xi)}{G'(\xi)}.
+\]
+分别化简这两个商：
+\[
+\begin{aligned}
+\frac{f(2)/2-f(1)}{1/2-1}&=2f(1)-f(2),\\
+\frac{[\xi f'(\xi)-f(\xi)]/\xi^2}{-1/\xi^2}&=f(\xi)-\xi f'(\xi).
+\end{aligned}
+\]
+相等后两边同乘 \(-1\)，即得 \(\boxed{\xi f'(\xi)-f(\xi)=f(2)-2f(1)}\)。
+\end{solution}
+
+\problem{解答19}{29}
+设 $f''(x)>0$且 $f(0)=0$。
+对任意 $0<a<b$，证明
+$f(a)+f(b)<f(a+b)$。
+\end{tcolorbox}
+\begin{solution}
+固定 $a>0$，令 $G(t)=f(a+t)-f(t)$（$0\le t\le b$）。
+由 $f''>0$，$f'$ 严格递增，因此在 $0<t<b$ 上
+$G'(t)=f'(a+t)-f'(t)>0$。由拉格朗日中值定理 $G(b)>G(0)$，
+即 $f(a+b)-f(b)>f(a)-f(0)=f(a)$，故 $f(a+b)>f(a)+f(b)$。
+\end{solution}
+
+\problem{解答30}{29}
+证明当 $x>0$ 时，
+$\displaystyle\ln\left(1+\frac1x\right)>\frac1{x+1}$。
+\end{tcolorbox}
+\begin{solution}
+设 $u=1/x>0$。则
+\[
+\ln(1+u)=\int_0^u\frac{\mathrm dt}{1+t}
+>\int_0^u\frac{\mathrm dt}{1+u}=\frac u{1+u}
+=\frac1{x+1}.
+\]
+严格性来自区间 $(0,u)$ 内 $1/(1+t)>1/(1+u)$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/03-中值定理与不等式-原题证明.tex
+
+
+% >>> SOURCE chapters/高等数学/158-中值定理基础解答4_5_7物理28页.tex
+% 原PDF物理28页（印刷20页），“中值定理与一元函数微分学的应用”
+% 原题第4、第5、第7：逐题独立证明，均不附加额外条件。
+\section{中值定理基础：拉格朗日与罗尔定理三个漏题}
+\problem{中值定理基础解答4}{28}
+设 $f(x)$ 二阶可导，且
+\[
+\lim_{x\to1}\frac{f(x)-1}{x-1}=0,\qquad f(2)=1.
+\]
+证明：存在 $\xi\in(1,2)$，使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+由二阶可导先知 \(f\) 在 \(1\) 处连续，
+而给出的有限差商极限蕴含 \(\lim_{x\to1}f(x)=1\)。因此
+\[
+f(1)=1,\qquad f'(1)=\lim_{x\to1}\frac{f(x)-f(1)}{x-1}=0.
+\]
+因 $f(1)=f(2)=1$，罗尔定理给出 $c\in(1,2)$ 使 $f'(c)=0$。
+又由 $f$ 二阶可导知 $f'$ 在 $[1,c]$ 连续、在 $(1,c)$ 可导。
+再用一次罗尔定理得 $\xi\in(1,c)\subset(1,2)$，
+满足 $\boxed{f''(\xi)=0}$。
+\end{solution}
+
+\problem{中值定理基础解答5}{28}
+设 $f(x)$ 二阶可导，且
+$\displaystyle\lim_{x\to0}\frac{f(x)}{x}=1$，
+又 $f(1)=1$。证明：存在 $\xi\in(0,1)$，
+使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+由于 $f$ 可导且 $\lim_{x\to0}f(x)/x=1$，
+必有 $f(0)=0$，进而 $f'(0)=1$。
+置 $h(x)=f(x)-x$，则
+\[
+h(0)=0,\qquad h'(0)=0,\qquad h(1)=f(1)-1=0.
+\]
+由罗尔定理，在 $(0,1)$ 存在 $c$ 使 $h'(c)=0$。
+在 $[0,c]$ 对 $h'$ 再用罗尔定理，存在
+$\xi\in(0,c)$ 满足 $h''(\xi)=0$。
+因为 $h''=f''$，所以 $\boxed{f''(\xi)=0}$。
+\end{solution}
+
+\problem{中值定理基础解答7}{28}
+设 $f\in C[0,1]$，在 $(0,1)$ 内可导，且 $f(1)=0$。
+证明：存在 $\xi\in(0,1)$，使
+\[
+\xi f'(\xi)+4f(\xi)=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $H(x)=x^4f(x)$，由 $f$ 的连续性和可导性，
+$H$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，
+并且 $H(0)=0$、$H(1)=f(1)=0$。
+罗尔定理给出 $\xi\in(0,1)$，
+使
+\[
+0=H'(\xi)=4\xi^3f(\xi)+\xi^4f'(\xi)
+=\xi^3\bigl[4f(\xi)+\xi f'(\xi)\bigr].
+\]
+因为 $\xi>0$，可除以 $\xi^3$，故
+$\boxed{\xi f'(\xi)+4f(\xi)=0}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/158-中值定理基础解答4_5_7物理28页.tex
+
+
+% >>> SOURCE chapters/高等数学/159-中值定理基础解答11_12物理28页.tex
+% 原PDF物理28页，印刷20页，解答11、12逐式严格照录。
+\section{中值定理基础：柯西中值定理的两个应用}
+\problem{中值定理基础解答11}{28}
+设 $f\in C[a,b]$，在 $(a,b)$ 内可导（$a>0$）。
+证明：存在 $\xi\in(a,b)$，使
+\[
+f(b)-f(a)=(1+\xi)f'(\xi)\ln\frac{1+b}{1+a}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=\ln(1+x)$。
+由于 $a>0$，$g$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，
+且 $g'(x)=1/(1+x)>0$。
+因此柯西中值定理给出某 $\xi\in(a,b)$ 满足
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}
+=\frac{f'(\xi)}{g'(\xi)}
+=(1+\xi)f'(\xi).
+\]
+注意 $g(b)-g(a)=\ln\frac{1+b}{1+a}>0$，
+可乘回分母即得原式。即使 $f(b)=f(a)$，此推导也合法。
+\end{solution}
+
+\problem{中值定理基础解答12}{28}
+设 $0<a<b$。证明：存在 $\xi\in(a,b)$，使
+\[
+ae^b-be^a=(a-b)(1-\xi)e^\xi.
+\]
+\end{tcolorbox}
+\begin{solution}
+在正区间 $[a,b]$ 上取
+$u(x)=e^x/x$、$v(x)=1/x$，
+二者连续、内部可导，且
+\[
+u'(x)=\frac{(x-1)e^x}{x^2},\qquad
+v'(x)=-\frac1{x^2}\ne0.
+\]
+根据柯西中值定理存在 $\xi\in(a,b)$ 使
+\[
+\frac{u(b)-u(a)}{v(b)-v(a)}
+=\frac{u'(\xi)}{v'(\xi)}
+=(1-\xi)e^\xi.
+\]
+直接计算左侧为
+\[
+\frac{e^b/b-e^a/a}{1/b-1/a}
+=\frac{ae^b-be^a}{a-b}.
+\]
+因 $a\ne b$，可乘以 $a-b$ 得
+$\boxed{ae^b-be^a=(a-b)(1-\xi)e^\xi}$，
+所有分母均非零。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/159-中值定理基础解答11_12物理28页.tex
+
+
+% >>> SOURCE chapters/高等数学/137-历史回补中值定理解答15至24物理29页.tex
+% 源PDF物理29页（印刷21页），中值定理严格补录；已存在的14、19题不重复。
+\section{历史回补·中值定理与微分应用（源PDF物理29页之一）}
+
+\problem{中值定理基础解答15}{29}
+设 $f$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $f(0)=f(1)$。证明：存在 $\xi,\eta\in(0,1)$，使得 $f'(\xi)+f'(\eta)=0$。
+\end{tcolorbox}
+\begin{solution}
+若允许 \(\xi,\eta\) 相同，直接用罗尔定理取
+\(\xi=\eta=c\in(0,1)\)，其中 \(f'(c)=0\)。
+
+实际上也可以选两个不同的点。若 \(f\) 为常数，任选两个不同内点即可。
+否则存在 \(t\in(0,1)\) 使 \(f(t)\ne f(0)=f(1)\)。
+分别对 \([0,t]\)、\([t,1]\) 使用拉格朗日中值定理，
+得到 \(u\in(0,t)\)、\(v\in(t,1)\)，其导数值
+\[
+f'(u)=\frac{f(t)-f(0)}{t},\qquad
+f'(v)=\frac{f(1)-f(t)}{1-t}
+\]
+符号相反。取 \(0<d<\min\{|f'(u)|,|f'(v)|\}\)。
+由导函数的介值性，存在 \(\xi,\eta\in(u,v)\) 使
+\(f'(\xi)=d,\ f'(\eta)=-d\)，故两点不同且导数之和为零。
+\end{solution}
+
+\problem{中值定理基础解答16}{29}
+设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内二阶可导，$f(a)=f(b)$，且 $f$ 在 $[a,b]$ 上不恒为常数。证明：存在 $\xi,\eta\in(a,b)$，满足 $f'(\xi)>0$，$f'(\eta)<0$。
+\end{tcolorbox}
+\begin{solution}
+若在整个 $(a,b)$ 上均有 $f'(x)\ge0$，由拉格朗日中值定理，$f$ 在 $[a,b]$ 上单调不减；结合 $f(a)=f(b)$，必处处取同一值，矛盾。故至少存在一点使 $f'<0$。同理，若处处 $f'\le0$ 也导致 $f$ 恒为常数，故至少存在一点使 $f'>0$。两点都在开区间内，结论成立。事实上只需一阶可导。
+\end{solution}
+
+\problem{中值定理基础解答17}{29}
+设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导（$a>0$）。证明：存在 $\xi,\eta\in(a,b)$，使 $f'(\xi)=\dfrac{a+b}{2\eta}f'(\eta)$。
+\end{tcolorbox}
+\begin{solution}
+对 $f$ 使用拉格朗日中值定理，存在 $\xi\in(a,b)$ 满足 $f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$。再对 $f(x)$ 和 $g(x)=x^2$ 使用柯西中值定理；由于 $g'(x)=2x>0$，存在 $\eta\in(a,b)$ 满足 $\dfrac{f'(\eta)}{2\eta}=\dfrac{f(b)-f(a)}{b^2-a^2}$。由于 $b^2-a^2=(b-a)(b+a)$，直接得到
+\[
+f'(\xi)=\frac{f(b)-f(a)}{b-a}=\frac{a+b}{2\eta}f'(\eta),
+\]
+此推导也涵盖 $f(a)=f(b)$ 的情形。
+\end{solution}
+
+\problem{中值定理基础解答18}{29}
+设 $f$ 在 $[1,2]$ 上连续、在 $(1,2)$ 内可导，且 $f'(x)\ne0$。证明：存在 $\xi,\eta,\zeta\in(1,2)$，使 $\dfrac{f'(\zeta)}{f'(\xi)}=\dfrac{\xi}{\eta}$。
+\end{tcolorbox}
+\begin{solution}
+记 \(S=f(2)-f(1)\)。拉格朗日中值定理给出 \(\zeta\in(1,2)\) 使
+\(f'(\zeta)=S\)，故由题设 \(S\ne0\)。
+再对 \(f(x)\) 与 \(\ln x\) 用柯西中值定理，
+得 \(\xi\in(1,2)\) 满足 \(\xi f'(\xi)=S/\ln 2\)。
+
+另对 \(\ln x\) 在 \([1,2]\) 应用拉格朗日中值定理，
+得 \(\eta\in(1,2)\) 使 \(1/\eta=\ln 2\)。
+因此
+\[
+\boxed{\frac{f'(\zeta)}{f'(\xi)}
+=\xi\ln 2=\frac{\xi}{\eta}} ,
+\]
+其中 \(f'(\xi)\ne0\) 由题设保证。
+\end{solution}
+
+\problem{中值定理基础解答20}{29}
+设 $f$ 在 $[0,2]$ 上可导，且 $|f'(x)|\le M$，又 $f$ 在 $(0,2)$ 内至少有一个零点。证明：$|f(0)|+|f(2)|\le2M$。
+\end{tcolorbox}
+\begin{solution}
+取 $c\in(0,2)$，使 $f(c)=0$。分别在 $[0,c]$ 与 $[c,2]$ 上应用拉格朗日中值定理和导数界，得 $|f(0)|=|f(0)-f(c)|\le Mc$，$|f(2)|=|f(2)-f(c)|\le M(2-c)$。相加即得 $|f(0)|+|f(2)|\le2M$。
+\end{solution}
+
+\problem{中值定理基础解答21}{29}
+设 $f$ 在 $[a,b]$ 上二阶可导，$|f''(x)|\le M$，且 $f$ 在 $(a,b)$ 内能取得最小值。证明：$|f'(a)|+|f'(b)|\le M(b-a)$。
+\end{tcolorbox}
+\begin{solution}
+设内部最小值在 $c\in(a,b)$ 取得，由费马引理 $f'(c)=0$。对 $f'$ 在 $[a,c]$ 和 $[c,b]$ 分别使用拉格朗日中值定理，得 $|f'(a)|\le M(c-a)$ 与 $|f'(b)|\le M(b-c)$。相加得所证不等式。
+\end{solution}
+
+\problem{中值定理基础解答22}{29}
+设 $f$ 在 $[0,1]$ 上二阶连续可导，$f(0)=f(1)$，且 $|f''(x)|\le M$。证明：对一切 $x\in[0,1]$ 有 $|f'(x)|\le M/2$。
+\end{tcolorbox}
+\begin{solution}
+由微积分基本定理，$f'(x)-f'(t)=\int_t^x f''(s)\,ds$，故 $|f'(x)-f'(t)|\le M|x-t|$。又 $\int_0^1f'(t)\,dt=f(1)-f(0)=0$，因此 $f'(x)=\int_0^1[f'(x)-f'(t)]\,dt$，从而
+\[
+|f'(x)|\le M\int_0^1|x-t|\,dt=\frac M2\bigl(x^2+(1-x)^2\bigr)\le\frac M2.
+\]
+端点情形亦包含在内。
+常数 \(1/2\) 可达到：取 \(f(x)=Mx(x-1)/2\)，则
+\(f(0)=f(1)=0\)、\(f''(x)=M\)，且 \(|f'(0)|=|f'(1)|=M/2\)。
+\end{solution}
+
+\problem{中值定理基础解答23}{29}
+设 $f$ 在 $[a,b]$ 上二阶可导，且对一切内点 $f''(x)>0$。证明：$f(x)$ 在 $(a,b)$ 内为凹函数（按教材中“曲线开口向上”的凹性约定）。
+\end{tcolorbox}
+\begin{solution}
+因为 $f''>0$，$f'$ 严格递增。任取 $x_1<x_2$ 及 $0<t<1$，令 $z=(1-t)x_1+tx_2$。由拉格朗日中值定理，
+$\dfrac{f(z)-f(x_1)}{z-x_1}<\dfrac{f(x_2)-f(z)}{x_2-z}$。
+整理得 $f(z)<(1-t)f(x_1)+tf(x_2)$。故按现代凸分析术语 $f$ 是严格凸函数（图形向上弯），而按原题教材使用的“凹函数”术语即为所求。
+\end{solution}
+
+\problem{中值定理基础解答24}{29}
+证明：当 $x>1$ 时，$\dfrac{\ln(1+x)}{\ln x}>\dfrac{x}{1+x}$。
+\end{tcolorbox}
+\begin{solution}
+由于 $\ln x>0$ 且 $1+x>0$，所求等价于 $(1+x)\ln(1+x)>x\ln x$。设 $h(t)=t\ln t$；对 $t>1$ 有 $h'(t)=\ln t+1>0$。因此 $h(1+x)>h(x)$，不等式严格成立。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/137-历史回补中值定理解答15至24物理29页.tex
+
+
+% >>> SOURCE chapters/高等数学/138-历史回补中值定理不等式与极值物理29页.tex
+% 原书物理29页（印刷21页），本页已录解答14、19、30不重复计。
+\section{历史回补·中值定理不等式与极值（原PDF物理29页之二）}
+
+\problem{中值定理基础解答25}{29}
+证明：当 $x>0$ 时，$x^2>(1+x)\ln^2(1+x)$。
+\end{tcolorbox}
+\begin{solution}
+由于 $x>0$，原式等价于 $x/\sqrt{1+x}>\ln(1+x)$。置 $t=\sqrt{1+x}>1$，即证明 $t-1/t>2\ln t$。设 $g(t)=t-1/t-2\ln t$，则 $g(1)=0$，且 $g'(t)=1+t^{-2}-2t^{-1}=(t-1)^2/t^2>0$（$t>1$）。故 $g(t)>0$，原式成立。
+\end{solution}
+
+\problem{中值定理基础解答26}{29}
+证明：当 $x>0$ 时，$\arctan x+\dfrac1x>\dfrac\pi2$。
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$，反正切加法恒等式给出 $\arctan x+\arctan(1/x)=\pi/2$。由 $\arctan t<t$（$t>0$，因为 $t-\arctan t$ 导数为 $t^2/(1+t^2)>0$），取 $t=1/x$ 即得 $\arctan x+1/x>\pi/2$。
+\end{solution}
+
+\problem{中值定理基础解答27}{29}
+证明：当 $0<x<1$ 时，$\sqrt{\dfrac{1-x}{1+x}}<\dfrac{\ln(1+x)}{\arcsin x}$。
+\end{tcolorbox}
+\begin{solution}
+记 $K(x)=\ln(1+x)=\int_0^x(1+t)^{-1}\,dt$，$H(x)=\arcsin x=\int_0^x(1-t^2)^{-1/2}\,dt$。对 $0<t<x<1$，有
+\[
+\frac{K'(t)}{H'(t)}=\sqrt{\frac{1-t}{1+t}}>\sqrt{\frac{1-x}{1+x}}.
+\]
+因 $H'(t)>0$，两边乘以 $H'(t)$ 并在 $[0,x]$ 积分，得 $K(x)>\sqrt{(1-x)/(1+x)}\,H(x)$。再除以正数 $H(x)$，即得所证。
+\end{solution}
+
+\problem{中值定理基础解答28}{29}
+证明：当 $0<x<1$ 时，$e^{-2x}>\dfrac{1-x}{1+x}$。
+\end{tcolorbox}
+\begin{solution}
+两边为正，取对数并移项，只需证明 $h(x)=\ln(1+x)-\ln(1-x)-2x>0$。$h(0)=0$，
+\[
+h'(x)=\frac1{1+x}+\frac1{1-x}-2=\frac{2x^2}{1-x^2}>0
+\quad(0<x<1).
+\]
+所以 $h(x)>0$，原不等式成立。
+\end{solution}
+
+\problem{中值定理基础解答29}{29}
+证明：当 $0<x<\pi/2$ 时，$\dfrac2\pi x<\sin x<x$。
+\end{tcolorbox}
+\begin{solution}
+设 \(0<x<\pi/2\)。分别对 \(\sin t\) 在
+\([0,x]\) 和 \([x,\pi/2]\) 使用拉格朗日中值定理，
+得 \(u\in(0,x)\)、\(v\in(x,\pi/2)\)，满足
+\[
+\frac{\sin x}{x}=\cos u,\qquad
+\frac{1-\sin x}{\pi/2-x}=\cos v.
+\]
+因 \(0<u<v<\pi/2\)，\(\cos u>\cos v\)，交叉相乘得
+\((\pi/2)\sin x>x\)。又 \(u>0\) 给 \(\cos u<1\)，所以 \(\sin x<x\)。
+合并即得 \(\boxed{(2/\pi)x<\sin x<x}\)。
+\end{solution}
+
+\problem{中值定理基础解答31}{29}
+设 $PQ$ 为抛物线 $y=x^2/4$ 的弦，且 $PQ$ 在该抛物线过点 $P$ 的法线上。求弦 $PQ$ 长度的最小值（要求 $P,Q$ 为不同交点）。
+\end{tcolorbox}
+\begin{solution}
+设 $P=(p,p^2/4)$、$Q=(q,q^2/4)$，$p\ne0$。曲线在 $P$ 处切线斜率为 $p/2$，法线斜率为 $-2/p$。由于 $Q\ne P$，有
+\[
+\frac{q^2-p^2}{4(q-p)}=\frac{q+p}{4}=-\frac2p,
+\quad q=-p-\frac8p.
+\]
+弦长的平方为
+\[
+|PQ|^2=(q-p)^2\!\left(1+\frac4{p^2}\right)
+=4\frac{(p^2+4)^3}{p^4}.
+\]
+令 $t=p^2>0$，则 $L^2(t)=4(t+4)^3/t^2$。
+$\frac{d}{dt}\ln L^2=\frac3{t+4}-\frac2t=\frac{t-8}{t(t+4)}$，
+所以在 $t=8$ 处唯一达到最小。此时 $L^2=108$，故 $\boxed{|PQ|_{\min}=6\sqrt3}$；取 \(p=\pm2\sqrt2\)，则 \(q=-2p\)，确与 \(p\) 不同，
+且 \((q+p)/4=-2/p\)，所以所得弦在对应法线上，最小值可达。$p=0$ 时法线 $x=0$ 与抛物线只有一个交点，不能构成非退化弦。
+\end{solution}
+
+\problem{中值定理基础解答32}{29}
+求 $y=(x-1)e^{\pi/2+\arctan x}$ 的单调区间与极值，并求曲线的渐近线。
+\end{tcolorbox}
+\begin{solution}
+记 $E(x)=e^{\pi/2+\arctan x}>0$，则
+\[
+y'=E(x)\left(1+\frac{x-1}{1+x^2}\right)
+=E(x)\frac{x(x+1)}{1+x^2}.
+\]
+因此在 $(-\infty,-1)$、$(0,+\infty)$ 上严格递增，在 $(-1,0)$ 上严格递减。在 $x=-1$ 取局部极大值 $\boxed{-2e^{\pi/4}}$，在 $x=0$ 取局部极小值 $\boxed{-e^{\pi/2}}$。
+当 $x\to-\infty$，$\pi/2+\arctan x=-1/x+O(x^{-3})$，故 $y-(x-2)\to0$，左侧斜渐近线为 $\boxed{y=x-2}$。
+当 $x\to+\infty$，$\pi/2+\arctan x=\pi-1/x+O(x^{-3})$，故 $y-e^\pi(x-2)\to0$，右侧斜渐近线为 $\boxed{y=e^\pi(x-2)}$。原函数在全体实数上连续且无竖直渐近线。
+\end{solution}
+
+\problem{中值定理基础解答33}{29}
+求 $f(x)=\displaystyle\int_0^1|x-t|\,dt$ 在 $[0,1]$ 上的最大值与最小值。
+\end{tcolorbox}
+\begin{solution}
+对 \(x\in[0,1]\)，在 \(t=x\) 处分段去绝对值：
+\[
+f(x)=\int_0^x(x-t)\,\mathrm dt+\int_x^1(t-x)\,\mathrm dt
+=\frac{x^2+(1-x)^2}{2}=\frac14+\left(x-\frac12\right)^2 .
+\]
+区间上 \(0\le |x-\tfrac12|\le\tfrac12\)。
+最小值为 \(\boxed{1/4}\)，仅在 \(x=1/2\) 取得；
+最大值为 \(\boxed{1/2}\)，恰在 \(x=0,1\) 取得。
+\end{solution}
+
+\problem{中值定理基础解答34}{29}
+讨论方程 $\ln x=\dfrac xe-2$ 的实根个数。
+\end{tcolorbox}
+\begin{solution}
+定义 $F(x)=\ln x-x/e+2$（$x>0$），则 $F'(x)=1/x-1/e$。故 $F$ 在 $(0,e)$ 上严格递增、在 $(e,\infty)$ 上严格递减，且 $F(e)=1-1+2=2>0$。又 $\lim_{x\to0^+}F(x)=-\infty$，$\lim_{x\to+\infty}F(x)=-\infty$，所以两侧各有且仅有一个零点，原方程恰有 $\boxed2$ 个正实根。因 $\ln x$ 的定义域为 $x>0$，无其他实根。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/138-历史回补中值定理不等式与极值物理29页.tex

@@ -1,0 +1,508 @@
+% >>> SOURCE chapters/线性代数/123-第九章二次型强化选择1至6物理121页.tex
+\section{线性代数第九章：二次型·强化选择1—6（原PDF物理121页，书内115页）}
+\problem{线性代数·第九章·强化训练·选择(1)}{121}
+设 $A=(a_{ij})_{n\times n}$，二次型
+$f(x_1,\ldots,x_n)=\sum_{i=1}^n(a_{i1}x_1+\cdots+a_{in}x_n)^2$ 的矩阵是（　）。
+(A) $A^2$；(B) $A+A^{\mathsf T}$；(C) $A^{\mathsf T}A$；(D) $AA^{\mathsf T}$。
+\end{tcolorbox}
+\begin{solution}
+记列向量 $x=(x_1,\ldots,x_n)^{\mathsf T}$，各括号恰为 $Ax$ 的分量，因此 $f=(Ax)^{\mathsf T}(Ax)=x^{\mathsf T}A^{\mathsf T}Ax$。矩阵为 $\boxed{A^{\mathsf T}A}$，选C。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·选择(2)}{121}
+设 $A$ 是三阶实对称矩阵，$A^2+2A=O$、$r(A)=2$，且 $A+kE$ 为正定矩阵。求 $k$ 的条件。
+(A) $k>0$；(B) $k\ge0$；(C) $k>2$；(D) $k\ge2$。
+\end{tcolorbox}
+\begin{solution}
+$A$ 实对称且满足 $\lambda(\lambda+2)=0$，其特征值只有0和$-2$；由秩2得非零特征值$-2$有两个，谱为 $-2,-2,0$。$A+kE$ 的特征值为 $k-2,k-2,k$，严格全正当且仅当 $\boxed{k>2}$，选C。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·选择(3)}{121}
+下列矩阵中是正定矩阵的是（　）：
+\[
+(A)\begin{pmatrix}1&-1&0\\-1&0&1\\0&1&2\end{pmatrix},\quad
+(B)\begin{pmatrix}1&1&-1\\1&5&0\\-1&0&-2\end{pmatrix},\quad
+(C)\begin{pmatrix}1&0&0\\0&4&2\\0&2&1\end{pmatrix},\quad
+(D)\begin{pmatrix}2&1&0\\1&1&-1\\0&-1&5\end{pmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+(A) 的第二个对角元为 $0$，故在 $e_2$ 上二次型取零；
+(B) 的第三个对角元为 $-2$，故在 $e_3$ 上二次型取负；
+(C) 有非零零向量 $(0,1,-2)^{\mathsf T}$，故也不正定。
+对 (D)，一、二、三阶顺序主子式分别是 $2$、$2\cdot1-1=1$、
+$2(5-1)-5=3$，均严格为正。由 Sylvester 判别法，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·选择(4)}{121}
+设三阶实对称矩阵 $A$ 每行元素之和均为2，主对角线元素之和为5，$r(A)=2$。求 $f(x)=x^{\mathsf T}Ax$ 在 $x_1^2+x_2^2+x_3^2=1$ 上的最大值。
+(A) $\frac15$；(B) $\frac12$；(C) $2$；(D) $3$。
+\end{tcolorbox}
+\begin{solution}
+行和为 $2$，故 $A\boldsymbol1=2\boldsymbol1$。
+因为 $A$ 实对称，秩 $2$ 表明按代数重数恰有一个零特征值。
+迹为 $5$，所以其余特征值为 $5-2-0=3$。
+取按特征值 $2,0,3$ 排列的标准正交特征基，记 $x$ 在该基下的坐标为 $y$。
+当 $\|x\|=1$ 时，$\|y\|=1$，且
+$x^{\mathsf T}Ax=2y_1^2+3y_3^2\le3$。
+取 $y=(0,0,1)^{\mathsf T}$ 即可达到上界，故选 $\boxed{\mathrm D}$，最大值为 $3$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·选择(5)}{121}
+设三阶矩阵 $A$ 的列向量组为 $\alpha_1,\alpha_2,\alpha_3$，行向量组为 $\beta_1,\beta_2,\beta_3$，即 $A=[\alpha_1,\alpha_2,\alpha_3]=\begin{bmatrix}\beta_1\\\beta_2\\\beta_3\end{bmatrix}$。若 $B=[-\alpha_1,\alpha_2,-\alpha_3]$、$C=\begin{bmatrix}-\beta_1\\\beta_2\\-\beta_3\end{bmatrix}$ 均为对称矩阵，问 $B,C$：
+(A)相似但不合同；(B)合同但不相似；(C)不相似也不合同；(D)相似且合同。
+\end{tcolorbox}
+\begin{solution}
+令 \(S=\operatorname{diag}(-1,1,-1)\)。按列变号给出 \(B=AS\)，按行变号给出 \(C=SA\)。
+由于 \(S^{-1}=S=S^{\mathsf T}\)，因此
+\[
+C=SBS=S^{-1}BS=S^{\mathsf T}BS.
+\]
+同一个可逆矩阵 \(S\) 同时给出相似关系与合同关系，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·选择(6)}{121}
+设 $A$ 为三阶实对称可逆矩阵，将 $A$ 的第一行所有元素乘以2得到 $B$，再把 $B$ 的第一列所有元素乘以2得到 $C$。判断 $A^{-1}$ 与 $C^{-1}$ 的关系：
+(A)合同但不相似；(B)相似但不合同；(C)合同且相似；(D)不合同也不相似（选项续于原PDF物理122页）。
+\end{tcolorbox}
+\begin{solution}
+令 $S=\operatorname{diag}(2,1,1)$，则 $C=SAS$，因此 $C^{-1}=S^{-1}A^{-1}S^{-1}$，从而 $A^{-1}$ 与 $C^{-1}$ 合同。又 $\det C=\det(S)^2\det A=4\det A$，故 $\det C^{-1}=\det A^{-1}/4\ne\det A^{-1}$（$A$可逆），行列式不同不可能相似。选 $\boxed{\mathrm A}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/123-第九章二次型强化选择1至6物理121页.tex
+
+
+% >>> SOURCE chapters/线性代数/124-第九章强化填空7至14解答15至19物理122页.tex
+\section{线性代数第九章二次型：强化填空7—14、解答15—19（物理122页，书内116页）}
+\problem{线性代数·第九章·强化训练·填空(7)}{122}
+设二次型 $f(x_1,x_2,x_3)=x^{\mathsf T}Ax$ 的秩为1，$A$ 是三阶实对称矩阵且每行元素之和均为3。求 $f$ 在正交变换 $x=Qy$ 下的标准形。
+\end{tcolorbox}
+\begin{solution}
+每行元素之和为3意味着 $A\boldsymbol1=3\boldsymbol1$。因 $r(A)=1$，其余两个特征值为0；由实对称谱定理，正交标准形为 $\boxed{3y_1^2}$（另两变量系数0）。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(8)}{122}
+设二次型 $f=(x_1+x_2)^2+(x_2+kx_3)^2+(x_3+x_1)^2$ 的秩为2，求该二次型经正交变换后的标准形。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=\begin{pmatrix}1&1&0\\0&1&k\\1&0&1\end{pmatrix}\)，则二次型的矩阵为 \(L^{\mathsf T}L\)。
+由于 \(\ker(L^{\mathsf T}L)=\ker L\)，秩为 \(2\) 要求 \(\det L=k+1=0\)，故 \(k=-1\)。
+此时 \(L\) 的左上二阶子式为 \(1\)，秩确为 \(2\)。
+代入得到
+\[
+L^{\mathsf T}L=\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}
+=3E-vv^{\mathsf T},\qquad v=(1,-1,-1)^{\mathsf T}.
+\]
+沿 \(v\) 的特征值为 \(3-\|v\|^2=0\)，在 \(v^\perp\) 上的特征值为 \(3\)。
+故正交标准形为 \(\boxed{3y_1^2+3y_2^2}\)。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(9)}{122}
+设 $A=\begin{pmatrix}1&1&0\\1&2&-1\\0&-1&-4\end{pmatrix}$，$\Lambda=\operatorname{diag}(1,1,-5)$。求一个可逆矩阵 $C$，使 $C^{\mathsf T}AC=\Lambda$。
+\end{tcolorbox}
+\begin{solution}
+对应二次型
+$x^{\mathsf T}Ax=x_1^2+2x_1x_2+2x_2^2-2x_2x_3-4x_3^2=(x_1+x_2)^2+(x_2-x_3)^2-5x_3^2$。
+令 $y_1=x_1+x_2,y_2=x_2-x_3,y_3=x_3$，则 $x=Cy$，其中
+$\boxed{C=\begin{pmatrix}1&-1&-1\\0&1&1\\0&0&1\end{pmatrix}}$，且直接验证 $C^{\mathsf T}AC=\operatorname{diag}(1,1,-5)$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(10)}{122}
+设二次型
+$f=(x_1+x_2+x_3)^2+(x_1-x_2-2x_3)^2+(x_1-x_2+ax_3)^2$
+的秩等于2，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+写成 $f(x)=\|Lx\|^2$，其中
+$L=\begin{psmallmatrix}1&1&1\\1&-1&-2\\1&-1&a\end{psmallmatrix}$。
+对实向量 $x$，若 $L^{\mathsf T}Lx=0$，则 $\|Lx\|^2=0$，所以 $Lx=0$；
+反之也成立。因此 $\ker(L^{\mathsf T}L)=\ker L$，二次型的秩等于 $r(L)$。
+第三行减去第二行后为 $(0,0,a+2)$，按此行展开得 $\det L=-2(a+2)$。
+前两行的前两列构成的子式为 $-2\ne0$，所以 $r(L)=2$ 当且仅当
+$\boxed{a=-2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(11)}{122}
+求二次型 $f(x_1,x_2,x_3)=2x_1x_2+2x_1x_3-6x_2x_3$ 的正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+取可逆正交替换 \(y_1=x_1,\ y_2=(x_2+x_3)/\sqrt2,\ y_3=(x_2-x_3)/\sqrt2\)，则
+\[
+f=2\sqrt2\,y_1y_2-3y_2^2+3y_3^2
+=-3\Bigl(y_2-\tfrac{\sqrt2}{3}y_1\Bigr)^2+\tfrac23y_1^2+3y_3^2.
+\]
+再将括号内表达式取为新变量，得到一负两正三个平方项，可逆性由该变换的行列式为 \(1\) 保证。
+由惯性定理，正惯性指数为 \(\boxed{2}\)。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(12)}{122}
+若二次型
+$f=x_1^2+ax_2^2+x_3^2+2x_1x_2-2x_2x_3-2ax_1x_3$
+的正惯性指数和负惯性指数均为1，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为 \(M=\begin{pmatrix}1&1&-a\\1&a&-1\\-a&-1&1\end{pmatrix}\)。
+正、负惯性指数各为 \(1\) 要求秩为 \(2\)，故 \(\det M=-(a-1)^2(a+2)=0\)。
+当 \(a=1\) 时，原式为 \((x_1+x_2-x_3)^2\)，秩为 \(1\)。
+当 \(a=-2\) 时，左上二阶子式等于 \(-3\)，所以该二维限制有一正一负，且 \(\det M=0\) 使总秩恰为 \(2\)。
+故 \(\boxed{a=-2}\)。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(13)}{122}
+设 $A$ 为四阶实对称矩阵，且 $A^2+A=O$，若 $r(A)=3$，求二次型 $f(x_1,x_2,x_3,x_4)=x^{\mathsf T}Ax$ 在正交变换下的标准形。
+\end{tcolorbox}
+\begin{solution}
+由 $A^2+A=O$，所有特征值只可能是0和$-1$。矩阵实对称且秩3，故 $-1$ 为三重特征值，0为单重特征值。正交标准形为 $\boxed{-y_1^2-y_2^2-y_3^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·填空(14)}{122}
+设 $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$，$B=kE-A$。若 $B$ 为正定矩阵，求 $k$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值为 $0,2,2$，故 $B=kE-A$ 的特征值为 $k,k-2,k-2$，全部严格为正当且仅当 $\boxed{k>2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(15)}{122}
+已知二次型 $f=5x_1^2+5x_2^2+cx_3^2-2x_1x_2+6x_1x_3-6x_2x_3$ 的秩为2。求参数 $c$ 和对应矩阵的特征值，并说明方程 $f=1$ 表示何种曲面。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为 \(A=\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{pmatrix}\)。
+沿第一行展开得 \(\det A=24c-72\)，而左上二阶主子式为 \(24\ne0\)，
+所以秩恰为 \(2\) 当且仅当 \(\boxed{c=3}\)。
+此时 \(A(1,1,0)^{\mathsf T}=4(1,1,0)^{\mathsf T}\)，
+秩为 \(2\) 给出一个零特征值，由迹 \(13\) 得剩余特征值为 \(9\)。
+所以正交标准形可取 \(9y_1^2+4y_2^2\)。
+方程 \(9y_1^2+4y_2^2=1\) 的 \(y_3\) 可任取，每个 \(y_3\) 截面是同一椭圆，
+因此所求曲面为 \(\boxed{\text{椭圆柱面}}\)。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(16)(1))}{122}
+设 $A$ 是三阶实对称矩阵，有可逆矩阵
+$P=\begin{pmatrix}1&-1&b\\1&a&0\\1&0&1\end{pmatrix}$
+使 $P^{-1}AP=\operatorname{diag}(5,-1,-1)$。求二次型 $x^{\mathsf T}Ax$ 的规范形和 $x^{\mathsf T}A^*x$ 的标准形（$A^*$ 为伴随矩阵）。
+\end{tcolorbox}
+\begin{solution}
+$A$ 实对称，互异特征值对应特征向量正交。由 $P$ 第一列 $(1,1,1)^{\mathsf T}$ 对应特征值5，第二、三列对应特征值$-1$，得到 $-1+a=0$、$b+1=0$，即 $a=1,b=-1$。因此 $A=-E+2J=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}$，其中 $J$ 全为1。$x^{\mathsf T}Ax$ 的正交标准形为 $5y_1^2-y_2^2-y_3^2$，合同规范形为 $\boxed{z_1^2-z_2^2-z_3^2}$。$|A|=5$，所以 $A^*$ 的特征值为 $1,-5,-5$，其标准形为 $\boxed{y_1^2-5y_2^2-5y_3^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(16)(2))}{122}
+设 $A$ 是三阶实对称矩阵，有可逆矩阵
+$P=\begin{pmatrix}1&-1&b\\1&a&0\\1&0&1\end{pmatrix}$
+使 $P^{-1}AP=\operatorname{diag}(5,-1,-1)$。求 $(A^*)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+$A$ 可逆且 $|A|=5$，有 $A^*=|A|A^{-1}=5A^{-1}$，因此
+$\boxed{(A^*)^{-1}=\frac15 A=\frac15\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(17)(1))}{122}
+设 $\alpha$ 为三维实单位列向量，即 $\alpha^{\mathsf T}\alpha=1$。求齐次方程组 $(E-\alpha\alpha^{\mathsf T})x=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+$E-\alpha\alpha^{\mathsf T}$ 是向 $\alpha^\perp$ 的正交投影。方程等价于 $x=\alpha(\alpha^{\mathsf T}x)$，故 $x$ 必为 $\alpha$ 的倍数，全部解为 $\boxed{x=t\alpha,\ t\in\mathbb R}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(17)(2))}{122}
+设 $\alpha$ 为三维实单位列向量，即 $\alpha^{\mathsf T}\alpha=1$。求矩阵方程 $(E-\alpha\alpha^{\mathsf T})X=O_{3\times3}$ 的全部解。
+\end{tcolorbox}
+\begin{solution}
+逐列应用第（1）问，每一列都须属于 $\operatorname{span}\{\alpha\}$。故 $\boxed{X=\alpha c^{\mathsf T},\quad c\in\mathbb R^3\ \text{任意}}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(17)(3))}{122}
+设 $\alpha$ 为三维实单位列向量，即 $\alpha^{\mathsf T}\alpha=1$。求二次型 $f(x)=x^{\mathsf T}(E-\alpha\alpha^{\mathsf T})x$ 的秩和正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+由于 $\|\alpha\|=1$，矩阵 $E-\alpha\alpha^{\mathsf T}$ 有特征值 $0$（沿 $\alpha$）和 $1,1$（在正交补），因此二次型秩为 $\boxed2$，正惯性指数为 $\boxed2$，负惯性指数为0。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(18)}{122}
+设实对称矩阵 $A=\begin{pmatrix}0&-1&4\\-1&3&-1\\4&-1&0\end{pmatrix}$。求一个正交变换 $x=Qy$，使二次型 $f_1=x^{\mathsf T}Ax$ 和 $f_2=x^{\mathsf T}A^*x$ 都化为标准形，并给出两标准形。
+\end{tcolorbox}
+\begin{solution}
+直接计算得 $A(-1,0,1)^{\mathsf T}=-4(-1,0,1)^{\mathsf T}$。
+其正交补由 $(1,0,1)^{\mathsf T}$、$(0,1,0)^{\mathsf T}$ 张成。
+在这两个向量构成的基下，$A$ 的限制矩阵为
+$\begin{psmallmatrix}4&-1\\-2&3\end{psmallmatrix}$，其特征多项式为
+$(t-4)(t-3)-2=(t-2)(t-5)$。
+直接代回得对应特征向量 $(1,2,1)^{\mathsf T}$ 和 $(1,-1,1)^{\mathsf T}$。
+将三个正交特征向量单位化，得到
+\[
+Q=\begin{pmatrix}-1/\sqrt2&1/\sqrt6&1/\sqrt3\\
+0&2/\sqrt6&-1/\sqrt3\\1/\sqrt2&1/\sqrt6&1/\sqrt3\end{pmatrix},
+\qquad Q^{\mathsf T}AQ=\operatorname{diag}(-4,2,5).
+\]
+$\det A=-40\ne0$，故 $A^*=-40A^{-1}$，在同一正交基中的对角元为 $10,-20,-8$。
+因此 $x=Qy$ 下，两标准形分别为
+$\boxed{-4y_1^2+2y_2^2+5y_3^2}$ 与 $\boxed{10y_1^2-20y_2^2-8y_3^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(19)(1))}{122}
+设三元二次型 $f=x^{\mathsf T}Ax$（$A$ 是三阶实对称矩阵）经正交变换 $x=Qy$ 化成标准形 $2y_1^2-y_2^2-y_3^2$。又 $A^*\alpha=\alpha$，其中 $A^*$ 是 $A$ 的伴随矩阵，$\alpha=(1,1,-1)^{\mathsf T}$。求正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+$A$ 特征值为 $2,-1,-1$，故 $|A|=2$，$A^*$ 对应特征值为 $1,-2,-2$。$A^*\alpha=\alpha$，说明 $\alpha$ 是 $A$ 的特征值2对应的特征向量。将其单位化为 $q_1=(1,1,-1)^{\mathsf T}/\sqrt3$，在正交补中取 $q_2=(1,-1,0)^{\mathsf T}/\sqrt2$、$q_3=(1,1,2)^{\mathsf T}/\sqrt6$。故可取 $\boxed{Q=[q_1,q_2,q_3]}$，三列标准正交且 $\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(2,-1,-1)}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(19)(2))}{122}
+设三元二次型 $f=x^{\mathsf T}Ax$（$A$ 是三阶实对称矩阵）经正交变换 $x=Qy$ 化成标准形 $2y_1^2-y_2^2-y_3^2$。又 $A^*\alpha=\alpha$，其中 $A^*$ 是 $A$ 的伴随矩阵，$\alpha=(1,1,-1)^{\mathsf T}$。求二次型 $f(x_1,x_2,x_3)$ 的原变量表达式。
+\end{tcolorbox}
+\begin{solution}
+设 $u=(1,1,-1)^{\mathsf T}$，则实对称谱分解给出 $A=-E+3uu^{\mathsf T}/(u^{\mathsf T}u)=-E+uu^{\mathsf T}$。因此
+$A=\begin{pmatrix}0&1&-1\\1&0&-1\\-1&-1&0\end{pmatrix}$，
+$\boxed{f(x)=2x_1x_2-2x_1x_3-2x_2x_3}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/124-第九章强化填空7至14解答15至19物理122页.tex
+
+
+% >>> SOURCE chapters/线性代数/125-第九章强化19续20及巩固1至9物理123至124页.tex
+\section{线性代数第九章：强化解答19(3)、20及巩固提高1—9（原PDF物理123—124页）}
+\problem{线性代数·第九章·强化训练·解答(19)(3))}{123}
+沿用第19题已得二次型 $f(x_1,x_2,x_3)=2x_1x_2-2x_1x_3-2x_2x_3$。使用配方法将 $f$ 化为标准形，并写出所用的可逆线性变换。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x_1+x_2$、$v=x_1-x_2$，则
+$f=\frac12u^2-\frac12v^2-2ux_3=\frac12(u-2x_3)^2-\frac12v^2-2x_3^2$。
+令 $y_1=x_1+x_2-2x_3$、$y_2=x_1-x_2$、$y_3=x_3$，于是
+$\boxed{f=\frac12y_1^2-\frac12y_2^2-2y_3^2}$。
+逆变换 $x=Ty$，其中
+$\boxed{T=\begin{pmatrix}\frac12&\frac12&1\\\frac12&-\frac12&1\\0&0&1\end{pmatrix}}$，$|T|=-\frac12\ne0$；可直接验证 $T^{\mathsf T}AT=\operatorname{diag}(\frac12,-\frac12,-2)$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(20)(1))}{123}
+设 $A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&k&1\\0&0&1&2\end{pmatrix}$，已知 $A$ 的一个特征值为3。求 $k$。
+\end{tcolorbox}
+\begin{solution}
+左上 $2\times2$ 块的特征值为 $\pm1$，故3必为右下块 $\begin{pmatrix}k&1\\1&2\end{pmatrix}$ 的特征值。由 $(k-3)(2-3)-1=0$ 得 $\boxed{k=2}$。
+\end{solution}
+
+\problem{线性代数·第九章·强化训练·解答(20)(2))}{123}
+设 $A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&k&1\\0&0&1&2\end{pmatrix}$，已知 $A$ 的一个特征值为3。求矩阵 $P$，使 $(AP)^{\mathsf T}(AP)$ 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+取 $k=2$，$A$ 实对称。选四个正交单位特征向量
+$q_1=(1,1,0,0)^{\mathsf T}/\sqrt2$、$q_2=(1,-1,0,0)^{\mathsf T}/\sqrt2$、$q_3=(0,0,1,1)^{\mathsf T}/\sqrt2$、$q_4=(0,0,1,-1)^{\mathsf T}/\sqrt2$，相应特征值为 $1,-1,3,1$。
+令 $\boxed{P=[q_1,q_2,q_3,q_4]}$，则 $\boxed{(AP)^{\mathsf T}(AP)=\operatorname{diag}(1,1,9,1)}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(1)}{123}
+设三阶实对称矩阵 $A$，$A_{ij}$ 表示其元素 $a_{ij}$ 的代数余子式，二次型 $f(x)=x^{\mathsf T}Ax$ 经正交变换化为 $3y_1^2-2y_2^2+y_3^2$。令
+$g(x)=\sum_{i=1}^3\sum_{j=1}^3(A_{ij}/|A|)x_i x_j$，求 $g$ 的规范形：
+(A) $y_1^2+y_2^2+y_3^2$；
+(B) $y_1^2+y_2^2-y_3^2$；
+(C) $-y_1^2+y_2^2-y_3^2$；
+(D) $-y_1^2-y_2^2-y_3^2$。
+\end{tcolorbox}
+\begin{solution}
+由 $A$ 实对称，$A_{ij}$ 构成的余子式矩阵就是 $\operatorname{adj}(A)$，故 $g=x^{\mathsf T}A^{-1}x$（$|A|=3(-2)1\ne0$）。$A^{-1}$ 的特征值为 $\frac13,-\frac12,1$，正惯性指数2、负惯性指数1，合同规范形为 $y_1^2+y_2^2-y_3^2$，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(2)}{123}
+设三元二次型 $f=x_1^2+5x_2^2+x_3^2-4x_1x_2+2x_2x_3$，则对任意 $x\ne0$，以下结论正确的是：
+(A) $f>0$；(B) $f\ge0$；(C) $f<0$；(D) $f\le0$。
+\end{tcolorbox}
+\begin{solution}
+配方
+$f=(x_1-2x_2)^2+(x_2+x_3)^2\ge0$。而非零向量 $(2,1,-1)^{\mathsf T}$ 使 $f=0$，故不能保证严格大于0。选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(3)}{123}
+设实二次型 $f(x_1,\ldots,x_n)$ 的秩为 $r$，符号差为 $s$，且 $f$ 与 $-f$ 对应的矩阵合同。以下必成立的是（A）$r$偶数，$s=1$；（B）$r$奇数，$s=1$；（C）$r$偶数，$s=0$；（D）$r$奇数，$s=0$。
+\end{tcolorbox}
+\begin{solution}
+设 $f$ 的正、负惯性指数为 $p,q$。$-f$ 的正、负指数分别为 $q,p$。两者合同迫使 $p=q$，于是 $r=p+q=2p$ 为偶数，符号差 $s=p-q=0$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(4)}{123}
+若可逆矩阵 $D$ 满足
+$D^{\mathsf T}D=\begin{pmatrix}1&-1&1\\-1&2&-3\\1&-3&6\end{pmatrix}$，求一个符合条件的 $D$。
+\end{tcolorbox}
+\begin{solution}
+令 \(R=\begin{pmatrix}1&-1&1\\0&1&-2\\0&0&1\end{pmatrix}\)，直接相乘可得 \(R^{\mathsf T}R=D^{\mathsf T}D\)。
+因此可取 \(\boxed{D=R}\)。若求全部解，则 \(D=UR\)，其中 \(U\) 为任意三阶实正交矩阵。
+确实，任何解都满足 \((DR^{-1})^{\mathsf T}(DR^{-1})=E\)。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(5)}{123}
+设二次型 $f=x_1^2+2ax_1x_2-2x_1x_3+x_2^2+4x_2x_3+5x_3^2$ 的规范形为 $y_1^2+y_2^2+y_3^2$，求 $a$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+规范形三项正平方说明二次型正定。矩阵 $A=\begin{pmatrix}1&a&-1\\a&1&2\\-1&2&5\end{pmatrix}$ 的顺序主子式为 $1,\ 1-a^2,\ -a(5a+4)$。由Sylvester判别法，正定等价于 $|a|<1$ 且 $-a(5a+4)>0$，即 $\boxed{-\frac45<a<0}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(6)}{123}
+设 $\alpha_1=(1,2)^{\mathsf T}$、$\alpha_2=(a,1)^{\mathsf T}$，$x=(x_1,x_2)^{\mathsf T}$。若二次型 $f(x)=\sum_{i=1}^2(\alpha_i^{\mathsf T}x)^2$ 正定，求 $a$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+$f(x)=\|Lx\|^2$，其中 $L$ 的行向量为 $\alpha_1^{\mathsf T},\alpha_2^{\mathsf T}$。$f$ 正定当且仅当 $\ker L=\{0\}$，即两向量无关。其行列式为 $1-2a$，故 $\boxed{a\ne\frac12}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·选择(7)}{123}
+设三阶实对称矩阵 $A$ 的二重特征值为 $\lambda_1=\lambda_2=3$，$\alpha_1=(1,1,0)^{\mathsf T}$、$\alpha_2=(2,1,1)^{\mathsf T}$、$\alpha_3=(1,-1,2)^{\mathsf T}$ 均为特征值3对应的特征向量。若二次型 $x^{\mathsf T}Ax$ 的符号差为2，求 $A$。
+\end{tcolorbox}
+\begin{solution}
+有 $\alpha_3=-3\alpha_1+2\alpha_2$，且 $\alpha_1,\alpha_2$ 线性无关，
+故特征值 $3$ 的特征空间为 $U=\operatorname{span}\{\alpha_1,\alpha_2\}$。
+剩余特征值若为正则符号差为 $3$，若为负则符号差为 $1$；
+符号差为 $2$ 迫使它等于 $0$。
+取 $w=(1,-1,-1)^{\mathsf T}$，直接验证 $w^{\mathsf T}\alpha_1=w^{\mathsf T}\alpha_2=0$，
+故 $U^\perp=\operatorname{span}\{w\}$。由实对称谱分解，
+\[
+\boxed{A=3\left(E-\frac{ww^{\mathsf T}}{w^{\mathsf T}w}\right)
+=\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(8)(1)}{123}
+设二次型 $f(x,y,z)=2x^2+y^2-4xy-4yz$。用正交变换 $x=Qy$ 将二次型化为标准形，并写出正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+对应实对称矩阵
+$A=\begin{pmatrix}2&-2&0\\-2&1&-2\\0&-2&0\end{pmatrix}$，
+特征值为 $-2,1,4$，各取正交特征向量 $(1,2,2)^{\mathsf T}$、$(-2,-1,2)^{\mathsf T}$、$(2,-2,1)^{\mathsf T}$，均长3。取
+$\boxed{Q=\frac13\begin{pmatrix}1&-2&2\\2&-1&-2\\2&2&1\end{pmatrix}}$，则 $Q^{\mathsf T}AQ=\operatorname{diag}(-2,1,4)$，标准形为 $\boxed{-2y_1^2+y_2^2+4y_3^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(8)(2)}{123}
+求函数
+$g(x,y,z)=\dfrac{2x^2+y^2-4xy-4yz}{x^2+y^2+z^2}$（$x^2+y^2+z^2\ne0$）的最大值，并给出一个最大值点。
+\end{tcolorbox}
+\begin{solution}
+沿用第（1）问的正交矩阵 $Q$，令 $(x,y,z)^{\mathsf T}=Q(u,v,w)^{\mathsf T}$。
+原向量非零时，$u^2+v^2+w^2>0$，且
+\[
+4-g(x,y,z)=4-\frac{-2u^2+v^2+4w^2}{u^2+v^2+w^2}
+=\frac{6u^2+3v^2}{u^2+v^2+w^2}\ge0.
+\]
+等号当且仅当 $u=v=0$ 且 $w\ne0$。因此 $\boxed{\max g=4}$，
+全部取等点为 $(x,y,z)=t(2,-2,1)$，其中 $t\ne0$。可取 $(2,-2,1)$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(9)(1)}{123}
+设 $n$ 元实二次型 $f(x)=x^{\mathsf T}Ax$，其中 $A$ 为实对称矩阵，特征值满足 $\lambda_1\le\lambda_2\le\cdots\le\lambda_n$。证明任意 $n$ 维列向量 $x$ 满足 $\lambda_1x^{\mathsf T}x\le x^{\mathsf T}Ax\le\lambda_nx^{\mathsf T}x$。
+\end{tcolorbox}
+\begin{solution}
+存在正交矩阵 $Q$ 使 $Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。令 $y=Q^{\mathsf T}x$，则 $x^{\mathsf T}Ax=\sum_i\lambda_i y_i^2$，$x^{\mathsf T}x=\sum_i y_i^2$。逐项由 $\lambda_1\le\lambda_i\le\lambda_n$ 乘以非负的 $y_i^2$ 并求和，即得两侧不等式。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(9)(2)}{124}
+设三元二次型
+$f(x)=x^{\mathsf T}\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&3\end{pmatrix}x$，当 $x_1^2+x_2^2+x_3^2=1$ 时，求 $f$ 的最大值。
+\end{tcolorbox}
+\begin{solution}
+记题给实对称矩阵为 \(A\)。直接相乘给出
+\(A(1,-1,1)^{\mathsf T}=9(1,-1,1)^{\mathsf T}\)、
+\(A(1,1,0)^{\mathsf T}=4(1,1,0)^{\mathsf T}\)，
+由 \(\operatorname{tr} A=13\) 得第三个特征值为 \(0\)。
+由第（1）问，单位球面上的 \(x^{\mathsf T}Ax\le9\)，
+且 \(x=\pm(1,-1,1)^{\mathsf T}/\sqrt3\) 时取到上界，故最大值为 \(\boxed{9}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/125-第九章强化19续20及巩固1至9物理123至124页.tex
+
+
+% >>> SOURCE chapters/线性代数/126-第九章巩固解答10至15物理124页.tex
+\section{线性代数第九章：巩固提高解答10—15（原PDF物理124页、书内118页）}
+\problem{线性代数·第九章·巩固提高·解答(10)(1)}{124}
+设二次型 $f(x_1,x_2,x_3)=x^{\mathsf T}Mx$，其中
+$M=\begin{pmatrix}1&-4&6\\0&a&-12\\0&0&b\end{pmatrix}$，且其规范形为 $z_1^2$。求参数 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+写 $S=(M+M^{\mathsf T})/2$。因 $x^{\mathsf T}(M-M^{\mathsf T})x=0$，
+二次型由
+$S=\begin{psmallmatrix}1&-2&3\\-2&a&-6\\3&-6&b\end{psmallmatrix}$ 表示。
+规范形只有一个非零项，故 $r(S)=1$。第一列 $v=(1,-2,3)^{\mathsf T}$ 非零，
+另外两列必为它的倍数，由首行确定倍数分别是 $-2,3$。
+因此 $S=vv^{\mathsf T}$，比较对角元得 $\boxed{a=4,\ b=9}$。
+反过来，此时 $f=(x_1-2x_2+3x_3)^2$。
+取 $z_1=x_1-2x_2+3x_3,\ z_2=x_2,\ z_3=x_3$，
+该三角变换行列式为 $1$，确得规范形 $z_1^2$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(10)(2)}{124}
+设二次型 $f(x_1,x_2,x_3)=x^{\mathsf T}Mx$，其中
+$M=\begin{pmatrix}1&-4&6\\0&a&-12\\0&0&b\end{pmatrix}$，且其规范形为 $z_1^2$。求一个正交矩阵 $Q$，使 $x=Qy$ 将 $f$ 化为标准形，并写出标准形。
+\end{tcolorbox}
+\begin{solution}
+在 $a=4,b=9$ 时 $S=vv^{\mathsf T}$，$v=(1,-2,3)^{\mathsf T}$，唯一非零特征值为 $v^{\mathsf T}v=14$。取标准正交列向量
+$q_1=v/\sqrt{14}$、$q_2=(2,1,0)^{\mathsf T}/\sqrt5$、$q_3=(-3,6,5)^{\mathsf T}/\sqrt{70}$。
+令 $Q=[q_1,q_2,q_3]$，则 $Q^{\mathsf T}Q=E$ 且 $Q^{\mathsf T}SQ=\operatorname{diag}(14,0,0)$，故 $\boxed{f=14y_1^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(11)(1)}{124}
+已知矩阵 $A=\begin{pmatrix}2&2&0\\8&2&0\\0&a&6\end{pmatrix}$ 可相似对角化。求参数 $a$。
+\end{tcolorbox}
+\begin{solution}
+由分块三角结构，
+$\det(tE-A)=(t-6)((t-2)^2-16)=(t-6)^2(t+2)$。
+故 $-2$ 的特征空间维数为 $1$。可对角化当且仅当 $6$ 的特征空间维数为 $2$，
+亦即 $r(A-6E)=1$。在
+\[
+A-6E=\begin{pmatrix}-4&2&0\\8&-4&0\\0&a&0\end{pmatrix}
+\]
+中，第二行是第一行的 $-2$ 倍；第一、三行在前两列上的子式为 $-4a$。
+第一行非零，所以秩为 $1$ 当且仅当 $\boxed{a=0}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(11)(2)}{124}
+已知矩阵 $A=\begin{pmatrix}2&2&0\\8&2&0\\0&a&6\end{pmatrix}$ 可相似对角化。求正交变换 $x=Py$，把二次型 $f=x^{\mathsf T}Ax$ 化为标准形，并写出标准形。
+\end{tcolorbox}
+\begin{solution}
+取 $a=0$ 后，$f$ 对应的对称矩阵为
+$S=(A+A^{\mathsf T})/2=\begin{pmatrix}2&5&0\\5&2&0\\0&0&6\end{pmatrix}$，
+特征值 $7,-3,6$，正交单位特征向量分别取
+$q_1=(1,1,0)^{\mathsf T}/\sqrt2$、$q_2=(1,-1,0)^{\mathsf T}/\sqrt2$、$q_3=(0,0,1)^{\mathsf T}$。
+$\boxed{P=[q_1,q_2,q_3]}$，则 $\boxed{f=7y_1^2-3y_2^2+6y_3^2}$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(12)}{124}
+已知二次型 $f(x,y)=x^2+4xy+y^2$，求正交变换
+$\begin{pmatrix}x\\y\end{pmatrix}=P\begin{pmatrix}u\\v\end{pmatrix}$
+的矩阵 $P$，使变换后 $f=2u^2+2\sqrt3\,uv$。
+\end{tcolorbox}
+\begin{solution}
+取旋转矩阵 $P=\begin{psmallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{psmallmatrix}$。
+代入 $x=u\cos\theta-v\sin\theta$、$y=u\sin\theta+v\cos\theta$，有
+$x^2+y^2=u^2+v^2$，且
+\[
+4xy=2\sin(2\theta)(u^2-v^2)+4\cos(2\theta)uv .
+\]
+比较目标系数可取 $\sin(2\theta)=1/2$、$\cos(2\theta)=\sqrt3/2$，
+所以 $\theta=\pi/12$ 满足要求。于是可取
+\[
+\boxed{P=\begin{pmatrix}\cos(\pi/12)&-\sin(\pi/12)\\
+\sin(\pi/12)&\cos(\pi/12)\end{pmatrix}} .
+\]
+代回所得二次型为 $2u^2+2\sqrt3\,uv$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(13)}{124}
+设方阵 $A_1$ 与 $B_1$ 合同、$A_2$ 与 $B_2$ 合同，证明分块对角矩阵
+$\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix}$
+与
+$\begin{pmatrix}B_1&O\\O&B_2\end{pmatrix}$
+合同。
+\end{tcolorbox}
+\begin{solution}
+由合同存在可逆 $P_1,P_2$，使 $B_1=P_1^{\mathsf T}A_1P_1$、$B_2=P_2^{\mathsf T}A_2P_2$。取可逆块对角矩阵 $P=\operatorname{diag}(P_1,P_2)$，则
+$P^{\mathsf T}\operatorname{diag}(A_1,A_2)P=\operatorname{diag}(B_1,B_2)$，得证。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(14)}{124}
+设 $A$ 为 $m$ 阶实对称正定矩阵，$B$ 为 $m\times n$ 实矩阵。证明 $B^{\mathsf T}AB$ 为正定矩阵的充分必要条件是 $r(B)=n$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $x\in\mathbb R^n$，$x^{\mathsf T}B^{\mathsf T}ABx=(Bx)^{\mathsf T}A(Bx)$。由于 $A$ 正定，该值严格为正当且仅当 $Bx\ne0$。因此 $B^{\mathsf T}AB$ 正定等价于 $\ker B=\{0\}$，由秩—零度定理等价于 $r(B)=n$。
+\end{solution}
+
+\problem{线性代数·第九章·巩固提高·解答(15)}{124}
+设 $A,B$ 均为 $n$ 阶实正交矩阵，且 $|A|+|B|=0$。证明矩阵 $A+B$ 不可逆。
+\end{tcolorbox}
+\begin{solution}
+设 $C=A^{\mathsf T}B$，则 $C$ 正交且 $\det C=\det B/\det A=-1$。由于 $C^{-1}=C^{\mathsf T}$，
+$\det(E+C)=\det C\cdot\det(E+C^{-1})=-\det(E+C^{\mathsf T})=-\det(E+C)$，
+故 $\det(E+C)=0$。又 $A+B=A(E+C)$，因此 $\boxed{|A+B|=0}$，即不可逆。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/126-第九章巩固解答10至15物理124页.tex

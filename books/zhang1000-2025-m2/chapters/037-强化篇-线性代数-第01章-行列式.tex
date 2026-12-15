@@ -1,0 +1,262 @@
+\section{强化篇 线代第一章 行列式1—8}
+% 原PDF物理92、93页；原题题干及矩阵原生TeX；答案/数学/排版终审后置。
+
+\problem{强化线代第一章 1}{92}
+计算
+\[
+\begin{vmatrix}
+2&1&0&-1\\ -1&2&-5&3\\ 3&0&a&b\\1&-3&5&0
+\end{vmatrix}
+-
+\begin{vmatrix}
+2&1&0&-1\\ -1&2&-5&3\\3&0&a&b\\1&-1&1&0
+\end{vmatrix}=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+两行列式只有第四行不同，故相减等于把共同的前三行保留，
+第四行换成 \((0,-2,4,0)\) 后的行列式。
+沿第四行展开，得到
+\[
+\begin{aligned}
+D_1-D_2&=-2\begin{vmatrix}2&0&-1\\-1&-5&3\\3&a&b\end{vmatrix}
+-4\begin{vmatrix}2&1&-1\\-1&2&3\\3&0&b\end{vmatrix}\\
+&=-2(-5a-10b-15)-4(5b+15)=\boxed{10(a-3)}.
+\end{aligned}
+\]
+\end{solution}
+
+
+\problem{强化线代第一章 2}{92}
+已知矩阵 $A$ 有 $0$ 特征值，
+\[
+AB=\begin{pmatrix}a&0&1&1\\1&a&1&0\\1&2&a&0\\a&b&0&2\end{pmatrix},
+\qquad
+\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}=2,
+\]
+则
+\[
+\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+因 \(A\) 有零特征值，\(\det(AB)=\det A\det B=0\)。
+记题给三阶行列式为 \(D_1=2\)，所求为 \(D_2\)。
+矩阵 \(AB\) 的第四列为 \((1,0,0,2)^{\mathsf T}\)；
+沿该列展开，第一行的余子式为 \(D_1\)、符号为负，
+第四行的余子式为 \(D_2\)、符号为正。因此
+\(0=-D_1+2D_2=-2+2D_2\)，所以 \(\boxed{D_2=1}\)。
+\end{solution}
+
+
+\problem{强化线代第一章 3}{92}
+计算 $n$ 阶行列式
+\[
+D_n=\begin{vmatrix}
+a_1+x_1&a_2&\cdots&a_n\\
+a_1&a_2+x_2&\cdots&a_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_1&a_2&\cdots&a_n+x_n
+\end{vmatrix},
+\]
+其中 $x_i\ne0$，$i=1,2,\ldots,n$。
+\end{tcolorbox}
+
+\begin{solution}
+第 \(j\) 列是 \(x_j e_j+a_j\mathbf 1\)，其中 \(e_j\) 为标准基向量，
+\(\mathbf 1=(1,\ldots,1)^{\mathsf T}\)。
+利用行列式对各列的线性性展开，含两列或更多 \(\mathbf 1\) 的项为零。
+不选 \(\mathbf 1\) 的项为 \(\prod_i x_i\)；
+仅第 \(j\) 列取 \(a_j\mathbf 1\) 的项为 \(a_j\prod_{i\ne j}x_i\)，
+因为把该列展开为 \(\sum_k e_k\) 时，只有 \(k=j\) 不造成重复列。
+于是
+\[
+\boxed{D_n=\left(\prod_{i=1}^n x_i\right)\left(1+\sum_{j=1}^n a_j/x_j\right)}.
+\]
+
+展开其实给出多项式恒等式
+\(D_n=\prod_i x_i+\sum_j a_j\prod_{i\ne j}x_i\)。
+它在允许 \(x_i=0\) 时仍成立。恰有一个 \(x_k=0\) 时结果为
+\(a_k\prod_{i\ne k}x_i\)；至少两个为零时每一项都为零。
+题中的非零条件只用于把这些项合写成含分母的形式。
+\end{solution}
+
+
+\problem{强化线代第一章 4}{92}
+计算 $n$ 阶行列式
+\[
+\begin{vmatrix}
+2&0&\cdots&0&2\\
+-1&2&\cdots&0&2\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&2&2\\
+0&0&\cdots&-1&2
+\end{vmatrix}
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+令 \(T_n\) 为对角元均为 \(2\)、次对角元均为 \(-1\) 的下三角矩阵，
+令 \(v=(2,\ldots,2)^{\mathsf T}\)。原矩阵由 \(T_n\) 的最后一列换成 \(v\) 得到。
+写 \(v=T_n z\)。按列展开，\(v\) 中对应于 \(T_n\) 前 \(n-1\) 列的分量
+因产生重复列而对行列式没有贡献，故 \(D_n=z_n\det T_n=2^n z_n\)。
+
+由 \(T_n z=v\) 得 \(z_1=1\)，且 \(2z_j-z_{j-1}=2\)（\(2\le j\le n\)）。
+于是 \(z_j-2=\tfrac12(z_{j-1}-2)\)，得到 \(z_j=2-2^{1-j}\)。
+因此
+\[
+\boxed{D_n=2^n(2-2^{1-n})=2^{n+1}-2}.
+\]
+\end{solution}
+
+
+\problem{强化线代第一章 5}{92}
+计算 $n+1$ 阶行列式
+\[
+D_{n+1}=
+\begin{vmatrix}
+a_0&a_1&a_2&\cdots&a_{n-1}&a_n\\
+-1&x&0&\cdots&0&0\\
+0&-1&x&\cdots&0&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&0&\cdots&-1&x
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+沿第一行展开。对 \(0\le j\le n\)，删去第 \(1\) 行和第 \(j+1\) 列后，
+按前 \(j\) 行、列与余下的 \(n-j\) 行、列分块。
+前一块为对角元 \(-1\) 的上三角矩阵，后一块为对角元 \(x\) 的下三角矩阵，
+两块间的元素为零。两块的行列式乘积是 \((-1)^j x^{n-j}\)，
+其中零阶块的行列式按 \(1\) 计算。
+代数余子式还应乘 \((-1)^{1+(j+1)}=(-1)^j\)，故
+\[
+\boxed{D_{n+1}=\sum_{j=0}^n a_jx^{n-j}
+=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n}.
+\]
+\end{solution}
+
+
+\problem{强化线代第一章 6}{93}
+计算
+\[
+D_n=
+\begin{vmatrix}
+b&-1&0&\cdots&0&0\\
+0&b&-1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&b&-1\\
+a_n&a_{n-1}&a_{n-2}&\cdots&a_2&b+a_1
+\end{vmatrix}
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+沿末行展开。对第 \(k\) 列（\(1\le k\le n\)），
+删去该列和末行后，余子式的左上 \(k-1\) 阶块为上三角，主对角元均为 \(b\)；
+右下 \(n-k\) 阶块为下三角，主对角元均为 \(-1\)。
+连接两块的元素都为零，故余子式为 \(b^{k-1}(-1)^{n-k}\)。
+乘代数余子式符号 \((-1)^{n+k}\) 后，得到 \(b^{k-1}\)。
+空块的行列式取 \(1\)，这个结论也覆盖首尾两列。因此
+\[
+\begin{aligned}
+D_n&=\sum_{k=1}^{n-1}a_{n+1-k}b^{k-1}+(b+a_1)b^{n-1}\\
+&=\boxed{b^n+a_1b^{n-1}+\cdots+a_{n-1}b+a_n}.
+\end{aligned}
+\]
+\end{solution}
+
+
+\problem{强化线代第一章 7}{93}
+设 $A=[\alpha_1,\alpha_2,\alpha_3]$，$\alpha_1,\alpha_2,\alpha_3$
+为线性无关的三维列向量，$P$ 为三阶矩阵，且
+\[
+PA=[-\alpha_1,-2\alpha_2,-3\alpha_3],
+\]
+则 $|P-E|=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $6$\qquad\item $-6$\qquad\item $24$\qquad\item $-24$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+因 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，
+\(A=(\alpha_1,\alpha_2,\alpha_3)\) 可逆。
+题给
+\(PA=A\operatorname{diag}(-1,-2,-3)\)，
+故
+\(A^{-1}PA=\operatorname{diag}(-1,-2,-3)\)。
+相似性使
+\[
+|P-E|=(-1-1)(-2-1)(-3-1)
+=(-2)(-3)(-4)=\boxed{-24}.
+\]
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化线代第一章 8（1）}{93}
+设 $A$ 为三阶矩阵，$\lambda_1,\lambda_2,\lambda_3$ 是 $A$ 的三个不同的特征值，
+其对应的特征向量为 $\xi_1,\xi_2,\xi_3$，$\alpha=\xi_1+\xi_2+\xi_3$，
+$P=[\alpha,A\alpha,A^2\alpha]$。证明 $P$ 可逆。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(Q=(\xi_1,\xi_2,\xi_3)\)。
+不同特征值对应的特征向量线性无关，所以 \(\det Q\ne0\)。
+又
+\[
+P=(\alpha,A\alpha,A^2\alpha)
+=Q\begin{pmatrix}
+1&\lambda_1&\lambda_1^2\\
+1&\lambda_2&\lambda_2^2\\
+1&\lambda_3&\lambda_3^2
+\end{pmatrix}.
+\]
+右侧是 Vandermonde 矩阵，
+其行列式为
+\(\prod_{1\le i<j\le3}(\lambda_j-\lambda_i)\ne0\)。
+故
+\[
+\boxed{\det P
+=\det Q\prod_{i<j}(\lambda_j-\lambda_i)\ne0},
+\]
+即 \(P\) 可逆。
+\end{solution}
+
+
+\problem{强化线代第一章 8（2）}{93}
+设 $A$ 为三阶矩阵，$\lambda_1,\lambda_2,\lambda_3$ 是 $A$ 的三个不同的特征值，
+其对应的特征向量为 $\xi_1,\xi_2,\xi_3$，$\alpha=\xi_1+\xi_2+\xi_3$，
+$P=[\alpha,A\alpha,A^2\alpha]$。
+若 $(A^3-A)\alpha=0$，求 $|A-3E|$。
+\end{tcolorbox}
+
+\begin{solution}
+把 \(\alpha=\xi_1+\xi_2+\xi_3\) 代入
+\((A^3-A)\alpha=0\)，得
+\[
+\sum_{j=1}^3(\lambda_j^3-\lambda_j)\xi_j=0.
+\]
+由于 \(\xi_1,\xi_2,\xi_3\) 线性无关，
+每个 \(\lambda_j\) 都满足
+\(\lambda_j^3-\lambda_j
+=\lambda_j(\lambda_j-1)(\lambda_j+1)=0\)。
+三个特征值又两两不同，
+因此它们的集合必为 \(\{-1,0,1\}\)。
+所以
+\[
+\boxed{|A-3E|=(-1-3)(0-3)(1-3)=-24}.
+\]
+
+由第（1）问，\((\alpha,A\alpha,A^2\alpha)\) 是一组基；
+又 \(A^3\alpha=A\alpha\)，故在此基下 \(A\) 的矩阵为
+\(\begin{pmatrix}0&0&0\\1&0&1\\0&1&0\end{pmatrix}\)。
+减去 \(3I\) 后沿首行展开，得到 \((-3)(9-1)=-24\)。
+\end{solution}
+

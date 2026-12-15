@@ -1,0 +1,224 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学三第一套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学三 · 第一套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学三\enspace·\enspace 第一套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $f(x)=x+\ln(1+x)$（$x\ge0$），反函数为 $g$。则 $\int_0^{1+\ln2}g(t)\dd t$ 等于}
+\choice{$\frac12+\ln2$}{$\frac32-\ln2$}{$1-\ln2$}{$\frac12$}
+\medskip
+\question{2}{设 $f$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0,f(1)=1$。下列结论必然成立的是}
+\choice{存在 $\xi\in(0,1)$，$f^{\prime}(\xi)=2\xi$}{存在 $\xi\in(0,1)$，$f^{\prime}(\xi)=0$}{对所有 $x\in(0,1)$，$f(x)>0$}{$\int_0^1f(x)\dd x=1/2$}
+\medskip
+\question{3}{某产品总成本为 $C(q)=q^2+4q+9$（$q>0$）。定义总成本弹性 $E(q)=qC^{\prime}(q)/C(q)$。则满足 $E(q)>1$ 的产量范围为}
+\choice{$0<q<3$}{$q>9$}{$q>3$}{$q>0$}
+\medskip
+\question{4}{记 $S(x)=\sum_{n=1}^{\infty}n^2x^{n-1}$（$|x|<1$）。则 $S(1/2)$ 等于}
+\choice{$8$}{$12$}{$16$}{$24$}
+\medskip
+\question{5}{设 $A,B$ 为同阶实方阵，且 $AB=A,BA=B$。则必有}
+\choice{$A=B$}{$A-B$ 可逆}{$(A-B)^2=0$}{$AB=BA$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设实二次型 $q_a(x,y)=a(x^2+y^2)+2xy$。它与 $u^2-v^2$ 合同的充要条件是}
+\choice{$a>1$}{$a<-1$}{$|a|=1$}{$|a|<1$}
+\medskip
+\question{7}{设 $A$ 为三阶实对称矩阵，$A$ 的特征值为 $-2,1,3$。则齐次方程 $A^2x=Ax+6x$ 的基础解系所含向量的个数为}
+\choice{$0$}{$2$}{$1$}{$3$}
+\medskip
+\question{8}{随机变量 $X$ 在 $\{1,2,3\}$ 上等可能取值；给定 $X=k$，$Y$ 在 $\{1,\ldots,k\}$ 上等可能取值。则 $\operatorname{Cov}(X,Y)$ 等于}
+\choice{$0$}{$\frac16$}{$\frac13$}{$\frac23$}
+\medskip
+\question{9}{随机向量 $(X,Y)$ 的联合密度在三角形 $x\ge0,y\ge0,x+y\le1$ 内为 $6x$，其余处为0。则 $P(X>\tfrac12\mid X+Y>\tfrac34)$ 等于}
+\choice{$\frac37$}{$\frac{25}{37}$}{$\frac{12}{37}$}{$\frac34$}
+\medskip
+\question{10}{设 $X_1,\ldots,X_n$ 独立同分布，$EX_i=2,DX_i=9$，$\Phi$ 为标准正态分布函数。则
+\[
+\lim_{n\to\infty}P\left(\sum_{i=1}^nX_i\le2n+3\sqrt n\right)=
+\]}
+\choice{$\Phi(0)$}{$\Phi(3)$}{$\Phi(1)$}{$1-\Phi(1)$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e+ex/2}{x^2}=$\ansline。}
+\bigskip
+\question{12}{设 $f,g$ 在 $[0,1]$ 上连续，$\int_0^1 f(x)\dd x=2$、$\int_0^1 g(x)\dd x=3$。则\[\int_0^1\int_0^x[f(x)g(y)+g(x)f(y)]\dd y\dd x=\ansline\]}
+\bigskip
+\question{13}{设曲线 $y=\ln x$（$x>0$）与直线 $y=k(x-1)$ 在 $x=1$ 处相切。令 $\delta>0$，则\[\lim_{\delta\to0^+}\frac{\int_1^{1+\delta}[k(x-1)-\ln x]\dd x}{\delta^3}=\ansline\]}
+\bigskip
+\question{14}{设 $f(x,y)=x^2y+\ln(1+xy)$，在 $1+xy>0$ 上定义。沿曲线 $xy=1$，以 $x>0$ 为参数，则 $f$ 对 $x$ 的全导数为\ansline。}
+\bigskip
+\question{15}{设 $A$ 为三阶实方阵，$\det A=2$，$B$ 由 $A$ 的第一列加第二列、再交换第一列与第三列得到，则 $\det(BA^{-1})=$\ansline。}
+\bigskip
+\question{16}{设 $D(X)=4,D(Y)=9,\operatorname{Cov}(X,Y)=3$，令 $U=X+Y,V=2X-Y$，则 $U,V$ 的相关系数为\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $D$ 是第一象限内由 $y=x^2$ 与 $x=y^2$ 围成的有界区域。
+\begin{enumerate}\item 求 $D$ 的面积及 $\iint_D (x+y)\dd x\dd y$。\item 求 $\iint_D |x-y|\dd x\dd y$，说明绝对值的分区依据。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）令 $a_n=\arctan\dfrac1{n^2+n+1}$（$n\ge1$）。
+\begin{enumerate}
+\item 求级数 $\sum_{n=1}^{\infty}a_n$ 的和及前 $N$ 项和的余项。
+\item 对任意实数 $p$，判断级数 $\sum_{n=1}^{\infty}n^p a_n$ 的敛散性，并证明结论。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）设连续函数 $f:[0,+\infty)\to\mathbb R$ 满足\[f(x)=1+\int_0^x\left[\frac{f(t)}{1+t}+t\right]\dd t.\]\begin{enumerate}\item 利用变限积分求导，证明满足上述关系的连续函数存在且唯一，并求 $f(x)$。\item 研究 $G(x)=f(x)/(1+x)^2$ 的单调性、最大值及最小值，并指出相应的取值点。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）某企业向两个独立市场销售同一商品，市场需求为 $q_1(p)=\max\{4-p,0\}$、$q_2(p)=\max\{2-p,0\}$（$p\ge0$）。单位成本为1，无固定成本。
+\begin{enumerate}\item 两市场采用同一价格，求使总利润最大的价格及利润。\item 两市场允许独立定价，求最大总利润与各市场的最优价格，并计算相对于统一定价的利润增量。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设
+\[A=\begin{pmatrix}1&1&0\\0&2&0\\0&0&2\end{pmatrix},\quad B=\begin{pmatrix}0&1&2\\0&0&0\\0&0&0\end{pmatrix}.\]
+\begin{enumerate}\item 构造可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角矩阵。\item 求矩阵方程 $AX-XA=B$ 的全部实矩阵解（可用相似变换形式表示），并求将齐次方程 $AX-XA=0$ 写成9个未知数的线性方程组时，其基础解系所含向量的个数。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$ 为来自伯努利总体的独立样本，$P(X_i=1)=\theta$，$0<\theta<1$，$n\ge2$。记 $S=\sum_{i=1}^nX_i$，$T=S(S-1)/(n(n-1))$。
+\begin{enumerate}\item 求 $ET$，并证明它等于 $\theta^2$。\item 求 $\operatorname{Var}(T)$。\item 证明对任意 $\varepsilon>0$，$P(|T-\theta^2|\ge\varepsilon)\to0$（$n\to\infty$）。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&A&C&B&C&D&B&C&B&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$\frac{11e}{24}$&$6$&$\frac16$&$1$&$-1$&$2/\sqrt{247}$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。$f^{\prime}(x)=1+1/(1+x)>0$，且 $f(0)=0$、$f(x)\to+\infty$，故反函数存在。令 $t=f(x)$，上下限对应 $0,1$，则 $\int_0^{f(1)}g(t)\dd t=\int_0^1x f^{\prime}(x)\dd x=\int_0^1(x+1-1/(1+x))\dd x=3/2-\ln2$。}
+\medskip
+\answer{2}{\textbf{答案：}A。对 $h(x)=f(x)-x^2$ 使用罗尔定理，$h(0)=h(1)=0$，故存在 $\xi$ 满足 $h^{\prime}(\xi)=0$。取 $f(x)=x$ 否定B；取 $f(x)=2x^2-x$ 否定C、D（其积分为 $1/6$）。}
+\medskip
+\answer{3}{\textbf{答案：}C。由于 $C(q)>0$，$E(q)>1$ 等价于 $qC^{\prime}(q)-C(q)=q^2-9>0$。结合 $q>0$ 得 $q>3$。此时平均成本 $C(q)/q$ 的导数为 $(q^2-9)/q^2>0$；区别于收入弹性或收益极值。}
+\medskip
+\answer{4}{\textbf{答案：}B。在收敛半径内部可逐项求导。由几何级数得 $\sum_{n=1}^\infty nx^n=x/(1-x)^2$，再求导，$S(x)=(1+x)/(1-x)^3$，故 $S(1/2)=12$。}
+\medskip
+\answer{5}{\textbf{答案：}C。由结合律，$A^2=(AB)A=A(BA)=AB=A$；同理 $B^2=(BA)B=B(AB)=BA=B$。因此 $(A-B)^2=A^2-AB-BA+B^2=0$。反例取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}1&0\\1&0\end{pmatrix}$，满足题设但 $A\ne B$、$AB\ne BA$；非零阶方阵平方为零必不可逆。}
+\medskip
+\answer{6}{\textbf{答案：}D。正交换元 $s=(x+y)/\sqrt2,t=(x-y)/\sqrt2$ 后，$q_a=(a+1)s^2+(a-1)t^2$。合同于 $u^2-v^2$ 当且仅当正、负惯性指数各为1；这等价于 $-1<a<1$。端点有零特征值，不满足满秩条件。}
+\medskip
+\answer{7}{\textbf{答案：}B。原式为 $(A^2-A-6I)x=0$。正交对角化后，相应对角元为 $\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)$。对应特征值 $-2,3$ 的两个对角元为零，对应特征值1的对角元为 $-6$。因此系数矩阵的秩为1，基础解系含 $3-1=2$ 个向量。}
+\medskip
+\answer{8}{\textbf{答案：}C。由有限求和，$EX=2$、$EX^2=14/3$。由乘法公式，$P(X=k,Y=j)=1/(3k)$（$1\le j\le k\le3$），其余为零。直接按二维离散型随机变量的期望公式求和，
+\begin{align*}
+EY&=\sum_{k=1}^3\sum_{j=1}^k\frac{j}{3k}
+=\frac32,\\
+E(XY)&=\sum_{k=1}^3\sum_{j=1}^k\frac{kj}{3k}
+=\frac{10}{3}.
+\end{align*}协方差为 $10/3-3=1/3$。此处不假定 $X,Y$ 独立。}
+\medskip
+\answer{9}{\textbf{答案：}B。密度非负且 $\int_0^1 6x(1-x)\dd x=1$。先固定 $x$，在对 $y$ 的内层积分中令 $s=x+y$，则 $\dd s=\dd y$。原三角区域变为 $0\le x\le1,\ x\le s\le1$。交换积分次序后，范围为 $0\le s\le1,\ 0\le x\le s$。于是\[P(X+Y>3/4)=\int_{3/4}^1\int_0^s6x\dd x\dd s=37/64.\]联合事件再限制 $x>1/2$，得 $\int_{3/4}^1\int_{1/2}^s6x\dd x\dd s=25/64$，故条件概率为 $25/37$。边界线概率为零，分母为正。}
+\medskip
+\answer{10}{\textbf{答案：}C。将和标准化为 $(\sum X_i-2n)/(3\sqrt n)$。由独立同分布中心极限定理，其分布函数趋于标准正态分布函数，阈值1是连续点，故答案为 $\Phi(1)$。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$\frac{11e}{24}$。在 $0<|x|<1$ 时底数正。$\ln(1+x)/x=1-x/2+x^2/3+o(x^2)$，于是 $\exp(\ln(1+x)/x)=e[1-x/2+x^2(1/3+1/8)+o(x^2)]$。故所求为 $11e/24$。}
+\medskip
+\answer{12}{\textbf{答案：}$6$。被积函数关于 $x,y$ 交换对称，两个三角区域 $y\le x$、$x\le y$ 的积分相等，公共对角线不影响积分。所求为全正方形积分的一半，即 $\tfrac12[(\int f)(\int g)+(\int g)(\int f)]=6$。连续性保证换序合法。}
+\medskip
+\answer{13}{\textbf{答案：}$\frac16$。切线斜率 $k=1$。令 $t=x-1$，$t-\ln(1+t)=t^2/2+O(t^3)$。在 $0\le t\le\delta$ 上余项有统一常数界，积分得 $\delta^3/6+O(\delta^4)$，再除以 $\delta^3$ 得 $1/6$。}
+\medskip
+\answer{14}{\textbf{答案：}$1$。约束 $xy=1$ 给出 $y=1/x$，沿约束曲线有 $f(x,1/x)=x+\ln2$。对 $x$ 求导得1。}
+\medskip
+\answer{15}{\textbf{答案：}$-1$。第一步为初等列加法，行列式不变；第二步交换两列，行列式变号，所以 $\det B=-2$。由于 $\det A\ne0$，逆矩阵存在，$\det(BA^{-1})=\det B/\det A=-1$。}
+\medskip
+\answer{16}{\textbf{答案：}$2/\sqrt{247}$。由方差和协方差的运算性质，\[D(U)=4+9+2\cdot3=19,\qquad D(V)=4\cdot4+9-4\cdot3=13.\]\[\operatorname{Cov}(U,V)=2\cdot4+3-9=2.\]故相关系数为 $2/\sqrt{19\cdot13}=2/\sqrt{247}$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）两曲线在第一象限的交点为 $(0,0)$、$(1,1)$，且 $0\le x\le1$ 时 $x^2\le\sqrt x$。所以
+\[|D|=\int_0^1(\sqrt x-x^2)\dd x=\frac13.\]
+区域关于 $y=x$ 对称，从而
+\[\iint_D(x+y)\dd x\dd y=2\int_0^1 x(\sqrt x-x^2)\dd x=\frac3{10}.\]
+（5分）
+
+（2）直线 $y=x$ 将区域分为对称的上下两部分；下半部分满足 $x^2\le y\le x$，$|x-y|=x-y$。故
+\[\iint_D|x-y|\dd x\dd y=2\int_0^1\int_{x^2}^x(x-y)\dd y\dd x=\int_0^1(x-x^2)^2\dd x=\frac1{30}.\]
+（5分）}
+\bigskip
+\answer{18}{（1）由正切差角公式，且 $0<\arctan(n+1)-\arctan n<\pi/2$，得
+\[
+a_n=\arctan(n+1)-\arctan n.
+\]
+故前 $N$ 项和为
+\[
+S_N=\arctan(N+1)-\frac\pi4.
+\]
+令 $N\to\infty$，级数和为 $\pi/4$，余项为 $R_N=\pi/2-\arctan(N+1)$，亦即 $\arctan[1/(N+1)]$。（6分）
+\par （2）因为 $a_n>0$，且 $\arctan t\sim t$（$t\to0$），有
+\[
+n^p a_n\sim\frac{1}{n^{2-p}}\qquad(n\to\infty).
+\]
+由正项级数的极限比较判别法，原级数与 $\sum n^{-(2-p)}$ 同敛散。后者当且仅当 $2-p>1$ 收敛，故 $p<1$ 时收敛，$p\ge1$ 时发散。（6分）}
+\bigskip
+\clearpage
+\answer{19}{（1）因被积函数连续，解必可微，满足 $f^{\prime}-f/(1+x)=x$，$f(0)=1$。乘以积分因子 $(1+x)^{-1}$，得到 $(f/(1+x))^{\prime}=x/(1+x)$。由初值积分得 $f(x)=(1+x)[1+x-\ln(1+x)]$。反之，该函数连续可微，满足微分方程和初值；积分即恢复原积分方程，故存在且唯一。（6分）\par （2）$G(x)=1-\ln(1+x)/(1+x)$，$G^{\prime}(x)=[\ln(1+x)-1]/(1+x)^2$。故在 $[0,e-1]$ 严格递减，在 $[e-1,+\infty)$ 严格递增，唯一最小值为 $1-1/e$。因 $\ln(1+x)\ge0$ 且仅在 $x=0$ 为零，$G\le1$，最大值1仅于 $x=0$ 取得；另有 $\lim_{x\to\infty}G(x)=1$，但任何 $x>0$ 均不能取到1。（6分）}
+\bigskip
+\answer{20}{（1）统一定价的利润为
+\[\Pi(p)=\begin{cases}(p-1)(6-2p),&0\le p\le2,\\(p-1)(4-p),&2<p\le4,\\0,&p>4.\end{cases}\]
+第一段等于 $2-2(p-2)^2$，最大值2在 $p=2$ 取得；第二段等于 $9/4-(p-5/2)^2$，唯一最大值 $9/4$ 在 $p=5/2$ 取得。比较零销量情形，统一定价的唯一最优价格为 $5/2$，最大利润 $9/4$。（7分）
+
+（2）独立定价时，各市场利润可分别最大化。对需求上限 $a=4,2$，在 $0\le p\le a$ 时，$(p-1)(a-p)=(a-1)^2/4-(p-(a+1)/2)^2$，其最大值为 $(a-1)^2/4>0$，在区间内部唯一取得。$p>a$ 利润为零，不能达到最优。故两价格依次为 $5/2$、$3/2$，最大利润 $9/4+1/4=5/2$，比统一定价增加 $1/4$。（5分）}
+\bigskip
+\clearpage
+\answer{21}{（1）可直接验证三个特征向量为 $e_1,(1,1,0)^T,e_3$，相应特征值为 $1,2,2$。令
+\[P=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},\quad D=P^{-1}AP=\operatorname{diag}(1,2,2).\]
+$\det P=1$，故可逆。（4分）
+
+（2）令 $Z=P^{-1}XP$。左乘 $P^{-1}$、右乘 $P$ 后，原式等价于 $DZ-ZD=P^{-1}BP=B$，最后一个等号由直接乘法得到。设 $d_1=1,d_2=d_3=2$，则左边第 $(i,j)$ 元为 $(d_i-d_j)z_{ij}$。由逐项比较，$z_{12}=-1,z_{13}=-2,z_{21}=z_{31}=0$；其余五元自由。故
+\[X=P\begin{pmatrix}a&-1&-2\\0&b&c\\0&d&e\end{pmatrix}P^{-1},\qquad a,b,c,d,e\in\mathbb R.\]
+齐次情形将 $Z$ 的两个固定非零元改为零，仍有五个独立自由参数。分别令一个自由参数为1、其余为0，可得五个矩阵 $Z_i$。矩阵 $PZ_iP^{-1}$ 线性无关（将线性组合等式左乘 $P^{-1}$、右乘 $P$ 即可验证），且全部齐次解均可由它们线性表出。因此将矩阵元素按9个未知数排列后，基础解系恰含5个向量。（8分）}
+\bigskip
+\answer{22}{（1）令 $m=\binom n2$、$Y_{ij}=X_iX_j$（$i<j$）。由 $X_i^2=X_i$，$T=m^{-1}\sum_{i<j}Y_{ij}$。独立性给出 $EY_{ij}=\theta^2$，故 $ET=\theta^2$。（3分）
+
+（2）每项方差为 $\theta^2(1-\theta^2)$。不同的两项若没有共同指标，协方差为零；若恰有一个共同指标，例如 $Y_{12},Y_{13}$，则
+\[\operatorname{Cov}(Y_{12},Y_{13})=\theta^3-\theta^4.\]
+共享一个指标的无序项对恰有 $3\binom n3$ 个，因为每组三个指标有三种选法；$n=2$ 时该数为零。方差展开时每个无序项对出现两次，故
+\[\operatorname{Var}(T)=\frac{m\theta^2(1-\theta^2)+6\binom n3\theta^3(1-\theta)}{m^2}.\]
+亦可写为
+\[
+\frac{2\theta^2(1-\theta^2)+4(n-2)\theta^3(1-\theta)}
+{n(n-1)}.
+\]（7分）
+
+（3）上述方差为 $O(n^{-1})$，趋于零。由切比雪夫不等式，$P(|T-\theta^2|\ge\varepsilon)\le\operatorname{Var}(T)/\varepsilon^2\to0$。（2分）}
+\bigskip
+\end{document}

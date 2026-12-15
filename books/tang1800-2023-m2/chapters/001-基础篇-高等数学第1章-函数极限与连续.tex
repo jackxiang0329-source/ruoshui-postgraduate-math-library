@@ -1,0 +1,1666 @@
+% >>> SOURCE chapters/高等数学/01-入门填空.tex
+\section{函数、极限、连续：入门填空}
+\noindent\textbf{来源：}原题目册物理第11--18页。
+
+\problem{入门填空1}{11}
+求 $\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^2\ln(1+2x)}$。
+\end{tcolorbox}
+\begin{solution}
+在 \(x=0\) 的充分小去心邻域中，将原式写成三因子的乘积：
+\[
+\frac{\tan x-\sin x}{x^2\ln(1+2x)}
+=\frac{\sin x}{x}\,\frac{1-\cos x}{x^2}\,
+\frac{x}{\cos x\,\ln(1+2x)}.
+\]
+三项依次趋于 \(1,\frac12,\frac12\)，故极限为 \(\boxed{\frac14}\)。
+\end{solution}
+
+\problem{入门填空2}{11}
+求极限
+\[
+\lim_{x\to\infty}\left(\frac{x}{1+x}\right)^{2x}.
+\]
+\end{tcolorbox}
+\begin{solution}
+当 \(|x|>2\) 时底数为正。取自然对数并令 \(u=1/(1+x)\)，则
+\[
+2x\ln\left(1-\frac1{1+x}\right)
+=2\frac{x}{1+x}\frac{\ln(1-u)}u\longrightarrow -2.
+\]
+这里 \(x/(1+x)\to1\)、\(u\to0\) 在正负无穷远都成立，
+而 \(\ln(1-u)/u\to-1\) 是双侧极限。
+取指数后得到 \(\boxed{e^{-2}}\)。
+\end{solution}
+
+\problem{入门填空3}{11}
+求 $\displaystyle\lim_{x\to\infty}\frac{2x^2+x\cos x+1}{x^2+x\sin(2/x)}$。
+\end{tcolorbox}
+\begin{solution}
+分子分母除以 $x^2$ 得 $\frac{2+\cos x/x+1/x^2}{1+\sin(2/x)/x}$；$\cos x/x\to0$，且 $|\sin(2/x)/x|\le 2/x^2$。故极限为 $\boxed2$。
+\end{solution}
+
+\problem{入门填空4}{11}
+求极限
+\[
+\lim_{x\to+\infty}
+\frac{\ln(3x^2+2x+2)}{\ln(2x^4+3x-1)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对充分大的正 $x$，两个对数真数均正，
+\[
+\begin{aligned}
+\ln(3x^2+2x+2)
+ &=2\ln x+\ln(3+2/x+2/x^2),\\
+\ln(2x^4+3x-1)
+ &=4\ln x+\ln(2+3/x^3-1/x^4).
+\end{aligned}
+\]
+后两个对数余项均有有限极限，而 $\ln x\to+\infty$，
+所以原式极限为 $\boxed{\tfrac12}$。
+\end{solution}
+
+\problem{入门填空5}{11}
+求 $\displaystyle\lim_{x\to0}\bigl(\frac1{1-\cos x}-\frac2{x^2}\bigr)$。
+\end{tcolorbox}
+\begin{solution}
+$1-\cos x=\frac{x^2}2-\frac{x^4}{24}+O(x^6)$，先通分得
+\[
+\frac{x^2-2(1-\cos x)}{x^2(1-\cos x)}
+=\frac{x^4/12+O(x^6)}{x^4/2+O(x^6)}
+\longrightarrow\boxed{\frac16}.
+\]
+相减抵消了 \(x^2\) 项，所以分子需要展开到四阶。
+\end{solution}
+
+\problem{入门填空6}{11}
+求 $\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+4x+1}-\sqrt{x^2-2x+2}\bigr)$。
+\end{tcolorbox}
+\begin{solution}
+有理化得 $\frac{6x-1}{\sqrt{x^2+4x+1}+\sqrt{x^2-2x+2}}$，分子分母同除以 $x>0$，极限为 $\boxed3$。
+\end{solution}
+
+\problem{入门填空7}{11}
+当 $x\to0$ 时，$\sqrt{1+ax^2}-1\sim 1-\cos^2x$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+右侧等于 $\sin^2x\sim x^2$；左侧若 $a\ne0$，主项为 $\frac a2x^2$。等价无穷小要求 $a/2=1$，所以 $\boxed{a=2}$。$a=0$ 时左侧恒为0，不满足题设。
+\end{solution}
+
+\problem{入门填空8}{11}
+设
+\[
+\lim_{x\to\infty}
+\left(\frac{x+c}{x-c}\right)^{\frac{2x^2+3x+2}{x+1}}
+=
+\lim_{x\to0}(\cos x+x^2)^{1/\sin^2x},
+\]
+求常数 $c$。
+\end{tcolorbox}
+\begin{solution}
+对任意固定实数 \(c\)，当 \(|x|>|c|+1\) 时左边底数为正。
+在此范围内
+\[
+\ln\frac{x+c}{x-c}
+=\ln(1+c/x)-\ln(1-c/x)=\frac{2c}{x}+O(x^{-2}).
+\]
+在正负无穷远处，\(x\) 乘以上式都趋于 \(2c\)，而
+\((2x^2+3x+2)/(x(x+1))\) 都趋于 \(2\)，
+故左边极限为 \(e^{4c}\)。
+右边 $\cos x+x^2=1+\frac{x^2}{2}+O(x^4)$，
+且 $\sin^2x=x^2+O(x^4)$，从而
+\[
+\lim_{x\to0}
+\frac{\ln(\cos x+x^2)}{\sin^2x}=\frac12,
+\]
+右边极限为 $e^{1/2}$。
+指数函数在实数上严格单调，$4c=\frac12$，
+故 $\boxed{c=\frac18}$。
+\end{solution}
+
+\problem{入门填空9}{11}
+设 $f(x)=\begin{cases}\dfrac{\arctan(3x)+e^{ax}-1}{x},&x<0,\\1,&x=0,\\\dfrac{1-(1-x^2)^b}{x\arcsin(2x)},&x>0,\end{cases}$ 若在 $x=0$ 处连续，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+左侧的两个子商分别趋于 \(3\) 和 \(a\)，故左极限为 \(3+a\)。
+当 \(x\to0^+\) 时，利用 \(u\mapsto(1-u)^b\) 在 \(u=0\) 处可微，
+\[
+1-(1-x^2)^b=bx^2+o(x^2),\qquad
+x\arcsin(2x)=2x^2+o(x^2).
+\]
+因此右极限为 \(b/2\)，该推导也包含 \(b=0\)。
+两侧极限均须等于 \(f(0)=1\)，所以 \(\boxed{a=-2,\ b=2}\)。
+代回两侧极限确实都为 \(1\)。
+\end{solution}
+
+\problem{入门填空10}{11}
+设 $f(x)=\dfrac{2-e^{1/x}}{1+e^{1/x}}\arctan\dfrac1x$，判断 $x=0$ 的间断点类型。
+\end{tcolorbox}
+\begin{solution}
+右极限为 $(-1)(\pi/2)=-\pi/2$，左极限为 $2(-\pi/2)=-\pi$。左右极限均有限却不相等，故 $x=0$ 为 $\boxed{\text{第一类跳跃间断点}}$。
+\end{solution}
+
+\subsection{入门练习·选择题}
+
+\problem{入门选择1}{11--12}
+若
+\[
+\lim_{x\to0}\frac{x-\sin(ax)}
+{\displaystyle\int_0^x\frac{t^2}{\sqrt{b+t^4}}\,\mathrm dt}=2,
+\]
+则（\quad）。
+(A) $a=1,b=2$；(B) $a=1,b=4$；(C) $a=1,b=6$；(D) $a=1,b=16$。
+\end{tcolorbox}
+\begin{solution}
+若 $b>0$，分母为 $\frac{x^3}{3\sqrt b}+O(x^7)$；
+比值有非零有限极限须有 $a=1$，此时
+$x-\sin x=\frac{x^3}{6}+O(x^5)$，比值为 $\sqrt b/2$。
+等于 $2$ 得 $b=16$，故四个给定选项中只有 $\boxed{\mathrm D}$ 成立。
+\textbf{条件提示：}原印未写 $b>0$。若允许 $b=0$，
+被积函数在 \(t\ne0\) 处等于 \(t^2/|t^2|=1\)。
+作连续延拓后，分母的积分等于 \(x\)，故商趋于 \(1-a\)，于是 \(a=-1\)；
+若 \(b<0\)，则 \(b+t^4<0\) 对充分小的 \(|t|\) 成立，
+原实积分在零附近无定义。因而按去心积分在 \(t=0\) 补值的约定，
+等式的实参数解为 \((1,16)\) 与 \((-1,0)\)，
+其中只有 \((1,16)\) 出现在选项中。
+\end{solution}
+
+\problem{入门选择2}{12}
+下列结论正确的是：\par (A) 若 $\{a_n\}$ 有界、$\lim b_n$ 存在，则 $\lim a_nb_n$ 必存在。\par (B) 若 $\{a_n\}$ 有界、$b_n\to0$，则 $a_nb_n\to0$。\par (C) 若 $\{a_n\},\{b_n\}$ 均无界，则 $\{a_nb_n\}$ 无界。\par (D) 若 $a_n\to0$ 且 $\{b_n\}$ 无界，则 $a_nb_n\to0$。
+\end{tcolorbox}
+\begin{solution}
+由 $|a_n|\le M$ 和 $|a_nb_n|\le M|b_n|\to0$，(B) 必成立。(A) 反例 $a_n=(-1)^n,b_n=1$；(D) 反例 $a_n=1/n,b_n=n$；(C) 取 $a_{2k}=2k,a_{2k-1}=1/(2k-1)$，$b_{2k}=1/(2k),b_{2k-1}=2k-1$，两数列均无界但乘积恒为1。故选 $\boxed{\mathrm{(B)}}$。
+\end{solution}
+
+\problem{入门选择3}{12}
+当 $x\to0$ 时，$(1+x^n)^{\sin x}-1$ 比
+$(\sqrt{1+x}-1)\arcsin x$ 高阶，而比 $x^2-\sin^2x$ 低阶，求整数 $n$。
+(A)1；(B)2；(C)3；(D)4。
+\end{tcolorbox}
+\begin{solution}
+对 $n$ 为选项中的正整数，有
+$(1+x^n)^{\sin x}-1\sim x^{n+1}$；
+$(\sqrt{1+x}-1)\arcsin x\sim x^2/2$；
+$x^2-\sin^2x\sim x^4/3$。
+两项比较要求 $n+1>2$ 和 $n+1<4$，故 $n=2$，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{入门选择4}{12}
+设 $\alpha=\ln\cos2x$，$\beta=\ln\frac{1-x^2}{1+x^2}$。
+当 $x\to0$ 时，$\alpha$ 是 $\beta$ 的
+(A)高阶无穷小；(B)低阶无穷小；(C)等价无穷小；(D)同阶而非等价无穷小。
+\end{tcolorbox}
+\begin{solution}
+由 $\cos2x=1-2x^2+O(x^4)$ 得
+$\alpha=-2x^2+O(x^4)$。
+又 $\beta=\ln(1-x^2)-\ln(1+x^2)=-2x^2+O(x^6)$。
+故 $\alpha/\beta\to1$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{入门选择5}{12}
+设
+$f(x)=\dfrac{|\ln|x||}{x^2-1}$，则 $f(x)$ 有哪类间断点？
+(A)两个跳跃间断点、一个第二类间断点；
+(B)两个可去间断点、一个第二类间断点；
+(C)一个可去、一个跳跃、一个第二类间断点；
+(D)三个第二类间断点。
+\end{tcolorbox}
+\begin{solution}
+定义域排除 $-1,0,1$。
+在 $x=1+h$ 附近，$|\ln|x||\sim|h|$，$x^2-1\sim2h$，
+左右极限为 $-1/2$ 与 $1/2$，故 $1$ 为跳跃间断点。
+在 $x=-1+h$ 附近，分母 $\sim-2h$，分子 $\sim|h|$，
+故 \(-1\) 处的左右极限分别为 \(1/2,-1/2\)，也为跳跃间断点。
+而 $x\to0$ 时分子趋于 $+\infty$、分母趋于 $-1$，
+$f(x)\to-\infty$，是第二类间断点。选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\subsection{入门练习·解答题}
+
+\problem{入门解答1（1）}{12}
+求 $\displaystyle\lim_{x\to0}\frac{(1+2x)^{\sin x}-1}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+设 $u(x)=\sin x\ln(1+2x)$，则
+$u(x)=(x+O(x^3))(2x+O(x^2))=2x^2+O(x^3)$。
+由 $e^u-1\sim u$，极限为 $\boxed2$。
+\end{solution}
+
+\problem{入门解答1（2）}{12}
+求 $\displaystyle\lim_{x\to0}\frac{\ln(e+\sin2x)-1}{x}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln(e+\sin2x)-1
+=\ln(1+\sin2x/e)=\sin2x/e+O(x^2)$，
+故极限为 $\boxed{\frac2e}$。
+\end{solution}
+
+\problem{入门解答1（3）}{12}
+求 $\displaystyle\lim_{x\to0}\frac{\ln(\sin x/x)}{\tan^2x}$。
+\end{tcolorbox}
+\begin{solution}
+$\sin x/x=1-\frac{x^2}{6}+O(x^4)$，
+从而 $\ln(\sin x/x)=-\frac{x^2}{6}+O(x^4)$；
+$\tan^2x=x^2+O(x^4)$，故极限为 $\boxed{-\frac16}$。
+\end{solution}
+
+\problem{入门解答1（4）}{12}
+求 $\displaystyle\lim_{x\to0}\frac{e^{\tan x}-e^x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+写为 $e^x(e^{\tan x-x}-1)/x^3$。
+$\tan x-x=\frac{x^3}{3}+O(x^5)$，
+因此 $e^{\tan x-x}-1=\frac{x^3}{3}+o(x^3)$，
+故极限为 $\boxed{\frac13}$。
+\end{solution}
+
+\problem{入门解答1（5）}{12}
+求
+$\displaystyle\lim_{x\to0}
+\frac{\sqrt{1+x\cos x}-\sqrt{1+x}}{x^2\arcsin(2x)}$。
+\end{tcolorbox}
+\begin{solution}
+分子有理化：
+\[
+\sqrt{1+x\cos x}-\sqrt{1+x}
+=\frac{x(\cos x-1)}{\sqrt{1+x\cos x}+\sqrt{1+x}}
+=-\frac14x^3+O(x^4).
+\]
+分母 $x^2\arcsin2x=2x^3+O(x^5)$，
+故原极限为 $\boxed{-\frac18}$。
+\end{solution}
+
+\problem{入门解答2（1）}{12}
+求
+$\displaystyle\lim_{x\to0}(\cos x+x^2)^{\frac1{x\ln(1+x)}}$。
+\end{tcolorbox}
+\begin{solution}
+由于 $\cos x+x^2=1+\frac12x^2+O(x^4)$，
+故其对数为 $\frac12x^2+O(x^4)$。
+又 $x\ln(1+x)=x^2+O(x^3)$，
+原幂的对数趋于 $1/2$，所以原极限为 $\boxed{e^{1/2}}$。
+\end{solution}
+
+\problem{入门解答2（2）}{12}
+求
+$\displaystyle\lim_{x\to0}(e^x+e^{\sin2x}-1)^{1/x}$。
+\end{tcolorbox}
+\begin{solution}
+$e^x+e^{\sin2x}-1=1+3x+O(x^2)$，
+因此 $\frac1x\ln(e^x+e^{\sin2x}-1)\to3$，
+原极限为 $\boxed{e^3}$。
+\end{solution}
+
+\problem{入门解答2（3）}{12}
+求 $\displaystyle\lim_{x\to\infty}
+\left(\frac{x-1}{x+1}\right)^{2x}$。
+\end{tcolorbox}
+\begin{solution}
+取对数得
+$2x[\ln(1-1/x)-\ln(1+1/x)]
+=2x[-2/x+O(1/x^3)]\to-4$，
+故极限为 $\boxed{e^{-4}}$。
+\end{solution}
+
+\problem{入门解答2（4）}{12}
+求
+$\displaystyle\lim_{x\to0}\left(\frac{\arcsin x}{x}\right)^{1/x^2}$。
+\end{tcolorbox}
+\begin{solution}
+$\arcsin x=x+\frac{x^3}{6}+O(x^5)$，
+故 $\frac{\arcsin x}{x}=1+\frac{x^2}{6}+O(x^4)$。
+取对数再除以 $x^2$ 趋于 $1/6$，结果为 $\boxed{e^{1/6}}$。
+\end{solution}
+
+\problem{入门解答3（1）}{12}
+求
+$\displaystyle\lim_{x\to+\infty}
+\left(\sqrt{x^2+4x+1}-\sqrt{x^2-2x+3}\right)$。
+\end{tcolorbox}
+\begin{solution}
+有理化为
+\[
+\frac{6x-2}{\sqrt{x^2+4x+1}+\sqrt{x^2-2x+3}}
+=\frac{6-2/x}{\sqrt{1+4/x+1/x^2}+\sqrt{1-2/x+3/x^2}}
+\to\boxed3.
+\]
+\end{solution}
+
+\problem{入门解答3（2）}{12}
+求
+$\displaystyle\lim_{x\to+\infty}\left(x\arctan x-\frac\pi2x\right)$。
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$ 有 $\arctan x=\pi/2-\arctan(1/x)$，
+故原式 $=-x\arctan(1/x)\to\boxed{-1}$，利用 $\arctan t/t\to1$。
+\end{solution}
+
+\problem{入门解答3（3）}{13}
+计算 $\displaystyle\lim_{x\to0}\left(\frac1x-\frac1{e^x-1}\right)$。
+\end{tcolorbox}
+\begin{solution}
+利用 $e^x-1=x+\frac12x^2+O(x^3)$，有
+$\frac1x-\frac1{e^x-1}=\frac{e^x-1-x}{x(e^x-1)}
+=\frac{x^2/2+O(x^3)}{x^2+O(x^3)}
+\to\boxed{\frac12}$。
+\end{solution}
+
+\problem{入门解答4（1）}{13}
+求 $\displaystyle\lim_{n\to\infty}(1+2^n+3^n)^{1/n}$。
+\end{tcolorbox}
+\begin{solution}
+提取 $3^n$ 得 $3[1+(2/3)^n+(1/3)^n]^{1/n}$。括号内趋于1且对数除以 $n$ 趋于0，因此极限为 $\boxed3$。
+\end{solution}
+
+\problem{入门解答4（2）}{13}
+求 $\displaystyle\lim_{n\to\infty}\left(\frac1{4n^2+1}+\frac2{4n^2+2}+\cdots+\frac{n}{4n^2+n}\right)$。
+\end{tcolorbox}
+\begin{solution}
+记 $S_n=\sum_{k=1}^n k/(4n^2+k)$。有 $\frac{n(n+1)}{2(4n^2+n)}\le S_n\le\frac{n(n+1)}{8n^2}$。两端都趋于 $1/8$，夹逼得 $\boxed{\frac18}$。
+\end{solution}
+
+\problem{入门解答5}{13}
+设 $a_1>0$，$a_{n+1}=\ln(1+a_n)$（$n=1,2,\ldots$）。
+(1) 证明 $\lim_{n\to\infty}a_n$ 存在，并求该极限；
+(2) 求 $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}-a_n}{a_n a_{n+1}}$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $t>0$ 有 $0<\ln(1+t)<t$，因此 $0<a_{n+1}<a_n$。单调有下界，故 $a_n\to L\ge0$。
+由递推式的连续性得 $L=\ln(1+L)$，而 $t-\ln(1+t)>0$（$t>0$），故 $L=0$。
+对第二问令 $t=a_n$，则
+\[
+\frac{a_{n+1}-a_n}{a_na_{n+1}}
+=\frac{\ln(1+t)-t}{t\ln(1+t)}
+=\frac{-t^2/2+O(t^3)}{t^2+O(t^3)}
+\longrightarrow -\frac12.
+\]
+因此两问依次为 $\boxed{0,\ -\frac12}$。注意此处原题是
+$(a_{n+1}-a_n)/(a_na_{n+1})$，不能颠倒差的顺序。
+\end{solution}
+
+\problem{入门解答6}{13}
+设 $0<a_1<\pi$，$a_{n+1}=\sin a_n$（$n=1,2,\ldots$）。
+(1) 证明 $\lim_{n\to\infty}a_n$ 存在，并求该极限；
+(2) 求 $\displaystyle\lim_{n\to\infty}\left(\frac1{a_{n+1}^2}-\frac1{a_n^2}\right)$。
+\end{tcolorbox}
+\begin{solution}
+对 $0<t<\pi$，有 $0<\sin t<t$，故 $a_n$ 正且单调下降，极限 $L\ge0$ 存在。
+由 $L=\sin L$ 且 $0\le L<\pi$ 得 $L=0$。于是
+\[
+\frac1{a_{n+1}^2}-\frac1{a_n^2}
+=\frac1{\sin^2 a_n}-\frac1{a_n^2}
+=\frac{a_n^2-\sin^2a_n}{a_n^2\sin^2a_n}.
+\]
+利用 $\sin t=t-t^3/6+O(t^5)$，有
+$t^2-\sin^2t=t^4/3+O(t^6)$，$t^2\sin^2t=t^4+O(t^6)$。
+故所求极限是 $\boxed{\frac13}$，两问为 $\boxed{0,\ \frac13}$。
+\end{solution}
+
+\problem{入门解答7}{13}
+设 $a_1=1$，$a_{n+1}=\sqrt{1+a_n}$，证明 $\lim_{n\to\infty}a_n$ 存在并求极限。
+\end{tcolorbox}
+\begin{solution}
+设 $\varphi=(1+\sqrt5)/2$，则 $\varphi^2=1+\varphi$。
+若 $1\le a_n<\varphi$，则 $a_{n+1}<\varphi$，且
+$a_{n+1}\ge a_n$ 等价于 $a_n^2-a_n-1\le0$，亦成立。
+由归纳法，$1=a_1\le a_2\le\cdots<\varphi$。
+故 $a_n$ 单调有界，极限 $L\in[1,\varphi]$ 满足
+$L=\sqrt{1+L}$，即 $L^2-L-1=0$；
+取正根得 $\boxed{L=(1+\sqrt5)/2}$。
+\end{solution}
+
+\problem{入门解答8}{13}
+设 $f$ 在 $[0,2]$ 上连续，且 $f(0)+2f(1)+3f(2)=6$。证明存在 $c\in[0,2]$，使 $f(c)=1$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=f(0)-1,v=f(1)-1,w=f(2)-1$，则 $u+2v+3w=0$。因此三者不可能全正或全负。若其中某个为零便取对应的 $c$；否则 $f(0),f(1),f(2)$ 中有值小于1、有值大于1，由 $f$ 连续及介值定理，存在 $c\in[0,2]$ 使 $f(c)=1$。
+\end{solution}
+
+\problem{入门解答9}{13}
+求函数
+$\displaystyle f(x)=\frac{2x^2+x-1}{x^2-1}\,e^{1/x}$
+的所有间断点，并进行分类。
+\end{tcolorbox}
+\begin{solution}
+定义域为 $\mathbb R\setminus\{-1,0,1\}$。
+$x\ne\pm1$ 时分式可化为 $(2x-1)/(x-1)$。
+当 $x\to-1$ 时，极限为 $\frac32e^{-1}$，因此 $x=-1$ 是
+$\boxed{\text{可去间断点}}$。
+当 \(x\to1\) 时，\((x-1)f(x)=(2x-1)e^{1/x}\to e>0\)，
+故左极限为 \(-\infty\)、右极限为 \(+\infty\)，所以 \(x=1\) 为 $\boxed{\text{第二类（无穷）间断点}}$。
+当 $x\to0^+$ 时 $e^{1/x}\to+\infty$，分式趋于 $1$，
+故 $f(x)\to+\infty$；当 $x\to0^-$ 时 $e^{1/x}\to0$，$f(x)\to0$。
+故 $x=0$ 也是 $\boxed{\text{第二类间断点}}$。
+除上述三点外无其他间断点。
+\end{solution}
+
+\problem{入门解答10}{13}
+求
+$\displaystyle f(x)=\exp\!\left(\frac{x-\pi/4}{\tan(x-\pi/4)}\right)$
+在 $(0,2\pi)$ 内的间断点，并进行分类。
+\end{tcolorbox}
+\begin{solution}
+设 $u=x-\pi/4$，则 $u\in(-\pi/4,7\pi/4)$。
+$\tan u=0$ 时分式无定义，对应 $u=0,\pi$；
+$\tan u$ 无定义时亦不在原式定义域，对应 $u=\pi/2,3\pi/2$。
+当 $u\to0$，$u/\tan u\to1$，故 $x=\pi/4$ 可补值 $e$，
+是可去间断点。
+当 $u\to\pi/2$ 或 $3\pi/2$，$1/\tan u=\cot u\to0$，
+指数趋于0，函数趋于1，故 $x=3\pi/4,7\pi/4$ 均为可去间断点。
+当 \(u\to\pi\)，写 \(u=\pi+h\)。由于 \(\tan(\pi+h)=h+O(h^3)\)，有
+\(u/\tan u=(\pi+h)h^{-1}[1+O(h^2)]=\pi/h+1+O(h)\)；
+左侧趋 $-\infty$（$f\to0$），右侧趋 $+\infty$（$f\to+\infty$），
+所以 $x=5\pi/4$ 为第二类间断点。
+综上 $\boxed{\pi/4,\ 3\pi/4,\ 7\pi/4\text{ 可去； }5\pi/4\text{ 第二类}}$。
+\end{solution}
+
+\subsection{基础练习·填空题}
+
+\problem{基础填空1}{13}
+设 $f(x)=\sin x$，且 $f[\varphi(x)]=1-x^2$，
+则 $\varphi(x)=\underline{\hspace{2cm}}$，定义域为
+$\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原式等价于 $\sin\varphi(x)=1-x^2$。有实数解当且仅当
+$-1\le 1-x^2\le1$，故最大实定义域为 $\boxed{[-\sqrt2,\sqrt2]}$。
+对其中每一个 $x$，全部可能取值为
+\[
+\boxed{\varphi(x)=(-1)^{k(x)}\arcsin(1-x^2)+k(x)\pi},
+\qquad k(x)\in\mathbb Z .
+\]
+题设没有连续性或值域约束，$k(x)$ 可逐点选择。取 $k(x)\equiv0$ 即得主值解。
+\end{solution}
+
+\problem{基础填空2}{13}
+设 $a>0$，且
+$\displaystyle\lim_{x\to0}\frac{x^2}{(b-\cos x)\sqrt{a+x^2}}=1$，
+求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+若 $b\ne1$，分母趋于非零常数（因为 $a>0$），极限应为0，
+故 $b=1$。此时 $1-\cos x\sim x^2/2$，
+$\sqrt{a+x^2}\to\sqrt a$，
+原式极限为 $2/\sqrt a=1$，因此 $\boxed{a=4,\ b=1}$。
+\end{solution}
+
+\problem{基础填空3}{13}
+求 $\displaystyle\lim_{x\to\infty}\left(\frac{2x+3}{2x-1}\right)^{x+2}$。
+\end{tcolorbox}
+\begin{solution}
+$\frac{2x+3}{2x-1}=1+\frac4{2x-1}$，
+取对数得 $(x+2)\ln(1+\frac4{2x-1})\to2$，
+故极限为 $\boxed{e^2}$。
+\end{solution}
+
+\problem{基础填空4}{13}
+当 $x\to0$ 时，
+$\displaystyle(1+ax^2)^{1/2}-1\sim(1+x)^{\sin2x}-1$，
+求 $a$。
+\end{tcolorbox}
+\begin{solution}
+左边 $\sqrt{1+ax^2}-1=\frac a2x^2+O(x^4)$；
+右边令 $v=\sin2x\,\ln(1+x)=2x^2+O(x^3)$，
+有 $(1+x)^{\sin2x}-1=e^v-1=2x^2+O(x^3)$。
+等价无穷小要求 $a/2=2$，故 $\boxed{a=4}$。
+\end{solution}
+
+\problem{基础填空5}{13}
+当 $x\to0^+$ 时，
+$x-\sin x\cos x\cos2x\sim ax^b$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+由 $2\sin x\cos x=\sin2x$，
+$\sin x\cos x\cos2x=\frac14\sin4x$。
+泰勒展开 $\sin4x=4x-\frac{(4x)^3}{6}+O(x^5)$，
+故
+$x-\frac14\sin4x=\frac{8}{3}x^3+O(x^5)$，
+因此 $\boxed{a=\frac83,\ b=3}$。
+\end{solution}
+
+\problem{基础填空6}{13}
+当 $x\to0$ 时，
+$\ln\cos(ax)\sim-2x^b$（$a>0$），求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+在 \(x=0\) 的邻域，\(\cos(ax)>0\)，且
+\(\ln\cos(ax)=-a^2x^2/2+O(x^4)\)。
+先在 \(x\to0^+\) 时取比，所得
+\[
+\frac{\ln\cos(ax)}{-2x^b}
+=x^{2-b}\left(\frac{a^2}{4}+O(x^2)\right).
+\]
+因 \(a>0\)，比值趋于 \(1\) 必须满足 \(b=2\) 且 \(a^2/4=1\)，
+即 \(\boxed{a=2,\ b=2}\)。代回后 \(x^b=x^2\) 在两侧均有定义，
+展开式给出的双侧比值确实趋于 \(1\)。
+\end{solution}
+
+\problem{基础填空7}{13}
+求 $\displaystyle\lim_{x\to0}\frac{\tan^2x-\sin^2x}{x^4}$。
+\end{tcolorbox}
+\begin{solution}
+$\tan x=x+\frac13x^3+O(x^5)$，
+故 $\tan^2x=x^2+\frac23x^4+O(x^6)$。
+又 $\sin^2x=x^2-\frac13x^4+O(x^6)$，
+二者之差为 $x^4+O(x^6)$，
+因此极限为 $\boxed1$。
+\end{solution}
+
+\problem{基础填空8}{13}
+求
+$\displaystyle\lim_{x\to0}
+\frac{\sqrt{1+x\arcsin x}-\sqrt{1+x^2}}{x^4}$。
+\end{tcolorbox}
+\begin{solution}
+有理化：
+\[
+\frac{\sqrt{1+x\arcsin x}-\sqrt{1+x^2}}{x^4}
+=\frac{x(\arcsin x-x)}
+{x^4(\sqrt{1+x\arcsin x}+\sqrt{1+x^2})}.
+\]
+$\arcsin x-x=x^3/6+O(x^5)$，括号内根式之和趋2，
+故所求为 $\boxed{\frac1{12}}$。
+\end{solution}
+
+\problem{基础填空9}{14}
+\[
+\lim_{x\to\infty}\frac{3x^2-x\cos(1/x)}{x^2+2x\sin x+1}
+\]
+\end{tcolorbox}
+\begin{solution}
+上下同除以 $x^2$，
+分子 $\to3$（$\cos(1/x)/x\to0$），分母 $\to1$（$\sin x/x\to0$）。
+极限 $\boxed3$。
+\end{solution}
+
+\problem{基础填空10}{14}
+\[
+\lim_{n\to\infty}\left(\sqrt{n+3\sqrt n}-\sqrt{n-\sqrt n}\right)
+\]
+\end{tcolorbox}
+\begin{solution}
+有理化：
+\[
+\frac{4\sqrt n}{\sqrt{n+3\sqrt n}+\sqrt{n-\sqrt n}}
+=\frac4{\sqrt{1+3/\sqrt n}+\sqrt{1-1/\sqrt n}}\to\boxed2.
+\]
+\end{solution}
+
+\problem{基础填空11}{14}
+\[
+\lim_{x\to\infty}\left(\frac{2x^2+3x-2}{x+1}-ax-b\right)=0,\quad\text{求 }a,b
+\]
+\end{tcolorbox}
+\begin{solution}
+多项式除法
+$\frac{2x^2+3x-2}{x+1}=2x+1-\frac3{x+1}$，
+因此必须 $\boxed{a=2,b=1}$。
+\end{solution}
+
+\problem{基础填空12}{14}
+\[
+\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)
+\]
+\end{tcolorbox}
+\begin{solution}
+写为 $\frac1n\sum_{k=1}^n\frac{k/n}{1+k/n^2}$，
+把每个分母 \(1+k/n^2\) 换成 \(1\)，总误差的绝对值满足
+\[
+\frac1n\sum_{k=1}^n\frac{k}{n}
+ \left(1-\frac1{1+k/n^2}\right)
+ \le \frac1n\sum_{k=1}^n\frac{k}{n}\frac{k}{n^2}
+ \le \frac1n.
+\]
+因此用 \(t\) 的黎曼和，极限为
+$\int_0^1t\,\mathrm dt=\boxed{1/2}$。
+\end{solution}
+
+\problem{基础填空13}{14}
+\[
+\lim_{n\to\infty}\sum_{i=1}^n\frac i{n^4}\sqrt{n^4-i^4}
+\]
+\end{tcolorbox}
+\begin{solution}
+各项化为 $\frac1n(\frac in)\sqrt{1-(i/n)^4}$，故极限
+$\int_0^1 t\sqrt{1-t^4}\mathrm dt$。
+令 $u=t^2$ 得
+$\frac12\int_0^1\sqrt{1-u^2}\mathrm du
+=\boxed{\pi/8}$。
+\end{solution}
+
+\problem{基础填空14}{14}
+\[
+\lim_{x\to0}\frac{\sin x}{e^x-a}(\cos x-b)=5,\quad\text{求 }a,b
+\]
+\end{tcolorbox}
+\begin{solution}
+若 $a\ne1$，第一个分式趋0，极限不可能为5。
+故 $a=1$，此时 $\sin x/(e^x-1)\to1$，
+极限为 $1-b$，等于5得 $\boxed{a=1,b=-4}$。
+\end{solution}
+
+\problem{基础填空15}{14}
+\[
+\lim_{x\to0}\frac{\displaystyle\int_0^x f(x-t)\,\mathrm dt}{e^{x^2}-\cos x},\quad f\text{ 连续},\quad f(0)=0,\ f'(0)=2
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x-t\)，分子为 \(\int_0^x f(u)\,\mathrm du\)。
+由 \(f(0)=0,\ f'(0)=2\)，可写 \(f(u)=2u+u\varepsilon(u)\)，其中
+\(\varepsilon(u)\to0\)。对两种符号的 \(x\) 均有
+\[
+\left|\int_0^x u\varepsilon(u)\,\mathrm du\right|
+\le \frac{x^2}{2}\sup_{0<|u|\le |x|}|\varepsilon(u)|=o(x^2).
+\]
+又 \(\int_0^x2u\,\mathrm du=x^2\)，所以分子为 \(x^2+o(x^2)\)。
+分母 $e^{x^2}-\cos x=\frac32x^2+O(x^4)$。
+所以 $\boxed{2/3}$。
+\end{solution}
+
+\problem{基础填空16}{14}
+\[
+f(x)=\begin{cases}\dfrac{\arcsin(2x^2)+e^{ax^2}-1}{\ln(1+2x^2)},&x\ne0,\\a,&x=0.\end{cases}
+\quad\text{若在0处连续，求 }a
+\]
+\end{tcolorbox}
+\begin{solution}
+$\arcsin(2x^2)=2x^2+O(x^6)$，
+$e^{ax^2}-1=ax^2+O(x^4)$，
+$\ln(1+2x^2)=2x^2+O(x^4)$，
+故去心极限为 $(2+a)/2$。令其等于 $f(0)=a$，得 $\boxed{a=2}$。
+\end{solution}
+
+\problem{基础填空17}{14}
+\[
+f(x)=\begin{cases}(\cos x)^{2/(x\arctan x)},&x\ne0,\\a,&x=0.\end{cases}\quad\text{若在0处连续，求 }a
+\]
+\end{tcolorbox}
+\begin{solution}
+取对数，
+$\frac{2\ln\cos x}{x\arctan x}
+=\frac{-x^2+O(x^4)}{x^2+O(x^4)}\to-1$。
+故去心极限为 $\boxed{e^{-1}}$，从而 $a=e^{-1}$。
+\end{solution}
+
+\problem{基础填空18}{14}
+设 \(f\) 连续可导，\(f(0)=0\)，\(f'(0)=b\)。令
+\[
+F(x)=\begin{cases}\dfrac{f(x)+a\sin x}{x},&x\ne0,\\ A,&x=0.\end{cases}
+\]
+若 \(F\) 在零点连续，求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+$f(x)=bx+o(x)$、$\sin x=x+o(x)$，
+所以 $F(x)\to a+b$。
+连续性要求 $\boxed{A=a+b}$。
+\end{solution}
+
+\problem{基础填空19}{14}
+\[
+\lim_{x\to0}\frac{\tan2x+xf(x)}{x^3}=\frac23,\quad
+f\text{ 连续，求 }\lim_{x\to0}\frac{2+f(x)}{x^2}
+\]
+\end{tcolorbox}
+\begin{solution}
+$\tan2x=2x+\frac83x^3+O(x^5)$。
+于是给定极限可写为
+$\frac{2+f(x)}{x^2}+\frac83+o(1)=\frac23$，
+从而所求 $\boxed{-2}$。
+\end{solution}
+
+\subsection{基础练习·选择题}
+
+\problem{基础选择1}{14}
+设
+$f(x)=\begin{cases}1,&|x|\le1,\\0,&|x|>1.\end{cases}$
+求 $f\{f[f(x)]\}$：
+(A)0；(B)1；(C)$f(x)$；(D)$1-f(x)$。
+\end{tcolorbox}
+\begin{solution}
+不论 $x$ 为何，$f(x)\in\{0,1\}$，
+且 $f(0)=f(1)=1$，故 $f(f(x))=1$，
+继续复合仍为 $\boxed1$，选(B)。
+\end{solution}
+
+\problem{基础选择2}{14}
+判断 $f(x)=|x\sin x|e^{\cos x}$：
+(A)有界；(B)单调；(C)周期；(D)偶函数。
+\end{tcolorbox}
+\begin{solution}
+$x\sin x$ 是偶函数，绝对值后仍偶；$e^{\cos x}$ 亦偶，所以乘积为偶函数。
+沿 $x_k=\pi/2+2k\pi$，有 \(f(x_k)=|x_k|\to\infty\)，故函数无界，连续性又排除周期性。
+例如 \(f(0)=f(\pi)=0<f(\pi/2)\)，也排除单调性。选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{基础选择3}{14}
+$x\to0$ 时，四个无穷小中哪个比其余三个更高阶？
+(A)$x^2$；(B)$1-\cos x$；
+(C)$\sqrt{1-x^2}-1$；(D)$x-\tan x$。
+\end{tcolorbox}
+\begin{solution}
+前三个分别与 $x^2,x^2/2,-x^2/2$ 等价或同阶，均为2阶；
+$x-\tan x=-x^3/3+O(x^5)$ 为3阶。
+故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{基础选择4}{14--15}
+$x\to0^+$ 时，下列无穷小中阶数最高的是：
+(A)$\ln(1+x^2)-x^2$；
+(B)$\sqrt{1+x^2}+\cos x-2$；
+(C)$\int_0^{x^2}\ln(1+t^2)\,\mathrm dt$；
+(D)$e^{x^2}-1-x^2$。
+\end{tcolorbox}
+\begin{solution}
+(A) $=-x^4/2+O(x^6)$；
+(B) \(=(x^2/2-x^4/8)+(-x^2/2+x^4/24)+O(x^6)
+=-x^4/12+O(x^6)\)；
+(C) $=\int_0^{x^2}[t^2+O(t^4)]\mathrm dt=x^6/3+O(x^{10})$；
+(D) $=x^4/2+O(x^6)$。
+故(C)为6阶，最高，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{基础选择5}{15}
+$x\to0$ 时，
+$(x-\sin x)\ln(1+x)$ 比 $e^{x^n}-1$ 高阶，
+而 $e^{x^n}-1$ 比 $\frac1x\int_0^x(1-\cos^2t)\mathrm dt$ 高阶。求正整数 $n$。
+(A)1；(B)2；(C)3；(D)4。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\to0\) 时，
+\[
+\begin{aligned}
+(x-\sin x)\ln(1+x)&\sim \frac{x^4}{6},\\
+e^{x^n}-1&\sim x^n,\\
+\frac1x\int_0^x(1-\cos^2t)\,\mathrm dt
+ &=\frac1x\int_0^x[t^2+O(t^4)]\,\mathrm dt
+ =\frac{x^2}{3}+O(x^4).
+\end{aligned}
+\]
+因此题设两项严格的高阶关系分别给出 \(4>n\) 和 \(n>2\)。
+唯一满足的正整数为 \(\boxed{n=3}\)，选 (C)。
+\end{solution}
+
+\problem{基础选择6}{15}
+$\lim_{x\to0}\frac{1-\cos^2(2x)}{x^a\arctan x}=b\ne0,\infty$。
+(A)$a=1,b=1$；(B)$a=1,b=-1$；
+(C)$a=1,b=4$；(D)$a=1,b=-4$。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\downarrow0\) 时，分子 \(\sin^2(2x)\sim4x^2\)，分母 \(x^a\arctan x\sim x^{a+1}\)。
+故该侧商等价于 \(4x^{1-a}\)，
+要有非零有限极限必须 \(a=1\)。此时分母 \(x\arctan x\) 在两侧均有定义，
+原式双侧极限确为 \(b=4\)，
+故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{基础选择7}{15}
+设
+$\alpha=(1+2x)^{\sin x}-1,\ 
+\beta=e^x+e^{-2x}-2,\ 
+\gamma=\tan^2x-x^2$。
+按 $x\to0$ 时的无穷小阶从低到高排列：
+(A)$\alpha,\beta,\gamma$；(B)$\beta,\gamma,\alpha$；
+(C)$\alpha,\gamma,\beta$；(D)$\beta,\alpha,\gamma$。
+\end{tcolorbox}
+\begin{solution}
+$\alpha=\exp[\sin x\ln(1+2x)]-1\sim2x^2$；
+$\beta=-x+O(x^2)$ 为一阶；
+$\gamma=2x^4/3+O(x^6)$ 为四阶。
+故顺序为 $\boxed{\beta,\alpha,\gamma}$，选(D)。
+\end{solution}
+
+\problem{基础选择8}{15}
+判定 $\lim_{x\to0}x^{-1}\sin(1/x)$：
+(A)等于1；(B)为无穷大；(C)不存在但不是无穷大；(D)等于0。
+\end{tcolorbox}
+\begin{solution}
+沿 $x_n=1/(n\pi)$，函数值为0；
+沿 $y_n=1/(\pi/2+2n\pi)$，函数值为 $1/y_n\to+\infty$。
+因此极限不存在，而且不满足“绝对值趋于无穷大”，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{基础选择9}{15}
+判断 $\lim_{x\to1}\frac{x^2-1}{x-1}e^{1/(x-1)}$：
+(A)2；(B)0；(C)无穷大；(D)不存在但不是无穷大。
+\end{tcolorbox}
+\begin{solution}
+$x\ne1$ 时表达式等于 $(x+1)e^{1/(x-1)}$。
+从左侧趋于0，右侧趋于 $+\infty$，故双侧极限不存在，也不是无穷大，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{基础选择10}{15}
+设 \(f\) 一阶连续可导，且 $f(0)=0,\ f'(0)=1$，求
+$\lim_{x\to0}[1+f(x)]^{1/\arcsin x}$。
+(A)$e^{-1}$；(B)$e$；(C)$e^2$；(D)$e^3$。
+\end{tcolorbox}
+\begin{solution}
+由 \(f(0)=0,\ f'(0)=1\)，可写 \(f(x)=x+o(x)\)，因而
+\(1+f(x)>0\) 在零附近成立。再用
+\(\ln(1+f(x))=f(x)+O(f(x)^2)=x+o(x)\)、
+\(\arcsin x=x+O(x^3)\)，得到
+\[
+\frac{\ln(1+f(x))}{\arcsin x}\longrightarrow1.
+\]
+取指数得原极限为 \(\boxed{e}\)，选 (B)。
+\end{solution}
+
+\problem{基础选择11}{15}
+$f(x)=\lim_{t\to+\infty}\frac{x+e^{tx}}{1+e^{tx}}$。
+判定 $x=0$：
+(A)连续点；(B)第一类间断点；(C)第二类间断点；(D)无法判定。
+\end{tcolorbox}
+\begin{solution}
+$x<0$ 时 $f(x)=x$，$x>0$ 时 $f(x)=1$，而 $f(0)=1/2$。
+左右极限分别为0和1，均有限但不等，故为第一类跳跃间断点，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{基础选择12}{15}
+$f$ 为不恒为零的奇函数，$f'(0)$ 存在，
+$g(x)=f(x)/x$（$x\ne0$）。
+判断 $x=0$：
+(A)无极限；(B)可去间断点；(C)跳跃间断点；(D)第二类间断点。
+\end{tcolorbox}
+\begin{solution}
+奇函数 $f(0)=0$，故
+$\lim_{x\to0}g(x)=\lim_{x\to0}[f(x)-f(0)]/x=f'(0)$ 有限，
+而 $g(0)$ 未定义，因此是可去间断点，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{基础选择13}{15}
+$f(x)=\lim_{n\to\infty}\frac{1+x}{1+x^{2n}}$。
+判断：
+(A)无间断点；(B)在 $x=1$ 有间断点；
+(C)在 $x=-1$ 有间断点；(D)在 $x=0$ 有间断点。
+\end{tcolorbox}
+\begin{solution}
+$|x|<1$ 时 $f(x)=1+x$，$|x|>1$ 时 $f(x)=0$；
+$f(1)=1,f(-1)=0$。
+在 $x=1$ 左右极限分别为2和0，是跳跃间断点；在 $x=-1$ 左右极限同为0且等于点值。
+故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{基础选择14}{15}
+设 $f$ 在 $[-1,1]$ 上连续，
+$g(x)=\frac{\int_0^x f(t)\mathrm dt}{x}$（$x\ne0$）。
+判断0为：
+(A)可去间断点；(B)跳跃间断点；(C)连续点；(D)第二类间断点。
+\end{tcolorbox}
+\begin{solution}
+微积分基本定理和积分均值定理给
+$\lim_{x\to0}\frac1x\int_0^xf(t)\mathrm dt=f(0)$。
+原式在0未定义，故为可去间断点，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\subsection{基础练习·解答题}
+
+\problem{基础解答1（1）}{16}
+计算\[ \lim_{x\to0}\frac{x\cos^2x-x}{\arcsin^2x\,\ln(1+2x)}\]
+\end{tcolorbox}
+\begin{solution}
+分子 $x(\cos^2x-1)=-x\sin^2x\sim-x^3$；分母
+$\arcsin^2x\ln(1+2x)\sim x^2\cdot2x=2x^3$。故 $\boxed{-\frac12}$。
+\end{solution}
+
+\problem{基础解答1（2）}{16}
+计算\[ \lim_{x\to0}\frac{\sqrt{1+2x}+\sqrt{1-x}-2}{x}\]
+\end{tcolorbox}
+\begin{solution}
+利用 $\sqrt{1+u}=1+\frac12u+O(u^2)$，分子
+$=(x-\frac12x)+O(x^2)$，故 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答1（3）}{16}
+计算\[ \lim_{x\to0}\frac{\sqrt[3]{1+x}-\sqrt{1-3x}}x\]
+\end{tcolorbox}
+\begin{solution}
+$\sqrt[3]{1+x}=1+x/3+O(x^2)$，
+$\sqrt{1-3x}=1-3x/2+O(x^2)$，故结果
+$\boxed{\frac{11}{6}}$。
+\end{solution}
+
+\problem{基础解答1（4）}{16}
+计算\[ \lim_{x\to0}\frac{1-(\cos x)^{\sin x}}{x^3}\]
+\end{tcolorbox}
+\begin{solution}
+$\sin x\ln(\cos x)=-x^3/2+O(x^5)$，
+因此 $(\cos x)^{\sin x}=1-x^3/2+o(x^3)$，所以
+$\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答1（5）}{16}
+计算\[ \lim_{x\to0}\frac{(1+2x)^{\sin^2x}-1}{x^3}\]
+\end{tcolorbox}
+\begin{solution}
+记 $u(x)=\sin^2x\ln(1+2x)\sim x^2\cdot2x=2x^3$。
+由 $e^{u}-1\sim u$，原极限为 $\boxed2$。
+\end{solution}
+
+\problem{基础解答1（6）}{16}
+计算\[ \lim_{x\to0}\frac{\ln\left(\frac{\arcsin x}{x}\right)}{x^2}\]
+\end{tcolorbox}
+\begin{solution}
+$\arcsin x=x+x^3/6+O(x^5)$，于是
+$\arcsin x/x=1+x^2/6+O(x^4)$。
+对数的主项为 $x^2/6$，故 $\boxed{\frac16}$。
+\end{solution}
+
+\problem{基础解答1（7）}{16}
+计算\[ \lim_{x\to0}\frac{\left(\frac{e^{2x}+1}{2}\right)^{\sin2x}-1}{x\arcsin2x}\]
+\end{tcolorbox}
+\begin{solution}
+$\ln[(e^{2x}+1)/2]=x+O(x^2)$，
+$\sin2x=2x+O(x^3)$，所以分子的主项为 $2x^2$。
+分母 $x\arcsin2x\sim2x^2$，故 $\boxed1$。
+\end{solution}
+
+\problem{基础解答1（8）}{16}
+计算\[ \lim_{x\to0}\frac{e^{\tan x}-e^x}{x^3}\]
+\end{tcolorbox}
+\begin{solution}
+写作 $e^x[e^{\tan x-x}-1]$，而
+$\tan x-x=x^3/3+O(x^5)$，故 $\boxed{\frac13}$。
+\end{solution}
+
+\problem{基础解答1（9）}{16}
+计算\[ \lim_{x\to1}\frac{\sin^2(\pi x)}{(x-1)\ln x}\]
+\end{tcolorbox}
+\begin{solution}
+令 $h=x-1$，则 $\sin(\pi x)=-\sin(\pi h)\sim-\pi h$，
+$\ln x=\ln(1+h)\sim h$。故比值趋于 $\boxed{\pi^2}$。
+\end{solution}
+
+\problem{基础解答1（10）}{16}
+计算\[ \lim_{x\to0}\frac{[\sin x-\sin(\sin x)]\sin x}{x^4}\]
+\end{tcolorbox}
+\begin{solution}
+由 $\sin u=u-u^3/6+O(u^5)$，
+$\sin x-\sin(\sin x)=\frac16(\sin x)^3+O(x^5)\sim x^3/6$。
+再乘 $\sin x\sim x$，结果 $\boxed{\frac16}$。
+\end{solution}
+
+\problem{基础解答2（1）}{16}
+计算\[ \lim_{x\to0}(1-x\sin2x)^{\frac1{x-\ln(1+x)}}\]
+\end{tcolorbox}
+\begin{solution}
+取对数，
+$\ln(1-x\sin2x)=-2x^2+o(x^2)$，
+$x-\ln(1+x)=x^2/2+o(x^2)$，
+故对数极限为 $-4$，原式趋于 $\boxed{e^{-4}}$。
+\end{solution}
+
+\problem{基础解答2（2）}{16}
+计算\[ \lim_{x\to\infty}\left(\cos\frac1x\right)^{x^2}\]
+\end{tcolorbox}
+\begin{solution}
+底数对数 $\ln\cos(1/x)=-1/(2x^2)+O(x^{-4})$；
+乘 $x^2$ 后趋于 $-1/2$，原式为 $\boxed{e^{-1/2}}$。
+\end{solution}
+
+\problem{基础解答2（3）}{16}
+计算\[ \lim_{x\to0}\left(\frac{1+x}{1+xe^{2x}}\right)^{1/x^2}\]
+\end{tcolorbox}
+\begin{solution}
+取对数：
+$\ln(1+x)-\ln(1+xe^{2x})
+=(x-x^2/2)-(x+3x^2/2)+O(x^3)=-2x^2+O(x^3)$。
+除以 $x^2$ 后趋于 $-2$，故为 $\boxed{e^{-2}}$。
+\end{solution}
+
+\problem{基础解答2（4）}{16}
+计算\[ \lim_{x\to0}\left(e^{-x^2}+\cos x-1\right)^{1/x^2}\]
+\end{tcolorbox}
+\begin{solution}
+底数 $=1-\frac32x^2+O(x^4)>0$（在零附近），
+其对数为 $-\frac32x^2+O(x^4)$；
+故极限 $\boxed{e^{-3/2}}$。
+\end{solution}
+
+\problem{基础解答2（5）}{16}
+计算\[ \lim_{x\to0}[1+f(x)]^{1/x^2},\quad f\text{ 二阶连续可导},\quad f(0)=f'(0)=0,\ f''(0)=2\]
+\end{tcolorbox}
+\begin{solution}
+题设二阶可导保证
+$f(x)=f(0)+xf'(0)+\frac12x^2f''(0)+o(x^2)=x^2+o(x^2)$。
+故 $x^{-2}\ln(1+f(x))\to1$，
+原式为 $\boxed e$。
+\end{solution}
+
+\problem{基础解答3（1）}{16}
+计算\[ \lim_{x\to+\infty}\frac{\ln(x^3+2x+4)}{2x^2+x-1}\]
+\end{tcolorbox}
+\begin{solution}
+分子为 $O(\ln x)$，分母为 $2x^2+O(x)$，
+由 $\ln x/x^2\to0$，极限 $\boxed0$。
+\end{solution}
+
+\problem{基础解答3（2）}{16}
+计算\[ \lim_{x\to+\infty}\frac{x^2\sqrt{x}}{e^x}\]
+\end{tcolorbox}
+\begin{solution}
+对 \(x>0\)，指数级数非负项给出 \(e^x\ge x^3/6\)，
+所以 \(0\le x^{5/2}/e^x\le6/\sqrt{x}\to0\)。因此极限为 \(\boxed0\)。
+\end{solution}
+
+\problem{基础解答3（3）}{16}
+计算\[ \lim_{x\to\infty}\frac{x^9}{(x+1)^{10}-(x-1)^{10}}\]
+\end{tcolorbox}
+\begin{solution}
+二项式展开中偶次幂项抵消，
+\[
+(x+1)^{10}-(x-1)^{10}
+=20x^9+O(|x|^7)=x^9[20+O(|x|^{-2})].
+\]
+在 \(|x|\) 充分大时可约掉 \(x^9\)，
+所以正负无穷远的极限同为 \(\boxed{\frac1{20}}\)。
+\end{solution}
+
+\problem{基础解答3（4）}{16}
+计算\[ \lim_{x\to\infty}\frac{\ln(3x^2+2x+1)}{\ln(2x^6+x^2+3)}\]
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|\) 充分大时，对数真数均正，而且
+\[
+\begin{aligned}
+\ln(3x^2+2x+1)&=2\ln|x|+\ln(3+2/x+x^{-2}),\\
+\ln(2x^6+x^2+3)&=6\ln|x|+\ln(2+x^{-4}+3x^{-6}).
+\end{aligned}
+\]
+各式中最后一项都有有限极限。分子、分母同除以 \(\ln|x|\)，
+正负无穷远均得 \(\boxed{\frac13}\)。
+\end{solution}
+
+\problem{基础解答3（5）}{16}
+计算\[ \lim_{x\to\infty}\frac{2x^2+x\sin x}{x^2-2x\cos(1/x)}\]
+\end{tcolorbox}
+\begin{solution}
+上下同除以 $x^2$：
+$\frac{2+\sin x/x}{1-2\cos(1/x)/x}\to\boxed2$。
+\end{solution}
+
+\problem{基础解答3（6）}{16}
+计算\[ \lim_{x\to+\infty}\frac{x^2\sin(1/x)}{\sqrt{4x^2+1}}\]
+\end{tcolorbox}
+\begin{solution}
+由 $\sin(1/x)\sim1/x$，分子 $\sim x$，
+分母 $\sim2x$，故 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答3（7）}{16}
+计算\[ \lim_{x\to+\infty}\frac{(1+1/x)^{x^2}}{e^x}\]
+\end{tcolorbox}
+\begin{solution}
+对数为
+$x^2\ln(1+1/x)-x
+=x^2[1/x-1/(2x^2)+O(x^{-3})]-x
+=-1/2+o(1)$。
+故原式趋于 $\boxed{e^{-1/2}}$。
+\end{solution}
+
+\problem{基础解答4（1）}{16}
+计算\[ \lim_{x\to\infty}x^2\left[\frac1x-\ln(1+\frac1x)\right]\]
+\end{tcolorbox}
+\begin{solution}
+令 \(t=1/x\)。从正负无穷远趋近时，\(t\) 分别从正、负两侧趋于 \(0\)。
+在 \(|t|<1/2\) 内，\(1+t>0\)，且
+\(t-\ln(1+t)=t^2/2+O(|t|^3)\)。
+除以 \(t^2\) 得两端的极限均为 \(\boxed{\frac12}\)。
+\end{solution}
+
+\problem{基础解答4（2）}{16}
+计算\[ \lim_{x\to0^+}x\ln(\sin2x)\]
+\end{tcolorbox}
+\begin{solution}
+$\ln(\sin2x)=\ln(2x)+O(x^2)$，
+而 $x\ln x\to0$，所以 $\boxed0$。
+\end{solution}
+
+\problem{基础解答4（3）}{16}
+计算\[ \lim_{x\to+\infty}x^2\left(\arctan\frac1{2x-1}-\arctan\frac1{2x+1}\right)\]
+\end{tcolorbox}
+\begin{solution}
+由 $\arctan u\sim u$ 还需控制主项差；
+用差角公式：
+$\arctan a-\arctan b=\arctan\frac{a-b}{1+ab}$
+（此处 $a,b>0$ 且足够小），其中
+$a-b=\frac2{4x^2-1}$，$1+ab=1+O(x^{-2})$。
+故括号 $\sim1/(2x^2)$，极限 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答5（1）}{16}
+计算\[ \lim_{x\to+\infty}(2x\arctan x-\pi x)\]
+\end{tcolorbox}
+\begin{solution}
+$\arctan x=\frac\pi2-\frac1x+O(x^{-3})$，
+故 $2x\arctan x-\pi x=-2+O(x^{-2})$，
+结果 $\boxed{-2}$。
+\end{solution}
+
+\problem{基础解答5（2）}{16}
+计算\[ \lim_{x\to0}\left(\frac1{\sin^2x}-\frac{\cos^2x}{x^2}\right)\]
+\end{tcolorbox}
+\begin{solution}
+$\sin x=x-x^3/6+O(x^5)$ 导致
+$\csc^2x=1/x^2+1/3+O(x^2)$；
+又 $\cos^2x/x^2=1/x^2-1+O(x^2)$。
+相减得 $\boxed{\frac43}$。
+\end{solution}
+
+\problem{基础解答5（3）}{17}
+计算：\[ \lim_{x\to-\infty}\left(\sqrt{x^2-4x+6}+x\right)\]
+\end{tcolorbox}
+\begin{solution}
+当 $x<0$，令 $t=-x\to+\infty$，
+原式 $=\sqrt{t^2+4t+6}-t
+=\frac{4t+6}{\sqrt{t^2+4t+6}+t}\to\boxed2$。
+\end{solution}
+
+\problem{基础解答5（4）}{17}
+计算：\[ \lim_{x\to\infty}\left(x^2-x^3\sin\frac1x\right)\]
+\end{tcolorbox}
+\begin{solution}
+令 \(t=1/x\)，原式化为 \((t-\sin t)/t^3\)。
+由双侧展开 \(t-\sin t=t^3/6+O(|t|^5)\)，
+当 \(t\to0^\pm\) 时均趋于 \(\boxed{\frac16}\)。
+\end{solution}
+
+\problem{基础解答5（5）}{17}
+计算：\[ \lim_{x\to0}\left(\frac1{x^2}-\frac1{\arcsin^2x}\right)\]
+\end{tcolorbox}
+\begin{solution}
+$\arcsin x=x+x^3/6+O(x^5)$，
+$\arcsin^2x=x^2(1+x^2/3+O(x^4))$，
+故
+$1/\arcsin^2x=1/x^2-\frac13+O(x^2)$，
+结果 $\boxed{\frac13}$。
+\end{solution}
+
+\problem{基础解答6（1）}{17}
+计算：\[ \lim_{x\to0^+}\left(\frac1x\right)^{\tan2x}\]
+\end{tcolorbox}
+\begin{solution}
+取对数，
+$\tan2x\ln(1/x)\sim-2x\ln x\to0$，
+所以原极限 $\boxed1$。
+\end{solution}
+
+\problem{基础解答6（2）}{17}
+计算：\[ \lim_{x\to0^+}x^{\sin2x}\]
+\end{tcolorbox}
+\begin{solution}
+取对数 $\sin2x\ln x\sim2x\ln x\to0$，
+故原极限 $\boxed1$。
+\end{solution}
+
+\problem{基础解答7（1）}{17}
+计算：\[ \lim_{x\to0}\frac{xe^x-\ln(1+x)}{x^2}\]
+\end{tcolorbox}
+\begin{solution}
+$xe^x=x+x^2+O(x^3)$，
+$\ln(1+x)=x-x^2/2+O(x^3)$，
+分子 $=\frac32x^2+O(x^3)$，
+所以 $\boxed{\frac32}$。
+\end{solution}
+
+\problem{基础解答7（2）}{17}
+计算：\[ \lim_{x\to0}\frac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x^2(\sqrt{1+x}-1)}\]
+\end{tcolorbox}
+\begin{solution}
+分子有理化：
+\[
+\frac{\tan x-\sin x}{\sqrt{1+\tan x}+\sqrt{1+\sin x}}
+\sim\frac{x^3/2}{2}=\frac{x^3}{4}.
+\]
+分母 $x^2(\sqrt{1+x}-1)\sim x^3/2$，
+故 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答7（3）}{17}
+计算：\[ \lim_{x\to0}\frac{\tan(\tan x)-x}{x(1-\sqrt{\cos x})}\]
+\end{tcolorbox}
+\begin{solution}
+$\tan x=x+x^3/3+O(x^5)$，再次代入
+$\tan(\tan x)=x+\frac23x^3+O(x^5)$。
+另一方面
+$\sqrt{\cos x}=1-x^2/4+O(x^4)$，
+所以分母 $\sim x^3/4$，极限
+$\boxed{\frac83}$。
+\end{solution}
+
+\problem{基础解答7（4）}{17}
+计算：\[ \lim_{x\to0}\frac{1-\sqrt{1-x^2}}{e^x-\sin x-\cos x}\]
+\end{tcolorbox}
+\begin{solution}
+分子 $=x^2/2+O(x^4)$，
+分母由Taylor展开为 $x^2+O(x^3)$；
+故 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答7（5）}{17}
+计算：\[ \lim_{x\to0}\frac{1-\cos x\cos2x\cos3x}{x^2}\]
+\end{tcolorbox}
+\begin{solution}
+对 $k=1,2,3$，
+$\cos(kx)=1-k^2x^2/2+O(x^4)$，
+三者乘积
+$=1-\frac12(1+4+9)x^2+O(x^4)=1-7x^2+O(x^4)$，
+故 $\boxed7$。
+\end{solution}
+
+\problem{基础解答8}{17}
+计算：\[ \lim_{x\to0}\frac{\sin6x+xf(x)}{x^3}=0,\quad\text{求 }\lim_{x\to0}\frac{6+f(x)}{x^2}\]
+\end{tcolorbox}
+\begin{solution}
+由给定极限有
+$\sin6x+xf(x)=o(x^3)$，
+因此
+$f(x)+6=6-\sin6x/x+o(x^2)$。
+而 $\sin6x=6x-36x^3+O(x^5)$，
+故 $f(x)+6=36x^2+o(x^2)$，
+所求 $\boxed{36}$。
+\end{solution}
+
+\problem{基础解答9}{17}
+计算：\[ \lim_{x\to0}\frac{\ln\left(1+\frac{f(x)}{\sin x}\right)}{\arctan^2x}=A,\quad\text{求 }\lim_{x\to0}\frac{f(x)}{x^3}\]
+\end{tcolorbox}
+\begin{solution}
+因 $\arctan^2x\to0$ 且商具有有限极限，
+得 $\ln(1+f(x)/\sin x)\to0$，进而 $f(x)/\sin x\to0$。
+记 \(w(x)=\ln(1+f(x)/\sin x)\)。
+由题设 \(w(x)=A x^2+o(x^2)\)，并且
+\(f(x)/\sin x=e^{w(x)}-1=w(x)+O(w(x)^2)=Ax^2+o(x^2)\)。
+故由 \(\sin x/x\to1\) 得
+\[
+\frac{f(x)}{x^3}
+=\frac{f(x)}{\sin x}\,\frac{\sin x}{x}\,\frac1{x^2}
+\longrightarrow\boxed A.
+\]
+\end{solution}
+
+\problem{基础解答10}{17}
+计算：\[ \lim_{x\to0}\frac{\int_0^x(e^t-1-t)^2\,\mathrm dt}{x^2(x-\arctan x)}\]
+\end{tcolorbox}
+\begin{solution}
+由 $e^t-1-t=t^2/2+O(t^3)$，被积函数
+$=t^4/4+O(t^5)$，
+故分子 $=x^5/20+O(x^6)$。
+分母因 $x-\arctan x=x^3/3+O(x^5)$ 而
+$\sim x^5/3$，答案
+$\boxed{\frac3{20}}$。
+\end{solution}
+
+\problem{基础解答11}{17}
+计算：\[ \lim_{x\to0}\left(\frac{a_1^x+\cdots+a_n^x}{n}\right)^{1/x},\quad a_i>0\]
+\end{tcolorbox}
+\begin{solution}
+$a_i^x=1+x\ln a_i+O(x^2)$，
+故均值 $=1+\frac x n\sum_i\ln a_i+O(x^2)$。
+取对数并除以 $x$ 后趋于 $\frac1n\sum_i\ln a_i$。
+指数还原得
+$\boxed{(a_1a_2\cdots a_n)^{1/n}}$。
+\end{solution}
+
+\problem{基础解答12}{17}
+题设与所求：\[ \lim_{x\to0}[f(x)+\cos x]^{1/x}=e^3,\quad\text{求 }f'(0)\ \text{（}f\text{连续、}f'(0)\text{存在）}\]
+\end{tcolorbox}
+\begin{solution}
+令 \(L(x)=[f(x)+\cos x]^{1/x}\)。按实数可变幂的定义，底数在
+去心邻域内为正，于是 \(\ln(f(x)+\cos x)=x\ln L(x)\to0\)。
+结合 \(f\) 的连续性得 \(f(0)+\cos0=1\)，即 \(f(0)=0\)。
+由于 \(L(x)\to e^3\)，还有 \(\ln(f(x)+\cos x)/x=\ln L(x)\to3\)。
+由 $f(x)+\cos x=1+f'(0)x+o(x)$，
+此极限等于 $f'(0)$，
+故 $\boxed{f'(0)=3}$。
+\end{solution}
+
+\problem{基础解答13}{17}
+计算：\[ \lim_{x\to0}\left[1+\frac{f(x)}x\right]^{1/x},\quad f\text{ 二阶连续可导},\quad f''(0)=4,\quad\lim_{x\to0}\frac{f(x)}x=0\]
+\end{tcolorbox}
+\begin{solution}
+$f(x)/x\to0$ 强制 $f(0)=0$ 且 $f'(0)=0$。
+由二阶Taylor展开，$f(x)=2x^2+o(x^2)$，
+所以 $f(x)/x=2x+o(x)$。
+取对数得
+$x^{-1}\ln[1+f(x)/x]\to2$，
+故极限 $\boxed{e^2}$。
+\end{solution}
+
+\problem{基础解答14}{17}
+计算：\[ \lim_{x\to1}\left(\tan\frac{\pi x}{4}\right)^{\tan(\pi x/2)}\]
+\end{tcolorbox}
+\begin{solution}
+设 $h=x-1$，
+$\ln\tan(\pi x/4)=\frac\pi2h+O(h^2)$，
+$\tan(\pi x/2)=-\frac2{\pi h}+O(h)$。
+乘积趋于 $-1$，
+故原极限为 $\boxed{e^{-1}}$。
+\end{solution}
+
+\problem{基础解答15}{17}
+计算：\[ \lim_{x\to0}\left(\frac{a^x-x\ln a}{b^x-x\ln b}\right)^{1/x^2},\quad a,b>0\]
+\end{tcolorbox}
+\begin{solution}
+$a^x-x\ln a
+=1+\frac12(\ln a)^2x^2+O(x^3)$，
+同理分母为
+$1+\frac12(\ln b)^2x^2+O(x^3)$。
+取对数除以 $x^2$，极限
+$=\frac12[(\ln a)^2-(\ln b)^2]$。
+故结果
+$\boxed{\exp\left(\frac{(\ln a)^2-(\ln b)^2}{2}\right)}$。
+\end{solution}
+
+\problem{基础解答16}{17}
+计算：\[ \lim_{x\to+\infty}\left(\frac2\pi\arctan x\right)^x\]
+\end{tcolorbox}
+\begin{solution}
+$\arctan x=\pi/2-1/x+O(x^{-3})$，
+故底数 $=1-\frac2{\pi x}+O(x^{-3})$。
+取对数乘以 $x$ 后趋于 $-2/\pi$，
+答案 $\boxed{e^{-2/\pi}}$。
+\end{solution}
+
+\problem{基础解答17}{17}
+题设与所求：\[ y=x^n\text{ 在}(1,1)\text{处切线交 }x\text{轴于}(\xi_n,0),\quad\lim_{n\to\infty}\xi_n^{2n}\]
+\end{tcolorbox}
+\begin{solution}
+导数为 $nx^{n-1}$，在 $(1,1)$ 处切线
+$y=1+n(x-1)$，令 $y=0$ 得
+$\xi_n=1-1/n$。
+故 $\lim_{n\to\infty}(1-1/n)^{2n}=\boxed{e^{-2}}$。
+\end{solution}
+
+\problem{基础解答18（1）}{17}
+计算：\[ \lim_{n\to\infty}\sum_{k=1}^n\frac{k^2}{n^3+n^2+n+k}\]
+\end{tcolorbox}
+\begin{solution}
+写成
+$\frac1n\sum_{k=1}^n\frac{(k/n)^2}{1+1/n+1/n^2+k/n^3}$。
+分母关于 $k\le n$ 一致趋于1，
+设 \(D_{n,k}=1+1/n+1/n^2+k/n^3\)，则
+\[
+0\le \frac1n\sum_{k=1}^n(k/n)^2-
+\frac1n\sum_{k=1}^n\frac{(k/n)^2}{D_{n,k}}
+\le \frac1n+\frac2{n^2}.
+\]
+因而原和式与 \(t^2\) 的黎曼和具有同一极限，结果为 $\int_0^1t^2\,\mathrm dt=\boxed{\frac13}$。
+\end{solution}
+
+\problem{基础解答18（2）}{17}
+计算：\[ \lim_{n\to\infty}\sqrt[n]{\prod_{k=1}^n\left(1+\frac{k^2}{n^2}\right)}\]
+\end{tcolorbox}
+\begin{solution}
+取对数：
+$\frac1n\sum_{k=1}^n\ln(1+(k/n)^2)
+\to\int_0^1\ln(1+t^2)\,\mathrm dt$。
+分部积分：
+$\int_0^1\ln(1+t^2)\,\mathrm dt
+=\ln2-2+2\arctan1=\ln2-2+\pi/2$。
+指数还原得
+$\boxed{2e^{\pi/2-2}}$。
+\end{solution}
+
+\problem{基础解答18（3）}{17}
+计算：\[ \lim_{n\to\infty}\frac1n\sum_{k=1}^n\sin^2\frac{k\pi}{n}\]
+\end{tcolorbox}
+\begin{solution}
+由黎曼和，
+极限
+$=\int_0^1\sin^2(\pi t)\,\mathrm dt
+=\left[\frac t2-\frac{\sin2\pi t}{4\pi}\right]_0^1
+=\boxed{\frac12}$。
+\end{solution}
+
+\problem{基础解答19}{18}
+确定常数 $a,c$，使
+\[
+\lim_{x\to0}\frac{ax-\sin x}{\int_0^x(e^{t^2}-1)\,\mathrm dt}=c,
+\qquad c\ne0.
+\]
+\end{tcolorbox}
+\begin{solution}
+在零附近 \(e^{t^2}-1=t^2+O(t^4)\)，故对正负 \(x\) 都有
+\(\int_0^x(e^{t^2}-1)\,\mathrm dt=x^3/3+O(|x|^5)\)，
+其中余项的绝对值由 \(C\int_0^{|x|}t^4\,\mathrm dt\) 控制。
+分子
+$(a-1)x+x^3/6+O(x^5)$，
+要有非零有限极限必须 $a=1$，
+此时 $c=(1/6)/(1/3)=1/2$。
+所以 $\boxed{a=1,c=\frac12}$。
+\end{solution}
+
+\problem{基础解答20}{18}
+设
+$\lim_{x\to0}(x^{-3}\sin3x+ax^{-2}+b)=0$，
+求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$\sin3x=3x-(3x)^3/6+O(x^5)=3x-\frac92x^3+O(x^5)$。
+所以括号内
+$=(3+a)x^{-2}+b-\frac92+O(x^2)$。
+极限为0当且仅当 $\boxed{a=-3,\ b=\frac92}$。
+\end{solution}
+
+\problem{基础解答21}{18}
+确定常数 $a,b,c,d$，使得
+$\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+ax+b}+cx+d\bigr)=0$。
+\end{tcolorbox}
+\begin{solution}
+对任意固定实数 $a,b$，根号内在充分大的 $x$ 上为正，且
+\[
+\sqrt{x^2+ax+b}=x+\frac a2+
+\frac{b-a^2/4}{\sqrt{x^2+ax+b}+x+a/2}.
+\]
+末项趋于零。因此原式为 \((1+c)x+(a/2+d)+o(1)\)。极限为零当且仅当
+\[
+\boxed{c=-1,\qquad d=-a/2,\qquad a,b\in\mathbb R\text{ 任意}}.
+\]
+原印条件给出上述参数族。
+\end{solution}
+
+\problem{基础解答22}{18}
+设 $a_1>0$，
+$a_{n+1}=\ln(1+a_n)$。
+证明 $\lim_{n\to\infty}a_n$ 存在并求其值。
+\end{tcolorbox}
+\begin{solution}
+对 $t>0$ 有 $0<\ln(1+t)<t$，
+所以 $0<a_{n+1}<a_n$。
+数列递减且有下界0，设极限为 $L\ge0$。
+由连续性 $L=\ln(1+L)$；
+若 $L>0$ 则严格小于矛盾，故
+$\boxed{L=0}$。
+\end{solution}
+
+\problem{基础解答23}{18}
+设 $0<a_1<2$，
+$a_{n+1}=\sqrt{a_n(2-a_n)}$。
+证明 $\lim_{n\to\infty}a_n$ 存在。
+\end{tcolorbox}
+\begin{solution}
+因为 $0<a_1<2$，由
+$a_{n+1}^2=a_n(2-a_n)=1-(a_n-1)^2$，
+得到 $0<a_2\le1$。
+若 $0<t<1$，
+$\sqrt{t(2-t)}>t$，且结果不超过1。
+所以 $a_n$ 自第2项起单调不减且有上界1。
+其极限 $L\in(0,1]$ 满足
+$L=\sqrt{L(2-L)}$，从而 $L=1$，
+故数列收敛到 $\boxed1$。
+\end{solution}
+
+\problem{基础解答24}{18}
+设 $a_n$ 为含 $n$ 层的嵌套根式
+\[
+a_n=\sqrt{6+\sqrt{6+\cdots+\sqrt6}}.
+\]
+证明数列收敛并求极限。
+\end{tcolorbox}
+\begin{solution}
+记 $a_1=\sqrt6$，
+$a_{n+1}=\sqrt{6+a_n}$。
+由 $a_1<3$ 且 $t<3\Rightarrow\sqrt{6+t}<3$，
+归纳得 $0<a_n<3$。
+又若 $0<t<3$，$\sqrt{6+t}>t$
+等价于 $(3-t)(t+2)>0$，
+所以严格递增。
+单调有界，极限 $L$ 满足 $L=\sqrt{6+L}$，
+即 $L=3$ 或 $L=-2$，因 $L>0$ 得
+$\boxed3$。
+\end{solution}
+
+\problem{基础解答25}{18}
+讨论
+\[
+f(x)=\begin{cases}\dfrac{\sin x}{|x|},&x\ne0,\\1,&x=0\end{cases}
+\]
+在 $\mathbb R$ 上的连续性。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 处连续。
+当 $x\to0^+$，
+$f(x)=\sin x/x\to1$；当 $x\to0^-$，
+$f(x)=-\sin x/x\to-1$。
+左右极限存在但不相等，
+故 $x=0$ 为 $\boxed{\text{跳跃间断点}}$。
+\end{solution}
+
+\problem{基础解答26}{18}
+讨论
+\[
+f(x)=\lim_{n\to\infty}\frac{\ln(e^n+x^n)}n,\qquad x>0
+\]
+的连续性。
+\end{tcolorbox}
+\begin{solution}
+若 $0<x\le e$，
+$\ln(e^n+x^n)/n=1+\frac1n\ln[1+(x/e)^n]\to1$。
+若 $x>e$，改提出 $x^n$，得
+$f(x)=\ln x$。
+因此
+\[
+f(x)=\begin{cases}1,&0<x\le e,\\\ln x,&x>e.\end{cases}
+\]
+两段在 $x=e$ 处均趋于1，
+故在 $(0,\infty)$ \boxed{\text{处处连续}}。
+\end{solution}
+
+\problem{基础解答27}{18}
+设
+$f(x)=\dfrac{x}{1-e^{x/(1-x)}}$，
+求原式的间断点及其类型。
+\end{tcolorbox}
+\begin{solution}
+原式在 $x=0,1$ 处无定义。
+当 $x\to0$，
+$e^{x/(1-x)}=1+x+O(x^2)$，
+$f(x)\to-1$，所以0为可去间断点。
+当 $x\to1^-$，$x/(1-x)\to+\infty$，
+$f(x)\to0$；当 $x\to1^+$，
+指数趋于 $-\infty$，
+$f(x)\to1$，故1为跳跃间断点。
+即 $\boxed{0\text{ 可去},\ 1\text{ 跳跃}}$。
+\end{solution}
+
+\problem{基础解答28}{18}
+设
+\[
+f(x)=\frac{1-e^{1/(x-1)}}{1+e^{2/(x-1)}}\arctan\frac1x.
+\]
+判断间断点并分类。
+\end{tcolorbox}
+\begin{solution}
+只需考察原式未定义的 $x=0,1$。
+$x\to0$ 时前一因子趋于
+$C=(1-e^{-1})/(1+e^{-2})>0$，
+而 $\arctan(1/x)$ 左、右极限为
+$-\pi/2,\pi/2$；故0为跳跃间断点。
+$x\to1^-$ 时指数 $1/(x-1)\to-\infty$，
+前一因子趋于1，整体趋于 $\pi/4$；
+$x\to1^+$ 时令 $u=e^{1/(x-1)}\to\infty$，
+前一因子 $(1-u)/(1+u^2)\to0$，
+整体趋于0。因此1亦为跳跃间断点。
+\end{solution}
+
+\problem{基础解答29}{18}
+求
+$\displaystyle f(x)=\frac{x^3+x}{(x^2-1)\arctan x}\,e^{\frac1{x-2}}$
+的间断点并分类。
+\end{tcolorbox}
+\begin{solution}
+由公式知定义域排除 $-1,0,1,2$；其他点连续。
+当 $x\to0$ 时，$\arctan x\sim x$，故
+$\frac{x^3+x}{(x^2-1)\arctan x}\to-1$，且指数因子趋于 $e^{-1/2}$，
+因此 $\boxed{x=0\text{ 为可去间断点}}$，补值应为 $-e^{-1/2}$。
+对任一 \(a\in\{-1,1\}\)，有
+\[
+\lim_{x\to a}(x-a)f(x)
+=\frac{a^3+a}{2a\arctan a}e^{1/(a-2)}
+=\frac{e^{1/(a-2)}}{\arctan a}\ne0.
+\]
+故 \(a=1\) 处左、右极限分别为 \(-\infty,+\infty\)，
+\(a=-1\) 处的顺序相反。两个点均为第二类间断点。
+在 $x=2$ 附近，前面的有理反正切因子趋于
+$\frac{10}{3\arctan2}>0$，而 $e^{1/(x-2)}$ 左极限为 $0$、右极限为 $+\infty$，故 $x=2$ 也是第二类间断点。
+结论：$\boxed{x=0\text{ 可去； }x=-1,1,2\text{ 为第二类}}$。
+\end{solution}
+
+\problem{基础解答30}{18}
+设
+$f(x)=e^{1/x}\arctan\frac1{x^2-1}$，
+判断原式的间断点及类型。
+\end{tcolorbox}
+\begin{solution}
+原式在 $x=0,\pm1$ 未定义。
+当 $x\to0^-$，$e^{1/x}\to0$，
+而反正切有有限极限 $-\pi/4$，积趋0；
+当 $x\to0^+$，指数因子趋 $+\infty$，
+反正切趋 $-\pi/4$，积趋 $-\infty$，
+故0为第二类间断点。
+在 \(x=-1\) 左侧 \(x^2-1>0\)，右侧 \(x^2-1<0\)，
+故 \(f(-1^-)=\pi/(2e)\)，\(f(-1^+)=-\pi/(2e)\)。
+在 \(x=1\) 左、右两侧，\(x^2-1\) 依次为负、正，
+故 \(f(1^-)=-\pi e/2\)，\(f(1^+)=\pi e/2\)。
+因此 \(\boxed{x=\pm1\text{ 为跳跃间断点}}\)。
+\end{solution}
+
+\problem{基础解答31}{18}
+在 $\frac12\le x<1$ 上有
+\[
+f(x)=\frac1{\pi x}+\frac1{\sin\pi x}-\frac1{\pi(1-x)}.
+\]
+补充 $f(1)$ 的值，使函数在 $[\frac12,1]$ 连续。
+\end{tcolorbox}
+\begin{solution}
+令 $t=1-x\to0^+$，则
+$\sin\pi x=\sin\pi t$，且
+\[
+\frac1{\sin\pi t}-\frac1{\pi t}
+=\frac{\pi t-\sin\pi t}{\pi t\sin\pi t}
+\longrightarrow0
+\]
+（分子三阶、分母二阶）。
+而 $1/(\pi x)\to1/\pi$，
+所以应补充 $\boxed{f(1)=1/\pi}$。
+\end{solution}
+
+\problem{基础解答32}{18}
+判断
+\[
+f(x)=\frac{\ln|x|}{|x-1|}\sin x
+\]
+的间断点及类型。
+\end{tcolorbox}
+\begin{solution}
+除 $x=0,1$ 外原式连续。
+当 $x\to0$，因
+$\sin x\sim x$、
+$|x-1|\to1$，
+$f(x)\sim x\ln|x|\to0$，
+所以0为可去间断点。
+当 $x\to1^\pm$，
+$\ln|x|\sim x-1$，且 $\sin x\to\sin1>0$，
+故左右极限分别为
+$-\sin1$、$\sin1$，
+1为跳跃间断点。
+\end{solution}
+

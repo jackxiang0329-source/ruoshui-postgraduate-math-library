@@ -1,0 +1,1936 @@
+% BEGIN PROOF BATCH: 068-新增871-875-多重积分几何矩.tex
+% 第八批高数871—875：旋转椭圆、矩及单纯形积分。
+\chapter*{扩展证明题871--875：多重积分几何矩}\addcontentsline{toc}{chapter}{扩展证明题871--875}
+
+\section*{例 871\quad 抛物线与根式曲线围域的面积及一阶矩}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $D=\{(x,y):0\le x\le1,\ x^2\le y\le\sqrt x\}$。证明其面积为 $1/3$，并证明
+$\iint_Dx\,dA=3/20$、$\iint_Dy\,dA=3/20$，从而其形心在 $(9/20,9/20)$。
+\paragraph{证明}
+当 $0\le x\le1$ 时 $x^2\le\sqrt x$，因此每个垂直截线是从 $y=x^2$ 到 $y=\sqrt x$ 的区间，区域为紧有界区域。由累次积分，
+\[
+|D|=\int_0^1(\sqrt x-x^2)\,dx
+=\left[\frac23x^{3/2}-\frac13x^3\right]_0^1
+=\frac13.
+\]
+对 $x$ 的一阶面积矩，
+\[
+\iint_Dx\,dA=\int_0^1x(\sqrt x-x^2)dx
+=\int_0^1(x^{3/2}-x^3)dx
+=\frac25-\frac14=\frac3{20}.
+\]
+对 $y$ 的一阶面积矩，先在每个 $x$ 固定截线上积分：
+\[
+\iint_Dy\,dA
+=\int_0^1\frac12\bigl[(\sqrt x)^2-(x^2)^2\bigr]dx
+=\frac12\int_0^1(x-x^4)dx
+=\frac12\left(\frac12-\frac15\right)=\frac3{20}.
+\]
+因此形心坐标是
+$\bar x=(\iint_Dx\,dA)/|D|=(3/20)/(1/3)=9/20$，
+$\bar y=9/20$。两矩恰好相等并非偶然：$D$ 在 $x,y$ 互换下不变，因为 $y\ge x^2$ 与 $y\le\sqrt x$ 联合等价于 $y^2\le x$ 与 $x^2\le y$，具有沿 $y=x$ 的对称性。
+
+\section*{例 872\quad 平面条带截方形区域的宽度多项式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $D_c=\{(x,y)\in[0,1]^2:|x-y|\le c\}$，其中 $0\le c\le1$。证明
+$|D_c|=2c-c^2$，并证明
+\[
+\iint_{D_c}(x-y)^2\,dx\,dy=\frac23c^3-\frac12c^4.
+\]
+\paragraph{证明}
+单位正方形中满足 $x-y>c$ 的区域是直角三角形，其两直角边长均为 $1-c$，面积为 $(1-c)^2/2$；满足 $y-x>c$ 的另一个三角形与之不交且同面积，所以
+$|D_c|=1-(1-c)^2=2c-c^2$。
+为求平方差二次矩，令 $t=x-y$。对固定 $t\in[-1,1]$，满足
+$0\le x,y\le1$ 与 $x-y=t$ 的截线在变量换元 $(t,y)\mapsto(x=t+y,y)$ 的面积系数为1；允许的 $y$ 区间长度是 $1-|t|$。因此
+\[
+\iint_{D_c}(x-y)^2dxdy
+=\int_{-c}^ct^2(1-|t|)dt
+=2\int_0^c(t^2-t^3)dt.
+\]
+积分得到
+$2(c^3/3-c^4/4)=2c^3/3-c^4/2$。当 $c=0$ 时条带退化成对角线，面积和平方差积分均为零；当 $c=1$ 时为全正方形，面积为1，二次矩为 $2/3-1/2=1/6$，可与
+$E(X-Y)^2=2\operatorname{Var}U(0,1)=1/6$ 核对。
+
+\section*{例 873\quad 单纯形指数核与非对称平方差矩的精确积分}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $T=\{(x,y):x,y\ge0,\ x+y\le1\}$。证明
+\[
+\iint_Te^{x+y}dxdy=1,\qquad
+\iint_T(x-y)^2e^{x+y}dxdy=2-\frac{2e}{3}.
+\]
+要求写出非直角变量变换的Jacobi行列式。
+\paragraph{证明}
+除原点外，作换元
+$s=x+y$、$u=x/(x+y)$，反变换为
+$x=su$、$y=s(1-u)$，其中 $0<s\le1$、$0\le u\le1$。计算
+\[
+\frac{\partial(x,y)}{\partial(s,u)}
+=\begin{vmatrix}u&s\\1-u&-s\end{vmatrix}=-s,
+\]
+所以面积元 $dxdy=s\,ds\,du$。原点为零面积点，忽略不影响积分；所有核在闭三角域连续，可合法换元。
+第一个积分化为
+\[
+\iint_T e^{x+y}dxdy
+=\int_0^1\int_0^1 e^s s\,du\,ds
+=\int_0^1s e^sds.
+\]
+分部积分 $\int s e^sds=(s-1)e^s$，从0到1得
+$0-(-1)=1$。
+第二个积分利用
+$x-y=s(2u-1)$，所以
+\[
+\iint_T(x-y)^2e^{x+y}dxdy
+=\left(\int_0^1s^3e^sds\right)
+\left(\int_0^1(2u-1)^2du\right).
+\]
+后一个积分为 $\int_0^1(4u^2-4u+1)du
+=4/3-2+1=1/3$。
+前一个积分通过三次分部积分求得
+$\int s^3e^sds=e^s(s^3-3s^2+6s-6)$，故
+$\int_0^1s^3e^sds
+=e(1-3+6-6)-[1\cdot(-6)]
+=6-2e$。
+相乘得 $(6-2e)/3=2-2e/3>0$，因为 $e<3$，与非负核的积分正性一致。该题核心是单纯形非分离指数核与平方差的变量分解，而非整数参数 Beta 阶乘递推。
+\section*{例 874\quad 旋转椭圆的非零混合面积矩及角度依赖}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设椭圆 $E$ 由
+$x=a u\cos\theta-b v\sin\theta$、
+$y=a u\sin\theta+b v\cos\theta$ 将单位圆盘 $u^2+v^2\le1$ 映出，$a,b>0$。证明
+\[
+\iint_E xy\,dA=\frac{\pi ab}{4}(a^2-b^2)\sin\theta\cos\theta.
+\]
+\paragraph{证明}
+变换矩阵为
+$\begin{pmatrix}a\cos\theta&-b\sin\theta\\a\sin\theta&b\cos\theta\end{pmatrix}$，其行列式为
+$ab(\cos^2\theta+\sin^2\theta)=ab>0$，故面积元 $dA=ab\,du\,dv$。将 $xy$ 展开：
+\[
+\begin{aligned}
+xy&=(au\cos\theta-bv\sin\theta)(au\sin\theta+bv\cos\theta)\\
+&=a^2u^2\sin\theta\cos\theta
++abuv(\cos^2\theta-\sin^2\theta)
+-b^2v^2\sin\theta\cos\theta.
+\end{aligned}
+\]
+单位圆盘关于 $u\mapsto-u$ 对称，$uv$ 为奇函数，所以
+$\iint_{u^2+v^2\le1}uv\,dudv=0$。又由旋转对称性，
+$\iint u^2dudv=\iint v^2dudv$。它们的和为
+$\iint (u^2+v^2)dudv=\int_0^{2\pi}\int_0^1r^3dr\,d\varphi=\pi/2$，故每一个都等于 $\pi/4$。
+因此
+\[
+\iint_Exy\,dA=ab\sin\theta\cos\theta
+\left(a^2\frac\pi4-b^2\frac\pi4\right),
+\]
+即所需公式。当 $a=b$ 时任意旋转都是圆盘，混合矩为零；当 $\theta=0$ 时主轴与坐标轴一致，混合矩亦为零；其余情形可以非零，体现旋转椭圆的相关方向。
+
+\section*{例 875\quad 标准三维单纯形的径向和幂矩公式}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $T=\{(x,y,z):x,y,z\ge0,\ x+y+z\le1\}$，$k$ 为非负整数。证明
+\[
+\iiint_T(x+y+z)^k\,dV=\frac1{2(k+3)}.
+\]
+并以 $k=0$ 验证区域体积为 $1/6$。
+\paragraph{证明}
+设 $s=x+y+z$。先把 $z$ 视为 $s-x-y$，使用变量变换
+$(x,y,z)\mapsto(s,x,y)$，其 Jacobi 绝对值为1，因为 $z=s-x-y$。在固定 $s\in[0,1]$ 时，$x,y\ge0$ 且 $x+y\le s$，故截面投影是直角三角形
+$D_s=\{x\ge0,y\ge0,x+y\le s\}$，面积为 $s^2/2$。因核仅为 $s^k$，Fubini 定理和线性换元给
+\[
+\begin{aligned}
+\iiint_T(x+y+z)^k\,dV
+&=\int_0^1s^k\left(\iint_{D_s}dx\,dy\right)ds\\
+&=\frac12\int_0^1s^{k+2}ds
+=\frac1{2(k+3)}.
+\end{aligned}
+\]
+全部变量范围非负且区域有界，核在 $k\ge0$ 时连续有界，所以换元积分合法。令 $k=0$，公式为 $1/[2(3)]=1/6$。直接按层积分也得
+$\int_0^1\int_0^{1-x}\int_0^{1-x-y}dz\,dy\,dx=1/6$，因此系数正确。更一般的实数 $k>-3$ 也可使最后积分收敛，但本题只要求非负整数。
+% END PROOF BATCH: 068-新增871-875-多重积分几何矩.tex
+% BEGIN PROOF BATCH: 069-新增876-880-向量场积分与取向.tex
+% 第八批高数876—880：Stokes/Green/Gauss有向积分。
+\chapter*{扩展证明题876--880：向量场积分与取向}\addcontentsline{toc}{chapter}{扩展证明题876--880}
+
+\section*{例 876\quad 曲面取向Stokes定理下旋转场的边界环量}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $S$ 为上抛物面 $z=x^2+y^2$ 在 $x^2+y^2\le R^2$ 上的部分，取法向第三分量正的方向，$R>0$。向量场 $\mathbf F=(-y,x,z^2)$。证明
+$\iint_S(\nabla\times\mathbf F)\cdot n\,dS=2\pi R^2$，并与边界环量核对。
+\paragraph{证明}
+先求旋度。设 $\mathbf F=(P,Q,T)=(-y,x,z^2)$，则
+\[
+\nabla\times\mathbf F
+=(T_y-Q_z,\,P_z-T_x,\,Q_x-P_y)
+=(0,0,1-(-1))=(0,0,2).
+\]
+曲面由图形 $z=g(x,y)=x^2+y^2$ 表示，向上有向面积向量为
+$(-g_x,-g_y,1)\,dx\,dy=(-2x,-2y,1)\,dx\,dy$。因此
+\[
+\iint_S(\nabla\times\mathbf F)\cdot n\,dS
+=\iint_{x^2+y^2\le R^2}(0,0,2)\cdot(-2x,-2y,1)\,dx\,dy
+=2\pi R^2.
+\]
+再按上向法向对应逆时针观察的边界曲线参数化：
+$\mathbf r(t)=(R\cos t,R\sin t,R^2)$、$0\le t\le2\pi$。沿边界
+$\mathbf F=(-R\sin t,R\cos t,R^4)$，且
+$d\mathbf r=(-R\sin t,R\cos t,0)dt$，所以
+$\mathbf F\cdot d\mathbf r=R^2dt$。因此
+$\oint_{\partial S}\mathbf F\cdot d\mathbf r=\int_0^{2\pi}R^2dt=2\pi R^2$，与 Stokes 定理一致。
+
+\section*{例 877\quad 环面参数化第一类曲面积分的面积与奇矩}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $R>r>0$，用参数
+\[
+\mathbf s(\theta,\varphi)=((R+r\cos\varphi)\cos\theta,\,
+(R+r\cos\varphi)\sin\theta,\,r\sin\varphi)
+\]
+（$0\le\theta,\varphi<2\pi$）表示环面 $S$。证明
+$\iint_SdS=4\pi^2Rr$，并证明
+$\iint_S z\,dS=0$。
+\paragraph{证明}
+记 $A(\varphi)=R+r\cos\varphi$，因 $R>r$，有 $A(\varphi)>0$。对参数分别求偏导：
+\[
+\mathbf s_\theta=(-A\sin\theta,A\cos\theta,0),
+\qquad
+\mathbf s_\varphi=(-r\sin\varphi\cos\theta,-r\sin\varphi\sin\theta,r\cos\varphi).
+\]
+两切向量点积为0，因为两个平面分量产生的正负项互相抵消；其长度分别为
+$\|\mathbf s_\theta\|=A$ 和
+$\|\mathbf s_\varphi\|=r$，因为
+$\sin^2\varphi(\cos^2\theta+\sin^2\theta)+\cos^2\varphi=1$。
+所以叉积模为
+$\|\mathbf s_\theta\times\mathbf s_\varphi\|=Ar=r(R+r\cos\varphi)$，这是第一类曲面积分的面积密度。环面参数在边界重复处只涉及零面积曲线，不影响积分。
+于是
+\[
+\begin{aligned}
+\iint_SdS
+&=\int_0^{2\pi}\int_0^{2\pi}r(R+r\cos\varphi)d\varphi\,d\theta\\
+&=(2\pi)r(2\pi R)=4\pi^2Rr.
+\end{aligned}
+\]
+因曲面上 $z=r\sin\varphi$，
+\[
+\iint_S z\,dS
+=2\pi r^2\int_0^{2\pi}\sin\varphi(R+r\cos\varphi)d\varphi.
+\]
+其中 $\int_0^{2\pi}\sin\varphi\,d\varphi=0$，
+$\int_0^{2\pi}\sin\varphi\cos\varphi\,d\varphi=0$，故该积分为零。环面在水平面上下对称，$z$ 奇对称，结果与几何一致。这里计算的是第一类曲面积分而不是斜平面上的通量。
+\section*{例 878\quad 椭圆路径上非保守二次场的Green符号与面积矩}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $a,b>0$，令椭圆 $C:x^2/a^2+y^2/b^2=1$ 逆时针方向，证明
+\[
+\oint_C(x^2y\,dx+xy^2\,dy)=\frac{\pi ab}{4}(b^2-a^2).
+\]
+并解释当 $a=b$ 时积分为零。
+\paragraph{证明}
+取 $P=x^2y$、$Q=xy^2$，它们在整个平面连续可微；椭圆是逆时针正向简单闭曲线，所以 Green 定理适用：
+\[
+\oint_C Pdx+Qdy
+=\iint_D(Q_x-P_y)\,dA
+=\iint_D(y^2-x^2)\,dA,
+\]
+其中 $D$ 为椭圆内部。作线性变换
+$x=au$、$y=bv$，把 $D$ 映为单位圆盘 $u^2+v^2\le1$，Jacobi 绝对值为 $ab$。所以
+\[
+\iint_D(y^2-x^2)\,dA
+=ab\iint_{u^2+v^2\le1}(b^2v^2-a^2u^2)\,du\,dv.
+\]
+由单位圆盘旋转对称性，
+$\iint u^2du\,dv=\iint v^2du\,dv
+=\tfrac12\int_0^{2\pi}\int_0^1r^3dr\,d\theta=\pi/4$。
+因此曲线积分为
+$ab(b^2-a^2)\pi/4$。
+当 $a=b$ 时椭圆为圆盘，$y^2-x^2$ 在坐标互换下变号，整体积分相消，故为零。若椭圆逆时针方向反转，则结果取负号；本题明确给出方向以避免符号歧义。
+
+\section*{例 879\quad 偏移球体上的轴向散度通量平移公式}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $B=\{(x,y,z):x^2+y^2+(z-h)^2\le R^2\}$，$R>0$、$h\in\mathbb R$。取其边界外法向，令 $\mathbf F=(xz,yz,z^2)$。证明
+$\iint_{\partial B}\mathbf F\cdot n\,dS=\frac{16\pi}{3}R^3h$。
+\paragraph{证明}
+多项式向量场 $\mathbf F$ 在整个三维空间连续可微，球面闭合光滑，适用 Gauss 散度定理。先求散度：
+\[
+\nabla\cdot\mathbf F
+=\frac{\partial(xz)}{\partial x}
++\frac{\partial(yz)}{\partial y}
++\frac{\partial(z^2)}{\partial z}
+=z+z+2z=4z.
+\]
+因此
+$\iint_{\partial B}\mathbf F\cdot n\,dS
+=\iiint_B4z\,dV$。
+对球心作平移换元 $u=x$、$v=y$、$w=z-h$，Jacobi 绝对值为1，区域变成半径 $R$ 的原点中心球体 $u^2+v^2+w^2\le R^2$，而 $z=h+w$。于是
+\[
+\iiint_B4z\,dV
+=4h\iiint_{B_R}dV+4\iiint_{B_R}w\,du\,dv\,dw.
+\]
+球体关于 $w\mapsto-w$ 对称，且 $w$ 为奇函数，所以第二个积分为零。球体体积为 $4\pi R^3/3$，因此总通量
+$4h\cdot4\pi R^3/3=16\pi R^3h/3$。当 $h=0$ 时通量为零，但向量场在边界上并不恒零；当球心在上半轴时通量正，这体现了散度关于 $z$ 的线性偏移。
+
+\section*{例 880\quad 带孔环域上无旋场两边界环流的方向抵消}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $0<r<R$，环域 $A=\{(x,y):r^2\le x^2+y^2\le R^2\}$。向量场
+$\mathbf F=(-y/(x^2+y^2),x/(x^2+y^2))$。证明其在环域内处处旋度为零，并证明环域的正向总边界环流为零；分别给出内外圆周贡献。
+\paragraph{证明}
+令 $P=-y/(x^2+y^2)$、$Q=x/(x^2+y^2)$，在环域上分母至少为 $r^2>0$，所以场及各偏导连续。对非原点求偏导：
+\[
+Q_x=\frac{y^2-x^2}{(x^2+y^2)^2},\qquad
+P_y=\frac{y^2-x^2}{(x^2+y^2)^2}.
+\]
+故平面旋度 $Q_x-P_y=0$。由于环域有内边界，Green 定理的正向边界由外圆逆时针与内圆顺时针共同组成。外圆参数
+$(x,y)=(R\cos t,R\sin t)$、$0\le t\le2\pi$ 时，
+$Pdx+Qdy=dt$，所以外圆环流为 $2\pi$。内圆若逆时针参数为 $(r\cos t,r\sin t)$，同理积分为 $2\pi$；但环域的正向内边界应顺时针，所以实际内边界贡献为 $-2\pi$。于是总正向边界环流是 $2\pi-2\pi=0$，与 Green 定理
+$\iint_A(Q_x-P_y)dA=0$ 一致。不能把“环域有孔”误解为 Green 定理不可使用；关键是把两条边界及方向都纳入，而不是只计算外圆。
+% END PROOF BATCH: 069-新增876-880-向量场积分与取向.tex
+% BEGIN PROOF BATCH: 070-新增881-885-级数乘积与生成函数.tex
+% 第八批高数881—885：级数乘积、阶乘生成与交错恒等式。
+\chapter*{扩展证明题881--885：级数乘积与生成函数}\addcontentsline{toc}{chapter}{扩展证明题881--885}
+
+\section*{例 881\quad 两绝对收敛级数Cauchy乘积的双重尾估计}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实数级数 $\sum_{n=0}^\infty a_n$、$\sum_{n=0}^\infty b_n$ 都绝对收敛，记
+$c_n=\sum_{k=0}^na_kb_{n-k}$。证明 $\sum_{n=0}^\infty c_n$ 绝对收敛，并证明
+$\sum c_n=(\sum a_n)(\sum b_n)$。
+\paragraph{证明}
+令 $A_*=\sum_{n=0}^\infty|a_n|<\infty$、$B_*=\sum_{n=0}^\infty|b_n|<\infty$。对任意 $N$，
+\[
+\sum_{n=0}^N|c_n|
+\le\sum_{n=0}^N\sum_{k=0}^n|a_k||b_{n-k}|
+\le\left(\sum_{k=0}^\infty|a_k|\right)
+\left(\sum_{j=0}^\infty|b_j|\right)=A_*B_*.
+\]
+左侧是非负单调递增部分和且有统一有限上界，所以 $\sum|c_n|$ 收敛。
+为确定和，先考虑矩形部分和
+$A_NB_N=\sum_{k=0}^N\sum_{j=0}^Na_kb_j$，它趋向 $AB$，其中 $A=\sum a_k$、$B=\sum b_j$。另一方面，$\sum_{n=0}^Nc_n=\sum_{k+j\le N}a_kb_j$，与矩形求和区域不同，但二者可由绝对尾界比较。对双重序列的绝对和
+$\sum_{k,j\ge0}|a_kb_j|=A_*B_*<\infty$，当 $N\to\infty$，截取三角域 $k+j\le N$ 的部分和趋于全双重和，因为遗漏区域满足 $k+j>N$，必有 $k>N/2$ 或 $j>N/2$，其绝对总量至多
+$B_*\sum_{k>N/2}|a_k|+A_*\sum_{j>N/2}|b_j|\to0$。
+故三角域和也趋于 $AB$。这证明绝对收敛允许Cauchy乘积求和，同时解释了为什么不能直接将两个有限截断形状混为一谈。
+
+\section*{例 882\quad 两个条件收敛交错平方根级数的Cauchy乘积反例}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $a_n=(-1)^n/\sqrt n$（$n\ge1$）。证明 $\sum_{n=1}^\infty a_n$ 条件收敛，但其形式Cauchy乘积
+$c_n=\sum_{k=1}^{n-1}a_ka_{n-k}$（$n\ge2$）不满足 $c_n\to0$，因而 $\sum c_n$ 发散。
+\paragraph{证明}
+正数数列 $1/\sqrt n$ 严格递减且趋于0，所以交错级数判别法证明
+$\sum_{n=1}^\infty(-1)^n/\sqrt n$ 收敛。其绝对值级数
+$\sum1/\sqrt n$ 是 $p=1/2\le1$ 的正项幂级数，发散，因此原级数条件收敛。
+现在考察形式Cauchy乘积项：
+\[
+c_n=\sum_{k=1}^{n-1}
+\frac{(-1)^k(-1)^{n-k}}{\sqrt{k(n-k)}}
+=(-1)^n\sum_{k=1}^{n-1}\frac1{\sqrt{k(n-k)}}.
+\]
+对每个 $1\le k\le n-1$，由
+$k(n-k)\le[(k+n-k)/2]^2=n^2/4$，有
+$1/\sqrt{k(n-k)}\ge2/n$。因此
+\[
+|c_n|=\sum_{k=1}^{n-1}\frac1{\sqrt{k(n-k)}}
+\ge(n-1)\frac2n
+=2\left(1-\frac1n\right)\longrightarrow2.
+\]
+特别 $\liminf|c_n|\ge2>0$，所以 $c_n$ 不趋于零，违反级数收敛的必要条件，故 $\sum_{n=2}^\infty c_n$ 发散。证明显示两个条件收敛级数不能无条件套用绝对收敛的Cauchy乘积结论，这不是只交换单项或变换符号的浅变式。
+
+\section*{例 883\quad 截断调和卷积级数的平方和恒等式}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+记 $H_n=\sum_{k=1}^n1/k$。证明正项级数
+\[
+\sum_{n=1}^\infty\frac{H_n}{n(n+1)}
+=\sum_{k=1}^\infty\frac1{k^2}.
+\]
+要求明确说明交换两重无穷求和的合法性。
+\paragraph{证明}
+把每个 $H_n$ 展开：
+\[
+\sum_{n=1}^\infty\frac{H_n}{n(n+1)}
+=\sum_{n=1}^\infty\sum_{k=1}^n
+\frac1{k\,n(n+1)}.
+\]
+每个双指标项均非负，因此可按非负级数的单调重排原则（亦可先在有限矩形内求和后取单调极限）交换求和次序，得到
+\[
+\sum_{k=1}^\infty\frac1k
+\sum_{n=k}^\infty\frac1{n(n+1)}.
+\]
+内层利用望远镜恒等式
+$1/[n(n+1)]=1/n-1/(n+1)$，对有限 $N\ge k$，
+\[
+\sum_{n=k}^N\frac1{n(n+1)}
+=\frac1k-\frac1{N+1}.
+\]
+令 $N\to\infty$，内层和等于 $1/k$。所以原正项级数和为
+\[
+\sum_{k=1}^\infty\frac1k\cdot\frac1k
+=\sum_{k=1}^\infty\frac1{k^2}.
+\]
+右侧为收敛的 $p=2$ 幂级数，故左侧也收敛。整个推导没有预先假设左侧绝对收敛，而是利用非负性合法交换次序并由右侧控制其有限和。
+
+\section*{例 884\quad 阶乘倒数幂级数系数递推与二阶矩求和}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明对任意实数 $x$，
+\[
+\sum_{n=0}^\infty \frac{n(n-1)x^n}{n!}=x^2e^x,
+\]
+并据此证明
+$\sum_{n=0}^\infty n^2/n!=2e$，其中 $0!=1$。
+\paragraph{证明}
+对固定实数 $x$，由比值判别，
+$\sum_{n=0}^\infty|x|^n/n!$ 绝对收敛。因阶乘分母的增长压制任意固定次数的多项式系数，$\sum n(n-1)|x|^n/n!$ 也绝对收敛（对 $n\ge2$，其项等于 $|x|^n/(n-2)!$，移位即可）。由于 $n(n-1)=0$ 当 $n=0,1$，所以
+\[
+\sum_{n=0}^\infty\frac{n(n-1)x^n}{n!}
+=\sum_{n=2}^\infty\frac{x^n}{(n-2)!}
+=x^2\sum_{m=0}^\infty\frac{x^m}{m!}
+=x^2e^x.
+\]
+同理
+$\sum_{n=0}^\infty nx^n/n!
+=\sum_{n=1}^\infty x^n/(n-1)!=xe^x$。
+因为 $n^2=n(n-1)+n$，逐项相加（两级数绝对收敛），得
+$\sum n^2x^n/n!=(x^2+x)e^x$。令 $x=1$，即
+$\sum_{n=0}^\infty n^2/n!=2e$。
+这一恒等式把阶乘下降矩与指数生成函数联系起来，且所有指标移位都在绝对收敛基础上执行。
+
+\section*{例 885\quad 对称二项系数加权交错和的整阶消失性质}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $n,m$ 为非负整数，$n>m$。证明
+\[
+\sum_{k=0}^n(-1)^k\binom nk k(k-1)\cdots(k-m+1)=0.
+\]
+约定 $m=0$ 时乘积为1，$k<m$ 时下降乘积为0。
+\paragraph{证明}
+由二项式定理，对于任意实数 $t$，
+\[
+(1-t)^n=\sum_{k=0}^n(-1)^k\binom nk t^k.
+\]
+因为右侧是有限多项式，允许对 $t$ 求 $m$ 次导数，无任何收敛交换问题。得到
+\[
+\frac{d^m}{dt^m}(1-t)^n
+=\sum_{k=m}^n(-1)^k\binom nk
+k(k-1)\cdots(k-m+1)t^{k-m}.
+\]
+左侧直接求导为
+$(-1)^m n(n-1)\cdots(n-m+1)(1-t)^{n-m}$。
+由于 $n>m$，指数 $n-m$ 为正整数，所以在 $t=1$ 时左侧为零。右侧代入 $t=1$ 后，所有 $k\ge m$ 的幂次因子为1，$k<m$ 的下降乘积按约定为0，因此恰为题述有限交错和。故该和为零。对 $m=0$，结论退化为 $(1-1)^n=0$；对一般 $m$，它刻画二项系数对低于 $n$ 次多项式的有限差分消失性。
+% END PROOF BATCH: 070-新增881-885-级数乘积与生成函数.tex
+% BEGIN PROOF BATCH: 071-新增886-890-傅里叶正交结构与核.tex
+% 第八批高数886—890：傅里叶系数与有限正交投影。
+\chapter*{扩展证明题886--890：傅里叶正交结构与核}\addcontentsline{toc}{chapter}{扩展证明题886--890}
+
+\section*{例 886\quad 平方函数完整区间傅里叶余弦系数精确求解}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $f(x)=x^2$（$-\pi\le x\le\pi$），作 $2\pi$ 周期延拓。证明其 Fourier 系数满足
+$a_0=2\pi^2/3$、$a_n=4(-1)^n/n^2$（$n\ge1$）、$b_n=0$。
+\paragraph{证明}
+因为 $x^2$ 是偶函数，与奇函数 $\sin(nx)$ 的乘积为奇函数，所以对所有 $n\ge1$，
+$b_n=\pi^{-1}\int_{-\pi}^{\pi}x^2\sin(nx)dx=0$。
+常数项
+$a_0=\pi^{-1}\int_{-\pi}^{\pi}x^2dx
+=(2/\pi)\int_0^\pi x^2dx=2\pi^2/3$。
+对正整数 $n$，由偶性，
+$a_n=(2/\pi)\int_0^\pi x^2\cos(nx)dx$。
+对该积分分部积分：
+\[
+\int_0^\pi x^2\cos(nx)dx
+=\left[\frac{x^2\sin(nx)}n\right]_0^\pi
+-\frac2n\int_0^\pi x\sin(nx)dx.
+\]
+因 $\sin(n\pi)=0$，边界项为零；第二积分再次分部，
+\[
+\int_0^\pi x\sin(nx)dx
+=\left[-\frac{x\cos(nx)}n\right]_0^\pi
++\left[\frac{\sin(nx)}{n^2}\right]_0^\pi
+=-\frac{\pi(-1)^n}n.
+\]
+因此前积分为
+$2\pi(-1)^n/n^2$，乘以 $2/\pi$ 得
+$a_n=4(-1)^n/n^2$。
+函数周期延拓在端点取同值 $\pi^2$，故连续；但端点一阶导数有跳跃，因此系数呈 $n^{-2}$ 衰减，符合积分分部余项结构。
+
+\section*{例 887\quad 绝对正弦函数只含偶次余弦频率的系数公式}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $f(x)=|\sin x|$（$-\pi\le x\le\pi$），作 $2\pi$ 周期延拓。证明
+$a_0=4/\pi$，$b_n=0$，奇数 $n$ 的 $a_n=0$，并证明对正整数 $k$，
+$a_{2k}=-4/[\pi(4k^2-1)]$。
+\paragraph{证明}
+$|\sin x|$ 为偶函数，所以全部正弦系数为零。并且它的周期实际上为 $\pi$，满足 $f(x+\pi)=f(x)$；在 $[-\pi,\pi]$ 的傅里叶展开中，所有奇数频率的余弦系数也必须消失，可通过把积分平移 $\pi$ 后出现因子 $(-1)^n$ 证明。常数项
+\[
+a_0=\frac1\pi\int_{-\pi}^{\pi}|\sin x|dx
+=\frac2\pi\int_0^\pi\sin xdx=\frac4\pi.
+\]
+对偶数频率 $n=2k$，
+\[
+a_{2k}=\frac2\pi\int_0^\pi\sin x\cos(2kx)\,dx.
+\]
+利用积化和差公式
+$\sin x\cos(2kx)
+=\frac12[\sin((2k+1)x)+\sin((1-2k)x)]$。
+因为两个频率都是奇整数，
+$\int_0^\pi\sin(mx)dx=2/m$ 对任意非零奇整数 $m$ 成立（负整数亦按符号取值）。所以
+\[
+\int_0^\pi\sin x\cos(2kx)dx
+=\frac12\left[\frac2{2k+1}+\frac2{1-2k}\right]
+=\frac1{2k+1}-\frac1{2k-1}
+=-\frac2{4k^2-1}.
+\]
+乘以 $2/\pi$ 得所求
+$a_{2k}=-4/[\pi(4k^2-1)]$。该计算同时用到偶性、真实周期和三角积化和差，不需逐项猜测频率。
+
+\section*{例 888\quad 奇偶分解使傅里叶正弦余弦系数互不干扰}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f$ 在 $[-\pi,\pi]$ 上可积，定义偶部
+$f_e(x)=[f(x)+f(-x)]/2$ 和奇部
+$f_o(x)=[f(x)-f(-x)]/2$。证明 $f_e$ 的所有正弦 Fourier 系数为零、$f_o$ 的全部余弦系数（包括常数系数）为零，并证明原函数的相应余弦/正弦系数分别只由偶部/奇部决定。
+\paragraph{证明}
+由定义直接计算
+$f_e(-x)=f_e(x)$，所以 $f_e$ 为偶函数；
+$f_o(-x)=-f_o(x)$，所以 $f_o$ 为奇函数；并且
+$f=f_e+f_o$。
+对任意正整数 $n$，正弦函数 $\sin(nx)$ 是奇函数，故
+$f_e(x)\sin(nx)$ 是奇可积函数，在对称区间上积分为零：
+\[
+b_n(f_e)=\frac1\pi\int_{-\pi}^{\pi}f_e(x)\sin(nx)dx=0.
+\]
+余弦 $\cos(nx)$ 是偶函数，因此
+$f_o(x)\cos(nx)$ 为奇函数，
+$a_n(f_o)=\pi^{-1}\int_{-\pi}^{\pi}f_o\cos(nx)dx=0$，并且当 $n=0$，常数函数也是偶，故
+$a_0(f_o)=0$。
+利用积分线性性，
+$a_n(f)=a_n(f_e)+a_n(f_o)=a_n(f_e)$ 对 $n\ge0$ 成立；
+$b_n(f)=b_n(f_e)+b_n(f_o)=b_n(f_o)$ 对 $n\ge1$ 成立。
+所以 Fourier 余弦系数只读取偶部、正弦系数只读取奇部。该结论只要求可积性，不需要假设 Fourier 级数逐点收敛到函数。
+
+\section*{例 889\quad 有限Fourier正交投影的Bessel不等式与取等}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实函数 $f\in C([-\pi,\pi])$，记 Fourier 系数 $a_0,a_n,b_n$。对任意正整数 $N$，证明
+\[
+\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2)
+\le\frac1\pi\int_{-\pi}^{\pi}f(x)^2dx.
+\]
+并证明等号当且仅当 $f$ 在整个区间等于相应的 $N$ 阶 Fourier 三角多项式。
+\paragraph{证明}
+构造部分和
+$S_N(x)=a_0/2+\sum_{n=1}^N[a_n\cos(nx)+b_n\sin(nx)]$。
+由三角函数在 $[-\pi,\pi]$ 的正交关系，可直接算出
+\[
+\frac1\pi\int_{-\pi}^{\pi}S_N^2dx
+=\frac{a_0^2}{2}+\sum_{n=1}^N(a_n^2+b_n^2).
+\]
+又利用系数定义与正交关系，
+$\frac1\pi\int fS_Ndx
+=(a_0^2/2)+\sum_{n=1}^N(a_n^2+b_n^2)$，即等于 $\pi^{-1}\int S_N^2$。
+因此对任意实函数 $f$，
+\[
+0\le\frac1\pi\int_{-\pi}^{\pi}(f-S_N)^2dx
+=\frac1\pi\int f^2dx-\frac1\pi\int S_N^2dx.
+\]
+整理得到所求 Bessel 不等式。等号当且仅当连续非负函数 $(f-S_N)^2$ 的积分为零。它在紧区间连续，所以积分零等价于 $f(x)=S_N(x)$ 对所有 $x\in[-\pi,\pi]$ 成立；反之若两者处处相等，则平方误差零而取等。本题无需假定全 Fourier 级数已收敛，结论只涉及有限维正交投影。
+
+\section*{例 890\quad Dirichlet核的三角比值与固定总质量}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义
+$D_N(x)=1+2\sum_{k=1}^N\cos(kx)$（$N\ge0$）。证明对 $x\notin2\pi\mathbb Z$，
+\[
+D_N(x)=\frac{\sin((N+\tfrac12)x)}{\sin(x/2)},
+\]
+并证明 $\int_{-\pi}^{\pi}D_N(x)dx=2\pi$ 对全部 $N$ 成立。
+\paragraph{证明}
+对 $x\notin2\pi\mathbb Z$，$\sin(x/2)\ne0$。将
+$D_N(x)=\sum_{k=-N}^N e^{ikx}$ 视为有限复数几何级数：
+\[
+\sum_{k=-N}^Ne^{ikx}
+=e^{-iNx}\frac{1-e^{i(2N+1)x}}{1-e^{ix}}.
+\]
+在分子分母同时提取半角指数，
+$1-e^{i(2N+1)x}
+=-2ie^{i(N+1/2)x}\sin((N+1/2)x)$，
+$1-e^{ix}=-2ie^{ix/2}\sin(x/2)$，
+并与前因子 $e^{-iNx}$ 相乘后，指数完全抵消，所以
+$D_N(x)=\sin((N+1/2)x)/\sin(x/2)$。左侧原本是处处连续的有限三角多项式，因此右侧在 $2\pi\mathbb Z$ 的表面奇点是可去的，极限与左侧取值 $2N+1$ 一致。
+计算总积分时，有限和可逐项积分：
+\[
+\int_{-\pi}^{\pi}D_N(x)dx
+=\int_{-\pi}^{\pi}1dx
++2\sum_{k=1}^N\int_{-\pi}^{\pi}\cos(kx)dx.
+\]
+由于正整数频率余弦的积分为
+$[\sin(kx)/k]_{-\pi}^{\pi}=0$，只剩常数项 $2\pi$。这说明 Dirichlet 核虽然随着 $N$ 振荡且不始终非负，其有符号总质量一直固定。
+% END PROOF BATCH: 071-新增886-890-傅里叶正交结构与核.tex
+% BEGIN PROOF BATCH: 072-新增891-895-反常积分精确运算.tex
+% 第八批高数891—895：反常积分与参数积分。
+\chapter*{扩展证明题891--895：反常积分的精确运算}\addcontentsline{toc}{chapter}{扩展证明题891--895}
+
+\section*{例 891\quad 四次有理分母奇函数半轴积分的反正切求值}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明反常积分
+\[
+\int_0^\infty\frac{x}{1+x^4}\,dx=\frac\pi4
+\]
+绝对收敛，并严格说明两端的可积性和换元。
+\paragraph{证明}
+被积函数对 $x\ge0$ 非负，且在 $0\le x\le1$ 上
+$0\le x/(1+x^4)\le x$，所以原点附近积分有限；当 $x\ge1$，有
+$0\le x/(1+x^4)\le x^{-3}$，其无穷尾积分收敛。故原反常积分绝对收敛。
+先对有限上限 $R>0$ 换元 $t=x^2$，$dt=2x\,dx$，得到
+\[
+\int_0^R\frac{x}{1+x^4}dx
+=\frac12\int_0^{R^2}\frac{dt}{1+t^2}
+=\frac12[\arctan t]_0^{R^2}
+=\frac12\arctan(R^2).
+\]
+当 $R\to\infty$，$R^2\to\infty$，而
+$\arctan(R^2)\to\pi/2$，所以
+\[
+\int_0^\infty\frac{x}{1+x^4}dx
+=\frac12\cdot\frac\pi2=\frac\pi4.
+\]
+正积分核保证反常积分的极限与有限截断一致。该计算体现了四次分母经平方替换转化为基本反正切积分，而不依赖复杂留数方法。
+
+\section*{例 892\quad 倒数变换下对数加权反常积分的完全抵消}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明
+\[
+\int_0^\infty\frac{\ln x}{1+x^2}\,dx=0,
+\]
+并证明绝对积分有限，避免把两个发散积分形式相消。
+\paragraph{证明}
+先检查绝对可积性。在 $0<x\le1$，有
+$|\ln x|/(1+x^2)\le|\ln x|$，而
+$\int_0^1|\ln x|dx=1<\infty$。当 $x\ge1$，有
+$|\ln x|/(1+x^2)\le(\ln x)/x^2$，后者分部积分可得
+$\int_1^\infty(\ln x)/x^2dx=1<\infty$。所以
+$I=\int_0^\infty\ln x/(1+x^2)dx$ 是绝对收敛的合法实数。
+对截断区间或直接用绝对收敛换元 $x=1/t$，则
+$dx=-dt/t^2$，
+$\ln x=-\ln t$，且
+$1+x^2=(1+t^2)/t^2$。因此
+\[
+I=\int_\infty^0\frac{-\ln t}{(1+t^2)/t^2}\left(-\frac{dt}{t^2}\right)
+=\int_\infty^0\frac{\ln t}{1+t^2}dt
+=-\int_0^\infty\frac{\ln t}{1+t^2}dt=-I.
+\]
+因为 $I$ 有限，$I=-I$ 推出 $I=0$。这说明在对称的倒数变换下，核的对数部分变号，而分母和 Jacobian 精确补偿。
+
+\section*{例 893\quad 反正切函数与其导数乘积的半轴面积恒等式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明
+\[
+\int_0^\infty\frac{\arctan x}{1+x^2}\,dx=\frac{\pi^2}{8},
+\]
+并由 $\arctan x$ 有界解释其绝对收敛性。
+\paragraph{证明}
+因为 $x\ge0$ 时
+$0\le\arctan x<\pi/2$，且
+$1/(1+x^2)$ 在正半轴可积，有
+\[
+0\le\frac{\arctan x}{1+x^2}
+\le\frac{\pi/2}{1+x^2},
+\]
+所以原反常积分绝对收敛。对有限上限 $R>0$，作变量替换
+$t=\arctan x$，则
+$dt=dx/(1+x^2)$，当 $x=0$ 时 $t=0$，当 $x=R$ 时 $t=\arctan R$。因此
+\[
+\int_0^R\frac{\arctan x}{1+x^2}dx
+=\int_0^{\arctan R}t\,dt
+=\frac12[\arctan R]^2.
+\]
+令 $R\to\infty$，利用
+$\arctan R\to\pi/2$ 和函数平方的连续性，得到
+\[
+I=\frac12\left(\frac\pi2\right)^2=\frac{\pi^2}{8}.
+\]
+也可以直接认识到核为
+$\frac12\frac d{dx}[(\arctan x)^2]$，但有限上限换元更加清楚说明了无穷端点的极限。
+
+\section*{例 894\quad 指数阻尼正弦差商的参数反正切积分}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a>0$、$b\ge0$。证明
+\[
+I(a,b)=\int_0^\infty e^{-ax}\frac{\sin(bx)}x\,dx
+=\arctan\frac ba.
+\]
+要求证明积分在原点和无穷远均绝对收敛，并严格说明对参数 $b$ 求导可与积分交换。
+\paragraph{证明}
+因 $|\sin(bx)|\le bx$ 对 $x\ge0$ 且 $b\ge0$，有
+$|e^{-ax}\sin(bx)/x|\le b e^{-ax}$。右侧在正半轴可积，故原积分绝对收敛，包括 $x\downarrow0$ 的可去奇性（当 $b=0$ 积分恒零）。
+固定 $a>0$，记 $F(b)=I(a,b)$。对任意 $b$ 附近的参数，核对 $b$ 的导数为
+$e^{-ax}\cos(bx)$。由于
+$|e^{-ax}\cos(bx)|\le e^{-ax}$ 且右侧可积，支配收敛定理保证可对参数求导并与积分交换：
+\[
+F'(b)=\int_0^\infty e^{-ax}\cos(bx)dx.
+\]
+计算余弦 Laplace 积分：对有限上限分部积分或验证原函数
+$e^{-ax}[-a\cos(bx)+b\sin(bx)]/(a^2+b^2)$ 的导数为 $e^{-ax}\cos(bx)$，令上限趋无穷得
+$F'(b)=a/(a^2+b^2)$。
+因为 $F(0)=0$，由微积分基本定理，
+\[
+F(b)=\int_0^b\frac a{a^2+t^2}dt
+=[\arctan(t/a)]_0^b=\arctan(b/a).
+\]
+所以对全部 $b\ge0$ 公式成立，并且明确给出绝对可积性与参数微分的支配条件。
+
+\section*{例 895\quad 双对数端点奇核的正级数分解与闭式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明
+\[
+\int_0^1\ln x\,\ln(1-x)dx
+=2-\sum_{n=1}^\infty\frac1{n^2}
+=2-\frac{\pi^2}{6}.
+\]
+须说明两端对数奇性可积，以及展开求和后交换积分的合法性。
+\paragraph{证明}
+对 $0<x<1$，$\ln x<0$、$\ln(1-x)<0$，所以乘积非负。由于 $-\ln(1-x)=\sum_{n=1}^\infty x^n/n$ 为非负项级数，可利用单调收敛定理交换积分与求和：
+\[
+\begin{aligned}
+I&=\int_0^1(-\ln x)\sum_{n=1}^\infty\frac{x^n}{n}dx\\
+&=\sum_{n=1}^\infty\frac1n\int_0^1 x^n(-\ln x)dx.
+\end{aligned}
+\]
+对固定 $n\ge1$，分部积分给
+$\int_0^1x^n(-\ln x)dx=1/(n+1)^2$，因为当 $x\downarrow0$，$x^{n+1}\ln x\to0$。因此
+$I=\sum_{n=1}^\infty1/[n(n+1)^2]$。
+做有理分式分解：
+\[
+\frac1{n(n+1)^2}=\frac1n-\frac1{n+1}-\frac1{(n+1)^2}.
+\]
+其前两项望远镜求和为1，后一项求和为
+$\sum_{n=1}^\infty1/(n+1)^2=\sum_{k=1}^\infty1/k^2-1$。所以
+$I=1-(\sum 1/k^2-1)=2-\sum1/k^2$。
+由已知 Basel 恒等式 $\sum_{k=1}^\infty k^{-2}=\pi^2/6$，得到 $2-\pi^2/6$。这也证明原反常积分有限；在端点的对数奇性虽无界，但其乘积确可积。
+% END PROOF BATCH: 072-新增891-895-反常积分精确运算.tex
+% BEGIN PROOF BATCH: 073-新增896-900-综合证明与极值核.tex
+% 第八批高数896—900：卷积算子、零点和双重积分综合。
+\chapter*{扩展证明题896--900：综合证明与极值核}\addcontentsline{toc}{chapter}{扩展证明题896--900}
+
+\section*{例 896\quad Volterra卷积积分的严格微分与边界项公式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1([0,1])$、$g\in C([0,1])$，定义
+$H(x)=\int_0^x f(x-t)g(t)dt$。证明 $H\in C^1([0,1])$ 且
+\[
+H'(x)=f(0)g(x)+\int_0^x f'(x-t)g(t)dt
+\]
+（端点导数按单侧理解）。
+\paragraph{证明}
+对 $0<x<1$ 与足够小的 $h$，将差商分为固定区间与新增短区间：
+\[
+\begin{aligned}
+H(x+h)-H(x)
+&=\int_0^x[f(x+h-t)-f(x-t)]g(t)dt\\
+&\quad+\int_x^{x+h}f(x+h-t)g(t)dt,
+\end{aligned}
+\]
+式子先对 $h>0$ 成立，$h<0$ 可用相应有向积分同理处理。
+固定区间的差商，因为 $f'$ 在紧区间连续，一致连续性保证
+$[f(x+h-t)-f(x-t)]/h\to f'(x-t)$ 对 $t\in[0,x]$ 一致成立。乘以有界函数 $g$ 后积分极限为
+$\int_0^x f'(x-t)g(t)dt$。
+新增短区间项，令 $t=x+s$、$0\le s\le h$，其差商是
+$h^{-1}\int_0^hf(h-s)g(x+s)ds$。连续性保证被积函数在 $h\downarrow0$ 时一致趋于 $f(0)g(x)$，故平均值极限等于 $f(0)g(x)$。于是得到导数公式。
+公式右侧随 $x$ 连续，因为 $f',g$ 连续且参数积分在紧三角域连续；在 $x=0,1$ 处相应单侧极限同样成立，故 $H\in C^1([0,1])$。边界项 $f(0)g(x)$ 不能被遗漏，这是积分上限依赖参数的关键。
+
+\section*{例 897\quad 平移差分方程的一切连续解与周期自由度}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f:\mathbb R\to\mathbb R$ 连续且对全部实数 $x$ 满足
+$f(x+1)-f(x)=x$。证明它的全部连续解恰为
+\[
+f(x)=\frac{x(x-1)}2+p(x),
+\]
+其中 $p$ 是任意连续的1周期函数；并证明若附加条件 $f$ 为二次多项式，则 $p$ 必为常数。
+\paragraph{证明}
+构造一个特解
+$q(x)=x(x-1)/2$。直接代入计算
+\[
+q(x+1)-q(x)
+=\frac{(x+1)x-x(x-1)}2
+=\frac{x^2+x-x^2+x}2=x,
+\]
+因此 $q$ 满足原差分方程。
+若 $f$ 是任意连续解，定义
+$p(x)=f(x)-q(x)$。它连续，而且
+\[
+p(x+1)-p(x)
+=[f(x+1)-f(x)]-[q(x+1)-q(x)]
+=x-x=0,
+\]
+所以 $p(x+1)=p(x)$，即 $p$ 是1周期连续函数。于是所有连续解都具有题给形式。
+反过来任取连续1周期函数 $p$，函数
+$f=q+p$ 连续，并且
+$f(x+1)-f(x)=[q(x+1)-q(x)]+[p(x+1)-p(x)]=x$，所以没有遗漏任何解。
+若再假设 $f$ 是二次多项式，则 $p=f-q$ 是至多二次多项式，同时满足1周期性。非恒定多项式在实轴上无界，而连续周期函数在一个周期上有界并因周期性在全实轴有界，所以 $p$ 只能为常数。该结果揭示无穷多个连续周期扰动都不改变给定差分，和 Volterra 积分方程的唯一解结构完全不同。
+\section*{例 898\quad 线性与指数函数组合的零点数量上界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设实数 $a,b,c$ 不全为零，令
+$f(x)=a+bx+ce^x$。证明 $f$ 在整个实轴上至多有两个互异零点；并举例说明两个零点确实可能达到。
+\paragraph{证明}
+先分情况。如果 $c=0$，则 $f(x)=a+bx$ 是非零仿射函数，因为 $(a,b,c)$ 不全为零，故它至多一个零点。
+如果 $c\ne0$，则
+$f''(x)=ce^x$ 在整个实轴严格同号，特别处处非零。反设 $f$ 有三个互异实零点 $x_1<x_2<x_3$。因为 $f$ 在闭区间连续、内部可导，由 Rolle 定理，在 $(x_1,x_2)$ 存在 $u$ 使 $f'(u)=0$，在 $(x_2,x_3)$ 存在 $v$ 使 $f'(v)=0$，且 $u<v$。再次对 $f'$ 在 $[u,v]$ 应用 Rolle 定理，存在 $w\in(u,v)$ 使 $f''(w)=0$，但
+$f''(w)=ce^w\ne0$，矛盾。因此至多两个互异零点。
+证明两零点可以出现：取
+$f(x)=e^x-x-2$，即 $a=-2,b=-1,c=1$。有 $f(0)=1-0-2=-1<0$，
+$f(-2)=e^{-2}+2-2=e^{-2}>0$，
+$f(2)=e^2-4>0$。由介值定理，在 $(-2,0)$ 与 $(0,2)$ 各至少有一零点，共至少两个；与上界结合，恰有两个互异零点。
+
+\section*{例 899\quad 绝对偏差积分的一维唯一中位点最优化}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $J(t)=\int_0^1|x-t|dx$（$t\in\mathbb R$）。证明 $J(t)$ 在整个实轴唯一最小点为 $t=1/2$，最小值为 $1/4$；给出 $t\notin[0,1]$ 时的完整表达式。
+\paragraph{证明}
+若 $t\le0$，则对 $0\le x\le1$ 有 $x-t\ge0$，所以
+$J(t)=\int_0^1(x-t)dx=1/2-t$，在该半轴随 $t$ 严格递减，最小边界值在 $t=0$ 为1/2。
+若 $t\ge1$，则 $x-t\le0$，故
+$J(t)=\int_0^1(t-x)dx=t-1/2$，随 $t$ 严格递增，最小边界值在 $t=1$ 为1/2。
+若 $0<t<1$，在 $x=t$ 处分段：
+\[
+J(t)=\int_0^t(t-x)dx+\int_t^1(x-t)dx
+=\frac{t^2}2+\frac{(1-t)^2}2
+=t^2-t+\frac12.
+\]
+配方得到
+$J(t)=(t-1/2)^2+1/4$，所以在该区间唯一最小点为 $t=1/2$、值为1/4。由于区间外的 $J(t)\ge1/2>1/4$，因此它也是整个实轴上的唯一全局最小点。表达式在 $t=0,1$ 处与相邻分段一致，函数连续。这个最小化体现绝对损失下选择中位点的几何原则，与平方损失的均值最优不同。
+
+\section*{例 900\quad 有理乘积二维核的交错平方级数求值}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明
+\[
+\int_0^1\int_0^1\frac{xy}{1+xy}\,dx\,dy
+=1-\frac{\pi^2}{12}.
+\]
+要求严格说明将有理核展开为无穷级数并与双重积分交换的合法性。
+\paragraph{证明}
+首先
+$\frac{xy}{1+xy}=1-\frac1{1+xy}$，所以原积分
+$I=1-J$，其中
+$J=\iint_{[0,1]^2}1/(1+xy)\,dxdy$。
+对 $0\le r<1$，有几何级数
+$1/(1+rxy)=\sum_{n=0}^\infty(-rxy)^n$，在整个单位方形一致绝对收敛，因此可逐项积分：
+\[
+J_r=\int_0^1\int_0^1\frac1{1+rxy}dxdy
+=\sum_{n=0}^\infty(-r)^n
+\left(\int_0^1x^ndx\right)\left(\int_0^1y^ndy\right)
+=\sum_{n=0}^\infty\frac{(-r)^n}{(n+1)^2}.
+\]
+当 $r\uparrow1$，因为
+$0<1/(1+rxy)\le1$，支配收敛定理给 $J_r\to J$。另一方面数列系数 $1/(n+1)^2$ 绝对可和，因此级数对 $r\in[0,1]$ 一致收敛，也可令 $r\uparrow1$ 得
+$J=\sum_{n=0}^\infty(-1)^n/(n+1)^2
+=\sum_{k=1}^\infty(-1)^{k-1}/k^2$。
+把正负奇偶项分开，
+$\sum_{k\ge1}(-1)^{k-1}/k^2
+=\sum_{k\ge1}1/k^2-2\sum_{j\ge1}1/(2j)^2
+=(1-\frac12)\sum1/k^2
+=\pi^2/12$，
+最后用 Basel 恒等式 $\sum1/k^2=\pi^2/6$。所以
+$I=1-\pi^2/12$，完成有理二维核求值与无穷交换论证。
+% END PROOF BATCH: 073-新增896-900-综合证明与极值核.tex
+% BEGIN PROOF BATCH: 074-新增901-905-导数比率与积分平均.tex
+
+\chapter*{扩展证明题901--905：导数比率与积分平均}
+
+\addcontentsline{toc}{chapter}{扩展证明题901--905}
+
+\section*{例 901\quad 单调导数商推出端点函数割线商的单调性}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f,g\in C^1([a,b])$，$g'(x)>0$，且 $f'(x)/g'(x)$ 在 $[a,b]$ 严格递增。证明
+$H(x)=[f(x)-f(a)]/[g(x)-g(a)]$ 在 $(a,b]$ 严格递增。
+
+\paragraph{证明}
+
+由于 $g'>0$，对任意 $x>a$ 有 $g(x)-g(a)>0$。记 $r(t)=f'(t)/g'(t)$，则
+\[
+H(x)=\frac{\int_a^x f'(t)\,dt}{\int_a^xg'(t)\,dt}
+=\frac{\int_a^xr(t)g'(t)\,dt}{\int_a^xg'(t)\,dt}.
+\]
+因为 $r$ 严格递增且 $g'(t)>0$，对 $a\le t<x$ 有 $r(t)<r(x)$，从而
+$\int_a^xr(t)g'(t)\,dt<r(x)\int_a^xg'(t)\,dt$，即 $H(x)<r(x)$。
+对 $H$ 求导：
+\[
+H'(x)=\frac{f'(x)[g(x)-g(a)]-g'(x)[f(x)-f(a)]}{[g(x)-g(a)]^2}
+=\frac{g'(x)}{g(x)-g(a)}[r(x)-H(x)].
+\]
+三个因子中前两个正，方括号严格正，所以 $H'(x)>0$。由中值定理，$H$ 在 $(a,b]$ 严格递增。这个证明并不要求 $f$ 自身递增；关键条件是导数比率按正权 $g'$ 的加权平均严格小于右端值，属于单调型 L'Hospital 原理。
+
+\section*{例 902\quad 对数导数界给正函数的指数双边增长率}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C^1([0,1])$ 且 $f>0$，常数 $\alpha\le\beta$ 满足
+$\alpha\le f'(x)/f(x)\le\beta$。证明对 $0\le s<t\le1$ 有
+\[
+e^{\alpha(t-s)}\le\frac{f(t)}{f(s)}\le e^{\beta(t-s)}.
+\]
+并说明常系数指数函数何时达到等号。
+
+\paragraph{证明}
+
+因为 $f(x)>0$ 且连续可微，$\ln f(x)$ 在 $[0,1]$ 连续可微，并满足
+$(\ln f)'=f'/f$。对给定 $s<t$，由微积分基本定理，
+\[
+\ln f(t)-\ln f(s)
+=\int_s^t\frac{f'(x)}{f(x)}\,dx.
+\]
+题设的双边导数约束逐点积分，得到
+$\alpha(t-s)\le \ln[f(t)/f(s)]\le\beta(t-s)$。指数函数严格递增，故指数化后得所需双边不等式。
+若 $f(x)=Ce^{\alpha x}$，其中 $C>0$，则 $f'/f\equiv\alpha$，所以左侧对任意 $s<t$ 取等；若 $f(x)=Ce^{\beta x}$，则右侧取等。反之，如果某一固定 $s<t$ 上左侧取等，连续非负函数
+$f'/f-\alpha$ 在 $[s,t]$ 的积分为零，所以该函数处处为零，因而 $f(x)=f(s)e^{\alpha(x-s)}$ 在 $[s,t]$ 成立；右侧同理。这表明界是精确的，并非只对整个区间的无差别 Lipschitz 控制。
+
+\section*{例 903\quad 凸函数导数对称增量的单调性与严格判别}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C^2(\mathbb R)$ 且 $f''\ge0$，固定 $c\in\mathbb R$，定义
+$G(h)=f(c+h)+f(c-h)-2f(c)$（$h\ge0$）。证明 $G(0)=0$、$G(h)\ge0$，且 $G$ 在 $[0,\infty)$ 单调不减；若 $f''>0$ 处处，证明 $G(h)>0$ 对 $h>0$ 成立。
+
+\paragraph{证明}
+
+直接代入 $h=0$ 得 $G(0)=0$。对 $h>0$ 求导，链式法则给
+\[
+G'(h)=f'(c+h)-f'(c-h).
+\]
+由于 $f''\ge0$，$f'$ 单调不减，且 $c+h>c-h$，所以 $G'(h)\ge0$。因此 $G$ 在 $[0,\infty)$ 单调不减（端点由连续性连接），结合 $G(0)=0$ 得 $G(h)\ge0$。
+如果 $f''(x)>0$ 对全实轴成立，则
+$f'(c+h)-f'(c-h)
+=\int_{c-h}^{c+h}f''(t)dt>0$ 对每个 $h>0$，因此 $G'(h)>0$，$G$ 严格递增，从而对 $h>0$ 有
+$G(h)>G(0)=0$。
+反之也可看到非严格条件确实不能推出严格不等式：取 $f(x)=ax+b$，则 $f''=0$ 且 $G(h)=0$ 对所有 $h$。本题研究固定中心下两侧增量的整体随步长变化，而不仅是某两个固定端点之间的一次凸性夹逼。
+
+\section*{例 904\quad 积分平均的积分区间端点灵敏度双公式}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C([a,b])$，对 $a<u<v<b$ 定义
+$M(u,v)=(v-u)^{-1}\int_u^vf(x)dx$。证明
+\[
+M_u=\frac{M-f(u)}{v-u},\qquad
+M_v=\frac{f(v)-M}{v-u}.
+\]
+若 $f$ 严格递增，证明两个偏导均严格正。
+
+\paragraph{证明}
+
+把分子记为 $I(u,v)=\int_u^v f(x)dx$。由微积分基本定理，$I_u=-f(u)$、$I_v=f(v)$。分母 $v-u>0$，所以可用商求导法则：
+\[
+M_u=\frac{-f(u)(v-u)+I(u,v)}{(v-u)^2}
+=\frac{M(u,v)-f(u)}{v-u},
+\]
+\[
+M_v=\frac{f(v)(v-u)-I(u,v)}{(v-u)^2}
+=\frac{f(v)-M(u,v)}{v-u}.
+\]
+若 $f$ 严格递增，对所有内部 $x\in(u,v)$ 有
+$f(u)<f(x)<f(v)$。对正长度区间积分，
+$f(u)(v-u)<I(u,v)<f(v)(v-u)$，因此
+$f(u)<M(u,v)<f(v)$。
+代入两个偏导公式，因分母 $v-u>0$，得到 $M_u>0$、$M_v>0$。即无论提高左端点还是提高右端点，严格增函数在剩余区间上的平均值都严格上升。这里两端点作为独立变量同时出现，平均值的偏导公式明确揭示了被去掉或加入的边界值与既有均值的差异。
+
+\section*{例 905\quad 导数有界条件下高阶组合函数积分的替换不等式}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C^1([0,1])$，$f(0)=0$ 且 $0\le f'(x)\le1$。证明
+\[
+\int_0^1 f(x)^2\,dx\le\frac13,
+\]
+并证明取等当且仅当 $f(x)=x$ 对全部 $x\in[0,1]$ 成立。
+
+\paragraph{证明}
+
+由微积分基本定理，
+$f(x)=f(0)+\int_0^x f'(t)dt=\int_0^x f'(t)dt$。因为 $0\le f'(t)\le1$，积分逐点比较给
+$0\le f(x)\le\int_0^x1dt=x$ 对所有 $x\in[0,1]$ 成立。由非负性，
+$0\le f(x)^2\le x^2$，在 $[0,1]$ 积分得到
+$\int_0^1f(x)^2dx\le\int_0^1x^2dx=1/3$。
+当 $f(x)=x$ 时，条件显然满足且积分取等。
+反过来如果积分取等，则连续非负函数
+$x^2-f(x)^2$ 在整个闭区间上的积分为零，必须处处为零。由于
+$0\le f(x)\le x$，有
+$(x-f(x))(x+f(x))=0$。当 $x>0$ 时，
+$x+f(x)>0$，因此 $f(x)=x$；当 $x=0$ 时两者同为零。所以 $f(x)=x$ 对所有 $x$ 成立。这验证了最优常数及唯一取等函数；区别于仅用 $f(0)=f(1)=0$ 控制平方积分的 Poincaré 型题，本题是一侧导数带来的点态锥形约束。
+% END PROOF BATCH: 074-新增901-905-导数比率与积分平均.tex
+% BEGIN PROOF BATCH: 075-新增906-910-积分核与矩结构.tex
+
+\chapter*{扩展证明题906--910：积分核与矩的离散结构}
+
+\addcontentsline{toc}{chapter}{扩展证明题906--910}
+
+\section*{例 906\quad 零均值函数的绝对距离核严格负能量恒等式}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C([0,1])$ 且 $\int_0^1f(t)\,dt=0$。证明
+\[
+\int_0^1\!\int_0^1|x-y|\,f(x)f(y)\,dx\,dy
+=-2\int_0^1\left(\int_0^t f(s)\,ds\right)^2dt\le0,
+\]
+并证明等号当且仅当 $f\equiv0$。
+
+\paragraph{证明}
+
+记原积分为 $I$，并设
+$F(t)=\int_0^t f(s)ds$。因为 $f$ 连续，$F\in C^1([0,1])$，$F'=f$，并由零均值假设有 $F(0)=F(1)=0$。
+利用 $|x-y|=x+y-2\min(x,y)$（对 $x\ge y$ 与 $x<y$ 分别直接验证），得到
+\[
+I=\iint(x+y)f(x)f(y)dxdy-2\iint\min(x,y)f(x)f(y)dxdy.
+\]
+第一项分解为
+$(\int xf(x)dx)(\int f(y)dy)+(\int f(x)dx)(\int yf(y)dy)=0$，所以 $I=-2J$。
+为计算 $J$，使用对 $0\le x,y\le1$ 成立的积分表示
+$\min(x,y)=\int_0^1\mathbf1_{\{t\le x\}}\mathbf1_{\{t\le y\}}dt$。
+因为 $f$ 有界、区域有限，Fubini 交换合法：
+\[
+\begin{aligned}
+J&=\int_0^1\left[\int_t^1 f(x)dx\right]
+\left[\int_t^1 f(y)dy\right]dt\\
+&=\int_0^1\left[-\int_0^t f(s)ds\right]^2dt
+=\int_0^1F(t)^2dt.
+\end{aligned}
+\]
+故 $I=-2\int_0^1F(t)^2dt\le0$。
+若等号成立，连续非负函数 $F^2$ 的积分为零，故 $F\equiv0$，从而 $f=F'\equiv0$；反之零函数显然取等。这证明绝对距离核在零均值子空间上的严格条件负定性，与通常正核 Cauchy 不等式并不等价。
+
+\section*{例 907\quad Steffensen单调积分夹逼的完整证明}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f:[0,1]\to\mathbb R$ 连续且单调不增，$g\in C([0,1])$ 满足 $0\le g\le1$，记 $\lambda=\int_0^1g(x)dx$。证明
+\[
+\int_{1-\lambda}^1f(x)dx
+\le\int_0^1f(x)g(x)dx
+\le\int_0^\lambda f(x)dx.
+\]
+不要求 $f\ge0$。
+
+\paragraph{证明}
+
+显然 $0\le\lambda\le1$。先证明右侧。计算
+\[
+\begin{aligned}
+\int_0^\lambda f-\int_0^1 fg
+&=\int_0^\lambda f(x)[1-g(x)]dx-\int_\lambda^1f(x)g(x)dx.
+\end{aligned}
+\]
+因为 $f$ 单调不增，在 $0\le x\le\lambda$ 上有 $f(x)\ge f(\lambda)$，且 $1-g\ge0$；在 $\lambda\le x\le1$ 上有 $f(x)\le f(\lambda)$，且 $g\ge0$。于是差至少为
+\[
+f(\lambda)\left[\int_0^\lambda(1-g)dx-\int_\lambda^1g dx\right].
+\]
+方括号等于
+$\lambda-\int_0^1g dx=\lambda-\lambda=0$，所以右侧不等式成立，即使 $f(\lambda)$ 为负也不受影响，因为每步乘的权重非负。
+再证明左侧。将
+$\int_0^1fg-\int_{1-\lambda}^1f
+=\int_0^{1-\lambda}fg-\int_{1-\lambda}^1f(1-g)$。
+对前一段利用 $f(x)\ge f(1-\lambda)$，后一段利用 $f(x)\le f(1-\lambda)$，得到该差至少为
+$f(1-\lambda)[\int_0^{1-\lambda}g-\int_{1-\lambda}^1(1-g)]$；括号等于
+$\int_0^1g-\lambda=0$。
+两边不等式都得证。$\lambda=0$ 或1时由 $g$ 连续且 $0\le g\le1$，对应 $g\equiv0$ 或1，等式也成立。
+
+\section*{例 908\quad 二重非负核与积分算子的严格正交消失条件}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C([0,1])$，定义
+$K(x)=\int_0^1(x-t)_+f(t)dt$，其中 $(u)_+=\max(u,0)$。证明 $K\in C^2([0,1])$、$K(0)=K'(0)=0$，且 $K''(x)=f(x)$；进而证明 $K\equiv0$ 当且仅当 $f\equiv0$。
+
+\paragraph{证明}
+
+对 $0\le x\le1$，当 $t>x$ 时 $(x-t)_+=0$，而 $0\le t\le x$ 时 $(x-t)_+=x-t$。因此
+\[
+K(x)=\int_0^x(x-t)f(t)dt.
+\]
+把它拆为
+$K(x)=x\int_0^xf(t)dt-\int_0^xtf(t)dt$。
+因为 $f$ 连续，两个变上限积分均可导；按乘积法则与基本定理，
+\[
+K'(x)=\int_0^xf(t)dt+xf(x)-xf(x)
+=\int_0^xf(t)dt.
+\]
+再求导得 $K''(x)=f(x)$。连续的 $f$ 保证二阶导数连续，故 $K\in C^2([0,1])$（端点取单侧导数）。
+在 $x=0$，两个积分均在零长度区间上，所以 $K(0)=K'(0)=0$。
+如果 $f\equiv0$，定义直接给 $K\equiv0$。反过来若 $K\equiv0$，则它的二阶导数在开区间为零，即
+$f(x)=K''(x)=0$ 对 $0<x<1$ 成立；再由 $f$ 在闭区间连续，端点也为零。因而 $f\equiv0$。
+这里 $(x-t)_+$ 不是在所有 $(x,t)$ 上可微，但它与连续 $f$ 积分之后产生一个具有两阶导数的函数；证明采用具体的积分上限而非在核的尖角处直接微分。
+
+\section*{例 909\quad 非负权积分矩序列的对数凸性与严格性}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $w\in C([0,1])$ 且 $w(x)>0$，定义 $m_n=\int_0^1x^nw(x)dx$（$n=0,1,\ldots$）。证明
+\[
+m_{n+1}^2<m_nm_{n+2}
+\]
+对全部非负整数 $n$ 成立，并推出相邻比值 $m_{n+1}/m_n$ 严格递增。
+
+\paragraph{证明}
+
+由于 $w$ 在 $[0,1]$ 连续且严格正，每个 $m_n>0$。对函数
+$u(x)=x^{n/2}\sqrt{w(x)}$、
+$v(x)=x^{(n+2)/2}\sqrt{w(x)}$，它们在 $[0,1]$ 连续并平方可积。由 Cauchy–Schwarz 不等式，
+\[
+\left(\int_0^1u(x)v(x)dx\right)^2
+\le\left(\int_0^1u(x)^2dx\right)
+\left(\int_0^1v(x)^2dx\right).
+\]
+左侧为 $m_{n+1}^2$，右侧为 $m_nm_{n+2}$，先得非严格不等式。
+若取等，Cauchy–Schwarz 的等号条件要求两个非零函数几乎处处成比例，即存在常数 $c$，使
+$x^{(n+2)/2}\sqrt{w(x)}=c\,x^{n/2}\sqrt{w(x)}$
+对几乎所有 $x\in(0,1)$ 成立。因 $w(x)>0$ 且 $x>0$，可约去 $x^{n/2}\sqrt{w(x)}$，得到 $x=c$ 几乎处处，显然不可能：开区间内有不同 $x$ 的正测度集合。因此不等式严格。
+由 $m_n,m_{n+1}>0$，将
+$m_{n+1}^2<m_nm_{n+2}$ 两边除以 $m_nm_{n+1}$，得
+$m_{n+1}/m_n<m_{n+2}/m_{n+1}$，所以相邻矩比严格递增。这是有限区间正权幂矩的离散对数凸性，不是对参数的 Beta 函数对数凸性。
+
+\section*{例 910\quad 非负矩函数的全阶前向差分符号}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $f\in C([0,1])$ 且 $f(x)\ge0$，令
+$a_n=\int_0^1x^nf(x)dx$（$n\ge0$），定义前向差分
+$\Delta a_n=a_{n+1}-a_n$。证明对所有非负整数 $k,n$，
+\[
+(-1)^k\Delta^ka_n=\int_0^1x^n(1-x)^k f(x)dx\ge0.
+\]
+并在 $f>0$ 于 $(0,1)$ 时证明其严格正。
+
+\paragraph{证明}
+
+因为 $f$ 连续且区间紧，全部 $a_n$ 存在。先证 $k=0$，公式就是 $a_n$ 的定义。
+假设对某固定 $k$ 及所有 $n$ 已有
+$\Delta^ka_n=\int_0^1x^n(x-1)^kf(x)dx$（此式与题述只差 $(-1)^k$ 因子）。
+由前向差分定义和积分线性性，
+\[
+\begin{aligned}
+\Delta^{k+1}a_n
+&=\Delta^ka_{n+1}-\Delta^ka_n\\
+&=\int_0^1[x^{n+1}-x^n](x-1)^kf(x)dx\\
+&=\int_0^1x^n(x-1)^{k+1}f(x)dx.
+\end{aligned}
+\]
+故归纳法得到
+$\Delta^ka_n=\int_0^1x^n(x-1)^kf(x)dx$ 对所有 $k,n\ge0$ 成立。
+乘以 $(-1)^k$，利用
+$(-1)^k(x-1)^k=(1-x)^k$，给出
+$(-1)^k\Delta^ka_n=\int_0^1x^n(1-x)^kf(x)dx$。
+对 $x\in[0,1]$，各因子非负，故积分非负。若 $f(x)>0$ 对所有 $0<x<1$，则在内部开区间上
+$x^n(1-x)^k f(x)>0$，其连续正核在任一小闭子区间上有正下界，所以积分严格正。
+这给出一整族矩序列的交错差分不等式，而不只是 $a_{n+1}\le a_n$ 的一次单调性。
+% END PROOF BATCH: 075-新增906-910-积分核与矩结构.tex
+% BEGIN PROOF BATCH: 076-新增911-915-变系数微分方程与定性分析.tex
+
+\chapter*{扩展证明题911--915：变系数方程与解轨道}
+
+\addcontentsline{toc}{chapter}{扩展证明题911--915}
+
+\section*{例 911\quad 非负增长系数二阶初值方程的保正及导数严格性}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $q\in C([0,1])$，$q(x)\ge0$。若 $y''=q(x)y$ 且 $y(0)>0$、$y'(0)\ge0$，证明 $y(x)>0$、$y'(x)\ge0$ 在全部 $[0,1]$ 上成立；若 $y'(0)>0$ 则 $y'(x)>0$。
+
+\paragraph{证明}
+
+因为系数 $q$ 连续，二阶线性初值问题具有唯一覆盖闭区间的解。先证 $y$ 不可能在正半轴首次为零。假设存在零点，取第一个零点 $c\in(0,1]$。在 $[0,c)$ 上由连续性和 $y(0)>0$ 有 $y>0$，于是
+$y''(x)=q(x)y(x)\ge0$。所以 $y'$ 在 $[0,c]$ 单调不减，并有
+$y'(x)\ge y'(0)\ge0$。由基本定理，
+$y(c)=y(0)+\int_0^c y'(t)dt\ge y(0)>0$，与 $y(c)=0$ 矛盾。因此 $y(x)>0$ 对所有 $x\in[0,1]$。
+既然 $y$ 全程正且 $q\ge0$，原方程保证 $y''\ge0$ 全程成立，所以 $y'$ 单调不减，得
+$y'(x)\ge y'(0)\ge0$。若初始导数 $y'(0)>0$，则在整个闭区间有 $y'(x)\ge y'(0)>0$。此时 $y$ 还严格递增。
+注意当 $y'(0)=0$、$q\equiv0$ 时 $y$ 可以恒定，因此仅从 $y(0)>0$ 和 $q\ge0$ 不能无条件推出 $y'>0$；弱条件下的结论恰为非负性。
+
+\section*{例 912\quad 已知非零齐次解时二阶方程的完整降阶公式}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $p,q$ 在区间 $I$ 连续，已知 $y_1$ 是 $y''+py'+qy=0$ 的一个处处非零解。证明每个解均有形式
+\[
+y(x)=y_1(x)\left[C_1+C_2\int_{x_0}^x\frac{e^{-\int_{x_0}^tp(s)ds}}{y_1(t)^2}\,dt\right].
+\]
+
+\paragraph{证明}
+
+设 $y=y_1v$，因为 $y_1$ 二阶可微且全程非零，这一换元对任何解都合法。求导：
+$y'=y_1'v+y_1v'$，
+$y''=y_1''v+2y_1'v'+y_1v''$。
+代入齐次方程，
+\[
+(y_1''+py_1'+qy_1)v
++y_1v''+(2y_1'+py_1)v'=0.
+\]
+因 $y_1$ 自身是解，第一项为零，所以
+$y_1v''+(2y_1'+py_1)v'=0$。两边除以非零 $y_1$，
+\[
+v''+\left(2\frac{y_1'}{y_1}+p\right)v'=0.
+\]
+令 $w=v'$，得到一阶线性齐次方程
+$w'+[2y_1'/y_1+p]w=0$。
+从 $x_0$ 积分可得
+$w(x)=C_2 e^{-\int_{x_0}^xp(s)ds}/y_1(x)^2$，其中积分中出现 $2y_1'/y_1$ 对应的指数因子是 $(y_1(x_0)/y_1(x))^2$，已吸收入常数 $C_2$。
+再对 $w=v'$ 积分，
+$v(x)=C_1+C_2\int_{x_0}^x e^{-\int_{x_0}^tp(s)ds}/y_1(t)^2dt$。
+于是得到题给表达式。该表达式中的两个基本解
+$y_1$ 与 $y_1$ 乘积分项具有 Wronski
+$W=y_1^2 v' = e^{-\int_{x_0}^xp}\ne0$（取归一常数1），所以线性无关，构成完整二维解空间。这是任意连续系数方程的通解构造，而非某个常系数共振特例。
+
+\section*{例 913\quad 三平衡点自治方程正区间的解轨道不穿越}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+考虑自治初值问题
+$y'=y(1-y)(2-y)$、$y(0)=y_0$。证明当 $0<y_0<1$ 时解在全实轴存在且始终位于 $(0,1)$，在时间正方向严格递增并趋于1；当 $1<y_0<2$ 时解保持在 $(1,2)$，在正方向严格递减并趋于1。
+
+\paragraph{证明}
+
+右端多项式 $F(y)=y(1-y)(2-y)$ 对 $y$ 局部 Lipschitz，所以每个初值具有局部唯一解。常数函数 $y\equiv0$、$y\equiv1$、$y\equiv2$ 都是平衡解。
+若 $0<y_0<1$，由唯一性，非平衡解不能与平衡解在有限时刻相交：若某时 $y(t_*)=0$ 或1，则以该时刻为初值的唯一解应恒等于该平衡值，与初值矛盾。因此解在最大存在区间内保持 $(0,1)$，在此区间
+$F(y)>0$，所以严格递增。由于解一直有界于 $[0,1]$ 且多项式 $F$ 在这一紧集有界，导数也有界，不会有限时间爆破；标准一阶延拓原理保证解可以延拓至全部实数。
+正时间内单调递增且上界为1，所以存在极限 $L\in[y_0,1]$。若 $L<1$，则 $L\in(0,1)$，且 $F(L)>0$。由连续性，有正下界 $F(y(t))\ge c>0$ 对充分大 $t$ 成立，从而 $y(t)$ 至少线性增长，矛盾。所以 $L=1$。
+若 $1<y_0<2$，则
+$y>0$、$1-y<0$、$2-y>0$，所以 $F(y)<0$，同理通过唯一性解永不触碰1或2，保持 $(1,2)$，正时间严格递减且有界，从而极限必须是1。两个情形都不必求显式的部分分式积分。
+
+\section*{例 914\quad 二阶无阻尼积分因子方程的边值相容条件}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $p\in C([0,1])$，令
+$P(x)=\int_0^x p(t)dt$。证明边值问题
+$y''+p(x)y'=0$、$y(0)=a$、$y(1)=b$
+有唯一解
+\[
+y(x)=a+(b-a)\frac{\int_0^x e^{-P(t)}dt}{\int_0^1e^{-P(t)}dt}.
+\]
+并证明若 $a<b$ 则 $y$ 严格递增。
+
+\paragraph{证明}
+
+令 $v=y'$，方程化为
+$v'+p(x)v=0$。乘积分因子 $e^{P(x)}$，得到
+$(e^{P(x)}v(x))'=0$，所以
+$v(x)=C e^{-P(x)}$。
+再积分，获得全体解
+\[
+y(x)=a+C\int_0^xe^{-P(t)}dt,
+\]
+这里已经使用 $y(0)=a$。对 $x=1$ 应有
+$b=a+C\int_0^1e^{-P(t)}dt$。
+记 $J=\int_0^1e^{-P(t)}dt$。由于 $P$ 连续且指数严格正，有 $J>0$，因此恰有唯一
+$C=(b-a)/J$，给出题设表达式。
+反代可知此函数二阶连续可导（$p$ 连续），满足方程及两端边值；而任何解都必须经上述积分因子推导而具有同一常数 $C$，故唯一。
+若 $a<b$，则 $C>0$，且
+$y'(x)=C e^{-P(x)}>0$ 对所有 $x\in[0,1]$ 成立，故严格递增。若 $a=b$，则 $C=0$，唯一解为常数 $a$，说明严格单调结论需端点值严格不等。该题给出任意连续变系数下两点边值问题可解的显式正核归一化公式。
+
+\section*{例 915\quad 可分离非线性耗散方程的代数衰减与可积性}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设常数 $p>1$、$y_0>0$，考虑
+$y'=-y^p$、$y(0)=y_0$。证明其唯一正全局解为
+\[
+y(x)=\bigl[y_0^{1-p}+(p-1)x\bigr]^{-1/(p-1)}
+\quad(x\ge0),
+\]
+并证明 $\int_0^\infty y(x)dx$ 有限当且仅当 $1<p<2$。
+
+\paragraph{证明}
+
+在正解存在的区间可分离变量：
+$y^{-p}dy=-dx$。从0积分至 $x$ 得
+$\frac{y(x)^{1-p}-y_0^{1-p}}{1-p}=-x$，即
+$y(x)^{1-p}=y_0^{1-p}+(p-1)x$。括号对所有 $x\ge0$ 严格正，故得到题给显式正解，并可直接求导验证方程与初值。右端 $-y^p$ 对 $y>0$ 局部 Lipschitz，故正初值问题在正半轴上局部唯一；显式正解不会在有限正时间变成零或无穷，因而覆盖整个半轴，是唯一正全局解。
+积分敛散由大 $x$ 时的幂衰减决定。记 $A=y_0^{1-p}>0$、$B=p-1>0$，则
+$y(x)=(A+Bx)^{-1/(p-1)}$。对 $x\ge1$，$A+Bx$ 与 $x$ 双边正比例可比，所以
+$y(x)$ 与 $x^{-1/(p-1)}$ 同阶。正项幂积分
+$\int_1^\infty x^{-q}dx$ 当且仅当 $q>1$ 收敛。因此
+$\int_0^\infty y$ 收敛当且仅当
+$1/(p-1)>1$，等价于 $1<p<2$；$p=2$ 时尾部是调和型对数发散，$p>2$ 更慢，仍发散。零端解连续有界，不构成新的奇性。
+% END PROOF BATCH: 076-新增911-915-变系数微分方程与定性分析.tex
+% BEGIN PROOF BATCH: 077-新增916-920-多元可微极值与凸性.tex
+
+\chapter*{扩展证明题916--920：多元可微与全局极值}
+
+\addcontentsline{toc}{chapter}{扩展证明题916--920}
+
+\section*{例 916\quad 径向幂函数在二维原点的可微阶数边界}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $p>0$，定义 $F_p(x,y)=(x^2+y^2)^{p/2}$。证明其在原点连续；当且仅当 $p>1$ 时在原点可微；并证明对 $p>1$，两个二阶纯偏导数在原点存在当且仅当 $p\ge2$，其中 $p=2$ 时均为2、$p>2$ 时均为0。
+
+\paragraph{证明}
+
+令 $r=\sqrt{x^2+y^2}$，则 $F_p=r^p$，由于 $p>0$，当 $r\to0$ 时 $F_p\to0$，故连续。
+沿 $x$ 轴的差商为
+$[F_p(h,0)-F_p(0,0)]/h=|h|^p/h$。当 $p>1$，绝对值为 $|h|^{p-1}\to0$，所以原点的 $x$ 偏导为零，$y$ 偏导同理。并且
+\[
+\frac{|F_p(x,y)-0-0x-0y|}{\sqrt{x^2+y^2}}
+=r^{p-1}\to0,
+\]
+证明 $p>1$ 时可微、微分为零。
+若 $p=1$，沿 $x$ 轴差商为 $\operatorname{sgn}(h)$，左右极限不一致；若 $0<p<1$，差商绝对值为 $|h|^{p-1}\to\infty$，所以原点偏导不存在，更不可能可微。
+对于 $p>1$，计算 $x$ 轴上在 $h\ne0$ 的偏导：
+$F_{p,x}(h,0)=p h|h|^{p-2}$，而 $F_{p,x}(0,0)=0$。因此
+\[
+F_{p,xx}(0,0)=\lim_{h\to0}\frac{p h|h|^{p-2}}h
+=\lim_{h\to0}p|h|^{p-2}.
+\]
+当 $p>2$，极限为0；当 $p=2$，极限为2；当 $1<p<2$，极限发散而不存在有限二阶偏导。$y$ 方向完全对称。这里的二阶存在性是坐标方向判断，并未不加证明地把它等同于全二阶可微性。
+
+\section*{例 917\quad 凸闭椭圆到外点最近距离极小点的唯一性}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $a,b>0$，$E=\{(x,y):x^2/a^2+y^2/b^2\le1\}$，固定 $z\in\mathbb R^2$。证明在 $E$ 中存在唯一点 $p$ 使距离 $\|z-p\|$ 最小；若 $z\notin E$，证明该点必在椭圆边界上。
+
+\paragraph{证明}
+
+$E$ 是闭有界非空集合，因此紧；函数 $p\mapsto\|z-p\|^2$ 连续，由 Weierstrass 极值定理存在至少一个极小点。
+证明唯一性先说明 $E$ 凸。对 $p,q\in E$ 和 $0\le t\le1$，令 $D=\operatorname{diag}(1/a,1/b)$，则
+$\|Dp\|\le1$、$\|Dq\|\le1$。由三角不等式，
+$\|D[(1-t)p+tq]\|\le(1-t)\|Dp\|+t\|Dq\|\le1$，故线段也属于 $E$。
+假设有不同的两个最近点 $p\ne q$，其平方距离都等于 $d^2$。由凸性，中点 $m=(p+q)/2\in E$。利用欧氏平方范数恒等式，
+\[
+\left\|z-\frac{p+q}2\right\|^2
+=\frac12\|z-p\|^2+\frac12\|z-q\|^2-\frac14\|p-q\|^2
+=d^2-\frac14\|p-q\|^2<d^2,
+\]
+矛盾。因此最近点唯一。
+若 $z\notin E$ 而最近点 $p$ 在 $E$ 内部，则存在 $\varepsilon>0$ 使以 $p$ 为中心的小球包含于 $E$。沿从 $p$ 指向 $z$ 的方向移动足够小距离 $\delta>0$ 得
+$p_\delta=p+\delta(z-p)/\|z-p\|\in E$，且
+$\|z-p_\delta\|=\|z-p\|-\delta<\|z-p\|$，矛盾。所以外点的唯一最近点必在椭圆边界上。
+
+\section*{例 918\quad 高阶零Hessian驻点仍为鞍点的显式构造}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+定义 $F(x,y)=x^3-y^3+x^2y^2$。证明 $(0,0)$ 是驻点且 Hessian 为零矩阵，但它既不是局部极大也不是局部极小，即为鞍点。
+
+\paragraph{证明}
+
+直接求一阶偏导：
+$F_x=3x^2+2xy^2$，
+$F_y=-3y^2+2x^2y$。因此
+$F_x(0,0)=F_y(0,0)=0$，原点是驻点。
+再求二阶偏导：
+$F_{xx}=6x+2y^2$，
+$F_{yy}=-6y+2x^2$，
+$F_{xy}=F_{yx}=4xy$。
+在原点这些值全部为零，所以 Hessian 矩阵
+$H_F(0,0)=\begin{pmatrix}0&0\\0&0\end{pmatrix}$。
+二阶导数判别法在零 Hessian 情况下不作出极值结论，必须考虑高阶项。沿 $y=0$ 轴有
+$F(x,0)=x^3$。对任意足够小的正数 $t$，
+$F(t,0)=t^3>0=F(0,0)$，而
+$F(-t,0)=-t^3<0=F(0,0)$。
+这两个点可以任意靠近原点，因此原点任何邻域内都有比 $F(0,0)$ 大和小的函数值。故原点既非局部极小也非局部极大，属于鞍点。四次项 $x^2y^2$ 在 $y=0$ 上恒为零，不能改变三次主导项给出的正负号。证明展示了 Hessian 全零时必须沿路径查看更高阶结构。
+
+\section*{例 919\quad 平方根径向函数Hessian的全球正定性}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $F(x,y)=\sqrt{1+x^2+y^2}$。证明它在 $\mathbb R^2$ 上的 Hessian 处处正定，从而严格凸；并证明 $(0,0)$ 是唯一全局最小点，最小值为1。
+
+\paragraph{证明}
+
+设 $r^2=x^2+y^2$、$A=1+r^2>0$。求导有
+$F_x=x/\sqrt A$、$F_y=y/\sqrt A$。再次求导：
+\[
+H_F=A^{-1/2}I_2-A^{-3/2}
+\begin{pmatrix}x^2&xy\\xy&y^2\end{pmatrix}
+=A^{-3/2}(AI_2-zz^{\mathsf T}),
+\quad z=(x,y)^{\mathsf T}.
+\]
+对任意非零实向量 $v$，
+\[
+v^{\mathsf T}H_Fv
+=A^{-3/2}\bigl[A\|v\|^2-(z^{\mathsf T}v)^2\bigr].
+\]
+Cauchy–Schwarz 不等式给
+$(z^{\mathsf T}v)^2\le\|z\|^2\|v\|^2=r^2\|v\|^2$，因此
+$v^{\mathsf T}H_Fv\ge A^{-3/2}(A-r^2)\|v\|^2
+=\|v\|^2/A^{3/2}>0$。
+故 Hessian 在任意点正定。沿两不同点的连线考察一维函数，二阶导数由 Hessian 正二次型给出严格正，从而 $F$ 在全平面严格凸。
+又 $1+x^2+y^2\ge1$，平方根严格递增，所以
+$F(x,y)\ge1$，等号当且仅当 $x^2+y^2=0$，即唯一点 $(0,0)$。因此其唯一全局最小值为1。
+
+\section*{例 920\quad 固定周长矩形指数面积代价的唯一优化}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $x,y>0$ 且 $x+y=c$，其中 $c>0$ 固定。证明
+\[
+e^x+e^y\ge2e^{c/2},
+\]
+等号仅当 $x=y=c/2$。并证明若加入惩罚项 $\alpha(x-y)^2$（$\alpha>0$），此点仍是唯一全局极小点。
+
+\paragraph{证明}
+
+由指数函数严格凸性，对不同实数 $x\ne y$，Jensen 中点不等式严格成立：
+\[
+\frac{e^x+e^y}2>e^{(x+y)/2};
+\]
+当 $x=y$ 时取等。也可用平方恒等式从算术—几何平均不等式直接得到：
+$e^x+e^y\ge2\sqrt{e^xe^y}=2e^{(x+y)/2}=2e^{c/2}$。
+算术—几何平均等号当且仅当 $e^x=e^y$，由指数函数严格单调可知等价于 $x=y$；又 $x+y=c$，所以唯一取等点是
+$x=y=c/2>0$，确实属于可行域。
+若目标变为
+$J(x,y)=e^x+e^y+\alpha(x-y)^2$，由上面不等式和平方非负性，
+$J(x,y)\ge2e^{c/2}+0$。
+只有当 $x=y$ 时指数部分取等，同时平方惩罚为零，因此全局最小值
+$2e^{c/2}$ 仍仅在 $(c/2,c/2)$ 取得。该结论不需要用 Lagrange 乘子求两个驻点，因为严格不等式已完整给出全局性及唯一性。
+% END PROOF BATCH: 077-新增916-920-多元可微极值与凸性.tex
+% BEGIN PROOF BATCH: 078-新增921-925-区域形心与混合矩积分.tex
+
+\chapter*{扩展证明题921--925：重积分与几何统计量}
+
+\addcontentsline{toc}{chapter}{扩展证明题921--925}
+
+\section*{例 921\quad 正交坐标变换下多元Hessian矩阵的合同不变律}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2(\mathbb R^2)$，$Q$ 为任意实二阶正交矩阵，定义 $g(u)=f(Qu)$，其中 $u\in\mathbb R^2$ 视为列向量。证明
+\[
+\nabla g(u)=Q^{\mathsf T}\nabla f(Qu),\qquad
+H_g(u)=Q^{\mathsf T}H_f(Qu)Q.
+\]
+并证明两 Hessian 的特征值和行列式相同。
+\paragraph{证明}
+写 $x=Qu$，其中 $x_i=\sum_{j=1}^2q_{ij}u_j$。因为 $Q$ 是常矩阵，$\partial x_i/\partial u_j=q_{ij}$。由多元链式法则，
+\[
+\frac{\partial g}{\partial u_j}(u)
+=\sum_{i=1}^2\frac{\partial f}{\partial x_i}(Qu)q_{ij}.
+\]
+这恰是列向量形式
+$\nabla g(u)=Q^{\mathsf T}\nabla f(Qu)$。
+再次对 $u_k$ 求偏导，利用 $f$ 的二阶偏导连续使链式法则合法：
+\[
+\frac{\partial^2g}{\partial u_k\partial u_j}
+=\sum_{i,\ell=1}^2 q_{ij}
+\frac{\partial^2 f}{\partial x_\ell\partial x_i}(Qu)
+q_{\ell k}.
+\]
+按矩阵下标重排便是
+$H_g(u)=Q^{\mathsf T}H_f(Qu)Q$。
+由于 $Q$ 正交，$Q^{\mathsf T}=Q^{-1}$，故两个 Hessian 矩阵不仅合同，而且相似。相似矩阵的特征多项式相同，所以其全部特征值（连同重数）相同，行列式也相同。可直接从行列式验证：
+$\det H_g=\det(Q^{\mathsf T})\det H_f\det Q=(\det Q)^2\det H_f=\det H_f$，因 $\det Q=\pm1$。
+于是正交旋转或反射坐标不会改变 Hessian 的正定、负定、不定类型，也不会改变其谱；它只是把对应的特征方向按 $Q$ 旋转或反射。这里的结果适用于一般二元 $C^2$ 函数，而非某个特定抛物线形心积分。
+\section*{例 922\quad 单位方形中坐标平方差绝对值的对称分区积分}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $D=[0,1]^2$。证明
+\[
+\iint_D|x^2-y^2|\,dx\,dy=\frac13
+\]
+并证明
+$\iint_D(x^2-y^2)\,dx\,dy=0$。
+
+\paragraph{证明}
+
+先计算不带绝对值的积分。利用 Fubini 及两个坐标完全对称，
+\[
+\iint_D(x^2-y^2)\,dxdy
+=\left(\int_0^1x^2dx\right)\left(\int_0^1dy\right)
+-\left(\int_0^1dx\right)\left(\int_0^1y^2dy\right)
+=\frac13-\frac13=0.
+\]
+带绝对值时不能先分开相减。因为对 $x,y\ge0$，
+$x^2-y^2\ge0$ 当且仅当 $x\ge y$，单位方形被对角线分为两块全等三角形。交换 $x,y$ 会把函数 $x^2-y^2$ 变号，但其绝对值保持不变，故
+\[
+\begin{aligned}
+\iint_D|x^2-y^2|\,dx\,dy
+&=2\int_0^1\int_0^x(x^2-y^2)dy\,dx\\
+&=2\int_0^1\left(x^3-\frac{x^3}{3}\right)dx\\
+&=2\cdot\frac23\cdot\frac14=\frac13.
+\end{aligned}
+\]
+对角线本身面积为零，不影响分区积分。结果严格正，说明有符号积分为零仅表示正负部分相消，不能据此推出绝对差的积分为零。
+
+\section*{例 923\quad 面积保持剪切下平行四边形指数差核的精确值}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $P$ 由参数 $0\le u,v\le1$ 经 $x=u+v$、$y=v$ 映成。证明
+\[
+\iint_P e^{x-y}\,dx\,dy=e-1,
+\]
+并证明该剪切变换保持面积。
+
+\paragraph{证明}
+
+映射 $\Phi(u,v)=(u+v,v)$ 的 Jacobi 矩阵为
+$\begin{pmatrix}1&1\\0&1\end{pmatrix}$，行列式等于1，所以绝对 Jacobi 为1。它是整个平面上的一一线性变换，且单位方形被映为平行四边形 $P$。换元公式得
+\[
+\iint_Pe^{x-y}\,dxdy
+=\int_0^1\int_0^1e^{(u+v)-v}\cdot1\,du\,dv
+=\int_0^1\int_0^1e^u\,du\,dv.
+\]
+内积分为 $\int_0^1e^udu=e-1$，外积分的区间长度为1，所以结果为 $e-1$。
+面积同理：
+$|P|=\iint_P1\,dxdy
+=\int_0^1\int_0^1|\det D\Phi|\,du\,dv=1$，等于原单位方形面积。这证明剪切虽然改变边角，但面积保持不变，同时 $x-y=u$ 使非分离的二维指数核化成只依赖一个参数的积分。若错误地把 $dxdy$ 直接当作 $du\,dv$ 而不检查 Jacobi，某些其他非面积保持的线性变换会给出错误结果；这里恰好因行列式为1可简化。
+
+\section*{例 924\quad 菱形区域坐标平方半径的绝对值几何积分}
+
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $D=\{(x,y):|x|+|y|\le1\}$。证明其面积为2，且
+\[
+\iint_D(x^2+y^2)\,dA=\frac23.
+\]
+并求区域内平均平方半径。
+
+\paragraph{证明}
+
+区域 $D$ 关于两坐标轴及坐标交换均对称，因此可只在第一象限三角形
+$T=\{x,y\ge0,x+y\le1\}$ 上计算，再乘4。第一象限三角形面积为
+$\int_0^1(1-x)dx=1/2$，故总面积为
+$|D|=4\cdot1/2=2$。
+对于积分核 $x^2+y^2$，在四个象限均相同，且 $T$ 关于交换 $x,y$ 对称，所以
+\[
+\iint_D(x^2+y^2)dA
+=4\iint_T(x^2+y^2)dA
+=8\iint_Tx^2dA.
+\]
+计算
+\[
+\iint_Tx^2dA
+=\int_0^1\int_0^{1-x}x^2dy\,dx
+=\int_0^1x^2(1-x)dx
+=\frac13-\frac14=\frac1{12}.
+\]
+因此总积分为 $8\cdot(1/12)=2/3$。
+区域内以均匀面积分布计算的平均平方半径是总积分除以面积，
+$\overline{r^2}=(2/3)/2=1/3$。菱形的对角线长度为2，最远顶点的半径为1，平均平方半径 $1/3$ 位于合理区间 $(0,1)$。
+
+\section*{例 925\quad 直圆柱体高度与径向平方耦合的三重积分}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $C=\{(x,y,z):x^2+y^2\le R^2,\ 0\le z\le H\}$，$R,H>0$。证明
+\[
+\iiint_C z(x^2+y^2)\,dV=\frac{\pi R^4H^2}{4}.
+\]
+须写出柱坐标换元的Jacobi因子。
+\paragraph{证明}
+区域 $C$ 是直圆柱体，用柱坐标
+$x=r\cos\theta$、$y=r\sin\theta$、$z=z$，其中
+$0\le r\le R$、$0\le\theta\le2\pi$、$0\le z\le H$。
+对平面部分
+$\partial(x,y)/\partial(r,\theta)
+=\begin{vmatrix}\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta\end{vmatrix}
+=r(\cos^2\theta+\sin^2\theta)=r$。
+加上未改变的 $z$ 坐标，三维 Jacobi 绝对值仍为 $r$，所以
+$dV=r\,dr\,d\theta\,dz$。
+由于
+$x^2+y^2=r^2$，被积函数变成 $zr^2$。区域有界、核连续，三重积分与变量换元合法：
+\[
+\begin{aligned}
+\iiint_Cz(x^2+y^2)dV
+&=\int_0^H\int_0^{2\pi}\int_0^R
+zr^2\cdot r\,dr\,d\theta\,dz\\
+&=\left(\int_0^Hz\,dz\right)
+\left(\int_0^{2\pi}d\theta\right)
+\left(\int_0^Rr^3dr\right)\\
+&=\frac{H^2}{2}\cdot2\pi\cdot\frac{R^4}{4}
+=\frac{\pi R^4H^2}{4}.
+\end{aligned}
+\]
+若漏掉柱坐标体积元中的因子 $r$，径向积分会变成 $\int r^2dr$ 而得到错误的 $R^3$ 尺度。正确结果必须具有 $R^4H^2$ 的量纲：核 $z(x^2+y^2)$ 的长度次数为3，体积元再提供长度次数3，总为6，右侧正是六次长度量纲。这个问题的区域与机制均不同于标准四面体的幂矩。
+% END PROOF BATCH: 078-新增921-925-区域形心与混合矩积分.tex
+% BEGIN PROOF BATCH: 079-新增926-930-空间曲面与有向积分.tex
+
+\chapter*{扩展证明题926--930：空间曲面与有向积分}
+
+\addcontentsline{toc}{chapter}{扩展证明题926--930}
+
+\section*{例 926\quad 空间圆柱螺旋线在旋转加线性场中的完整做功}
+
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设螺旋线 $C$ 的参数为
+$\mathbf r(t)=(R\cos t,R\sin t,ht)$，$0\le t\le2\pi$，其中 $R>0$、$h\in\mathbb R$。对向量场
+$\mathbf F=(-y,x,z)$，证明沿所给方向的第二类曲线积分
+$\int_C\mathbf F\cdot d\mathbf r=2\pi R^2+2\pi^2h^2$。
+
+\paragraph{证明}
+
+曲线光滑，参数方向明确，从 $t=0$ 到 $2\pi$，其切向量为
+$\mathbf r'(t)=(-R\sin t,R\cos t,h)$。
+沿曲线代入向量场：
+$\mathbf F(\mathbf r(t))=(-R\sin t,R\cos t,ht)$。
+所以做功积分按第二类曲线积分参数公式为
+\[
+\begin{aligned}
+\int_C\mathbf F\cdot d\mathbf r
+&=\int_0^{2\pi}\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)dt\\
+&=\int_0^{2\pi}\bigl[R^2\sin^2t+R^2\cos^2t+h^2t\bigr]dt\\
+&=\int_0^{2\pi}(R^2+h^2t)dt
+=2\pi R^2+\frac{h^2}{2}(2\pi)^2\\
+&=2\pi R^2+2\pi^2h^2.
+\end{aligned}
+\]
+其中旋转水平分量贡献 $2\pi R^2$；竖直分量是 $F_z=z=ht$ 与 $dz=hdt$ 的乘积积分，贡献 $2\pi^2h^2$。当 $h=0$，曲线闭合成水平圆周，结果只剩环流 $2\pi R^2$；当 $h\ne0$，螺旋线终点高度与起点不同，不能无条件把 Stokes 闭曲线公式直接套在这条开放曲线上。
+
+\section*{例 927\quad 直圆柱侧面高度平方密度的第一类曲面积分}
+
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设圆柱侧面
+$S=\{(x,y,z):x^2+y^2=R^2,\ 0\le z\le H\}$，其中 $R,H>0$。证明
+\[
+\iint_S z^2\,dS=\frac{2\pi R H^3}{3},
+\]
+并比较该结果与把 $dS$ 误当作平面面积元 $R\,d\theta dz$ 时的准确依据。
+
+\paragraph{证明}
+
+使用侧面参数化
+$\mathbf s(\theta,z)=(R\cos\theta,R\sin\theta,z)$，$0\le\theta\le2\pi$、$0\le z\le H$。两个切向量为
+$\mathbf s_\theta=(-R\sin\theta,R\cos\theta,0)$ 与
+$\mathbf s_z=(0,0,1)$。其叉积为
+$\mathbf s_\theta\times\mathbf s_z=(R\cos\theta,R\sin\theta,0)$，模长为
+$\|\mathbf s_\theta\times\mathbf s_z\|=R$。因此严格由第一类曲面积分面积公式可得
+$dS=R\,d\theta\,dz$，而不是未经证明的形式替换。
+因为被积函数在该参数化下为 $z^2$，有
+\[
+\begin{aligned}
+\iint_S z^2\,dS
+&=\int_0^{2\pi}\int_0^H z^2 R\,dz\,d\theta\\
+&=R\int_0^{2\pi}d\theta\int_0^H z^2dz
+=R\cdot2\pi\cdot\frac{H^3}{3}
+=\frac{2\pi R H^3}{3}.
+\end{aligned}
+\]
+圆柱侧面积为 $2\pi RH$，所以曲面上的平均 $z^2$ 值等于
+$(2\pi RH^3/3)/(2\pi RH)=H^2/3$，与高度变量在 $[0,H]$ 上均匀分布时的平均平方一致。这是第一类曲面积分，不需选择内外法向，方向不影响结果。
+
+\section*{例 928\quad 四面体闭曲面多项式通量的散度定理求值}
+
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设 $T=\{(x,y,z):x,y,z\ge0,\ x+y+z\le1\}$，边界取外法向，令 $\mathbf F=(x^2,y^2,z^2)$。证明
+\[
+\iint_{\partial T}\mathbf F\cdot n\,dS=\frac14.
+\]
+
+\paragraph{证明}
+
+向量场 $\mathbf F$ 为多项式向量场，在全空间连续可微，区域 $T$ 为有界四面体，边界分段光滑且取外法向，所以 Gauss 散度定理适用：
+\[
+\iint_{\partial T}\mathbf F\cdot n\,dS
+=\iiint_T\nabla\cdot\mathbf F\,dV.
+\]
+直接求散度，
+$\nabla\cdot\mathbf F
+=\partial_x(x^2)+\partial_y(y^2)+\partial_z(z^2)
+=2x+2y+2z$。
+所以通量为
+$2\iiint_T(x+y+z)dV$。
+区域关于任意坐标置换对称，因此三个一阶矩相等，记
+$I=\iiint_Tx\,dV$。按 $z$ 和 $y$ 逐次积分：
+\[
+\begin{aligned}
+I&=\int_0^1\int_0^{1-x}\int_0^{1-x-y}x\,dz\,dy\,dx\\
+&=\int_0^1\int_0^{1-x}x(1-x-y)\,dy\,dx\\
+&=\frac12\int_0^1x(1-x)^2dx.
+\end{aligned}
+\]
+展开多项式，积分为
+$\int_0^1x(1-x)^2dx=\int_0^1(x-2x^2+x^3)dx
+=1/2-2/3+1/4=1/12$，因此 $I=1/24$。
+于是
+$\iiint_T(x+y+z)dV=3I=1/8$，总通量为 $2\cdot1/8=1/4$。若逐面计算，三个坐标面由于相应外法向只选出在该面为零的场分量而贡献零，斜面贡献全部正通量，与结果相容。
+
+\section*{例 929\quad 圆锥侧面高度一阶矩与斜面积因子}
+
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设圆锥侧面 $S$ 由
+$z=h(1-r/R)$、$0\le r\le R$、$0\le\theta<2\pi$ 描述，其中 $R,h>0$。证明第一类曲面积分
+\[
+\iint_Sz\,dS
+=\frac{\pi hR^2}{3}\sqrt{1+\frac{h^2}{R^2}}.
+\]
+
+\paragraph{证明}
+
+圆锥侧面参数化为
+$\mathbf s(r,\theta)=(r\cos\theta,r\sin\theta,h(1-r/R))$。
+两切向量为
+$\mathbf s_r=(\cos\theta,\sin\theta,-h/R)$、
+$\mathbf s_\theta=(-r\sin\theta,r\cos\theta,0)$。
+计算它们的叉积模：
+\[
+\|\mathbf s_r\times\mathbf s_\theta\|
+=r\sqrt{1+(h/R)^2},
+\]
+因为两向量正交，长度分别为
+$\sqrt{1+h^2/R^2}$ 与 $r$。圆锥顶点 $r=0$ 仅为单点，零面积，不影响积分。
+因此
+\[
+\begin{aligned}
+\iint_S z\,dS
+&=\int_0^{2\pi}\int_0^R h(1-r/R)
+\,r\sqrt{1+h^2/R^2}\,dr\,d\theta\\
+&=2\pi h\sqrt{1+h^2/R^2}
+\int_0^R\left(r-\frac{r^2}{R}\right)dr\\
+&=2\pi h\sqrt{1+h^2/R^2}
+\left(\frac{R^2}{2}-\frac{R^2}{3}\right)\\
+&=\frac{\pi hR^2}{3}\sqrt{1+h^2/R^2}.
+\end{aligned}
+\]
+圆锥侧面积为
+$\pi R\sqrt{R^2+h^2}=\pi R^2\sqrt{1+h^2/R^2}$，所以侧面平均高度为
+$(\iint_Sz\,dS)/|S|=h/3$，并不是普通截锥体的体积平均高度。该结果给出一个可独立核对的几何解释。
+
+\section*{例 930\quad 偏心圆周上三次场环流的二阶面积矩公式}
+
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设圆 $C:(x-a)^2+y^2=R^2$ 逆时针取向，其中 $a\in\mathbb R$、$R>0$。证明
+\[
+\oint_C x^3\,dy
+=3\pi R^2a^2+\frac{3\pi R^4}{4}.
+\]
+
+\paragraph{证明}
+
+取平面向量场 $P(x,y)=0$、$Q(x,y)=x^3$，它在全平面连续可微，所给曲线为简单闭曲线且逆时针取向。由 Green 公式，
+\[
+\oint_Cx^3dy=\iint_D\frac{\partial(x^3)}{\partial x}dA
+=3\iint_Dx^2dA,
+\]
+其中 $D=\{(x,y):(x-a)^2+y^2\le R^2\}$。
+令 $u=x-a$、$v=y$，该平移换元 Jacobi 为1，圆盘变成
+$u^2+v^2\le R^2$，且
+$x^2=(u+a)^2=u^2+2au+a^2$。于是
+\[
+\iint_Dx^2dA
+=\iint_{u^2+v^2\le R^2}u^2\,dudv
++2a\iint u\,dudv+a^2\pi R^2.
+\]
+中间项因圆盘关于 $u\mapsto-u$ 对称为零。第一项用极坐标计算：
+\[
+\iint u^2\,dudv
+=\int_0^{2\pi}\!\int_0^R
+r^2\cos^2\theta\cdot r\,dr\,d\theta
+=\left(\frac{R^4}{4}\right)\pi
+=\frac{\pi R^4}{4}.
+\]
+所以
+$\oint_Cx^3dy
+=3[\pi R^4/4+a^2\pi R^2]
+=3\pi R^2a^2+3\pi R^4/4$。
+若将圆周方向反转，结果必须取负，因为第二类曲线积分依赖取向。
+% END PROOF BATCH: 079-新增926-930-空间曲面与有向积分.tex
+% BEGIN PROOF BATCH: 080-新增931-935-级数与乘积精确判别.tex
+
+\chapter*{扩展证明题931--935：级数与乘积判别}
+
+\addcontentsline{toc}{chapter}{扩展证明题931--935}
+
+\section*{例 931\quad 中心二项式系数幂级数的两端严格敛散差异}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义
+$a_n=\binom{2n}{n}/4^n$（$n\ge0$），考虑实幂级数
+$\sum_{n=0}^\infty a_nx^n$。证明收敛半径为1，$x=1$ 时发散，而 $x=-1$ 时条件收敛。不得使用 Stirling 公式。
+\paragraph{证明}
+所有 $a_n>0$。求比：
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{\binom{2n+2}{n+1}/4^{n+1}}{\binom{2n}{n}/4^n}
+=\frac{(2n+2)(2n+1)}{4(n+1)^2}
+=\frac{2n+1}{2n+2}
+=1-\frac1{2n+2}.
+\]
+因此 $a_{n+1}/a_n\to1$，由比值判别法，幂级数在 $|x|<1$ 绝对收敛，在 $|x|>1$ 发散，半径恰为1。
+在 $x=1$，需证明 $\sum a_n$ 发散。二项式系数 $\binom{2n}{k}$ 中最大值出现在 $k=n$，且共有 $2n+1$ 个非负项，总和
+$\sum_{k=0}^{2n}\binom{2n}{k}=2^{2n}=4^n$。因此
+$(2n+1)\binom{2n}{n}\ge4^n$，即
+$a_n\ge1/(2n+1)$。后者的正项级数发散（与调和级数比较），故 $\sum a_n$ 发散。
+在 $x=-1$，级数为
+$\sum(-1)^na_n$。上面精确比值
+$a_{n+1}/a_n=(2n+1)/(2n+2)<1$，所以 $a_n$ 严格递减。还需证明 $a_n\to0$：对 $n\ge1$，
+\[
+\ln a_n=\sum_{k=0}^{n-1}\ln\left(1-\frac1{2k+2}\right)
+\le-\sum_{k=0}^{n-1}\frac1{2k+2},
+\]
+因为 $\ln(1-t)\le-t$ 对 $0<t<1$ 成立。右侧等于
+$-\frac12\sum_{j=1}^n1/j\to-\infty$，所以
+$a_n\to0$。由 Leibniz 交错级数判别法，
+$\sum(-1)^na_n$ 收敛；但其绝对值级数就是发散的 $\sum a_n$，故只能条件收敛。
+证明既给出半径，也严密区分两个端点的不同性质，不依赖阶乘/自幂系数的旧题机制。
+\section*{例 932\quad 平方稀疏指数幂级数的单位收敛圆边界分类}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+证明实幂级数型函数
+$S(x)=\sum_{n=1}^\infty x^{n^2}$
+当且仅当 $|x|<1$ 绝对收敛；当 $x=1$ 或 $x=-1$ 时均发散。
+
+\paragraph{证明}
+
+当 $|x|<1$，记 $r=|x|\in[0,1)$。对 $n\ge1$ 有 $n^2\ge n$，故
+$|x^{n^2}|=r^{n^2}\le r^n$（当 $r=0$ 也成立）。几何级数
+$\sum_{n=1}^\infty r^n$ 收敛，所以由正项比较判别法，
+$\sum x^{n^2}$ 绝对收敛。
+当 $|x|>1$，通项绝对值
+$|x|^{n^2}\to+\infty$，故通项不趋零，级数发散。
+当 $x=1$，每项为1，显然通项不趋零。对 $x=-1$，因为 $n^2$ 与 $n$ 具有相同奇偶性，故
+$(-1)^{n^2}=(-1)^n$，通项在正负1之间交替，同样不趋零，级数也发散。
+因此完整实收敛集合为 $(-1,1)$，收敛半径为1。此幂级数中仅在平方数次数上出现非零系数，即令普通系数 $c_k$ 在 $k=n^2$ 时为1、其余为0，故它不是把所有整数幂都纳入的几何级数；但收敛性的比较仍可由 $n^2\ge n$ 严格控制。
+
+\section*{例 933\quad 微小余弦损失的幂参数正级数判别}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+对 $p>0$，考察正项级数
+$\sum_{n=1}^\infty[1-\cos(n^{-p})]$。证明它收敛当且仅当 $p>1/2$，并说明临界 $p=1/2$ 时发散。
+
+\paragraph{证明}
+
+对任意实数 $t$ 有
+$1-\cos t=2\sin^2(t/2)\ge0$。由
+$\lim_{t\to0}(1-\cos t)/t^2=1/2$，存在 $\delta>0$ 与正常数 $c_1,c_2$，使对 $|t|\le\delta$ 有
+$c_1t^2\le1-\cos t\le c_2t^2$。例如可取足够小 $\delta$ 使
+$1/4\le(1-\cos t)/t^2\le3/4$，因为该比值在零点的极限为1/2。
+当 $p>0$，有 $n^{-p}\to0$，故存在 $N$，对所有 $n\ge N$ 都满足上述双边比较：
+\[
+c_1n^{-2p}\le1-\cos(n^{-p})\le c_2n^{-2p}.
+\]
+两级数都是非负项级数，有限前几项不影响敛散，因此原级数与标准 $p$ 级数
+$\sum n^{-2p}$ 同敛散。后者当且仅当
+$2p>1$，即 $p>1/2$ 收敛；当 $p=1/2$ 时相当于调和级数 $\sum1/n$，发散；$0<p<1/2$ 时衰减更慢也发散。
+这里的收敛阈值来自三角函数在零点的二阶消失，而不是余弦本身的振荡抵消。
+
+\section*{例 934\quad 交错二项倒数和的精确单位分母公式}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+设整数 $n\ge0$，证明有限恒等式
+\[
+\sum_{k=0}^n(-1)^k\binom nk\frac1{k+1}=\frac1{n+1}.
+\]
+并证明左侧尽管有交错符号仍始终为正。
+
+\paragraph{证明}
+
+由二项式定理，对于任意 $x\in[0,1]$，
+$(1-x)^n=\sum_{k=0}^n(-1)^k\binom nk x^k$。
+右侧为有限求和，允许逐项在 $[0,1]$ 积分，没有任何无穷级数换序问题：
+\[
+\int_0^1(1-x)^n dx
+=\sum_{k=0}^n(-1)^k\binom nk\int_0^1x^kdx
+=\sum_{k=0}^n(-1)^k\binom nk\frac1{k+1}.
+\]
+左侧作换元 $u=1-x$，得到
+$\int_0^1u^ndu=1/(n+1)$。因此恒等式成立。
+因为 $n\ge0$，有 $n+1>0$，所以右侧严格正，证明交错有限和的正性。若 $n=0$，唯一项为1，与 $1/(n+1)=1$ 一致。这个推导同时把组合系数的交错符号整体组织成非负积分核 $(1-x)^n$；直接逐项估计正负项会丢失精确抵消结构。
+
+\section*{例 935\quad 无限正因子乘积的收敛存在与严格上下界}
+
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+
+\paragraph{题目}
+
+定义
+$P_N=\prod_{n=1}^N(1+n^{-2})$。证明 $P_N$ 严格递增但有上界，因此收敛到有限实数 $P>1$；并证明
+\[
+2\le P\le\exp\left(\sum_{n=1}^\infty n^{-2}\right).
+\]
+
+\paragraph{证明}
+
+因每个因子 $1+n^{-2}>1$，所以
+$P_{N+1}=P_N(1+(N+1)^{-2})>P_N$，因此序列严格递增。又首个因子是 $1+1=2$，所以 $P_N\ge2$ 对所有 $N\ge1$ 成立。
+为证明有上界，对任意 $u\ge0$，基本不等式 $\ln(1+u)\le u$ 成立，理由是
+$\ln(1+u)=\int_0^u(1+t)^{-1}dt\le\int_0^u1dt=u$。
+故
+\[
+\ln P_N=\sum_{n=1}^N\ln(1+n^{-2})
+\le\sum_{n=1}^Nn^{-2}
+\le\sum_{n=1}^\infty n^{-2}.
+\]
+右侧是收敛的正项 $p=2$ 级数，记其和为 $S<\infty$。指数化后
+$P_N\le e^S$，得到序列统一有限上界。
+由实数单调有界收敛定理，$P_N\to P\in[2,e^S]$，特别 $P>1$。这同时证明所谓无限乘积 $\prod_{n=1}^\infty(1+n^{-2})$ 作为有限正极限是有定义的，而不需要知道其精确闭式。
+% END PROOF BATCH: 080-新增931-935-级数与乘积精确判别.tex

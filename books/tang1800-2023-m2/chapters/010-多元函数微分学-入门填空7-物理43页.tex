@@ -1,0 +1,34 @@
+% 原书：2023 汤家凤接力题典1800·数学二；物理43页。
+% 原书同时出现φ(x,y)与φ(x+z)，自变量数不一致，忠实保留并于QA标注待官方核定。
+\section{多元函数微分学：原印条件待核题}
+\problem{多元函数入门填空7}{43}
+设 $z=\varphi(x,y)$ 及
+$y+z=\varphi(x+z)$，其中 $\varphi$ 连续可导，
+则 $\dfrac{\mathrm dz}{\mathrm dx}=\underline{\hspace{25mm}}$。
+\end{tcolorbox}
+\begin{solution}
+原印以同一符号表示一元、二元函数。按各式自变量记为
+\(z=\Phi(x,y)\) 与 \(y+z=\psi(x+z)\)。在可微解支上记
+\(A=\Phi_x(x,y), B=\Phi_y(x,y), C=\psi'(x+z)\)。
+将两式对 \(x\) 作全导数，得到
+\[
+z'=A+By',\qquad y'+z'=C(1+z').
+\]
+消去 \(y'\) 得 \([1+B(1-C)]z'=A+BC\)。
+取残差 \(z-\Phi(x,y)\) 与 \(y+z-\psi(x+z)\)，它们对 \((y,z)\) 的雅可比矩阵和行列式为
+\[
+\begin{pmatrix}-B&1\\1&1-C\end{pmatrix},
+\qquad \det=-[1+B(1-C)].
+\]
+它非零时，隐函数定理保证局部存在唯一可微解支，且
+\[
+\boxed{\frac{\mathrm dz}{\mathrm dx}=\frac{A+BC}{1+B(1-C)}}.
+\]
+行列式为零时，若有限的 \(z'\) 存在，消元式要求 \(A+BC=0\)。
+若该条件满足，一阶关系不给出 \(z'\) 的取值，还须考察原方程。
+例如在上述一元、二元分别记号下，取 \(\Phi(x,y)=y,\ \psi(s)=2s\) 时，
+消元得到 \(0=2x\)，所以没有定义在 \(x=0\) 邻域上的解支。
+若取 \(\Phi(x,y)=y-2x,\ \psi(s)=2s\)，联立两式只要求 \(y=2x+z\)，
+此时任意可微 \(z(x)\) 都可以，导数由所选分支决定。
+\end{solution}
+

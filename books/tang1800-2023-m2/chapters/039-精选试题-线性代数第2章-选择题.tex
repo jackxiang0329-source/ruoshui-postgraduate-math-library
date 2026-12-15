@@ -1,0 +1,247 @@
+% >>> SOURCE chapters/线性代数/128-精选线性代数填空12至17选择1至5物理144页.tex
+% 原书2023汤家凤1800数学二，物理第144页；逐题独立解答；未经过出版社答案册终审。
+\section{精选试题·线性代数（原PDF物理144页）}
+
+\problem{精选试题线性代数填空12}{144}
+设 $A=\begin{pmatrix}1&3&3\\-1&3&2\\2&0&t\\1&9&t+7\end{pmatrix}$，$B$ 为三阶非零矩阵且 $AB=O$，求 $t$。
+\end{tcolorbox}
+\begin{solution}
+$B\ne O$，故它至少有一列非零；由 $AB=O$ 知该列在 $\ker A$ 中。
+$A$ 的前三行所成行列式为 $6(t-1)$，故必须有 $t=1$。
+反过来，$t=1$ 时直接计算得 $v=(3,5,-6)^{\mathsf T}\in\ker A$。
+取 $B=(v,0,0)$ 即满足条件，故 $\boxed{t=1}$。
+\end{solution}
+
+\problem{精选试题线性代数填空13}{144}
+三阶矩阵 $A$ 的特征值为 $2,3,\lambda$，若 $|2A|=-48$，求 $\lambda$。
+\end{tcolorbox}
+\begin{solution}
+$|2A|=2^3|A|=8(2\cdot3\lambda)=48\lambda$，故 $\boxed{\lambda=-1}$。
+\end{solution}
+
+\problem{精选试题线性代数填空14}{144}
+求矩阵 $A=\begin{pmatrix}0&-2&-2\\2&2&-2\\-2&-2&2\end{pmatrix}$
+的非零特征值。
+\end{tcolorbox}
+\begin{solution}
+特征行列式为
+\[
+\det(\lambda E-A)=
+\begin{vmatrix}\lambda&2&2\\-2&\lambda-2&2\\2&2&\lambda-2\end{vmatrix}
+=\lambda^2(\lambda-4).
+\]
+因此唯一的非零特征值是 $\boxed{4}$。
+\end{solution}
+
+\problem{精选试题线性代数填空15}{144}
+已知 $A=\begin{pmatrix}0&-2&a\\1&3&5\\0&0&2\end{pmatrix}$ 有三个线性无关的特征向量，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+左上 $2\times2$ 块的特征值为 $1,2$，故 $A$ 的特征值为 $1,2,2$。为有三个线性无关特征向量，$\dim\ker(A-2E)=2$，即 $\operatorname{rank}(A-2E)=1$。其前两行 $(-2,-2,a)$ 与 $(1,1,5)$ 必须成比例，由此 $a=-10$。答案 $\boxed{-10}$。
+在 \(a=-10\) 时，\(2\) 的特征空间维数为 \(2\)，而 \(1\) 为单特征值，
+因此两个特征空间的基合起来恰有三个线性无关的特征向量，条件充分。
+\end{solution}
+
+\problem{精选试题线性代数填空16}{144}
+矩阵 $\begin{pmatrix}22&31\\y&x\end{pmatrix}$ 与 $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ 相似，求 $x,y$。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵迹相同：$22+x=5$，故 $x=-17$；行列式相同：$22(-17)-31y=-2$，解得 $y=-12$。二阶矩阵有相同特征多项式且这里特征根不同，确实相似。故 $\boxed{x=-17,\ y=-12}$。
+\end{solution}
+
+\problem{精选试题线性代数填空17}{144}
+已知 $A=\begin{pmatrix}1&-1&a\\1&3&5\\0&0&2\end{pmatrix}$ 只有两个线性无关的特征向量，求其三个特征值与 $a$。
+\end{tcolorbox}
+\begin{solution}
+左上块特征多项式 $(t-2)^2$，故三个特征值都是 $\boxed{2,2,2}$。只有两个线性无关特征向量等价于 $\dim\ker(A-2E)=2$，而 $A-2E$ 的非零行是 $(-1,-1,a),(1,1,5)$；它们线性相关当且仅当 $a=-5$。故 $\boxed{a=-5}$。
+\end{solution}
+
+\problem{精选试题线性代数选择1}{144}
+已知 $2n$ 阶行列式 $D$ 中某一列的所有元素及其对应余子式均等于 $a$，求 $D$。选项：(A)$0$；(B)$a^2$；(C)$-a^2$；(D)$na^2$。
+\end{tcolorbox}
+\begin{solution}
+按该列展开得到 $D=a^2\sum_{i=1}^{2n}(-1)^{i+j}=0$，因为相邻两项抵消，故 $\boxed{\mathrm A}$。注意这里题面说的是余子式而不是代数余子式。
+\end{solution}
+
+\problem{精选试题线性代数选择2}{144}
+行列式 $|A|\ne0$ 的充要条件是哪项？
+（A）$A$ 中所有元素非零；
+（B）$A$ 中至少有 $n$ 个元素非零；
+（C）$A$ 的任意两行元素不成比例；
+（D）以 $|A|$ 为系数行列式的线性方程组有唯一解。
+\end{tcolorbox}
+\begin{solution}
+$|A|\ne0$ 当且仅当系数矩阵 $A$ 可逆。
+这等价于对任意右端项，线性方程组都有唯一解。
+反之，只要某个右端项对应的方程组有唯一解，其齐次方程就只能有零解，
+也推出 $A$ 可逆。故选 $\boxed{\mathrm D}$。
+
+例如 \(A=\begin{pmatrix}1&1&1\\1&2&3\\2&3&4\end{pmatrix}\) 的九个元素均非零、
+任意两行不成比例，但第三行等于前两行之和，故 \(\det A=0\)。
+此例排除（A）、（B）、（C）的充分性。
+另一方面，单位矩阵在 \(n\ge2\) 时有零元素，
+也说明（A）中的非零条件并非必要。
+\end{solution}
+
+\problem{精选试题线性代数选择3}{144}
+设 $A$ 为 $n$ 阶方阵，$r(A)=r<n$。关于其 $n$ 个行向量哪项一定正确？(A)必有 $r$ 个行向量线性无关；(B)任意 $r$ 个线性无关；(C)任意 $r$ 个构成极大线性无关组；(D)任何一行均可由其他 $r$ 行表示。
+\end{tcolorbox}
+\begin{solution}
+秩为 $r$ 意味着存在 $r$ 个行向量线性无关，而非任取均可，故 $\boxed{\mathrm A}$。
+以秩 \(1\) 的矩阵 \(\operatorname{diag}(1,0)\) 为例，
+零行不能构成极大无关组，首行也不能由余下的零行线性表示，同时排除（B）（C）（D）。
+\end{solution}
+
+\problem{精选试题线性代数选择4}{144}
+设 $A$ 为 $n$ 阶方阵，$B$ 由 $A$ 经过若干次初等变换得到。
+（A）$|A|=|B|$；
+（B）$|A|\ne|B|$；
+（C）若 $|A|=0$，则一定有 $|B|=0$；
+（D）若 $|A|>0$，则一定有 $|B|>0$。
+\end{tcolorbox}
+\begin{solution}
+每次初等变换都相当于左乘或右乘可逆矩阵，因此保秩，
+也只会把行列式乘上非零因子。故 $|A|=0$ 必推出 $|B|=0$，选（C）。
+例如 $A=E$ 时，一次倍乘使行列式变为 $2$，一次乘以 $-1$
+使它变为 $-1$，而一次行加法保持其值不变，故其余选项均不必成立。
+\end{solution}
+
+\problem{精选试题线性代数选择5}{144--145}
+向量组(I) $\alpha_1,\ldots,\alpha_r$ 可由向量组(II) $\beta_1,\ldots,\beta_s$ 线性表示。哪项必然成立？(A)若 $\alpha_i$ 线性无关则 $r\le s$；(B)若 $\alpha_i$ 线性相关则 $r\le s$；(C)若 $\beta_j$ 线性无关则 $r\le s$；(D)若 $\beta_j$ 线性相关则 $r\le s$。
+\end{tcolorbox}
+\begin{solution}
+$\operatorname{span}(\alpha_i)\subseteq\operatorname{span}(\beta_j)$，故 $\operatorname{rank}(\alpha)\le\operatorname{rank}(\beta)\le s$。若 $\alpha_i$ 线性无关，则 $r=\operatorname{rank}(\alpha)\le s$。其他情形不保证。$\boxed{\mathrm A}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/128-精选线性代数填空12至17选择1至5物理144页.tex
+
+
+% >>> SOURCE chapters/线性代数/129-精选线性代数选择6至13物理145页.tex
+% 2023汤家凤1800题数学二原PDF物理第145页；疑点另列隔离。
+\section{精选试题·线性代数（原PDF物理145页）}
+
+\problem{精选试题线性代数选择6}{145}
+设 $A$ 为 $n\times m$ 矩阵、$B$ 为 $m\times n$ 矩阵、$E$ 是 $n$ 阶单位矩阵，若 $AB=E$，则哪项必成立？(A)$B$ 的行向量组线性无关；(B)$B$ 的列向量组线性无关；(C)$A^{-1}=B$；(D)$|AB|=|A||B|$。
+\end{tcolorbox}
+\begin{solution}
+$\operatorname{rank}(AB)=n$，故 $\operatorname{rank}(B)\ge n$；$B$ 只有 $n$ 列，故列满秩。$\boxed{\mathrm B}$。其余选项要求未必成立的方阵前提或行满秩。
+
+取 \(n=1,m=2\)、\(A=(1,0)\)、\(B=(1,0)^{\mathsf T}\)。
+此时 \(AB=(1)\)，但 \(B\) 的两行线性相关，且 \(A,B\) 均非方阵，
+所以普通逆矩阵与行列式的表述不能作为题设下的结论。
+\end{solution}
+
+\problem{精选试题线性代数选择7}{145}
+非齐次方程组 $AX=b$ 中未知量数为 $n$、方程数为 $m$、系数矩阵秩为 $r$，哪项必成立？(A)$r=m$ 时有解；(B)$r=n$ 时有唯一解；(C)$m=n$ 时有唯一解；(D)$r<n$ 时有无穷多解。
+\end{tcolorbox}
+\begin{solution}
+$r=m$ 时列空间为 $\mathbb R^m$，故任意 $b$ 都属于列空间，方程必有解。$r=n$ 时仍可能无解，$r<n$ 时亦可能无解。答案 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{精选试题线性代数选择8}{145}
+设 $A$ 为 $n\times m$ 矩阵且 $r(A)=n<m$。哪项正确？
+（A）若 $AB=AC$，则 $A=C$；
+（B）若 $BA=CA$，则 $B=C$；
+（C）$A$ 的任意 $n$ 个列向量线性无关；
+（D）$A$ 的任意 $n$ 个行向量线性相关。
+\end{tcolorbox}
+\begin{solution}
+$A$ 满行秩，存在右逆 $R$ 使 $AR=E_n$。若 $BA=CA$，右乘 $R$ 即得 $B=C$，
+故选 $\boxed{\mathrm B}$。
+原印（A）写作“$A=C$”。例如取 $A=(1,0)$、$B=C=O_{2\times2}$，
+有 $AB=AC$，但 $A$ 与 $C$ 的尺寸不同，不可能相等。
+即使将（A）末尾改作“$B=C$”，取同一个 $A$、
+$B=O_{2\times2}$、$C=\operatorname{diag}(0,1)$ 仍可否定。
+$A$ 含零列，否定（C）；而满行秩使全部 $n$ 个行向量无关，否定（D）。
+\end{solution}
+
+\problem{精选试题线性代数选择9}{145}
+设 $\alpha_1,\alpha_2,\alpha_3$ 是 $AX=0$ 的基础解系，则该方程组的基础解系还可表示成（\quad）。
+\begin{enumerate}[label=(\Alph*),nosep]
+\item $\alpha_1,\alpha_2,\alpha_3$ 的一个等价向量组；
+\item $\alpha_1,\alpha_2,\alpha_3$ 的一个等秩向量组；
+\item $\alpha_1,\alpha_2+\alpha_3,\alpha_1+\alpha_2+\alpha_3$；
+\item $\alpha_1-\alpha_2,\alpha_2-\alpha_3,\alpha_3-\alpha_1$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 $V=\ker A=\operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}$，其维数为 $3$。
+与原组等价且含三个向量的组，张成 $V$，因维数为 $3$ 必线性无关，故可作为基础解系。这是（A）的成立情形；若允许等价组含更多向量，等价本身不能保证该组线性无关，例如可在原组后添一个零向量。原印称“一个等价向量组”，取三个向量时可选 $\boxed{\mathrm A}$。
+
+仅等秩无法保证张成的是 $V$。如 $A=(0,0,0,1)$，原组取 $e_1,e_2,e_3$，等秩组 $e_1,e_2,e_4$ 就含有非解向量。（C）的第三个向量等于前两个之和；（D）的三个向量之和为零，均相关。
+\end{solution}
+
+\problem{精选试题线性代数选择10}{145}
+向量组 $\alpha_1,\ldots,\alpha_s$ 线性无关的充分必要条件为何？(A)各向量均非零；(B)任意两向量分量不成比例；(C)其中任意一个向量均不能由其余 $s-1$ 个向量线性表示；(D)含有某部分向量线性无关。
+\end{tcolorbox}
+\begin{solution}
+线性相关当且仅当存在某个向量可由其余向量线性表示（在非平凡线性关系中对一个非零系数解出），故否定这一条件就是线性无关。答案 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{精选试题线性代数选择11}{145}
+设矩阵 $A_{m\times n}$ 满足 $r(A)=m<n$，$E_m$ 为
+$m$ 阶单位矩阵，下述结论中正确的是（\quad）。
+
+(A) $A$ 通过初等行变换必可化为 $[E_m,\ O]$ 的形式；
+
+(B) $A$ 的任意 $m$ 阶子式不等于零；
+
+(C) $A$ 的任意 $m$ 个列向量必线性无关；
+
+(D) 非齐次线性方程组 $AX=b$ 一定有无穷多解。
+\end{tcolorbox}
+\begin{solution}
+因为 $\operatorname{rank}A=m$，列空间是整个
+$\mathbb R^m$。因此对任意 $b\in\mathbb R^m$，
+$AX=b$ 一定有至少一个特解 $x_0$。又由秩--零化度定理
+\[
+\dim\ker A=n-\operatorname{rank}A=n-m>0.
+\]
+故存在非零向量 $v\in\ker A$，而
+$x_0+t v$（$t\in\mathbb R$）是两两不同的无限多个解。
+所以 $\boxed{\mathrm D}$ 正确。
+
+其余选项不能由满行秩推出：(A) 初等\emph{行}变换
+不改变列的顺序，不能确保主元恰落在前 $m$ 列；
+取 $m=1,n=2,A=[0\ \ 1]$ 即是反例。
+(B)、(C) 也要求\emph{任意}选取的 $m$ 列线性无关，
+而满行秩仅保证\emph{存在} $m$ 个线性无关的列；
+例如 $A=[E_m,\ O]$ 本身就有零列。
+因此单选唯一答案为 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{精选试题线性代数选择12}{145}
+设 $A=\begin{pmatrix}3&a+2&4\\5&a&a+5\\1&-1&2\end{pmatrix}$。
+若齐次方程组 $AX=0$ 的任一非零解均可用 $\alpha$ 线性表示，求 $a$。
+（A）$3$；（B）$5$；（C）$3$ 或 $-5$；（D）$5$ 或 $-3$。
+\end{tcolorbox}
+\begin{solution}
+按题目通常意图，$AX=0$ 有非零解且这些解都在同一条直线上。
+这等价于 $\dim\ker A=1$，即 $r(A)=2$。
+展开得 $\det A=(a-3)(a+5)$。当 $a=3$ 或 $-5$ 时，第一、三行的
+前两列构成的子式为 $-a-5$，在 $a=3$ 时非零；在 $a=-5$ 时，
+第一、三行的第一、三列构成的子式为 $3\cdot2-4=2\ne0$。
+所以两种参数下秩均为 $2$，选（C）。
+若按字面不要求非零解存在，$a\notin\{3,-5\}$ 时全称条件也会空真，
+故须明确非零解存在这一前提。
+若题中的 \(\alpha\) 意指某个给定的非零向量，两种候选参数还需核对方向：
+\(a=3\) 时零空间由 \((-7,1,4)^{\mathsf T}\) 张成，
+\(a=-5\) 时零空间由 \((1,1,0)^{\mathsf T}\) 张成。
+原印没有给出 \(\alpha\) 的坐标，因此按存在某个生成向量理解才可直接选择（C）。
+\end{solution}
+
+\problem{精选试题线性代数选择13}{145}
+已知 $\alpha_1=(1,0,1)^T$、$\alpha_2=(-2,0,1)^T$ 均为 $AX=0$ 的解，以下哪一个系数矩阵可满足？(A)$\begin{pmatrix}1&2&3\\3&1&2\\2&1&1\end{pmatrix}$；(B)$\begin{pmatrix}-1&2&1\\0&2&0\\0&1&0\end{pmatrix}$；(C)$\begin{pmatrix}0&-1&0\\0&2&0\end{pmatrix}$；(D)$\begin{pmatrix}-1&2&1\\1&2&3\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+两解线性无关，张成 $xz$ 平面；每一行必须与之正交，故每行仅第二个分量可非零。四项仅 (C) 满足，故 $\boxed{\mathrm C}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/129-精选线性代数选择6至13物理145页.tex
+
+
+% >>> SOURCE chapters/线性代数/147-历史补录精选线性选择11物理145页.tex
+% 原PDF物理145页（印刷137页），精选试题线性代数选择11。
+\section{精选线性代数：满行秩非齐次方程解集}
+
+% <<< SOURCE chapters/线性代数/147-历史补录精选线性选择11物理145页.tex

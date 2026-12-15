@@ -1,0 +1,1807 @@
+% 原书同一强化章节多份分卷合并，题干、已有解答及源注释不抹除。
+\section{强化高等数学第13章：多元函数微分学}
+
+\subsection{原书 PDF 物理第79页}
+% 2025张宇1000题数学二·强化篇第13章多元函数微分学，原PDF物理79—80页，第1—21题，4与5题多小问，全部选择项。新增解析0。
+% 原归档标题：强化篇第13章 多元函数微分学（1—21）
+\problem{强化高数第13章·1}{79}
+设函数 $f(x,y)=|x|+y|y|$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f_x'(0,0)$ 存在，$f_y'(0,0)$ 存在
+\item $f_x'(0,0)$ 存在，$f_y'(0,0)$ 不存在
+\item $f_x'(0,0)$ 不存在，$f_y'(0,0)$ 存在
+\item $f_x'(0,0)$ 不存在，$f_y'(0,0)$ 不存在
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f(h,0)=|h|\)，故
+\(\frac{f(h,0)-f(0,0)}h=\frac{|h|}h\) 左右极限不等，
+\(f_x(0,0)\) 不存在。
+而 \(f(0,k)=k|k|\)，所以
+\(\frac{f(0,k)-f(0,0)}k=|k|\to0\)，
+\(f_y(0,0)=0\)。选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·2}{79}
+设函数
+\[
+f(x,y)=\begin{cases}
+\sin x\cos y,&x\ne0,\\
+1-\cos y,&x=0,
+\end{cases}
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f_x'(0,0)=0$
+\item $\displaystyle\lim_{x\to0}\lim_{y\to0}f(x,y)=0$
+\item $f_{yx}''(0,0)=1$
+\item $f_y'(0,0)=1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(y=0\) 上，\(f(x,0)=\sin x\) 对所有 \(x\) 成立，故
+\(f_x(0,0)=1\)。沿 \(x=0\)，有 \(f(0,y)=1-\cos y\)，故 \(f_y(0,0)=0\)。
+对固定 \(x\ne0\)，先令 \(y\to0\) 得 \(\sin x\)，再令 \(x\to0\) 得 \(0\)，所以 (B) 正确。
+
+对所有 \(x\)，均有 \(f_y(x,0)=0\)，因此
+\(\partial_x(\partial_y f)(0,0)=0\)。
+反过来，固定足够小的 \(y\ne0\) 时，关于 \(h\) 的差商为
+\[
+\frac{f(h,y)-f(0,y)}{h}
+=\cos y\,\frac{\sin h}{h}-\frac{1-\cos y}{h}.
+\]
+因 \(1-\cos y>0\)，差商没有有限极限，
+故邻近原点的 \(f_x(0,y)\) 不存在，\(\partial_y(\partial_x f)(0,0)\) 也无从定义。
+无论采用哪种混合偏导下标顺序，(C) 的数值 \(1\) 均不成立。
+选择 \(\boxed{\mathrm B}\)。
+
+实际上联合极限也为 \(0\)，而且 \(f\) 在原点可微。
+令 \(r=\sqrt{x^2+y^2}\)。当 \(x\ne0\)，
+\(\sin x\cos y-x=(\sin x-x)\cos y+x(\cos y-1)=O(r^3)\)；
+当 \(x=0\)，有 \(1-\cos y=O(r^2)\)。
+因此 \(f(x,y)-x=o(r)\)，全微分为 \(\mathrm dx\)。
+原点的可微性只约束这一个点的余项，并不要求邻近的 \(f_x(0,y)\) 存在。
+\end{solution}
+
+
+
+\problem{强化高数第13章·3}{79}
+已知函数 $f(x,y)=x|x|+x|y|+y|x|+y|y|$。考虑以下命题：
+① $\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=f(0,0)$；
+② $\displaystyle\frac{\partial f(0,0)}{\partial x}=0$；
+③ $\displaystyle\frac{\partial f(0,0)}{\partial y}=1$；
+④ $\mathrm df(0,0)=0$。
+正确命题的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 1
+\item 2
+\item 3
+\item 4
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题函数可写为
+\(f(x,y)=(x+y)(|x|+|y|)\)。
+设 \(r=\sqrt{x^2+y^2}\)，
+\[
+|f(x,y)|\le(|x|+|y|)^2\le2r^2=o(r).
+\]
+因此 \(f\) 在原点连续且可微，微分为零；
+沿 \(x\) 轴与 \(y\) 轴的差商分别为 \(|h|\) 与 \(|k|\)，
+两个偏导数都为 \(0\)。
+于是①②④正确，③错误，正确命题共 \(3\) 个，
+选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·4（1）}{79}
+设 $f(x,y)$ 在 $(0,0)$ 的某邻域内有定义，$f(0,0)=0$，且
+\[
+\lim_{(x,y)\to(0,0)}
+\frac{f(x,y)-\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}=a,
+\]
+其中 $a$ 为常数。讨论函数 $f(x,y)$ 在 $(0,0)$ 处的连续性。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。题设等价于
+\[
+f(x,y)=(1+a)r+o(r),\qquad r\to0.
+\]
+故 \(f(x,y)\to0=f(0,0)\)，
+无论常数 \(a\) 为何值，在原点都连续。
+\end{solution}
+
+
+
+\problem{强化高数第13章·4（2）}{79}
+承第4题，当 $a$ 为何值时，$f(x,y)$ 在 $(0,0)$ 处可微？并求 $\left.\mathrm df\right|_{(0,0)}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)，由题给极限
+\(f(x,y)=(1+a)r+o(r)\)。
+若 \(a=-1\)，则 \(f(x,y)=o(r)\)，故 \(f\) 在原点可微且
+\(\left.\mathrm df\right|_{(0,0)}=0\)。
+
+反之，若 \(f\) 在原点可微，存在实数 \(A,B\) 使
+\(f(x,y)=Ax+By+o(r)\)。对 \(t>0\)，分别取 \((x,y)=(t,0)\) 与 \((-t,0)\)，
+将两个等式除以 \(t\) 后取极限，得到 \(1+a=A\) 和 \(1+a=-A\)。
+所以 \(1+a=0\)。因此充要条件为 \(\boxed{a=-1}\)，此时原点的全微分为零。
+\end{solution}
+
+
+
+\problem{强化高数第13章·5（1）}{79}
+设
+\[
+f(x,y)=\begin{cases}
+\dfrac{x^3+y^3}{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+讨论函数 $f(x,y)$ 在 $(0,0)$ 处是否连续。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(r>0\)，
+\[
+|f(x,y)|=\frac{|x^3+y^3|}{x^2+y^2}
+\le\frac{(|x|+|y|)(x^2+y^2)}{x^2+y^2}
+\le\sqrt2\,r\to0.
+\]
+与原点定义值 \(0\) 相同，故在原点连续。
+\end{solution}
+
+
+
+\problem{强化高数第13章·5（2）}{79}
+在第5题条件下，讨论函数在 $(0,0)$ 处的两个一阶偏导数是否存在；若存在，求两个偏导数。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(h\ne0\)，\(f(h,0)=h\)，故
+\(f_x(0,0)=\lim_{h\to0}h/h=1\)。
+同理 \(f(0,k)=k\)，有 \(f_y(0,0)=1\)。
+两个偏导数均存在且均等于 \(\boxed1\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·5（3）}{79}
+在第5题条件下，讨论函数在 $(0,0)$ 处是否可微；若可微，求函数的微分。
+\end{tcolorbox}
+
+\begin{solution}
+若原点可微，偏导数决定其线性主部必为 \(x+y\)。
+沿 \(x=y=t\ne0\)，
+\[
+f(t,t)=\frac{2t^3}{2t^2}=t,\qquad
+\frac{f(t,t)-(t+t)}{\sqrt{2t^2}}
+=-\frac{t}{\sqrt2|t|},
+\]
+不趋于 \(0\)。故 \(\boxed{\text{原点不可微}}\)。
+这也说明偏导存在与连续均不足以保证可微。
+
+对于任意非零方向 \(v=(a,b)\)，
+沿 \(tv\) 的双侧差商恒为 \((a^3+b^3)/(a^2+b^2)\)。
+所以所有方向导数都存在，但这个表达式不是方向的线性函数：
+在 \((1,0),(0,1)\) 均为 \(1\)，在 \((1,1)\) 仍为 \(1\)。
+这也独立说明不能用方向导数组成全微分。
+\end{solution}
+
+
+
+\problem{强化高数第13章·6}{79--80}
+设
+\[
+f(x,y)=\begin{cases}
+\sqrt{x^2+y^2}\sin\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+则 $f(x,y)$ 在 $(0,0)$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 两个偏导数都存在，函数也连续
+\item 两个偏导数都存在，但函数不连续
+\item 偏导数不存在，但函数连续
+\item 偏导数不存在，函数也不连续
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。有 \(|f(x,y)|\le r\)，所以 \(f\) 在原点连续。
+沿 \(x\) 正半轴，原点的差商为 \(\sin(1/h^2)\)（\(h>0\)）。
+取 \(h_m=(2m\pi+\pi/2)^{-1/2}\)、\(\widetilde h_m=(2m\pi+3\pi/2)^{-1/2}\)，
+两列均趋于零，但差商分别恒为 \(1\) 和 \(-1\)，故 \(f_x(0,0)\) 不存在。
+沿 \(y\) 正半轴有完全相同的差商，故 \(f_y(0,0)\) 也不存在。选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第80页}
+
+\problem{强化高数第13章·7}{80}
+设函数 $z=f(x,y)$ 连续，且
+\[
+\lim_{(x,y)\to(1,0)}
+\frac{f(x,y)-3x+y+5}{(x-1)^2+y^2}=\frac14.
+\]
+求 $\left.\mathrm dz\right|_{(1,0)}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(h=x-1,\ k=y\)。题给商有有限极限 \(1/4\)，
+意味着
+\[
+f(1+h,k)=3(1+h)-k-5+\tfrac14(h^2+k^2)+o(h^2+k^2).
+\]
+由 \(f\) 连续，\(f(1,0)=-2\)。
+余项与二次项均为 \(o(\sqrt{h^2+k^2})\)，
+故在 \((1,0)\) 可微且
+\(\boxed{\left.\mathrm dz\right|_{(1,0)}
+=3\,\mathrm dx-\mathrm dy}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·8}{80}
+设函数 $f(u,v)$ 具有连续偏导数，$z=f(xy,x+y)$。
+若
+$\left.\mathrm dz\right|_{\substack{x=2\\y=3}}=6\,\mathrm dx+5\,\mathrm dy$，
+求 $f_u'(6,5)+f_v'(6,5)$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(p=f_u(6,5)\)、\(q=f_v(6,5)\)。
+对 \(z=f(xy,x+y)\) 用链式法则：
+\[
+z_x=y f_u+f_v,\qquad z_y=x f_u+f_v.
+\]
+在 \((2,3)\) 给出 \(3p+q=6\)、\(2p+q=5\)。
+相减得 \(p=1\)，代回得 \(q=3\)，
+故 \(\boxed{f_u(6,5)+f_v(6,5)=4}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·9}{80}
+设函数 $z=f(x,y)$（$xy\ne0$）满足
+$f(xy,\frac yx)=y^2(x^2-1)$，
+求 $\mathrm dz$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u=xy,\ v=y/x\)，原变量满足 \(xy\ne0\)，所以 \(uv=y^2>0\)。
+反之，每组 \(u,v\) 满足 \(uv>0\) 时都可取 \(x=\sqrt{u/v}\)、\(y=vx\) 得到。
+因此原关系恰确定 \(uv>0\) 上的函数值
+\[
+f(u,v)=y^2(x^2-1)=uv(u/v-1)=u^2-uv.
+\]
+换回函数的自变量，\(\boxed{\mathrm dz=(2x-y)\,\mathrm dx-x\,\mathrm dy}\)（\(xy>0\)）。
+在 \(xy<0\) 的象限，题给关系没有约束 \(f\)，故那里的微分不能由题设确定。
+
+例如在定义域 \(uv\ne0\) 上，取 \(f_1(u,v)=u^2-uv\)，
+另取 \(f_2(u,v)=f_1(u,v)\) 于 \(uv>0\)，
+并在 \(uv<0\) 令 \(f_2(u,v)=f_1(u,v)+u\)。
+两函数在每个开象限内均光滑，且都满足题给关系，
+但在 \(uv<0\) 的微分相差 \(\mathrm du\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·10}{80}
+设函数
+$f(x,y)=\displaystyle\int_0^{xy}e^{xt^2}\,\mathrm dt$，
+求 $\left.\dfrac{\partial^2f}{\partial x\partial y}\right|_{(1,1)}$。
+\end{tcolorbox}
+
+\begin{solution}
+由变上限积分求导及链式法则，
+\[
+f_y=x\,e^{x(xy)^2}=x e^{x^3y^2}.
+\]
+再对 \(x\) 求导：
+\[
+f_{yx}=e^{x^3y^2}(1+3x^3y^2).
+\]
+积分核及端点光滑，混合偏导可交换，
+从而 \(\boxed{f_{xy}(1,1)=4e}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·11}{80}
+设 $z=z(x,y)$ 为方程 $z+e^z=xy$ 所确定的二元函数，求
+$\left.\dfrac{\partial^2z}{\partial x\partial y}\right|_{z=0}$。
+\end{tcolorbox}
+
+\begin{solution}
+原书要求在 \(z=0\) 处取值，此时 \(xy=1\)。
+由隐式方程 \(z+e^z=xy\) 求偏导，得
+\[
+(1+e^z)z_x=y,\qquad (1+e^z)z_y=x.
+\]
+由于 \(1+e^z>0\)，隐函数在这些点光滑。
+将第一式对 \(y\) 求导，有
+\[
+(1+e^z)z_{xy}+e^z z_xz_y=1.
+\]
+当 \(z=0\) 时，\(z_x=y/2,\ z_y=x/2\)，所以 \(z_xz_y=xy/4=1/4\)。
+故 \(\boxed{\left.z_{xy}\right|_{z=0}=3/8}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·12}{80}
+设 $z=z(x,y)$ 由方程
+$e^{x-2y+3z}-2xe^{-y}\cos z=1$
+确定，求 $\left.\mathrm dz\right|_{(0,0)}$。
+\end{tcolorbox}
+
+\begin{solution}
+置
+\(F(x,y,z)=e^{x-2y+3z}-2xe^{-y}\cos z-1\)。
+在 \((0,0)\) 对应 \(z=0\)。
+该点 \(F_z=3\ne0\)，故可用隐函数定理。
+直接求得 \(F_x=1-2=-1,\ F_y=-2\)。
+由 \(F_x+F_z z_x=F_y+F_z z_y=0\)
+（这表示分别取两个偏导的方程），
+得 \(z_x=1/3\)、\(z_y=2/3\)。
+因此
+\[
+\boxed{\left.\mathrm dz\right|_{(0,0)}
+=\tfrac13\,\mathrm dx+\tfrac23\,\mathrm dy}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·13}{80}
+已知
+\[
+\frac{ay\,\mathrm dy+x\,\mathrm dx}{x^2+y^2-1}\qquad(x^2+y^2<1)
+\]
+是某一二元函数的全微分，求常数 $a$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $-1$
+\item $2$
+\item $-2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记
+\[
+P(x,y)=\frac{x}{x^2+y^2-1},\qquad
+Q(x,y)=\frac{ay}{x^2+y^2-1}.
+\]
+在圆盘 \(x^2+y^2<1\) 内分母非零，
+且全微分必须满足 \(P_y=Q_x\)。
+直接求导：
+\[
+P_y=-\frac{2xy}{(x^2+y^2-1)^2},\qquad
+Q_x=-\frac{2axy}{(x^2+y^2-1)^2}.
+\]
+恒等成立要求 \(a=1\)；这时
+\[
+P\,\mathrm dx+Q\,\mathrm dy
+=\frac12\,\mathrm d\ln(1-x^2-y^2).
+\]
+故 \(a=1\) 既必要又充分，选择 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·14}{80}
+设 $z=z(x,y)$ 由方程
+$\displaystyle\sin(x-y)+\int_1^z e^{-t^2}\,\mathrm dt=0$
+确定，求 $\left.\mathrm dz\right|_{(0,0)}$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \((x,y)=(0,0)\) 时，
+原方程化为 \(\int_1^z e^{-t^2}\,\mathrm dt=0\)。
+积分核处处为正，故 \(z=1\)。
+隐函数 \(F=\sin(x-y)+\int_1^z e^{-t^2}\,\mathrm dt\) 满足
+\[
+F_x=1,\quad F_y=-1,\quad F_z=e^{-1}\ne0
+\]
+（以上在 \((0,0,1)\) 计算）。
+因此 \(z_x=-e,\ z_y=e\)，
+\[
+\boxed{\left.\mathrm dz\right|_{(0,0)}
+=-e\,\mathrm dx+e\,\mathrm dy}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·15}{80}
+设 $z=z(x,y)$ 由方程
+$\displaystyle z+\ln z-\int_y^x e^{-t^2}\,\mathrm dt=1$
+确定，求
+$\left.\dfrac{\partial^2z}{\partial x\partial y}\right|_{(0,0)}$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \((0,0)\) 时，\(z+\ln z=1\)，
+且 \(z>0\)，严格单调性给唯一 \(z=1\)。
+置 \(H(z)=z+\ln z\)，
+则 \(H'(z)=1+1/z\)。
+从方程
+\(H(z)=1+\int_y^x e^{-t^2}\,\mathrm dt\)
+隐微分得
+\[
+z_x=\frac{e^{-x^2}}{1+1/z}
+=e^{-x^2}\frac{z}{z+1},
+\qquad
+z_y=-e^{-y^2}\frac{z}{z+1}.
+\]
+再对 \(z_x\) 求 \(y\) 偏导：
+\[
+z_{xy}=e^{-x^2}\frac{z_y}{(z+1)^2}.
+\]
+在 \((0,0)\) 代入 \(z=1,z_y=-1/2\)，得到
+\(\boxed{z_{xy}(0,0)=-\frac18}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·16}{80}
+设 $f,g$ 均可微，且
+$z=f[xy,\ln x+g(xy)]$，
+求 $x\dfrac{\partial z}{\partial x}-y\dfrac{\partial z}{\partial y}$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f_1'$
+\item $f_2'$
+\item $f_1'+f_2'$
+\item $f_1'-f_2'$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+定义 \(u=xy,\ v=\ln x+g(xy)\)（故 \(x>0\)），
+并将 \(f_1',f_2'\) 理解为 \(f\) 对第一、第二自变量的偏导。
+链式法则给出
+\[
+z_x=f_1'\,y+f_2'\Big(\frac1x+y g'(xy)\Big),\quad
+z_y=f_1'\,x+f_2'\,xg'(xy).
+\]
+于是
+\[
+xz_x-yz_y=f_1'(xy-xy)+
+f_2'(1+xyg'-xyg')=\boxed{f_2'}.
+\]
+选择 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·17}{80}
+设 $F(u,v)$ 具有一阶连续偏导数，$z=z(x,y)$ 由方程
+$\displaystyle F\left(\frac xz,yz\right)=0$
+确定，且题中出现的分母不为零。
+则 $x\dfrac{\partial z}{\partial x}-y\dfrac{\partial z}{\partial y}$ 等于（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $z$
+\item $1/z$
+\item $1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u=x/z,\ v=yz\)，且设 \(\Phi(x,y,z)=F(u,v)\)。
+在正则隐函数点，\(\Phi_z=(-uF_u+vF_v)/z\ne0\)。
+写 \(L=x\partial_x-y\partial_y\)，对恒等式 \(F(u,v)=0\) 应用链式法则得
+\[
+0=(uF_u-vF_v)\left(1-\frac{Lz}{z}\right).
+\]
+消去非零因子，得 \(\boxed{xz_x-yz_y=z}\)，选 B。
+这一结论也可直接从局部唯一性看出：同时替换
+\((x,y,z)\mapsto(e^sx,e^{-s}y,e^sz)\)，两项 \(x/z\) 和 \(yz\) 均不变。
+若题设确实在局部唯一确定 \(z\)，则
+\(z(e^sx,e^{-s}y)=e^sz(x,y)\)，对 \(s\) 在 \(0\) 处求导即得同一结论。
+仅有 \(z\ne0\) 时不能保证局部唯一性，例如 \(F\equiv0\) 对 \(z\) 没有约束。
+\end{solution}
+
+
+
+\problem{强化高数第13章·18}{80}
+设 $z=z(x,y)$ 由方程
+$3x+xyz+z^3=1$
+确定，求
+$\left.\dfrac{\partial^2z}{\partial x^2}\right|_{\substack{x=0\\y=0}}$。
+\end{tcolorbox}
+
+\begin{solution}
+置 \(F(x,y,z)=3x+xyz+z^3-1\)。
+在 \(x=y=0\) 时 \(z=1\) 且 \(F_z=3\ne0\)。
+隐微分
+\[
+F_x+F_z z_x=0,\qquad
+F_{xx}+2F_{xz}z_x+F_{zz}z_x^2+F_z z_{xx}=0.
+\]
+在 \((0,0,1)\)，
+\(F_x=3,\ F_{xx}=0,\ F_{xz}=0,\ F_{zz}=6\)。
+故 \(z_x=-1\)，
+\[
+\boxed{z_{xx}(0,0)=-\frac{6(-1)^2}{3}=-2}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·19}{80}
+已知方程
+\[
+2z-e^z+1+\int_y^{x^2}\sin(t^2)\,\mathrm dt=0
+\]
+在 $(x_0,y_0,z_0)=(1,1,0)$ 的某邻域内确定了隐函数 $z=z(x,y)$，
+求 $\left.\dfrac{\partial^2z}{\partial x\partial y}\right|_{(1,1)}$。
+\end{tcolorbox}
+
+\begin{solution}
+令
+\[
+F(x,y,z)=2z-e^z+1+\int_y^{x^2}\sin(t^2)\,\mathrm dt.
+\]
+原题基点 \((1,1,0)\) 满足 \(F=0\)，且
+\(F_z=2-e^z=1\ne0\)。
+由
+\[
+F_x=2x\sin(x^4),\quad F_y=-\sin(y^2)
+\]
+得 \(z_x(1,1)=-2\sin1,\ z_y(1,1)=\sin1\)。
+又 \(F_{xy}=F_{xz}=F_{yz}=0,\ F_{zz}=-e^z\)，
+因此混合求导公式给出
+\[
+F_z z_{xy}+F_{zz}z_xz_y=0,\qquad
+\boxed{z_{xy}(1,1)=-2\sin^2 1}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·20}{80}
+设 $f(u,v)$ 存在二阶连续偏导数，$z=z(x,y)$ 为方程
+$f(z-x,z-y)=1$
+确定的隐函数，求 $\dfrac{\partial^2z}{\partial x\partial y}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u=z-x,\ v=z-y,\ p=f_u(u,v),\ q=f_v(u,v)\)，记 \(S=p+q\)。
+对 \(S\ne0\) 的点，隐函数定理给出二阶连续可导的局部分支，且
+\[
+z_x=\frac pS,\qquad z_y=\frac qS,\qquad u_y=\frac qS,\qquad v_y=-\frac pS.
+\]
+由于 \(f_{uv}=f_{vu}\)，
+\[
+p_y=\frac{qf_{uu}-pf_{uv}}S,\qquad
+q_y=\frac{qf_{uv}-pf_{vv}}S.
+\]
+对 \(z_x=p/S\) 求 \(y\) 偏导，得到
+\[
+\boxed{z_{xy}=\frac{qp_y-pq_y}{S^2}
+=\frac{q^2f_{uu}-2pqf_{uv}+p^2f_{vv}}{(p+q)^3}} .
+\]
+右侧所有偏导在 \((z-x,z-y)\) 取值。
+若 \(S=0\)，是否存在光滑分支须用原方程判断。
+例如 \(f(u,v)=1+(u+v)^3\) 时，\(f=1\) 唯一确定
+\(z=(x+y)/2\)，给出 \(z_{xy}=0\)，然而在该分支上 \(p=q=0\)，上面的商式无法取值。
+
+也可利用共同平移：原方程在 \((x,y,z)\mapsto(x+t,y+t,z+t)\) 下不变。
+局部解唯一时，这给出 \(z(x+t,y+t)=z(x,y)+t\)。
+因此 \(z_x+z_y=1\)，再求导得到 \(z_{xx}=z_{yy}=-z_{xy}\)。
+此推导直接依赖局部唯一性，若在退化点仍具有唯一光滑分支，同样适用。
+\end{solution}
+
+
+
+\problem{强化高数第13章·21}{80}
+已知函数
+$f(x,y)=e^{-x}(ax+b-y^2)$
+在点 $(-1,0)$ 处取得极大值，求 $a,b$ 应满足的条件。
+\end{tcolorbox}
+
+\begin{solution}
+\(f=e^{-x}(ax+b-y^2)\)，故
+\[
+f_x=e^{-x}\{a-(ax+b-y^2)\},\qquad
+f_y=-2ye^{-x}.
+\]
+若 \((-1,0)\) 处取得局部极大值，驻点必要条件
+\(f_x(-1,0)=0\) 给 \(b=2a\)。
+又
+\[
+f_{xx}(-1,0)=e(b-3a)=-ea,\quad
+f_{xy}(-1,0)=0,\quad f_{yy}(-1,0)=-2e<0.
+\]
+必要有 \(a\ge0\)。
+若 \(a>0\)，Hessian负定，确为严格极大值。
+若 \(a=0,b=0\)，则
+\(f(x,y)=-e^{-x}y^2\le0=f(-1,0)\)，
+虽沿 \(y=0\) 不严格但仍为局部极大值。
+故按通常允许非严格的极大值定义，
+\[
+\boxed{b=2a,\quad a\ge0}.
+\]
+若题目附加“严格极大值”则应取 \(a>0\)，原题没有这一附加词。
+
+在 \(b=2a\) 且 \(a>0\) 时，
+\(f(x,y)\le ae^{-x}(x+2)\)，等号只可能在 \(y=0\)。
+右侧导数是 \(-ae^{-x}(x+1)\)，所以在 \(x=-1\) 达到唯一全局最大值 \(ae\)。
+当 \(a=b=0\) 时，全体 \((x,0)\) 都达到全局最大值 \(0\)。
+\end{solution}
+
+
+% 2025张宇1000题数学二·强化篇第13章多元函数微分学22—36题，源PDF物理80—81页；第22题选项跨页、23/33/35原印双小问，新增解析0。
+% 原归档标题：强化篇第13章 多元函数微分学（22—36）
+\problem{强化高数第13章·22}{80--81}
+设函数 $f(x,y)$ 具有二阶连续偏导数，且在点 $(x_0,y_0)$ 处取得极大值，记
+\[
+a=\left.\frac{\partial^2f}{\partial x^2}\right|_{(x_0,y_0)},
+\qquad
+b=\left.\frac{\partial^2f}{\partial y^2}\right|_{(x_0,y_0)}.
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a>0,b>0$
+\item $a\ge0,b\ge0$
+\item $a<0,b<0$
+\item $a\le0,b\le0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由二元函数 \(f\) 在 \((x_0,y_0)\) 处取局部极大值，
+固定 \(y=y_0\) 后一元函数 \(f(x,y_0)\)
+在 \(x_0\) 处也取得局部极大值，且二阶导数存在，
+故 \(a=f_{xx}(x_0,y_0)\le0\)。
+同理固定 \(x=x_0\)，得到 \(b=f_{yy}(x_0,y_0)\le0\)。
+零二阶导也可能取到极大值（例如 \(f=-x^4-y^4\)），
+不能排除等号。选择 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第81页}
+
+\problem{强化高数第13章·23（1）}{81}
+设 $a>0,b>0$，函数
+\[
+f(x,y)=2\ln|x|+\frac{(x-a)^2+by^2}{2x^2}
+\]
+在 $x<0$ 时的极小值为 $2$，且 $f''_{yy}(-1,0)=1$。
+求 $a,b$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+对固定 \(x<0\)，\(\frac{b}{2x^2}y^2\ge0\)，只在 \(y=0\) 取等。
+记 \(\phi(x)=f(x,0)\)，有
+\[
+\phi'(x)=\frac{(2x-a)(x+a)}{x^3}.
+\]
+在 \((-\infty,-a)\) 上 \(\phi'<0\)，在 \((-a,0)\) 上 \(\phi'>0\)，
+故全域 \(x<0\) 的唯一极小值为 \(\phi(-a)=2\ln a+2\)。
+令其等于 \(2\)，得到 \(a=1\)。又 \(f_{yy}=b/x^2\)，在 \((-1,0)\) 取值为 \(b=1\)。
+所以 \(\boxed{a=b=1}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·23（2）}{81}
+承第23题，求 $f(x,y)$ 在 $x>0$ 时的极值。
+\end{tcolorbox}
+
+\begin{solution}
+由上问 \(a=b=1\)，对 \(x>0\) 有
+\[
+f_y=\frac y{x^2},\qquad
+f_x=\frac{(2x-1)(x+1)-y^2}{x^3}.
+\]
+驻点必满足 \(y=0\)，进而 \(x=1/2\)。
+在该点 \(f_{xx}=24>0,\ f_{yy}=4>0,\ f_{xy}=0\)，
+Hessian正定；并且在正半轴上当 \(x\to0^+\)
+或 \(x\to+\infty\) 时 \(f(x,0)\to+\infty\)，
+且 \(y^2/(2x^2)\ge0\)。
+故唯一极值为严格的全局极小值
+\[
+\boxed{f(\tfrac12,0)=\frac12-2\ln2};
+\]
+不存在极大值。
+\end{solution}
+
+
+
+\problem{强化高数第13章·24}{81}
+设函数 $f(x,y)=x^2+xy$，则点 $(0,0)$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 不是驻点，也不是极值点
+\item 不是驻点，但是极值点
+\item 是驻点，但不是极值点
+\item 是驻点，也是极值点
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f=x^2+xy\)，有 \(f_x=2x+y,\ f_y=x\)，
+所以原点为驻点。
+但取 \(y=0\)，\(f(x,0)=x^2>0=f(0,0)\)；
+取 \(y=-2x\)，则 \(f(x,-2x)=-x^2<0\)。
+任意原点邻域内都有大于和小于 \(f(0,0)\) 的值，
+故不是极值点，选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·25}{81}
+求函数
+$\displaystyle f(x,y)=\frac{x+y}{(1+x^2)(1+y^2)}$
+的极值。
+\end{tcolorbox}
+
+\begin{solution}
+分母恒正，一阶偏导同时为零等价于
+\[
+1-x^2-2xy=1-y^2-2xy=0.
+\]
+故 \(y=\pm x\)。\(y=-x\) 无实解，\(y=x\) 给出两个驻点
+\((1/\sqrt3,1/\sqrt3)\)、\((-1/\sqrt3,-1/\sqrt3)\)，函数值分别为 \(\pm3\sqrt3/8\)。
+
+要说明全局最值确实存在，记 \(R=\max(|x|,|y|)\)，则
+\[
+|f(x,y)|\le \frac{2R}{1+R^2}\longrightarrow0\qquad(R\to+\infty).
+\]
+因此可取足够大的闭正方形，使其边界及外部 \(|f|<3\sqrt3/8\)，而两个驻点在内部。
+全局最大、最小值都在该正方形内部取得，只能出现在已找到的驻点。
+所以 \(\boxed{\max f=3\sqrt3/8,\ \min f=-3\sqrt3/8}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·26}{81}
+求由方程
+$2x^2+2y^2+z^2+8xz-z+8=0$
+所确定的函数 $z=z(x,y)$ 的极值，并指出是极大值还是极小值。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(F=2x^2+2y^2+z^2+8xz-z+8\)。
+在光滑隐函数分支的内点极值处，\(z_x=z_y=0\)，因此
+\(F_x=4x+8z=0,\ F_y=4y=0\)。代回 \(F=0\) 得
+\(7z^2+z-8=0\)，候选点是 \((-2,0,1)\) 和 \((16/7,0,-8/7)\)。
+两点的 \(F_z=-14z-1\) 分别为 \(-15\) 和 \(15\)，均非零。
+由于在驻点 \(D^2 z=-4I_2/F_z\)，光滑分支的极值为
+\[
+\boxed{z_-(-2,0)=1\ \text{是严格局部极小值},\qquad
+z_+(16/7,0)=-8/7\ \text{是严格局部极大值}}.
+\]
+
+若在根式的整个闭定义域上考察相对极值，写
+\[
+z_\pm=\tfrac12-4x\pm\sqrt{\Delta(x,y)},\qquad
+\Delta=14(x-\tfrac17)^2-2y^2-\tfrac{225}{28}.
+\]
+左右连通部分分别满足 \(x\le a_-\)、\(x\ge a_+\)，
+其中 \(a_\pm=(4\pm15\sqrt2)/28\)。
+左部的上支满足 \(z_+\ge\tfrac12-4a_-\)，
+等号只在 \((a_-,0)\) 成立，因此那里也是严格相对极小点。
+右部的下支满足 \(z_-\le\tfrac12-4a_+\)，
+等号只在 \((a_+,0)\) 成立，因此那里也是严格相对极大点。
+
+在边界 \(\Delta=0\) 的非顶点处，
+\[
+x=\tfrac17\pm\sqrt{\frac{2y^2+225/28}{14}}
+\]
+的导数对 \(y\ne0\) 非零，故沿边界取值
+\(\tfrac12-4x\) 有增有减。左顶点的下支沿边界取更大的值，
+沿 \(y=0,\ x=a_--h\)（\(h>0\) 足够小）取更小的值，
+因为其增量为 \(4h-\sqrt{28(\tfrac17-a_-)h+14h^2}<0\)。
+同样，右顶点的上支沿边界取更小的值，沿
+\(y=0,\ x=a_++h\) 取更大的值，其增量为
+\(-4h+\sqrt{28(a_+-\tfrac17)h+14h^2}>0\)。
+至此排除了其余根式边界点。
+
+还有一个不依赖求导的范围检验。把原方程配方得到
+\[
+2(x+2z)^2+2y^2=(z-1)(7z+8).
+\]
+因此 \(z\ge1\) 或 \(z\le-8/7\)，且两界分别仅能在
+\((-2,0,1)\) 和 \((16/7,0,-8/7)\) 达到。
+作为关于 \(z\) 的二次方程，两实根的乘积为 \(2x^2+2y^2+8>0\)。
+再由两根之和 \(1-8x\)，可知左连通部分两支都取正值，
+右连通部分两支都取负值。因此前一个内点是左部下支的全局最小点，
+后一个内点是右部上支的全局最大点。
+\end{solution}
+
+
+
+\problem{强化高数第13章·27}{81}
+设
+$f(x,y)=3x+4y-ax^2-2ay^2-2bxy$。
+当 $a,b$ 满足何种条件时，$f(x,y)$ 有唯一的极大值？并说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(v=(x,y)^{\mathsf T}\)、\(b_0=(3,4)^{\mathsf T}\)、
+\(A=\begin{pmatrix}a&b\\b&2a\end{pmatrix}\)，则 \(f(v)=b_0^{\mathsf T}v-v^{\mathsf T}Av\)。
+任一局部极大值点 \(v_0\) 必满足 \(2Av_0=b_0\)，此时沿任意方向 \(h\) 有
+\[
+f(v_0+th)-f(v_0)=-t^2 h^{\mathsf T}Ah .
+\]
+因此 \(A\) 必须半正定；若有非零零方向，则沿该方向整条直线都同为全局最大点，
+与极大值点唯一矛盾。故 \(A\) 必须正定。
+反之，若 \(A\) 正定，则 \(v_0=\frac12A^{-1}b_0\) 存在，且上式对非零增量严格为负。
+由正定判据，所求充要条件是 \(\boxed{a>0,\ 2a^2-b^2>0}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·28}{81}
+求 $|z|$ 在约束条件
+\[
+\begin{cases}
+x^2+9y^2-2z^2=0,\\
+x+3y+3z=5
+\end{cases}
+\]
+下的最大值与最小值。
+\end{tcolorbox}
+
+\begin{solution}
+置 \(u=x,v=3y\)，约束化为
+\(u^2+v^2=2z^2,\ u+v+3z=5\)。
+由柯西不等式
+\[
+(5-3z)^2=(u+v)^2\le2(u^2+v^2)=4z^2,
+\]
+即 \(5(z-1)(z-5)\le0\)，故 \(1\le z\le5\)
+（特别是 \(z>0\)，因此 \(|z|=z\)）。
+取等号需 \(u=v\)。
+在 \(z=1\) 时 \(u=v=1\)，
+在 \(z=5\) 时 \(u=v=-5\)，两点都满足原约束。
+所以
+\[
+\boxed{\min|z|=1\text{ 于 }(1,\frac13,1)},\quad
+\boxed{\max|z|=5\text{ 于 }(-5,-\frac53,5)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·29}{81}
+求曲线
+\[
+C:\quad
+\begin{cases}
+x^2+y^2-2z^2=0,\\
+x+y+3z=5
+\end{cases}
+\]
+上距离 $xOy$ 平面最远和最近的点的坐标。
+\end{tcolorbox}
+
+\begin{solution}
+与第28题类似，现令 \(u=x,v=y\)。
+原约束成为 \(u^2+v^2=2z^2,\ u+v+3z=5\)。
+从 \((5-3z)^2\le2(u^2+v^2)=4z^2\)
+得 \(1\le z\le5\)。
+点到 \(xOy\) 平面的距离是 \(|z|=z\)。
+等号要求 \(x=y\)，于是
+\[
+\boxed{\text{最近点 }(1,1,1),\ d_{\min}=1},\qquad
+\boxed{\text{最远点 }(-5,-5,5),\ d_{\max}=5}.
+\]
+两点直接代入原两个约束均成立。
+\end{solution}
+
+
+
+\problem{强化高数第13章·30}{81}
+求函数 $u=\sqrt{x^2+y^2+z^2}$ 在约束条件
+$x+2y=1$ 与 $x^2+2y^2+z^2=1$ 下的最值。
+\end{tcolorbox}
+
+\begin{solution}
+由约束 \(x+2y=1\) 得 \(x=1-2y\)，
+再代入 \(x^2+2y^2+z^2=1\)，得到
+\[
+z^2=1-(1-2y)^2-2y^2
+=4y-6y^2\ge0.
+\]
+故 \(0\le y\le2/3\)。
+目标函数
+\(u=\sqrt{x^2+y^2+z^2}\)
+满足
+\[
+u^2=(x^2+2y^2+z^2)-y^2=1-y^2.
+\]
+它在上述区间严格随 \(y\) 递减，因此
+\[
+\boxed{u_{\max}=1\text{ 于 }(1,0,0)},\quad
+\boxed{u_{\min}=\frac{\sqrt5}{3}
+\text{ 于 }(-\frac13,\frac23,0)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·31}{81}
+求曲线 $x^2-xy+y^2=1$（$x>0,y>0$）上的一点 $P$，使该点处的切线与 $x$ 轴、$y$ 轴所围面积最小。
+\end{tcolorbox}
+\begin{solution}
+在点 $(x,y)$ 处的切线为 $(2x-y)X+(2y-x)Y=2$。
+能与两坐标轴围成三角形时，其面积为
+\[
+S=\frac{2}{|(2x-y)(2y-x)|}=\frac{2}{|3xy-2|}.
+\]
+由 $1=(x-y)^2+xy$，得 $0<xy\le1$。
+当 $xy=2/3$ 时切线平行于其中一条坐标轴，不能围成三角形。
+在其余点取 $x=(1-t+t^2)^{-1/2}$、$y=tx$，令 $t\to0^+$，
+则 $xy\to0^+$ 且 $S\to1$。由于 $|3xy-2|<2$，
+所有有限面积均严格大于 $1$，故只有下确界 $1$，无最小值点。
+若另要求切线与两条坐标正半轴相交，则须 $2x-y>0,2y-x>0$，
+此时 $3xy-2>0$，在 $xy=1$ 取最大值 $1$，
+得到唯一的 $P=(1,1)$ 和最小面积 $2$。
+
+这里 \(xy\) 确实遍历 \((0,1]\)：取 \(y=tx\)，
+则 \(xy=t/(1-t+t^2)\)，当 \(0<t\le1\) 时从 \(0\) 严格增到 \(1\)。
+所以允许任意轴截距时，有限面积的值域为 \((1,+\infty)\)，
+而只允许正轴截距时为 \([2,+\infty)\)。
+后一限制确等价于 \(xy>2/3\)：此时两截距分母同号，
+且它们之和为 \(x+y>0\)，所以必同时为正。
+\end{solution}
+
+
+
+\problem{强化高数第13章·32}{81}
+已知
+$\dfrac{\partial u}{\partial x}=2x+y+1$，
+$\dfrac{\partial u}{\partial y}=x+2y+3$，
+$u(0,0)=1$。
+求 $u(x,y)$ 及 $u(x,y)$ 的极值，并求出极值是极大值还是极小值，说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+由给定偏导积分，
+\[
+u(x,y)=x^2+xy+x+y^2+3y+C.
+\]
+用 \(u(0,0)=1\) 得 \(C=1\)。
+一阶条件
+\(2x+y+1=0,\ x+2y+3=0\)
+唯一解 \((x,y)=(1/3,-5/3)\)。
+Hessian为
+\(\begin{pmatrix}2&1\\1&2\end{pmatrix}\)，
+特征值 \(1,3\) 均正，故函数严格凸，
+在该点取得唯一全局极小值
+\[
+\boxed{u_{\min}=-\frac43},
+\]
+不存在极大值。
+\end{solution}
+
+
+
+\problem{强化高数第13章·33（1）}{81}
+已知 $f(x,y)$ 满足
+$e^{-2x}\dfrac{\partial f}{\partial x}=4y+2y^2+2x+1$，
+且 $f(0,y)=2y+y^2$。
+求 $f(x,y)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+题给
+\[
+f_x=e^{2x}(4y+2y^2+2x+1).
+\]
+直接注意到
+\[
+\partial_x\!\left[e^{2x}(x+2y+y^2)\right]
+=e^{2x}(2x+4y+2y^2+1),
+\]
+故 \(f=e^{2x}(x+2y+y^2)+h(y)\)。
+因 \(f(0,y)=2y+y^2\)，有 \(h(y)=0\)，于是
+\[
+\boxed{f(x,y)=e^{2x}(x+2y+y^2)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·33（2）}{81}
+承第33题，求 $f(x,y)$ 的极值。
+\end{tcolorbox}
+
+\begin{solution}
+将上问函数写为
+\(f=e^{2x}[x-1+(y+1)^2]\)。
+由于 \(f_y=2e^{2x}(y+1)\)，驻点必有 \(y=-1\)；
+此时 \(f_x=e^{2x}(2x-1)\)，故 \(x=1/2\)。
+在该点 Hessian为 \(\mathrm{diag}(2e,2e)\)，
+严格正定，故是极小值点。
+事实上 \(f(x,y)\ge e^{2x}(x-1)\)，而后一元函数
+在全实轴唯一最小值为 \(-e/2\)，
+故
+\[
+\boxed{f_{\min}=-\frac e2
+\text{ 于 }(\frac12,-1)}
+\]
+为全局最小值，且不存在极大值。
+\end{solution}
+
+
+
+\problem{强化高数第13章·34}{81}
+设函数 $f(x,y)$ 有二阶连续偏导数，且
+$f(x,0)=x^2,\ f_y'(x,0)=\sqrt2\,x,\ f''_{yy}(x,y)=4$。
+求 $f(x,y)$ 在约束条件 $x^2+2y^2=4$ 下的最大值与最小值。
+\end{tcolorbox}
+
+\begin{solution}
+积分已知 \(f_{yy}=4\) 并利用
+\(f_y(x,0)=\sqrt2\,x,\ f(x,0)=x^2\)，得到
+\[
+f(x,y)=x^2+\sqrt2\,xy+2y^2.
+\]
+在约束 \(x^2+2y^2=4\) 下，
+令 \(u=x,\ v=\sqrt2\,y\)，则 \(u^2+v^2=4\)，
+且 \(f=4+uv\)。
+由 \(2|uv|\le u^2+v^2=4\)，得
+\[
+\boxed{\min f=2,\qquad \max f=6}.
+\]
+最大值于 \(u=v=\pm\sqrt2\)，
+最小值于 \(u=-v=\pm\sqrt2\)，
+等号点均在原椭圆上。
+\end{solution}
+
+
+
+\problem{强化高数第13章·35（1）}{81}
+设函数 $u=xz+ay^3$（$z\ge0$），且
+$x^2+y^2+z^2=1$。
+当 $a=\frac13$ 时，求 $u$ 的最大值。
+\end{tcolorbox}
+
+\begin{solution}
+对于固定 \(-1\le y\le1\)，有
+\(x^2+z^2=1-y^2,\ z\ge0\)。
+由 \(2xz\le x^2+z^2\)，故
+\[
+u=xz+\tfrac13y^3
+\le\frac{1-y^2}2+\frac{y^3}3=:h(y).
+\]
+\(h'(y)=y(y-1)\)，在 \([-1,1]\) 的驻点为
+\(y=0,1\)，加上另一端点 \(y=-1\)；
+函数值分别为 \(1/2,1/3,-1/3\)。
+所以
+\[
+\boxed{\max u=\tfrac12},
+\]
+在 \(y=0,\ x=z=1/\sqrt2\) 达到。
+\end{solution}
+
+
+
+\problem{强化高数第13章·35（2）}{81}
+承第35题，当 $a=t$（$t$ 为变量）时，$u$ 是否有最大值？若有，求出最大值；若没有，说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+原题注明 \(t\) 为变量。若 \(t\) 同 \(x,y,z\) 一起变化，
+取 \((x,y,z)=(0,1,0)\)，球面约束及 \(z\ge0\) 均成立，且 \(u=t\)。
+令 \(t\to+\infty\)，知 \(u\) 无上界，\(\boxed{\text{没有最大值}}\)。
+
+若另将 \(t\) 固定为参数，则 \(u\) 在半球紧集上有最大值。
+为求此值，令 \(s=|y|\in[0,1]\)，由 \(2xz\le x^2+z^2\) 得
+\(u\le (1-s^2)/2+|t|s^3\)。固定 \(s\) 时，
+取 \(x=z=\sqrt{(1-s^2)/2}\)，并使 \(ty^3=|t|s^3\)，即可取等。
+右端关于 \(s\) 的导数为 \(s(3|t|s-1)\)，内部若有驻点只能是极小点，
+故最大值在 \(s=0\) 或 \(s=1\) 取得，等于 \(\max\{1/2,|t|\}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·36}{81}
+设区域 $D=\{(x,y)\mid x+y\le3,\ x\ge0,\ y\ge0\}$，求函数
+$f(x,y)=2x^3+2y^3-6x-6y+5$
+在区域 $D$ 上的最大值与最小值。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(s=x+y\in[0,3]\)、\(p=xy\in[0,s^2/4]\)。
+有 \(x^3+y^3=s^3-3sp\)，所以
+\[
+f=2s^3-6sp-6s+5.
+\]
+固定 \(s\ge0\)，此式随 \(p\) 不增，
+故最大候选在 \(p=0\)，最小候选在 \(p=s^2/4\)。
+上界函数
+\(g(s)=2s^3-6s+5\)，在 \([0,3]\) 的最大值
+为 \(g(3)=41\)，相应 \((x,y)=(3,0),(0,3)\)。
+下界函数
+\(h(s)=s^3/2-6s+5\)，
+\(h'(s)=3s^2/2-6\)，故在 \(s=2\) 取得
+全区间最小值 \(h(2)=-3\)，此时 \(x=y=1\)。
+结论为
+\[
+\boxed{f_{\max}=41,\qquad f_{\min}=-3}.
+\]
+\end{solution}
+
+
+% 2025张宇1000题数学二·强化篇第13章多元函数微分学37—58题，源PDF物理81—83页；37和50选择项跨页接续；仅题干。
+% 原归档标题：强化篇第13章 多元函数微分学（37—58）
+\problem{强化高数第13章·37}{81--82}
+设二元函数 $z=f(x,y)$ 的全微分
+$\mathrm dz=(3x^2-3)\,\mathrm dx+(6y-6)\,\mathrm dy$，
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(1,1)$ 是极小值，$f(-1,1)$ 不是极值
+\item $f(1,1)$ 是极大值，$f(-1,1)$ 不是极值
+\item $f(1,1)$ 是极大值，$f(-1,1)$ 是极小值
+\item $f(1,1)$ 是极小值，$f(-1,1)$ 是极大值
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由全微分积分得
+\(f=x^3-3x+3y^2-6y+C\)。
+驻点满足 \(3x^2-3=0,\ 6y-6=0\)，
+即 \((1,1),(-1,1)\)。
+Hessian为 \(\operatorname{diag}(6x,6)\)。
+在 \((1,1)\) 正定，故为严格极小值点；
+在 \((-1,1)\) 不定，故非极值点。
+选择 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第82页}
+
+\problem{强化高数第13章·38}{82}
+设 $f(x,y)=x^3-y^3-3x+3y$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(1,-1)$ 是极大值，$f(-1,1)$ 是极小值
+\item $f(1,-1)$ 是极小值，$f(-1,1)$ 是极大值
+\item $f(1,1)$ 是极大值，$f(-1,-1)$ 是极小值
+\item $f(1,1)$ 是极小值，$f(-1,-1)$ 是极大值
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f=x^3-y^3-3x+3y\) 的梯度为
+\((3x^2-3,-3y^2+3)\)，驻点均满足 \(x,y=\pm1\)。
+Hessian是 \(\operatorname{diag}(6x,-6y)\)。
+在 \((1,-1)\) 正定，为严格极小值点；
+在 \((-1,1)\) 负定，为严格极大值点；
+另两个驻点 Hessian 不定。
+选择 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·39}{82}
+已知函数
+$\displaystyle f(x,y)=xe^{\cos y}+\frac{x^2+e^2}{2}$，
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(-e,2\pi)$ 是 $f(x,y)$ 的极小值点
+\item $(-e,2\pi)$ 是 $f(x,y)$ 的极大值点
+\item $(-\frac1e,3\pi)$ 是 $f(x,y)$ 的极小值点
+\item $(-\frac1e,3\pi)$ 是 $f(x,y)$ 的极大值点
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+给定
+\(f=xe^{\cos y}+\tfrac12(x^2+e^2)\)。
+有
+\[
+f_x=e^{\cos y}+x,\qquad
+f_y=-xe^{\cos y}\sin y.
+\]
+在 \((-e,2\pi)\)，二者为零；
+且 \(f_{xx}=1,\ f_{xy}=0,\ f_{yy}=e^2>0\)，
+所以是严格极小值点。
+在 \((-e^{-1},3\pi)\) 则
+\(f_{xx}=1,\ f_{xy}=0,\ f_{yy}=-e^{-2}<0\)，
+Hessian 不定，不是极值点。
+选择 \(\boxed{\mathrm A}\)。
+
+还可写成
+\[
+f(x,y)=\tfrac12(x+e^{\cos y})^2+\tfrac12(e^2-e^{2\cos y}).
+\]
+两项都非负，且同时为零当且仅当 \(y=2k\pi,x=-e\)（\(k\in\mathbb Z\)），
+所以这些点都是全局最小点。
+对于 \(y=3\pi,x=-e^{-1}\)，固定 \(y\) 扰动 \(x\) 只会增大第一项；
+沿 \(x=-e^{\cos y}\) 扰动 \(y\)，第二项则变小，因此该点为鞍点。
+\end{solution}
+
+
+
+\problem{强化高数第13章·40}{82}
+设 $f(x,y)=(x-y^2+1)e^{-x}$，则函数 $f(x,y)$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 有一个极小值，没有极大值
+\item 有一个极大值，没有极小值
+\item 有一个极大值，一个极小值
+\item 没有极值
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(f=(x-y^2+1)e^{-x}\)，则
+\[
+f_x=(y^2-x)e^{-x},\qquad
+f_y=-2ye^{-x}.
+\]
+驻点只能是 \((0,0)\)。
+其 Hessian
+\(\operatorname{diag}(-1,-2)\) 负定，
+故 \((0,0)\) 是严格局部极大值点，
+\(f(0,0)=1\)。
+除此之外无驻点，光滑函数也无其他内点局部极值。
+故仅有一个局部极大值而没有极小值，选择 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·41}{82}
+已知
+\[
+F(a,b)=\int_0^{\pi/2}(a\sin x-\sin^2x+b)^2\cos x\,\mathrm dx,
+\]
+使得 $F(a,b)$ 取得最小值的 $a,b$ 分别为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(1,\frac16)$
+\item $(1,-\frac16)$
+\item $(-1,\frac16)$
+\item $(-1,-\frac16)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(t=\sin x\)，则 \(F(a,b)=\int_0^1(at+b-t^2)^2\,\mathrm dt\)。
+驻点条件等价于残差 \(r(t)=at+b-t^2\) 分别与 \(1,t\) 的积分内积为零，
+即 \(a/2+b=1/3,\ a/3+b/2=1/4\)，解得 \(a=1,\ b=-1/6\)。
+记对应的残差为 \(r_*(t)=t-1/6-t^2\)。对任意增量 \(p,q\)，有
+\[
+F(1+p,-1/6+q)-F(1,-1/6)=\int_0^1(pt+q)^2\,\mathrm dt.
+\]
+交叉项为零，且右侧在 \((p,q)\ne(0,0)\) 时严格为正。
+因此 \(\boxed{(a,b)=(1,-1/6)}\) 是唯一全局最小点，选 B。
+
+积分还给出最小值
+\[
+F(1,-1/6)=\int_0^1(t^2-t+\tfrac16)^2\,\mathrm dt=\frac1{180}.
+\]
+且 \(\int_0^1(pt+q)^2\,\mathrm dt=p^2/12+(q+p/2)^2\)，
+所以也可直接写成
+\(F(a,b)=1/180+(a-1)^2/12+[b+1/6+(a-1)/2]^2\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·42}{82}
+求二元函数
+$f(x,y)=x^3+y^3-3x-3y$ 的极值。
+\end{tcolorbox}
+
+\begin{solution}
+\(f=x^3+y^3-3x-3y\)，
+\(f_x=3(x^2-1),\ f_y=3(y^2-1)\)，
+故有四个驻点 \((\pm1,\pm1)\)。
+Hessian为 \(\operatorname{diag}(6x,6y)\)：
+\[
+\boxed{\text{严格局部极小值 }f(1,1)=-4},\qquad
+\boxed{\text{严格局部极大值 }f(-1,-1)=4}.
+\]
+其余 \((1,-1),(-1,1)\) 为鞍点。
+由于三次项使函数在全平面上下无界，上述仅为局部极值，
+不能冒称全局最值。
+\end{solution}
+
+
+
+\problem{强化高数第13章·43}{82}
+设
+$D=\{(x,y)\mid x^2+y^2\le2(x+y)\}$，
+求二元函数
+$f(x,y)=x^3+y^3-3x-3y$
+在闭区域 $D$ 上的最大值与最小值。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u=x-1,\ v=y-1,\ r=\sqrt{u^2+v^2}\)，则 \(D\) 等价于 \(r\le\sqrt2\)，且
+\(f=-4+3r^2+u^3+v^3\)。
+由于 \(|u|,|v|\le r\)，有
+\[
+|u^3+v^3|\le |u|^3+|v|^3\le r(u^2+v^2)=r^3.
+\]
+故 \(f\ge-4+r^2(3-r)\ge-4\)，且只有 \(r=0\) 取等。
+上界 \(-4+3r^2+r^3\) 随 \(r\) 严格递增，故 \(f\le2+2\sqrt2\)。
+要取此上界，须有 \(r=\sqrt2\)、一项变量为零、另一项为正，
+故取等点为 \((u,v)=(\sqrt2,0),(0,\sqrt2)\)。
+所以 \(\boxed{f_{\min}=-4}\) 在 \((1,1)\) 取得，
+\(\boxed{f_{\max}=2+2\sqrt2}\) 在 \((1+\sqrt2,1),(1,1+\sqrt2)\) 取得。
+\end{solution}
+
+
+
+\problem{强化高数第13章·44}{82}
+求函数
+$f(x,y)=2x^2+3y^2-3x+1$
+在区域
+$D=\{(x,y)\mid x^2+3y^2\le3\}$
+上的最大值与最小值。
+\end{tcolorbox}
+
+\begin{solution}
+配方得
+\[
+f=2x^2+3y^2-3x+1
+=2(x-\tfrac34)^2+3y^2-\tfrac18.
+\]
+点 \((3/4,0)\) 落在约束椭圆内部，
+故 \(\boxed{f_{\min}=-1/8}\)。
+给定 \(x\) 时最大值在允许的最大 \(y^2\) 处达到，
+即 \(3y^2=3-x^2\)，其中 \(-\sqrt3\le x\le\sqrt3\)。
+边界上最大候选为
+\[
+f=x^2-3x+4,
+\]
+这是凸二次函数，在闭区间上最大值为两端点之一。
+比较 \(\pm\sqrt3\)，得
+\[
+\boxed{f_{\max}=7+3\sqrt3\text{ 于 }(-\sqrt3,0)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·45}{82}
+设 $f(x)$ 为二阶可导函数，且 $x=0$ 是 $f(x)$ 的驻点，则二元函数
+$z=f(x)f(y)$ 在点 $(0,0)$ 处取得极大值的一个充分条件是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(0)<0,\ f''(0)>0$
+\item $f(0)<0,\ f''(0)<0$
+\item $f(0)>0,\ f''(0)>0$
+\item $f(0)=0,\ f''(0)\ne0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记 \(a=f(0)\)、\(b=f''(0)\)。由 \(f'(0)=0\) 及二阶佩亚诺公式，
+\(f(u)=a+\frac12bu^2+o(u^2)\)。令 \(r^2=x^2+y^2\)，则
+\[
+f(x)f(y)-a^2=\tfrac12ab\,r^2+o(r^2).
+\]
+因此 (A) 的 \(ab<0\) 保证原点为严格极大值点。
+(B)、(C) 的 \(ab>0\) 反而给出严格极小值。
+(D) 可取 \(f(u)=u^2\) 作反例，此时 \(z=x^2y^2\ge0\)，且任意原点邻域都有 \(z>0\) 的点。
+故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·46}{82}
+设函数 $f(x,y)=3axy-x^3-y^3$（$a>0$），则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 没有极值
+\item 既有极大值也有极小值
+\item 仅有极小值
+\item 仅有极大值
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(f=3axy-x^3-y^3\)，\(a>0\)。
+驻点方程是 \(ay=x^2,\ ax=y^2\)，
+实数解只有 \((0,0)\) 与 \((a,a)\)。
+Hessian 为
+\[
+\begin{pmatrix}-6x&3a\\3a&-6y\end{pmatrix}.
+\]
+在原点行列式为 \(-9a^2<0\)，是鞍点；
+在 \((a,a)\) 负定，是严格局部极大值点，
+\(f(a,a)=a^3\)。
+没有局部极小值，选择 \(\boxed{\mathrm D}\)。
+该三次函数无全局最大值，题目所说“极大值”为局部概念。
+\end{solution}
+
+
+
+\problem{强化高数第13章·47}{82}
+求函数
+$f(x,y)=x^3+y^2+6xy$ 的极值。
+\end{tcolorbox}
+
+\begin{solution}
+\(f=x^3+y^2+6xy\) 有
+\(f_x=3x^2+6y,\ f_y=2y+6x\)。
+两式为零等价于 \(y=-x^2/2=-3x\)，
+驻点是 \((0,0)\) 与 \((6,-18)\)。
+Hessian
+\[
+\begin{pmatrix}6x&6\\6&2\end{pmatrix}
+\]
+在原点行列式为 \(-36\)，是鞍点；
+在 \((6,-18)\) 正定（行列式 \(36>0\) 且首主元 \(36>0\)），
+为严格局部极小值点，值
+\[
+\boxed{f(6,-18)=-108}.
+\]
+没有局部极大值；函数在全平面无界，此非全局最小值。
+\end{solution}
+
+
+
+\problem{强化高数第13章·48}{82}
+设函数 $f(x,y)$ 可微，$f(0,0)=0$，且
+$\dfrac{\partial f}{\partial x}=-f(x,y)$，
+$\dfrac{\partial f}{\partial y}=e^{-x}\cos y$。
+求曲线 $y=f(x,x)$ 在 $x\in[0,+\infty)$ 的部分与 $x$ 轴围成的图形绕 $x$ 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+固定 \(y\)，由 \(\partial_x(e^x f(x,y))=0\) 可写成 \(f(x,y)=e^{-x}h(y)\)。
+再由 \(f_y=e^{-x}\cos y\) 得 \(h'=\cos y\)，由 \(f(0,0)=0\) 得
+\(h(y)=\sin y\)。于是截面圆盘的半径为 \(|e^{-x}\sin x|\)。
+各个区段在 \(x\) 轴上的投影只有端点可能重合，且
+\[
+0\le\pi\int_R^\infty e^{-2x}\sin^2x\,\mathrm dx\le \tfrac\pi2 e^{-2R}.
+\]
+因此对有限长区间用圆盘法再取极限，得到
+\[
+V=\frac\pi2\left(\int_0^\infty e^{-2x}\,\mathrm dx
+-\int_0^\infty e^{-2x}\cos2x\,\mathrm dx\right).
+\]
+第一项为 \(1/2\)，第二项用原函数
+\(e^{-2x}(-\cos2x+\sin2x)/4\) 得 \(1/4\)。
+故体积为 \(\boxed{\pi/8}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·49}{82}
+设函数 $f(x,y)$ 存在二阶偏导数，
+$f''_{xx}(x,y)=3$，
+$f(0,y)=4$，
+$f_x'(0,y)=-y$，
+求 $f(x,y)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+已知 \(f_{xx}=3\)，先对 \(x\) 积分：
+\(f_x=3x+A(y)\)，
+由 \(f_x(0,y)=-y\) 得 \(A(y)=-y\)。
+再对 \(x\) 积分得
+\(f=\tfrac32x^2-xy+B(y)\)。
+由 \(f(0,y)=4\)，得 \(B(y)=4\)。
+故
+\[
+\boxed{f(x,y)=\frac32x^2-xy+4}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·50}{82--83}
+设 $f(x,y)$ 有二阶连续偏导数，
+$f(x,0)=2x+1$，
+$f_y'(1,y)=y+1-e^{-y}$，
+$f''_{xy}(x,y)=2x+y$。
+则 $f(x,y)$ 为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $x^2y+\frac12xy^2-e^{-y}-2x$
+\item $xy^2-\frac12x^2y-e^{-y}-2x$
+\item $x^2y+\frac12xy^2+e^{-y}+2x$
+\item $xy^2+\frac12x^2y+e^{-y}+2x$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原题有 \(f_{xy}=2x+y\)，
+将其对 \(x\) 积分，得到
+\(f_y=x^2+xy+h(y)\)。
+代入 \(f_y(1,y)=y+1-e^{-y}\)，
+可知 \(h(y)=-e^{-y}\)。
+再对 \(y\) 积分，有
+\[
+f(x,y)=x^2y+\frac12xy^2+e^{-y}+k(x).
+\]
+由 \(f(x,0)=2x+1\)，
+得 \(1+k(x)=2x+1\)，故 \(k(x)=2x\)。
+最终
+\[
+\boxed{f(x,y)=x^2y+\tfrac12xy^2+e^{-y}+2x},
+\]
+对应跨页选项 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第83页}
+
+\problem{强化高数第13章·51}{83}
+设函数 $u=u(x,y)$ 的定义域为
+$\{(x,y)\mid x+y\ne0\}$，其全微分为
+\[
+\mathrm du=\frac{y}{(x+y)^2}\,\mathrm dx-
+\frac{x+ky}{(x+y)^2}\,\mathrm dy,
+\]
+求 $k$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 0
+\item 1
+\item 2
+\item 3
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(P=y/(x+y)^2,\ Q=-(x+ky)/(x+y)^2\)。
+精确微分须在 \(x+y\ne0\) 的每个连通分支上有
+\[
+P_y=\frac{x-y}{(x+y)^3},\qquad
+Q_x=\frac{x+(2k-1)y}{(x+y)^3}.
+\]
+对所有允许的 \(x,y\) 恒成立，故 \(2k-1=-1\)，
+即 \(\boxed{k=0}\)，选 \(\boxed{\mathrm A}\)。
+此时一阶形式是
+\[
+\mathrm d\left(\frac{x}{x+y}\right)
+=\frac{y\,\mathrm dx-x\,\mathrm dy}{(x+y)^2},
+\]
+同时证明充分性。
+
+因此全部势函数在 \(x+y>0\) 上是 \(x/(x+y)+C_+\)，
+在 \(x+y<0\) 上是 \(x/(x+y)+C_-\)。
+因为两个开半平面各自连通，任意两个势函数之差在每块内为常数，
+而定义域不包含分界线，所以两常数相互独立。
+\end{solution}
+
+
+
+\problem{强化高数第13章·52}{83}
+设函数 $f(x,y)$ 在第一象限（不包含坐标原点）可微，且
+\[
+\mathrm d[f(x,y)]
+=\frac{(x+ay)\,\mathrm dx+y\,\mathrm dy}{(x+y)^2},
+\]
+求参数 $a$ 的值（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\frac12$
+\item $2$
+\item $\frac14$
+\item $4$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+精确形式的系数为
+\(P=(x+ay)/(x+y)^2,\ Q=y/(x+y)^2\)。
+由可微性、源式的光滑系数与全微分的对称性，
+\[
+P_y=\frac{(a-2)x-ay}{(x+y)^3},\qquad
+Q_x=-\frac{2y}{(x+y)^3}.
+\]
+第一象限内部有开集，比较分子系数得
+\(a-2=0\)，故 \(\boxed{a=2}\)，选择 \(\boxed{\mathrm B}\)。
+反向代入时可取势函数
+\(f(x,y)=\ln(x+y)-y/(x+y)+C\)，验证充分性。
+\end{solution}
+
+
+
+\problem{强化高数第13章·53}{83}
+设函数 $z=f(x,y)$ 具有二阶连续偏导数，且满足
+\[
+9\frac{\partial^2z}{\partial x^2}
+-\frac{\partial^2z}{\partial y^2}=0.
+\]
+若变换
+$\begin{cases}u=x-3y,\\v=x+ay\end{cases}$
+可将上述等式化简为
+$\dfrac{\partial^2z}{\partial u\partial v}=0$，
+求 $a$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-3$
+\item $-2$
+\item $2$
+\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u=x-3y,\ v=x+ay\)，将原函数视为 \(z=z(u,v)\)。
+链式法则给
+\[
+\partial_x=\partial_u+\partial_v,\qquad
+\partial_y=-3\partial_u+a\partial_v.
+\]
+所以
+\[
+9z_{xx}-z_{yy}
+=(18+6a)z_{uv}+(9-a^2)z_{vv}.
+\]
+要化为非零常数倍的 \(z_{uv}=0\)，
+必须 \(a=3\)，得到 \(36z_{uv}=0\)。
+注意 \(a=-3\) 时两个新变量完全相同，
+Jacobian为零，不能作为合法坐标变换。
+故选择 \(\boxed{\mathrm D}\)，\(\boxed{a=3}\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·54}{83}
+对于任意二阶连续可导函数 $f(u)$，设
+\[
+z=\int_0^y e^{t^2}\,\mathrm dt+f(x+ay)
+\]
+均是方程
+$\dfrac{\partial^2z}{\partial x\partial y}
++\dfrac{\partial^2z}{\partial y^2}=2ye^{y^2}$
+的解，求 $a$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(w=x+ay\)，
+\(z=\int_0^y e^{t^2}\,\mathrm dt+f(w)\)。
+计算
+\[
+z_{xy}=a f''(w),\qquad
+z_{yy}=2ye^{y^2}+a^2 f''(w).
+\]
+欲对任意二阶连续可导 \(f\) 都有
+\(z_{xy}+z_{yy}=2ye^{y^2}\)，
+必须且只须 \(a+a^2=0\)（取 \(f(w)=w^2\)
+可知必要性）。
+故
+\[
+\boxed{a=0\quad\text{或}\quad a=-1}.
+\]
+原题并没有排除其中一种情形，不能擅自只保留 \(-1\)。
+\end{solution}
+
+
+
+\problem{强化高数第13章·55}{83}
+设函数 $u=u(x,y)$ 在
+$D=\{(x,y)\mid2x^2+3y^2\le4\}$
+上连续，在区域 $D$ 内部有二阶连续偏导数，且满足
+\[
+-2\frac{\partial^2u}{\partial x^2}
+-3\frac{\partial^2u}{\partial y^2}=u^2.
+\]
+在区域 $D$ 的边界 $2x^2+3y^2=4$ 上，$u(x,y)\ge0$。
+证明：当 $2x^2+3y^2\le4$ 时，$u(x,y)\ge0$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(D=\{2x^2+3y^2\le4\}\)，为紧椭圆盘。
+题设 \(u\) 连续且边界 \(u\ge0\)，
+假设 \(D\) 内存在 \(u<0\)，
+则由极值定理 \(u\) 在某内部点 \((x_*,y_*)\)
+取得负的全局最小值。
+在该点的 Hessian 半正定，特别
+\(u_{xx}(x_*,y_*)\ge0,\ u_{yy}(x_*,y_*)\ge0\)。
+但原方程要求
+\[
+-2u_{xx}-3u_{yy}=u^2>0,
+\]
+左边非正、右边严格正，矛盾。
+所以
+\(\boxed{u(x,y)\ge0\ \text{于整个 }D}\)。
+该证明不需要在边界假定二阶可导。
+\end{solution}
+
+
+
+\problem{强化高数第13章·56}{83}
+设常数 $a,b$ 满足
+$\displaystyle\int_a^b|x|\,\mathrm dx=\frac12$，
+$a\le0,b\ge0$。
+求曲线 $y=x^2+ax$ 与直线 $y=bx$ 所围平面区域面积的最大值和最小值。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(a\le0,b\ge0\)，题设积分为
+\[
+\int_a^b|x|\,\mathrm dx=\frac{a^2+b^2}2=\frac12,
+\quad\text{即 }a^2+b^2=1.
+\]
+曲线 \(y=x^2+ax\) 与直线 \(y=bx\)
+交于 \(x=0\) 和 \(x=b-a\ge0\)。
+两曲线围面积
+\[
+S=\int_0^{b-a}[(b-a)x-x^2]\,\mathrm dx
+=\frac{(b-a)^3}{6}.
+\]
+设 \(s=-a\ge0,t=b\ge0\)，
+由 \(s^2+t^2=1\) 和基本不等式
+\(1\le s+t\le\sqrt2\)，
+下界在 \((s,t)=(1,0),(0,1)\) 取到，
+上界在 \(s=t=1/\sqrt2\) 取到。
+故
+\[
+\boxed{S_{\min}=\frac16,\qquad S_{\max}=\frac{\sqrt2}{3}}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·57}{83}
+已知 $z=f(\frac yx)$ 在 $(0,+\infty)$ 内有二阶连续导数，且满足
+$\dfrac{\partial^2z}{\partial x^2}
++\dfrac{\partial^2z}{\partial y^2}=0$，
+求 $f(u)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(x\ne0,u=y/x>0\) 的原题定义域内，
+\[
+z_x=-\frac u x f'(u),\qquad
+z_y=\frac1x f'(u),
+\]
+故
+\[
+z_{xx}+z_{yy}
+=\frac{(1+u^2)f''(u)+2uf'(u)}{x^2}.
+\]
+调和条件等价于
+\(\bigl[(1+u^2)f'(u)\bigr]'=0\)，
+即 \((1+u^2)f'(u)=C_1\)。
+在连通区间 \(u>0\) 上积分，得
+\[
+\boxed{f(u)=C_1\arctan u+C_2},
+\qquad u>0.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第13章·58}{83}
+设函数 $f(u)$ 在 $(0,+\infty)$ 内具有二阶连续导数，且
+$z=f(\sqrt{x^2+y^2})$
+满足
+$\dfrac{\partial^2z}{\partial x^2}
++\dfrac{\partial^2z}{\partial y^2}=0$。
+若 $f'(1)=1$，求 $f'(2)$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $2$
+\item $\frac12$
+\item $-2$
+\item $-\frac12$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}>0\)。由
+\[
+r_x^2+r_y^2=1,\qquad r_{xx}+r_{yy}
+=\frac{y^2+x^2}{r^3}=\frac1r
+\]
+及链式法则，\(z_{xx}+z_{yy}=f''(r)+f'(r)/r\)。
+题设故等价于 \((rf'(r))'=0\)，即 \(rf'(r)=C\)。
+由 \(f'(1)=1\) 得 \(C=1\)，从而 \(\boxed{f'(2)=1/2}\)，选 \(\mathrm B\)。
+
+积分得 \(f(r)=\ln r+C_0\)（\(r>0\)）。
+其径向拉普拉斯在每个 \(r>0\) 处都为零，且满足 \(f'(1)=1\)。
+由于 \(\ln r\to-\infty\) 当 \(r\downarrow0\)，
+这些函数均不能在平面原点补成连续实函数。
+\end{solution}
+

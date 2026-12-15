@@ -1,0 +1,254 @@
+% 原书章节合稿：历史分段与解析原文按既有引用顺序内嵌，标记仅用于来源核验。
+% 旧分卷各自的 section 标题降为 subsection，避免目录结构把录入批次误当原书章节。
+\section{基础篇·概率论与数理统计·第5章　大数定律与中心极限定理}
+\begingroup
+\let\section\subsection
+% BEGIN MERGED: parts/073-大数定律与中心极限定理1-7-题干优先.tex
+\section{大数定律与中心极限定理1—7（题干优先）}
+% 2021原PDF物理101页／印刷93页，填空、选择与全部解答小问。
+
+\problem{大数定律与中心极限定理1}{101}
+设随机变量 $X$ 方差为2，则根据切比雪夫不等式有
+\[
+P\{|X-E(X)|\ge2\}\le\underline{\qquad\qquad}.
+\]
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理2}{101}
+若随机变量 $X_1,X_2,\ldots,X_n$ 相互独立同分布于 $N(\mu,2^2)$，则根据切比雪夫不等式得
+\[
+P\{|\overline X-\mu|\ge2\}\le\underline{\qquad\qquad},
+\quad\overline X=\frac1n\sum_{i=1}^n X_i.
+\]
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理3}{101}
+设 $X_1,X_2,\ldots,X_n,\ldots$ 相互独立，则 $X_1,X_2,\ldots,X_n,\ldots$ 满足辛钦大数定律的条件是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $X_1,X_2,\ldots$ 同分布且有相同的数学期望与方差；
+\item $X_1,X_2,\ldots$ 同分布且有相同的数学期望；
+\item $X_1,X_2,\ldots$ 为同分布的离散型随机变量；
+\item $X_1,X_2,\ldots$ 为同分布的连续型随机变量。
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理4}{101}
+设随机变量 $X$ 的数学期望和方差分别为 $E(X)=\mu$、$D(X)=\sigma^2$，用切比雪夫不等式估计 $P\{|X-\mu|<3\sigma\}$。
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理5}{101}
+设 $X$ 为一个总体且 $E(X)=k$、$D(X)=1$，$X_1,\ldots,X_n$ 为来自总体的简单随机样本，令 $\overline X=\frac1n\sum_{i=1}^n X_i$，问 $n$ 多大时才能使
+\[
+P\left\{|\overline X-k|<\frac12\right\}\ge\frac34?
+\]
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理6}{101}
+一批种子中良种占 $\frac16$，从中任取6000粒，计算这些种子中良种所占比例与 $\frac16$ 之差小于0.01的概率。
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理7（1）}{101}
+某保险公司统计资料表明，在索赔户中被盗索赔户占20%，用 $X$ 表示抽取的100个索赔户中被盗索赔户的户数。求 $X$ 的概率分布。
+\end{tcolorbox}
+
+\problem{大数定律与中心极限定理7（2）}{101}
+某保险公司统计资料表明，在索赔户中被盗索赔户占20%，用 $X$ 表示抽取的100个索赔户中被盗索赔户的户数。用拉普拉斯定理求被盗户数不少于14户且不多于30户的概率的近似值。
+\end{tcolorbox}
+% END MERGED: parts/073-大数定律与中心极限定理1-7-题干优先.tex
+\endgroup
+% BEGIN MERGED: solutions/基础篇-概率统计-第05章-大数定律中心极限定理1至7含双问独立解析.tex
+% 汤家凤2021《接力题典1800·数学一》概率基础第5章大数定律与中心极限定理1—7。
+% PDF物理101页（印刷93页），parts/073内已存8个原题/小问题框。
+% 本文件补8框独立中文LaTeX解析，原题不新增；非官方答案。
+% 正态近似均标记近似符号，并与有限二项精确概率核验。
+\begin{solution}\textbf{大数定律与中心极限定理1.}
+由切比雪夫不等式，
+对方差为 \(D(X)=2\) 的随机变量及任意 \(\varepsilon>0\)，
+\[
+P\{|X-E(X)|\ge\varepsilon\}
+\le\frac{D(X)}{\varepsilon^2}.
+\]
+取 \(\varepsilon=2\)，得到
+\[
+\boxed{P\{|X-E(X)|\ge2\}\le\frac12}.
+\]
+\medskip
+\noindent\textbf{补充严格核验：}
+切比雪夫只要求方差存在，不要求 \(X\) 必须正态或有
+特定概率密度。对 \(\varepsilon=2\)，所得的是
+\(\frac{2}{2^2}=1/2\) 的\emph{上界}，不是实际尾概率。
+这个上界可以达到。例如令 \(X-E(X)\) 以概率
+\(1/4,1/2,1/4\) 分别取 \(-2,0,2\)，其方差为2，
+而所求概率为 \(1/2\)。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理2.}
+题给各 \(X_i\) 独立同分布 \(N(\mu,2^2)\)，
+所以样本均值
+\[
+E(\overline X)=\mu,\qquad
+D(\overline X)=\frac{4}{n}.
+\]
+取阈值 \(\varepsilon=2\) 应用切比雪夫不等式：
+\[
+\boxed{
+P\{|\overline X-\mu|\ge2\}
+\le\frac{4/n}{2^2}=\frac1n}.
+\]
+\medskip
+\noindent\textbf{补充严格核验：}
+这里 \(\overline X\) 是 \(n\) 个\emph{独立}同分布变量的均值，
+因此
+\[
+D(\overline X)=\frac1{n^2}\sum_{i=1}^nD(X_i)
+=\frac{4}{n}.
+\]
+若只知各变量同分布而不知独立，方差公式中的协方差项
+可能不为零，不能直接得 \(1/n\) 上界。
+题给正态分布甚至能求出更精确的尾概率，
+但本题明确要求用切比雪夫不等式。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理3.}
+辛钦弱大数定律要求 \(X_i\) 独立同分布且
+\(E|X_1|<\infty\)。在这些条件下，
+\[
+\frac1n\sum_{i=1}^nX_i\xrightarrow{P}E(X_1).
+\]
+题面已给独立性，\(\boxed{\text{选 B}}\) 给出定理通常所述的其余条件。
+A 加上有限方差，仍是充分条件，亦可直接用切比雪夫不等式证明；
+若把题干理解为要求列举任何充分条件，A、B 都满足。
+C 和 D 仅指定变量类型及同分布性，不能保证有限期望。
+例如对 C 可取 \(P(X_1=k)=1/[k(k+1)]\)（\(k\ge1\)），
+其总质量为1但期望发散；对 D 可取标准柯西分布，其期望不存在。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理4.}
+当 \(\sigma>0\) 时，
+由切比雪夫不等式
+\[
+P\{|X-\mu|\ge3\sigma\}
+\le\frac{\sigma^2}{(3\sigma)^2}=\frac19.
+\]
+取补事件得
+\[
+\boxed{P\{|X-\mu|<3\sigma\}\ge\frac89}
+\qquad(\sigma>0).
+\]
+边界说明：若 \(\sigma=0\)，则 \(X=\mu\)
+几乎必然，而严格事件
+\(|X-\mu|<3\sigma\) 等价于 \(0<0\)，概率为0；
+因此上式须附非退化条件，不能在 \(\sigma=0\) 时照搬。
+对 \(\sigma>0\)，若 \(X-\mu\) 在 \(-3\sigma,0,3\sigma\)
+三点的概率是 \(1/18,8/9,1/18\)，其方差确为 \(\sigma^2\)。
+此时只有中间一点满足严格不等式，因此下界 \(8/9\) 可以达到。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理5.}
+总体 \(E(X)=k,D(X)=1\)，独立简单随机样本有
+\[
+E(\overline X)=k,\qquad D(\overline X)=\frac1n.
+\]
+切比雪夫不等式给出
+\[
+P\left\{|\overline X-k|\ge\frac12\right\}
+\le\frac{1/n}{(1/2)^2}=\frac4n.
+\]
+因此
+\[
+P\left\{|\overline X-k|<\frac12\right\}\ge1-\frac4n.
+\]
+若要\emph{由此保证}概率不低于 \(3/4\)，
+只需
+\(1-4/n\ge3/4\)，即
+\[
+\boxed{n\ge16}.
+\]
+这是切比雪夫给出的保守充分样本量；
+仅知均值与方差并不能断言对每个具体总体
+“\(n=16\) 是真实最小样本量”。
+\medskip
+\noindent\textbf{补充严格核验：}
+从
+\(P(|\overline X-k|\ge1/2)\le4/n\)
+可得
+\[
+P(|\overline X-k|<1/2)\ge\max\{0,1-4/n\}.
+\]
+当 \(n\ge16\)，右端至少 \(3/4\)，这是
+\emph{仅由切比雪夫给出的统一充分条件}。
+对于已知具体分布的总体，真实概率可能在更小的样本量
+就达到 \(3/4\)；因此本题问“最少需要多少”时，
+须加上“按切比雪夫保证”而不能宣称对每一种总体
+\(16\) 是真实最小容量。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理6.}
+记样本中的良种数为 \(S\)。题给严格不等式等价于
+\[
+\left|\frac{S}{6000}-\frac16\right|<0.01
+\iff 941\le S\le1059.
+\]
+在独立抽样模型下，\(S\sim B(6000,1/6)\)，
+\(E(S)=1000,\ D(S)=2500/3\)。二项模型下的精确式为
+\[
+P(941\le S\le1059)=
+\sum_{k=941}^{1059}\binom{6000}{k}
+\left(\frac16\right)^k\left(\frac56\right)^{6000-k}
+\approx0.9607319.
+\]
+用中心极限定理作连续性修正，得到
+\[
+\boxed{\Phi\left(\frac{59.5}{\sqrt{2500/3}}\right)
+-\Phi\left(\frac{-59.5}{\sqrt{2500/3}}\right)
+\approx0.9607104}.
+\]
+
+若原文的「一批」是大小为 \(N\) 的有限总体，恰有 \(N/6\) 粒良种，
+且抽样不放回，精确概率为
+\[
+\sum_{k=941}^{1059}
+\frac{\binom{N/6}{k}\binom{5N/6}{6000-k}}{\binom{N}{6000}},
+\]
+其中不可行的组合数取零。方差另含有限总体修正因子
+\((N-6000)/(N-1)\)，故有限总体的数值需给出 \(N\)。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理7（1）.}
+在独立抽样模型下，每户被盗索赔的概率为 \(0.2\)，故
+\[
+\boxed{X\sim B(100,0.2)},\qquad
+P(X=k)=\binom{100}{k}(0.2)^k(0.8)^{100-k},
+\quad k=0,\ldots,100.
+\]
+若从包含 \(N\) 户的有限清单中不放回随机抽取，
+且其中恰有 \(N/5\) 户属于被盗索赔，
+则 \(X\) 服从超几何分布，分布律为
+\[
+P(X=k)=
+\frac{\binom{N/5}{k}\binom{4N/5}{100-k}}{\binom{N}{100}}.
+\]
+不可行的组合数取零。原题没有给出清单大小 \(N\)，
+后一问的拉普拉斯近似按通常的二项模型计算。
+\end{solution}
+
+\begin{solution}\textbf{大数定律与中心极限定理7（2）.}
+由前问采用的二项模型 \(X\sim B(100,0.2)\)，
+均值为 \(20\)，标准差为 \(4\)。
+对事件 \(14\le X\le30\)，作连续性修正后用拉普拉斯正态近似：
+\[
+P(14\le X\le30)\approx
+\Phi\!\left(\frac{30.5-20}{4}\right)
+-\Phi\!\left(\frac{13.5-20}{4}\right)
+=\boxed{0.9435863}.
+\]
+若直接以整数端点标准化，得到
+\(\Phi(2.5)-\Phi(-1.5)\approx0.9269831\)。
+二项模型下的精确概率是
+\[
+\sum_{k=14}^{30}\binom{100}{k}(0.2)^k(0.8)^{100-k}
+\approx0.9470284.
+\]
+两种近似的绝对误差分别约为 \(0.00344\) 与 \(0.02005\)。
+\end{solution}
+% END MERGED: solutions/基础篇-概率统计-第05章-大数定律中心极限定理1至7含双问独立解析.tex

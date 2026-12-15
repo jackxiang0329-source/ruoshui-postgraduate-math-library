@@ -1,0 +1,107 @@
+% 依据原书物理页码与题型题号并章，历史原题与解析块保留。
+\section{基础高等数学第7章：基础高数第7章-微分物理应用}
+
+\subsection{原书 PDF 物理第23页}
+% >>> SOURCE chapters/高等数学/07-微分学物理应用.tex
+% 原分节标题：第7章\quad 一元函数微分学的应用（三）：物理应用
+\problem{第7章·1}{23}
+动点 $P$ 在曲线 $9y=4x^2$ 上运动，坐标轴的单位长度为
+$1\,\mathrm{cm}$。若 $P$ 点横坐标的变化速率为
+$30\,\mathrm{cm/s}$，求 $P$ 经过点 $(3,4)$ 时
+它到原点距离的变化率。
+\end{tcolorbox}
+\begin{solution}
+以 $t$ 表示时间，坐标轴的单位长度为 $1\,\mathrm{cm}$。
+由 $y=4x^2/9$，有 $\frac{\mathrm dy}{\mathrm dt}=\frac{8x}9\frac{\mathrm dx}{\mathrm dt}$。
+在所求点，$r=\sqrt{x^2+y^2}=5$，所以
+\[
+\frac{\mathrm dr}{\mathrm dt}=
+\frac{x+y(8x/9)}{r}\frac{\mathrm dx}{\mathrm dt}
+=\frac{41}{15}\frac{\mathrm dx}{\mathrm dt}.
+\]
+按题给的有符号变化速率 $\frac{\mathrm dx}{\mathrm dt}=30\,\mathrm{cm/s}$，
+得到 $\boxed{\mathrm dr/\mathrm dt=82\,\mathrm{cm/s}}$。
+若只给横坐标变化速率的大小 $|\mathrm dx/\mathrm dt|=30\,\mathrm{cm/s}$，
+则只能确定距离变化率的大小，增减方向与横坐标的运动方向相同。
+
+也可在该点附近取 \(x>0\)，写
+\(r(x)=x\sqrt{1+16x^2/81}\)。它在 \(x=3\) 的导数为 \(41/15\)，
+与用两坐标分别求时间导数的结果相同。
+\end{solution}
+
+% 原分节标题：基础篇第7章：物理应用——原印第2题
+% 据《2025张宇1000题·数学二》PDF物理第23页（印刷第12页）逐字核对；
+% 原图为定性曲线，以下只重绘原图表达的增减与凹凸关系，不作为数值图。
+\problem{基础高数第7章·2}{23}
+设二阶可导函数 $y=f(t)$ 表示某人在 $10$ 分钟内心跳次数的变化曲线，如图所示。
+则关于此人心跳次数的增长速度，说法正确的是（\quad）。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=.6cm,y=1.05cm]
+  \draw[->] (0,0)--(11.1,0) node[right] {$t/\text{分钟}$};
+  \draw[->] (0,0)--(0,3.25) node[above] {$y/\text{次数}$};
+  \draw[thick] (0,1.05) .. controls (1,2.35) and (2.25,2.65) .. (3,2.65)
+     .. controls (4.0,2.65) and (4.65,1.0) .. (6,1.0)
+     .. controls (6.33,1.0) and (6.67,1.07) .. (7,1.18)
+     .. controls (8.0,1.51) and (9.25,2.11) .. (10,2.96);
+  \draw[densely dashed] (3,0)--(3,2.65);
+  \draw[densely dashed] (7,0)--(7,1.18);
+  \draw[densely dashed] (10,0)--(10,2.96);
+  \foreach \x in {3,7,10} \node[below] at (\x,0) {$\x$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\Alph*),itemsep=1pt,topsep=2pt]
+\item $0\sim3$ 分钟增速变小；$7\sim10$ 分钟增速变大。
+\item $0\sim3$ 分钟增速变大；$7\sim10$ 分钟增速变小。
+\item $0\sim3$ 分钟增速变大；$7\sim10$ 分钟增速变大。
+\item $0\sim3$ 分钟增速变小；$7\sim10$ 分钟增速变小。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+题目要求比较\emph{增长速度} $y'(t)$ 的变化，而非心跳次数 $y(t)$ 的大小。按原PDF物理第23页的原图，$0<t<3$ 曲线虽上升却逐渐变平，即斜率 $y'(t)$ 减小；$7<t<10$ 曲线向上弯曲，斜率 $y'(t)$ 逐渐增大。所以选 $\boxed{\mathrm A}$。该结论依据原图的凹凸趋势，不依据TikZ中的示意坐标。
+\end{solution}
+
+% 原分节标题：基础篇高数第7章原书补遗
+\problem{基础高数第7章·3}{23}
+已知一容器中水增加的速率为 $1\,\mathrm{m^3/min}$，且水的体积与水面高度 $y$ 满足
+\[
+V=\frac{\pi}{2}y^2.
+\]
+当水面上升到高为 $1\,\mathrm m$ 时，求水面高度上升的速率。
+\end{tcolorbox}
+\begin{solution}
+对 $V(y)=\frac\pi2y^2$ 关于时间 $t$ 求导，
+\[
+\frac{dV}{dt}=\pi y\frac{dy}{dt}.
+\]
+题设进水速率为 $1\,\mathrm{m^3/min}$，在 $y=1\,\mathrm m$ 时，
+\[
+\boxed{\frac{dy}{dt}=\frac1{\pi}\,\mathrm{m/min}}.
+\]
+此时 $\pi y>0$，除法合法。
+\end{solution}
+
+
+\problem{第7章·4}{23}
+已知圆柱体的底面半径与高随时间的变化速率分别为
+$2\,\mathrm{cm/s}$、$-3\,\mathrm{cm/s}$，
+且圆柱体体积与表面积的变化速率分别为
+$-100\pi\,\mathrm{cm^3/s}$、$40\pi\,\mathrm{cm^2/s}$。
+求此时圆柱体底面半径与高。
+原题选项：（A）$5,5$；（B）$10,5$；
+（C）$5,10$；（D）$10,10$（单位：cm）。
+\end{tcolorbox}
+\begin{solution}
+设圆柱的半径为 \(r>0\)、高为 \(h>0\)。由 \(V=\pi r^2h\)、\(S=2\pi r^2+2\pi rh\)，
+对时间求导并代入 \(r'=2,\ h'=-3\)，得
+\[
+V'/\pi=4rh-3r^2=-100,\qquad
+S'/(2\pi)=4r+2h-3r=r+2h=20 .
+\]
+消去 \(h\) 后得 \((r-10)(r+2)=0\)，由 \(r>0\) 得 \(r=10,\ h=5\)。
+代回有 \(4rh-3r^2=-100,\ r+2h=20\)，两条速率条件都满足。
+故 \(\boxed{r=10\,\mathrm{cm},\ h=5\,\mathrm{cm}}\)，选 B。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/07-微分学物理应用.tex

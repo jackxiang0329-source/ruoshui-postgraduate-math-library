@@ -1,0 +1,206 @@
+% >>> SOURCE chapters/线性代数/03-行列式原书物理38至39页-仅题目.tex
+% 原书PDF：2025张宇1000题·数学二，物理38—39页（印刷27—28页）。
+% 线性代数第1章行列式1—8，原题及选项原生TeX；解析后置。
+\section{线性代数第1章 行列式}
+
+\problem{线代第1章·1}{38}
+设 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，
+则行列式 $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}$ 的值等于（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $0$
+\item $-1$
+\item $-2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由韦达定理，\(a+b+c=0\)。题给矩阵的每一行都是 \(a,b,c\) 的重排，
+所以它与非零向量 \((1,1,1)^{\mathsf T}\) 相乘得零向量。
+该矩阵奇异，行列式为 \(\boxed{0}\)，选 B。这个论证也适用于含非实根的情形。
+\end{solution}
+
+\problem{线代第1章·2}{38}
+行列式
+$\begin{vmatrix}x&1&0&1\\0&1&x&1\\1&x&1&0\\1&0&1&x\end{vmatrix}$
+展开式中的常数项为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $4$
+\item $2$
+\item $1$
+\item $0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+多项式行列式的常数项等于代入 $x=0$ 所得值：
+\[
+D(0)=\begin{vmatrix}0&1&0&1\\0&1&0&1\\1&0&1&0\\1&0&1&0\end{vmatrix}=0,
+\]
+因为其前两行及后两行分别相同。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{线代第1章·3}{38}
+多项式
+$f(x)=\begin{vmatrix}
+x&-1&2x&-x\\
+2&x&2&1\\
+2&0&-x&-1\\
+-1&2&1&x
+\end{vmatrix}$
+的常数项为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $2$
+\item $4$
+\item $6$
+\item $8$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+行列式作为 \(x\) 的多项式，其常数项等于 \(f(0)\)。代入 \(x=0\)，按第一行第二列展开：
+\[
+f(0)=\begin{vmatrix}0&-1&0&0\\2&0&2&1\\2&0&0&-1\\-1&2&1&0\end{vmatrix}
+=\begin{vmatrix}2&2&1\\2&0&-1\\-1&1&0\end{vmatrix}
+=2(1)-2(-1)+1(2)=6.
+\]
+所以选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{线代第1章·4}{38}
+不恒为零的函数
+$f(x)=\begin{vmatrix}
+a_1+x&b_1+x&c_1+x\\
+a_2+x&b_2+x&c_2+x\\
+a_3+x&b_3+x&c_3+x
+\end{vmatrix}$
+（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 没有零点
+\item 至多有 $1$ 个零点
+\item 恰有 $2$ 个零点
+\item 恰有 $3$ 个零点
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记常列向量 $u=(1,1,1)^{\mathsf T}$，原矩阵写成
+$M(x)=M(0)+xu(1,1,1)$，故其三列都沿同一向量 $u$ 同时增加 $x$。利用行列式对列的多重线性：含两列及以上 $xu$ 的项因列相同而为零，因此
+$f(x)=f(0)+cx$，是次数至多一次的多项式。又题设 $f$ 不恒为零，故零点至多一个，选 $\boxed{\mathrm B}$。
+
+若把初始三列记为 \(a,b,c\)，用第二、三列分别减第一列，可写成
+\(f(x)=\det(a+xu,b-a,c-a)\)。
+因此一次项系数为 \(\det(u,b-a,c-a)\)。
+它为零时，题设保证常数项非零，故无根；它非零时恰有一个实根。
+\end{solution}
+
+\problem{线代第1章·5}{39}
+若 $f(x)=\begin{vmatrix}
+3x+1&x+11&x-2\\
+x+1&x+4&-1\\
+x&7&x-1
+\end{vmatrix}$，则 $f(x)$ 的拐点为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(1,7)$
+\item $(-1,-1)$
+\item $(0,0)$
+\item $(-2,-2)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+沿第三列展开，再合并同类项：
+\[
+\begin{aligned}
+f(x)={}&(x-2)\bigl[7(x+1)-x(x+4)\bigr]
+       +7(3x+1)-x(x+11)\\
+     &+(x-1)\bigl[(3x+1)(x+4)-(x+11)(x+1)\bigr]\\
+={}&x^3+3x^2+3x .
+\end{aligned}
+\]
+故 \(f''(x)=6(x+1)\)，它在 \(x=-1\) 处由负变正。
+又 \(f(-1)=-1\)，所以唯一拐点为 \(\boxed{(-1,-1)}\)，选 B。
+\end{solution}
+
+\problem{线代第1章·6}{39}
+设
+\[
+f(x)=\begin{vmatrix}
+x+1&2&3&\cdots&n\\
+1&x+2&3&\cdots&n\\
+1&2&x+3&\cdots&n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+1&2&3&\cdots&x+n
+\end{vmatrix},
+\]
+则 $f^{(n-1)}(0)=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\dfrac12n(n+1)$
+\item $\dfrac12(n+1)!$
+\item $n!$
+\item $(n+1)!$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 $u=(1,\ldots,1)^{\mathsf T}$，第 $j$ 列为 $xe_j+ju$。
+对各列展开，多于一列取 $u$ 时行列式为零；
+全取 $xe_j$ 时得 $x^n$，只在第 $j$ 列取 $ju$ 时得 $jx^{n-1}$，
+因为将 $u$ 写成单位向量之和后，除 $e_j$ 外的项都会产生重复列。
+因此
+\[
+f(x)=x^n+\frac{n(n+1)}2x^{n-1},
+\qquad f^{(n-1)}(0)=(n-1)!\frac{n(n+1)}2=\boxed{\frac{(n+1)!}{2}}.
+\]
+对一般阶数 $n$ 对应选项 B。若固定为 $n=2$，A 恰与 B 数值相同；
+若也允许 $n=1$，把 $f^{(0)}=f$ 代入则 A、B、C 都为 $1$。
+\end{solution}
+
+\problem{线代第1章·7}{39}
+设
+$D=\begin{vmatrix}
+1&-3&1&-2\\
+2&-5&-2&-2\\
+0&-4&5&1\\
+-3&9&-6&7
+\end{vmatrix}$，
+$M_{3j}$ 表示 $D$ 中第 $3$ 行第 $j$ 列元素的余子式
+（$j=1,2,3,4$），则
+$M_{31}+3M_{32}-2M_{33}+2M_{34}=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $1$
+\item $-2$
+\item $-3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+第三行的代数余子式符号依次为 \(+,-,+,-\)。因此，把第三行换成
+\((1,-3,-2,-2)\) 后，沿该行展开恰得所求组合。
+先用第三行减第一行，将其化为 \((0,0,-3,0)\)，再沿第三行展开，得
+\[
+-3\begin{vmatrix}1&-3&-2\\2&-5&-2\\-3&9&7\end{vmatrix}.
+\]
+在这个三阶行列式中，第二行减第一行的两倍，第三行加第一行的三倍，
+得到对角元均为 \(1\) 的上三角行列式。所求为 \(\boxed{-3}\)，选 \(\mathrm D\)。
+\end{solution}
+
+\problem{线代第1章·8}{39}
+设行列式
+$D=\begin{vmatrix}
+2&0&-1&1\\
+3&1&0&1\\
+4&1&1&0\\
+5&-1&0&a
+\end{vmatrix}$，
+$A_{ij}$ 表示元素 $a_{ij}$（$i,j=1,2,3,4$）的代数余子式。
+若 $A_{11}-A_{21}+A_{41}=4$，则
+$a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+沿第一列计算所需的代数余子式：
+\[
+\begin{aligned}
+A_{11}&=\begin{vmatrix}1&0&1\\1&1&0\\-1&0&a\end{vmatrix}=a+1,\\
+A_{21}&=-\begin{vmatrix}0&-1&1\\1&1&0\\-1&0&a\end{vmatrix}=-(a+1),\\
+A_{41}&=-\begin{vmatrix}0&-1&1\\1&0&1\\1&1&0\end{vmatrix}=0.
+\end{aligned}
+\]
+故 \(A_{11}-A_{21}+A_{41}=2(a+1)=4\)，解得 \(\boxed{a=1}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/03-行列式原书物理38至39页-仅题目.tex

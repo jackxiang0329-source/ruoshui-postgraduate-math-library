@@ -1,0 +1,2390 @@
+% 原书章节重排：第三章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/高等数学/14-积分学基础选择填空.tex
+% !TeX encoding = UTF-8
+% 来源：李林880 数学一原PDF物理第23-24页，印刷第16-17页。
+% 基础填空(2)按原印保留，解析指出其条件矛盾。
+\section{第三章：一元函数积分学及其应用——基础选择与填空}
+\noindent\textbf{来源：}原PDF物理第23--24页，独立解析；保留印刷原题号。
+
+\problem{第三章·基础选择(1)}{23}
+设 \(f\) 连续且处处不为零，\(\int xf(x)\,dx=\arcsin x+C\)。求 \(\int dx/f(x)\)。
+（A）\(\frac13(1-x^2)^{3/2}+C\)；（B）\(\frac23(1-x^2)^{3/2}+C\)；
+（C）\(-\frac13(1-x^2)^{3/2}+C\)；（D）\(-\frac23(1-x^2)^{3/2}+C\)。
+\end{tcolorbox}
+\begin{solution}
+若原函数等式在某开区间成立，则对 \(x\) 求导得
+\(xf(x)=1/\sqrt{1-x^2}\)。因此该区间须位于
+\((-1,0)\) 或 \((0,1)\) 中：反正弦在 \((-1,1)\) 可导，但 \(x=0\) 时等式两侧分别为 \(0,1\)。
+在任一有效区间内，
+\[
+\frac1{f(x)}=x\sqrt{1-x^2},\qquad
+\int \frac{dx}{f(x)}
+=-\frac13(1-x^2)^{3/2}+C,
+\]
+其中第二步令 \(u=1-x^2\)。故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第三章·基础选择(2)}{23}
+\(f\) 连续，\(F'=f\)。判断：A. \(f\) 奇则 \(F\) 偶；B. \(f\) 偶则 \(F\) 奇；C. \(f\) 周期则 \(F\) 周期；D. \(f\) 单调则 \(F\) 单调。
+\end{tcolorbox}
+\begin{solution}
+设题中奇偶性均在以 \(0\) 为中心的定义域上讨论。
+若 \(f\) 是奇函数，\(G(x)=F(-x)-F(x)\) 满足
+\(G'(x)=-f(-x)-f(x)=0\) 及 \(G(0)=0\)，所以 \(F\) 是偶函数，A 成立。
+\(f(x)=1,\ F(x)=x+1\) 同时反驳 B、C：\(f\) 为偶函数也有周期，
+而 \(F\) 既非奇函数也无周期。取 \(f(x)=x,\ F(x)=x^2/2\) 排除 D，
+因为 \(F\) 在零点两侧的单调方向不同。故选 \(\boxed{\mathrm A}\)。
+
+若 \(f\) 为偶函数，则 \(F(x)-F(0)=\int_0^x f(t)\,dt\) 为奇函数，故原函数 \(F\) 为奇函数当且仅当 \(F(0)=0\)。
+若 \(f\) 有周期 \(T>0\)，则 \(F(x+T)-F(x)=\int_x^{x+T}f(t)\,dt=\int_0^T f(t)\,dt\)；
+第二个等号可由左侧积分关于 \(x\) 的导数为零得到。
+因此 \(F\) 也以 \(T\) 为周期当且仅当 \(f\) 在一个周期上的积分为零。
+\end{solution}
+
+
+\problem{第三章·基础选择(3)}{23}
+\(F\) 为 \(\sin(x^2)\) 的一个原函数，求 \(d[F(x^2)]\)。
+（A）\(\sin(x^4)\,dx\)；（B）\(\sin(x^2)\,d(x^2)\)；
+（C）\(2x\sin(x^2)\,dx\)；（D）\(2x\sin(x^4)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(F'(u)=\sin(u^2)\)，链式法则 \(d[F(x^2)]=2xF'(x^2)dx=\boxed{2x\sin(x^4)dx}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第三章·基础选择(4)}{23}
+\(f(x)=\begin{cases}\sin x,&0\le x<\pi,\\2,&\pi\le x\le2\pi,\end{cases}\quad F(x)=\int_0^xf(t)dt\)。判断 \(F\) 在 \(\pi\) 的连续性和可导性。
+（A）\(\pi\) 是跳跃间断点；（B）\(\pi\) 是可去间断点；
+（C）在 \(\pi\) 连续但不可导；（D）在 \(\pi\) 可导。
+\end{tcolorbox}
+\begin{solution}
+直接积分得
+\[
+F(x)=
+\begin{cases}
+1-\cos x,&0\le x\le\pi,\\
+2+2(x-\pi),&\pi\le x\le2\pi .
+\end{cases}
+\]
+两式在 \(x=\pi\) 都取值 \(2\)，故 \(F\) 连续。
+左差商为 \((\cos h-1)/h\to0\)（\(h\to0^-\)），右差商恒为 \(2\)。
+故 \(F\) 在 \(\pi\) 处不可导，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第三章·基础选择(5)}{23}
+\(f\in C[0,1]\)，且 \(f>0,\ f'<0,\ f''>0\)。设 \(M=\int_0^1f(x)dx,\ N=f(1),\ P=\frac12[f(0)+f(1)]\)。比较大小。
+（A）\(M<N<P\)；（B）\(N<M<P\)；
+（C）\(P<M<N\)；（D）\(P<N<M\)。
+\end{tcolorbox}
+\begin{solution}
+严格递减得 \(M>f(1)=N\)；严格凸使函数图像在端点弦线下方，积分得 \(M<P\)。故 \(\boxed{N<M<P}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第三章·基础选择(6)}{23}
+已知 \(\displaystyle\lim_{x\to0}\frac{\int_b^xt^2/\sqrt{1+t^2}\,dt}{\sin x-ax}=c\ne0\)，求 \(a,b,c\)。
+（A）\(a=1,b=0,c=-2\)；（B）\(a=1,b=-2,c=-2\)；
+（C）\(a=0,b=1,c=-2\)；（D）\(a=1,b=1,c=1\)。
+\end{tcolorbox}
+\begin{solution}
+分母趋零，要求分子也趋零；被积函数在非零点为正，故 \(b=0\)。分子 \(=x^3/3+O(x^5)\)；要有限非零极限，须 \(a=1\)，分母 \(-x^3/6+O(x^5)\)。故 \(\boxed{(a,b,c)=(1,0,-2)}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第三章·基础选择(7)}{23}
+下列反常积分哪项收敛？A. \(\int_1^\infty\frac{dx}{x^2\sqrt{1+x}}\)；B. \(\int_0^1\frac{dx}{\ln(1+x)}\)；C. \(\int_{-1}^{1}\frac{dx}{\sin x}\)；D. \(\int_{-\infty}^{\infty}\frac{x\,dx}{\sqrt{1+x^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+A 的被积函数在 \(x\ge1\) 时满足
+\(0<1/(x^2\sqrt{1+x})\le x^{-5/2}\)，故积分收敛。
+B 在 \(0^+\) 处的被积函数与 \(1/x\) 等价，故发散。
+C 在零点的右侧同样与 \(1/x\) 等价，右半个反常积分已发散；
+对称截断所给的主值不满足反常积分收敛的定义。
+D 在 \(+\infty\) 端的被积函数趋于 \(1\)，最终大于 \(1/2\)，故发散。
+因此选 \(\boxed{\mathrm A}\)。
+
+A 项还可用 \(u=\sqrt{1+x}\) 核验。代换后的被积函数为 \(2/(u^2-1)^2\)，其原函数为
+\[
+-\frac{u}{u^2-1}-\frac12\ln\frac{u-1}{u+1}.
+\]
+原函数在 \(+\infty\) 的极限为零，在下限 \(u=\sqrt2\) 处的值为
+\(-\sqrt2+\ln(1+\sqrt2)\)。因此 A 项积分等于 \(\sqrt2-\ln(1+\sqrt2)>0\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(1)}{24}
+若 \(F'=f,\ F(\pi/4)=0\)，当 \(\pi/4<x<\pi/2\) 时 \(F(x)>0\) 且 \(Ff=\frac{\ln(\tan x)}{\sin x\cos x}\)，求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(L(x)=\ln(\tan x)\)，在 \(\pi/4<x<\pi/2\) 有
+\(L'=1/(\sin x\cos x)\)。由题设，
+\[
+(F^2-L^2)'=2Ff-2LL'=0.
+\]
+由 \(F\) 在 \(\pi/4\) 连续，且 \(F(\pi/4)=L(\pi/4)=0\)，
+该常数为零。在所求区间内 \(F,L\) 均为正，因此 \(F=L\)，
+求导即得 \(\boxed{f(x)=1/(\sin x\cos x)}\)。
+
+若题设还要求 \(F\) 在左端点具有右导数，则由 \(F(\pi/4)=0\) 和区间内 \(F=L\) 得
+\(f(\pi/4)=L'(\pi/4)=2\)。当 \(x\uparrow\pi/2\) 时，\(\sin x\cos x\to0^+\)，
+所以 \(f(x)\to+\infty\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(2)}{24}
+设对任意 \(x\)，有 \(f(x+4)=f(x)\)，且 \(f'(x)=1+|x|\)（\(x\in[-2,2]\)），\(f(0)=1\)。求 \(f(9)\)。
+\end{tcolorbox}
+\begin{solution}
+原印条件给出周期性 \(f(2)=f(-2)\)。
+另一方面，\(f'(x)=1+|x|>0\) 在 \((-2,2)\) 恒成立，
+由拉格朗日中值定理有 \(f(2)>f(-2)\)。
+也可积分得到
+\[
+f(2)-f(-2)=\int_{-2}^{2}(1+|x|)\,dx=8.
+\]
+两者矛盾，因此不存在满足原印全部条件的函数，\(f(9)\) 无确定值。
+若只保留周期性及 \([0,1]\) 上的导数条件，则
+\(f(9)=f(1)=1+\int_0^1(1+x)\,dx=5/2\)；这是修改条件后的计算。
+\end{solution}
+
+\problem{第三章·基础填空(3)(I)}{24}
+设 \(f(x)=\int_0^x\sin((x-t)^2)\,dt\)，求 \(f'(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x-t\)，则 \(f(x)=\int_0^x\sin(u^2)du\)，所以 \(\boxed{f'(x)=\sin(x^2)}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(3)(II)}{24}
+设 \(F(x)=\int_0^xtf(x^2-t^2)\,dt\)，其中 \(f\) 连续，求 \(F'(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x^2-t^2\) 得 \(F(x)=\frac12\int_0^{x^2}f(u)\,du\)，该式对 \(x\) 两侧均成立。由链式法则 \(\boxed{F'(x)=xf(x^2)}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(3)(III)}{24}
+沿用 \(F(x)=\int_0^xtf(x^2-t^2)\,dt\)，若 \(f\) 在 \(0\) 的某邻域内可导，且 \(f(0)=0,f'(0)=1\)，求 \(\lim_{x\to0}F(x)/x^4\)。
+\end{tcolorbox}
+\begin{solution}
+用上一问的等式令 \(h=x^2\ge0\)，则
+\(F(x)=\frac12\int_0^h f(u)\,du\)。
+由 \(f(0)=0,\ f'(0)=1\)，有 \(f(u)=u+r(u)\)，其中 \(r(u)=o(u)\)。
+给定 \(\varepsilon>0\)，对充分小的 \(h>0\)，
+\(\left|\int_0^h r(u)\,du\right|\le \varepsilon h^2/2\)。
+故 \(F(x)=x^4/4+o(x^4)\)，所求极限为 \(\boxed{1/4}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(3)(IV)}{24}
+设 \(\alpha(x)=\int_0^{5x}\frac{\sin t}t\,dt\)、\(\beta(x)=\int_0^{\sin x}(1+t)^{1/t}dt\)，求 \(\lim_{x\to0}\alpha(x)/\beta(x)\)（\(t=0\) 以连续延拓理解）。
+\end{tcolorbox}
+\begin{solution}
+当 \(t\to0\)，\(\sin t/t\to1,\ (1+t)^{1/t}\to e\)。故 \(\alpha(x)\sim5x\)，\(\beta(x)\sim e\sin x\sim ex\)，极限 \(\boxed{5/e}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(3)(V)}{24}
+求 \(\displaystyle\lim_{x\to0}\frac{\int_{\cos x}^1t\ln t\,dt}{x^4}\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(h=1-\cos x=x^2/2+O(x^4)\)。由 \(t\ln t=(t-1)+O((t-1)^2)\)，积分 \(=-h^2/2+O(h^3)=-x^4/8+o(x^4)\)。故极限 \(\boxed{-1/8}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(3)(VI)}{24}
+求 \(\displaystyle\lim_{x\to0}\frac{\int_0^x[\int_0^{u^2}\arctan(1+t)\,dt]du}{x(1-\cos x)}\)。
+\end{tcolorbox}
+\begin{solution}
+内层 \(=\frac\pi4u^2+O(u^4)\)，外层 \(=\frac\pi{12}x^3+O(x^5)\)；分母 \(=x^3/2+O(x^5)\)，故极限 \(\boxed{\pi/6}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(4)}{24}
+求 \(y=x^2/\sqrt{1-x^2}\) 在 \([1/2,\sqrt3/2]\) 的平均值。
+\end{tcolorbox}
+\begin{solution}
+区间长度为 \((\sqrt3-1)/2\)。令 \(x=\sin t\)，
+上下限为 \(\pi/6,\pi/3\)，且在该区间内 \(\sqrt{1-x^2}=\cos t>0\)。
+因此
+\[
+\int_{1/2}^{\sqrt3/2}\frac{x^2}{\sqrt{1-x^2}}\,dx
+=\int_{\pi/6}^{\pi/3}\sin^2t\,dt
+=\left[\frac t2-\frac{\sin2t}{4}\right]_{\pi/6}^{\pi/3}
+=\frac{\pi}{12}.
+\]
+除以区间长度即得 \(\boxed{\pi(\sqrt3+1)/12}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(5)}{24}
+\(y=\sqrt x/(1+x^2)\) 绕 \(x\) 轴旋转。\(V(\xi)\) 为 \(0\le x\le\xi\) 部分体积，若 \(V(a)=\frac12\lim_{\xi\to+\infty}V(\xi)\)，\(a>0\)，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+圆盘法得 \(V(\xi)=\pi\int_0^\xi x/(1+x^2)^2dx=\frac\pi2(1-\frac1{1+\xi^2})\)。全体积 \(\pi/2\)，取一半得 \(1/(1+a^2)=1/2\)，所以 \(\boxed{a=1}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(6)}{24}
+求极坐标曲线 \(r=a\sin^3(\theta/3)\)（\(a>0,0\le\theta\le3\pi\)）的弧长。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=\theta/3\)，有 \(dr/d\theta=a\sin^2u\cos u\)；弧长元为 \(\sqrt{r^2+r_\theta^2}\,d\theta=a\sin^2u\,d\theta\)。故 \(s=3a\int_0^\pi\sin^2u\,du=\boxed{3\pi a/2}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(7)}{24}
+求 \(y=\int_{-\pi/2}^{x}\sqrt{\cos t}\,dt\) 在实数自然定义区间上的曲线全长。
+\end{tcolorbox}
+\begin{solution}
+包含基点的实定义区间为 \([-\pi/2,\pi/2]\)。\(y'=\sqrt{\cos x}\)，故弧长 \(s=\int_{-\pi/2}^{\pi/2}\sqrt{1+\cos x}\,dx=\int_{-\pi/2}^{\pi/2}\sqrt2\cos(x/2)\,dx=\boxed4\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(8)}{24}
+求 \(y=\ln x\)、\(y=e+1-x\) 与 \(y=0\) 所围面积。
+\end{tcolorbox}
+\begin{solution}
+\(\ln x\) 与 \(x\) 轴交于 \((1,0)\)，斜线与 \(x\) 轴交于 \((e+1,0)\)。
+因为 \(\ln x\) 递增而 \(e+1-x\) 递减，它们唯一相交于 \((e,1)\)。
+故面积为
+\[
+\int_1^e\ln x\,dx+\int_e^{e+1}(e+1-x)\,dx
+=[x\ln x-x]_1^e+\frac12
+=\boxed{\frac32}.
+\]
+\end{solution}
+
+
+\problem{第三章·基础填空(9)}{24}
+区域 \(D\) 由 \(y=1+\sin x\)、\(x=0\)、\(x=\pi\)、\(y=0\) 围成，求绕 \(x\) 轴所得旋转体体积。
+\end{tcolorbox}
+\begin{solution}
+圆盘法 \(V=\pi\int_0^\pi(1+\sin x)^2dx=\pi(\pi+4+\pi/2)=\boxed{\frac32\pi^2+4\pi}\)。
+\end{solution}
+
+
+\problem{第三章·基础填空(10)}{24}
+设 \(n>0\) 且
+\(\lim_{x\to0}[(n-x)/(n+x)]^{2/x}=\int_{1/n}^\infty t e^{-4t}dt\)，求 \(n\)。
+\end{tcolorbox}
+\begin{solution}
+左侧取对数得 \(-4/n\)，故极限 \(e^{-4/n}\)。分部积分得右侧 \((\frac1{4n}+\frac1{16})e^{-4/n}\)。约去正因子，得 \(1/(4n)+1/16=1\)，所以 \(\boxed{n=4/15}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/14-积分学基础选择填空.tex
+
+% >>> SOURCE chapters/高等数学/15-积分学基础不定积分15题.tex
+% !TeX encoding = UTF-8
+% 依据《李林880题·数学一》原 PDF 物理第24--25页，原印刷第17--18页。
+% 解答题(1)(I-V)、(2)(I-VI)、(3)(I-VI)。
+\section{第三章：基础解答——不定积分第一批}
+\noindent\textbf{说明：}17个原书小题，保留编号；答案独立推导并标出实数定义域。
+
+\problem{第三章·基础解答(1)(I)}{24--25}
+求 \(\displaystyle\int\frac{2^x3^x}{9^x-4^x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=(3/2)^x>0\)，有 \(du=u\ln(3/2)\,dx\)，且
+\(\frac{2^x3^x}{9^x-4^x}=\frac{u}{u^2-1}\)。
+故
+\[
+\boxed{\int\frac{2^x3^x}{9^x-4^x}dx
+=\frac1{2\ln(3/2)}\ln\left|\frac{(3/2)^x-1}{(3/2)^x+1}\right|+C}
+\]
+（\(x\ne0\)，每个连通区间各有积分常数）。
+\end{solution}
+
+\problem{第三章·基础解答(1)(II)}{24--25}
+求 \(\displaystyle\int\frac{dx}{x^2(1-x^4)}\)。
+\end{tcolorbox}
+\begin{solution}
+部分分式分解为
+\[
+\frac1{x^2(1-x^4)}
+=\frac1{x^2}-\frac1{2(1+x^2)}
++\frac1{4(x+1)}-\frac1{4(x-1)}.
+\]
+逐项积分：
+\[
+\boxed{-\frac1x-\frac12\arctan x
++\frac14\ln\left|\frac{x+1}{x-1}\right|+C}.
+\]
+排除 \(x=0,\pm1\)。
+\end{solution}
+
+\problem{第三章·基础解答(1)(III)}{24--25}
+求 \(\displaystyle\int\frac{dx}{x^4(1+x^2)}\)。
+\end{tcolorbox}
+\begin{solution}
+利用
+\(\frac1{x^4(1+x^2)}=x^{-4}-x^{-2}+(1+x^2)^{-1}\)，得
+\[
+\boxed{-\frac1{3x^3}+\frac1x+\arctan x+C}\quad(x\ne0).
+\]
+\end{solution}
+
+\problem{第三章·基础解答(1)(IV)}{24--25}
+求 \(\displaystyle\int\frac{\arctan x}{x^2(1+x^2)}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(u=\arctan x\)、\(dv=[x^{-2}-(1+x^2)^{-1}]dx\)，则 \(du=dx/(1+x^2)\)，\(v=-1/x-\arctan x\)。分部积分：
+\[
+\int u\,dv=-\frac{\arctan x}{x}-(\arctan x)^2
++\int\left[\frac1{x(1+x^2)}+\frac{\arctan x}{1+x^2}\right]dx.
+\]
+因为 \(1/[x(1+x^2)]=1/x-x/(1+x^2)\)，所以结果
+\[
+\boxed{-\frac{\arctan x}{x}-\frac12(\arctan x)^2
++\ln|x|-\frac12\ln(1+x^2)+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(1)(V)}{24--25}
+求 \(\displaystyle\int\frac{x+\ln(1-x)}{x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+拆为 \(\int dx/x+\int x^{-2}\ln(1-x)\,dx\)。
+第二项令 \(u=\ln(1-x)\)、\(dv=x^{-2}dx\)，有
+\[
+\int\frac{\ln(1-x)}{x^2}dx
+=-\frac{\ln(1-x)}x-\int\frac{dx}{x(1-x)}.
+\]
+与第一项相加，且 \(1/[x(1-x)]=1/x+1/(1-x)\)，可化为
+\[
+\boxed{\left(1-\frac1x\right)\ln(1-x)+C}.
+\]
+实数定义域 \(x<1,\ x\ne0\)，各连通区间上成立。
+
+由 \(\ln(1-x)=-x-x^2/2+O(x^3)\)，原被积函数在零点的极限为 \(-1/2\)。
+原函数的无常数项展开为 \(1-x/2+O(x^2)\)，故在两侧选用同一个 \(C\)，并令零点的值为 \(1+C\)，
+即可得到补值后被积函数在 \((-\infty,1)\) 上的原函数。
+\end{solution}
+
+\problem{第三章·基础解答(2)(I)}{25}
+求 \(\displaystyle\int\frac{dx}{x(1+\sqrt x)}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x>0\) 令 \(t=\sqrt x\)，则 \(dx=2t\,dt\)，原式为
+\(2\int dt/[t(1+t)]\)。分式分解得
+\[
+\boxed{2\ln\frac{\sqrt x}{1+\sqrt x}+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(2)(II)}{25}
+求 \(\displaystyle\int\frac{x e^x}{\sqrt{e^x-1}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+实值积分取 \(x>0\)。令 \(t=\sqrt{e^x-1}\)，则 \(e^xdx=2t\,dt,\ x=\ln(1+t^2)\)，原式成为 \(2\int\ln(1+t^2)\,dt\)。分部积分：
+\(2t\ln(1+t^2)-4t+4\arctan t+C\)。
+因此
+\[
+\boxed{2x\sqrt{e^x-1}-4\sqrt{e^x-1}
++4\arctan\sqrt{e^x-1}+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(2)(III)}{25}
+求 \(\displaystyle\int\frac{x^3}{\sqrt{1+x^2}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=1+x^2\)，则 \(x^3dx=(u-1)du/2\)。
+\[
+\boxed{\int\frac{x^3}{\sqrt{1+x^2}}dx
+=\frac13(1+x^2)^{3/2}-\sqrt{1+x^2}+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(2)(IV)}{25}
+求 \(\displaystyle\int\frac{dx}{(2x^2+1)\sqrt{1+x^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x/\sqrt{1+x^2}\)，则
+\(dt=dx/(1+x^2)^{3/2}\)，且
+\(2x^2+1=(1+t^2)/(1-t^2)\)。
+原式化为 \(\int dt/(1+t^2)\)，所以
+\[
+\boxed{\arctan\frac{x}{\sqrt{1+x^2}}+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(2)(V)}{25}
+求 \(\displaystyle\int\frac{\arctan\sqrt{x-1}}{x\sqrt{x-1}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\sqrt{x-1}\)（\(x>1\)），有 \(x=1+t^2,\ dx=2t\,dt\)。
+原积分为 \(2\int\frac{\arctan t}{1+t^2}\,dt\)，故
+\[
+\boxed{(\arctan\sqrt{x-1})^2+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(2)(VI)}{25}
+求 \(\displaystyle\int\sqrt{\frac{x}{1-x\sqrt x}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+原被积函数在 \(0\le x<1\) 有实值，先在 \(0<x<1\) 上换元。令 \(u=x^{3/2}\)，则 \(du=\tfrac32\sqrt x\,dx\)，原式为
+\(\tfrac23\int(1-u)^{-1/2}\,du\)。
+故
+\[
+\boxed{-\frac43\sqrt{1-x^{3/2}}+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(3)(I)}{25}
+求 \(\displaystyle\int\frac{dx}{\sin^2x\cos^4x}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\tan x\)，则 \(dx=dt/(1+t^2)\)，且
+\(\sin^2x\cos^4x=t^2/(1+t^2)^3\)。
+原式为 \(\int(t^{-2}+2+t^2)\,dt\)，所以
+\[
+\boxed{-\cot x+2\tan x+\frac13\tan^3x+C}
+\]
+在分母非零的各连通区间成立。
+\end{solution}
+
+\problem{第三章·基础解答(3)(II)}{25}
+求 \(\displaystyle\int\frac{dx}{1+\sin x}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(1+\sin x>0\) 的每个连通区间上，
+\[
+\left(-\frac{\cos x}{1+\sin x}\right)'
+=\frac{\sin x(1+\sin x)+\cos^2 x}{(1+\sin x)^2}
+=\frac1{1+\sin x}.
+\]
+故原函数为 \(\boxed{-\frac{\cos x}{1+\sin x}+C}\)。
+该写法在 \(\sin x=1\) 处也直接成立。
+
+奇点为 \(x=-\pi/2+2k\pi\)，各连通区间上的积分常数可独立选取。
+由半角公式，同一原函数也可写成 \(\tan(x/2-\pi/4)+C\)，
+因为 \(1+\sin x=2\cos^2(x/2-\pi/4)\)。
+\end{solution}
+
+\problem{第三章·基础解答(3)(III)}{25}
+求 \(\displaystyle\int\frac{\sin x}{\sin x+\cos x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+恒等变形
+\[
+\frac{\sin x}{\sin x+\cos x}
+=\frac12-\frac12\frac{\cos x-\sin x}{\sin x+\cos x}.
+\]
+因为分母导数为 \(\cos x-\sin x\)，故
+\[
+\boxed{\frac x2-\frac12\ln|\sin x+\cos x|+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(3)(IV)}{25}
+求 \(\displaystyle\int\frac{3\sin x+\cos x}{\sin x+2\cos x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分子可写为
+\(3\sin x+\cos x=(\sin x+2\cos x)-(\cos x-2\sin x)\)。
+第二项恰为分母的导数，故
+\[
+\boxed{x-\ln|\sin x+2\cos x|+C}.
+\]
+\end{solution}
+
+
+\problem{第三章·基础解答(3)(V)}{25}
+求 \(\displaystyle\int\frac{dx}{\sin 2x+2\sin x}\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\sin 2x+2\sin x=2\sin x(1+\cos x)\)，
+实数定义域为 \(x\notin\pi\mathbb Z\)。
+在任一连通区间上令 \(t=\tan(x/2)\)，则
+\[
+\sin x=\frac{2t}{1+t^2},\qquad
+1+\cos x=\frac{2}{1+t^2},\qquad
+dx=\frac{2\,dt}{1+t^2}.
+\]
+故原式化为 \(\frac14\int(t^{-1}+t)\,dt\)，得
+\[
+\boxed{\frac14\ln\left|\tan\frac x2\right|
++\frac18\tan^2\frac x2+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(3)(VI)}{25}
+设 \(a^2+b^2>0\)，求
+\(\displaystyle\int\frac{dx}{a^2\sin^2x+b^2\cos^2x}\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(a=0\)，答案为 \(b^{-2}\tan x+C\)（\(\cos x\ne0\)）。
+若 \(b=0\)，答案为 \(-a^{-2}\cot x+C\)（\(\sin x\ne0\)）。
+
+若 \(ab\ne0\)，令 \(A=|a|\)、\(B=|b|\)。
+在 \(-\pi/2+k\pi<x<\pi/2+k\pi\) 上，置 \(t=\tan x\)，
+则原式化为 \(\int dt/(A^2t^2+B^2)\)，从而局部原函数为
+\[
+\frac1{AB}\arctan\!\left(\frac AB\tan x\right)+C.
+\]
+此时原被积函数在整个实轴连续。若要写全局原函数，可在上式的反正切
+之后加 \(k\pi\) 再除以 \(AB\)，并在各分界点取共同极限。
+两段在分界点的极限相同，且左右导数都趋于
+原被积函数在该点的值，故拼接后的原函数在整个实轴成立。
+
+全局原函数 \(G\) 满足 \(G(x+\pi)-G(x)=\pi/(AB)\)，因为正切值保持不变，
+而分支指标 \(k\) 增一；在分界点该式由连续性保持。因此原被积函数在每个长度为 \(\pi\) 的周期上积分均为 \(\pi/(AB)\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/15-积分学基础不定积分15题.tex
+
+% >>> SOURCE chapters/高等数学/16-积分学基础续题与综合选择.tex
+% !TeX encoding = UTF-8
+% 来源《李林880题 数学一 试题分册》物理PDF第26--27页，印刷19--20页。
+% 下列题目逐式对照原页图录入；仅含已核实题号与自行推导解析。
+\section{第三章：基础题续录及综合选择填空}
+
+
+% 2026-10-30 原书物理第25—26页：此前隔离的基础解答4—10，逐项按页图恢复。
+\problem{第三章·基础解答(4)(I)}{25}
+求不定积分 \(\displaystyle\int\arctan\sqrt{x}\,dx\)（\(x\ge0\)）。
+\end{tcolorbox}
+\begin{solution}
+置 \(u=\sqrt{x}\)，分部积分：
+\(\int2u\arctan u\,du=(u^2+1)\arctan u-u+C\)。
+故 \(\boxed{(x+1)\arctan\sqrt{x}-\sqrt{x}+C}\)。
+\end{solution}
+
+\problem{第三章·基础解答(4)(II)}{25}
+求 \(\displaystyle\int\frac{\ln x}{(1-x)^2}\,dx\)（\(x>0,\ x\ne1\)）。
+\end{tcolorbox}
+\begin{solution}
+分部积分取 \(u=\ln x,\ dv=(1-x)^{-2}dx\)，则
+\[
+\int\frac{\ln x}{(1-x)^2}dx
+=\frac{\ln x}{1-x}-\int\frac{dx}{x(1-x)}
+=\boxed{\frac{x\ln x}{1-x}+\ln|1-x|+C}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(4)(III)}{25}
+求 \(\displaystyle\int\frac{x^2e^x}{(x+2)^2}\,dx\)（\(x\ne-2\)）。
+\end{tcolorbox}
+\begin{solution}
+先写被积函数为
+\[
+e^x\frac{x^2}{(x+2)^2}
+=e^x\left(1-\frac4{x+2}+\frac4{(x+2)^2}\right).
+\]
+由乘积法则，右侧恰为 \([e^x(1-4/(x+2))]'\)。
+故在 \(x=-2\) 两侧的各连通区间内，
+原积分为 \(\boxed{e^x(x-2)/(x+2)+C}\)。
+\end{solution}
+
+\problem{第三章·基础解答(4)(IV)}{25}
+求 \(\displaystyle\int\sin(\ln x)\,dx\)（\(x>0\)）。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\ln x\)（\(x>0\)），则 \(dx=e^t\,dt\)。
+记 \(I=\int e^t\sin t\,dt\)、\(J=\int e^t\cos t\,dt\)，分部积分得
+\(I=e^t\sin t-J,\ J=e^t\cos t+I\)（等式允许相差常数）。
+于是 \(I=\tfrac12e^t(\sin t-\cos t)+C\)，换回 \(x\) 得
+\(\boxed{\tfrac x2[\sin(\ln x)-\cos(\ln x)]+C}\)。
+\end{solution}
+
+\problem{第三章·基础解答(4)(V)}{25}
+求 \(\displaystyle\int\frac1{x^2}\sqrt{\frac{1-x}{1+x}}\,dx\)
+（\(-1<x<1,\ x\ne0\)）。
+\end{tcolorbox}
+\begin{solution}
+在 \(-1<x<1\) 且 \(x\ne0\) 时，
+\(\sqrt{(1-x)/(1+x)}=(1-x)/\sqrt{1-x^2}\)。
+设 \(s=\sqrt{1-x^2}>0\)。直接求导得
+\[
+\left(-\frac{s}{x}\right)'=\frac1{x^2s},\qquad
+\left(\ln\left|\frac{1+s}{x}\right|\right)'=-\frac1{xs}.
+\]
+两式相加正好是 \((1-x)/(x^2s)\)。故
+\[
+\boxed{-\frac{\sqrt{1-x^2}}{x}
++\ln\left|\frac{1+\sqrt{1-x^2}}x\right|+C}.
+\]
+两个连通区间的 \(C\) 可分别选取。
+\end{solution}
+
+\problem{第三章·基础解答(4)(VI)}{25}
+求 \(\displaystyle\int e^{2x}(1+\tan x)^2\,dx\)（\(\cos x\ne0\)）。
+\end{tcolorbox}
+\begin{solution}
+利用 \((1+\tan x)^2=2\tan x+\sec^2x\)，
+恰为 \((e^{2x}\tan x)'/e^{2x}\)，故
+\(\boxed{e^{2x}\tan x+C}\)。
+\end{solution}
+
+\problem{第三章·基础解答(5)(I)}{25}
+计算 \(\displaystyle\int_{-\pi/4}^{\pi/4}
+\left[x^2\ln\frac{1+x}{1-x}-\cos x\right]dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(x^2\ln[(1+x)/(1-x)]\) 为奇函数，积分为零；
+故所求为 \(-[\sin x]_{-\pi/4}^{\pi/4}=\boxed{-\sqrt2}\)。
+\end{solution}
+
+\problem{第三章·基础解答(5)(II)}{25}
+计算 \(\displaystyle\int_{-1}^{1}(2+\sin x)\sqrt{1-x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+奇函数 \(\sin x\sqrt{1-x^2}\) 的积分为零。
+单位半圆面积为 \(\pi/2\)，故结果为
+\(\boxed{2\cdot\pi/2=\pi}\)。
+\end{solution}
+
+\problem{第三章·基础解答(5)(III)}{25}
+计算 \(\displaystyle\int_{-2}^{2}(x+|x|)e^{-|x|}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(x<0\) 时 \(x+|x|=0\)，故原式
+\(=2\int_0^2xe^{-x}dx
+=2[-(x+1)e^{-x}]_0^2=\boxed{2-6e^{-2}}\)。
+\end{solution}
+
+\problem{第三章·基础解答(5)(IV)}{25}
+计算 \(\displaystyle\int_{-1}^{1}
+\frac{2x^2+x(e^x+e^{-x})}{1+\sqrt{1-x^2}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+第二项为奇函数，积分为零。利用
+\(x^2=(1-\sqrt{1-x^2})(1+\sqrt{1-x^2})\)，
+原式 \(=2\int_{-1}^{1}(1-\sqrt{1-x^2})dx
+=\boxed{4-\pi}\)。
+\end{solution}
+
+\problem{第三章·基础解答(6)(I)}{25}
+计算 \(\displaystyle\int_0^2(x-1)^2\sqrt{2x-x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(u=x-1\)，得
+\(\int_{-1}^{1}u^2\sqrt{1-u^2}\,du\)。
+再令 \(u=\sin t\)，得到
+\(2\int_0^{\pi/2}\sin^2t\cos^2t\,dt=\boxed{\pi/8}\)。
+\end{solution}
+
+\problem{第三章·基础解答(6)(II)}{25}
+计算 \(\displaystyle\int_0^\pi(e^{-\cos x}-e^{\cos x})\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+以 \(x\mapsto\pi-x\) 换元，因
+\(\cos(\pi-x)=-\cos x\)，两个指数项的积分相等。
+故原积分 \(\boxed{0}\)。
+\end{solution}
+
+\problem{第三章·基础解答(7)(I)}{25}
+计算 \(\displaystyle\int_{-3}^{2}\min\{2,x^2\}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|\le\sqrt2\) 上取 \(x^2\)，其他处取 \(2\)，因此
+\[
+2(3-\sqrt2)+\int_{-\sqrt2}^{\sqrt2}x^2dx
++2(2-\sqrt2)=\boxed{10-\frac{8\sqrt2}{3}}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(7)(II)}{25}
+计算 \(\displaystyle F(x)=\int_{-1}^{x}(1-|t|)\,dt\)（\(x\ge-1\)）。
+\end{tcolorbox}
+\begin{solution}
+在 \(t=0\) 处分段，得到
+\[
+\boxed{F(x)=\begin{cases}
+\frac12(x+1)^2,&-1\le x\le0,\\
+\frac12+x-\frac12x^2,&x\ge0.
+\end{cases}}
+\]
+注意题设只要求 \(x\ge-1\)，第二式对 \(x>1\) 也成立。
+\end{solution}
+
+\problem{第三章·基础解答(7)(III)}{25}
+计算 \(\displaystyle I(y)=\int_{-1}^{1}|x-y|e^x\,dx\)（\(|y|\le1\)）。
+\end{tcolorbox}
+\begin{solution}
+在 \([-1,y]\) 上 \(|x-y|=y-x\)，在 \([y,1]\) 上 \(|x-y|=x-y\)。
+因而
+\[
+\begin{aligned}
+I(y)
+&=[(y+1-x)e^x]_{-1}^{y}+[(x-1-y)e^x]_{y}^{1}\\
+&=e^y-(y+2)e^{-1}-ye+e^y
+=\boxed{2e^y-ye-(y+2)e^{-1}} .
+\end{aligned}
+\]
+当 \(y=\pm1\) 时，其中一段积分为零，公式仍成立。
+\end{solution}
+
+\problem{第三章·基础解答(7)(IV)}{25}
+计算 \(\displaystyle\int_0^\pi\sqrt{1-\sin x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(1-\sin x=(\cos\frac x2-\sin\frac x2)^2\)，
+原式为 \(\int_0^\pi|\cos(x/2)-\sin(x/2)|\,dx\)。
+括号内的表达式在 \([0,\pi/2]\) 非负，在 \(x\mapsto\pi-x\) 下变号。
+因此
+\[
+2\int_0^{\pi/2}\big(\cos(x/2)-\sin(x/2)\big)\,dx
+=4\big[\sin(x/2)+\cos(x/2)\big]_0^{\pi/2}
+=\boxed{4(\sqrt2-1)}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(8)(I)}{25}
+计算 \(\displaystyle\int_{-\pi/2}^{\pi/2}
+(x+\sin^2x)\cos^2x\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(x\cos^2x\) 为奇函数，积分为零；
+\(\sin^2x\cos^2x=(1-\cos4x)/8\)，故结果为
+\(\boxed{\pi/8}\)。
+\end{solution}
+
+\problem{第三章·基础解答(8)(II)}{25}
+计算 \(\displaystyle\int_0^1x(1-x^4)^{3/2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(u=x^2\)，原式为
+\(\frac12\int_0^1(1-u^2)^{3/2}du
+=\frac12\int_0^{\pi/2}\cos^4t\,dt
+=\boxed{3\pi/32}\)。
+\end{solution}
+
+\problem{第三章·基础解答(8)(III)}{25}
+计算 \(\displaystyle\int_0^\pi t\sin t\,dt\)。
+\end{tcolorbox}
+\begin{solution}
+分部积分得
+\([-t\cos t+\sin t]_0^\pi=\boxed{\pi}\)。
+\end{solution}
+
+\problem{第三章·基础解答(8)(IV)}{25}
+计算 \(\displaystyle\int_0^1
+[\sqrt{2x-x^2}+\sqrt{(1-x^2)^3}]\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+第一项是以 \((1,0)\) 为圆心、半径1的四分之一圆面积 \(\pi/4\)；
+第二项以 \(x=\sin t\) 换元为
+\(\int_0^{\pi/2}\cos^4t\,dt=3\pi/16\)。
+故总和 \(\boxed{7\pi/16}\)。
+\end{solution}
+
+\problem{第三章·基础解答(9)(I)}{25}
+计算 \(\displaystyle\int_1^{+\infty}
+\frac{dx}{e^{x+1}+e^{3-x}}\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(u=e^{x-1}\)，则 \(dx=du/u\)，分母
+\(=e^2(u+u^{-1})\)。故原式
+\[
+=e^{-2}\int_1^\infty\frac{du}{1+u^2}
+=\boxed{\frac{\pi}{4e^2}}.
+\]
+\end{solution}
+
+\problem{第三章·基础解答(9)(II)}{25}
+计算 \(\displaystyle\int_{1/2}^{3/2}
+\frac{dx}{\sqrt{|x-x^2|}}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x=1\) 处分开取反常积分，两侧被积函数均与 \(|x-1|^{-1/2}\)
+等价，故都收敛。左段令 \(v=2x-1\)，右段也用此代换，
+则
+\[
+I=\int_0^1\frac{dv}{\sqrt{1-v^2}}+\int_1^2\frac{dv}{\sqrt{v^2-1}}.
+\]
+第一项为 \(\pi/2\)。第二项的原函数为
+\(\ln(v+\sqrt{v^2-1})\)，在两个端点取极限得到 \(\ln(2+\sqrt3)\)。
+因此 \(\boxed{I=\pi/2+\ln(2+\sqrt3)}\)。
+\end{solution}
+
+\problem{第三章·基础解答(10)}{25--26}
+设 \(f\) 在 \([0,a]\) 上有二阶导数，\(a>0\)，且
+\(f(x)>0,\ f''(x)>0\)。证明
+\(\displaystyle\int_0^a f(x)\,dx>a f(a/2)\)。
+\end{tcolorbox}
+\begin{solution}
+\(f''>0\) 使 \(f\) 严格凸。对 \(x\ne a/2\)，
+\[
+f(x)+f(a-x)>2f\!\left(\frac a2\right).
+\]
+在 \([0,a]\) 积分，左边是 \(2\int_0^a f(x)\,dx\)，
+右边是 \(2af(a/2)\)，即得严格不等式。
+其中 \(f>0\) 并非本证明的必要条件。
+\end{solution}
+
+\problem{第三章·基础解答(11)}{26}
+设 \(f\) 在 \([a,b]\) 连续且单调增加。证明
+\(\int_a^b x f(x)\,dx\ge \frac{a+b}{2}\int_a^b f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在正方形 \([a,b]^2\) 上，\((x-y)(f(x)-f(y))\ge0\)。对两变量积分并展开得
+\[
+0\le \int_a^b\!\int_a^b(x-y)(f(x)-f(y))\,dx\,dy
+=2(b-a)\int_a^b xf(x)\,dx-(b-a)(a+b)\int_a^b f(x)\,dx.
+\]
+因 \(b>a\)，除以 \(2(b-a)\) 即得。
+
+若把题中的单调增加理解为允许常值区间，等号当且仅当 \(f\) 在 \([a,b]\) 为常数。
+事实上，被积函数连续且非负，积分为零迫使它恒为零。
+任取 \(x\ne y\) 即得 \(f(x)=f(y)\)，逆向结论直接代入成立。
+严格递增时，原不等式为严格不等式。
+\end{solution}
+
+
+\problem{第三章·基础解答(12)}{26}
+设 \(f\) 在 \([a,b]\) 连续，且 \(f(a+b-x)=f(x)\)。证明
+\(\int_a^b xf(x)\,dx=\frac{a+b}{2}\int_a^b f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(I=\int_a^b xf(x)\,dx\)。换元 \(u=a+b-x\)，利用对称性得
+\(I=\int_a^b(a+b-u)f(u)\,du=(a+b)\int_a^b f(u)\,du-I\)。
+移项即得。
+\end{solution}
+
+
+\problem{第三章·基础解答(13)}{26}
+设 \(f(x)\) 在 \([0,+\infty)\) 上连续且单调增加。证明：当 \(0<a<b\) 时，
+\[
+\int_a^b xf(x)\,dx\ge\frac12\left[b\int_0^b f(x)\,dx-a\int_0^a f(x)\,dx\right].
+\]
+\end{tcolorbox}
+\begin{solution}
+记 \(I=\int_a^b f(x)\,dx,\ J=\int_0^a f(x)\,dx\)。
+上一题的不等式（基础解答第11题）给出
+\(2\int_a^b xf(x)\,dx\ge(a+b)I\)。
+同时由单调性，
+\[
+I\ge(b-a)f(a),\qquad J\le a f(a).
+\]
+因为 \(a,b-a>0\)，得 \(aI\ge (b-a)J\)。于是
+\[
+2\int_a^b xf(x)\,dx
+\ge bI+(b-a)J
+=b\int_0^b f(x)\,dx-a\int_0^a f(x)\,dx.
+\]
+两边除以 \(2\) 即得所证。
+
+允许非严格单调时，第一步等号成立当且仅当 \(f\) 在 \([a,b]\) 为常数。
+第二步的差值可写成
+\[
+a\int_a^b(f(x)-f(a))\,dx+(b-a)\int_0^a(f(a)-f(x))\,dx .
+\]
+两项各自非负。由连续性，差值为零当且仅当 \(f(x)=f(a)\) 在 \([0,b]\) 恒成立。
+所以全式取等当且仅当 \(f\) 在 \([0,b]\) 为常数。
+\end{solution}
+
+\problem{第三章·基础解答(14)}{26}
+求 \(F(x)=\int_0^x\frac{2t-1}{t^2-t+1}\,dt\) 在 \([-1,1]\) 上的最大值与最小值。
+\end{tcolorbox}
+\begin{solution}
+因分母处处为正且分子恰是其导数，
+\(F(x)=\ln(x^2-x+1)\)。二次式在 \(x=1/2\) 取最小值 \(3/4\)；
+比较端点 \(x=-1\) 与 \(x=1\) 得 \(3>1\)。
+所以 \(\boxed{F_{\min}=\ln(3/4)}\)（在 \(x=1/2\)），
+\(\boxed{F_{\max}=\ln3}\)（在 \(x=-1\)）。
+\end{solution}
+
+
+\problem{第三章·基础解答(15)}{26}
+设 \(A(a,0)\)（\(a>0\)），梯形 \(OABC\) 的面积为 \(S\)，
+由曲边 \(y=\frac12+x^2\) 构成的曲边梯形 \(OABC\) 的面积为 \(S_1\)。
+证明 \(\displaystyle\frac{S}{S_1}<\frac32\)。
+\end{tcolorbox}
+\begin{solution}
+按原书所述的曲边梯形，\(O=(0,0)\)、\(A=(a,0)\)，
+曲线两端点为 \(C=(0,\frac12)\)、\(B=(a,\frac12+a^2)\)。
+直边梯形和曲边梯形的面积分别为
+\[
+S=\frac a2\left(\frac12+\frac12+a^2\right)
+=\frac{a(1+a^2)}2,\qquad
+S_1=\int_0^a\left(\frac12+x^2\right)\,dx
+=\frac a2+\frac{a^3}3.
+\]
+因此
+\[
+\frac{S}{S_1}=\frac{3(1+a^2)}{3+2a^2},\qquad
+\frac32-\frac{S}{S_1}=\frac{3}{2(3+2a^2)}>0.
+\]
+故原不等式对一切 \(a>0\) 严格成立。
+
+此比值对 \(a\) 的导数为 \(6a/(3+2a^2)^2>0\)，且当 \(a\to+\infty\) 时趋于 \(3/2\)。
+因此 \(3/2\) 是精确上界，任何有限 \(a>0\) 时都取不到。
+\end{solution}
+
+\problem{第三章·基础解答(16)}{26}
+对 \(0\le k\le1\)，在 \(0\le x\le\pi/2\) 上，令 \(S_1\) 为 \(y=k\)、\(y=\sin x\)、\(x=0\) 围成面积，\(S_2\) 为 \(y=k\)、\(y=\sin x\)、\(x=\pi/2\) 围成面积。求 \(S=S_1+S_2\) 最小值。
+\end{tcolorbox}
+\begin{solution}
+设 \(u=\arcsin k\)，则
+\[
+S(k)=\int_0^u(k-\sin x)dx+\int_u^{\pi/2}(\sin x-k)dx
+=k(2u-\pi/2)+2\sqrt{1-k^2}-1.
+\]
+对带参数积分直接求导，边界处两个被积函数 均为零，故
+\(S'(k)=2\arcsin k-\pi/2\)，严格递增且在 \(k=1/\sqrt2\) 为零。
+端点一侧导数符号保证全局最小，\(\boxed{S_{\min}=\sqrt2-1}\)。
+\end{solution}
+
+
+\problem{第三章·基础解答(17)(I)}{26}
+令 \(D_1\) 为 \(0\le x\le\pi/2\) 上 \(y=1\)、\(y=\sin x\) 与 \(x=0\) 围成区域，求 \(D_1\) 绕直线 \(x=\pi/2\) 旋转所得体积 \(V_1\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\in[0,\pi/2]\)，壳半径为 \(\pi/2-x\)，壳高为 \(1-\sin x\)。
+因此
+\[
+V_1=2\pi\int_0^{\pi/2}(\pi/2-x)(1-\sin x)\,dx.
+\]
+其中 \(\int_0^{\pi/2}(\pi/2-x)\,dx=\pi^2/8\)，并且
+\[
+\int_0^{\pi/2}(\pi/2-x)\sin x\,dx
+=[(x-\pi/2)\cos x-\sin x]_0^{\pi/2}
+=\pi/2-1.
+\]
+代回得 \(\boxed{V_1=\pi^3/4-\pi^2+2\pi}\)。
+\end{solution}
+
+
+\problem{第三章·基础解答(17)(II)}{26}
+令 \(D_2\) 为 \(0\le x\le\pi\) 上 \(y=\sin x\) 与 \(y=0\) 围成区域，求 \(D_2\) 绕 \(y\) 轴旋转所得体积。
+\end{tcolorbox}
+\begin{solution}
+壳半径为 \(x\)、壳高为 \(\sin x\)，故
+\(V_2=2\pi\int_0^\pi x\sin x\,dx
+=2\pi[-x\cos x+\sin x]_0^\pi=\boxed{2\pi^2}\)。
+
+也可按高度 \(y\) 切片。对 \(0<y<1\)，水平线段绕 \(y\) 轴旋转，
+外、内半径分别为 \(\pi-\arcsin y\) 与 \(\arcsin y\)。
+因 \(\int_0^1\arcsin y\,dy=[y\arcsin y+\sqrt{1-y^2}]_0^1=\pi/2-1\)，
+垫圈体积为 \(\pi\int_0^1(\pi^2-2\pi\arcsin y)\,dy=2\pi^2\)，与柱壳法一致。
+\end{solution}
+
+
+\problem{第三章·基础解答(18)(I)}{26}
+星形线 \(x=a\cos^3t,\ y=a\sin^3t\ (0\le t\le2\pi,a>0)\)，求围成面积。
+\end{tcolorbox}
+\begin{solution}
+第一象限的参数 \(t\) 从 \(0\) 增至 \(\pi/2\) 时，
+\(x\) 从 \(a\) 减至 \(0\)，所以面积按 \(-x'(t)\,dt\) 积分。
+由四象限对称，
+\[
+A=4\int_0^{\pi/2}a\sin^3t\,(3a\sin t\cos^2t)\,dt
+=12a^2\int_0^{\pi/2}(\sin^4t-\sin^6t)\,dt.
+\]
+记 \(J_n=\int_0^{\pi/2}\sin^nt\,dt\)。由分部积分，
+\(J_n=(n-1)J_{n-2}/n\)（\(n\ge2\)），\(J_0=\pi/2\)。
+故 \(J_4-J_6=3\pi/16-5\pi/32=\pi/32\)，于是 \(\boxed{A=3\pi a^2/8}\)。
+\end{solution}
+
+
+\problem{第三章·基础解答(18)(II)}{26}
+同上，求星形线全长 \(L\)。
+\end{tcolorbox}
+\begin{solution}
+参数速度为
+\[
+\sqrt{x'(t)^2+y'(t)^2}=3a|\sin t\cos t|.
+\]
+利用四象限对称性，
+\(L=4\int_0^{\pi/2}3a\sin t\cos t\,dt=\boxed{6a}\)。
+\end{solution}
+
+
+\problem{第三章·基础解答(18)(III)}{26}
+同上，求星形线围成区域绕 \(x\) 轴的体积 \(V\) 及旋转曲面面积 \(S\)。
+\end{tcolorbox}
+\begin{solution}
+体积按圆盘计算，利用关于 \(y\) 轴的对称性，只积分 \(x\ge0\) 再乘二：
+\[
+V=2\pi\int_0^a y^2\,dx
+=6\pi a^3\int_0^{\pi/2}\sin^7t\cos^2t\,dt .
+\]
+令 \(u=\cos t\)，角积分为
+\(\int_0^1u^2(1-u^2)^3\,du=1/3-3/5+3/7-1/9=16/315\)，
+故 \(\boxed{V=32\pi a^3/105}\)。
+上半曲线旋转已扫出整个外表面。利用左右对称和
+\(ds=3a\sin t\cos t\,dt\)（第一象限），得
+\[
+S=4\pi\int_0^{\pi/2}a\sin^3t\cdot3a\sin t\cos t\,dt
+=\boxed{12\pi a^2/5}.
+\]
+\end{solution}
+
+
+\problem{第三章·基础解答(19)}{26}
+底面是 \(y=x^2-1\) 与 \(y=0\) 夹成的区域，垂直于 \(x\) 轴的截面为等边三角形，求体积。
+\end{tcolorbox}
+\begin{solution}
+截面边长 \(1-x^2\)（\(-1\le x\le1\)），面积
+\(\frac{\sqrt3}{4}(1-x^2)^2\)。因此
+\[
+V=\frac{\sqrt3}{4}\int_{-1}^1(1-2x^2+x^4)\,dx
+=\boxed{\frac{4\sqrt3}{15}}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合选择(1)}{26}
+设 \(F(x)=\int_x^{x+2\pi}e^{\sin t}\sin t\,dt\)。判断：A. 正的常数；B. 负的常数；C. 不是常数；D. 恒为零。
+\end{tcolorbox}
+\begin{solution}
+被积函数以 \(2\pi\) 为周期，所以 \(F\) 为常数。又
+\[
+F(x)=\int_0^{2\pi}\sin t(e^{\sin t}-1)\,dt,
+\]
+因为 \(\int_0^{2\pi}\sin t\,dt=0\)，且 \(\sin t(e^{\sin t}-1)>0\) 对 \(\sin t\ne0\) 恒真，故积分严格为正。选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(2)}{26}
+若 \(|f(x)|\le x^2\)（\(-\delta<x<\delta\)）且 \(f''(x)>0\)，记 \(I=\int_{-\delta}^{\delta}f(x)\,dx\)。（A）\(I=0\)；（B）\(I>0\)；（C）\(I<0\)；（D）不能确定。
+\end{tcolorbox}
+\begin{solution}
+条件给出 \(f(0)=0\) 且
+\(f'(0)=\lim_{h\to0}[f(h)-f(0)]/h=0\)。
+由 \(f''>0\)，\(f\) 严格凸，\(0\) 为严格最小点；所以 \(x\ne0\) 时 \(f(x)>0\)，进而 \(I>0\)。选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(3)}{26}
+比较
+\(I_1=\int_0^{\pi/2}\sin(\sin x)\,dx\)、
+\(I_2=\int_0^{\pi/2}\cos(\sin x)\,dx\) 与 \(1\) 的大小。
+（A）\(I_1<1<I_2\)；（B）\(I_2<1<I_1\)；
+（C）\(1<I_1<I_2\)；（D）\(I_1<I_2<1\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<x<\pi/2\)，
+\(\sin(\sin x)<\sin x\)，故 \(I_1<\int_0^{\pi/2}\sin x\,dx=1\)。
+同理 \(0<\sin x<x<\pi/2\)，余弦严格递减，
+\(\cos(\sin x)>\cos x\)，所以 \(I_2>\int_0^{\pi/2}\cos x\,dx=1\)。
+选 \(\boxed{\mathrm A}:\ I_1<1<I_2\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(4)}{27}
+设 \(f\) 二阶可导。判断下列命题。① 若 \(f'<0\)，则 \(\int_{-\pi}^{\pi}f(x)\sin x\,dx<0\)；② 同条件积分 \(>0\)；③ 若 \(f''>0\)，则 \(\int_{-\pi}^{\pi}f(x)\cos x\,dx>0\)；④ 同条件积分 \(<0\)。备选 A.②③；B.①②；C.②④；D.①④。
+\end{tcolorbox}
+\begin{solution}
+若 \(f'<0\)，则 \(f(x)<f(-x)\)（\(0<x<\pi\)），
+\(\int_{-\pi}^{\pi}f\sin=\int_0^\pi[f(x)-f(-x)]\sin x\,dx<0\)，①真。
+分部积分得
+\(\int_{-\pi}^{\pi}f\cos=-\int_{-\pi}^{\pi}f'\sin
+=-\int_0^\pi[f'(x)-f'(-x)]\sin x\,dx<0\)，
+因 \(f''>0\) 使 \(f'\) 严格递增，④真。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(5)}{27}
+反常积分
+\(\int_1^\infty x^k(e^{-\cos(1/x)}-e^{-1})\,dx\) 收敛需满足哪项？A. \(k>-1\)；B. \(k<-1\)；C. \(k>1\)；D. \(k<1\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\to\infty\)，
+\(1-\cos(1/x)=1/(2x^2)+O(x^{-4})\)，
+\[
+e^{-\cos(1/x)}-e^{-1}
+=e^{-1}\big(e^{1-\cos(1/x)}-1\big)
+\sim\frac{e^{-1}}{2x^2}.
+\]
+故积分与 \(\int_1^\infty x^{k-2}dx\) 同敛散，充要条件 \(k<1\)，选 \(\boxed{\mathrm D}\)。
+
+临界情形 \(k=1\) 下，被积函数为 \(1/(2ex)+O(x^{-3})\)。
+余项在无穷远处绝对可积，因此积分截断到 \(R\) 的值为 \(\frac{1}{2e}\ln R+O(1)\)，依然发散。
+\end{solution}
+
+
+\problem{第三章·综合选择(6)}{27}
+连续函数满足 \(f(x)=f(2a-x)\)（\(a\ne0\)），\(b\) 为常数。求
+\(\int_{-b}^{b}f(a-x)\,dx\)。
+（A）\(2\int_0^b f(2a-x)\,dx\)；（B）\(2\int_{-b}^b f(2a-x)\,dx\)；
+（C）\(2\int_0^b f(a-x)\,dx\)；（D）\(0\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(g(x)=f(a-x)\)，则 \(g(-x)=f(a+x)=f(a-x)=g(x)\)，故 \(g\) 偶。
+积分为 \(\boxed{2\int_0^b f(a-x)\,dx}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(7)}{27}
+若 \(f\) 连续，\(\varphi(x)=\frac{x^2}{x-1}\int_1^x f(t)\,dt\)，求 \(\lim_{x\to1}\varphi(x)\)。
+（A）\(1\)；（B）\(f(1)\)；（C）\(0\)；（D）不存在。
+\end{tcolorbox}
+\begin{solution}
+由积分中值定理或微积分基本定理，
+\(\frac{\int_1^x f(t)dt}{x-1}\to f(1)\)，且 \(x^2\to1\)。
+极限 \(\boxed{f(1)}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(8)}{27}
+设 \(f\) 有连续导数，\(f(0)=0,f'(0)=6\)，
+\(\alpha(x)=\int_0^{x^3}f(t)\,dt\)，
+\(\beta(x)=\big[\int_0^x f(t)\,dt\big]^3\)。
+比较 \(x\to0\) 时二者无穷小的阶。
+（A）同阶；（B）等价；（C）\(\alpha\) 较 \(\beta\) 高阶；（D）\(\alpha\) 较 \(\beta\) 低阶。
+\end{tcolorbox}
+\begin{solution}
+因 \(f(t)=6t+o(t)\)，有
+\(\alpha(x)=3x^6+o(x^6)\)，
+\(\int_0^x f(t)dt=3x^2+o(x^2)\)，所以
+\(\beta(x)=27x^6+o(x^6)\)。
+\(\alpha/\beta\to1/9\ne1\)，是同阶而不等价，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(9)}{27}
+设 \(I=\frac1s\int_0^{st}f(t+x/s)\,dx\)，其中 \(s,t>0\)。判断 \(I\) 依赖于哪些变量。
+（A）只依赖 \(s\)；（B）只依赖 \(t\)；
+（C）依赖 \(s,t\)；（D）依赖 \(s,t,x\)。
+\end{tcolorbox}
+\begin{solution}
+代换 \(u=t+x/s\)，有 \(dx=s\,du\)，上下限为 \(t,2t\)，
+故 \(I=\int_t^{2t}f(u)\,du\)，仅依赖于 \(t\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第三章·综合选择(10)}{27}
+设 \(p,q>0\)，反常积分 \(I=\int_1^\infty\frac{dx}{x^p(\ln x)^q}\) 收敛的条件。
+（A）\(p>1,q<1\)；（B）\(p>1,q>1\)；
+（C）\(p<1,q<1\)；（D）\(p<1,q>1\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\ln x\)，则原积分化为
+\(\int_0^\infty e^{-(p-1)t}t^{-q}\,dt\)。
+在 \(t=0^+\) 处，指数因子趋于 \(1\)，所以必须且只须 \(q<1\)。
+在 \(t\to+\infty\) 处，若 \(p>1\)，则 \(t\ge1\) 时被积函数不超过
+\(e^{-(p-1)t}\)，所以收敛；若 \(p<1\)，指数增长占优，被积函数趋于
+\(+\infty\)，所以发散。若 \(p=1\)，无穷远处必须 \(q>1\)，
+与零端条件相冲突。综上选 \(\boxed{\mathrm A}\)，即 \(p>1,\ 0<q<1\)。
+\end{solution}
+
+
+\problem{第三章·综合填空(1)}{27}
+设 \(f(x)=\max\{1,x^2\}\)，求满足 \(F(0)=1\) 的一个原函数 \(F(x)\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(|x|\le1\) 上 \(f=1\)，故 \(F(x)=1+x\)；
+在 \(x>1\) 上积分 \(x^2\) 并于 \(x=1\) 拼接；
+在 \(x<-1\) 同理于 \(-1\) 拼接。答案
+\[
+\boxed{F(x)=\begin{cases}(x^3+1)/3,&x<-1,\\
+1+x,&-1\le x\le1,\\
+(x^3+5)/3,&x>1.
+\end{cases}}
+\]
+拼接处函数值及一阶导数均连续，满足全实数域原函数要求。
+\end{solution}
+
+
+\problem{第三章·综合填空(2)}{27}
+设 \(f\in C[a,b]\)，\(x_0,x\in[a,b]\)。求
+\(\displaystyle\lim_{\Delta x\to0}\frac1{\Delta x}
+\int_{x_0}^{x}[f(t+\Delta x)-f(t)]\,dt\)，在平移参数使各函数值有定义时取极限。
+\end{tcolorbox}
+\begin{solution}
+记 \(h=\Delta x\)。只要积分区间上的 \(t+h\) 有定义，换元后有
+\[
+\frac1h\int_{x_0}^{x}[f(t+h)-f(t)]\,dt
+=\frac1h\int_x^{x+h}f(u)\,du-\frac1h\int_{x_0}^{x_0+h}f(u)\,du.
+\]
+由连续性，任一允许方向上的平均值分别趋于 \(f(x)\) 和 \(f(x_0)\)，
+故极限为 \(\boxed{f(x)-f(x_0)}\)。
+若两点都在区间内部，这是双侧极限；若积分区间只接触一个端点，
+只能从使平移留在 \([a,b]\) 的一侧取极限。
+若两点恰为不同端点 \(a,b\)，不存在允许的非零 \(h\)，
+仅凭 \([a,b]\) 上的函数值无法把原式定义在去心邻域。
+将 \(f\) 连续延拓到稍大的区间后可取双侧极限，结果与延拓无关。
+\end{solution}
+
+
+\problem{第三章·综合填空(3)}{27}
+求 \(y=x(x-1)(2-x)\) 与 \(x\) 轴围成图形的总面积。
+\end{tcolorbox}
+\begin{solution}
+零点为 \(0,1,2\)。在 \((0,1)\) 函数为负，在 \((1,2)\) 为正。
+\[
+A=-\int_0^1x(x-1)(2-x)\,dx
++\int_1^2x(x-1)(2-x)\,dx
+=\boxed{\tfrac12}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合填空(4)}{27}
+求双纽线 \((x^2+y^2)^2=x^2-y^2\) 所围总面积。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=r\cos\theta,y=r\sin\theta\)，非零部分满足
+\(r^2=\cos2\theta\)。
+一瓣对应 \(-\pi/4\le\theta\le\pi/4\)，面积
+\(\frac12\int_{-\pi/4}^{\pi/4}\cos2\theta\,d\theta=\frac12\)。
+共有相同两瓣，故总面积 \(\boxed1\)。
+\end{solution}
+
+
+\problem{第三章·综合填空(5)}{27}
+已知 \(f'(e^x)=xe^{-x}\)，且 \(f(1)=0\)，求 \(f(u)\ (u>0)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=e^x>0\)，则 \(x=\ln u\)，\(f'(u)=(\ln u)/u\)。
+积分得 \(f(u)=\frac12(\ln u)^2+C\)，代 \(u=1\) 得 \(C=0\)，
+所以 \(\boxed{f(u)=\frac12(\ln u)^2}\)。
+\end{solution}
+
+
+\problem{第三章·综合填空(6)}{27}
+设 \(f'(x)=\sqrt{1-\cos2x}\)（\(-\pi/2\le x\le\pi/2\)），\(f(0)=0\)。求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(\sqrt{1-\cos2x}=\sqrt2|\sin x|\)，积分并注意两侧符号：
+\[
+\boxed{f(x)=\begin{cases}
+-\sqrt2(1-\cos x),&-\pi/2\le x<0,\\
+\sqrt2(1-\cos x),&0\le x\le\pi/2.
+\end{cases}}
+\]
+在 \(0\) 两支均给 \(0\)，且导数为零。
+\end{solution}
+
+
+\problem{第三章·综合填空(7)}{27}
+设 \(f\) 连续，\(g(x)=\int_0^{x^2}x f(t)\,dt\)，且 \(g(1)=1,\ g'(1)=5\)，求 \(f(1)\)。
+\end{tcolorbox}
+\begin{solution}
+有 \(g(x)=x\int_0^{x^2}f(t)dt\)，
+\(g'(x)=\int_0^{x^2}f(t)dt+2x^2 f(x^2)\)。
+代 \(x=1\)，得 \(5=1+2f(1)\)，所以 \(\boxed{f(1)=2}\)。
+\end{solution}
+
+
+\problem{第三章·综合填空(8)}{27}
+设 \(f(2)=1/2,f'(2)=0,\int_0^2f(x)dx=1\)，求
+\(I=\int_0^1x^2f''(2x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=2x\)，
+\(I=\frac18\int_0^2u^2f''(u)du\)。
+分部积分两次，
+\[
+8I=[u^2f'(u)]_0^2-2[uf(u)]_0^2+2\int_0^2f(u)du
+=0-2+2=0.
+\]
+故 \(\boxed{I=0}\)。
+\end{solution}
+
+
+\problem{第三章·综合填空(9)}{27}
+设 \(f(x)=\int_0^xe^{\cos t}\,dt\)，求 \(I(x)=\int_0^x f(t)\cos t\,dt\)。
+\end{tcolorbox}
+\begin{solution}
+由微积分基本定理，\(f'(t)=e^{\cos t}\)。分部积分得
+\[
+\begin{aligned}
+I(x)
+&=[f(t)\sin t]_0^x-\int_0^x e^{\cos t}\sin t\,dt\\
+&=\boxed{f(x)\sin x+e^{\cos x}-e}.
+\end{aligned}
+\]
+对所有实数 \(x\) 均成立，\(x<0\) 时按有向积分解释。
+检验：右端在 \(x=0\) 为零，导数为 \(f(x)\cos x\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/16-积分学基础续题与综合选择.tex
+
+% >>> SOURCE chapters/高等数学/17-积分学综合解答与严谨证明.tex
+% !TeX encoding = UTF-8
+% 题源《李林880题·数学一》原 PDF 物理第28--29页，印刷第21--22页。
+% 综合解答依原印校核；第(2)、(10)题的定义域条件在解析中说明。
+\section{第三章：综合积分、数列极限与证明题续录}
+
+\problem{第三章·综合填空(10)}{28}
+已知 \(\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}\)，求
+\(I=\int_0^\infty\frac{\sin^2x}{x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分部积分（先在 \([\varepsilon,R]\) 上进行再取极限），边界项 \(-\sin^2x/x\) 在零端与无穷端均趋零。于是
+\[
+I=\int_0^\infty\frac{2\sin x\cos x}{x}\,dx
+=\int_0^\infty\frac{\sin(2x)}x\,dx
+=\boxed{\frac{\pi}{2}}.
+\]
+最后令 \(u=2x\)，使用给定的狄利克雷积分。
+\end{solution}
+
+
+\problem{第三章·综合解答(1)(I)}{28}
+若 \(f(x)=\int_1^x\frac{dt}{\sqrt{1+t^4}}\)，求
+\(I=\int_0^1x^2f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分部积分 \(u=f(x),\,dv=x^2dx\)，边界 \(x^3f(x)/3\) 在 \(x=1\) 因 \(f(1)=0\) 而消失，在 \(0\) 亦为零。故
+\[
+I=-\frac13\int_0^1\frac{x^3}{\sqrt{1+x^4}}\,dx
+=-\frac1{12}\int_1^2u^{-1/2}\,du
+=\boxed{\frac{1-\sqrt2}{6}}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(1)(II)}{28}
+若 \(f(x)=\int_1^{x^2}e^{-t^2}\,dt\)，求 \(I=\int_0^1xf(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(u=x^2\) 得
+\(I=\frac12\int_0^1\int_1^u e^{-t^2}\,dt\,du
+=-\frac12\int_0^1\int_u^1e^{-t^2}\,dt\,du\)。
+交换积分次序，得到
+\(I=-\frac12\int_0^1t e^{-t^2}\,dt
+=\boxed{(e^{-1}-1)/4}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(2)}{28}
+设 \(f(\sin^2x)=\frac{x}{\sin x}\)，求不定积分
+\(\displaystyle I=\int\frac{\sqrt{x}}{\sqrt{1-x}}f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(0<t<\pi/2\)，令 \(x=\sin^2t\)。此时 \(0<x<1\)，且该代换为一一对应，
+\(f(x)=\arcsin\sqrt x/\sqrt x\)。故
+\[
+I=\int\frac{\arcsin\sqrt x}{\sqrt{1-x}}\,dx
+=2\int t\sin t\,dt
+=\boxed{2\sqrt x-2\sqrt{1-x}\arcsin\sqrt x+C}.
+\]
+中间一步用到 \(dx=2\sin t\cos t\,dt\)，再用分部积分。
+原式没有注明角度范围；若要求在所有使右侧有定义的实数 \(t\) 上成立，
+则 \(t=\pi/6\) 和 \(t=5\pi/6\) 给出相同的 \(\sin^2t\) 而右侧不同，
+因而不存在这种单值 \(f\)。上面的原函数对应给出的主值区间。
+\end{solution}
+
+\problem{第三章·综合解答(3)}{28}
+计算
+\(\displaystyle\int e^{\sin x}\frac{x\cos^3x-\sin x}{\cos^2x}\,dx\)
+（在 \(\cos x\ne0\) 的区间上）。
+\end{tcolorbox}
+\begin{solution}
+将被积式化为
+\(e^{\sin x}(x\cos x-\sin x/\cos^2x)\)。直接求导
+\[
+\frac{d}{dx}\left[e^{\sin x}(x-\sec x)\right]
+=e^{\sin x}\left(x\cos x-\frac{\sin x}{\cos^2x}\right).
+\]
+故原函数为 \(\boxed{e^{\sin x}(x-\sec x)+C}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(4)}{28}
+计算不定积分
+\[
+I=\int\frac{e^{-\sin x}\sin 2x}
+{\sin^4\left(\frac\pi4-\frac x2\right)}\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+由半角公式
+\(\sin^2(\frac\pi4-\frac x2)=\frac{1-\sin x}{2}\)，
+令 \(u=\sin x\)，则在原被积函数有定义的区间内
+\[
+I=8\int\frac{ue^{-u}}{(1-u)^2}\,du
+=8\int\left(\frac{e^{-u}}{1-u}\right)'\,du
+=\boxed{\frac{8e^{-\sin x}}{1-\sin x}+C}.
+\]
+排除 \(\sin x=1\) 的奇点；各连通定义区间上的积分常数可不同。
+\end{solution}
+
+\problem{第三章·综合解答(5)}{28}
+设 \(f(\ln x)=\frac{\ln(1+x)}x\ (x>0)\)，求 \(\int f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=e^u\)，得到 \(f(u)=e^{-u}\ln(1+e^u)\)。
+分部积分，
+\[
+\int e^{-u}\ln(1+e^u)\,du
+=-e^{-u}\ln(1+e^u)+\int\frac{du}{1+e^u}.
+\]
+又 \(\int(1+e^u)^{-1}du=u-\ln(1+e^u)\)，
+所以 \(\boxed{\int f(x)\,dx=x-(1+e^{-x})\ln(1+e^x)+C}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(6)}{28}
+若 \(f'(x)=\arctan(x-1)^2\)、\(f(0)=0\)，求 \(I=\int_0^1f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+按 \(f'(x)=\arctan((x-1)^2)\) 理解。由 \(f(0)=0\)，在 \([0,1]\) 上分部积分得
+\(\int_0^1f(x)\,dx=\int_0^1(1-x)f'(x)\,dx\)。
+先令 \(u=1-x\)，再令 \(v=u^2\)，得到
+\[
+I=\int_0^1u\arctan(u^2)\,du
+=\frac12\int_0^1\arctan v\,dv
+=\boxed{\frac\pi8-\frac{\ln2}4}.
+\]
+末步使用原函数 \(v\arctan v-\tfrac12\ln(1+v^2)\)。
+
+若原印写法 \(\arctan(x-1)^2\) 被读作 \([\arctan(x-1)]^2\)，
+同样的分部积分给出 \(I=\int_0^1u(\arctan u)^2\,du\)。
+对后者分部积分，并用 \(u^2/(1+u^2)=1-1/(1+u^2)\)，可得
+\[
+I=\frac{\pi^2}{32}-\int_0^1\arctan u\,du
++\int_0^1\frac{\arctan u}{1+u^2}\,du
+=\frac{\pi^2}{16}-\frac\pi4+\frac{\ln2}{2}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(7)}{28}
+求极限
+\(\displaystyle\lim_{x\to0}\frac{\frac12\int_0^2x\sqrt{4-x^2u^2}\,du-2x}{\sqrt{1+2x^3}-1}\)。
+\end{tcolorbox}
+\begin{solution}
+一致展开根式（\(u\in[0,2]\)）：
+\[
+\sqrt{4-x^2u^2}=2-\frac{x^2u^2}{4}+O(x^4).
+\]
+分子 \(=\frac{x}{2}(4-\frac{x^2}{4}\cdot\frac83+O(x^4))-2x
+=-x^3/3+O(x^5)\)；
+分母 \(=x^3+O(x^6)\)，故极限为 \(\boxed{-1/3}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(8)}{28}
+设 \(f\) 在 \((-\infty,0]\) 连续，并满足
+\(\int_0^x t f(t^2-x^2)\,dt
+=\frac{x^2}{1+x^2}-\frac12\ln(1+x^2)\)。
+求 \(f(x)\) 在 \(x\le0\) 的表达式及极值。
+\end{tcolorbox}
+\begin{solution}
+代换 \(u=t^2-x^2\) 得左边为
+\(\frac12\int_{-x^2}^0f(u)du\)。令 \(y=x^2\ge0\) 并对 \(y>0\) 求导：
+\[
+\frac12f(-y)=\frac1{(1+y)^2}-\frac1{2(1+y)},
+\]
+故 \(f(-y)=\frac{1-y}{(1+y)^2}\)。
+连续性补足 \(y=0\)，得
+\(\boxed{f(x)=\frac{1+x}{(1-x)^2}}\ (x\le0)\)。
+\(f'(x)=\frac{x+3}{(1-x)^3}\)，故在 \(x=-3\) 取最小值 \(\boxed{-1/8}\)，
+在端点 \(x=0\) 取最大值 \(\boxed1\)；且 \(x\to-\infty\) 时 \(f(x)\to0^-\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(9)}{28}
+设 \(f(x)\) 在 \((0,+\infty)\) 内一阶可导，\(g(x)\) 为 \(f(x)\) 的反函数且连续。
+若
+\[
+\int_1^{f(x)}g(t)\,dt
+=x^2e^x-4e^2-\int_1^{x-1}f(t+1)\,dt,\qquad f(2)=1,
+\]
+求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(f(2)=1\) 且 \(g=f^{-1}\)，反函数的积分恒等式给出
+\[
+\int_1^{f(x)}g(t)\,dt
+=xf(x)-2-\int_2^x f(u)\,du.
+\]
+另一方面，换元 \(u=t+1\) 得
+\(\int_1^{x-1}f(t+1)\,dt=\int_2^x f(u)\,du\)。
+消去共同积分项，得到
+\[
+xf(x)-2=x^2e^x-4e^2,\qquad
+\boxed{f(x)=xe^x+\frac{2-4e^2}{x}}\quad(x>0).
+\]
+该候选函数满足 \(f(2)=1\)，且
+\(f'(x)=(1+x)e^x+\frac{4e^2-2}{x^2}>0\)；
+其值域为 \(\mathbb R\)，故确有连续反函数，反代满足原式。
+\end{solution}
+
+\problem{第三章·综合解答(10)}{28}
+设 \(f(x)\) 在 \([1,2]\) 上可导，且
+\(\displaystyle\int_0^x t f(2x-t)\,dt=\frac12\arctan x^2\)，
+\(f(1)=\frac12\)。
+证明：至少存在 \(\xi\in(1,2)\) 使 \(f'(\xi)=0\)。
+\end{tcolorbox}
+\begin{solution}
+先说明适用范围。若 \(f\) 在 \(2\) 的右侧有连续延拓，且题给的积分恒等式
+对 \(x=1\) 及其充分近的右侧 \(x\) 成立，则令 \(u=2x-t\) 可写成
+\[
+H(x)=\int_x^{2x}(2x-u)f(u)\,du.
+\]
+对 \(h>0\) 充分小，把 \(H(1+h)\) 按区间 \([1+h,2]\) 与 \([2,2+2h]\) 拆开：
+\[
+\begin{aligned}
+H(1+h)-H(1)
+&=2h\int_{1+h}^2f(u)\,du-\int_1^{1+h}(2-u)f(u)\,du\\
+&\quad+\int_2^{2+2h}(2+2h-u)f(u)\,du .
+\end{aligned}
+\]
+由右侧延拓的局部有界性，最后一项为 \(O(h^2)\)。
+除以 \(h\) 并取 \(h\to0^+\)，由 \(f\) 在 \(1\) 连续，
+得到 \(H'(1^+)=2\int_1^2 f(u)\,du-f(1)\)。
+题给 \(\tfrac12\arctan x^2\) 在 \(1\) 的导数为 \(1/2\)，故
+\(\int_1^2 f(u)\,du=1/2\)。积分中值定理给出某 \(c\in(1,2)\)
+使 \(f(c)=1/2=f(1)\)；在 \([1,c]\) 使用罗尔定理即可。
+
+若仅在原题明示的定义域 \([1,2]\) 上理解，积分涉及 \([x,2x]\)，
+只在 \(x=1\) 时整个区间都在定义域中。单有这个等式和 \(f(1)=1/2\) 无法推出结论。
+例如在 \([1,2]\) 取
+\(f(u)=\tfrac12+c(u-1)\)，其中 \(c=\tfrac{3\pi}{4}-\tfrac32>0\)。
+则 \(f(1)=\tfrac12\)，
+\(\int_1^2(2-u)f(u)\,du=\tfrac14+c/6=\pi/8\)，满足 \(x=1\) 的等式，
+但 \(f'\equiv c>0\)。所以需要补足恒等式在 \(x=1\) 邻域成立所需的定义域。
+\end{solution}
+
+\problem{第三章·综合解答(11)}{28}
+设
+\(e^{-x}-\frac{x^2}{2}=1+\int_0^xf(t-x)\,dt\)，求 \(f\) 在 \(\mathbb R\) 内的最值。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=t-x\)，题给等式化为
+\[
+\int_{-x}^0 f(u)\,du=e^{-x}-1-\frac{x^2}2 .
+\]
+在通常的连续函数解释下，由微积分基本定理求导可得
+\(f(-x)=-e^{-x}-x\)，即 \(f(x)=x-e^x\)；代回积分等式可直接验证。
+因 \(f'(x)=1-e^x\)，该函数在 \((-\infty,0]\) 递增，
+在 \([0,\infty)\) 递减，故全局最大值是 \(f(0)=\boxed{-1}\)。
+两端的函数值都趋于 \(-\infty\)，无最小值。
+
+若只要求 \(f\) 局部可积，积分等式本身不能确定逐点最大值。
+例如将 \(x-e^x\) 在 \(x=0\) 的值改为 \(2\)，保持其余点不变，
+积分仍相同，但全局最大值变为 \(2\)。
+
+即使只假定局部可积，换元后的恒等式仍确定任意区间上的积分：
+对两个不同的下限相减可知，\(f\) 在任意区间上的积分都与 \(x-e^x\) 的积分相同。
+特别地，\(\int_R^{R+1} f(x)\,dx=R+\frac12-(e-1)e^R\to-\infty\)。
+若 \(f\) 有下界，则每个长度为 \(1\) 的区间上的积分均不低于该下界，矛盾。
+\end{solution}
+
+
+\problem{第三章·综合解答(12)}{28}
+求
+\(f(x)=\int_0^{x^2}(2-t)e^{-t}\,dt\) 在 \(\mathbb R\) 上的最大与最小值。
+\end{tcolorbox}
+\begin{solution}
+直接积分
+\(f(x)=1+(x^2-1)e^{-x^2}\)。
+导数为 \(f'(x)=2x(2-x^2)e^{-x^2}\)，临界点
+\(x=0,\pm\sqrt2\)，且 \(f(x)\to1\)（\(|x|\to\infty\)）。
+比较函数值：\(f(0)=0\)，\(f(\pm\sqrt2)=1+e^{-2}\)。
+故 \(\boxed{f_{\min}=0,\ f_{\max}=1+e^{-2}}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(13)}{28}
+证明
+\(\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\,dx=0\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(0\le x\le1\)，
+\(0\le x^n/(1+x)\le x^n\)。
+故
+\(0\le\int_0^1\frac{x^n}{1+x}dx\le\int_0^1x^n dx
+=1/(n+1)\to0\)，由夹逼定理结论成立。
+
+令 \(I_n\) 为题给积分。由 \(\frac1{1+x}-\frac12=\frac{1-x}{2(1+x)}\)，
+\[
+0\le I_n-\frac1{2(n+1)}
+\le\frac12\int_0^1 x^n(1-x)\,dx
+=\frac1{2(n+1)(n+2)}.
+\]
+因此 \((n+1)I_n\to1/2\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(14)}{28}
+求
+\(\displaystyle\lim_{n\to\infty}
+\left(\frac{2^{1/n}}{n+1}+\frac{2^{2/n}}{n+1/2}
++\cdots+\frac{2^{n/n}}{n+1/n}\right)\)。
+\end{tcolorbox}
+\begin{solution}
+写成
+\[
+S_n=\frac1n\sum_{k=1}^n\frac{2^{k/n}}{1+1/(nk)}.
+\]
+因 \(0\le1-\frac1{1+1/(nk)}\le1/n\)，与普通右端点黎曼和的差
+不超过 \(2/n\to0\)。故
+\[
+\lim S_n=\int_0^12^t\,dt=\boxed{1/\ln2}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(15)}{28}
+求
+\(\displaystyle\lim_{n\to\infty}\frac1n
+\sqrt[n]{n(n+1)(n+2)\cdots(2n-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+对数化简，
+\[
+\ln\!\left(\frac1n\sqrt[n]{\prod_{k=0}^{n-1}(n+k)}\right)
+=\frac1n\sum_{k=0}^{n-1}\ln(1+k/n)
+\longrightarrow\int_0^1\ln(1+t)dt=2\ln2-1.
+\]
+指数连续，原极限为 \(\boxed{4/e}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(16)}{28}
+设 \(\int_0^\infty f(x)\,dx\) 收敛，且
+\(f(x)=\frac1{1+x^2}-\frac{e^{-x}}{1+e^x}\int_0^\infty f(t)\,dt\)，求该反常积分。
+\end{tcolorbox}
+\begin{solution}
+记 \(C=\int_0^\infty f(x)dx\)。
+两边从 \(0\) 积到 \(\infty\)：
+\[
+C=\frac\pi2-C\int_0^\infty\frac{e^{-x}}{1+e^x}dx.
+\]
+令 \(u=e^{-x}\)，后一积分
+\(=\int_0^1\frac{u}{1+u}du=1-\ln2\)。
+因此 \(C(2-\ln2)=\pi/2\)，
+\(\boxed{C=\frac{\pi}{2(2-\ln2)}}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(17)}{29}
+设 \(a_n=\int_0^{\pi/4}\tan^n x\,dx\)（整数 \(n\ge2\)）。
+证明 \(\frac1{2(n+1)}<a_n<\frac1{2(n-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\tan x\)，则
+\(a_n=\int_0^1\frac{t^n}{1+t^2}dt\)。
+对 \(0<t<1\)，严格有 \(\frac12<\frac1{1+t^2}<\frac1{2t^2}\)，
+乘以 \(t^n>0\) 积分得
+\[
+\frac12\int_0^1t^n dt<a_n<
+\frac12\int_0^1t^{n-2}dt.
+\]
+即题述严格不等式。
+
+更精确地，
+\[
+0<a_n-\frac1{2(n+1)}
+=\frac12\int_0^1\frac{t^n(1-t^2)}{1+t^2}\,dt
+\le\frac1{(n+1)(n+3)}.
+\]
+最后一步来自 \(1+t^2\ge1\)。从而 \(a_n\sim1/[2(n+1)]\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(18)}{29}
+设 \(I_n=\int_0^1x\ln^n x\,dx\)（整数 \(n\ge0\)），求递推关系及 \(I_n\)。
+\end{tcolorbox}
+\begin{solution}
+\(I_0=\int_0^1x\,dx=1/2\)。
+对 \(n\ge1\)，在 \([\varepsilon,1]\) 上分部积分，
+\[
+\int_\varepsilon^1x\ln^n x\,dx
+=\left[\tfrac{x^2}{2}\ln^n x\right]_\varepsilon^1
+-\frac n2\int_\varepsilon^1x\ln^{n-1}x\,dx .
+\]
+令 \(\varepsilon\to0^+\) 时，边界项趋于零，因为
+\(\varepsilon^2|\ln\varepsilon|^n\to0\)。
+由 \(I_0\) 有限逐级得到各阶都收敛，且 \(I_n=-nI_{n-1}/2\)。
+归纳得 \(\boxed{I_n=(-1)^n n!/2^{n+1}}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(19)(I)}{29}
+令 \(a>0\)、整数 \(n\ge1\)，
+\(I_n=\int\frac{dx}{(x^2+a^2)^n}\)。
+求递推关系。
+\end{tcolorbox}
+\begin{solution}
+\(I_1=\frac1a\arctan(x/a)+C\)。
+对 \(n\ge2\)，求导
+\[
+\left[\frac{x}{(x^2+a^2)^{n-1}}\right]'
+=\frac1{(x^2+a^2)^{n-1}}
+-\frac{2(n-1)x^2}{(x^2+a^2)^n}.
+\]
+以 \(x^2=(x^2+a^2)-a^2\) 化简再积分，得
+\[
+\boxed{I_n=
+\frac{x}{2a^2(n-1)(x^2+a^2)^{n-1}}
++\frac{2n-3}{2a^2(n-1)}I_{n-1}}.
+\]
+各步等式只确定原函数至积分常数。
+\end{solution}
+
+
+\problem{第三章·综合解答(19)(II)}{29}
+求
+\(\displaystyle\int\frac{3x+4}{(x^2+2x+2)^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x+1\)，则分子 \(=3u+1\)、分母 \(=(u^2+1)^2\)。
+由
+\(\int\frac{3u}{(u^2+1)^2}du=-3/[2(u^2+1)]\) 与
+\(\int\frac{du}{(u^2+1)^2}=\frac12(\arctan u+u/(1+u^2))\)，
+得到
+\[
+\boxed{\frac12\arctan(x+1)+\frac{x-2}{2(x^2+2x+2)}+C}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(20)}{29}
+设 \(n\) 为非负整数，\(f(x)=\int_0^x(t-t^2)\sin^{2n}t\,dt\ (x>0)\)。
+证明 \(f\) 在 \(x=1\) 取最大值，且
+\(f(1)\le1/((2n+2)(2n+3))\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(f'(x)=x(1-x)\sin^{2n}x\)，
+在 \(0<x<1\) 非负，在 \(x>1\) 非正（除离散零点外严格有号），
+故全局最大值在 \(1\) 取得。
+在 \(0\le t\le1\)，\(0\le\sin t\le t\)，故
+\[
+f(1)=\int_0^1t(1-t)\sin^{2n}t\,dt
+\le\int_0^1(t^{2n+1}-t^{2n+2})dt
+=\boxed{\frac1{(2n+2)(2n+3)}}.
+\]
+
+任取完全位于 \((0,1)\) 或 \((1,+\infty)\) 的正长度子区间，导数除离散零点外
+分别严格为正或负；积分后得到 \(f\) 在两个区间分别严格递增、递减，故最大值点唯一。
+当 \(n=0\) 时积分界取等；当 \(n>0\) 时，由 \(0<\sin t<t\) 对 \(0<t<1\) 成立，积分界严格。
+\end{solution}
+
+
+\problem{第三章·综合解答(21)}{29}
+若 \(f\in C^2[a,b]\)，\(f(b)=f'(b)=0\)，证明
+\(\int_a^bf(x)dx=\frac12\int_a^bf''(x)(x-a)^2dx\)。
+\end{tcolorbox}
+\begin{solution}
+对右侧积分分部积分两次：
+\[
+\frac12\int_a^b(x-a)^2f''(x)dx
+=\left[\frac{(x-a)^2}{2}f'(x)\right]_a^b
+-\int_a^b(x-a)f'(x)dx
+\]
+\[
+=-[(x-a)f(x)]_a^b+\int_a^bf(x)dx=\int_a^bf(x)dx.
+\]
+所有边界项由 \(f(b)=f'(b)=0\) 和 \(x-a=0\) 消去。
+\end{solution}
+
+
+\problem{第三章·综合解答(22)}{29}
+若 \(f\) 在 \([a,b]\) 二阶可导、\(a<b\) 且 \(f''>0\)，证明
+\[
+f\!\left(\frac{a+b}{2}\right)
+<\frac1{b-a}\int_a^bf(x)dx
+<\frac{f(a)+f(b)}2.
+\]
+\end{tcolorbox}
+\begin{solution}
+严格凸性给出对任意 \(x\in(a,b)\)，
+\(f(x)<\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b)\)，积分并除以 \(b-a\) 得右侧严格不等式。
+左侧利用中心对称两点的严格凸性：
+\(f(x)+f(a+b-x)>2f((a+b)/2)\)（除中点外），
+对 \(x\in[a,(a+b)/2]\) 积分并换元，即得左式。
+\end{solution}
+
+
+\problem{第三章·综合解答(23)}{29}
+设 \(f\in C[a,b]\)，\(a<b\)，且
+\(\int_a^bf(x)dx=\int_a^bxf(x)dx=0\)。
+证明存在不同的 \(\xi_1,\xi_2\in(a,b)\) 使 \(f(\xi_1)=f(\xi_2)=0\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(f\equiv0\)，任取两个不同内点即可。
+否则若 \(f\) 在内部没有零点，则 \(f\) 在 \((a,b)\) 恒同号，与 \(\int f=0\) 矛盾。
+若仅有一个内点零点 \(c\)，那么 \(f\) 必在该点变号，否则 \(\int f\ne0\)；
+此时连续函数 \((x-c)f(x)\) 在 \((a,b)\setminus\{c\}\) 恒同号且不恒为零，
+从而 \(\int_a^b(x-c)f(x)dx\ne0\)，但题设给出它等于
+\(\int xf-c\int f=0\)，矛盾。故内部至少两不同零点。
+\end{solution}
+
+
+\problem{第三章·综合解答(24)(I)}{29}
+若 \(f\) 在 \((-a,a)\) 连续（\(a>0\)），且 \(f'(0)=A\ne0\)，
+证明：每个 \(0<x<a\) 存在 \(\theta\in(0,1)\) 使
+\[
+\int_0^xf(t)dt+\int_0^{-x}f(t)dt
+=x\,[f(\theta x)-f(-\theta x)].
+\]
+\end{tcolorbox}
+\begin{solution}
+左边换元等于
+\(\int_0^x[f(t)-f(-t)]dt\)。
+设 \(h(t)=f(t)-f(-t)\)，则 \(h\) 在 \([0,x]\) 连续。
+积分中值定理给出 \(c\in(0,x)\) 使
+\(\int_0^xh(t)dt=xh(c)\)；
+若 \(h\) 在此区间为常数，也可任选内点 \(c\)。
+取 \(\theta=c/x\in(0,1)\) 即得。
+\end{solution}
+
+
+\problem{第三章·综合解答(24)(II)}{29}
+在前一小题条件下，证明对应的 \(\theta=\theta(x)\) 满足
+\(\lim_{x\to0^+}\theta(x)=1/2\)。
+\end{tcolorbox}
+\begin{solution}
+写 \(h(t):=f(t)-f(-t)=2At+r(t)\)，其中 \(r(t)=o(t)\)。
+对任意 \(\varepsilon>0\)，充分小的 \(x>0\) 满足
+\(|r(t)|\le\varepsilon t\)（\(0\le t\le x\)）。于是
+\[
+\left|\int_0^x r(t)\,dt\right|\le\tfrac12\varepsilon x^2,\qquad
+|x r(\theta x)|\le\varepsilon\theta x^2\le\varepsilon x^2
+\quad(0<\theta<1).
+\]
+因此对任一满足上一问等式的 \(\theta=\theta(x)\)，有
+\(Ax^2+o(x^2)=2A\theta x^2+o(x^2)\)，且右侧误差对所有可取的 \(\theta\)
+一致。除以 \(Ax^2\)（\(A\ne0\)），即得 \(\boxed{\theta(x)\to1/2}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(25)(I)}{29}
+设 \(f\) 在 \([0,1]\) 连续且非负。证明存在 \(x_0\in(0,1)\) 使
+\(x_0f(x_0)=\int_{x_0}^1f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(f\equiv0\)，任一内点都满足。
+否则令 \(G(x)=\int_x^1f(t)dt\)、\(H(x)=xf(x)-G(x)\)。
+有 \(H(0)=-\int_0^1f<0\)。
+若假设 \(H(x)\le0\) 对全部 \(x\in(0,1)\) 成立，
+则 \((xG(x))'=G(x)-xf(x)=-H(x)\ge0\)。
+但连续函数 \(xG(x)\) 在 \(0\) 与 \(1\) 都等于零，单调不减将迫使它恒为零，
+与 \(G(0)>0\) 矛盾。
+所以某内点 \(H>0\)；由介值定理在内部存在 \(H(x_0)=0\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(25)(II)}{29}
+沿用上题，若 \(f\) 在 \((0,1)\) 可导，且
+\(f'(x)>-2f(x)/x\)，证明上题的 \(x_0\) 唯一。
+\end{tcolorbox}
+\begin{solution}
+设 \(H(x)=xf(x)-\int_x^1f(t)dt\)。
+在 \(0<x<1\)，
+\(H'(x)=f(x)+xf'(x)+f(x)=2f(x)+xf'(x)>0\)。
+因此 \(H\) 严格递增，至多有一个零点；结合上一小题存在性即知唯一。
+\end{solution}
+
+
+\problem{第三章·综合解答(26)(I)}{29}
+曲线 \(y=f(x)\) 的切线斜率为
+\(a^2x^2-4ax+3\)，且在 \(x=1\) 取得极小值 \(0\)。
+求 \(f(x)\) 及另一极值。
+\end{tcolorbox}
+\begin{solution}
+驻点条件 \(f'(1)=a^2-4a+3=(a-1)(a-3)=0\)。
+若 \(a=1\)，\(f''(1)=2a^2-4a=-2<0\)，为极大，排除；
+故 \(a=3\)，\(f'(x)=9x^2-12x+3\)。
+积分并由 \(f(1)=0\) 定常数，得
+\(\boxed{f(x)=3x(x-1)^2}\)。
+另一驻点为 \(x=1/3\)，导数由正转负，故极大值
+\(\boxed{f(1/3)=4/9}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(26)(II)}{29}
+沿用上一小题，对 \(0<u<1\) 证明
+\(0\le\int_0^1\sqrt{f(ut)}\,dt\le2/(3u)\)。
+\end{tcolorbox}
+\begin{solution}
+由第（Ⅰ）问，\(f(z)=3z(1-z)^2\)。当 \(0<u<1\)、\(0\le t\le1\) 时，\(1-ut>0\)，所以
+\[
+\int_0^1\sqrt{f(ut)}\,dt
+=\sqrt{3u}\int_0^1 t^{1/2}(1-ut)\,dt
+=\sqrt{3u}\left(\frac23-\frac{2u}{5}\right)>0.
+\]
+另一方面，第（Ⅰ）问在 \([0,1]\) 上的最大值为 \(4/9\)。
+故该积分至多为 \(2/3\)，而 \(2/3<2/(3u)\)。所证不等式成立。
+\end{solution}
+
+
+\problem{第三章·综合解答(27)(I)}{29}
+设 \(f\) 在 \(\mathbb R\) 连续、偶且以 \(T>0\) 为周期。
+证明对正整数 \(n\)，
+\[
+\int_0^{nT}xf(x)dx=\frac{n^2T}{2}\int_0^Tf(x)dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+周期与偶性给出
+\(f(T-u)=f(-u)=f(u)\)，故
+\(\int_0^Tuf(u)du=\frac T2\int_0^Tf(u)du\)。
+记 \(A=\int_0^Tf\)；按周期拆分并令 \(x=kT+u\)：
+\[
+\int_0^{nT}xf(x)dx
+=\sum_{k=0}^{n-1}\int_0^T(kT+u)f(u)du
+=T A\frac{n(n-1)}2+n\frac{TA}2
+=\frac{n^2T}{2}A.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(27)(II)}{29}
+求 \(I=\int_0^{n\pi}x|\cos x|\,dx\)，其中 \(n\) 为正整数。
+\end{tcolorbox}
+\begin{solution}
+取 \(f(x)=|\cos x|\)，它是偶函数，周期 \(T=\pi\)，且
+\(\int_0^\pi|\cos x|dx=2\)。
+代入上一题恒等式，得到
+\(\boxed{I=n^2\pi}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(28)}{29}
+设 \(f\in C^1(\mathbb R)\)，证明
+\[
+\lim_{a\to0^+}\frac1{4a^2}
+\int_{-a}^{a}[f(t+a)-f(t-a)]dt=f'(0).
+\]
+\end{tcolorbox}
+\begin{solution}
+由基本定理
+\(f(t+a)-f(t-a)=\int_{t-a}^{t+a}f'(u)du\)。
+在 \(|t|\le a\) 时 \(|u|\le2a\)，连续性使
+\(f'(u)=f'(0)+o(1)\) 一致成立。故
+\(f(t+a)-f(t-a)=2af'(0)+o(a)\)，对长度 \(2a\) 的区间积分为
+\(4a^2f'(0)+o(a^2)\)。除以 \(4a^2\) 即得。
+
+在积分有定义的前提下，只需 \(f\) 在 \(0\) 可导。
+写 \(f(s)=f(0)+f'(0)s+s\varepsilon(s)\)，其中 \(\varepsilon(s)\to0\)，取 \(\varepsilon(0)=0\)。
+对于 \(|t|\le a\)，两项余量之差的绝对值至多为
+\[
+(|t+a|+|t-a|)\sup_{|s|\le2a}|\varepsilon(s)|
+=2a\sup_{|s|\le2a}|\varepsilon(s)|.
+\]
+积分并除以 \(4a^2\) 后，误差至多是右端的上确界因子，趋于零。
+\end{solution}
+
+
+\problem{第三章·综合解答(29)(I)}{29}
+曲线 \(y=a\sqrt x\ (a>0)\) 与 \(y=\ln\sqrt x\) 在 \((x_0,y_0)\) 有公切线，求 \(a,(x_0,y_0)\)。
+\end{tcolorbox}
+\begin{solution}
+两曲线同点且切线斜率相同：
+\[
+a\sqrt{x_0}=\tfrac12\ln x_0,\qquad
+\frac{a}{2\sqrt{x_0}}=\frac1{2x_0}.
+\]
+第二式得 \(a=1/\sqrt{x_0}\)，代回第一式得
+\(1=\frac12\ln x_0\)，所以
+\(\boxed{x_0=e^2,\ y_0=1,\ a=e^{-1}}\)。
+\end{solution}
+
+\problem{第三章·综合解答(29)(II)}{29--30}
+沿用上一小题的两曲线 \(y=a\sqrt{x}\ (a>0)\) 与
+\(y=\ln\sqrt{x}\)，求两曲线与 \(x\) 轴所围图形绕 \(x\) 轴
+旋转一周所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+由 (I)，两曲线在 \(x=e^2\) 相切，且分别在 \(x=0\) 和 \(x=1\)
+与 \(x\) 轴相交。对 \(x>0\)，令 \(t=\sqrt x/e\)，则
+\[
+e^{-1}\sqrt x-\tfrac12\ln x=t-1-\ln t\ge0,
+\]
+只在 \(t=1\) 等号成立（以导数 \(1-1/t\) 可证）。
+因此 \(0\le x\le1\) 用圆盘，\(1\le x\le e^2\) 用圆环，体积为
+\[
+V=\pi\left(\int_0^{e^2}\frac{x}{e^2}\,dx
+-\frac14\int_1^{e^2}\ln^2 x\,dx\right).
+\]
+后一个积分两次分部积分得
+\([x(\ln^2x-2\ln x+2)]_1^{e^2}=2e^2-2\)，所以 \(\boxed{V=\pi/2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/17-积分学综合解答与严谨证明.tex
+
+% >>> SOURCE chapters/高等数学/19-积分学余题与旋转体综合.tex
+% !TeX encoding = UTF-8
+% 第三章原书PDF物理第30--31页，印刷第23--24页。
+% 综合(29)(II)、(30)、(35)及拓展(1)(I)(II)均已据源PDF物理30--31页复核恢复。
+\section{第三章：积分学末段综合与拓展}
+\noindent\textbf{来源：}《李林880题·数学一》原PDF第30--31页。
+
+\problem{第三章·综合解答(30)}{30}
+设函数 \(f(x)\) 在 \([a,b]\) 上可导，\(f(a)>0\)，且 \(f'(x)>0\)。
+如原书图3-1，\(S_1(x)\)、\(S_2(x)\) 分别为曲线 \(y=f(t)\)
+与过点 \((x,f(x))\) 的水平线所夹的左、右阴影面积。
+证明：对任意常数 \(k>0\)，存在唯一 \(\xi\in(a,b)\)，使
+\(\displaystyle\frac{S_1(\xi)}{S_2(\xi)}=k\)。
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth]
+\def\h{1.7608}
+\fill[tealblue!16] (0,\h) -- plot[domain=0:2.4,samples=50] (\x,{0.7+0.25*\x+0.08*\x*\x}) -- cycle;
+\fill[tealblue!16] (2.4,\h) -- plot[domain=2.4:4,samples=50] (\x,{0.7+0.25*\x+0.08*\x*\x}) -- (4,\h) -- cycle;
+\draw[->] (-.45,0)--(4.65,0) node[right] {$x$};
+\draw[->] (-.25,-.15)--(-.25,3.25) node[above] {$y$};
+\draw (0,0)--(0,.7) (4,0)--(4,2.98);
+\draw[thick] plot[domain=0:4,samples=70] (\x,{0.7+0.25*\x+0.08*\x*\x});
+\draw (0,\h)--(4,\h);
+\node[below] at (0,0) {$a$};\node[below] at (4,0) {$b$};
+\node at (1.25,1.48) {$S_1(x)$};\node at (3.32,2.43) {$S_2(x)$};
+\node[above] at (3.7,3.0) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+由图中左右两块面积的定义（横坐标变量记为 \(t\)），
+\[
+S_1(x)=\int_a^x[f(x)-f(t)]\,dt,\qquad
+S_2(x)=\int_x^b[f(t)-f(x)]\,dt.
+\]
+因 \(f'(x)>0\)，对 \(a<x<b\) 有 \(S_1(x)>0\)、\(S_2(x)>0\)。
+用莱布尼茨公式求导得
+\[
+S_1'(x)=(x-a)f'(x)>0,\qquad
+S_2'(x)=-(b-x)f'(x)<0.
+\]
+故 \(R(x)=S_1(x)/S_2(x)\) 连续且严格递增；
+同时 \(S_1(a)=0\)、\(S_2(a)>0\)，\(S_1(b)>0\)、\(S_2(b)=0\)，从而
+\[
+\lim_{x\to a^+}R(x)=0,\qquad
+\lim_{x\to b^-}R(x)=+\infty.
+\]
+由介值定理与严格单调性，任意 \(k>0\) 恰有一个 \(\xi\in(a,b)\) 满足 \(R(\xi)=k\)。
+\end{solution}
+
+\problem{第三章·综合解答(31)}{30}
+求由 \(4y=\int_0^2x\sqrt{12-x^2u^2}\,du\ (x\ge0)\) 确定曲线的全长。
+\end{tcolorbox}
+\begin{solution}
+根式要求 \(12-x^2u^2\ge0\) 对全部 \(0\le u\le2\) 成立，
+所以自然定义区间为 \(0\le x\le\sqrt3\)。
+对 \(x>0\) 令 \(v=xu\)，并在 \(x=0\) 直接代入，得到
+\(4y(x)=\int_0^{2x}\sqrt{12-v^2}\,dv\)。
+求导得 \(y'(x)=\sqrt{3-x^2}\)，故弧长为
+\[
+L=\int_0^{\sqrt3}\sqrt{4-x^2}\,dx
+=\left[\frac{x}{2}\sqrt{4-x^2}+2\arcsin\frac{x}{2}\right]_0^{\sqrt3}
+=\boxed{\sqrt3/2+2\pi/3}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(32)}{30}
+平面区域 \(D:\ x^2+y^2\le2x,\ y\ge x\) 绕 \(x=2\) 旋转一周，求体积。
+\end{tcolorbox}
+\begin{solution}
+从 \(0\le x\le2\) 和 \(y\ge x\) 可知，
+竖截面存在当且仅当 \(x\le\sqrt{2x-x^2}\)，即 \(0\le x\le1\)。
+截面高度为 \(\sqrt{2x-x^2}-x\)，旋转轴在区域右侧，圆柱壳半径为 \(2-x\)。
+于是
+\[
+V=2\pi\left(\int_0^1(2-x)\sqrt{2x-x^2}\,dx-\int_0^1(2-x)x\,dx\right).
+\]
+首项令 \(u=1-x\)，得
+\(\int_0^1(1+u)\sqrt{1-u^2}\,du=\pi/4+1/3\)；
+第二项为 \(2/3\)。故 \(\boxed{V=\pi(3\pi-4)/6}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(33)}{30}
+求 \(y=e^{-x}\sqrt{\sin x}\ (x\ge0)\) 的实值曲线绕 \(x\) 轴旋转得到的总体积。
+\end{tcolorbox}
+\begin{solution}
+曲线只在
+\([2k\pi,(2k+1)\pi]\ (k\ge0)\) 上取实值。各段圆盘体积求和：
+\[
+V=\pi\sum_{k=0}^\infty\int_{2k\pi}^{(2k+1)\pi}
+e^{-2x}\sin x\,dx
+=\frac{\pi(1+e^{-2\pi})}{5}\sum_{k=0}^\infty e^{-4k\pi}
+=\boxed{\frac{\pi}{5(1-e^{-2\pi})}}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(34)(I)}{30}
+摆线一拱 \(x=a(t-\sin t),\ y=a(1-\cos t)\ (0\le t\le2\pi,a>0)\) 与 \(x\) 轴围成区域 \(D\)。求分别绕 \(x\) 轴及 \(y\) 轴的旋转体体积。
+\end{tcolorbox}
+\begin{solution}
+一拱中 \(x'(t)=a(1-\cos t)\) 在 \(0<t<2\pi\) 内为正，
+所以可用 \(t\) 参数计算圆盘与圆柱壳。
+绕 \(x\) 轴时，
+\[
+V_x=\pi a^3\int_0^{2\pi}(1-\cos t)^3\,dt
+=\boxed{5\pi^2a^3},
+\]
+其中展开后奇次余弦项在整周期上的积分为零，\(\int_0^{2\pi}\cos^2t\,dt=\pi\)。
+绕 \(y\) 轴时，
+\[
+V_y=2\pi a^3\int_0^{2\pi}(t-\sin t)(1-\cos t)^2\,dt.
+\]
+令 \(w(t)=(1-\cos t)^2\)，则 \(w(2\pi-t)=w(t)\)。
+因此 \(\int\sin t\,w(t)\,dt=0\)、\(\int t\,w(t)\,dt=\pi\int w(t)\,dt\)，
+三项积分均取 \(0\) 至 \(2\pi\)。而 \(\int_0^{2\pi}w(t)\,dt=3\pi\)，
+故 \(\boxed{V_y=6\pi^3a^3}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(34)(II)}{30}
+沿用上一小题的区域 \(D\)，求其绕 \(y=2a\) 旋转一周所得体积。
+\end{tcolorbox}
+\begin{solution}
+摆线的一拱满足 \(0\le y\le2a\)。竖直截面绕 \(y=2a\) 旋转，
+圆环外半径为 \(2a\)，内半径为 \(2a-y=a(1+\cos t)\)。
+再用 \(dx=a(1-\cos t)\,dt\)，有
+\[
+V=\pi a^3\int_0^{2\pi}[4-(1+\cos t)^2](1-\cos t)\,dt .
+\]
+记 \(c=\cos t\)，被积式为 \(3-5c+c^2+c^3\)。
+\(c,c^3\) 在整周期上积分为零，\(c^2\) 的积分为 \(\pi\)，
+故 \(\boxed{V=7\pi^2a^3}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(35)}{30}
+设 \(f(x)=x^n\sqrt{1-x^2}\)（\(x\in[0,1]\)）与 \(y=0\)
+所围平面图形面积为 \(S_n\)；
+\(g(x)=\sin^{n/2}x\)（\(x\in[0,\frac\pi2]\)）与 \(y=0\)
+所围图形绕 \(x\) 轴旋转一周所得体积为 \(V_n\)
+（\(n=1,2,\ldots\)）。
+求 \(\displaystyle\lim_{n\to\infty}\frac{\pi S_n}{V_n}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=\sin t\)，并记
+\(I_n=\int_0^{\pi/2}\sin^nt\,dt\)，则
+\[
+S_n=\int_0^{\pi/2}\sin^nt\cos^2t\,dt=I_n-I_{n+2},
+\qquad V_n=\pi I_n.
+\]
+分部积分得 \(I_{n+2}=\frac{n+1}{n+2}I_n\)。
+所以对每个正整数 \(n\) 都有精确恒等式
+\[
+\frac{\pi S_n}{V_n}
+=1-\frac{I_{n+2}}{I_n}
+=\frac1{n+2},
+\]
+从而所求极限为 \(\boxed{0}\)。
+\end{solution}
+
+\problem{第三章·综合解答(36)}{30}
+半径 \(R\) 的均匀球完全浸在水里且最高点与水面相切，球与水密度同为 \(\rho\)。缓慢将球完全取出，忽略阻力，求最小做功（重力加速度 \(g\)）。
+\end{tcolorbox}
+\begin{solution}
+设球心向上移动 \(h\in[0,2R]\)。瞬时所需外力是球重减去浮力，即 \(\rho g\) 乘已露出水面的球体积 \(V_e(h)\)。
+总功 \(W=\rho g\int_0^{2R}V_e(h)\,dh\)。
+球心初始深度为 \(R\)。相对球心竖直高度为 \(z\in[-R,R]\)
+的切片，在 \(h>R-z\) 时露出水面，露出后的提升距离为
+\(2R-(R-z)=R+z\)。按切片积分，
+\[
+W=\rho g\int_{-R}^R(R+z)\pi(R^2-z^2)\,dz
+=\rho g R\frac{4\pi R^3}{3}
+=\boxed{\frac{4\pi\rho gR^4}{3}}.
+\]
+其中含 \(z\) 的积分项由奇性消去。
+\end{solution}
+
+
+\problem{第三章·综合解答(37)}{30}
+底 \(2b\)、高 \(h\) 的等腰三角形薄板竖直浸入静水：图(a)底边在水面，图(b)顶点在水面；两板水压力分别为 \(P_1,P_2\)。求 \(P_2/P_1\)。
+\end{tcolorbox}
+\begin{solution}
+从水面向下取深度 \(u\)。两种水平宽度分别是
+\(2b(1-u/h)\) 与 \(2bu/h\)。压强为 \(\rho gu\)，故
+\[
+P_1=2b\rho g\int_0^h u(1-u/h)\,du=\rho gbh^2/3,\quad
+P_2=2b\rho g\int_0^h u^2/h\,du=2\rho gbh^2/3.
+\]
+所以 \(\boxed{P_2/P_1=2}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(38)}{30}
+求 \(y=3-|x^2-1|\) 与 \(x\) 轴围成区域绕 \(y=3\) 旋转的体积。
+\end{tcolorbox}
+\begin{solution}
+由 \(|x^2-1|\le3\) 得区域的横坐标范围为 \([-2,2]\)。
+区域位于旋转轴 \(y=3\) 的下方，圆环外半径为 \(3\)，
+内半径为 \(3-y=|x^2-1|\)。利用偶对称，
+\[
+V=2\pi\int_0^2\left[9-(x^2-1)^2\right]\,dx
+=2\pi\left[8x+\frac{2x^3}{3}-\frac{x^5}{5}\right]_0^2
+=\boxed{\frac{448\pi}{15}}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(39)}{30}
+极坐标区域 \(0\le\theta\le\pi/2,\ 0\le r\le4(1+\cos\theta)\) 绕极轴旋转一周，求体积。
+\end{tcolorbox}
+\begin{solution}
+用壳法 \(dV=2\pi y\,dA\)，其中 \(y=r\sin\theta\)、\(dA=rdrd\theta\)：
+\[
+V=2\pi\int_0^{\pi/2}\int_0^{4(1+\cos\theta)}
+r^2\sin\theta\,drd\theta
+=\frac{128\pi}{3}\int_0^{\pi/2}(1+\cos\theta)^3\sin\theta\,d\theta
+=\boxed{160\pi}.
+\]
+\end{solution}
+
+
+\problem{第三章·综合解答(40)(I)}{30}
+求 \(y=1/[x(\ln x)^{\alpha+1}]\ (\alpha>0,\ x\ge2)\) 下方无界区域的面积 \(S(\alpha)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=\ln x\)，有
+\[
+S(\alpha)=\int_2^\infty\frac{dx}{x(\ln x)^{\alpha+1}}
+=\int_{\ln2}^\infty u^{-\alpha-1}\,du
+=\boxed{\frac1{\alpha(\ln2)^\alpha}}.
+\]
+因 \(\alpha>0\)，此反常积分收敛。
+\end{solution}
+
+
+\problem{第三章·综合解答(40)(II)}{30}
+求上一小题 \(S(\alpha)=1/[\alpha(\ln2)^\alpha]\)（\(\alpha>0\)）的最小值和取到点。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=-\ln(\ln2)>0\)，则 \(S=e^{L\alpha}/\alpha\)。
+\((\ln S)'=L-1/\alpha\)，由负转正，唯一极小亦为全局最小；
+两端 \(S\) 趋无穷。故
+\(\boxed{\alpha_*=1/L=-1/\ln(\ln2)}\)，
+\(\boxed{S_{\min}=eL=-e\ln(\ln2)}\)。
+\end{solution}
+
+
+\problem{第三章·综合解答(41)}{30--31}
+\(f\) 在 \([0,\infty)\) 连续、非负、单调减少，\(a_n=\sum_{k=1}^nf(k)-\int_1^nf(x)\,dx\)。证明数列 \(\{a_n\}\) 收敛。
+\end{tcolorbox}
+\begin{solution}
+由单调性
+\(a_{n+1}-a_n=f(n+1)-\int_n^{n+1}f(x)dx\le0\)。
+又
+\(\int_1^nf(x)dx\le\sum_{k=1}^{n-1}f(k)\)，
+故 \(a_n\ge f(n)\ge0\)。单调有下界，必收敛。
+\end{solution}
+
+
+\problem{第三章·综合解答(42)}{31}
+\(a_n=\int_0^1x^n\sqrt{1-x^2}\,dx,\ 
+b_n=\int_0^{\pi/2}\sin^nx\cos^nx\,dx\)，求 \(\lim_{n\to\infty}b_n/a_n\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(J_n=\int_0^{\pi/2}\sin^n t\,dt\)。在 \(a_n\) 中置 \(x=\sin t\)，得
+\[
+a_n=\int_0^{\pi/2}\sin^n t\cos^2t\,dt=J_n-J_{n+2}.
+\]
+分部积分得 \(J_{n+2}=(n+1)(J_n-J_{n+2})\)：取
+\(u=\sin^{n+1}t\)、\(dv=\sin t\,dt\)，边界项为零。因此 \(a_n=J_n/(n+2)\)。
+另一方面，
+\[
+b_n=2^{-n-1}\int_0^\pi\sin^n t\,dt=2^{-n}J_n ,
+\]
+其中先置 \(t=2x\)，再用关于 \(\pi/2\) 的对称性。
+所以 \(b_n/a_n=(n+2)2^{-n}\)，所求极限为 \(\boxed{0}\)。
+\end{solution}
+
+
+\problem{第三章·拓展解答(1)(I)}{31}
+已知曲线 \(L\) 的极坐标方程为
+\(r=1+\cos\theta\ (0\le\theta\le\frac\pi2)\)。
+求曲线 \(L\) 在 \(\theta=\frac\pi4\) 对应点处的切线 \(T\) 的直角坐标方程。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=(1+\cos\theta)\cos\theta\)、
+\(y=(1+\cos\theta)\sin\theta\)。在 \(\theta=\pi/4\) 处，
+\[
+\begin{aligned}
+(x_0,y_0)&=\left(\frac{1+\sqrt2}{2},\frac{1+\sqrt2}{2}\right),\\
+\frac{dx}{d\theta}&=-\sin\theta(1+2\cos\theta),\qquad
+\frac{dy}{d\theta}=\cos\theta+\cos2\theta.
+\end{aligned}
+\]
+所以切线斜率 \(\frac{dy}{dx}=1-\sqrt2\)，切线方程为
+\[
+\boxed{T:\quad y=(1-\sqrt2)x+1+\frac{\sqrt2}{2}}.
+\]
+\end{solution}
+
+\problem{第三章·拓展解答(1)(II)}{31}
+沿用上一小题的曲线 \(L\) 与切线 \(T\)，求由 \(L\)、\(T\) 及 \(x\) 轴所围图形的面积。
+\end{tcolorbox}
+\begin{solution}
+由上一问，切线 \(T\) 与 \(x\) 轴交于 \(x_1=2+3\sqrt2/2>2\)，
+切点为 \((x_0,y_0)=((1+\sqrt2)/2,(1+\sqrt2)/2)\)。
+弧段 \(0\le\theta\le\pi/4\) 从 \((2,0)\) 到切点，
+且 \(x(\theta)\) 严格递减。在该段内，曲线在 \(T\) 下方：
+令 \(c=\cos\theta\)，则
+\[
+\frac{dy}{dx}=-\frac{(2c-1)(c+1)}{(2c+1)\sqrt{1-c^2}}
+\qquad(0<\theta\le\pi/4).
+\]
+分式中 \((2c-1)/(2c+1)\)、\(c+1\)、\((1-c^2)^{-1/2}\)
+均为 \(c\in[1/\sqrt2,1)\) 上的正递增函数，而 \(c\) 随 \(x\) 递增。
+故 \(dy/dx\) 随 \(x\) 递减，曲线在切线下方。
+所求面积是切线下的三角形减去弧下方面积。前者为
+\(\tfrac12(x_1-x_0)y_0=(7+5\sqrt2)/8\)；后者为
+\[
+A_L=\int_0^{\pi/4}(1+\cos\theta)(1+2\cos\theta)\sin^2\theta\,d\theta.
+\]
+展开为 \(\sin^2\theta+3\cos\theta\sin^2\theta+2\cos^2\theta\sin^2\theta\)，
+三项积分分别为 \(\pi/8-1/4,\ \sqrt2/4,\ \pi/16\)。
+所以 \(\boxed{A=\frac{9+3\sqrt2}{8}-\frac{3\pi}{16}}\)。
+\end{solution}
+
+\problem{第三章·拓展解答(2)(I)}{31}
+长 \(4\mathrm{m}\)、端面椭圆 \(x^2/4+y^2=1\) 的水平柱形容器，液面在 \(y=h\in[-1,1]\)，求液体体积 \(V(h)\)。
+\end{tcolorbox}
+\begin{solution}
+端面高度 \(y\) 的宽度为 \(4\sqrt{1-y^2}\)，乘柱长 \(4\) 后
+\(dV=16\sqrt{1-y^2}dy\)。所以
+\[
+V(h)=16\int_{-1}^h\sqrt{1-y^2}\,dy
+=\boxed{8h\sqrt{1-h^2}+8\arcsin h+4\pi}\quad({\rm m}^3).
+\]
+端点检验：\(V(-1)=0,\ V(1)=8\pi\)。
+\end{solution}
+
+
+\problem{第三章·拓展解答(2)(II)}{31}
+当容器内存满液体后，平均每分钟从容器顶端抽出 \(0.16\,\mathrm{m^3}\) 的液体。
+当液面降至 \(h=0\) 处时，求液体下降的速度。
+\end{tcolorbox}
+\begin{solution}
+由第（Ⅰ）问 \(V'(h)=16\sqrt{1-h^2}\)。设 \(q(t)\) 为瞬时抽液量（单位 \(\mathrm{m^3/min}\)），
+当液面在 \(t=t_0\) 降至 \(h=0\) 时，
+\[
+h'(t_0)=-\frac{q(t_0)}{V'(0)}=-\frac{q(t_0)}{16}.
+\]
+若按通常的恒流模型取 \(q(t)\equiv0.16\)，便有
+\(\boxed{h'(t_0)=-0.01\,\mathrm{m/min}}\)，方向向下。
+
+若 \(0.16\) 仅是从满液到半满的时间平均流量，瞬时速度无法唯一确定。
+从满液到半满抽出 \(4\pi\,\mathrm{m^3}\)，故 \(T=4\pi/0.16\)。
+例如在 \(0\le t\le T\) 分别采用 \(q_1(t)=0.16\) 与
+\(q_2(t)=0.16[1+\tfrac12(2t/T-1)]\)。
+两流量均为正，总抽出量均为 \(4\pi\)，都在 \(t=T\) 首次到达半满。
+由于 \(q_1(T)=0.16\) 而 \(q_2(T)=0.24\)，对应下降速率分别为 \(0.01\) 和 \(0.015\ \mathrm{m/min}\)。
+\end{solution}
+
+
+\problem{第三章·拓展解答(2)(III)}{31}
+同一容器盛满密度 \(\rho\mathrm{kg/m^3}\) 的液体，从顶端将全部液体抽出，求理想状态下所需总功（重力加速度 \(g\)）。
+\end{tcolorbox}
+\begin{solution}
+高度 \(y\) 处液体切片 \(dV=16\sqrt{1-y^2}dy\)，需抬升 \(1-y\) 米至容器顶端。
+\[
+W=16\rho g\int_{-1}^1(1-y)\sqrt{1-y^2}\,dy
+=16\rho g\frac\pi2
+=\boxed{8\pi\rho g\ {\rm J}}.
+\]
+奇函数 \(y\sqrt{1-y^2}\) 的积分为零。
+\end{solution}
+
+
+\problem{第三章·拓展解答(3)}{31}
+曲线 \(y=\sqrt x\) 与 \(y=ax\)（\(a>0\)）围成区域，绕 \(x\) 轴、\(y\) 轴所得旋转体体积相等，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+交点 \(x=0,1/a^2\)，在中间 \(\sqrt x\ge ax\)。
+圆盘法
+\(V_x=\pi\int_0^{1/a^2}(x-a^2x^2)dx=\pi/(6a^4)\)；
+圆柱壳法
+\(V_y=2\pi\int_0^{1/a^2}x(\sqrt x-ax)dx=2\pi/(15a^5)\)。
+令两者相等且 \(a>0\)，得 \(\boxed{a=4/5}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/19-积分学余题与旋转体综合.tex

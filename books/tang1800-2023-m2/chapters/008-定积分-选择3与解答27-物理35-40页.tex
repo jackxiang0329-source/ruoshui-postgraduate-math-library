@@ -1,0 +1,63 @@
+% 原书：2023 汤家凤接力题典1800·数学二；物理35、40页。
+% 原书选择3选项与表达式可能不一致；27题arctan幂次辖域待查，保留原印，不自行修订。
+\section{定积分：原题选择与解答}
+\problem{定积分入门选择3}{35}
+\[
+\frac{d^2}{dx^2}\int_x^{2x}t\,e^{-(x-t)^2}\,dt=(\quad).
+\]
+\begin{enumerate}[label=(\Alph*)]
+\item $xe^{-x^2}$
+\item $-xe^{-x^2}$
+\item $e^{-x^2}$
+\item $-e^{-x^2}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记积分为 \(I(x)\)。令 \(u=t-x\)，得到
+\[
+I(x)=x\int_0^xe^{-u^2}\,\mathrm du+\tfrac12(1-e^{-x^2}).
+\]
+故
+\[
+I'(x)=\int_0^xe^{-u^2}\,\mathrm du+2xe^{-x^2},\qquad
+I''(x)=\boxed{(3-4x^2)e^{-x^2}}.
+\]
+按原印四个选项，\(x=0\) 时各项分别为 \(0,0,1,-1\)，而 \(I''(0)=3\)，所以四项均不成立。
+还可换元 \(t=xv\)。对 \(x\ne0\)，
+\(I(x)=x^2\int_1^2 v e^{-x^2(1-v)^2}\,\mathrm dv\)；在 \(x=0\) 两边同为零。
+右端积分在固定区间上随 \(x\) 光滑，代入 \(x=0\) 为 \(3/2\)，
+所以用乘积法则便得到 \(I''(0)=2(3/2)=3\)。
+\end{solution}
+
+
+\problem{定积分基础解答27}{40}
+设 $y'=\arctan(x-1)^2$，$y(0)=0$，
+求 $\displaystyle\int_0^1 y(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+取 \(x-1\) 为 \(1\) 的原函数作分部积分。
+由于 \([(x-1)y(x)]_0^1=0\)，
+\[
+I=\int_0^1y(x)\,\mathrm dx=\int_0^1(1-x)y'(x)\,\mathrm dx.
+\]
+令 \(u=1-x\)。若平方作用于 \(x-1\)，则
+\[
+I=\int_0^1u\arctan(u^2)\,\mathrm du
+=\tfrac12\int_0^1\arctan v\,\mathrm dv
+=\tfrac12\left[v\arctan v-\tfrac12\ln(1+v^2)\right]_0^1
+=\boxed{\frac{\pi}{8}-\frac14\ln2}.
+\]
+若平方作用于反正切的值，则反正切的奇性给出
+\(I=\int_0^1u(\arctan u)^2\,\mathrm du\)。分部积分得
+\[
+I=\frac{\pi^2}{32}-\int_0^1\frac{u^2}{1+u^2}\arctan u\,\mathrm du.
+\]
+把 \(u^2/(1+u^2)\) 写成 \(1-1/(1+u^2)\)，再积分得
+\[
+I=\frac{\pi^2}{32}-\left[ u\arctan u-\tfrac12\ln(1+u^2)
+-\tfrac12(\arctan u)^2\right]_0^1
+=\boxed{\frac{\pi^2}{16}-\frac\pi4+\frac12\ln2}.
+\]
+原印指数在右括号之后，两个括号解释给出不同值，需对照官方解答确认。
+\end{solution}
+

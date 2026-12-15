@@ -1,0 +1,827 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/95-多维随机变量-选择886至897.tex
+\section{概率论与数理统计：多维随机变量与分布（原题886—897）}
+
+\problem{选择886}{433}
+二维变量 $(X,Y)$ 的CDF为 $F(x,y)=\pi^{-2}(\pi/2+\arctan x)(\pi/2+\arctan y)$，求 $P(X>1,Y>1)$（\quad）。\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $1/16$；\item $1/9$；\item $1/8$；\item $1/4$。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(A)。} 分布函数分解为两份标准柯西分布CDF之积，故独立。每份满足 $P(X>1)=1-\frac1\pi(\pi/2+\pi/4)=1/4$，由独立性得\[\boxed{P(X>1,Y>1)=\frac1{16}}.\]也可直接对二维CDF作包含排除，结果一致。
+\end{solution}
+
+\problem{选择887}{433}
+反复掷一枚骰子，首次出现小于5的点数就停止。$X$ 为最后点数，$Y$ 为投掷次数。$1\le m\le4,n\ge1$，求 $P(X=m,Y=n)$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item $6^{-n}$；\item $\frac16 3^{-(n-1)}$；\item $\frac23 6^{-(n-1)}$；\item $\frac23 3^{-(n-1)}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{按独立公平投掷模型，答案(B)。}前 $n-1$ 次都必须出现5或6，概率为 $(2/6)^{n-1}$，第 $n$ 次必须出现指定的 $m$，概率为 $1/6$。所以
+\[
+\boxed{P(X=m,Y=n)=\frac16\left(\frac13\right)^{n-1}}.
+\]
+若仍独立同分布，但点数 $j$ 的单次概率为 $p_j$，相同推理给出 $P(X=m,Y=n)=p_m(p_5+p_6)^{n-1}$。
+\end{solution}
+
+\problem{选择888}{433}
+二维变量密度为 $f(x,y)=1$（当 $|y|<x<1$），其他处为0。关于 $Y$ 的边缘密度为（\quad）。\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $1$；\item $1+y$；\item $1-y$；\item $1-|y|$。\end{enumerate} 四项均注明定义在 $|y|<1$ 内，外侧为0。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(D)。} 对固定 $|y|<1$，支撑区域在 $x$ 方向为 $(|y|,1)$，故
+\[f_Y(y)=\int_{|y|}^1 1\,dx=\boxed{1-|y|}.\]
+$|y|\ge1$ 时密度为零。验 $\int_{-1}^1(1-|y|)\,dy=1$，原联合密度也已归一。
+\end{solution}
+
+\problem{选择889}{434}
+已知二维联合密度 $f(x,y)$、边缘密度 $f_X,f_Y$ 和条件密度 $f_{Y|X},f_{X|Y}$。下列\textbf{不正确}的说法为（\quad）：(A)联合可定两边缘；(B)两边缘可定联合；(C)若独立则两边缘可定联合；(D)若独立则两边缘可定两条件密度。
+\end{tcolorbox}
+\begin{solution}
+联合密度按另一个坐标积分就得到边缘密度，
+即 $f_X(x)=\int_{\mathbb R}f(x,y)\,\mathrm dy$，
+$f_Y(y)=\int_{\mathbb R}f(x,y)\,\mathrm dx$，所以 (A) 成立。
+反过来，单位正方形上的两个密度
+\[
+ f_1(x,y)=1,\qquad f_2(x,y)=1+\tfrac12(2x-1)(2y-1)
+\]
+在正方形外均取零。两者都非负，且分别沿任一坐标积分都得到 $[0,1]$ 上的均匀密度，
+因为 $\int_0^1(2t-1)\,\mathrm dt=0$。它们在正面积的区域上不同，
+所以边缘密度不能唯一决定联合密度，\textbf{选 B}。
+若 $X,Y$ 独立，联合密度为 $f_Xf_Y$，从而 (C) 成立。
+在边缘密度为正的地方按密度之比定义条件密度，得
+$f_{Y\mid X}(y\mid x)=f_Y(y)$、$f_{X\mid Y}(x\mid y)=f_X(x)$，
+因此 (D) 按通常的几乎处处意义成立。
+\end{solution}
+
+\problem{选择890}{434}
+独立变量 $X,Y\sim B(1,p)$。下列\textbf{不正确}的为（\quad）：(A) $X^2\sim B(1,p)$；(B) $XY\sim B(1,p^2)$；(C) $X+Y\sim B(1,2p)$；(D) $X+Y\sim B(2,p)$。
+\end{tcolorbox}
+\begin{solution}
+$X,Y$ 只取 $0,1$，所以 $X^2=X$。
+$XY=1$ 恰在 $X=Y=1$ 时发生，概率为 $p^2$，
+故 (A)、(B) 成立。由独立性，
+\[
+ P(X+Y=0)=(1-p)^2,\quad P(X+Y=1)=2p(1-p),\quad
+ P(X+Y=2)=p^2 .
+\]
+这就是 $B(2,p)$，所以 (D) 成立。
+当 $0<p\le1/2$ 时，$B(1,2p)$ 的参数虽合法，但它不能取值 $2$，
+而实际有正概率 $p^2$ 取值 $2$；当 $p>1/2$ 时，参数 $2p$ 已超过 $1$。
+因此对通常的非零成功率，\textbf{选 C}。若允许退化的 $p=0$，
+则 $X+Y=0$ 恒成立，两种二项分布在这一点重合。
+\end{solution}
+
+\problem{选择891}{434}
+$X,Y$ 各自均服从正态分布（不假定联合正态），下列随机对象中\textbf{一定}服从正态分布的是（\quad）：(A) $X+Y$；(B) $X-Y$；(C) $(X,Y)$；(D) $2X+1$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(D)。} 正态变量的仿射变换 $2X+1$ 仍为正态。仅有两个正态边缘不蕴含联合正态，也不保证它们的和差正态。例如令 $X\sim N(0,1)$，取独立的公平符号 $S\in\{\pm1\}$ 并设 $Y=SX$。则 $Y$ 亦标准正态，但 $X+Y$ 是0和 $2X$ 的混合，在0处有概率1/2，故非正态；同理 $X-Y$ 也在0处有质量 $1/2$，且以概率 $1/2$ 取来自 $2X$ 的连续分布，排除(B)。若 $(X,Y)$ 联合正态，线性组合 $X+Y$ 必为正态或常量，故该例也排除(C)。
+\end{solution}
+
+\problem{选择892}{435}
+$X,Y$ 都只取 $\pm1$，各值概率1/2，且事件 $\{X=1\}$ 与 $\{Y=1\}$ 独立。下列不成立的是（\quad）：(A) $X,Y$ 独立；(B) $X,XY$ 独立；(C) $X,Y/X$ 独立；(D) $XY,Y/X$ 独立。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(D)。} 二元变量的每个取值事件均由 $\{X=1\}$ 及其补集、$\{Y=1\}$ 及其补集表达，因此给定独立性蕴含 $X,Y$ 相互独立。$XY$ 为对称公平符号，且对任意 $x\in\{\pm1\}$，$P(XY=1\mid X=x)=1/2$，故 $X$ 与 $XY$ 独立。因为 $X^{-1}=X$，$Y/X=XY$，所以(C)也成立。但是(D)中的两个变量\emph{完全相同且非退化}，必非独立：$P(XY=1,Y/X=1)=1/2\ne1/4$。
+\end{solution}
+
+\problem{选择893}{435}
+二维随机变量 $X,Y$ 独立的充要条件是（\quad）：(A) $|X|$ 与 $|Y|$ 独立；(B) $X^2$ 与 $Y^2$ 独立；(C) $X^3$ 与 $Y^3$ 独立；(D) $X^4$ 与 $Y^4$ 独立。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(C)。} 映射 $u\mapsto u^3$ 是 $\mathbb R$ 上可测双射且逆映射 $u^{1/3}$ 可测，因此 $\sigma(X^3)=\sigma(X)$，同理对 $Y$。故独立充要等价。绝对值或偶次幂丢失符号信息：取公平 $X\in\{\pm1\}$ 且 $Y=X$，则 $|X|,|Y|$ 及所有偶次幂都为常量、独立，但 $X,Y$ 并不独立。书后物理第451页末列为(A)、(B)、(C)，第三项应为(D)。
+\end{solution}
+
+\problem{选择894}{436}
+$X,Y$ 独立且各服从 $B(1,1/2)$。下列正确的是（\quad）：(A) $X=Y$；(B) $P(X=Y)=0$；(C) $P(X=Y)=1/2$；(D) $P(X=Y)=1$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(C)。} 独立性给出互斥事件 $\{X=Y=0\}$ 和 $\{X=Y=1\}$ 的概率分别为1/4，故 $P(X=Y)=1/4+1/4=\boxed{1/2}$。不能把“同分布”当作“逐点相等”。
+\end{solution}
+
+\problem{选择895}{436}
+二维变量 $(X,Y)$ 的联合CDF为 $F$，边缘CDF为 $F_X,F_Y$。$\max\{X,Y\}$ 的CDF是（\quad）：(A) $F_X(x)F_Y(x)$；(B) $F(x,x)$；(C) $F_X(x)F_Y(y)$；(D) $F(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+对任意实数 $t$，事件 $\{\max(X,Y)\le t\}$ 同时要求 $X\le t$ 与 $Y\le t$。
+所以最大值的分布函数是 $\boxed{F(t,t)}$，选 B。
+若 $X,Y$ 独立，确可将其因式分解为 $F_X(t)F_Y(t)$；
+若只知道题设条件，就不能这样做。例如 $X=Y\sim U[0,1]$ 时，
+$0<t<1$ 内有 $F(t,t)=t$，但边缘乘积是 $t^2$。
+\end{solution}
+
+\problem{选择896}{436}
+$X,Y$ 独立且各在 $[0,1]$ 上均匀分布，令 $T=X+Y$。密度是（\quad）：(A) $1/2$（$0\le t\le2$）；(B) $1-|1-t|$；(C) $t/2$；(D) $1-t/2$（后三项也都限 $0\le t\le2$，外面为0）。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(B)。} 由卷积公式
+\[f_T(t)=\int_{\mathbb R}\mathbf1_{[0,1]}(x)\mathbf1_{[0,1]}(t-x)\,dx=\operatorname{length}\bigl([0,1]\cap[t-1,t]\bigr).\]
+该区间长度在 $0<t<1$ 为 $t$，在 $1<t<2$ 为 $2-t$，其他处为0，即 $\boxed{f_T(t)=1-|1-t|}$（支撑区间内）。面积为两三角形各1/2，总积分1。
+\end{solution}
+
+\problem{选择897}{437}
+二维连续变量原密度为 $f(x,y)$，令 $U=X$、$V=X+Y$。其联合密度为（\quad）：(A) $f(u,v)$；(B) $f(u,u+v)$；(C) $f(u,u-v)$；(D) $f(u,v-u)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(D)。} 逆变换 $x=u,y=v-u$，Jacobian矩阵为 $\begin{pmatrix}1&0\\-1&1\end{pmatrix}$，行列式绝对值1。由二维变换密度公式
+\[\boxed{f_{UV}(u,v)=f(u,v-u)}.\]
+该结论无需 $X,Y$ 独立。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率论/95-多维随机变量-选择886至897.tex
+
+% >>> SOURCE chapters/概率论/96-多维随机变量-填空898至905.tex
+\section{概率论与数理统计：多维随机变量及其分布（填空898—905）}
+
+\problem{填空898}{437}
+设 $X\sim\begin{pmatrix}-1&0&1\\\frac12&\frac13&\frac16\end{pmatrix}$，$Y=X^2$，求 $(X,Y)$ 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+$Y$ 是 $X$ 的确定函数，故只有 $(-1,1),(0,0),(1,1)$ 具有正质量，分别为 $\frac12,\frac13,\frac16$。完整列表为
+\[
+\boxed{\begin{array}{c|ccc}
+ X\backslash Y&0&1\\\hline
+ -1&0&\frac12\\0&\frac13&0\\1&0&\frac16
+\end{array}}.
+\]
+非零概率和为1，其余所有点的联合概率均为0。
+\end{solution}
+
+\problem{填空899（I）}{438}
+$(X,Y)$ 在单位正方形上的联合密度为 $f(x,y)=kxy$（其他为0）。求 $k$。
+\end{tcolorbox}
+\begin{solution}
+归一化要求
+\[
+ 1=k\int_0^1x\,\mathrm dx\int_0^1y\,\mathrm dy=\frac{k}{4},
+ \quad\boxed{k=4}.
+\]
+密度非负，故该值确可行。
+\end{solution}
+
+\problem{填空899（II）}{438}
+沿用上题，求 $P(Y=X^2)$。
+\end{tcolorbox}
+\begin{solution}
+曲线 $y=x^2$ 在平面内二维勒贝格测度为0，而 $(X,Y)$ 有联合密度，故
+\[
+ \boxed{P(Y=X^2)=\iint_{\{y=x^2\}}4xy\,\mathrm dx\,\mathrm dy=0}.
+\]
+不能把一维曲线的弧长当作二维概率面积。
+\end{solution}
+
+\problem{填空899（III）}{438}
+沿用上题，求 $P(X<Y)$。
+\end{tcolorbox}
+\begin{solution}
+直接对三角形 $0<x<y<1$ 积分：
+\[
+ P(X<Y)=\int_0^1\!\int_0^y4xy\,\mathrm dx\,\mathrm dy
+ =\int_0^12y^3\,\mathrm dy=\boxed{\frac12}.
+\]
+也可由联合密度 $4xy$ 在交换 $x,y$ 下对称且 $P(X=Y)=0$ 推出。
+\end{solution}
+
+\problem{填空900}{438}
+$X,Y$ 相互独立，且都服从参数 $\lambda=1$ 的指数分布。求方程 $t^2+\sqrt X\,t+Y=0$ 有实根的概率。
+\end{tcolorbox}
+\begin{solution}
+其判别式 $\Delta=X-4Y$，故所求为 $P(X\ge4Y)$。条件于 $Y=y$，由指数生存函数和独立性
+\[
+ P(X\ge4Y)=\int_0^\infty P(X\ge4y)e^{-y}\,\mathrm dy
+ =\int_0^\infty e^{-5y}\,\mathrm dy
+ =\boxed{\frac15}.
+\]
+$\Delta=0$ 边界概率为0。
+\end{solution}
+
+\problem{填空901}{438}
+$X\sim\mathrm N(1,4)$、$Y\sim\mathrm N(0,1)$，且独立，求 $P(X>Y+1)$。
+\end{tcolorbox}
+\begin{solution}
+独立正态线性组合 $D=X-Y\sim\mathrm N(1,5)$。所求
+\[
+ P(D>1)=P\!\left(\frac{D-1}{\sqrt5}>0\right)=\boxed{\frac12}.
+\]
+这里独立性确保方差为 $4+1$。
+\end{solution}
+
+\problem{填空902}{439}
+$(X,Y)$ 在 $[0,3]\times[0,3]$ 上均匀分布，求 $P(1<\min\{X,Y\}\le2)$。
+\end{tcolorbox}
+\begin{solution}
+区域为 $\{X>1,Y>1\}\setminus\{X>2,Y>2\}$，均匀密度 $1/9$。故
+\[
+ P=\frac{(3-1)^2-(3-2)^2}{3^2}
+ =\frac{4-1}{9}=\boxed{\frac13}.
+\]
+边界直线二维测度为0。
+\end{solution}
+
+\problem{填空903}{439}
+$(X,Y)$ 的分布律如下，求给定 $Y=-1$ 时 $X$ 的条件分布律。
+\[
+\begin{array}{c|rrrrrr}
+(X,Y)&(-1,-1)&(0,-1)&(1,-1)&(-1,1)&(0,1)&(1,1)\\\hline
+P&\frac16&\frac1{12}&\frac16&\frac18&\frac13&\frac18
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+$P(Y=-1)=\frac16+\frac1{12}+\frac16=\frac5{12}>0$。逐一除以此边缘概率，
+\[
+ P(X=-1\mid Y=-1)=\frac25,\quad
+ P(X=0\mid Y=-1)=\frac15,\quad
+ P(X=1\mid Y=-1)=\frac25.
+\]
+因此 $\boxed{X\mid(Y=-1)\sim
+ \begin{pmatrix}-1&0&1\\\frac25&\frac15&\frac25\end{pmatrix}}$。
+\end{solution}
+
+\problem{填空904}{439}
+$(X,Y)$ 的联合密度为 $f(x,y)=4.8(2-x)y$，$0\le x\le1,\ 0\le y\le x$；其余为0。求给定 $X=\frac12$ 时 $Y$ 的条件密度。
+\end{tcolorbox}
+\begin{solution}
+边缘密度在 $0<x<1$ 上为
+\[
+ f_X(x)=\int_0^x4.8(2-x)y\,\mathrm dy
+ =2.4(2-x)x^2.
+\]
+在 $f_X(x)>0$ 的内点，正规条件密度为
+\[
+ f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}
+ =\frac{2y}{x^2}\mathbf1_{(0,x)}(y).
+\]
+令 $x=\frac12$ 得 $\boxed{f_{Y\mid X}(y\mid\frac12)=
+ \begin{cases}8y,&0<y<\frac12,\\0,&\text{其他}.\end{cases}}$
+且积分为1。事件 $X=\frac12$ 本身概率为0，此处采用连续正规条件密度版本，而非以0为分母。
+
+该版本也可通过邻域条件化得到。记其条件分布函数为 $G(t\mid x)$，
+在 $x>0$ 时按 $t\le0$、$0<t<x$、$t\ge x$ 分别取 $0$、$(t/x)^2$、$1$。
+对每个固定 $t$，它在 $x=1/2$ 处连续。对事件
+$|X-1/2|<\varepsilon$ 条件化所得的分布函数是 $G(t\mid x)$ 在该邻域
+内以 $f_X$ 为权的平均值。当 $\varepsilon\downarrow0$ 时，此平均值
+趋于 $G(t\mid1/2)$。
+\end{solution}
+
+\problem{填空905}{440}
+联合密度 $f(x,y)=k e^{-\sqrt{x^2+y^2}}$，$x>0,y>0$（其他为0）。令 $U=\sqrt{X^2+Y^2}$、$V=\arctan(Y/X)$，求 $F_{UV}(1,\pi/4)$。
+\end{tcolorbox}
+\begin{solution}
+极坐标 $r>0,\,0<\theta<\pi/2$，雅可比为 $r$。归一化
+\[
+ 1=k\int_0^{\pi/2}\mathrm d\theta\int_0^\infty re^{-r}\,\mathrm dr
+ =k\frac\pi2,\quad k=\frac2\pi.
+\]
+于是
+\[
+ F_{UV}(1,\tfrac\pi4)=\frac2\pi
+ \int_0^{\pi/4}\mathrm d\theta\int_0^1re^{-r}\,\mathrm dr
+ =\boxed{\frac12\left(1-\frac2e\right)}.
+\]
+注意 $F_{UV}$ 是联合分布函数，并非两个边缘概率直接相乘的先验假设；此处变换后联合密度确实可分离。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/96-多维随机变量-填空898至905.tex
+
+% >>> SOURCE chapters/概率论/97-多维随机变量-解答906至912.tex
+\section{概率论与数理统计：多维随机变量及其分布（解答906—912）}
+
+\problem{解答906}{440}
+将一枚硬币连掷三次，$X$ 为出现正面的次数，$Y$ 为正反面次数之差的绝对值，求 $(X,Y)$ 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原题条件注意：}未明确硬币是否均匀、各掷是否独立；书后答案采用独立公平抛掷。按该模型，$X\sim\mathrm B(3,\frac12)$，而
+$Y=|X-(3-X)|=|2X-3|$。
+\[
+ \begin{array}{c|cccc}
+ (X,Y)&(0,3)&(1,1)&(2,1)&(3,3)\\\hline
+ P&1/8&3/8&3/8&1/8
+ \end{array}
+\]
+四项之和为1，其余联合点概率0。若单掷正面概率为 $p$ 且独立，可将以上四概率一般化为 $(1-p)^3,3p(1-p)^2,3p^2(1-p),p^3$；不补假设不能唯一给数值答案。
+\end{solution}
+
+\problem{解答907}{441}
+$(X,Y)$ 在由 $x$ 轴、$y$ 轴及直线 $y=2x+1$ 围成的三角形 $D$ 上均匀分布。求联合密度与分布函数 $F(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+三角形顶点为 $(-\frac12,0),(0,0),(0,1)$，可写成
+$D=\{-\frac12\le x\le0,\ 0\le y\le2x+1\}$。
+面积为 $\frac12\cdot\frac12\cdot1=\frac14$，所以
+\[
+ \boxed{f(x,y)=\begin{cases}4,&(x,y)\in D,\\0,&\text{其他}.\end{cases}}
+\]
+为给出对全部 $x,y$ 都适用的显式分布函数，记
+$r(x)=\min\{1,\max\{0,2x+1\}\}$。对任意 $x,y$，
+\[
+ \boxed{F(x,y)=\begin{cases}
+ 0,&y\le0\ \text{或}\ x\le-\frac12,\\
+ 2r(x)y-y^2,&0<y<r(x),\\
+ r(x)^2,&y\ge r(x)>0 .
+ \end{cases}}
+\]
+证明：当 $-\frac12<x<0$ 时，积分横坐标上限到 $x$；对应三角形总质量为
+$\int_{-1/2}^x4(2t+1)\,\mathrm dt=(2x+1)^2$。若 $0<y<2x+1$，分割点 $t=(y-1)/2$，得到
+\[
+ 4\int_{-1/2}^{(y-1)/2}(2t+1)\,\mathrm dt
+ +4\int_{(y-1)/2}^{x}y\,\mathrm dt
+ =2(2x+1)y-y^2.
+\]
+$x\ge0$ 时截断在0，等价于 $r(x)=1$；$x\le-\frac12$ 时 $r=0$。边界函数连续且 $F(+\infty,+\infty)=1$。
+\end{solution}
+
+\problem{解答908（I）}{441}
+$(X,Y)$ 在单位方形的联合密度为 $f(x,y)=x+y$；$(\xi,\eta)$ 在单位方形的联合密度为
+$g(x,y)=(\frac12+x)(\frac12+y)$（其他为0）。求四个边缘密度。
+\end{tcolorbox}
+\begin{solution}
+在 $0<x<1$ 上
+\[
+ f_X(x)=\int_0^1(x+y)\,\mathrm dy=x+\frac12,\qquad
+ g_\xi(x)=\left(x+\frac12\right)\int_0^1\left(y+\frac12\right)\,\mathrm dy=x+\frac12.
+\]
+同理在 $0<y<1$ 上，
+$f_Y(y)=g_\eta(y)=y+\frac12$。故
+\[
+ \boxed{\ f_X(x)=g_\xi(x)=\left(x+\frac12\right)\mathbf1_{(0,1)}(x),\quad
+ f_Y(y)=g_\eta(y)=\left(y+\frac12\right)\mathbf1_{(0,1)}(y)\ }.
+\]
+边缘均各自积分为1。
+\end{solution}
+
+\problem{解答908（II）}{441}
+沿用上题，分别讨论 $X,Y$ 和 $\xi,\eta$ 是否独立。
+\end{tcolorbox}
+\begin{solution}
+$\xi,\eta$ 的联合密度在支持集上恰等于 $g_\xi(x)g_\eta(y)$，故相互独立。对 $X,Y$，
+\[
+ f(x,y)=x+y,\quad
+ f_X(x)f_Y(y)=xy+\frac{x+y}2+\frac14,
+\]
+二式并不几乎处处相等，例如在足够接近 $(0,0)$ 的一个正面积小方块内差异显著，故不独立。
+仅凭两对随机变量拥有相同边缘密度不能判定其联合独立性。
+\end{solution}
+
+\problem{解答909}{442}
+设 $g,h$ 为非负连续函数，二维随机变量联合密度为
+$f(x,y)=kg(x)h(y)$（$a\le x\le b,c\le y\le d$，其他为0），其中 $k>0,a<b,c<d$。证明 $X,Y$ 独立。
+\end{tcolorbox}
+\begin{solution}
+定义 $A=\int_a^bg(x)\,\mathrm dx$、$B=\int_c^dh(y)\,\mathrm dy$。
+由 $f$ 为概率密度，有 $kAB=1$，因 $k>0$ 故 $A,B>0$。于是
+\[
+ f_X(x)=kB\,g(x)\mathbf1_{[a,b]}(x)=\frac{g(x)}A\mathbf1_{[a,b]}(x),
+\quad
+ f_Y(y)=kA\,h(y)\mathbf1_{[c,d]}(y)=\frac{h(y)}B\mathbf1_{[c,d]}(y).
+\]
+二者乘积为 $g(x)h(y)/(AB)=kg(x)h(y)$（在长方形内），区域外均为0。因此联合密度等于边缘密度乘积几乎处处，故 $X,Y$ 独立。
+\end{solution}
+
+\problem{解答910}{442}
+$\xi_1,\xi_2$ 独立同分布，且各以概率 $\frac12$ 取 $\pm1$。令 $\xi_3=\xi_1\xi_2$，证明 $\xi_1,\xi_2,\xi_3$ 两两独立。
+\end{tcolorbox}
+\begin{solution}
+前两者独立为已知。对 $a,c\in\{-1,1\}$，
+\[
+ P(\xi_1=a,\xi_3=c)
+ =P(\xi_1=a,\xi_2=ac)=\frac14
+ =P(\xi_1=a)P(\xi_3=c),
+\]
+因为 $P(\xi_3=c)=1/2$。故 $\xi_1,\xi_3$ 独立；同理把第1、2指标互换，$\xi_2,\xi_3$ 独立。因此三者两两独立。
+但 $\xi_1\xi_2\xi_3=1$ 几乎必然，三者\textbf{并不相互独立}；这是检验“成对独立不蕴含总体独立”的典型反例。
+\end{solution}
+
+\problem{解答911（I）}{443}
+联合密度
+\[
+ f(x,y)=\frac{\sqrt{4ac-b^2}}{2\pi}
+ \exp(-ax^2+bxy-cy^2),
+\quad a>0,\ c>0,\ 4ac>b^2.
+\]
+分别求 $f_X,f_Y$。
+\end{tcolorbox}
+\begin{solution}
+对 $y$ 配方：
+\[
+ -ax^2+bxy-cy^2
+ =-\left(a-\frac{b^2}{4c}\right)x^2
+ -c\left(y-\frac{bx}{2c}\right)^2.
+\]
+记 $A=a-\frac{b^2}{4c}=\frac{4ac-b^2}{4c}>0$；再用高斯积分
+$\int_{\mathbb R}e^{-cu^2}\,\mathrm du=\sqrt{\pi/c}$，得
+\[
+ \boxed{f_X(x)=\sqrt{\frac A\pi}\,e^{-Ax^2}}.
+\]
+对 $x$ 配方同理，记 $B=c-\frac{b^2}{4a}>0$，则
+\[
+ \boxed{f_Y(y)=\sqrt{\frac B\pi}\,e^{-By^2}}.
+\]
+这分别对应零均值、方差 $1/(2A)$ 与 $1/(2B)$ 的正态边缘。
+\end{solution}
+
+\problem{解答911（II）}{443}
+沿用上题，求使 $X,Y$ 独立的充要条件。
+\end{tcolorbox}
+\begin{solution}
+若独立，则 $f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立。二者连续，若在某点不等，就会在某个开邻域内不等，与几乎处处相等矛盾，故等式处处成立。取对数并求混合二阶导数，左边为
+\[
+ \frac{\partial^2}{\partial x\partial y}\log f(x,y)=b,
+\]
+而右边 $\log f_X(x)+\log f_Y(y)$ 的混合导数为0，故必要 $b=0$。反之当 $b=0$，
+\[
+ f(x,y)=\sqrt{\frac a\pi}e^{-ax^2}\cdot
+ \sqrt{\frac c\pi}e^{-cy^2}=f_X(x)f_Y(y),
+\]
+故充分。答案 $\boxed{b=0}$。注意这里联合密度严格正且光滑，取对数合法。
+\end{solution}
+
+\problem{解答912（I）}{443}
+$X,Y$ 相互独立，且 $X\sim\mathrm P(\lambda_1),Y\sim\mathrm P(\lambda_2)$。证明 $X+Y\sim\mathrm P(\lambda_1+\lambda_2)$。
+\end{tcolorbox}
+\begin{solution}
+记 $S=X+Y$。对任意整数 $n\ge0$，由独立性与卷积
+\begin{align*}
+ P(S=n)
+ &=\sum_{k=0}^{n}e^{-\lambda_1}\frac{\lambda_1^k}{k!}
+ e^{-\lambda_2}\frac{\lambda_2^{n-k}}{(n-k)!}\\
+ &=\frac{e^{-(\lambda_1+\lambda_2)}}{n!}
+ \sum_{k=0}^n\binom nk\lambda_1^k\lambda_2^{n-k}\\
+ &=\frac{e^{-(\lambda_1+\lambda_2)}(\lambda_1+\lambda_2)^n}{n!}.
+\end{align*}
+因此 $S\sim\mathrm P(\lambda_1+\lambda_2)$。
+\end{solution}
+
+\problem{解答912（II）}{443}
+沿用上题，求条件于 $X+Y=n$（$n\ge1$）时 $X$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+设 $s=\lambda_1+\lambda_2>0$，由第（I）问知 $P(X+Y=n)=e^{-s}s^n/n!>0$。对 $0\le k\le n$，
+\[
+\begin{aligned}
+P(X=k\mid X+Y=n)
+&=\frac{P(X=k)P(Y=n-k)}{P(X+Y=n)}\\
+&=\binom nk\left(\frac{\lambda_1}{s}\right)^k\left(\frac{\lambda_2}{s}\right)^{n-k}.
+\end{aligned}
+\]
+故 $\boxed{X\mid(X+Y=n)\sim\mathrm B(n,\lambda_1/s)}$。若容许零参数，当 $\lambda_1=0<s$ 时条件下 $X$ 恒为0，当 $\lambda_2=0<s$ 时条件下 $X$ 恒为 $n$。若 $s=0$，两者恒为0，给定 $n\ge1$ 的条件事件概率为0。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/97-多维随机变量-解答906至912.tex
+
+% >>> SOURCE chapters/概率论/98-多维随机变量-解答913至918.tex
+\section{概率论与数理统计：多维随机变量及其分布（解答913—918）}
+
+\problem{解答913（I）}{444}
+$(X,Y)$ 联合密度为 $f(x,y)=3x$（$0<y<x<1$），其他为0。求 $Z=X-Y$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+令 $z=x-y$，则 $0<z<x<1$，逆变换 $y=x-z$，雅可比绝对值为1。故
+\[
+ f_Z(z)=\int_z^13x\,\mathrm dx
+ =\frac32(1-z^2),\quad 0<z<1.
+\]
+因此 $\boxed{f_Z(z)=\frac32(1-z^2)\mathbf1_{(0,1)}(z)}$。
+验证 $\int_0^1\frac32(1-z^2)\,\mathrm dz=1$。
+\end{solution}
+
+\problem{解答913（II）}{444}
+沿用上题，求 $W=XY$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+采用变量 $(x,w)=(x,xy)$。因为原支撑满足 $0<y<x<1$，
+逆变换为 $y=w/x$，其雅可比绝对值为 $1/x$。
+固定 $w$ 后，$0<w/x<x<1$ 等价于 $0<w<1$ 且 $\sqrt w<x<1$。
+故在 $0<w<1$ 上，
+\[
+ f_W(w)=\int_{\sqrt w}^1 3x\frac{\mathrm dx}{x}=3(1-\sqrt w),
+\]
+在其他位置密度为零。
+
+也可按 $xy\le w$ 直接验算分布函数。$0<w<1$ 时，上界
+$\min(x,w/x)$ 在 $x=\sqrt w$ 处分段，因此
+\[
+ F_W(w)=\int_0^{\sqrt w}3x^2\,\mathrm dx+\int_{\sqrt w}^1 3w\,\mathrm dx
+       =3w-2w^{3/2}.
+\]
+它由 $0$ 连续升至 $1$，并且求导得到同一个密度。
+\end{solution}
+
+\problem{解答914（I）}{444}
+称密度为
+\[
+ f_X(x)=\frac1{\sqrt{2\pi}\sigma x}
+ \exp\!\left(-\frac{(\ln x-\mu)^2}{2\sigma^2}\right),
+ \quad x>0
+\]
+（其他为0）的随机变量服从对数正态分布。证明其充要条件是 $U=\ln X\sim\mathrm N(\mu,\sigma^2)$。
+\end{tcolorbox}
+\begin{solution}
+设 $\sigma>0$。若 $X$ 有所给密度，由 $u=\ln x$、$x=e^u$、$|\mathrm dx/\mathrm du|=e^u$，得
+\[
+ f_U(u)=f_X(e^u)e^u
+ =\frac1{\sqrt{2\pi}\sigma}
+ e^{-(u-\mu)^2/(2\sigma^2)},\quad u\in\mathbb R.
+\]
+故 $U\sim\mathrm N(\mu,\sigma^2)$。反向，若 $U$ 有上述正态密度，令 $X=e^U$，则 $x>0$ 时
+$f_X(x)=f_U(\ln x)/x$，即题设密度。两个方向均完成。
+\end{solution}
+
+\problem{解答914（II）}{444}
+$X,Y$ 相互独立且均服从参数 $(\mu,\sigma^2)$ 的对数正态分布。证明 $V=XY$ 服从参数 $(2\mu,2\sigma^2)$ 的对数正态分布。
+\end{tcolorbox}
+\begin{solution}
+由(I)，$\ln X,\ln Y$ 是两个独立的 $\mathrm N(\mu,\sigma^2)$ 随机变量（可测变换保持独立）。其和
+\[
+ \ln V=\ln X+\ln Y\sim \mathrm N(2\mu,2\sigma^2).
+\]
+再由(I)的反向结论，$V>0$ 服从所述参数的对数正态分布。独立性是正态方差相加的关键；仅相同边缘分布不够。
+\end{solution}
+
+\problem{解答915（I）}{445}
+$(X,Y)$ 的联合分布函数为
+\[
+ F(x,y)=\begin{cases}
+ 0,&\min(x,y)<0,\\
+ \min(x,y),&0\le\min(x,y)<1,\\
+ 1,&\min(x,y)\ge1.
+ \end{cases}
+\]
+求 $X,Y$ 的边缘密度。
+\end{tcolorbox}
+\begin{solution}
+令 $y\to+\infty$ 得
+\[
+ F_X(x)=\begin{cases}0,&x<0,\\x,&0\le x<1,\\1,&x\ge1,\end{cases}
+\]
+交换 $x,y$ 也有 $F_Y(y)$ 相同。故
+\[
+ \boxed{f_X(x)=f_Y(x)=\mathbf1_{(0,1)}(x)}.
+\]
+虽然边缘各自均匀，该联合分布并非二维绝对连续分布；不能通过 $F$ 的混合导数得到常规二维密度。
+\end{solution}
+
+\problem{解答915（II）}{445}
+沿用上题，求 $Z=F(X,Y)$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+由前问，$X,Y$ 都落在 $[0,1]$ 内，概率为 $1$。在这个正方形上，
+$F(x,y)=\min(x,y)$，故 $Z=\min(X,Y)$ 几乎必然成立。
+对 $0\le z\le1$，由并集公式
+\[
+ F_Z(z)=P(X\le z\ \text{或}\ Y\le z)
+       =F_X(z)+F_Y(z)-F(z,z)=z+z-z=z.
+\]
+当 $z<0$ 时该概率为零，当 $z>1$ 时为一，所以 $Z\sim U[0,1]$，
+密度为 $\boxed{f_Z(z)=\mathbf1_{(0,1)}(z)}$。
+
+给定联合分布函数也恰好是 $(U,U)$ 的联合分布函数，其中 $U\sim U[0,1]$，
+因此 $X=Y$ 几乎必然成立。这解释了为何此题虽有两个连续边缘，联合分布仍集中在对角线上。
+\end{solution}
+
+\problem{解答916（I）}{445}
+联合密度 $f(x,y)=4xy$（$0<x<1,0<y<1$，其他为0）。问 $X,Y$ 是否独立。
+\end{tcolorbox}
+\begin{solution}
+积分得 $f_X(x)=2x\mathbf1_{(0,1)}(x)$、$f_Y(y)=2y\mathbf1_{(0,1)}(y)$，于是
+$f_X(x)f_Y(y)=4xy$（在单位正方形），其余均为0，等于联合密度。故 $\boxed{X,Y\text{相互独立}}$。
+\end{solution}
+
+\problem{解答916（II）}{445}
+沿用上题，求 $U=X^2$ 和 $V=Y^2$ 的密度，并指出 $(U,V)$ 的分布。
+\end{tcolorbox}
+\begin{solution}
+对 $0<u<1$，$x=\sqrt u$，故
+\[
+ f_U(u)=f_X(\sqrt u)\frac1{2\sqrt u}
+ =2\sqrt u\cdot\frac1{2\sqrt u}=1;
+\]
+同理 $f_V(v)=1$（$0<v<1$），其余为0。由于 $X,Y$ 独立，分别施加平方可测变换后 $U,V$ 仍独立。因此
+$\boxed{U,V\text{独立且均服从}\ \mathrm U[0,1]}$，$(U,V)$ 在单位正方形上均匀分布。
+\end{solution}
+
+\problem{解答916（III）}{445}
+沿用上题，求 $P(U^2+V^2\le1)$。
+\end{tcolorbox}
+\begin{solution}
+$(U,V)$ 在单位正方形上均匀，所求事件对应第一象限单位圆盘四分之一，故
+\[
+ \boxed{P(U^2+V^2\le1)
+ =\int_0^1\sqrt{1-u^2}\,\mathrm du=\frac\pi4}.
+\]
+边界圆弧概率0；这里不应误把变量 $U^2,V^2$ 当作均匀分布。
+\end{solution}
+
+\problem{解答917（I）}{446}
+$(X,Y)$ 联合密度为 $\frac14(1-xy)$（$|x|\le1,|y|\le1$，其他为0）。定义
+$U=\mathbf1_{\{X+Y\ge0\}}$、$V=\mathbf1_{\{X-Y\ge0\}}$。问 $X,Y$ 是否独立；$U,V$ 是否独立。
+\end{tcolorbox}
+\begin{solution}
+对 $|x|\le1$，
+$f_X(x)=\frac14\int_{-1}^1(1-xy)\,\mathrm dy=\frac12$，同理 $f_Y(y)=1/2$。但联合密度与 $f_Xf_Y=1/4$ 在 $xy\ne0$ 处不同，故 $X,Y$ 不独立。
+
+联合分布在变换 $(x,y)\mapsto(-x,-y)$ 下不变，故 $P(U=1)=P(V=1)=1/2$（零边界无质量）。
+$\{U=1,V=1\}=\{x\ge |y|\}$，其概率为
+\[
+ \int_0^1\!\int_{-x}^{x}\frac{1-xy}{4}\,\mathrm dy\,\mathrm dx
+ =\frac14\int_0^1 2x\,\mathrm dx=\frac14.
+\]
+两个伯努利变量均为对称二值变量，且 $P(U=1,V=1)=P(U=1)P(V=1)$，其余三格也因边缘约束独立。结论：
+$\boxed{X,Y\text{不独立；}\ U,V\text{独立}}$。
+\end{solution}
+
+\problem{解答917（II）}{446}
+沿用上题，求 $P(X+Y\le\frac32\mid X=1)$ 与
+$P(U+V\le\frac32\mid U=1)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{零概率条件事件警示：}因为 $X$ 连续，$P(X=1)=0$，所以按基础条件概率 $P(A\mid B)=P(A\cap B)/P(B)$，第一问未定义；正规条件分布仅在边缘概率几乎处处意义下确定，其在单个点 $x=1$ 的取值原则上可任意修改。\textbf{若采用联合密度在支持区间端点的连续延拓版本}，则
+\[
+ f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}
+ =\frac{1-xy}{2}\quad (|x|<1,|y|<1),
+\]
+把该公式连续延拓到 $x=1$，可得到自然教材取值
+\[
+ \int_{-1}^{1/2}\frac{1-y}{2}\,\mathrm dy
+ =\left[\frac y2-\frac{y^2}4\right]_{-1}^{1/2}
+ =\boxed{\frac{15}{16}}.
+\]
+同一取值也等于从支撑区间内部逼近的极限
+\[
+\lim_{\varepsilon\downarrow0}P(X+Y\le3/2\mid 1-\varepsilon<X\le1)=\frac{15}{16}.
+\]
+事实上，对 $0<\varepsilon<1/2$，该条件概率是连续函数
+$g(x)=\int_{-1}^{3/2-x}(1-xy)\,\mathrm dy/2$ 在 $[1-\varepsilon,1]$ 上的平均值，趋于 $g(1)$。第二问条件事件 $P(U=1)=1/2>0$，且 $U,V$ 独立，故
+\[
+ P(U+V\le3/2\mid U=1)
+ =P(V=0\mid U=1)=\boxed{\frac12}.
+\]
+\end{solution}
+
+\problem{解答918（I）}{447}
+某类电子元件寿命 $X$ 的密度为 $0.0015e^{-0.0015x}$（$x>0$，其他为0）。六只元件寿命相互独立。求800小时前没有一只失效的概率。
+\end{tcolorbox}
+\begin{solution}
+单只存活超过800小时的概率为
+$P(X>800)=e^{-0.0015\cdot800}=e^{-1.2}$。六只独立，因此
+\[
+ \boxed{P(\text{800小时之前全不失效})=(e^{-1.2})^6=e^{-7.2}}.
+\]
+在恰好800小时失效的概率为0，不影响端点开闭。
+\end{solution}
+
+\problem{解答918（II）}{447}
+沿用上题，求到3000小时所有六只元件都已失效的概率。
+\end{tcolorbox}
+\begin{solution}
+单只到3000小时失效的概率为
+$P(X\le3000)=1-e^{-0.0015\cdot3000}=1-e^{-4.5}$。由六只相互独立，
+\[
+ \boxed{P(\max_i X_i\le3000)=(1-e^{-4.5})^6}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率论/98-多维随机变量-解答913至918.tex
+
+% >>> SOURCE chapters/概率论/99-多维随机变量-解答919至922.tex
+\section{概率论与数理统计：多维随机变量及其分布（解答919—922）}
+
+\Needspace{8\baselineskip}
+\problem{解答919（I）}{447}
+设二维随机变量 $(X,Y)$ 在圆盘 $D=\{(x,y):x^2+y^2\le1\}$ 上服从均匀分布，讨论 $X$ 与 $Y$ 的独立性。
+\end{tcolorbox}
+\begin{solution}
+圆盘面积为 $\pi$，所以联合密度为
+\[
+ f(x,y)=\frac1\pi\mathbf1_{\{x^2+y^2<1\}}.
+\]
+对 $|x|<1$，沿纵向截线长为 $2\sqrt{1-x^2}$，从而
+\[
+ f_X(x)=\frac2\pi\sqrt{1-x^2}\,\mathbf1_{(-1,1)}(x),\qquad
+ f_Y(y)=\frac2\pi\sqrt{1-y^2}\,\mathbf1_{(-1,1)}(y).
+\]
+若 $X,Y$ 独立，联合密度应几乎处处等于 $f_Xf_Y$。但在正面积区域
+$\{0.8<x<0.9,\ 0.8<y<0.9\}$ 中，$f_X(x)f_Y(y)>0$，
+而 $x^2+y^2>1$，有 $f(x,y)=0$。矛盾。因此
+\[
+ \boxed{X\text{ 与 }Y\text{ 不独立}}.
+\]
+这比只比较单个点的密度更严谨，因为密度仅在几乎处处意义下确定。
+\end{solution}
+
+\problem{解答919（II）}{447}
+沿用上一问，令
+\[
+ U=\begin{cases}1,&X\ge0,\\0,&X<0,\end{cases}
+ \qquad
+ V=\begin{cases}1,&XY\ge0,\\0,&XY<0,\end{cases}
+\]
+讨论 $U$ 与 $V$ 的独立性。
+\end{tcolorbox}
+\begin{solution}
+圆盘均匀分布在两坐标轴和旋转90度的变换下对称，四个开象限各占圆盘面积的四分之一，坐标轴概率为0。故 $P(U=1)=1/2$、$P(V=1)=1/2$，且
+\[
+ P(U=1,V=1)=P(X>0,Y>0)=\frac14
+ =P(U=1)P(V=1).
+\]
+由于 $U,V$ 均只取0、1，其余三格由边缘概率唯一确定，也都等于相应边缘概率之积。因此
+\[
+ \boxed{U\text{ 与 }V\text{ 相互独立}}.
+\]
+原变量相关但由它们构造的两项符号事件可以独立。
+\end{solution}
+
+\problem{解答920}{448}
+随机变量 $X,Y$ 相互独立，$X$ 的密度为 $f(x)$，而 $P(Y=a)=p$、$P(Y=b)=1-p$。证明 $Z=X+Y$ 的密度为
+\[
+ f_Z(z)=p\,f(z-a)+(1-p)f(z-b).
+\]
+\end{tcolorbox}
+\begin{solution}
+对任意实数 $z$，按 $Y$ 的两种取值作全概率分解，并利用独立性：
+\begin{align*}
+ F_Z(z)&=P(X+Y\le z)\\
+ &=P(Y=a)P(X\le z-a)+P(Y=b)P(X\le z-b)\\
+ &=pF_X(z-a)+(1-p)F_X(z-b).
+\end{align*}
+$F_X$ 绝对连续，故 $F_Z$ 也绝对连续，几乎处处求导得
+\[
+ \boxed{f_Z(z)=p\,f(z-a)+(1-p)f(z-b)}.
+\]
+该函数非负且积分为 $p+(1-p)=1$，确为概率密度。以上分解取 $a\ne b$。若 $a=b$ 且 $Y$ 恒等于 $a$，则 $Z=X+a$，其密度也等于公式化简所得的 $f(z-a)$。
+\end{solution}
+
+\problem{解答921（I）}{448}
+随机变量 $X$ 具有密度 $f(x)$，与 $Y$ 独立，且
+$P(Y=-1)=1-p$、$P(Y=1)=p$（$0<p<1$）。设 $Z=XY$，求 $Z$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+给定 $Y=1$，$Z=X$，密度为 $f(z)$；给定 $Y=-1$，$Z=-X$，密度经反射变为 $f(-z)$（雅可比绝对值1）。利用独立性及混合分布的全概率公式，
+\[
+ \boxed{f_Z(z)=p\,f(z)+(1-p)f(-z)},\qquad z\in\mathbb R.
+\]
+反射不改变积分，故总积分为1。
+\end{solution}
+
+\problem{解答921（II）}{448}
+沿用 $X$ 与 $Y$ 独立、$X$ 密度为 $f$ 的条件，改设
+$P(Y=0)=1-p$、$P(Y=1)=p$（$0<p<1$）。求 $Z=XY$ 的分布函数及 $P(Z=0)$，判断 $Z$ 是否连续型。
+\end{tcolorbox}
+\begin{solution}
+给定 $Y=0$，$Z=0$；给定 $Y=1$，$Z=X$。于是
+\[
+ \boxed{F_Z(z)=(1-p)\mathbf1_{\{z\ge0\}}+pF_X(z)}.
+\]
+因为 $X$ 有密度，$P(X=0)=0$，故
+\[
+ \boxed{P(Z=0)=P(Y=0)+P(Y=1,X=0)=1-p>0}.
+\]
+$F_Z$ 在0有跳跃，$Z$ 不是具有普通密度的连续型随机变量。它是零点离散原子与连续分布的混合，不能只写导数 $pf(z)$ 而漏掉点质量。
+\end{solution}
+
+\problem{解答922（I）}{449}
+四个盒子分别编号1、2、3、4；将三个球随机放入四盒。记 $X$ 为至少有一球的盒子的最小编号。求 $X$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+\textbf{题意建模：}依书后答案的通常模型，各球独立且等可能选择四盒，共有 $4^3=64$ 个等概率放法。对 $k=1,2,3,4$，事件 $X\ge k$ 等价于三个球都进入编号为 $k,k+1,\dots,4$ 的盒，故
+\[
+ P(X\ge k)=\left(\frac{5-k}{4}\right)^3.
+\]
+使用尾概率作差：
+\[
+ P(X=k)=P(X\ge k)-P(X\ge k+1)
+ =\frac{(5-k)^3-(4-k)^3}{64}.
+\]
+因此
+\[
+ \boxed{X\sim
+ \begin{pmatrix}1&2&3&4\\[2pt]
+ \frac{37}{64}&\frac{19}{64}&\frac7{64}&\frac1{64}
+ \end{pmatrix}}.
+\]
+四项和为64/64。若“随机放入”不包含独立等概率，则分布不能仅由题干文字唯一确定；这里明确采用原参考解模型。
+\end{solution}
+
+\problem{解答922（II）}{449}
+承上，当 $X=i$ 时，随机变量 $Y$ 在 $[0,i]$ 上服从均匀分布（$i=1,2,3,4$）。求 $P(Y\le2)$。
+\end{tcolorbox}
+\begin{solution}
+由全概率公式及 $Y\mid X=i\sim\mathrm U[0,i]$，
+\[
+ P(Y\le2\mid X=i)=
+ \begin{cases}1,&i=1,2,\\[2pt]2/i,&i=3,4.\end{cases}
+\]
+代入(I)的分布律：
+\[
+ \begin{aligned}
+ P(Y\le2)&=\frac{37}{64}+\frac{19}{64}
+ +\frac{7}{64}\cdot\frac23
+ +\frac1{64}\cdot\frac12\\
+ &=\frac{336+28+3}{384}
+ =\boxed{\frac{367}{384}}.
+ \end{aligned}
+\]
+每一项均非负，总概率小于1，符合基本边界。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/99-多维随机变量-解答919至922.tex

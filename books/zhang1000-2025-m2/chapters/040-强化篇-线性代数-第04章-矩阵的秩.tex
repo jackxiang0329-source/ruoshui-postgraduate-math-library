@@ -1,0 +1,186 @@
+\section{强化篇线性代数 第4章：矩阵的秩1—5}
+% 题面与解析对照原PDF物理第97页复核。
+
+\problem{强化线代第4章1}{97}
+设 $A$ 是三阶非零矩阵，满足 $A^2=A$，且 $A\ne E$，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r(A)=1$
+\item $r(A-E)=2$
+\item $[r(A)-1][r(A-E)-2]=0$
+\item $[r(A)-1][r(A-E)-1]=0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+三阶幂等矩阵 \(A^2=A\) 的特征值只能为0和1，
+且因最小多项式整除无重根多项式 \(t(t-1)\)，\(A\) 可对角化。
+由 \(A\ne O,E\)，\(r=r(A)\) 只能为1或2。
+特征值1的重数是 \(r\)，故
+\(r(A-E)=3-r\)。
+因此
+\[
+[r(A)-1][r(A-E)-1]
+=(r-1)(2-r)=0
+\]
+两种秩均成立。
+所以选 \(\boxed{\mathrm D}\)。
+取 \(A=\operatorname{diag}(1,1,0)\)，则
+\(r(A)=2\)、\(r(A-E)=1\)，因此 (A)、(B) 均不成立，
+且 (C) 的左端为 \((2-1)(1-2)=-1\)。
+\end{solution}
+
+
+\problem{强化线代第4章2}{97}
+设 $A,B,C$ 均是三阶方阵，满足 $AB=C$，其中
+\[
+B=\begin{pmatrix}1&2&2\\2&1&1\\-2&-1&a\end{pmatrix},
+\quad
+C=\begin{pmatrix}0&0&0\\2&1&1\\0&0&0\end{pmatrix},
+\]
+则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a=-1$ 时，$r(A)=1$
+\item $a=-1$ 时，$r(A)=2$
+\item $a\ne-1$ 时，$r(A)=1$
+\item $a\ne-1$ 时，$r(A)=2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 \(\det B=-3(a+1)\)，当 \(a\ne-1\) 时 \(B\) 可逆，
+所以 \(r(A)=r(CB^{-1})=r(C)=1\)。
+
+当 \(a=-1\) 时，\(B\) 的第三行等于第二行的相反数，
+而前两行独立，故 \(r(B)=2\)。
+又 \(AB=C\ne O\)，故 \(r(A)\ge1\)；
+若 \(r(A)=3\)，左乘可逆矩阵 \(A\) 不改变 \(B\) 的秩，
+这与 \(r(C)=1\) 矛盾。
+令 \(A_0=\operatorname{diag}(0,1,0)\)，
+\(v=(0,1,1)^{\mathsf T}\)、\(e_1=(1,0,0)^{\mathsf T}\)。
+有 \(A_0B=C\) 和 \(v^{\mathsf T}B=0\)，
+所以 \(A_0\) 与 \(A_0+e_1v^{\mathsf T}\) 都满足题设，秩分别为 \(1,2\)。
+因此 \(a=-1\) 时两种秩都可能。选 \(\boxed{\mathrm C}\)。
+
+在 \(a=-1\) 时，\(B\) 的左零空间恰由 \(v^{\mathsf T}\) 张成，
+故所有解为 \(A=A_0+u v^{\mathsf T}\)，\(u\in\mathbb R^3\)。
+由于 \(A_0=e_2e_2^{\mathsf T}\)，而 \(e_2^{\mathsf T},v^{\mathsf T}\) 线性无关，
+该矩阵的列空间恰为 \(\operatorname{span}\{e_2,u\}\)。
+故 \(u\) 与 \(e_2\) 线性相关时秩为 \(1\)，其余情况秩为 \(2\)。
+\end{solution}
+
+
+\problem{强化线代第4章3}{97}
+设 $A,B$ 均为 $n$ 阶矩阵，记 $r(X)$ 为矩阵 $X$ 的秩，
+$[X\ Y]$ 表示分块矩阵，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r([A\ AB])=r(A)$
+\item $r([A\ BA])=r(A)$
+\item $r([A\ B])=\max\{r(A),r(B)\}$
+\item $r([A\ B])=r([A^{\mathrm T}\ B^{\mathrm T}])$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(AB\) 的每列都是 \(A\) 的列向量的线性组合，因此
+\(\operatorname{col}[A\ AB]=\operatorname{col}A\)，故 (A) 成立。
+取 \(A=\begin{pmatrix}1&0\\0&0\end{pmatrix}\)、
+\(B=\begin{pmatrix}0&0\\1&0\end{pmatrix}\)。
+此时 \(AB=0,\ BA=B\)，且
+\[
+r(A)=r(B)=1,quad
+r([A\ BA])=r([A\ B])=2,quad
+r([A^{\mathsf T}\ B^{\mathsf T}])=1.
+\]
+故选项 (B)、(C)、(D) 都不恒成立，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{强化线代第4章4}{97}
+已知 $n$ 阶矩阵 $A,B,C$ 满足 $ABC=O$，$E$ 为 $n$ 阶单位矩阵，
+记矩阵
+\[
+M_1=\begin{pmatrix}O&A\\BC&E\end{pmatrix},\quad
+M_2=\begin{pmatrix}AB&C\\O&E\end{pmatrix},\quad
+M_3=\begin{pmatrix}E&AB\\AB&O\end{pmatrix}
+\]
+的秩分别为 $r_1,r_2,r_3$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r_1\le r_2\le r_3$
+\item $r_1\le r_3\le r_2$
+\item $r_3\le r_1\le r_2$
+\item $r_2\le r_1\le r_3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+对 \(M_1\)，第一行块减去 \(A\) 左乘第二行块，得到
+\(\begin{pmatrix}-ABC&O\\BC&I\end{pmatrix}\)。
+再用第二列块消掉左下块 \(BC\)，故 \(r_1=n+r(ABC)=n\)。
+
+对 \(M_2\)，第一行块减去 \(C\) 左乘第二行块，直接得到
+\(\operatorname{diag}(AB,I)\)，故 \(r_2=n+r(AB)\)。
+
+对 \(M_3\)，第二行块减去 \(AB\) 左乘第一行块，
+变为 \(\begin{pmatrix}I&AB\\O&-(AB)^2\end{pmatrix}\)。
+再用第一列块消掉右上块，故 \(r_3=n+r((AB)^2)\)。
+这些变换均可逆。由于 \(\operatorname{im}((AB)^2)\subseteq\operatorname{im}(AB)\)，
+得到 \(\boxed{r_1\le r_3\le r_2}\)，选 \(\boxed{\mathrm B}\)。
+
+记 \(T=AB\)。左边等号 \(r_1=r_3\) 当且仅当 \(T^2=0\)。
+右边等号 \(r_3=r_2\) 当且仅当 \(T\) 限制在 \(\operatorname{im}T\) 上单射，
+也就是 \(\operatorname{im}T\cap\ker T=\{0\}\)，
+因为 \(\operatorname{im}(T^2)=T(\operatorname{im}T)\)。
+\end{solution}
+
+
+\problem{强化线代第4章5}{97}
+设 $A,B,C$ 均为 $n$ 阶矩阵，$r(AB)\le r(BA)$，
+记矩阵
+\[
+M_1=\begin{pmatrix}O&AB\\B&BC\end{pmatrix},\quad
+M_2=\begin{pmatrix}B&BC\\AB&O\end{pmatrix},\quad
+M_3=\begin{pmatrix}BA&BAC\\O&B\end{pmatrix}
+\]
+的秩分别为 $r_1,r_2,r_3$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $r_2\le r_3\le r_1$
+\item $r_2\le r_1\le r_3$
+\item $r_1\le r_2\le r_3$
+\item $r_3\le r_2\le r_1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+通过可逆分块初等变换分别化简。
+对
+\[
+M_1=\begin{pmatrix}O&AB\\B&BC\end{pmatrix},
+\]
+交换两行块并作第二列块减第一列块乘 \(C\)，
+化为
+\(\operatorname{diag}(B,AB)\)，
+故 \(r_1=r(B)+r(AB)\)。
+对
+\[
+M_2=\begin{pmatrix}B&BC\\AB&O\end{pmatrix},
+\]
+先作第二列块减第一列块乘 \(C\)，
+得
+\(\begin{pmatrix}B&O\\AB&-ABC\end{pmatrix}\)；
+再作第二行块减第一行块左乘 \(A\)，
+得 \(\operatorname{diag}(B,-ABC)\)，
+故 \(r_2=r(B)+r(ABC)\)。
+对
+\[
+M_3=\begin{pmatrix}BA&BAC\\O&B\end{pmatrix},
+\]
+第二列块减第一列块乘 \(C\)，
+化为 \(\operatorname{diag}(BA,B)\)，
+故 \(r_3=r(BA)+r(B)\)。
+由 \(r(ABC)\le r(AB)\le r(BA)\)，
+\[
+\boxed{r_2\le r_1\le r_3},
+\]
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+

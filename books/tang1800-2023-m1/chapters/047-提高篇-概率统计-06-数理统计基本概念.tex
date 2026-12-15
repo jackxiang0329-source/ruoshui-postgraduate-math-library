@@ -1,0 +1,246 @@
+% 原书目录：提高篇 / 概率统计 / 第6章
+\section{提高篇·概率统计·第6章：数理统计基本概念（续录与历史补录）}
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页170
+% >>> SOURCE chapters/概率统计/205-提高篇概率-数理统计填空选择物理170页.tex
+% !TeX encoding = UTF-8
+\subsection{提高篇概率统计：统计量分布（原 PDF 物理170页）}
+
+\problem{概率·提高篇·第六章·填空(1)}{170}
+独立总体 \(X,Y\sim N(0,9)\)，各抽独立样本 \(X_1,\ldots,X_9\) 和 \(Y_1,\ldots,Y_9\)。求 \(U=(X_1+\cdots+X_9)/\sqrt{Y_1^2+\cdots+Y_9^2}\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+分子服从 \(N(0,81)\)，可写 \(9Z\)，\(Z\sim N(0,1)\)；分母为 \(3\sqrt V\)，其中 \(V=\sum_{i=1}^9(Y_i/3)^2\sim\chi^2(9)\)。两者独立，所以
+\[
+U=\frac{9Z}{3\sqrt V}=\frac Z{\sqrt{V/9}}\sim\boxed{t(9)}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第六章·填空(2)}{170}
+总体 \(X\sim N(0,8)\)、\(Y\sim N(0,2^2)\)，样本分别为 \(X_1\) 及 \(Y_1,Y_2\)。求 \(X_1^2/(Y_1^2+Y_2^2)\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+按两个总体分别独立抽样的通常理解，
+\(A=X_1^2/8\sim\chi^2(1)\)，\(B=(Y_1^2+Y_2^2)/4\sim\chi^2(2)\)，且 \(A,B\) 独立。
+因此
+\[
+\frac{X_1^2}{Y_1^2+Y_2^2}=\frac{A/1}{B/2}\sim\boxed{F(1,2)}.
+\]
+如果仅给出各组的边际分布，不保证组间独立。
+例如取 \(Y_1,Y_2\) 为独立的 \(N(0,4)\) 变量并令 \(X_1=\sqrt2\,Y_1\)，
+原统计量几乎处处不超过2，因此不服从 \(F(1,2)\)。
+\end{solution}
+
+\problem{概率·提高篇·第六章·填空(3)}{170}
+\(X_1,\ldots,X_n\) 为 \(N(\mu,\sigma^2)\) 样本，\(S^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\overline X)^2\)。求 \(D(S^2)\)（\(n\ge2\)）。
+\end{tcolorbox}
+\begin{solution}
+由正态总体样本方差定理 \((n-1)S^2/\sigma^2\sim\chi^2(n-1)\)，卡方变量方差为自由度的2倍，故
+\[
+D(S^2)=\frac{\sigma^4}{(n-1)^2}\cdot2(n-1)=\boxed{\frac{2\sigma^4}{n-1}}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第六章·填空(4)}{170}
+两个相互独立总体 \(X\sim N(1,\sigma^2)\)、\(Y\sim N(2,\sigma^2)\)，各有 \(m,n\) 个简单随机样本，样本方差为 \(S_1^2,S_2^2\)。求 \(S_1^2/S_2^2\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+由正态方差定理，\(A=(m-1)S_1^2/\sigma^2\sim\chi^2(m-1)\)，\(B=(n-1)S_2^2/\sigma^2\sim\chi^2(n-1)\)，且独立。故
+\[
+\frac{S_1^2}{S_2^2}=\frac{A/(m-1)}{B/(n-1)}\sim\boxed{F(m-1,n-1)}
+\quad(m,n\ge2).
+\]
+\end{solution}
+
+\problem{概率·提高篇·第六章·选择(1)}{170}
+从正态总体 \(N(\mu,\sigma^2)\) 抽 \(n\) 个样本，设
+\(S_1^2=\sum(X_i-\overline X)^2/(n-1)\)，
+\(S_2^2=\sum(X_i-\overline X)^2/n\)，
+\(S_3^2=\sum(X_i-\mu)^2/(n-1)\)，
+\(S_4^2=\sum(X_i-\mu)^2/n\)。
+以下哪个统计量服从 \(t(n-1)\)？
+(A) \((\overline X-\mu)/(S_3/\sqrt n)\)；
+(B) \((\overline X-\mu)/(S_4/\sqrt n)\)；
+(C) \((\overline X-\mu)/(S_1/\sqrt{n-1})\)；
+(D) \((\overline X-\mu)/(S_2/\sqrt{n-1})\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(n\ge2,\ \sigma>0\)。标准单样本统计量为
+\(T=(\overline X-\mu)/(S_1/\sqrt n)\sim t(n-1)\)。
+由 \(S_2^2=(n-1)S_1^2/n\) 且标准差取非负根，
+\(S_2/\sqrt{n-1}=S_1/\sqrt n\)，所以 (D) 恰为 \(T\)。
+
+(A)、(B) 各比值有界：由 Cauchy--Schwarz 不等式，
+\(\big|\sum(X_i-\mu)\big|\le\sqrt{n\sum(X_i-\mu)^2}\)，
+故它们的绝对值分别不超过 \(\sqrt{n-1}\)、\(\sqrt n\)。
+而 \(t(n-1)\) 的支撑为全实轴。
+(C) 等于 \(cT\)，其中 \(c=\sqrt{(n-1)/n}<1\)。
+若 \(F_T\) 是 \(T\) 的分布函数，则 \(P(cT\le1)=F_T(1/c)>F_T(1)\)，
+因为 \(t(n-1)\) 的密度处处为正。因此只有 \(\boxed{\mathrm D}\) 成立。
+\end{solution}
+
+\problem{概率·提高篇·第六章·选择(2)}{170}
+若 \(X\sim t(n)\)，哪个结论正确？(A) \(X^2\sim F(1,n)\)；(B) \(1/X^2\sim F(1,n)\)；(C) \(X^2\sim\chi^2(n)\)；(D) \(X^2\sim\chi^2(n-1)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(X=Z/\sqrt{V/n}\)，其中 \(Z\sim N(0,1)\)、\(V\sim\chi^2(n)\) 相互独立。
+于是 \(X^2=(Z^2/1)/(V/n)\sim F(1,n)\)，故 (A) 恒成立。
+其倒数服从 \(F(n,1)\)，当 \(n=1\) 时与 \(F(1,n)\) 一致，(B) 也成立；
+当 \(n>1\) 时两分布不同，例如 \(F(n,1)\) 的右尾概率量级为 \(x^{-1/2}\)，而 \(F(1,n)\) 为 \(x^{-n/2}\)。
+卡方分布右尾指数衰减，(C)、(D) 不成立。
+因此按对一般 \(n\) 成立的结论选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{概率·提高篇·第六章·选择(3)}{170--171}
+正态总体 \(X\sim N(0,\sigma^2)\)，从中抽取 \(n\) 个样本，样本均值 \(\overline X\) 和样本方差 \(S^2\)。以下哪个统计量服从 \(F(1,n-1)\)？(A) \(n\overline X^2/S^2\)；(B) \((n+1)\overline X^2/S^2\)；(C) \(\overline X^2/S^2\)；(D) \((n-1)\overline X^2/S^2\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(n\ge2,\ \sigma>0\) 下，
+\(Z=\sqrt n\,\overline X/\sigma\sim N(0,1)\)，
+\(V=(n-1)S^2/\sigma^2\sim\chi^2(n-1)\)，两者由正态样本定理相互独立。故
+\[
+\frac{n\overline X^2}{S^2}=\frac{Z^2/1}{V/(n-1)}\sim F(1,n-1).
+\]
+设上述 \(F\) 变量为 \(W\)。(B)、(C)、(D) 左侧依次为
+\(\frac{n+1}{n}W,\ \frac1nW,\ \frac{n-1}{n}W\)，比例均不为1。
+对任意 \(c>0\) 且 \(c\ne1\)，因 \(W\) 的分布函数在正半轴严格递增，
+\(P(cW\le1)=P(W\le1/c)\ne P(W\le1)\)。因此选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/205-提高篇概率-数理统计填空选择物理170页.tex
+% >>> SOURCE chapters/概率统计/206-提高篇概率-统计量解答1至6物理171页.tex
+% !TeX encoding = UTF-8
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页171
+\subsection{提高篇概率统计：正态样本统计量与样本矩（原PDF物理171页上）}
+
+\problem{概率·提高篇·第六章·解答(1)}{171}
+设 \(X_1,\ldots,X_9\) 是正态总体 \(N(\mu,\sigma^2)\) 的简单随机样本，令
+\[
+Y_1=\frac16\sum_{i=1}^6X_i,\quad Y_2=\frac13\sum_{i=7}^9X_i,\quad
+S^2=\frac12\sum_{i=7}^9(X_i-Y_2)^2,\quad
+Z=\frac{\sqrt2(Y_1-Y_2)}S.
+\]
+证明 \(Z\sim t(2)\)。
+\end{tcolorbox}
+\begin{solution}
+前六个样本与后三个样本独立，故 \(Y_1-Y_2\sim N(0,\sigma^2/6+\sigma^2/3)=N(0,\sigma^2/2)\)，从而 \(W=\sqrt2(Y_1-Y_2)/\sigma\sim N(0,1)\)。
+后三个正态样本的无偏样本方差满足 \(V=2S^2/\sigma^2\sim\chi^2(2)\)，且 \(Y_2\) 与 \(S^2\) 独立；\(Y_1\) 与后组独立，故 \(W,V\) 亦独立。因此
+\(Z=W/\sqrt{V/2}\sim\boxed{t(2)}\)。要求 \(\sigma>0\)。
+更具体地，$(Y_2,S^2)$ 的联合分布按两个边际分解，而 $Y_1$ 与整个后组独立。因此 $(Y_1,Y_2,S^2)$ 的分布按三者边际分解，任意由 $(Y_1,Y_2)$ 构成的统计量都与 $S^2$ 独立。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(2)}{171}
+总体 \(X\sim N(0,1)\)，\(X_1,\ldots,X_{m+n}\) 为独立样本，求
+\(\displaystyle \frac1m(\sum_{i=1}^m X_i)^2+\frac1n(\sum_{i=m+1}^{m+n}X_i)^2\)
+的分布（\(m,n\ge1\)）。
+\end{tcolorbox}
+\begin{solution}
+令 \(U=m^{-1/2}\sum_{i=1}^mX_i,\ V=n^{-1/2}\sum_{i=m+1}^{m+n}X_i\)。二者分别是标准正态，且两组样本不重叠，因而独立。原统计量为 \(U^2+V^2\)，故服从 \(\boxed{\chi^2(2)}\) 分布。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(3)}{171}
+正态总体 \(X\sim N(0,\sigma^2)\)，\(X_1,\ldots,X_n\) 为其样本，设
+\(\overline X=n^{-1}\sum X_i,\ S^2=(n-1)^{-1}\sum(X_i-\overline X)^2\)，求 \(\sqrt n\,\overline X/S\) 的分布（\(n\ge2\)）。
+\end{tcolorbox}
+\begin{solution}
+由均值分布，\(W=\sqrt n\,\overline X/\sigma\sim N(0,1)\)；由样本方差定理，\(V=(n-1)S^2/\sigma^2\sim\chi^2(n-1)\)。正态样本的 \(\overline X,S^2\) 独立，故
+\(\sqrt n\,\overline X/S=W/\sqrt{V/(n-1)}\sim\boxed{t(n-1)}\)。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(4)(1)}{171}
+\(X_1,\ldots,X_n\ (n>2)\) 独立同分布于 \(N(0,1)\)，令 \(Y_i=X_i-\overline X\)。求 \(D(Y_i)\)。
+\end{tcolorbox}
+\begin{solution}
+把 \(\overline X=n^{-1}\sum_{j=1}^n X_j\) 代入：各项独立且方差均为1，
+故 \(D(\overline X)=n/n^2=1/n\)；协方差展开中，只有 \(j=i\) 项非零，
+故 \(\operatorname{Cov}(X_i,\overline X)=D(X_i)/n=1/n\)。因此
+\(D(X_i-\overline X)=1+1/n-2/n=\boxed{(n-1)/n}\)。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(4)(2)}{171}
+承上题，求 \(\operatorname{Cov}(Y_1,Y_n)\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(n>2\)，\(X_1\) 与 \(X_n\) 独立，故
+\[
+\operatorname{Cov}(X_1-\overline X,X_n-\overline X)
+=0-\frac1n-\frac1n+\frac1n=\boxed{-\frac1n}.
+\]
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(5)}{171}
+\(X_1,\ldots,X_n\) 独立同分布于 \(N(\mu,\sigma^2)\)，令
+\(T=\sum_{i=1}^n(X_i-\overline X)^2\)。求 \(E(X_1T)\)（\(n\ge2\)）。
+\end{tcolorbox}
+\begin{solution}
+写 \(X_1=\mu+(X_1-\mu)\)，其中 \(T\) 是关于中心化正态样本 \((X_i-\mu)\) 的偶函数；由联合密度在整体变号下不变，\(E[(X_1-\mu)T]=0\)。又 \(E(T)=(n-1)\sigma^2\)，所以
+\(\boxed{E(X_1T)=\mu(n-1)\sigma^2}\)。等价地可用正态样本均值与残差向量的正交独立性。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(6)}{171}
+正态总体 \(X\sim N(\mu,\sigma^2)\)（\(\sigma>0\)），\(X_1,\ldots,X_n\) 为该总体的简单随机样本，令
+\(Y=n^{-1}\sum_{i=1}^n|X_i-\mu|\)，求 \(E(Y),D(Y)\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(Z=(X-\mu)/\sigma\sim N(0,1)\)，则
+\[
+E|Z|=\frac{2}{\sqrt{2\pi}}\int_0^\infty z e^{-z^2/2}\,\mathrm dz
+=\sqrt{\frac2\pi},\qquad E(|Z|^2)=E(Z^2)=1.
+\]
+故单项 \(|X_i-\mu|\) 的期望为 \(\sigma\sqrt{2/\pi}\)，方差为
+\(\sigma^2(1-2/\pi)\)。这些单项是独立样本的逐项函数，因而相互独立。
+将期望与方差按样本平均的系数分别加总，得
+\[
+\boxed{E(Y)=\sigma\sqrt{\frac2\pi},\qquad D(Y)=\frac{\sigma^2}{n}\Bigl(1-\frac2\pi\Bigr)}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/206-提高篇概率-统计量解答1至6物理171页.tex
+% >>> SOURCE chapters/概率统计/207-提高篇概率-统计量解答7至9物理171页.tex
+% !TeX encoding = UTF-8
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页171
+\subsection{提高篇概率统计：正态样本统计量综合（原PDF物理171页下）}
+
+\problem{概率·提高篇·第六章·解答(7)}{171}
+从正态总体 \(N(\mu,\sigma^2)\) 抽取容量 \(2n\) 的简单随机样本（\(n>2\)），令 \(\overline X=(2n)^{-1}\sum_{i=1}^{2n}X_i\)，求
+\(\displaystyle U=\sum_{i=1}^n(X_i+X_{n+i}-2\overline X)^2\)
+的期望。
+\end{tcolorbox}
+\begin{solution}
+对每个 \(i\)，\(A_i=X_i+X_{n+i}\) 满足 \(E(A_i-2\overline X)=0\)。
+\[
+D(A_i)=2\sigma^2,\quad D(2\overline X)=\frac{2\sigma^2}{n},\quad
+\operatorname{Cov}(A_i,2\overline X)=\frac{2\sigma^2}{n}.
+\]
+因此 \(E(A_i-2\overline X)^2=2\sigma^2+2\sigma^2/n-4\sigma^2/n
+=2\sigma^2(1-1/n)\)。求和得 \(\boxed{E(U)=2(n-1)\sigma^2}\)。
+也可先令 $A_i=X_i+X_{n+i}$，则 $A_i$ 是方差为 $2\sigma^2$ 的独立同分布变量，且 $\overline A=2\overline X$。于是 $U=\sum(A_i-\overline A)^2$，利用剩余平方和的期望公式，同样是 $2(n-1)\sigma^2$。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(8)}{171}
+独立总体 \(X\sim N(\mu,\sigma_1^2),Y\sim N(\mu,\sigma_2^2)\)，各有样本均值 \(\overline X_1,\overline X_2\) 和样本方差 \(S_1^2,S_2^2\)。记 \(a=S_1^2/(S_1^2+S_2^2)\)，\(b=S_2^2/(S_1^2+S_2^2)\)，求 \(U=a\overline X_1+b\overline X_2\) 的期望。
+\end{tcolorbox}
+\begin{solution}
+假定两份样本容量均至少2且样本方差之和几乎必然非零。正态样本中样本均值与本组样本方差独立，不同总体的样本也相互独立。因此在给定 \(S_1^2,S_2^2\) 后，\(E(U\mid S_1^2,S_2^2)=a\mu+b\mu=\mu\)，因为 \(a+b=1\)。由全期望公式 \(\boxed{E(U)=\mu}\)。注意不能在一般非正态情形下直接把随机权重提出期望号。
+具体地，\((\overline X_1,S_1^2)\) 和 \((\overline X_2,S_2^2)\) 独立，
+两个组内的联合分布又各自分解，故每组均值都与方差对 \((S_1^2,S_2^2)\) 独立。
+另外 \(0\le a,b\le1\)，所以
+\(|U|\le|\overline X_1|+|\overline X_2|\) 可积，全期望公式适用。
+\end{solution}
+
+\problem{概率·提高篇·第六章·解答(9)}{171}
+\(X_1,\ldots,X_{n+1}\) 为 \(N(\mu,\sigma^2)\) 的简单随机样本。令 \(\overline X=n^{-1}\sum_{i=1}^nX_i\)，\(S^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\overline X)^2\)，求
+\(\displaystyle \sqrt{\frac n{n+1}}\frac{X_{n+1}-\overline X}{S}\)
+的分布（\(n\ge2\)）。
+\end{tcolorbox}
+\begin{solution}
+\(X_{n+1}\) 与前 \(n\) 个样本独立，且
+\(X_{n+1}-\overline X\sim N(0,\sigma^2(1+1/n))\)。故
+\(W=\sqrt{n/(n+1)}(X_{n+1}-\overline X)/\sigma\sim N(0,1)\)。
+又 \(V=(n-1)S^2/\sigma^2\sim\chi^2(n-1)\)，独立于 \(W\)（前组均值与样本方差独立）。于是统计量 \(W/\sqrt{V/(n-1)}\sim\boxed{t(n-1)}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/207-提高篇概率-统计量解答7至9物理171页.tex
+% >>> SOURCE chapters/概率统计/208-提高篇概率-参数估计区间长度物理171页.tex
+% !TeX encoding = UTF-8

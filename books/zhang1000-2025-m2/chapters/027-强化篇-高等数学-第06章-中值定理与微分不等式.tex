@@ -1,0 +1,897 @@
+% 2025张宇1000题数学二·强化篇第6章一元函数微分学的应用（二）：中值定理、微分等式与微分不等式，原PDF物理67—69页，第1—30题；原印选择项及全部小问。解析后置。
+\section{强化篇第6章 一元函数微分学的应用（二）——中值定理、微分等式与微分不等式（1—30）}
+\problem{强化高数第6章·1}{67}
+已知 $f(x)=a(\ln|x|+\frac32)-bx^2$ 有4个不同的零点，则 $\frac ba$ 的取值范围是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(0,\frac e2)$
+\item $(\frac e2,+\infty)$
+\item $(0,\frac{e^2}2)$
+\item $(\frac{e^2}2,+\infty)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(a=0\)，则 \(f=-bx^2\) 在原定义域 \(x\ne0\) 上无零点（\(b\ne0\)）或恒为零（\(b=0\)），
+均不可能恰有四个零点。故 \(a\ne0\)。
+函数为偶函数，只需令 \(h(x)=(\ln x+3/2)/x^2\)（\(x>0\)），
+考察水平线 \(h=b/a\) 是否恰交于两点。
+\[
+h'(x)=-\frac{2(\ln x+1)}{x^3}.
+\]
+所以 \(h\) 在 \(e^{-1}\) 左增右减，最大值为 \(h(e^{-1})=e^2/2\)。
+而 \(h(0^+)=-\infty\)、\(h(+\infty)=0\)，且下降支始终为正。
+两支各有一个交点的充要条件为 \(\boxed{0<b/a<e^2/2}\)，选 \(\mathrm C\)。
+
+记 \(\lambda=b/a\)。若 \(\lambda\le0\)，严格递增支恰有一个正根，
+下降支没有正根，因此原函数有两个不同零点。
+若 \(\lambda=e^2/2\)，水平线只在最高点 \(x=e^{-1}\) 相交，
+原函数也只有两个不同零点。若 \(\lambda>e^2/2\)，没有零点。
+只有 \(0<\lambda<e^2/2\) 恰有四个不同零点。
+\end{solution}
+
+
+\problem{强化高数第6章·2}{67}
+求 $y=\ln x$ 在 $x=2$ 处带拉格朗日余项的 $n$ 阶泰勒展开式。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(x>0\)，函数 \(f(x)=\ln x\) 满足
+\[
+f^{(k)}(x)=\frac{(-1)^{k-1}(k-1)!}{x^k},
+\qquad k\ge1.
+\]
+因此在 \(x=2\) 处的 \(n\) 阶 Taylor 公式带 Lagrange 余项为
+\[
+\boxed{
+\ln x=\ln2+\sum_{k=1}^n
+\frac{(-1)^{k-1}}{k\,2^k}(x-2)^k
++\frac{(-1)^n}{(n+1)\xi^{n+1}}(x-2)^{n+1}},
+\]
+其中 \(\xi\) 严格介于 \(2,x\) 之间（\(x\ne2\)）。
+在 \(x=2\) 余项自然为零。
+\end{solution}
+
+
+\problem{强化高数第6章·3}{67}
+设 $f(x)$ 在 $[0,1]$ 上可导，$f(0)=0,\ f(1)=1$，且 $f(x)$ 不恒等于 $x$。证明：存在 $\xi\in(0,1)$，使 $f'(\xi)>1$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(g(x)=f(x)-x\)。
+已知 \(g(0)=g(1)=0\)，但 \(g\not\equiv0\)。
+若存在 \(c\in(0,1)\) 使 \(g(c)>0\)，
+由 Lagrange 中值定理，存在 \(\xi\in(0,c)\) 使
+\(g'(\xi)=[g(c)-g(0)]/c>0\)。
+若 \(g\) 在内部某点 \(c\) 取负值，则在 \((c,1)\) 应用中值定理，
+有 \(g'(\xi)=[g(1)-g(c)]/(1-c)>0\)。
+两种情况至少一种发生，所以总有
+\(f'(\xi)=1+g'(\xi)>\boxed1\)。
+\end{solution}
+
+
+\problem{强化高数第6章·4（1）}{67}
+设 $f(x)$ 在 $[0,+\infty)$ 上可导。若
+$f(0)=\displaystyle\lim_{x\to+\infty}f(x)=0$，
+证明存在 $\xi\in(0,+\infty)$，使 $f'(\xi)=0$。
+\end{tcolorbox}
+
+\begin{solution}
+若 \(f\equiv0\)，任意 \(\xi>0\) 均有 \(f'(\xi)=0\)。
+否则存在 \(t>0\) 使 \(f(t)\ne0\)（若仅 \(t=0\) 非零则与 \(f(0)=0\) 矛盾）。
+又 \(f(0)=0\)、\(f(x)\to0\) 当 \(x\to\infty\)，
+可取 \(R>t\) 使 \(|f(R)|<|f(t)|\)。
+若 \(f(t)>0\)，连续函数在 \([0,R]\) 上取得的最大值必在内部；
+若 \(f(t)<0\)，最小值必在内部。
+由 Fermat 定理，该极值点 \(\xi\in(0,R)\) 满足
+\(\boxed{f'(\xi)=0}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·4（2）}{67}
+在第4题条件下，若
+$0\le f(x)\le\displaystyle\ln\frac{2x+1}{x+\sqrt{1+x^2}}$，
+证明存在 $\xi\in(0,+\infty)$，使
+$\displaystyle f'(\xi)=\frac2{2\xi+1}-\frac1{\sqrt{1+\xi^2}}$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(h(x)=\ln[(2x+1)/(x+\sqrt{1+x^2})]\)。
+有 \(h(0)=0\)，且将对数内的分子、分母同时除以 \(x\)，可知 \(h(x)\to0\)（\(x\to+\infty\)）。
+故由 \(0\le f(x)\le h(x)\)，得到 \(f(0)=0\) 及 \(f(x)\to0\)。
+于是 \(g=f-h\) 也满足 \(g(0)=\lim_{x\to+\infty}g(x)=0\)，
+应用第（1）问可取 \(\xi>0\) 使 \(g'(\xi)=0\)。
+又
+\[
+h'(x)=\frac2{2x+1}-\frac1{\sqrt{1+x^2}},
+\]
+故 \(\boxed{f'(\xi)=2/(2\xi+1)-1/\sqrt{1+\xi^2}}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·5}{67}
+设正值函数 $f(x)$ 二阶可导，且满足
+$[f'(x)]^2>f(x)f''(x)$。已知函数 $f(x)-x$ 在 $x=0$ 处取得极值 $1$。证明 $f(x)\le e^x$。
+\end{tcolorbox}
+
+\begin{solution}
+令 $g=\ln f$。因 $f>0$，由题设得到
+$g''=[ff''-(f')^2]/f^2<0$，故 $g'$ 严格递减。
+函数 $f(x)-x$ 在零点取极值 $1$，所以 $f(0)=1$、$f'(0)=1$，
+进而 $g(0)=0$、$g'(0)=1$。
+若 $x\ne0$，由中值定理，$g(x)-g(0)=g'(\xi)x$，
+其中 $\xi$ 严格介于 $0$ 和 $x$ 之间。
+当 $x>0$ 时 $g'(\xi)<1$；当 $x<0$ 时 $g'(\xi)>1$，乘以 $x$ 后同样有
+$g'(\xi)x<x$。取指数得到 $f(x)<e^x$（$x\ne0$），
+且在 $x=0$ 取等号。
+\end{solution}
+
+
+\problem{强化高数第6章·6（1）}{67}
+设 $f(x)$ 在 $(-\infty,+\infty)$ 上二阶可导，且 $f''(x)\ge0$。证明：对任意 $x_0,x\in\mathbb R$，有
+$f(x)\ge f(x_0)+f'(x_0)(x-x_0)$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f''\ge0\)，导函数 \(f'\) 单调不减。
+对 \(x>x_0\) 由中值定理得
+\[
+f(x)-f(x_0)=f'(\xi)(x-x_0)\ge f'(x_0)(x-x_0).
+\]
+对 \(x<x_0\)，有
+\(f(x)-f(x_0)=f'(\xi)(x-x_0)\) 且
+\(f'(\xi)\le f'(x_0)\)，
+乘以负数 \(x-x_0\) 后同样得到
+\[
+\boxed{f(x)\ge f(x_0)+f'(x_0)(x-x_0)}.
+\]
+等号在 \(x=x_0\) 显然成立。
+
+当 \(x\ne x_0\) 时，等号当且仅当 \(f\) 在以 \(x,x_0\) 为端点的
+整个区间上等于此切线。事实上，令
+\(g(t)=f(t)-f(x_0)-f'(x_0)(t-x_0)\)，则上式已给 \(g\ge0\)。
+若两个端点都为零，\(g''\ge0\) 的弦不等式又给区间内 \(g\le0\)，故 \(g\equiv0\)。
+反向直接成立。
+\end{solution}
+
+
+\problem{强化高数第6章·6（2）}{67}
+在第6题条件下，若存在常数 $M>0$，使对任意 $x\in\mathbb R$ 均有 $|f(x)|\le M$，证明 $f(x)$ 为常值函数。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问
+\[
+f(x)\ge f(x_0)+f'(x_0)(x-x_0)
+\]
+对全部实数 \(x\) 成立。
+若存在 \(x_0\) 使 \(f'(x_0)>0\)，
+令 \(x\to+\infty\)，右端趋 \(+\infty\)，
+与 \(|f(x)|\le M\) 矛盾。
+若 \(f'(x_0)<0\)，令 \(x\to-\infty\) 同样矛盾。
+所以任意 \(x_0\) 均有 \(f'(x_0)=0\)，由中值定理
+\(\boxed{f\text{ 为常值函数}}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·7}{67}
+设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内二阶可导，$f(a)=f(b)=0$，且存在 $c\in(a,b)$ 使 $f(c)>0$。证明存在 $\xi\in(a,b)$，使 $f''(\xi)<0$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \([a,c]\) 上用中值定理，存在 \(u\in(a,c)\) 使
+\(f'(u)=f(c)/(c-a)>0\)。同理在 \([c,b]\) 上存在 \(v\in(c,b)\) 使
+\(f'(v)=-f(c)/(b-c)<0\)。
+因 \(a<u<v<b\) 且 \(f'\) 在 \([u,v]\) 连续、在 \((u,v)\) 可导，
+再次用中值定理，得某个 \(\xi\in(u,v)\) 满足
+\[
+f''(\xi)=\frac{f'(v)-f'(u)}{v-u}<0.
+\]
+\end{solution}
+
+
+\problem{强化高数第6章·8}{67}
+设 $f(x)$ 在 $[-2,2]$ 上可导，且 $f'(x)>2f(x)>0$。则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\frac{f(-2)}{f(-1)}>1$
+\item $\frac{f(0)}{f(-1)}>e^2$
+\item $\frac{f(1)}{f(-1)}<e^2$
+\item $\frac{f(2)}{f(-1)}<e^3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(f>0\)，令 \(g=\ln f\)，则 \(g'=f'/f>2\)。
+对任意 \(-2\le u<v\le2\)，由中值定理，
+\(g(v)-g(u)>2(v-u)\)，故 \(f(v)/f(u)>e^{2(v-u)}\)。
+取 \((u,v)=(-1,0)\)，得到 \(f(0)/f(-1)>e^2\)，(B) 成立。
+取 \((-2,-1)\)，得到 \(f(-2)/f(-1)<e^{-2}<1\)，排除 (A)。
+取 \((-1,1)\)、\((-1,2)\)，相应比值分别大于 \(e^4,e^6\)，排除 (C)、(D)。
+故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·9}{67}
+若可导函数 $f(x)$ 满足 $f'(x)<2f(x)$，则当 $b>a>0$ 时，有（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $b^2f(a)>a^2f(b)$
+\item $b^2f(\ln a)>a^2f(\ln b)$
+\item $b^2f(a)<a^2f(b)$
+\item $b^2f(\ln a)<a^2f(\ln b)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(g(t)=e^{-2t}f(t)\)，则
+\(g'(t)=e^{-2t}[f'(t)-2f(t)]<0\)。
+因为 \(\ln a<\ln b\)，得
+\[
+\frac{f(\ln a)}{a^2}=g(\ln a)>g(\ln b)=\frac{f(\ln b)}{b^2}.
+\]
+故 (B) 成立，(D) 错误。
+(A)、(C) 比较的是 \(f(a)/a^2\) 和 \(f(b)/b^2\)。
+取 \(f(t)=e^t\) 即满足原条件，而 \(e^t/t^2\) 在 \((0,2)\) 严格递减，
+在 \((2,+\infty)\) 严格递增，故 (A)、(C) 均有反例。
+所以选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·10（1）}{67}
+设 $f(x)=\displaystyle\int_0^x e^{t^2}\,\mathrm dt$，$x>0$。证明
+\[
+\int_0^x e^{t^2}\,\mathrm dt
+=x f'[x\theta(x)],
+\]
+且 $0<\theta(x)<1$ 的函数 $\theta(x)$ 唯一。
+\end{tcolorbox}
+
+\begin{solution}
+已知 \(f'(t)=e^{t^2}\)，则
+\[
+\frac1x\int_0^x e^{t^2}\,dt
+=\int_0^1e^{x^2u^2}\,du.
+\]
+固定 \(x>0\)，该平均值严格位于
+\(1=e^0\) 与 \(e^{x^2}\) 之间。
+而 \(u\mapsto e^{x^2u^2}\) 在 \([0,1]\) 连续严格递增，
+由中间值定理存在唯一 \(\theta(x)\in(0,1)\) 使
+\[
+\frac1x\int_0^x e^{t^2}\,dt
+=e^{x^2\theta(x)^2}=f'[x\theta(x)].
+\]
+所以存在性、唯一性和范围均得证。
+\end{solution}
+
+
+\problem{强化高数第6章·10（2）}{67}
+在第10题条件下，求
+$\displaystyle\lim_{x\to0^+}\theta(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问，\(\theta=\theta(x)\in(0,1)\) 满足
+\[
+e^{x^2\theta^2}=\int_0^1e^{x^2u^2}\,\mathrm du .
+\]
+当 \(0<x<1,\ 0\le v\le1\) 时，Taylor 余项满足
+\(\left|e^{x^2v^2}-1-x^2v^2\right|\le(e/2)x^4v^4\le(e/2)x^4\)。
+因此在左侧取 \(v=\theta(x)\)，在右侧对 \(v=u\) 积分，得
+\[
+1+x^2\theta(x)^2+O(x^4)=1+\frac{x^2}3+O(x^4).
+\]
+于是 \(\theta(x)^2=1/3+O(x^2)\)，由 \(\theta(x)>0\) 得
+\(\boxed{\lim_{x\to0^+}\theta(x)=1/\sqrt3}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·11（1）}{68}
+设 $f(x)$ 在 $[2,4]$ 上一阶可导，且 $f'(x)\ge M>0,\ f(2)>0$。证明：任意 $x\in[3,4]$ 均有 $f(x)>M$。
+\end{tcolorbox}
+
+\begin{solution}
+由于 \(f'(t)\ge M>0\)，对任意 \(x\in[3,4]\)，
+由中值定理
+\[
+f(x)-f(2)\ge M(x-2)\ge M.
+\]
+又题给 \(f(2)>0\)，因此
+\[
+\boxed{f(x)>M}\qquad(3\le x\le4).
+\]
+这里在 \(x=3\) 仍为严格不等式，因为 \(f(2)>0\)。
+\end{solution}
+
+
+\problem{强化高数第6章·11（2）}{68}
+承第11题，证明：存在 $\xi\in(3,4)$，使
+$\displaystyle f(\xi)>M\frac{e^{\xi-3}}{e-1}$。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问，
+\(\int_3^4f(t)\,dt>M\)。
+另一方面
+\[
+\int_3^4 M\frac{e^{t-3}}{e-1}\,dt
+=\frac{M}{e-1}(e-1)=M.
+\]
+所以连续函数
+\(h(t)=f(t)-M e^{t-3}/(e-1)\)
+在 \([3,4]\) 上的积分严格为正。
+若它在内部处处不大于零，则积分不可能严格为正，
+故必有 \(\xi\in(3,4)\) 使
+\[
+\boxed{f(\xi)>M\frac{e^{\xi-3}}{e-1}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第6章·12}{68}
+设函数 $y=f(x)$ 在区间 $(\alpha,\beta)$ 内二阶可导，且其图像在 $(\alpha,\beta)$ 内有三个点满足关系 $y=ax^2+bx+c$。证明：必然存在 $\xi\in(\alpha,\beta)$，使 $f''(\xi)=2a$。
+\end{tcolorbox}
+
+\begin{solution}
+取题给三个不同横坐标
+\(x_1<x_2<x_3\)（均在 \((\alpha,\beta)\) 内），
+令 \(g(x)=f(x)-(ax^2+bx+c)\)。
+有 \(g(x_1)=g(x_2)=g(x_3)=0\)。
+分别在 \([x_1,x_2]\)、\([x_2,x_3]\)
+应用 Rolle 定理，存在
+\(u\in(x_1,x_2)\)、\(v\in(x_2,x_3)\)
+使 \(g'(u)=g'(v)=0\)。
+再在 \([u,v]\) 应用 Rolle 定理，
+存在 \(\xi\in(u,v)\subset(\alpha,\beta)\)
+满足 \(g''(\xi)=0\)。
+因此 \(\boxed{f''(\xi)=2a}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·13}{68}
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，且
+$\displaystyle\int_0^1 f(x)\,\mathrm dx=0$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 当 $f'(x)<0$ 时，$f(\frac12)<0$
+\item 当 $f''(x)<0$ 时，$f(\frac12)<0$
+\item 当 $f'(x)>0$ 时，$f(\frac12)<0$
+\item 当 $f''(x)>0$ 时，$f(\frac12)<0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(f''>0\)，\(f\) 严格向上弯。对 \(0\le t<1/2\)，
+\[
+2f(1/2)<f(t)+f(1-t).
+\]
+从 \(0\) 积分到 \(1/2\) 得 \(f(1/2)<\int_0^1 f(x)\,\mathrm dx=0\)，故 (D) 正确。
+若 \(f''<0\)，上述不等式反向，得到 \(f(1/2)>0\)，排除 (B)。
+函数 \(f(x)=x-1/2\) 与 \(f(x)=1/2-x\) 的积分均为零，且 \(f(1/2)=0\)，
+分别排除 (C)、(A)。故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·14（1）}{68}
+设 $f(x)$ 在 $[0,1]$ 上连续，$f(0)=f(1)=0$，在 $(0,1)$ 内二阶可导且 $f''(x)<0$。记
+$M=\max_{0\le x\le1}\{f(x)\}$。
+证明：对于任意正整数 $n$，存在唯一的 $x_n\in(0,1)$，使 $f'(x_n)=\frac Mn$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f''<0\)，\(f\) 严格凹；
+且 \(f(0)=f(1)=0\)，故 \(f(x)>0\) 在 \(0<x<1\) 成立，
+最大值 \(M>0\) 在唯一内部点 \(c\) 取得，\(f'(c)=0\)。
+由中值定理在 \([0,c]\) 上存在 \(u\in(0,c)\) 使
+\[
+f'(u)=\frac{f(c)-f(0)}c=\frac Mc>M.
+\]
+\(f'\) 严格递减（因 \(f''<0\)），
+对任意 \(n\ge1\) 有 \(0<M/n\le M<f'(u)\)，
+而 \(f'(c)=0\)。
+由导函数连续性（\(f\) 二阶可导）与严格递减性，
+存在唯一 \(x_n\in(u,c)\subset(0,1)\) 满足
+\(\boxed{f'(x_n)=M/n}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·14（2）}{68}
+承第14题，证明 $\displaystyle\lim_{n\to\infty}x_n$ 存在，且
+$\displaystyle\lim_{n\to\infty}f(x_n)=M$。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问，\(f'\) 严格递减，
+而数列 \(M/n\) 严格递减且趋零；
+故满足 \(f'(x_n)=M/n\) 的 \(x_n\) 严格递增，
+并有 \(u<x_n<c\)。
+于是它收敛到某 \(L\le c\)。
+在 \(L\in[u,c]\) 用导函数连续性取极限得
+\(f'(L)=0\)。
+严格递减的 \(f'\) 只有一个零点 \(c\)，
+故
+\[
+\boxed{x_n\to c},\qquad
+\boxed{f(x_n)\to f(c)=M}.
+\]
+
+由 \(f'(c)=0\)、\(f''(c)<0\)，有
+\[
+\frac{M/n}{x_n-c}=\frac{f'(x_n)-f'(c)}{x_n-c}\longrightarrow f''(c).
+\]
+于是 \(n(c-x_n)\to -M/f''(c)\)。
+再由 \(f(x_n)=M+\tfrac12 f''(c)(x_n-c)^2+o((x_n-c)^2)\)，
+得到 \(n^2[M-f(x_n)]\to -M^2/[2f''(c)]\)。
+\end{solution}
+
+
+\problem{强化高数第6章·15}{68}
+设 $f(x)=x-e\ln x$，则 $f(x)$ 的零点个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 0
+\item 1
+\item 2
+\item 3
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+定义域为 \(x>0\)。令
+\(f(x)=x-e\ln x\)，则
+\[
+f'(x)=1-\frac ex,\qquad
+f''(x)=\frac e{x^2}>0.
+\]
+故 \(x=e\) 是唯一全局最小点。
+此时
+\[
+f(e)=e-e\ln e=e-e=0.
+\]
+又严格凸性使 \(x\ne e\) 时 \(f(x)>0\)。
+所以 \(f(x)=0\) 恰有
+\(\boxed1\) 个实零点（\(x=e\)），
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·16}{68}
+确定常数 $k$ 的取值范围，使方程
+$x-\arctan x=kx^3$ 在 $(0,1]$ 内有实根。
+\end{tcolorbox}
+
+\begin{solution}
+对 $x>0$，令 $h(x)=(x-\arctan x)/x^3$。
+由 $x-\arctan x=\int_0^x t^2/(1+t^2)\,\mathrm dt$，
+换元 $t=xu$ 得
+\[
+h(x)=\int_0^1 \frac{u^2}{1+x^2u^2}\,\mathrm du .
+\]
+每个 $u\in(0,1]$ 对应的被积函数随 $x>0$ 严格减小，
+故 $h$ 在 $(0,1]$ 上连续且严格递减。左端有估计
+\[
+0\le\frac13-h(x)
+=\int_0^1\frac{x^2u^4}{1+x^2u^2}\,\mathrm du\le\frac{x^2}{5},
+\]
+而 $h(1)=1-\pi/4$。因此其值域为
+$\boxed{[1-\pi/4,\,1/3)}$。方程恰在 $k$ 落入此区间时有解，
+并且解只有一个。
+\end{solution}
+
+
+\problem{强化高数第6章·17}{68}
+设方程
+$\displaystyle\frac{\tan x}{x}=k$
+在 $(0,\frac\pi4)$ 内有实根，则常数 $k$ 的取值范围为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0<k<\frac4\pi-1$
+\item $\frac4\pi-1<k<\frac4\pi$
+\item $1<k<\frac4\pi$
+\item $\frac4\pi-1<k<1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(h(x)=\tan x/x\)，
+\(0<x<\pi/4\)。
+\[
+h'(x)=\frac{x\sec^2x-\tan x}{x^2}.
+\]
+其分子 \(q(x)=x\sec^2x-\tan x\) 满足
+\(q(0)=0\)，
+\[
+q'(x)=2x\sec^2x\tan x>0,
+\]
+故 \(h'(x)>0\)。
+两端极限为
+\[
+\lim_{x\to0^+}h(x)=1,\qquad
+\lim_{x\to(\pi/4)^-}h(x)=\frac4\pi.
+\]
+端点均未包含，故
+\(\boxed{1<k<4/\pi}\)，
+选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·18}{68}
+已知方程
+$\displaystyle\frac1x-\frac1{e^x-1}=k$
+在区间 $(-\infty,0)$ 内有实根，求常数 $k$ 的取值范围。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(h(x)=1/x-1/(e^x-1)\)，\(x<0\)。求导得
+\[
+h'(x)=-\frac1{x^2}+\frac1{(e^{x/2}-e^{-x/2})^2}.
+\]
+令 \(u=-x/2>0\)，函数 \(e^u-e^{-u}-2u\) 在 \(0\) 为零，
+且其导数 \(e^u+e^{-u}-2=(e^{u/2}-e^{-u/2})^2>0\)。
+故 \(|e^{x/2}-e^{-x/2}|>|x|\)，从而 \(h'<0\)。
+当 \(x\to-\infty\) 时 \(h(x)\to1\)。
+当 \(x\to0^-\) 时，
+\[
+h(x)=\frac{e^x-1-x}{x(e^x-1)}\longrightarrow\tfrac12 .
+\]
+由连续性和严格单调性，\(h\) 的值域为 \(\boxed{(1/2,1)}\)，即为 \(k\) 的范围。
+\end{solution}
+
+
+\problem{强化高数第6章·19}{68}
+若函数 $f(x)=\dfrac1{xe^{-x}-a}$ 在 $(-\infty,+\infty)$ 内处处连续，则常数 $a$ 的取值范围为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a<0$
+\item $a>e^{-1}$
+\item $a<e^{-1}$
+\item $0<a<e^{-1}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+函数 \(1/(xe^{-x}-a)\) 在整条实轴连续，当且仅当
+分母 \(xe^{-x}-a\) 对任意实数 \(x\) 都非零。
+记 \(g(x)=xe^{-x}\)，
+\[
+g'(x)=e^{-x}(1-x),
+\]
+故 \(g\) 在 \(x=1\) 取全局最大值 \(1/e\)，
+且 \(g(x)\to-\infty\) 当 \(x\to-\infty\)。
+所以 \(g(\mathbb R)=(-\infty,1/e]\)。
+若 \(a\) 在此范围内必有分母零点；
+因此唯一可行范围是
+\[
+\boxed{a>e^{-1}},
+\]
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·20}{68}
+设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f'(x)>0,\ f(0)=1$。则当 $x\in(0,1)$ 时，有（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(x)<e^{f(x)-1}$
+\item $f(x)>e^{f(x)-1}$
+\item $f(x)<e^{-f(x)+1}$
+\item $f(x)>e^{f(x)+1}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f'(x)>0\)，
+\(f(x)>f(0)=1\) 对所有 \(x\in(0,1)\) 成立。
+令 \(u=f(x)-1>0\)，
+利用基本严格不等式 \(e^u>1+u\)，得
+\[
+e^{f(x)-1}>1+[f(x)-1]=f(x).
+\]
+所以
+\(\boxed{f(x)<e^{f(x)-1}}\)，
+选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·21}{68}
+证明：当 $x>0$ 时，
+$\displaystyle0<\frac1x-\frac1{e^x-1}<\frac12$。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(x>0\)，\(e^x>1+x\)，从而 \(1/x-1/(e^x-1)>0\)。
+另一方面，由恒等式
+\[
+\frac12-\left(\frac1x-\frac1{e^x-1}\right)
+=\frac{(x-2)e^x+x+2}{2x(e^x-1)} ,
+\]
+只需证明分子 \(G(x)=(x-2)e^x+x+2\) 为正。
+有 \(G(0)=G'(0)=0\)，且 \(G''(x)=xe^x>0\)，故 \(G'>0\)、
+\(G>0\) 在 \(x>0\) 上成立。由此得到 \(\boxed{0<1/x-1/(e^x-1)<1/2}\)。
+
+也可沿用第18题。记 \(h(x)=1/x-1/(e^x-1)\)（\(x\ne0\)），
+代数恒等式 \(h(-x)=1-h(x)\) 对 \(x>0\) 成立。
+由负半轴的值域为 \((1/2,1)\)，立即得到正半轴的值域恰为
+\((0,1/2)\)。
+\end{solution}
+
+
+\problem{强化高数第6章·22（1）}{68}
+设函数 $f(x)$ 在 $[0,2]$ 上一阶可导，$f(0)=0$，且 $f(x)$
+在 $x=x_0\in(0,2)$ 处取得最大值 $Mx_0$，又 $f'(x)\le M$。
+证明：对 $x\in[0,x_0]$，有 $f(x)=Mx$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(g(x)=Mx-f(x)\)。
+函数 \(g\) 在 \([0,x_0]\) 上连续，在 \((0,x_0)\) 内有
+\(g'(x)=M-f'(x)\ge0\)，故由拉格朗日中值定理，
+\(g\) 在 \([0,x_0]\) 上单调不减。
+又
+\(g(0)=M\cdot0-f(0)=0\)，且
+\(g(x_0)=Mx_0-f(x_0)=0\)。
+非减函数在区间两端相等，只能在整个区间恒为零。
+故
+\[
+\boxed{f(x)=Mx},\quad0\le x\le x_0.
+\]
+\end{solution}
+
+
+\problem{强化高数第6章·22（2）}{68}
+在第22题条件下，证明 $M=0$。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问，
+\(f(x)=Mx\) 在 \([0,x_0]\) 成立，
+所以 \(f'(x)=M\) 对 \(0<x<x_0\) 成立。
+因题给 \(x_0\in(0,2)\) 且 \(f\) 在此处可导，
+左导数等于 \(M\)，故 \(f'(x_0)=M\)。
+另一方面，\(x_0\) 是 \(f\) 在 \([0,2]\) 的内部最大值点，
+由 Fermat 定理 \(f'(x_0)=0\)。
+两式合并得 \(\boxed{M=0}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·23}{69}
+设 $0<a<b$，证明
+$\displaystyle\ln\frac ba>\frac{2(b-a)}{a+b}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(s=b/a>1\)，并记 \(H(s)=\ln s-2(s-1)/(s+1)\)。
+由于
+\[
+H'(s)=\frac1s-\frac4{(s+1)^2}=\frac{(s-1)^2}{s(s+1)^2}>0,\qquad H(1)=0,
+\]
+故 \(H(b/a)>0\)，即 \(\boxed{\ln(b/a)>2(b-a)/(a+b)}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·24}{69}
+设 $x\in(-1,1)$，证明
+$\displaystyle x\ln\frac{1+x}{1-x}+\cos x\ge1+\frac{x^2}2$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(u=|x|\in[0,1)\)。有
+\[
+x\ln\frac{1+x}{1-x}=2u\int_0^u\frac{\mathrm dt}{1-t^2}\ge2u^2 .
+\]
+又 \(1-\cos x=2\sin^2(x/2)\le x^2/2\)。
+两式相加得到
+\[
+x\ln\frac{1+x}{1-x}+\cos x\ge1+\frac{3x^2}{2}\ge1+\frac{x^2}{2}.
+\]
+等号仅在 \(x=0\) 成立。
+\end{solution}
+
+
+\problem{强化高数第6章·25}{69}
+设 $x>0$，证明
+$\displaystyle(x^2-1)\ln x\ge(x-1)^2$。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(x>0\)，经典对数均值不等式给
+\[
+\ln x
+\begin{cases}
+\ge 2(x-1)/(x+1),&x\ge1,\\
+\le 2(x-1)/(x+1),&0<x\le1.
+\end{cases}
+\]
+它可由
+\(h(x)=\ln x-2(x-1)/(x+1)\) 的导数
+\(h'(x)=(x-1)^2/[x(x+1)^2]\ge0\)
+及 \(h(1)=0\) 推得。
+由于 \(x^2-1\) 在 \(x>1\) 为正、在 \(x<1\) 为负，
+两种情况下乘以 \(x^2-1\) 后均得到
+\[
+(x^2-1)\ln x
+\ge2(x-1)^2\ge\boxed{(x-1)^2}.
+\]
+等号仅在 \(x=1\) 成立。
+\end{solution}
+
+
+\problem{强化高数第6章·26}{69}
+设 $0<x<1$，证明
+$\displaystyle(1+x)\ln^2(1+x)<x^2$。
+\end{tcolorbox}
+
+\begin{solution}
+令
+\(h(x)=x/\sqrt{1+x}-\ln(1+x)\)，\(0<x<1\)。
+有 \(h(0)=0\)，且
+\[
+h'(x)=\frac{1+x/2-\sqrt{1+x}}{(1+x)^{3/2}}>0,
+\]
+因为严格凹函数 \(\sqrt{1+x}<1+x/2\)（\(x>0\)）。
+故
+\[
+0<\ln(1+x)<\frac{x}{\sqrt{1+x}}.
+\]
+两边平方并乘正数 \(1+x\)，得
+\[
+\boxed{(1+x)\ln^2(1+x)<x^2}.
+\]
+事实上同样证明适用于所有 \(x>0\)。
+\end{solution}
+
+
+\problem{强化高数第6章·27}{69}
+设 $b>a>0$，函数 $f(x)$ 在 $[a,b]$ 上可导，且
+$f'(x)<\dfrac{2f(x)}x$。
+则当 $x\in(a,b)$ 时，有不等式（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a^2f(x)<x^2f(a)$
+\item $b^2f(x)<x^2f(b)$
+\item $x^2f(x)<a^2f(a)$
+\item $x^2f(x)>b^2f(b)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(g(t)=f(t)/t^2\)。由假设
+\[
+g'(t)=\frac{tf'(t)-2f(t)}{t^3}<0 \qquad (a<t<b).
+\]
+因此 \(g(a)>g(x)>g(b)\)。乘以正数后，
+\(a^2f(x)<x^2f(a)\)，而 \(b^2f(x)>x^2f(b)\)，分别确认 (A) 和排除 (B)。
+再取 \(f\equiv1\)，则 \(f'=0<2/t\)，但 (C)、(D) 均不成立。
+故唯一正确项为 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·28}{69}
+若方程 $\ln x=kx$ 有两个实根，则常数 $k$ 的取值范围为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0<k<1$
+\item $0<k<\frac1e$
+\item $1<k<e$
+\item $\frac1e<k<e$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+方程 \(\ln x=kx\) 的实根需 \(x>0\)，
+相当于
+\[
+k=\frac{\ln x}{x}=:h(x).
+\]
+求导
+\(h'(x)=(1-\ln x)/x^2\)，故
+\(h\) 在 \((0,e)\) 增、在 \((e,\infty)\) 减；
+且
+\(h(1)=0,\ h(e)=1/e,\ \lim_{x\to\infty}h(x)=0^+\)。
+于是水平线 \(y=k\) 与曲线恰有两个不同交点的充要条件是
+\[
+\boxed{0<k<\frac1e},
+\]
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第6章·29（1）}{69}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上二阶导数连续，$f(1)\le0$，
+且 $\displaystyle\lim_{x\to\infty}[f(x)-|x|]=0$。
+证明：存在 $\xi\in(1,+\infty)$，使 $f'(\xi)>1$。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\to+\infty\) 时 \(|x|=x\)，题给
+\(f(x)-x\to0\)。
+因此存在充分大的 \(R>1\) 使
+\(f(R)-R>-\frac12\)，且题给 \(f(1)\le0\)。
+于是
+\[
+\frac{f(R)-f(1)}{R-1}
+>\frac{R-\frac12}{R-1}
+=1+\frac1{2(R-1)}>1.
+\]
+对 \(f\) 在 \([1,R]\) 应用 Lagrange 中值定理，
+存在 \(\xi\in(1,R)\subset(1,\infty)\)
+满足
+\[
+\boxed{f'(\xi)>1}.
+\]
+\end{solution}
+
+
+\problem{强化高数第6章·29（2）}{69}
+承第29题，证明：存在 $\eta\in(-\infty,+\infty)$，使 $f''(\eta)=0$。
+\end{tcolorbox}
+
+\begin{solution}
+原印极限记作 \(x\to\infty\)。若按双向无穷远 \(|x|\to\infty\) 理解，
+则对 \(R\to+\infty\)，\(f(R)=R+o(1)\)、\(f(-R)=R+o(1)\)。
+由第（1）问，某点 \(\xi>1\) 有 \(f'(\xi)>1\)。
+在 \([\xi,R]\) 用中值定理，
+斜率 \([f(R)-f(\xi)]/(R-\xi)\to1\)，故取 \(R\) 充分大可得 \(v>\xi\) 使 \(f'(v)<f'(\xi)\)。
+于是 \(f''\) 在 \((\xi,v)\) 的某点为负。
+再在 \([-R,0]\) 上用中值定理，斜率 \([f(0)-f(-R)]/R\to-1\)，
+故可得 \(u<0\) 使 \(f'(u)<f'(\xi)\)，从而 \(f''\) 在 \((u,\xi)\) 的某点为正。
+由 \(f''\) 连续，必有一点 \(\boxed{f''(\eta)=0}\)。
+
+若只要求 \(x\to+\infty\)，取 \(f(x)=x-e^{1-x}\)。
+它满足 \(f(1)=0\) 和右侧极限条件，但 \(f''(x)=-e^{1-x}<0\) 恒成立。
+所以在这种读法下，第（2）问需要补上左侧无穷远条件。
+\end{solution}
+
+
+\problem{强化高数第6章·30（1）}{69}
+设函数 $f(x)$ 在 $[-a,a]$（$a>0$）上二阶可导，
+$f(-a)=-1,\ f(a)=1,\ f'(-a)=f'(a)=0$，且 $|f''(x)|\le1$。证明
+$f'(x)\le a-|x|$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f'(-a)=0\)、\(|f''|\le1\)，
+对任意 \(x\in[-a,a]\) 对 \(f'\) 应用中值定理，
+\[
+f'(x)-f'(-a)\le x+a,
+\]
+故 \(f'(x)\le x+a\)。
+同理由 \(f'(a)=0\) 得
+\[
+f'(x)-f'(a)\le a-x,
+\]
+故 \(f'(x)\le a-x\)。
+合并得到
+\[
+\boxed{f'(x)\le\min(x+a,a-x)=a-|x|}.
+\]
+\end{solution}
+
+
+\problem{强化高数第6章·30（2）}{69}
+在第30题条件下，证明 $a>\sqrt2$。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问，
+\[
+2=f(a)-f(-a)=\int_{-a}^a f'(x)\,dx
+\le\int_{-a}^a(a-|x|)\,dx=a^2.
+\]
+故 \(a\ge\sqrt2\)。
+若等号成立，因连续函数
+\(a-|x|-f'(x)\ge0\) 的积分为零，
+就必须对全部 \(x\in[-a,a]\) 有
+\(f'(x)=a-|x|\)。
+但 \(a-|x|\) 在零点不可导，
+而 \(f''(0)\) 题设存在（\(f\) 二阶可导），
+这是矛盾。
+所以等号不可能，最终
+\[
+\boxed{a>\sqrt2}.
+\]
+
+这个下界也是最优的。任给 \(a>\sqrt2\)，取
+\[
+g_\varepsilon(x)=\sqrt{a^2+\varepsilon^2}-\sqrt{x^2+\varepsilon^2},
+\qquad -a\le x\le a .
+\]
+它在两端为零，且 \(|g_\varepsilon'|\le1\)。
+当 \(\varepsilon\downarrow0\) 时，它一致趋于 \(a-|x|\)：
+每个被根式近似的绝对值与该根式的差至多为 \(\varepsilon\)。
+故可取 \(\varepsilon>0\) 使 \(J_\varepsilon=\int_{-a}^a g_\varepsilon>2\)。
+令 \(f(x)=-1+2\int_{-a}^x g_\varepsilon(t)\,\mathrm dt/J_\varepsilon\)，
+则 \(f(\pm a)=\pm1\)、\(f'(\pm a)=0\)，且 \(|f''|\le2/J_\varepsilon<1\)。
+因此每个 \(a>\sqrt2\) 都有满足题设的例子。
+\end{solution}
+

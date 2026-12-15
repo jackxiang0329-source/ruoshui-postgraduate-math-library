@@ -1,0 +1,194 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学三第四套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学三 · 第四套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学三\enspace·\enspace 第四套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $a_n>0$，且 $\sum_{n=1}^\infty a_n$ 收敛。下列级数中必收敛的是}
+\choice{$\sum\sqrt{a_n}$}{$\sum\sqrt{a_na_{n+1}}$}{$\sum na_n$}{$\sum a_n/a_{n+1}$}
+\medskip
+\question{2}{设 $f$ 在实轴上可导，且 $0\le f'(x)\le1/2$ 对所有 $x$ 成立。方程 $f(x)=x$ 的不同实根个数为}
+\choice{$0$}{$2$}{无穷多个}{$1$}
+\medskip
+\question{3}{设某商品的需求量 $q(p)>0$ 在价格区间 $(a,b)$ 上连续可导且严格递减。定义价格 $p$ 时的消费者剩余 $S(p)=\int_p^b q(t)\dd t$，假定积分存在。下列结论必成立的是}
+\choice{$S'(p)=-q(p)$ 且 $S$ 严格凸}{$S'(p)=q(p)$}{$S$ 严格凹}{$S(p)/q(p)$ 恒为常数}
+\medskip
+\question{4}{设 $D=\{(x,y):0\le x,y\le1,\ x+y\ge1\}$。则 $\displaystyle\iint_D\frac{1}{(x+y)^2}\dd x\dd y=$}
+\choice{$\ln2$}{$2\ln2-1$}{$1-\ln2$}{$1/2$}
+\medskip
+\question{5}{设 $A$ 为非空实方阵，满足 $A^2=A+I$。下列结论必成立的是}
+\choice{$A$ 不可逆}{$\operatorname{tr}A\ne0$}{$A$ 必为实对称矩阵}{$A$ 的阶数必为偶数}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $A$ 为三阶实对称矩阵，且当 $x_1+x_2+x_3=0$ 时恒有 $x^TAx=0$。下列结论必成立的是}
+\choice{$A=0$}{$A$ 正定}{$\operatorname{rank}A\le2$}{$\operatorname{rank}A=2$}
+\medskip
+\question{7}{设 $A$ 为三阶实矩阵，满足 $A^T=-A$，且 $\operatorname{tr}(A^TA)=8$。则 $\det(I_3+A)=$}
+\choice{$3$}{$5$}{$4$}{$9$}
+\medskip
+\question{8}{事件 $A,B$ 独立，$P(A)=1/2,P(B)=1/3$。记 $C=A\cup B$，则
+\[
+P(A\cap B\mid C)-P(A\mid C)P(B\mid C)=
+\]}
+\choice{$-1/8$}{$0$}{$1/8$}{$-1/6$}
+\medskip
+\question{9}{独立随机变量 $X\sim N(0,1)$、$Y\sim N(0,4)$。则 $P(Y>|X|)$ 等于}
+\choice{$1/4$}{$1/2$}{$\arctan(1/2)/\pi$}{$1/2-\arctan(1/2)/\pi$}
+\medskip
+\question{10}{设 $X_1,\ldots,X_9$ 是来自 $N(\mu,4)$ 总体的简单随机样本，$S^2=\frac18\sum_{i=1}^9(X_i-\bar X)^2$，$S$ 为其正平方根。则 $3(\bar X-\mu)/S$ 服从}
+\choice{$t(9)$}{$\chi^2(8)$}{$N(0,1)$}{$t(8)$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{设 $f(x,y)=\ln(1+xy)/(xy)$（$xy\ne0,\ xy>-1$），若在坐标轴上取同一常数 $a$，使补定义后的函数在 $xy>-1$ 的区域内连续，则 $a=$\ansline。}
+\bigskip
+\question{12}{设 $f$ 在 $[0,+\infty)$ 连续，且 $\int_0^x f(t)\dd t=x^2/(1+x)$。则 $\displaystyle\int_0^1 f(x)/(1+x)\dd x=$\ansline。}
+\bigskip
+\question{13}{设 $f(x,y)=\ln(1+x^2+y^2)$。在直线 $y=2x$ 上，函数 $f_x(x,y)$ 对 $x$ 的导数在 $x=1$ 处为\ansline。}
+\bigskip
+\question{14}{设数列满足一阶常系数线性差分方程 $a_{n+1}=\frac23a_n+5$，$a_0=3$。则通项 $a_n=$\ansline。}
+\bigskip
+\question{15}{设 $A,B$ 均为三阶实方阵，$\det A=2$。则 $\displaystyle\det\begin{pmatrix}A&AB\\ B&B^2+I_3\end{pmatrix}=$\ansline。}
+\bigskip
+\question{16}{设 $X_1,X_2,X_3,X_4$ 相互独立且均服从参数 $1/3$ 的伯努利分布。令 $T=\sum_{i=1}^3\boldsymbol1_{\{X_i\ne X_{i+1}\}}$，则 $DT=$\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）计算下列反常积分，并说明其收敛性：
+\begin{enumerate}\item $I=\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{(1+x)^2}\dd x$；\item $J=\displaystyle\int_0^{+\infty}\frac{\ln^2(1+x)}{(1+x)^2}\dd x$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $y'=1+|y|$，$y(0)=-1$。\begin{enumerate}\item 求实轴上的解，证明其唯一性。\item 判断解在满足 $y(x)=0$ 的点处是否二阶可导。\item 求 $\int_0^{\ln4}|y(x)|\dd x$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）设 $f(x,y)=(x^2+y^2-1)^2+x^2$。
+\begin{enumerate}\item 求 $f$ 的全部驻点。\item 判定各驻点是否为极值点。\item 求 $f$ 在 $\mathbb R^2$ 上的最小值，并判断最大值是否存在。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $D=\{(x,y):(x^2+y^2)^2\le2(x^2-y^2)\}$。\begin{enumerate}\item 写出极坐标下的区域，计算面积。\item 求 $\iint_D(x^2+y^2)\dd x\dd y$ 和 $\iint_D(x^2-y^2)\dd x\dd y$，说明为何交换 $x,y$ 不能判定后一积分为零。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $A(t)=\begin{pmatrix}1&1&0\\0&t&1\\0&0&2\end{pmatrix}$，$t\in\mathbb R$。\begin{enumerate}\item 求全部特征值，分类讨论能否相似对角化，并在可对角化时构造三个线性无关的特征向量。\item 在 $t=1$ 时求 $A(1)^n$（$n\ge1$）。\item 判定 $2^{-n}A(1)^n$ 的极限及其秩。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$ 独立同分布，且
+\[P(X_i=0)=\frac14,\quad P(X_i=1)=\frac12,\quad P(X_i=2)=\frac14.\]
+记 $S_n=\sum_{i=1}^nX_i$。
+\begin{enumerate}\item 求 $E(X_i)$ 与 $D(X_i)$。\item 求 $S_n$ 的分布律及 $P(S_n=n)$。\item 利用中心极限定理近似计算 $P(180\le S_{200}\le220)$（不作连续性修正，已知 $\Phi(2)\approx0.97725$）。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&D&A&C&B&C&B&A&D&D\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$1$&$\ln2-3/8$&$-2/9$&$15-12(2/3)^n$&$2$&$68/81$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。由 $2\sqrt{a_na_{n+1}}\le a_n+a_{n+1}$，比较判别法给出 B。取 $a_n=1/n^2$，原级数收敛，而 A、C 均为调和级数，D 的通项趋于1，故其余选项均不恒成立。}
+\medskip
+\answer{2}{\textbf{答案：}D。记 $h(x)=f(x)-x$，则 $h'(x)\le-1/2$。由中值定理，对 $x>0$ 有 $h(x)\le h(0)-x/2$，对 $x<0$ 有 $h(x)\ge h(0)-x/2$，故两端分别趋于负、正无穷。介值定理保证至少一根，严格递减保证至多一根。}
+\medskip
+\answer{3}{\textbf{答案：}A。变下限积分求导得 $S'(p)=-q(p)<0$，且该导数严格递增，因此 $S$ 严格凸。注意严格递减不必推出 $q'$ 处处严格负。B、C 与上述结论矛盾；取 $a=0,b=1,q(p)=1-p$，则 $S/q=(1-p)/2$ 非常数，排除 D。}
+\medskip
+\answer{4}{\textbf{答案：}C。固定 $x$，$1-x\le y\le1$。先对 $y$ 积分得 $1-1/(1+x)$，再积分 $\int_0^1[1-1/(1+x)]\dd x=1-\ln2$。被积函数在闭区域内连续，累次积分合法。}
+\medskip
+\answer{5}{\textbf{答案：}B。由 $A(A-I)=I$，$A$ 可逆。记 $r_\pm=(1\pm\sqrt5)/2$，每个特征值均为 $r_+$ 或 $r_-$。若阶数为 $n$，$r_+$ 的代数重数为 $k$，则迹为 $[n+(2k-n)\sqrt5]/2$。若为0，$2k=n$ 时推出 $n=0$，否则推出 $\sqrt5$ 为有理数，均矛盾。取 $A=(r_+)$ 排除 D；取 $A=\begin{pmatrix}r_+&1\\0&r_-\end{pmatrix}$，直接乘法（利用 $r_++r_-=1$）验证条件而不对称，排除 C。}
+\medskip
+\answer{6}{\textbf{答案：}C。取
+\[
+u=(1,-1,0)^T,\quad v=(1,1,-2)^T,\quad w=(1,1,1)^T.
+\]
+由题设 $u^TAu=v^TAv=(u+v)^TA(u+v)=0$。展开最后一个等式并利用对称性，得 $2u^TAv=0$。令 $P=(u,v,w)$，三列两两正交且非零，故 $P$ 可逆。因此 $P^TAP$ 为 $\begin{pmatrix}0&0&b\\0&0&c\\b&c&d\end{pmatrix}$，前两列线性相关，秩至多2。可逆矩阵左右乘不改变秩，故 $\operatorname{rank}A\le2$。取 $A=0$ 排除 B、D；取 $A=\boldsymbol 1\boldsymbol 1^T$ 排除 A（其中 $\boldsymbol 1=(1,1,1)^T$）。}
+\medskip
+\answer{7}{\textbf{答案：}B。写 $A=\begin{pmatrix}0&a&b\\-a&0&c\\-b&-c&0\end{pmatrix}$，则 $2(a^2+b^2+c^2)=8$。直接展开 $\det(I+A)=1+a^2+b^2+c^2=5$。}
+\medskip
+\answer{8}{\textbf{答案：}A。$P(C)=1/2+1/3-1/6=2/3$。由条件概率公式，$P(A\mid C)=3/4$、$P(B\mid C)=1/2$、$P(A\cap B\mid C)=1/4$。故所求差值为 $1/4-(3/4)(1/2)=-1/8$。无条件独立并不保证给定并集后仍独立。}
+\medskip
+\answer{9}{\textbf{答案：}D。令 $Z=Y/2$，则 $(X,Z)$ 的联合密度为 $(2\pi)^{-1}e^{-(x^2+z^2)/2}$。条件 $z>|x|/2$ 在极坐标中对应角度 $\alpha<\theta<\pi-\alpha$，其中 $\alpha=\arctan(1/2)$。径向积分 $\int_0^\infty re^{-r^2/2}\dd r=1$，故概率为 $(\pi-2\alpha)/(2\pi)$。}
+\medskip
+\answer{10}{\textbf{答案：}D。正态总体下，$3(\bar X-\mu)/2$ 服从标准正态分布，$8S^2/4\sim\chi^2(8)$，且两者相互独立。由 $t$ 分布的定义，所给统计量服从自由度为8的 $t$ 分布。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$1$。令 $t=xy$。由于 $\lim_{t\to0}\ln(1+t)/t=1$，且乘积 $xy$ 在各点连续，故在任意轴上点处的极限均为1。轴外函数连续；将轴上值统一补为1即可连续，且该取值唯一。}
+\medskip
+\answer{12}{\textbf{答案：}$\ln2-3/8$。由微积分基本定理，$f(x)=1-(1+x)^{-2}$（零点取右导数，连续性保证取值）。故积分为 $\int_0^1[(1+x)^{-1}-(1+x)^{-3}]\dd x=\ln2-3/8$。}
+\medskip
+\answer{13}{\textbf{答案：}$-2/9$。先对独立变量求偏导 $f_x=2x/(1+x^2+y^2)$，然后沿直线限制为 $2x/(1+5x^2)$。求导得 $2(1-5x^2)/(1+5x^2)^2$，代入1为 $-2/9$。必须区分先求偏导再限制，与先限制再求导。}
+\medskip
+\answer{14}{\textbf{答案：}$15-12(2/3)^n$。常数特解为15。两边减去15得到 $a_{n+1}-15=\frac23(a_n-15)$，故 $a_n-15=(a_0-15)(2/3)^n$，即所求通项。}
+\medskip
+\answer{15}{\textbf{答案：}$2$。将后面三列分别减去前面三列按 $B$ 的相应列系数组成的线性组合，相当于右乘块矩阵 $\begin{pmatrix}I_3&-B\\0&I_3\end{pmatrix}$，其行列式为1。所得矩阵为 $\begin{pmatrix}A&0\\B&I_3\end{pmatrix}$，故行列式为 $\det A=2$。不要求 $B$ 可逆。}
+\medskip
+\answer{16}{\textbf{答案：}$68/81$。记 $I_i=\boldsymbol1_{\{X_i\ne X_{i+1}\}}$，则 $EI_i=4/9$、$DI_i=20/81$。$I_1,I_3$ 依赖互不相交的独立变量，故独立；相邻两个指示变量同时为1当且仅当三次结果为010或101，其概率为 $(2/3)^2(1/3)+(1/3)^2(2/3)=2/9$，协方差为 $2/9-16/81=2/81$。展开和的方差得 $3\cdot20/81+2\cdot2\cdot2/81=68/81$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{令 $u=\ln(1+x)$，则 $\dd x=e^u\dd u$。
+\par （1）对有限上限先换元、再分部积分，得到
+\[I=\int_0^{+\infty}ue^{-u}\dd u=\left[-(u+1)e^{-u}\right]_0^{+\infty}=1.\]
+因为 $\lim_{u\to+\infty}(u+1)e^{-u}=0$，故积分收敛。（5分）
+\par （2）类似地，分部积分得
+\[J=\int_0^{+\infty}u^2e^{-u}\dd u=\left[-u^2e^{-u}\right]_0^{+\infty}+2I=2.\]
+其中 $\lim_{u\to+\infty}u^2e^{-u}=0$，且第一问已证明 $I$ 收敛，故 $J$ 收敛。（5分）}
+\bigskip
+\answer{18}{（1）任一解满足 $y'\ge1$，严格递增，且由中值定理 $y(x)\ge-1+x$（$x\ge0$），故必有唯一零点 $b>0$（若解定义在整个实轴）。在负值区间 $y'=1-y$，初值给出 $y=1-2e^{-x}$，零点必须为 $b=\ln2$。在正值区间 $y'=1+y$，以 $y(b)=0$ 为初值，得 $y=e^{x-b}-1$。因此\[y(x)=\begin{cases}1-2e^{-x},&x\le\ln2,\\ e^x/2-1,&x>\ln2.\end{cases}\]两段在连接点值均为0、导数均为1，故拼接后在实轴上连续可微且满足方程与初值，存在性成立；上述推导证明任一实轴解必为此式。对于有限区间的解，负值分支的显式公式同样确定到零点，正值分支也唯一，故不存在其他局部延拓。（6分）\par （2）$y'$ 在连接点连续，左、右导数分别为 $-1,1$，故二阶导数不存在。（3分）\par （3）负值段积分为 $\int_0^{\ln2}(2e^{-x}-1)\dd x=1-\ln2$，正值段积分为 $\int_{\ln2}^{\ln4}(e^x/2-1)\dd x=1-\ln2$，故结果为 $2-2\ln2$。（3分）}
+\bigskip
+\clearpage
+\answer{19}{（1）记 $r=x^2+y^2-1$。由
+\[f_x=2x(2r+1),\qquad f_y=4yr,\]
+令两式同时为零：若 $y\ne0$，则 $r=0,x=0,y=\pm1$；若 $y=0$，则 $x=0$ 或 $x=\pm1/\sqrt2$。全部驻点为 $(0,0),(0,\pm1),(\pm1/\sqrt2,0)$。（4分）
+\par （2）二阶偏导数为
+\[f_{xx}=4r+8x^2+2,\quad f_{yy}=4r+8y^2,\quad f_{xy}=8xy.\]
+原点处 $f_{xx}=-2,f_{yy}=-4,f_{xy}=0$，是严格极大值点。在 $(0,\pm1)$ 处，$f_{xx}=2,f_{yy}=8,f_{xy}=0$，是严格极小值点。在 $(\pm1/\sqrt2,0)$ 处，$f_{xx}=4,f_{yy}=-2,f_{xy}=0$，故不是极值点。（5分）
+\par （3）原式为两个非负项之和，当且仅当 $(x,y)=(0,\pm1)$ 时为零，所以全局最小值为零。令 $x=0,y\to+\infty$，函数值趋于正无穷，故最大值不存在。（3分）}
+\bigskip
+\answer{20}{（1）除原点外，$r^2\le2\cos2\theta$，故 $\cos2\theta\ge0$，角度可取 $[-\pi/4,\pi/4]$ 与 $[3\pi/4,5\pi/4]$，且 $0\le r\le\sqrt{2\cos2\theta}$。两叶除原点外不重叠，面积为\[2\int_{-\pi/4}^{\pi/4}\cos2\theta\dd\theta=2.\]（4分）\par （2）利用两叶中心对称，\begin{align*}I_1&=2\int_{-\pi/4}^{\pi/4}\int_0^{\sqrt{2\cos2\theta}}r^3\dd r\dd\theta\\&=2\int_{-\pi/4}^{\pi/4}\cos^22\theta\dd\theta=\pi/2,\\I_2&=2\int_{-\pi/4}^{\pi/4}\cos^32\theta\dd\theta=4/3.\end{align*}第二个等式用 $\cos^32\theta=\cos2\theta(1-\sin^22\theta)$ 换元。由于 $D$ 在除原点外满足 $x^2>y^2$，交换坐标将其移入 $y^2>x^2$ 的区域，不保持积分域；因此不能利用反对称性判零。实际 $I_2>0$。（8分）}
+\bigskip
+\clearpage
+\answer{21}{（1）由上三角形式，特征值为 $1,t,2$（计代数重数）。$t\ne1,2$ 时互异，特征向量分别可取 $e_1$、$(1,t-1,0)^T$、$(1,1,2-t)^T$；直接代入可验证，其列组成上三角矩阵，行列式为 $(t-1)(2-t)\ne0$。$t=1$ 时特征值1的代数重数为2，而 $(A-I)x=0$ 强制 $x_2=x_3=0$，基础解系仅含一个向量；$t=2$ 时 $(A-2I)x=0$ 强制 $x_3=0,x_2=x_1$，基础解系也仅含一个向量。因此这两种情形不可对角化。（5分）\par （2）记 $M=A(1)$，归纳得到\[M^n=\begin{pmatrix}1&n&2^n-1-n\\0&1&2^n-1\\0&0&2^n\end{pmatrix}.\]当 $n=1$ 成立；若对 $n$ 成立，右乘 $M$，$(1,2)$ 元为 $1+n$，$(2,3)$ 元为 $1+2(2^n-1)=2^{n+1}-1$，$(1,3)$ 元为 $n+2(2^n-1-n)=2^{n+1}-1-(n+1)$，其余各元亦符合，故归纳成立。（5分）\par （3）由 $n/2^n\to0$，逐元取极限为 $\begin{pmatrix}0&0&1\\0&0&1\\0&0&1\end{pmatrix}$，只有第三列非零，秩为1。（2分）}
+\bigskip
+\answer{22}{（1）$E(X_i)=1$，$E(X_i^2)=3/2$，故 $D(X_i)=1/2$。（3分）
+\par （2）每个 $X_i$ 服从参数为 $2,1/2$ 的二项分布，可用两个独立的伯努利试验成功次数之和表示。由各 $X_i$ 独立，$S_n$ 的分布与 $2n$ 次独立伯努利试验成功总次数的分布相同，故 $S_n\sim B(2n,1/2)$，即
+\[P(S_n=k)=\binom{2n}{k}2^{-2n},\quad k=0,1,\ldots,2n.\]
+特别地，$P(S_n=n)=\binom{2n}{n}2^{-2n}$。（5分）
+\par （3）$E(S_{200})=200$，$D(S_{200})=100$。由中心极限定理，$(S_{200}-200)/10$ 近似服从标准正态分布。因此
+\begin{align*}P(180\le S_{200}\le220)&\approx\Phi(2)-\Phi(-2)\\&=2\Phi(2)-1\approx0.9545.\end{align*}
+这是不作连续性修正的近似值。（4分）}
+\bigskip
+\end{document}

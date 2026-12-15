@@ -1,0 +1,490 @@
+% 原书章节重排：第十五章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/线性代数/12-二次型基础综合与拓展81-83.tex
+% !TeX encoding = UTF-8
+% 《李林880题 数学一》第十五章《二次型》，原PDF第81--83页（书页74--76）。
+% 正交标准形、可逆线性变换的规范形分别核算，避免混同。
+\section{第十五章：二次型基础、综合与拓展}
+
+\problem{第十五章·基础选择(1)}{81}
+二次型 \(f(x_1,x_2,x_3)=x_1x_2+x_2x_3+x_1x_3\) 的矩阵是哪一个？
+\[
+\begin{aligned}
+\text{A. }&E_3,&
+\text{B. }&\begin{pmatrix}0&1/2&1/2\\1/2&0&1/2\\1/2&1/2&0\end{pmatrix},\\
+\text{C. }&\begin{pmatrix}1&1/2&1/2\\1/2&1&1/2\\1/2&1/2&1\end{pmatrix},&
+\text{D. }&\begin{pmatrix}1/2&1&1\\1&1/2&1\\1&1&1/2\end{pmatrix}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+由 \(f=x^{\mathsf T}Ax\) 中交叉项系数为 \(2a_{ij}\)，得
+\[
+\boxed{A=\begin{pmatrix}0&1/2&1/2\\1/2&0&1/2\\1/2&1/2&0\end{pmatrix}}.
+\]
+选 B。
+\end{solution}
+
+
+\problem{第十五章·基础选择(2)}{81}
+选出二次型 \(f=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2\) 的一个标准形。
+\[
+\begin{aligned}
+\text{A. }&y_1^2+y_2^2+y_3^2,& \text{B. }&2y_1^2+\tfrac32y_2^2,\\
+\text{C. }&y_1^2+y_2^2-y_3^2,& \text{D. }&2y_1^2+\tfrac32y_2^2+y_3^2.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x_1-x_2,\ v=x_2-x_3\)，则
+\[
+f=u^2+v^2+(u+v)^2=2(u+v/2)^2+\tfrac32v^2.
+\]
+取 \(y_1=u+v/2,\ y_2=v,\ y_3=x_3\)，由 \(y\) 可依次求回 \(x_3,x_2,x_1\)，故变换可逆。
+由此得到标准形 \(\boxed{2y_1^2+\tfrac32 y_2^2}\)，选 B。
+其规范形为 \(z_1^2+z_2^2\)；若限定正交变换，标准形可取 \(3y_1^2+3y_2^2\)。
+\end{solution}
+
+
+\problem{第十五章·基础选择(3)}{81}
+设 \(A=\operatorname{diag}(1,2,3)\)，\(B=\operatorname{diag}(2,3,1)\)。
+从下列选项中给出合同变换矩阵 \(P\)（使 \(P^{\mathsf T}AP=B\)）。
+\[
+\begin{aligned}
+\text{A. }&\begin{pmatrix}1&0&0\\0&0&1\\1&0&0\end{pmatrix},&
+\text{B. }&\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\\
+\text{C. }&\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},&
+\text{D. }&\begin{pmatrix}0&0&1\\1&0&0\\0&0&1\end{pmatrix}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+把原标准基按 \(e_2,e_3,e_1\) 排列，取
+\(\boxed{P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}}\)。
+它正交，且 \(P^{\mathsf T}AP=\operatorname{diag}(2,3,1)=B\)，选 B。
+\end{solution}
+
+
+\problem{第十五章·基础选择(4)}{81}
+对 \(n\) 阶方阵 \(A\)，交换第 \(i,j\) 列，再交换第 \(i,j\) 行得到 \(B\)。判断 \(A,B\) 的等价、相似与合同关系。
+\begin{enumerate}[label=\Alph*.,nosep]
+\item 等价、相似且合同；
+\item 相似、合同但不等价；
+\item 相似但不合同；
+\item 等价但不相似。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 \(P\) 为交换 \(e_i,e_j\) 的置换矩阵，\(P^{-1}=P^{\mathsf T}=P\)，于是
+\(B=PAP=P^{-1}AP=P^{\mathsf T}AP\)。因此三种关系全部成立，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十五章·基础选择(5)}{81}
+求
+\(f=x_1^2+4x_2^2+4x_3^2-4x_1x_2+4x_1x_3-8x_2x_3\)
+的规范形。
+\[
+\begin{aligned}
+\text{A. }&z_1^2,&\text{B. }&z_1^2-z_2^2,\\
+\text{C. }&z_1^2+z_2^2+z_3^2,&\text{D. }&z_1^2+z_2^2-z_3^2.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+逐项对照可见 \(f=(x_1-2x_2+2x_3)^2\)。取
+\(z_1=x_1-2x_2+2x_3,\ z_2=x_2,\ z_3=x_3\)。
+其变换矩阵为主对角元全为1的上三角矩阵，故可逆，得到规范形 \(\boxed{f=z_1^2}\)，选 A。
+\end{solution}
+
+
+\problem{第十五章·基础选择(6)}{81}
+二次曲面
+\(x_1^2+x_2^2+x_3^2-4x_1x_2-4x_1x_3-4x_2x_3=1\)
+在空间直角坐标系下属于哪类曲面？
+
+A. 椭球面；B. 柱面；C. 单叶双曲面；D. 双叶双曲面。
+\end{tcolorbox}
+\begin{solution}
+记 \(e=(1,1,1)^{\mathsf T}\)，二次型矩阵是 \(3E-2ee^{\mathsf T}\)，在 \(e\) 方向上的特征值为 \(-3\)，在垂直于 \(e\) 的平面上为 \(3\)。
+取正交坐标令第三轴沿 \(e\)，曲面方程化为 \(3y_1^2+3y_2^2-3y_3^2=1\)。
+对每一个高度 \(y_3\)，截线均为半径 \(\sqrt{\tfrac13+y_3^2}\) 的圆，最小半径在 \(y_3=0\) 处取得。因此为 \(\boxed{\text{单叶双曲面}}\)，选 C。
+\end{solution}
+
+
+\problem{第十五章·基础选择(7)}{81}
+若 \(x^2+(k+2)y^2+kz^2+2xy=5\) 表示椭球面，求 \(k\) 的条件。
+
+A. \(k>0\)；B. \(k<0\)；C. \(k>-1\)；D. \(k<-1\)。
+\end{tcolorbox}
+\begin{solution}
+原方程可配成 \((x+y)^2+(k+1)y^2+kz^2=5\)。变换 \((x,y,z)\mapsto(x+y,y,z)\) 可逆。
+\(k>0\) 时三个平方项的系数都为正，等值面为椭球面。\(k=0\) 时第三项消失，得到柱面。\(k<0\) 时，令 \(y=0\)，再对任意 \(z\) 取 \(x=\sqrt{5-kz^2}\)，可在原等值面上取到任意大的 \(|z|\)，不可能是椭球面。
+所以 \(\boxed{k>0}\)，选 A。
+\end{solution}
+
+
+\problem{第十五章·基础填空（原印无编号）}{81}
+已知
+\(f=x_1^2+4x_2^2+4x_3^2+2ax_1x_2-2x_1x_3+4x_2x_3\)
+正定，求 \(a\) 的范围。
+\end{tcolorbox}
+\begin{solution}
+写成 \(x^{\mathsf T}Ax\)，其中
+\(A=\begin{pmatrix}1&a&-1\\a&4&2\\-1&2&4\end{pmatrix}\)。
+顺序主子式为 \(1\)、\(4-a^2\) 与 \(-4(a-1)(a+2)\)。依据正定判别法，第二个子式大于零要求 \(-2<a<2\)，第三个子式大于零要求 \(-2<a<1\)。取交集，得 \(\boxed{-2<a<1}\)。
+\end{solution}
+
+
+\problem{第十五章·基础解答(1)(I)}{81--82}
+设 \(f=2x_1^2+5x_2^2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3\)。求正交变换 \(x=Qy\) 使 \(f\) 化为标准形。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为
+\(A=\begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix}\)。
+令 \(w=(-1,-2,2)^{\mathsf T}\)，则 \(A=E+ww^{\mathsf T}\)，且 \(w^{\mathsf T}w=9\)。故在 \(w\) 方向特征值是10，在 \(w^\perp\) 上是1。
+在 \(w^\perp\) 中取 \((-2,1,0)^{\mathsf T}\) 和 \((2,4,5)^{\mathsf T}\)，二者相互正交，平方范数分别为5和45。因此可取
+\[
+\boxed{Q=\left(\tfrac1{\sqrt5}(-2,1,0)^{\mathsf T},
+\tfrac1{3\sqrt5}(2,4,5)^{\mathsf T},\tfrac13(-1,-2,2)^{\mathsf T}\right)}.
+\]
+其列为标准正交特征向量，故 \(x=Qy\) 将 \(f\) 化为 \(\boxed{y_1^2+y_2^2+10y_3^2}\)。
+\end{solution}
+
+
+\problem{第十五章·基础解答(1)(II)}{81--82}
+沿用
+\(f=2x_1^2+5x_2^2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3\)，用配方法化成标准形。
+\end{tcolorbox}
+\begin{solution}
+按第一变量逐步配方：
+\[
+\begin{aligned}
+f&=2(x_1+x_2-x_3)^2+3x_2^2-4x_2x_3+3x_3^2\\
+&=2(x_1+x_2-x_3)^2
++3(x_2-\tfrac23x_3)^2+\tfrac53x_3^2.
+\end{aligned}
+\]
+取 \(y_1=x_1+x_2-x_3,\ y_2=x_2-\frac23x_3,\ y_3=x_3\)，变换矩阵三角、可逆，故得
+\(\boxed{2y_1^2+3y_2^2+\frac53y_3^2}\)。
+\end{solution}
+
+
+\problem{第十五章·基础解答(2)}{82}
+设 \(a>0\)，二次型
+\(f=2x_1^2+3x_2^2+3x_3^2+2ax_2x_3\)
+经正交变换化为 \(y_1^2+2y_2^2+5y_3^2\)。求 \(a\) 与正交变换。
+\end{tcolorbox}
+\begin{solution}
+矩阵为
+\(\begin{pmatrix}2&0&0\\0&3&a\\0&a&3\end{pmatrix}\)，
+特征值 \(2,3-a,3+a\)。由给定特征值 \(1,2,5\) 及 \(a>0\) 得 \(\boxed{a=2}\)。
+可取
+\[
+\boxed{Q=\begin{pmatrix}
+0&1&0\\
+1/\sqrt2&0&1/\sqrt2\\
+-1/\sqrt2&0&1/\sqrt2
+\end{pmatrix}},
+\quad Q^{\mathsf T}AQ=\operatorname{diag}(1,2,5).
+\]
+\end{solution}
+
+
+\problem{第十五章·基础解答(3)}{82}
+证明：实 \(n\) 阶方阵 \(A\) 正定的充要条件是存在可逆 \(P\)，使 \(A=P^{\mathsf T}P\)。
+\end{tcolorbox}
+\begin{solution}
+这里“正定矩阵”按教材约定指实对称正定矩阵。若 \(A=P^{\mathsf T}P\)，则 \(A\) 对称且对任意 \(x\ne0\)，
+\(x^{\mathsf T}Ax=\|Px\|^2>0\)，故正定。
+反之 \(A\) 实对称正定，由谱定理 \(A=Q\Lambda Q^{\mathsf T}\)，其中 \(Q\) 正交且所有特征值正。令
+\(P=\Lambda^{1/2}Q^{\mathsf T}\)，则 \(P\) 可逆且 \(P^{\mathsf T}P=Q\Lambda Q^{\mathsf T}=A\)。
+\end{solution}
+
+
+\problem{第十五章·综合选择(1)}{82}
+求二次型 \(f(x_1,x_2,x_3)=x_1x_2+x_2x_3\) 的正、负惯性指数。
+\[
+\text{A. }(1,1)\qquad\text{B. }(1,2)\qquad
+\text{C. }(1,0)\qquad\text{D. }(0,2).
+\]
+\end{tcolorbox}
+\begin{solution}
+二次型为 \(x_2(x_1+x_3)\)。取
+\(u=(x_1+x_3+x_2)/2,\ v=(x_1+x_3-x_2)/2,\ w=x_3\)。
+由 \(x_2=u-v,\ x_3=w,\ x_1=u+v-w\) 可知变换可逆。
+于是 \(f=(u+v)(u-v)=u^2-v^2\)，正、负惯性指数分别为 \(\boxed{p=1,q=1}\)，选 A。
+\end{solution}
+
+
+\problem{第十五章·综合选择(2)}{82}
+设 \(A\) 为 \(n\) 阶实对称矩阵。判断 \(A\) 与矩阵 \(B\) 合同的充要条件。
+\begin{enumerate}[label=\arabic*),nosep]
+\item \(r(A)=r(B)\)；
+\item \(A,B\) 的正惯性指数相等；
+\item \(A,B\) 均为正定矩阵；
+\item \(B\) 是实对称矩阵。
+\end{enumerate}
+A. 仅 ①；B. 仅 ④；C. ①②④ 均成立；D. 仅 ③。
+\end{tcolorbox}
+\begin{solution}
+实矩阵合同 \(B=P^{\mathsf T}AP\) 必保持对称性、秩与正惯性指数，故 ①②④ 必要。
+反之，若三项均成立，\(A,B\) 都实对称且秩相同、正惯性指数相同。
+由 \(q=r-p\) 知负惯性指数也相同，故由惯性定律可知二者合同。
+均正定虽足以保证合同，但不是一般必要条件。故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第十五章·综合选择(3)}{82}
+判断曲面 \((x-y)^2+(y-z)^2+(z-x)^2=1\) 的类型。
+
+A. 椭球面；B. 单叶双曲面；C. 双叶双曲面；D. 柱面。
+\end{tcolorbox}
+\begin{solution}
+二次型非负，且沿 \((1,1,1)^{\mathsf T}\) 方向为零；正交化后得到 \(3u^2+3v^2=1\)，与第三坐标无关。因此是 \(\boxed{\text{椭圆柱面（圆柱面）}}\)，选 D。
+\end{solution}
+
+
+\problem{第十五章·综合选择(4)}{82}
+设 \(n\) 元二次型
+\(f=(x_1+a_1x_2)^2+(x_2+a_2x_3)^2+\cdots+(x_n+a_nx_1)^2\)，其中 \(a_i\in\mathbb R\)。求其正定的充要条件。记 \(d=(-1)^{n+1}a_1\cdots a_n\)。
+
+A. \(1+d\ne0\)；B. \(1+d=0\)；C. \(1-d\ne0\)；D. \(1-d=0\)。
+\end{tcolorbox}
+\begin{solution}
+写成 \(f=\|Cx\|^2\)，则 \(Cx\) 的第 \(i\) 个分量为 \(x_i+a_i x_{i+1}\)，其中 \(x_{n+1}=x_1\)。在 \(n\ge2\) 时，如果行列式展开中某一行选取循环副对角元 \(a_i\)，它占用了下一行的对角列，迫使下一行也选循环副对角元，最终所有行均如此。
+所以除恒等置换外，只有长度为 \(n\) 的循环可能有非零贡献，得
+\(\det C=1+(-1)^{n-1}\prod_{i=1}^n a_i\)。
+\(n=1\) 时直接有 \(C=(1+a_1)\)，公式仍成立。
+\(f\) 正定恰要求 \(Cx=0\) 只有零解，即 \(\boxed{1+(-1)^{n+1}a_1\cdots a_n\ne0}\)，选 A。
+\end{solution}
+
+
+\problem{第十五章·综合填空(1)}{82}
+三阶实对称矩阵 \(A\) 与
+\(B=\begin{pmatrix}1&0&0\\0&0&3\\0&3&0\end{pmatrix}\) 合同，求二次型 \(x^{\mathsf T}Ax\) 的规范形。
+\end{tcolorbox}
+\begin{solution}
+\(B\) 的特征值为 \(1,3,-3\)，惯性指数为 \((2,1)\)，由 Sylvester 惯性定律，\(A\) 有相同惯性指数。其规范形可取
+\(\boxed{y_1^2+y_2^2-y_3^2}\)。
+\end{solution}
+
+
+\problem{第十五章·综合填空(2)}{82}
+设 \(A\) 为 \(n\) 阶方阵，\(Ax=b\) 有唯一解，求 \(x^{\mathsf T}(A^{\mathsf T}A)x\) 的正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+唯一解推出 \(A\) 可逆，所以对任意 \(x\ne0\)，
+\(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2>0\)。因此 \(A^{\mathsf T}A\) 正定，正惯性指数为 \(\boxed n\)。
+\end{solution}
+
+
+\problem{第十五章·综合填空(3)}{82}
+设 \(A\) 为实对称三阶矩阵，二次型 \(x^{\mathsf T}Ax\) 经正交变换化为 \(y_1^2+y_2^2-y_3^2\)。求 \(x^{\mathsf T}A^*x\) 的规范形，其中 \(A^*\) 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+题中 \(A^*\) 表示伴随矩阵。由正交标准形，\(Q^{\mathsf T}AQ=\operatorname{diag}(1,1,-1)\)，故 \(|A|=-1\) 且 \(A^{-1}=A\)。
+因此 \(A^*=|A|A^{-1}=-A\)，同一个正交变换 \(x=Qy\) 给出 \(x^{\mathsf T}A^*x=-y_1^2-y_2^2+y_3^2\)。
+将正项排在前面，规范形可写为 \(\boxed{z_1^2-z_2^2-z_3^2}\)。
+\end{solution}
+
+
+\problem{第十五章·综合解答(1)(I)}{82}
+二次型
+\(f=x_1^2+ax_2^2+x_3^2+2x_1x_2-2ax_1x_3-2x_2x_3\)
+的正、负惯性指数均为1。求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为 \(A=\begin{pmatrix}1&1&-a\\1&a&-1\\-a&-1&1\end{pmatrix}\)。
+正、负惯性指数各为1，故秩为2，必须有 \(\det A=-(a-1)^2(a+2)=0\)，即 \(a=1\) 或 \(a=-2\)。
+\(a=1\) 时是一个非零线性形式的平方，秩为1，排除。\(a=-2\) 时配方得
+\(f=(x_1+x_2+2x_3)^2-3(x_2+x_3)^2\)。这两个线性形式独立，与 \(x_3\) 可组成可逆坐标变换，所以确有一正一负。故 \(\boxed{a=-2}\)。
+\end{solution}
+
+
+\problem{第十五章·综合解答(1)(II)}{82}
+沿用上一问 \(a=-2\)，求可逆变换 \(x=By\) 使 \(f\) 化为标准形。
+\end{tcolorbox}
+\begin{solution}
+当 \(a=-2\)，配方得
+\[
+f=(x_1+x_2+2x_3)^2-3(x_2+x_3)^2.
+\]
+令 \(y_1=x_1+x_2+2x_3,\ y_2=\sqrt3(x_2+x_3),\ y_3=x_3\)，则
+\[
+x_3=y_3,\quad x_2=y_2/\sqrt3-y_3,\quad x_1=y_1-y_2/\sqrt3-y_3.
+\]
+所以可取
+\[
+\boxed{B=\begin{pmatrix}1&-1/\sqrt3&-1\\0&1/\sqrt3&-1\\0&0&1\end{pmatrix}},
+\quad \boxed{f=y_1^2-y_2^2}.
+\]
+\end{solution}
+
+
+\problem{第十五章·综合解答(2)(I)}{82}
+设三阶实对称矩阵 \(A=(a_{ij})\) 的特征值 \(\lambda_1=\lambda_2=2\)，且 \(\sum_{i=1}^3a_{ii}=1\)，已知 \(\alpha=(1,0,-2)^{\mathsf T}\) 为 \(A^*x=4\alpha\) 的解向量。求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+由迹等于1，第三特征值为 \(1-2-2=-3\)，因此 \(|A|=-12\)。
+\(A^*\alpha=4\alpha\) 且 \(A^*=|A|A^{-1}\)，得到 \(A\alpha=-3\alpha\)。
+正交谱分解中 \(-3\) 对应 \(\alpha/\sqrt5\)，其正交补上特征值皆为2，所以
+\[
+\boxed{A=2E-\frac{5}{\alpha^{\mathsf T}\alpha}\alpha\alpha^{\mathsf T}
+=2E-\alpha\alpha^{\mathsf T}
+=\begin{pmatrix}1&0&2\\0&2&0\\2&0&-2\end{pmatrix}}.
+\]
+\end{solution}
+
+
+\problem{第十五章·综合解答(2)(II)}{82}
+沿用上一问的实对称矩阵 \(A\)，求正交 \(Q\) 使 \(Q^{\mathsf T}AQ=\Lambda\)。
+\end{tcolorbox}
+\begin{solution}
+取两个与 \(\alpha=(1,0,-2)^{\mathsf T}\) 正交的单位特征向量
+\(q_1=(2,0,1)^{\mathsf T}/\sqrt5,\ q_2=(0,1,0)^{\mathsf T}\)，以及
+\(q_3=(1,0,-2)^{\mathsf T}/\sqrt5\)。
+则
+\[
+\boxed{Q=(q_1,q_2,q_3)},\qquad
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(2,2,-3)}.
+\]
+\end{solution}
+
+
+\problem{第十五章·综合解答(3)(I)}{83}
+设方程组
+\[
+\begin{cases}
+(k+3)x_1+x_2+2x_3=0,\\
+2kx_1+(k-1)x_2+x_3=0,\\
+(k-3)x_1-3x_2+kx_3=0
+\end{cases}
+\]
+有非零解，且 \(A=\begin{pmatrix}3&1&2\\1&k&-2\\2&-2&9\end{pmatrix}\) 正定。求 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+系数行列式精确分解为 \(k(k-3)(k+1)\)，故有非零解时 \(k\in\{-1,0,3\}\)。
+正定矩阵的前两阶顺序主子式必须为正：\(3k-1>0\)，排除 \(-1,0\)。
+取 \(k=3\)，顺序主子式为 \(3,8,40\)，全为正，故 \(\boxed{k=3}\)。
+\end{solution}
+
+
+\problem{第十五章·综合解答(3)(II)}{83}
+沿用上一问的条件，令 \(x=(x_1,x_2,x_3)^{\mathsf T}\)，求在 \(x^{\mathsf T}x=1\) 下 \(x^{\mathsf T}Ax\) 的最大值。
+\end{tcolorbox}
+\begin{solution}
+由上一问 \(k=3\)。直接相乘可知 \((1,1,0)^{\mathsf T}\)、\((-2,2,1)^{\mathsf T}\)、\((1,-1,4)^{\mathsf T}\) 分别是特征值 \(4,1,10\) 的特征向量。它们互相正交且均非零。
+把向量归一化得到正交坐标。按特征值 \(1,4,10\) 的顺序记坐标为 \(y_i\)，则 \(y_1^2+y_2^2+y_3^2=1\)，所以 \(x^{\mathsf T}Ax=y_1^2+4y_2^2+10y_3^2\le10\)。当 \(x=\pm(1,-1,4)^{\mathsf T}/\sqrt{18}\) 时取等，故最大值为 \(\boxed{10}\)。
+\end{solution}
+
+
+\problem{第十五章·综合解答(4)(I)}{83}
+设 \(n\) 阶实对称矩阵 \(A\) 仅有两个不同特征值 \(1,\lambda_2\)，属于特征值1的特征向量恰为所有非零的 \(k(1,0,\ldots,0,1)^{\mathsf T}\)。求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=(1,0,\ldots,0,1)^{\mathsf T}\)，有 \(u^{\mathsf T}u=2\)（\(n\ge2\)）。特征值1的特征空间为 \(\operatorname{span}u\)，其正交补特征值均为 \(\lambda_2\)。
+由正交投影谱分解
+\[
+\boxed{A=\lambda_2E+\frac{1-\lambda_2}{2}uu^{\mathsf T}}.
+\]
+这一公式直接给出所有矩阵元，且 \(\lambda_2\ne1\) 才有两个不同特征值。
+\end{solution}
+
+
+\problem{第十五章·综合解答(4)(II)}{83}
+沿用上一问，问 \(\lambda_2\) 满足什么条件时 \(A\) 为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+矩阵特征值为1（一次）、\(\lambda_2\)（\(n-1\) 次），故正定当且仅当全部特征值正，即 \(\boxed{\lambda_2>0}\)（同时沿用“两个不同特征值”的 \(\lambda_2\ne1\) 前提）。
+\end{solution}
+
+
+\problem{第十五章·综合解答(5)}{83}
+设 \(A\) 为实对称 \(n\) 阶矩阵。证明 \(A\) 可逆的充要条件是存在同阶方阵 \(B\)，使 \(AB+B^{\mathsf T}A\) 正定。
+\end{tcolorbox}
+\begin{solution}
+若 \(A\) 可逆，取 \(B=A^{-1}\)。因 \(A\) 实对称，
+\(AB+B^{\mathsf T}A=E+(A^{-1})^{\mathsf T}A=2E\)，显然正定。
+反之若有某 \(B\) 使该矩阵正定，但 \(A\) 不可逆，则存在 \(v\ne0\) 满足 \(Av=0\)。于是
+\[
+v^{\mathsf T}(AB+B^{\mathsf T}A)v
+=v^{\mathsf T}ABv+(Bv)^{\mathsf T}Av=0,
+\]
+与正定性矛盾。因此 \(\boxed{A\text{ 可逆}\iff\exists B,\ AB+B^{\mathsf T}A\succ0}\)。
+\end{solution}
+
+
+\problem{第十五章·拓展解答(1)(I)}{83}
+设 \(n\) 元二次型
+\(f=n(x_1^2+\cdots+x_n^2)-(x_1+\cdots+x_n)^2\)。
+求二次型矩阵的秩。
+\end{tcolorbox}
+\begin{solution}
+矩阵是 \(A=nE-J\)，其中 \(J=\mathbf e\mathbf e^{\mathsf T}\) 是全1矩阵。故 \(\mathbf e\) 对应特征值0，所有与 \(\mathbf e\) 正交的向量对应特征值 \(n\)。所以
+\(\boxed{r(A)=n-1}\)（\(n\ge2\)）。
+\end{solution}
+
+
+\problem{第十五章·拓展解答(1)(II)}{83}
+沿用 \(f=n\sum x_i^2-(\sum x_i)^2\)，求可逆 \(P\) 使 \(P^{-1}AP=\Lambda\)，并求正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+取
+\(P=(\mathbf e,e_1-e_n,\ldots,e_{n-1}-e_n)\)，可逆。此时
+\[
+\boxed{P^{-1}AP=\operatorname{diag}(0,n,\ldots,n)}.
+\]
+因此非零特征值皆正，二次型的正惯性指数为 \(\boxed{n-1}\)，负惯性指数为0。
+\end{solution}
+
+
+\problem{第十五章·拓展解答(2)(I)}{83}
+设实对称三阶矩阵 \(A\) 经正交变换 \(x=Qy\) 化为 \(-y_1^2+2y_2^2+ay_3^2\)，其中 \(Q\) 第一列为 \((1,1,1)^{\mathsf T}/\sqrt3\)，且 \(|A|=-4\)。求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+正交相似保持行列式，由特征值 \(-1,2,a\) 有
+\((-1)\cdot2\cdot a=-4\)，故 \(\boxed{a=2}\)。
+\end{solution}
+
+
+\problem{第十五章·拓展解答(2)(II)}{83}
+沿用上一问，求一个满足第一列为 \((1,1,1)^{\mathsf T}/\sqrt3\) 的正交矩阵 \(Q\)。
+\end{tcolorbox}
+\begin{solution}
+由上问，特征值2的代数重数为2。记题给的单位特征向量为 \(q_1=(1,1,1)^{\mathsf T}/\sqrt3\)，对应特征值 \(-1\)。由实对称性，其正交补就是特征值2的二维特征空间。
+向量 \((1,-1,0)^{\mathsf T}\) 与 \((1,1,-2)^{\mathsf T}\) 位于该空间且互相正交，归一化得
+\[
+\boxed{Q=\left(
+ \frac{(1,1,1)^{\mathsf T}}{\sqrt3},
+ \frac{(1,-1,0)^{\mathsf T}}{\sqrt2},
+ \frac{(1,1,-2)^{\mathsf T}}{\sqrt6}\right)},\qquad
+Q^{\mathsf T}AQ=\operatorname{diag}(-1,2,2).
+\]
+\end{solution}
+
+
+\problem{第十五章·拓展解答(3)(I)}{83}
+设三阶实对称矩阵 \(A\) 满足 \(A^2=2A\)，经正交变换 \(x=Qy\) 后 \(f=x^{\mathsf T}Ax=\lambda y_2^2+\lambda y_3^2\ (\lambda\ne0)\)，其中
+\(Q=\frac1{\sqrt2}\begin{pmatrix}1&0&a\\0&c&0\\b&0&1\end{pmatrix}\)，\(b>0,c>0\)。求 \(a,b,c,\lambda\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(Q^{\mathsf T}Q=E\)，三列的范数给 \(a^2=b^2=1,c^2=2\)，第一与第三列正交给 \(a+b=0\)。结合 \(b,c>0\) 得
+\(\boxed{a=-1,b=1,c=\sqrt2}\)。
+由 \(A^2=2A\)，非零特征值必须为2，而给定两个非零特征值皆为 \(\lambda\)，因此 \(\boxed{\lambda=2}\)。
+\end{solution}
+
+
+\problem{第十五章·拓展解答(3)(II)}{83}
+沿用上一问 \(a=-1,b=1,c=\sqrt2,\lambda=2\)，求一个可逆线性变换 \(x=Pz\) 使二次型化为规范形。
+\end{tcolorbox}
+\begin{solution}
+由于 \(Q^{\mathsf T}AQ=\operatorname{diag}(0,2,2)\)，取
+\[
+\boxed{P=Q\operatorname{diag}(1,1/\sqrt2,1/\sqrt2)}
+\]
+可逆，且
+\(P^{\mathsf T}AP=\operatorname{diag}(0,1,1)\)。因此规范形为
+\(\boxed{z_2^2+z_3^2}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/12-二次型基础综合与拓展81-83.tex

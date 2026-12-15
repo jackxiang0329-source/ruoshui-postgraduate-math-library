@@ -1,0 +1,469 @@
+% >>> SOURCE chapters/高等数学/86-提高篇积分应用与多元微分起点物理100页.tex
+% 2023汤家凤1800数学二，原PDF物理100页（印刷92页），包括跨99页解答33及多元微分填空1—2。
+\section{提高篇·多元微分填空1—2（物理100页）}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\problem{提高篇多元微分填空1}{100}
+设 $z=x^{2y}+y^{\sin^2x}$，求全微分 $dz$。
+\end{tcolorbox}
+\begin{solution}
+对一般实指数，按 \(a^b=e^{b\ln a}\) 在开区域 \(x>0,y>0\) 定义两个幂。
+先把它们分别写成 \(e^{2y\ln x}\)、\(e^{\sin^2 x\ln y}\)，
+在该开区域内对 \(x,y\) 分别求偏导：
+$z_x=2y\,x^{2y-1}+y^{\sin^2x}\ln y\,\sin2x$，
+$z_y=2x^{2y}\ln x+\sin^2x\,y^{\sin^2x-1}$。
+故 $\boxed{dz=z_x\,dx+z_y\,dy}$，其中 \(z_x,z_y\) 由上面两个公式给出。
+\end{solution}
+
+\problem{提高篇多元微分填空2}{100}
+设 $z=xf(x+y)+g(x^y,x^2+y^2)$，$f$ 二阶连续可导、$g$ 二阶连续可偏导，求 $\partial^2 z/(\partial x\partial y)$。
+\end{tcolorbox}
+\begin{solution}
+按一般实指数的定义取 \(x>0\)。设 $s=x+y,u=x^y,v=x^2+y^2$，记 $g_1,g_2,g_{11},g_{12},g_{22}$ 为在 $(u,v)$ 的相应偏导。先求
+$z_x=f(s)+xf'(s)+g_1 yx^{y-1}+2xg_2$，再对 $y$ 求导并用 $u_y=x^y\ln x,v_y=2y$，得
+\[
+\boxed{z_{xy}=f'(s)+xf''(s)+g_1x^{y-1}(1+y\ln x)
++g_{11}yx^{2y-1}\ln x
++g_{12}(2y^2x^{y-1}+2x^{y+1}\ln x)
++4xyg_{22}.}
+\]
+其中所有 $g$ 的导数在 $(x^y,x^2+y^2)$ 处取值。
+
+设 \(\mathbf v=(u,v)^{\mathsf T}\)。复合项的二阶混合偏导可写为
+\[
+\mathbf v_x^{\mathsf T}(\nabla^2g)\mathbf v_y+
+(\nabla g)^{\mathsf T}\mathbf v_{xy}.
+\]
+其中 \(\mathbf v_x=(yx^{y-1},2x)^{\mathsf T}\)、
+\(\mathbf v_y=(x^y\ln x,2y)^{\mathsf T}\)、
+\(\mathbf v_{xy}=(x^{y-1}(1+y\ln x),0)^{\mathsf T}\)。
+展开矩阵乘积即可复核两个 \(g_{12}\) 项来自哪两个乘积。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/86-提高篇积分应用与多元微分起点物理100页.tex
+
+
+% >>> SOURCE chapters/高等数学/87-提高篇多元微分填空与选择物理101页.tex
+% 2023汤家凤接力题典1800 数学二 原PDF物理101页；原题小问及独立解析
+\section{多元函数微分学填空3—10及选择1—5（源PDF物理第101页）}
+\problem{提高篇多元微分填空3}{101}
+设 $f(u,v)$ 一阶连续可偏导，且 $f(tx,ty)=t^3f(x,y)$，$f'_1(1,2)=1,\ f'_2(1,2)=4$，求 $f(1,2)$。
+\end{tcolorbox}
+\begin{solution}
+对 $t$ 求导并令 $t=1$ 得 Euler 齐次函数公式 $xf'_1+yf'_2=3f$。在 $(1,2)$ 处 $3f(1,2)=1+2\cdot4=9$，故 $\boxed{f(1,2)=3}$。
+\end{solution}
+
+\problem{提高篇多元微分填空4}{101}
+设 $F(x+z,y+z)=0$ 确定可微函数 $z=z(x,y)$，$F$ 连续可偏导，求 $z_x+z_y$。
+\end{tcolorbox}
+\begin{solution}
+记 $F_1,F_2$ 为在 $(x+z,y+z)$ 处的偏导。分别求导后相加，
+得到 $(F_1+F_2)(1+z_x+z_y)=0$。在隐函数定理的非退化条件
+$F_1+F_2\ne0$ 下，$\boxed{z_x+z_y=-1}$。
+即使 $F_1+F_2=0$，若“确定”指局部唯一分支，仍可沿
+$(x,y)\mapsto(x+h,y+h)$ 验证 $z(x,y)-h$ 满足同一方程。
+局部唯一性给出 $z(x+h,y+h)=z(x,y)-h$，对 $h$ 在零处求导得到同一结论。
+若“确定”只表示可任选一个可微解支，则结论无从保证。
+例如 \(F\equiv0\) 时 \(z\equiv0\) 就是可微解，但 \(z_x+z_y=0\)。
+因此退化情形的平移论证确实依赖局部唯一性。
+\end{solution}
+
+\problem{提高篇多元微分填空5}{101}
+设 $F(x,y,z)=0$，$F$ 连续可偏导且 $F'_xF'_yF'_z\ne0$。求 $\displaystyle\frac{\partial x}{\partial y}\frac{\partial y}{\partial z}\frac{\partial z}{\partial x}$（各偏导均保持第三个变量不变）。
+\end{tcolorbox}
+\begin{solution}
+由隐函数求导 $\partial x/\partial y=-F_y/F_x$、$\partial y/\partial z=-F_z/F_y$、$\partial z/\partial x=-F_x/F_z$。相乘得 $\boxed{-1}$。
+\end{solution}
+
+\problem{提高篇多元微分填空6}{101}
+设 $e^{x+2y-z}=1+xy^{3/2}z$ 确定 $z=z(x,y)$，求 $\left.dz\right|_{(0,1)}$。
+\end{tcolorbox}
+\begin{solution}
+设 $F(x,y,z)=e^{x+2y-z}-1-xy^{3/2}z$。
+代入 $(x,y)=(0,1)$ 得 $z=2$。此时 $F_z=-1\ne0$，
+而 $F$ 在 $y>0$ 光滑，故隐函数定理给出局部光滑分支。
+在 $(0,1,2)$ 有 $F_x=1-2=-1$、$F_y=2$，全微分等式
+$0=-\mathrm dx+2\mathrm dy-\mathrm dz$ 给出
+$\boxed{\left.\mathrm dz\right|_{(0,1)}=-\mathrm dx+2\mathrm dy}$。
+\end{solution}
+
+\problem{提高篇多元微分填空7}{101}
+设 $f(x,y)$ 连续且 $\displaystyle\lim_{(x,y)\to(1,-1)}\frac{f(x,y)-2x+y-3}{(x-1)^2+(y+1)^2}=2$，求 $\left.dz\right|_{(1,-1)}$，其中 $z=f(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=x-1,k=y+1$，$r^2=h^2+k^2$。由给定极限，
+$f(1+h,-1+k)=6+2h-k+2r^2+o(r^2)$；连续性给出 $f(1,-1)=6$。
+余项 $2r^2+o(r^2)=o(r)$，这正是可微定义，故 $\boxed{dz=2\,dx-dy}$。
+\end{solution}
+
+\problem{提高篇多元微分填空8}{101}
+设 $z=f(x,y)$ 二阶可偏导，$f_{yy}(x,y)=2,\ f(x,0)=1,\ f_y(x,0)=x$，求 $f(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+视 $x$ 为参数，对 $y$ 积分两次，$f_y(x,y)=2y+A(x)$、$f(x,y)=y^2+A(x)y+B(x)$。由边界数据 $A(x)=x,B(x)=1$，故 $\boxed{f(x,y)=1+xy+y^2}$。
+\end{solution}
+
+\problem{提高篇多元微分填空9}{101}
+设 $u=u(x,y)$ 二阶连续可偏导，$u_{xx}=u_{yy}$，且 $u(x,3x)=x,\ u_x(x,3x)=x^3$。求 $u_{xy}(x,3x)$。
+\end{tcolorbox}
+\begin{solution}
+沿 $y=3x$ 对 $u(x,3x)=x$ 求导，得 $u_x+3u_y=1$。
+又知 $u_x(x,3x)=x^3$，故 $u_y(x,3x)=(1-x^3)/3$。
+对这两个一阶偏导的沿线等式求导，并利用混合偏导可交换，得到
+\[
+u_{xx}+3u_{xy}=3x^2,\qquad u_{xy}+3u_{yy}=-x^2.
+\]
+用 $u_{yy}=u_{xx}$ 后，将第一式乘 $3$ 再减第二式，得
+$8u_{xy}=10x^2$，所以 $\boxed{u_{xy}(x,3x)=5x^2/4}$。
+同时得到 \(u_{xx}(x,3x)=u_{yy}(x,3x)=-3x^2/4\)。
+把这两个值和 \(u_{xy}=5x^2/4\) 代入沿线求导的两式，左右均相等。
+\end{solution}
+
+\problem{提高篇多元微分填空10}{101}
+设 $(ay-2xy^2)\,dx+(bx^2y+4x+3)\,dy$ 为某二元函数的全微分，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+设 $M=ay-2xy^2$、$N=bx^2y+4x+3$。
+因为它们是光滑的，若是同一函数的两个一阶偏导，则
+$M_y=N_x$，即 $a-4xy=2bxy+4$。比较系数得到
+$\boxed{a=4,\ b=-2}$。反过来，对这组值取
+$U(x,y)=4xy-x^2y^2+3y$，直接计算得 $U_x=M$、$U_y=N$，
+故条件也充分。
+\end{solution}
+
+\problem{提高篇多元微分选择1}{101}
+设 $f(x,y)=\sin\sqrt{x^2+y^4}$，问在 $(0,0)$ 的偏导数情况：（A）$f_x,f_y$ 均不存在；（B）$f_x$ 存在、$f_y$ 不存在；（C）$f_x$ 不存在、$f_y$ 存在；（D）二者都存在。
+\end{tcolorbox}
+\begin{solution}
+沿 $y=0$，$f(h,0)=\sin|h|$，所以 $f_x(0,0)$ 的差商右极限为 $1$、左极限为 $-1$，不存在。沿 $x=0$，$f(0,k)=\sin(k^2)$，除以 $k$ 趋 $0$，故 $f_y(0,0)=0$。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇多元微分选择2}{101}
+设 $f(x,y)=\begin{cases}(x^2+y^2)\sin\frac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$，在原点属于（A）连续但不可偏导；（B）可偏导但不连续；（C）可微；（D）一阶连续可偏导。
+\end{tcolorbox}
+\begin{solution}
+记 $r=\sqrt{x^2+y^2}$，由 $|f|\le r^2=o(r)$，原点可微且微分为零。
+但 $x\ne0$ 时 $f_x(x,0)=2x\sin(1/x^2)-(2/x)\cos(1/x^2)$。
+取 $x_n=(2n\pi)^{-1/2}$ 得 $f_x(x_n,0)=-2/x_n$，
+不趋于 $f_x(0,0)=0$，故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇多元微分选择3}{101}
+设 $z=f(x,y)$ 二阶连续可导，且 $f_x>0,f_y<0$。若 $x_1<x_2,y_1>y_2$，则何者正确？（A）$f(x_1,y_1)<f(x_1,y_2)$；（B）$f(x_1,y_2)<f(x_2,y_1)$；（C）$f(x_2,y_2)<f(x_1,y_1)$；（D）$f(x_1,y_1)<f(x_2,y_2)$。
+\end{tcolorbox}
+\begin{solution}
+固定 $x=x_1$，因 $f_y<0$，有 $f(x_1,y_1)<f(x_1,y_2)$，故（A）成立。
+固定 $y=y_2$，因 $f_x>0$，有 $f(x_1,y_2)<f(x_2,y_2)$，于是（D）也成立。
+（C）与（D）相反。取 $f(x,y)=x-y$、$(x_1,x_2)=(0,1)$、
+$(y_1,y_2)=(2,0)$，可见（B）并非恒真。
+物理第101页原印确实同时列出上述（A）和（D），按原印应答两项，待对照解答册。
+选项 (B) 两边差值的符号在同一 \(f(x,y)=x-y\) 下就可改变。
+令 \(x_1=y_2=0\)，则 \(f(x_2,y_1)-f(x_1,y_2)=x_2-y_1\)。
+改变两个正数 \(x_2,y_1\) 的大小，可得到正、零、负三种情况。
+\end{solution}
+
+\problem{提高篇多元微分选择4}{101}
+二元函数 $z=f(x,y)$ 的下列说法正确的是（\quad）。（A）可微的充要条件是一阶偏导连续；（B）可微则偏导连续；（C）偏导连续则一定可微；（D）偏导不连续则一定不可微。
+\end{tcolorbox}
+\begin{solution}
+一阶偏导连续是可微的充分条件，不是必要条件。反例 $f(x,y)=(x^2+y^2)\sin(1/(x^2+y^2))$（原点置零）在原点可微，但偏导不连续。故只有（C）正确，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇多元微分选择5}{101--102}
+设 $f$ 在有界闭区域 $D$ 上二阶连续可偏导，在区域内部满足 $f_{xy}>0$、$f_{xx}+f_{yy}=0$。选项（B）至（D）续于物理第102页。问极值点位置：（A）最大最小值都在内部；（B）最大最小值都在边界；（C）最小在内部、最大在边界；（D）最大在内部、最小在边界。
+\end{tcolorbox}
+\begin{solution}
+连续性和紧致性保证最大值、最小值存在。若在内部取到任一最值，
+该点是驻点，且
+\[
+\det\nabla^2 f=f_{xx}f_{yy}-f_{xy}^2=-f_{xx}^2-f_{xy}^2<0.
+\]
+Hessian 二次型有正、负两个方向，由二阶 Taylor 展开，该驻点为鞍点，
+与内部最值矛盾。故最大值点、最小值点都在边界，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/87-提高篇多元微分填空与选择物理101页.tex
+
+
+% >>> SOURCE chapters/高等数学/88-提高篇多元微分综合解答物理102页.tex
+% 2023汤家凤接力题典1800 数学二 原PDF物理102页；原题小问及独立解析
+\section{多元函数微分学解答1—12（源PDF物理第102页）}
+\problem{提高篇多元微分解答1}{102}
+设 $z=(x^2+y^2)^{\sec^2(x+y)}$，求 $z_x,z_y$。
+\end{tcolorbox}
+\begin{solution}
+记 $A=x^2+y^2$、$s=x+y$、$E=\sec^2s$。
+在 $A>0$ 且 $\cos s\ne0$ 处，由 $\ln z=E\ln A$ 对数求导，得到
+\[
+\boxed{\begin{aligned}
+z_x&=z\left(\frac{2xE}{A}+2E\tan s\ln A\right),\\
+z_y&=z\left(\frac{2yE}{A}+2E\tan s\ln A\right).
+\end{aligned}}
+\]
+在原点，指数为 $1$，按 $0^1=0$ 得 $z(0,0)=0$。
+又当 $0<A<1$ 时，$E\ge1$ 给出 $0\le z\le A$。
+所以 $z=o(\sqrt{x^2+y^2})$，在原点可微，$z_x(0,0)=z_y(0,0)=0$。
+还可核查偏导在原点的连续性：当 \(A\downarrow0\) 时，\(z/A=A^{E-1}\le1\)，
+所以两式中含 \(2xE/A,2yE/A\) 的项趋零；含 \(\ln A\) 的项也趋零，
+因为 \(z|\ln A|\le A|\ln A|\to0\)，而 \(E\tan s\) 在原点附近有界。
+\end{solution}
+
+\problem{提高篇多元微分解答2}{102}
+设 $z=f(x^2+y^2,\sin x,y\cos x)$，$f$ 二阶连续可偏导。
+求 $\dfrac{\partial^2z}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+令 $(u,v,w)=(x^2+y^2,\sin x,y\cos x)$，所有 $f_i,f_{ij}$ 均在
+$(u,v,w)$ 处取值。先求 $z_y=2yf_1+\cos x\,f_3$，再用
+$(u_x,v_x,w_x)=(2x,\cos x,-y\sin x)$，得
+\[
+\boxed{\begin{aligned}
+z_{xy}={}&2y(2xf_{11}+\cos x\,f_{12}-y\sin x\,f_{13})\\
+&+\cos x(2xf_{31}+\cos x\,f_{32}-y\sin x\,f_{33})-\sin x\,f_3 .
+\end{aligned}}
+\]
+\end{solution}
+
+\problem{提高篇多元微分解答3}{102}
+设 $z=f(e^{2t},\sin^2t)$，$f$ 二阶连续可偏导。求 $\dfrac{d^2z}{dt^2}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=e^{2t},v=\sin^2t$，则 $u'=2u,u''=4u,v'=\sin2t,v''=2\cos2t$。链式法则给出
+\[
+\boxed{z''=4u^2 f_{11}+4u\sin2t\,f_{12}+\sin^22t\,f_{22}+4u f_1+2\cos2t\,f_2,}
+\]
+各 $f$ 偏导在 $(u,v)$ 处取值。
+\end{solution}
+
+\problem{提高篇多元微分解答4}{102}
+设 $z=\displaystyle\int_0^{x^2+y^2}e^t\,dt$，求 $z_{xx}+z_{yy}$。
+\end{tcolorbox}
+\begin{solution}
+由 $z=e^{x^2+y^2}-1$ 得
+\[
+z_{xx}=(2+4x^2)e^{x^2+y^2},\qquad z_{yy}=(2+4y^2)e^{x^2+y^2}.
+\]
+故 $\boxed{z_{xx}+z_{yy}=4(1+x^2+y^2)e^{x^2+y^2}}$。
+\end{solution}
+
+\problem{提高篇多元微分解答5}{102}
+设 $f(x,y)=\begin{cases}xy\sin\frac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$，讨论在原点的连续性、可偏导性与可微性。
+\end{tcolorbox}
+\begin{solution}
+沿坐标轴 $f$ 恒为零，故 $f_x(0,0)=f_y(0,0)=0$。
+令 $r=\sqrt{x^2+y^2}$。因为 $|f(x,y)|\le |xy|\le r^2/2$，
+所以 $f$ 在原点连续，且 $[f(x,y)-f(0,0)]/r\to0$。
+故 $f$ 在原点可微，$\boxed{df|_{(0,0)}=0}$。
+\end{solution}
+
+\problem{提高篇多元微分解答6（1）}{102}
+设 $f(x,y)=\begin{cases}\dfrac{\sqrt{|xy|}}{x^2+y^2}\sin(x^2+y^2),&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$，问 $f$ 在原点是否连续。
+\end{tcolorbox}
+\begin{solution}
+令 $r^2=x^2+y^2$。由 $\sqrt{|xy|}\le r/\sqrt2$ 及 $|\sin r^2|\le r^2$，有 $|f(x,y)|\le r/\sqrt2\to0=f(0,0)$。故 $\boxed{\text{连续}}$。
+\end{solution}
+
+\problem{提高篇多元微分解答6（2）}{102}
+沿用题6函数，判断 $f$ 在原点是否可微。
+\end{tcolorbox}
+\begin{solution}
+沿 $x=0$ 或 $y=0$，函数恒零，所以两个偏导数均为零。若可微，应有 $f(x,y)/r\to0$；但沿 $y=x=t>0$，
+$\frac{f(t,t)}{\sqrt2t}=\frac{\sin(2t^2)}{2\sqrt2t^2}\to1/\sqrt2\ne0$，矛盾。因此 $\boxed{\text{不可微}}$。
+同一结论还可由方向差商的双侧行为验证。在 \(y=x=t\) 上，
+\(f(t,t)/t=\operatorname{sgn}(t)\sin(2t^2)/(2t^2)\)，
+其两侧极限分别为 \(1,-1\)。因此沿 \((1,1)\) 的双侧方向导数也不存在。
+\end{solution}
+
+\problem{提高篇多元微分解答7}{102}
+设 $u=f(x/y,y/z)$，$f$ 二阶连续可偏导。求全微分 $du$ 及混合偏导 $\dfrac{\partial^2u}{\partial y\,\partial z}$。
+\end{tcolorbox}
+\begin{solution}
+令 $s=x/y,t=y/z$。有
+$ds=dx/y-x\,dy/y^2$、$dt=dy/z-y\,dz/z^2$，故
+\[
+\boxed{du=f_s\left(\frac{dx}{y}-\frac{x\,dy}{y^2}\right)
++f_t\left(\frac{dy}{z}-\frac{y\,dz}{z^2}\right)}.
+\]
+先求 $u_z=-yf_t/z^2$，再对 $y$ 求导得
+\[
+\boxed{u_{yz}=-\frac{f_t}{z^2}+\frac{x}{yz^2}f_{st}-\frac{y}{z^3}f_{tt}}.
+\]
+在 \(y,z\ne0\) 的开区域上，由 \(f\) 的二阶连续偏导可交换求导次序。
+也可从 \(u_y=-xf_s/y^2+f_t/z\) 出发对 \(z\) 求导，
+得到 \(xf_{st}/(yz^2)-f_t/z^2-yf_{tt}/z^3\)，与上式相同。
+\end{solution}
+
+\problem{提高篇多元微分解答8}{102}
+设 $f(x,y,z)$ 一阶连续可偏导，且 $f(tx,ty,tz)=t^k f(x,y,z)$。证明 $xf_x+yf_y+zf_z=kf$。
+\end{tcolorbox}
+\begin{solution}
+把齐次式两端对 $t$ 求导，在 $t=1$ 处得到
+$x f_x(x,y,z)+y f_y(x,y,z)+z f_z(x,y,z)=k f(x,y,z)$，所证成立。
+\end{solution}
+
+\problem{提高篇多元微分解答9}{102}
+设 $u=f(x,y,z,t)$，其中 $z=z(x,y),t=t(x,y)$ 由 $g(y,z,t)=0,h(z,t)=0$ 确定，且 $g_z h_t-g_t h_z\ne0$。求 $u_x,u_y$。
+\end{tcolorbox}
+\begin{solution}
+由于约束方程不含 $x$ 且局部隐函数唯一，可得 $z_x=t_x=0$，因此 $\boxed{u_x=f_x}$。对 $y$ 求导：
+$g_y+g_z z_y+g_t t_y=0$、$h_z z_y+h_t t_y=0$。
+记 $D=g_zh_t-g_th_z\ne0$，则
+$z_y=-g_y h_t/D$，$t_y=g_yh_z/D$。
+故 $\boxed{u_y=f_y+\frac{g_y(f_t h_z-f_z h_t)}D}$。
+\end{solution}
+
+\problem{提高篇多元微分解答10}{102}
+设 $z=f(u)$，而 $u=\varphi(u)+\int_y^xP(t)\,dt$ 确定 $u=u(x,y)$，其中 $\varphi'(u)\ne1$。求 $P(y)z_x+P(x)z_y$。
+\end{tcolorbox}
+\begin{solution}
+令 \(G(u)=u-\varphi(u)\)、\(A(s)=\int_{s_0}^sP(t)\,\mathrm dt\)，
+其中 \(s_0\) 是积分区间内任一固定基点，原方程为 \(G(u)=A(x)-A(y)\)。
+在被积函数 \(P\) 连续的端点，微积分基本定理给出
+\(A'(x)=P(x)\)、\(A'(y)=P(y)\)；下限 \(y\) 的导数因此带负号。
+在所确定的可微解支上，\(G'(u)=1-\varphi'(u)\ne0\)，故
+\[
+u_x=\frac{P(x)}{1-\varphi'(u)},\qquad
+u_y=-\frac{P(y)}{1-\varphi'(u)}.
+\]
+对 \(z=f(u)\) 再用链式法则，得到
+\[
+\boxed{P(y)z_x+P(x)z_y
+=\frac{f'(u)}{1-\varphi'(u)}
+\bigl[P(y)P(x)-P(x)P(y)\bigr]=0}.
+\]
+若 \(\varphi\) 一阶连续可导，非零的 \(G'(u)\) 也保证局部可微解支的存在和唯一性。
+\end{solution}
+
+\problem{提高篇多元微分解答11}{102}
+设 $f(x,y)=|x-y|\varphi(x,y)$，$\varphi$ 在原点某邻域连续。证明 $f$ 在 $(0,0)$ 可微的充要条件为 $\varphi(0,0)=0$。
+\end{tcolorbox}
+\begin{solution}
+若 $\varphi(0,0)=0$，则 $|\varphi(x,y)|=o(1)$，且 $|x-y|\le\sqrt2\sqrt{x^2+y^2}$，故 $f=o(r)$，在原点可微且全微分为零。反之，若 $f$ 在原点可微，考虑 $f(h,0)/h=\operatorname{sgn}(h)\varphi(h,0)$；$h\to0^\pm$ 给出 $\pm\varphi(0,0)$，必须相等，故 $\varphi(0,0)=0$。
+\end{solution}
+
+\problem{提高篇多元微分解答12（1）}{102}
+令 $x=r\cos\theta\sin\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\varphi$，$u(x,y,z)$ 一阶连续可偏导。若 $x u_x+y u_y+z u_z=0$，证明 $u$ 仅为 $\theta,\varphi$ 的函数。
+\end{tcolorbox}
+\begin{solution}
+固定角度对 $r>0$ 求导：
+$\partial_r u=u_x x/r+u_y y/r+u_z z/r=(xu_x+yu_y+zu_z)/r=0$。所以对固定方向，在径向变量可取的每个连通区间内，函数值保持不变。
+在通常的球坐标区域 \(r>0\) 上，这说明 \(u\) 只由方向
+\((\theta,\varphi)\) 决定。若定义域还含原点且 \(u\) 在原点连续，
+沿每条可延至原点的射线令 \(r\downarrow0\)，其常值必等于 \(u(0,0,0)\)。
+特别地，对定义在全空间的 \(u\)，此条件实际上推出 \(u\) 为常数。
+\end{solution}
+
+\problem{提高篇多元微分解答12（2）}{102}
+沿用球坐标，若 $(1/x)u_x=(1/y)u_y=(1/z)u_z$（在坐标非零的定义域内），证明 $u$ 仅为 $r$ 的函数。
+\end{tcolorbox}
+\begin{solution}
+先在 $xyz\ne0$ 处令三个商的公共值为 $\lambda$，
+则 $\nabla u=\lambda(x,y,z)$。所以在固定 $r>0$ 的球面上，
+梯度与每一切向量垂直。对于坐标为零的球面点，同一垂直关系由
+$\nabla u$ 的连续性得到。也可先用连续性把
+$x u_y-y u_x=0$、$x u_z-z u_x=0$、$y u_z-z u_y=0$
+延至这些点。由于整张球面连通，可沿分段光滑路径连接任意两点，
+而 $u$ 沿该路径的导数为零，因此球面上取同一值。
+所以 $u$ 仅依赖于 $r=\sqrt{x^2+y^2+z^2}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/88-提高篇多元微分综合解答物理102页.tex
+
+\section{提高篇·高等数学第五章：原书物理第103页多元函数微分学续题}
+% 由后续合订文件回归原印章节；来源第103页
+\problem{提高篇多元微分解答13}{103}
+设 $z=z(x,y)$ 满足 $x^2 z_x+y^2 z_y=z^2$，令 $u=x,\ v=1/y-1/x$，$\varphi(u,v)=1/z-1/x$。证明 $\varphi_u=0$。
+\end{tcolorbox}
+\begin{solution}
+固定 $v$ 对 $u=x$ 求导：由 $v=1/y-1/x$ 得 $-y^{-2}y_u+x^{-2}=0$，故 $y_u=y^2/x^2$。因此
+$\varphi_u=-(z_x+z_yy^2/x^2)/z^2+1/x^2
+=-(x^2z_x+y^2z_y)/(x^2z^2)+1/x^2=0$。其中 $x,y,z$ 在所论局部区域均非零。
+局部换元确实可逆：\(u=x,\ v=1/y-1/x\) 的雅可比行列式是 \(-1/y^2\)。
+其逆式为 \(x=u,\ y=u/(1+uv)\)。固定 \(v\) 求导，得到
+\(y_u=1/(1+uv)^2=y^2/x^2\)，复核了原计算。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第103页
+\problem{提高篇多元微分解答14}{103}
+设 $f_x^2+f_y^2=4$，作变换 $x=uv,\ y=\frac12(u^2-v^2)$，并令 $g(u,v)=f(x,y)$。若 $a(g_u)^2-b(g_v)^2=u^2+v^2$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+由链式法则，
+\[
+g_u=vf_x+uf_y,\qquad g_v=uf_x-vf_y,\qquad
+g_u^2+g_v^2=(u^2+v^2)(f_x^2+f_y^2)=4(u^2+v^2).
+\]
+所以对所有满足题设的 $f$，均可取 $\boxed{a=1/4,\ b=-1/4}$。
+若要求同一组常数对所有这样的 $f$ 成立，取 $f(x,y)=2x$，
+此时 $g_u=2v,\ g_v=2u$，比较 $u^2$ 与 $v^2$ 系数即证唯一。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第103页
+\problem{提高篇多元微分解答15}{103}
+求 $f(x,y)=x^2y(4-x-y)$ 在 $D=\{x\ge0,y\ge0,x+y\le6\}$ 上的最小值和最大值。
+\end{tcolorbox}
+\begin{solution}
+连续函数在紧集上有最值。内部导数
+$f_x=xy(8-3x-2y)$、$f_y=x^2(4-x-2y)$，内部驻点为 $(2,1)$，函数值 $4$。边界 $x=0$ 或 $y=0$ 时 $f=0$；边界 $x+y=6$ 时 $f=-2x^2(6-x)$，$0\le x\le6$，其最低值在 $x=4$ 时为 $-64$。故
+$\boxed{\max_D f=4\ (\text{在}(2,1)),\quad\min_D f=-64\ (\text{在}(4,2))}$。
+设 \(s=x+y\)，固定 \(s>0\) 时，
+\(x^2y=x^2(s-x)\) 在 \(0\le x\le s\) 上的最大值为 \(4s^3/27\)，恰在 \(x=2s/3\) 取得。
+于是对 \(0\le s\le4\)，原式的最大值由 \(4s^3(4-s)/27\) 给出，在 \(s=3\) 时为 \(4\)。
+对 \(4\le s\le6\)，原式的最小值由同一表达式给出，它在该段递减，到 \(s=6\) 时为 \(-64\)。
+故也可直接从分层截面验证全部取值点。
+\end{solution}
+
+% 由后续合订文件回归原印章节；来源第103页
+\problem{提高篇多元微分解答16}{103}
+求 $z=x^2+12xy+2y^2$ 在 $4x^2+y^2\le25$ 上的最大值、最小值。
+\end{tcolorbox}
+\begin{solution}
+令 $X=2x,Y=y$，则 $X^2+Y^2\le25$，
+且 $z=X^2/4+6XY+2Y^2$。其对称矩阵
+\[
+A=\begin{pmatrix}1/4&3\\3&2\end{pmatrix}
+\]
+有特征值 $17/4,-2$，对应的正交特征向量可取 $(3,4)^{\mathsf T}$ 和
+$(4,-3)^{\mathsf T}$。按这两条方向分解，得到
+$-2(X^2+Y^2)\le z\le(17/4)(X^2+Y^2)$。
+两特征向量的长度均为 $5$，恰在圆周上。换回原坐标，得
+\[
+\boxed{\max z=425/4\ \text{于 }\pm(3/2,4),\qquad
+\min z=-50\ \text{于 }\pm(2,-3)}.
+\]
+
+写 \((X,Y)=s(3,4)/5+t(4,-3)/5\)。约束为 \(s^2+t^2\le25\)，
+二次型为 \(17s^2/4-2t^2\)。因此取最大值恰要求
+\(t=0,\ s^2=25\)，取最小值恰要求 \(s=0,\ t^2=25\)。
+这也说明两组所列点已包含全部取等点。
+\end{solution}

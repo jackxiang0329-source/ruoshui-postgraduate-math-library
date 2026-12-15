@@ -1,0 +1,1186 @@
+% 来源原书页码归并补题和主稿，原题及已有解析保留。
+\section{强化高等数学第1章：函数极限与连续}
+
+\subsection{原书 PDF 物理第52页}
+% >>> SOURCE chapters/高等数学/17-强化篇极限连续物理52至53页-仅题目.tex
+% 2025张宇1000题数学二，原PDF物理52—53页，强化篇高数第1章。仅题干，解析/出版终审后置。
+% 原历史分节：强化篇第1章 函数极限与连续：PDF 52—53页
+\problem{强化高数第1章·1}{52}
+求极限 $\displaystyle\lim_{x\to0}\left(\frac{1+e^x}{2}\right)^{\csc x}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(L(x)=\csc x\ln[(1+e^x)/2]\)。
+分子在 \(x=0\) 为零且
+\[
+\left.\frac{\mathrm d}{\mathrm dx}\ln\frac{1+e^x}{2}\right|_{x=0}
+=\frac12.
+\]
+因 \(\sin x/x\to1\)，故 \(L(x)\to1/2\)。
+底数在零点附近严格为正，取指数合法，
+\[
+\boxed{\lim_{x\to0}\left(\frac{1+e^x}{2}\right)^{\csc x}
+=e^{1/2}}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第1章·2}{52}
+计算 $\displaystyle\lim_{x\to0^+}\frac{1-\left(\frac{\sin x}{x}\right)^x}{x^3}$。
+\end{tcolorbox}
+
+\begin{solution}
+由
+\(\sin x/x=1-x^2/6+O(x^4)\)，
+\[
+x\ln(\sin x/x)=-x^3/6+O(x^5).
+\]
+因此
+\((\sin x/x)^x=\exp[-x^3/6+O(x^5)]
+=1-x^3/6+o(x^3)\)，从而
+\[
+\boxed{\lim_{x\to0^+}
+\frac{1-(\sin x/x)^x}{x^3}=\frac16}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第1章·3}{52}
+求 $\displaystyle\lim_{x\to0}\frac{e^x-\ln(e+x)}{\sin x}$。
+\end{tcolorbox}
+
+\begin{solution}
+分子分母在 \(x=0\) 均为零，
+并在零点附近可导。按洛必达法则，
+\[
+\lim_{x\to0}\frac{e^x-\ln(e+x)}{\sin x}
+=\frac{e^0-\frac1{e+0}}{\cos0}
+=\boxed{1-\frac1e}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第1章·4}{52}
+计算 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x\ln(1+x)-x^2}$。
+\end{tcolorbox}
+
+\begin{solution}
+有理化分子后得到
+\[
+\frac{\tan x-\sin x}
+{\bigl[\sqrt{1+\tan x}+\sqrt{1+\sin x}\bigr]
+[x\ln(1+x)-x^2]}.
+\]
+由
+\(\tan x-\sin x=x^3/2+O(x^5)\)，
+\(\sqrt{1+\tan x}+\sqrt{1+\sin x}\to2\)，
+\(x\ln(1+x)-x^2=-x^3/2+O(x^4)\)，
+故原极限
+\(\boxed{-\frac12}\)。
+
+也可不用展开正切函数。由
+\(\tan x-\sin x=\sin x(1-\cos x)/\cos x\)，
+除以 \(x^3\) 后趋于 \(1/2\)。另一方面，对充分小的正负 \(x\)，
+\[
+\frac{x\ln(1+x)-x^2}{x^3}
+=-\int_0^1\frac{s}{1+xs}\,\mathrm ds\longrightarrow-\frac12.
+\]
+这两个极限都非零，并且有理化中的根式之和趋于 \(2\)，
+所以同样得到原极限 \(-1/2\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·5}{52}
+求 $\displaystyle\lim_{x\to0^+}\frac{\ln(e+x)-e^x}{\sqrt{1-\cos x}}$。
+\end{tcolorbox}
+
+\begin{solution}
+分子
+\(\ln(e+x)-e^x
+=(1/e-1)x+O(x^2)\)。
+在 \(x\to0^+\) 时
+\(\sqrt{1-\cos x}\sim x/\sqrt2\)，
+因此极限为
+\[
+\boxed{\sqrt2\left(\frac1e-1\right)}.
+\]
+必须保留题设右极限，因为绝对值根号在双侧的
+首项为 \(|x|/\sqrt2\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·6}{52}
+计算 $\displaystyle\lim_{x\to+\infty}\left(\frac{\pi}{2}-\arctan x\right)^{\frac{1}{\ln x}}$。
+\end{tcolorbox}
+
+\begin{solution}
+\(x>0\) 时有恒等式
+\(\frac\pi2-\arctan x=\arctan(1/x)\)，
+故其与 \(1/x\) 等价。
+取自然对数，
+\[
+\frac{\ln(\pi/2-\arctan x)}{\ln x}
+=\frac{-\ln x+o(1)}{\ln x}\longrightarrow-1.
+\]
+于是所求幂式极限为
+\(\boxed{e^{-1}}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·7}{52}
+求 $\displaystyle\lim_{x\to1}(x^2-1)\tan\frac{\pi x}{2}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(h=x-1\)，则
+\[
+\tan\frac{\pi x}{2}
+=-\cot\frac{\pi h}{2}\sim-\frac2{\pi h}.
+\]
+又 \(x^2-1=h(2+h)\)，故
+\[
+\boxed{\lim_{x\to1}(x^2-1)\tan\frac{\pi x}{2}
+=-\frac4\pi}.
+\]
+两侧近似的符号一致。
+\end{solution}
+
+
+
+\problem{强化高数第1章·8}{52}
+求 $\displaystyle\lim_{x\to0}(x+e^x)^{\frac{e}{x}}$。
+\end{tcolorbox}
+
+\begin{solution}
+在零点附近
+\(x+e^x=1+2x+x^2/2+O(x^3)>0\)。
+取幂式自然对数：
+\[
+\frac e x\ln(x+e^x)
+=\frac e x[2x+O(x^2)]\longrightarrow2e.
+\]
+所以原极限为
+\(\boxed{e^{2e}}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·9}{52}
+求 $\displaystyle\lim_{x\to+\infty}\left[\sqrt{\frac{(1+x)^3}{x}}-x\right]$。
+\end{tcolorbox}
+
+\begin{solution}
+因 \(x\to+\infty\)，可写
+\[
+\sqrt{\frac{(1+x)^3}{x}}-x
+=x\left[\left(1+\frac1x\right)^{3/2}-1\right].
+\]
+由 \((1+t)^{3/2}=1+\frac32t+O(t^2)\)
+可得极限
+\(\boxed{\frac32}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·10}{52}
+若 $\displaystyle\lim_{x\to0}\left(\frac{1-\sin x}{1+\sin x}\right)^{\frac1{\tan kx}}=e$，则 $k=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-2$
+\item $-1$
+\item $1$
+\item $2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(k\ne0\)（原幂式在零点附近才有意义）。
+\[
+\ln\frac{1-\sin x}{1+\sin x}=-2x+O(x^3),
+\qquad \tan(kx)=kx+O(x^3).
+\]
+幂式的自然对数极限是 \(-2/k\)，
+原题要求其指数等于 \(e\)，故
+\(-2/k=1\)，\(\boxed{k=-2}\)，选
+\(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·11}{52}
+求 $\displaystyle\lim_{x\to0}\frac{\int_{\sin x}^{x}\sqrt{3+t^2}\,\mathrm dt}{x(e^{x^2}-1)}$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(u=\sin x,\ v=x\)。对充分小的 \(x\ne0\)，作换元 \(t=u+s(v-u)\)，得
+\[
+\int_{\sin x}^x\!\sqrt{3+t^2}\,\mathrm dt
+=(x-\sin x)\int_0^1\!\sqrt{3+[\sin x+s(x-\sin x)]^2}\,\mathrm ds.
+\]
+这个等式在 \(x<0\) 时也保留了积分的方向。因括号内的仿射组合绝对值不超过 \(|x|\)，
+右侧的积分因子一致趋于 \(\sqrt3\)。再用
+\[
+\frac{x-\sin x}{x^3}\longrightarrow\frac16,\qquad
+\frac{e^{x^2}-1}{x^2}\longrightarrow1,
+\]
+得到原极限 \(\boxed{\sqrt3/6}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·12}{52}
+设 $\displaystyle\lim_{x\to0}\frac{xf(x)+\ln(1-2x)}{x^2}=4$，
+则 $\displaystyle\lim_{x\to0}\frac{f(x)-2}{x}=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $2$
+\item $4$
+\item $6$
+\item $8$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由题给有限极限，
+\[
+\frac{xf(x)+\ln(1-2x)}{x^2}
+=\frac{f(x)-2}{x}
++\frac{\ln(1-2x)+2x}{x^2}.
+\]
+泰勒公式
+\(\ln(1-2x)=-2x-2x^2+O(x^3)\)
+使第二项趋 \(-2\)。
+原极限为4，故
+\[
+\boxed{\lim_{x\to0}\frac{f(x)-2}{x}=6},
+\]
+选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·13}{52}
+求 $\displaystyle\lim_{x\to0}\left(\frac{\arcsin x}{x}\right)^{\frac1{\sin^2x}}$。
+\end{tcolorbox}
+
+\begin{solution}
+由
+\(\arcsin x=x+x^3/6+O(x^5)\) 得
+\[
+\ln\frac{\arcsin x}{x}
+=\ln(1+x^2/6+O(x^4))
+=x^2/6+O(x^4).
+\]
+除以 \(\sin^2x\sim x^2\)
+得到指数的对数极限为 \(1/6\)，
+原极限为
+\(\boxed{e^{1/6}}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第53页}
+
+\problem{强化高数第1章·14}{53}
+计算 $\displaystyle\lim_{x\to+\infty}\left[\frac{x^{x+1}}{(1+x)^x}-\frac{x}{e}\right]$。
+\end{tcolorbox}
+
+\begin{solution}
+将原式化为
+\[
+x\left[\left(1+\frac1x\right)^{-x}-e^{-1}\right].
+\]
+因为
+\[
+-x\ln(1+1/x)=-1+\frac1{2x}+O(x^{-2}),
+\]
+故
+\((1+1/x)^{-x}=e^{-1}[1+1/(2x)+O(x^{-2})]\)。
+因此极限为
+\(\boxed{1/(2e)}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·15}{53}
+求 $\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)$。
+\end{tcolorbox}
+
+\begin{solution}
+\(\sin x=x-x^3/6+O(x^5)\)，于是
+\[
+\frac1{\sin^2x}
+=\frac1{x^2}\left(1+\frac{x^2}3+O(x^4)\right)
+=\frac1{x^2}+\frac13+O(x^2).
+\]
+故
+\(\boxed{\lim_{x\to0}(1/x^2-1/\sin^2x)=-1/3}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·16}{53}
+求极限 $\displaystyle\lim_{x\to0}\left[\frac{1+\int_0^x(1+t)^{1/t}\,\mathrm dt}{x}-\frac1{\sin x}\right]$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(h(t)=(1+t)^{1/t}\)（在 \(t=0\) 处延拓为 \(e\)），
+则 \(h\) 在零点连续。
+原式拆为
+\[
+\frac1x-\frac1{\sin x}
++\frac1x\int_0^xh(t)\,\mathrm dt.
+\]
+第一项
+\((\sin x-x)/(x\sin x)=O(x)\to0\)；
+第二项按积分平均值的连续性趋 \(h(0)=e\)。
+所以原极限
+\(\boxed e\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·17}{53}
+设函数 $f(x)$ 在点 $x=0$ 的某一邻域内可导，且 $f(0)=0,\ f'(0)\ne0$。
+求 $\displaystyle\lim_{x\to0}\frac{\int_0^{x^2}f(t)\,\mathrm dt}{x^2\int_0^x f(t)\,\mathrm dt}$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(c=f'(0)\ne0\)。由可导性与 \(f(0)=0\)，有 \(f(t)=ct+r(t)\)，其中 \(r(t)=o(t)\)。
+任给 \(\varepsilon>0\)，当 \(|u|\) 充分小时，
+\[
+\left|\int_0^u r(t)\,\mathrm dt\right|
+ \le \varepsilon\int_0^{|u|} s\,\mathrm ds
+ =\frac{\varepsilon u^2}{2}.
+\]
+因此 \(\int_0^u f(t)\,\mathrm dt=cu^2/2+o(u^2)\)，对两侧都成立。
+对分子和分母分别取 \(u=x^2\) 和 \(u=x\)，得到
+\[
+\frac{\int_0^{x^2}f(t)\,\mathrm dt}{x^2\int_0^xf(t)\,\mathrm dt}
+=\frac{\tfrac12 c x^4+o(x^4)}{\tfrac12 c x^4+o(x^4)}
+\longrightarrow\boxed{1}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第1章·18}{53}
+设存在 $0<\theta<1$，使得
+$\displaystyle\int_0^x e^t\,\mathrm dt=xe^{\theta x}$（$x>0$），则
+$\displaystyle\lim_{x\to0^+}\theta=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+对每个 \(x>0\)，连续且严格递增的 \(e^t\) 在 \([0,x]\) 上的积分平均值严格介于 \(1\) 和 \(e^x\) 之间。
+因此题给 \(\theta=\theta(x)\in(0,1)\) 存在且唯一，并且
+\[
+\theta(x)=\frac1x\ln\frac{e^x-1}{x}.
+\]
+当 \(x\to0^+\) 时，\((e^x-1)/x=1+x/2+O(x^2)\)，所以
+\(\ln[(e^x-1)/x]=x/2+O(x^2)\)。故 \(\boxed{\lim_{x\to0^+}\theta(x)=1/2}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·19}{53}
+已知 $f(x)=\begin{cases}1,&x\text{ 是整数},\\-1,&x\text{ 不是整数},\end{cases}$
+则 $\displaystyle\lim_{x\to\infty}\int_0^{1/x} f(x)e^{-t^2}\,\mathrm dt=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $e^{-1}$
+\item $e$
+\item $0$
+\item $1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令
+\(J(x)=\int_0^{1/x}e^{-t^2}\,\mathrm dt\)，
+则对 \(x\to+\infty\)，有
+\(0\le J(x)\le1/x\to0\)。
+原式中 \(f(x)\in\{-1,1\}\)，
+所以
+\[
+\left|f(x)J(x)\right|\le J(x)\to0.
+\]
+无论整数与非整数两种序列如何交替，
+极限恒为 \(\boxed0\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·20}{53}
+设当 $x\to0$ 时，$\displaystyle f(x)=\int_0^x\sin(tx)^2\,\mathrm dt$
+与 $x^n$ 是同阶无穷小，则正整数 $n=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+按 $\sin(tx)^2=[\sin(tx)]^2$ 计算。在 $0$ 与 $x$ 之间有 $|t|\le|x|$，
+故 $tx\to0$ 一致成立。由 $\sin^2u=u^2+O(u^4)$，得
+\[
+\int_0^x\sin^2(tx)\,\mathrm dt
+=x^2\int_0^x t^2\,\mathrm dt+O\left(|x|^4\int_0^{|x|}t^4\,\mathrm dt\right)
+=\frac{x^5}{3}+O(|x|^9).
+\]
+首项积分保留了 $x<0$ 时的方向，余项取绝对值估计，
+所以在两侧都与 $x^5/3$ 等价，所求正整数为 $\boxed5$。
+若将原印记号读作 $\sin((tx)^2)$，同样有首项 $t^2x^2$，
+积分余项为 $O(|x|^{13})$，阶数仍为 $5$。
+
+按平方读法，令 \(t=xs\)，可以直接得到
+\[
+\frac{f(x)}{x^5}
+=\int_0^1 s^2\left(\frac{\sin(x^2s)}{x^2s}\right)^2\,\mathrm ds
+\longrightarrow\int_0^1s^2\,\mathrm ds=\frac13.
+\]
+括号在 \(s=0\) 处连续补为 \(1\)，且在 \(s\in[0,1]\) 上一致趋于 \(1\)。
+换元中的因子 \(x\) 自动给出负 \(x\) 时的有向积分。
+\end{solution}
+
+
+
+\problem{强化高数第1章·21}{53}
+设 $\alpha(x)$ 是 $x\to0$ 时的非零无穷小量，且
+$\alpha(2x)-\alpha(x)=o(x)$，
+则 $\displaystyle\lim_{x\to0}\frac{\alpha(x)}{x}$ 的值是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $1$
+\item $\infty$
+\item $0$ 或 $\infty$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设 \(\Delta(t)=\alpha(2t)-\alpha(t)=o(t)\)。
+因 \(\alpha\) 是无穷小，固定 \(x\) 充分靠近零，
+有 \(\alpha(x/2^m)\to0\)。
+用望远镜和：
+\[
+\alpha(x)
+=\sum_{j=1}^\infty
+\left[\alpha\!\left(\frac{x}{2^{j-1}}\right)
+-\alpha\!\left(\frac{x}{2^j}\right)\right]
+=\sum_{j=1}^\infty\Delta(x/2^j).
+\]
+任给 \(\varepsilon>0\)，当 \(|x|\) 充分小时，
+所有 \(j\) 都有
+\(|\Delta(x/2^j)|\le\varepsilon|x|/2^j\)。
+因此
+\[
+|\alpha(x)|\le\varepsilon|x|
+\sum_{j=1}^\infty2^{-j}=\varepsilon|x|.
+\]
+故 \(\alpha(x)=o(x)\)，即极限
+\(\boxed0\)，选 \(\boxed{\mathrm A}\)。
+不需额外假设 \(\alpha\) 可导。
+\end{solution}
+
+
+
+\problem{强化高数第1章·22}{53}
+若二次多项式 $f(x)$ 在 $x=0$ 的某邻域内与 $g(x)=\sec x$
+的差为 $x^2$ 的高阶无穷小，则 $f(x)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+\(\sec x=1+\tfrac12x^2+O(x^4)\)。
+设二次多项式 \(p(x)=a+bx+cx^2\)；
+要求 \(p(x)-\sec x=o(x^2)\)，
+便须 \(a=1,b=0,c=1/2\)，否则低次项
+不可能被 \(o(x^2)\) 吸收。
+故
+\(\boxed{p(x)=1+\tfrac12x^2}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·23}{53}
+当 $n\to\infty$ 时，$e-(1+\frac1n)^n$ 与
+$\frac{c}{n^k}$ 为等价无穷小，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $c=\frac e3,\ k=2$
+\item $c=\frac e2,\ k=2$
+\item $c=\frac e3,\ k=1$
+\item $c=\frac e2,\ k=1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+利用对数渐近展开，
+\[
+n\ln\left(1+\frac1n\right)
+=1-\frac1{2n}+O(n^{-2}),
+\]
+于是
+\[
+\left(1+\frac1n\right)^n
+=e\left[1-\frac1{2n}+O(n^{-2})\right].
+\]
+故
+\[
+e-\left(1+\frac1n\right)^n
+\sim\frac e{2n}.
+\]
+等价无穷小要求系数与阶数同时吻合，
+所以 \(\boxed{c=e/2,\ k=1}\)，
+选 \(\boxed{\mathrm D}\)。
+原PDF物理53页的(D)确实为正系数
+\(c=e/2\)；历史仓库(D)误录负号，
+本轮一并更正题面。
+\end{solution}
+
+
+
+\problem{强化高数第1章·24}{53}
+当 $x\to0$ 时，$\alpha(x)$ 与 $\beta(x)$ 是非零且不相等的等价无穷小量。
+以下四个结论：
+\begin{enumerate}[label=\textcircled{\arabic*},itemsep=0pt]
+\item $\alpha(x)+\beta(x)=2\alpha(x)$；
+\item $\alpha(x)+\beta(x)=2\beta(x)$；
+\item $\alpha(x)-\beta(x)=o(\alpha(x))$；
+\item $\alpha(x)-\beta(x)=o(\beta(x))$。
+\end{enumerate}
+所有正确结论的序号是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item ①③
+\item ③④
+\item ①②③④
+\item ②④
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题设两非零无穷小等价即
+\(\alpha(x)/\beta(x)\to1\)。
+于是
+\[
+\frac{\alpha-\beta}{\alpha}
+=1-\frac\beta\alpha\to0,\qquad
+\frac{\alpha-\beta}{\beta}
+=\frac\alpha\beta-1\to0.
+\]
+所以③、④均真。
+但①、②中的等号表示函数恒等，
+题给 \(\alpha\ne\beta\) 时这两式
+不可能恒成立（它们只能写成渐近等价式）。
+故仅③④正确，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·25}{53}
+当 $x\to0$ 时，$(3+2\tan x)^x-3^x$ 是
+$3\sin^2x+x^3\cos\frac1x$ 的（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 高阶无穷小
+\item 低阶无穷小
+\item 等价无穷小
+\item 同阶但非等价无穷小
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令
+\(A(x)=(3+2\tan x)^x-3^x\)，则
+\[
+A(x)=3^x\left[
+\exp\!\left(x\ln(1+\tfrac23\tan x)\right)-1
+\right].
+\]
+由于 \(x\ln(1+\tfrac23\tan x)\sim\frac23x^2\)
+且 \(3^x\to1\)，故 \(A(x)\sim\frac23x^2\)。
+另
+\(B(x)=3\sin^2x+x^3\cos(1/x)
+=3x^2+o(x^2)\)；
+这里振荡项绝对值不超过 \(|x|^3\)。
+因 \(A(x)/B(x)\to2/9\ne1\)，
+\(\boxed{\text{二者同阶但不等价}}\)，
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·26}{53}
+当 $x\to0$ 时，以下无穷小中，阶数最高的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_0^{\sin x}(1+t)^{2/t}\,\mathrm dt$
+\item $\displaystyle\int_0^{\ln(1+x^2)}\sqrt{\cos^3t}\,\mathrm dt$
+\item $\displaystyle\int_0^x(e^{\cos t}-e^{\sin t})\,\mathrm dt$
+\item $\displaystyle\int_0^{x-\tan x}\arctan t\,\mathrm dt$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若被积函数在 \(0\) 有连续延拓且值为 \(c\)，则
+\(\int_0^u h(t)\,\mathrm dt=cu+o(|u|)\)，该式对正、负 \(u\) 都成立。
+(A) 的被积函数趋于 \(e^2\)，上限 \(\sin x\sim x\)，故积分等价于 \(e^2x\)。
+(B) 的被积函数趋于 \(1\)，上限 \(\ln(1+x^2)\sim x^2\)，故积分等价于 \(x^2\)。
+(C) 的被积函数在 \(0\) 的值为 \(e-1\)，所以积分等价于 \((e-1)x\)。
+对 (D)，由 \(\arctan t=t+O(t^3)\)，有
+\[
+\int_0^u\arctan t\,\mathrm dt=\frac{u^2}{2}+O(|u|^4).
+\]
+代 \(u=x-\tan x=-x^3/3+O(x^5)\)，可知 (D) 的积分等价于 \(x^6/18\)。
+故阶数最高的是 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/17-强化篇极限连续物理52至53页-仅题目.tex
+
+\subsection{原书 PDF 物理第54页}
+% >>> SOURCE chapters/高等数学/18-强化篇极限连续物理54至55页-仅题目.tex
+% 2025张宇1000题数学二，原PDF物理54—55页，强化篇高数第1章。仅题干，解析/出版终审后置。
+% 原历史分节：强化篇第1章 函数极限与连续：PDF 54—55页
+\problem{强化高数第1章·27}{54}
+当 $x\to0$ 时，函数 $f(x)=ax+bx^2+\ln(1+x)$ 与
+$g(x)=1-\cos x$ 是等价无穷小，则 $ab=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+题给
+\(f(x)=ax+bx^2+\ln(1+x)\)，
+\(g(x)=1-\cos x\sim x^2/2\)。
+展开得
+\[
+f(x)=(a+1)x+(b-\tfrac12)x^2+O(x^3).
+\]
+要使 \(f(x)/g(x)\to1\)，
+必须 \(a+1=0\) 且
+\(b-\tfrac12=\tfrac12\)。
+故
+\(\boxed{a=-1,b=1,ab=-1}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·28}{54}
+当 $x\to0$ 时，
+$f(x)=\frac12\ln\frac{1+x}{1-x}-\arctan x$
+与 $g(x)=ax^b$ 是等价无穷小，则 $ab=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(|x|<1\)，
+\[
+\frac12\ln\frac{1+x}{1-x}
+=\operatorname{artanh}x
+=x+\frac{x^3}{3}+O(x^5),
+\]
+而
+\(\arctan x=x-\frac{x^3}{3}+O(x^5)\)。
+差为
+\(\frac23x^3+O(x^5)\)，
+故
+\(\boxed{a=\frac23,\ b=3,\ ab=2}\)。
+
+独立验证时，注意 \(f(0)=0\) 且
+\(f'(x)=1/(1-x^2)-1/(1+x^2)=2x^2/(1-x^4)\)。
+因此对正、负 \(x\) 都有
+\[
+\frac{f(x)}{x^3}
+=2\int_0^1\frac{s^2}{1-x^4s^4}\,\mathrm ds\longrightarrow\frac23.
+\]
+这说明首项确实是三次，且比例系数与两侧趋向无关。
+\end{solution}
+
+
+
+\problem{强化高数第1章·29}{54}
+当 $x\to0$ 时，$\ln(1+x)-\tan x$ 与 $ax^b$
+是等价无穷小，则 $(a,b)=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\left(-\frac12,2\right)$
+\item $\left(\frac12,2\right)$
+\item $\left(-\frac13,3\right)$
+\item $\left(\frac13,3\right)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\[
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+O(x^4),
+\quad \tan x=x+\frac{x^3}{3}+O(x^5).
+\]
+所以
+\(\ln(1+x)-\tan x=-\frac12x^2+O(x^4)\)。
+故
+\(\boxed{(a,b)=(-\tfrac12,2)}\)，
+选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·30}{54}
+当 $x\to0$ 时，
+$x-\ln(x+\sqrt{1+x^2})\sim ax^b$，
+则 $a,b$ 的值分别是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\frac16,3$
+\item $\frac16,2$
+\item $\frac13,2$
+\item $\frac13,3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+利用
+\[
+\ln(x+\sqrt{1+x^2})=\operatorname{arsinh}x
+=x-\frac{x^3}{6}+O(x^5).
+\]
+因此
+\(x-\ln(x+\sqrt{1+x^2})
+=\frac16x^3+O(x^5)\)，
+与 \(a x^b\) 等价时
+\(\boxed{a=1/6,b=3}\)，选
+\(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·31}{54}
+当 $x\to0$ 时，$\arcsin x-x$ 与 $ax^b$
+是等价无穷小，则 $(a,b)=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\left(-\frac16,2\right)$
+\item $\left(\frac16,2\right)$
+\item $\left(-\frac16,3\right)$
+\item $\left(\frac16,3\right)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\[
+\arcsin x=x+\frac{x^3}{6}+O(x^5),
+\]
+故
+\(\arcsin x-x\sim x^3/6\)，
+所以 \(\boxed{(a,b)=(1/6,3)}\)，
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·32}{54}
+设函数 $f(x)=x-[x]$，其中 $[x]$ 表示不超过 $x$ 的最大整数，
+求 $\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt$。
+\end{tcolorbox}
+
+\begin{solution}
+题设 \(f(t)=t-\lfloor t\rfloor\)，
+是以1为周期、在 \([0,1)\) 等于 \(t\)
+的有界可积函数，单周期积分为 \(1/2\)。
+写 \(x=n+r\)，\(n\in\mathbb N\)、
+\(0\le r<1\)，则
+\[
+\int_0^x f(t)\,\mathrm dt
+=\frac n2+\int_0^rt\,\mathrm dt
+=\frac n2+\frac{r^2}{2}.
+\]
+因 \(r,r^2\) 有界且 \(n/x\to1\)，
+\[
+\boxed{\lim_{x\to+\infty}\frac1x\int_0^xf(t)\,\mathrm dt
+=\frac12}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第1章·33}{54}
+设函数 $f(x)=\sqrt{\frac{1+x}{1-x}}$
+在 $x=0$ 处的 $2$ 次泰勒多项式为 $a+bx+cx^2$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a=1,b=1,c=1$
+\item $a=1,b=1,c=\frac12$
+\item $a=0,b=-1,c=\frac12$
+\item $a=0,b=-1,c=1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(|x|<1\)，
+\[
+\sqrt{\frac{1+x}{1-x}}
+=\frac{1+x}{\sqrt{1-x^2}}
+=(1+x)(1+\tfrac12x^2+O(x^4)).
+\]
+故二阶泰勒多项式
+\(\boxed{P_2(x)=1+x+\tfrac12x^2}\)，
+即 \(a=1,b=1,c=1/2\)，选
+\(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·34}{54}
+已知 $\displaystyle\lim_{x\to0}
+\left[a\frac{2+e^{1/x}}{1+e^{4/x}}+(1+|x|)^{1/x}\right]$
+存在，求 $a$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+设 $R(x)=(2+e^{1/x})/(1+e^{4/x})$。
+当 $x\to0^+$，对分子分母同乘 $e^{-4/x}$，得 $R(x)\to0$；
+当 $x\to0^-$，两个指数项均趋于零，故 $R(x)\to2$。
+另一方面，
+\[
+\ln\bigl((1+|x|)^{1/x}\bigr)
+=\frac{|x|}{x}\frac{\ln(1+|x|)}{|x|},
+\]
+所以右、左极限的对数分别为 $1,-1$。原式右极限为 $e$，
+左极限为 $2a+e^{-1}$，两侧总是各自有限。
+因而双侧极限存在当且仅当 $2a+e^{-1}=e$，即
+$\boxed{a=(e-e^{-1})/2}$，此时共同极限是 $e$。
+\end{solution}
+
+
+
+\problem{强化高数第1章·35}{54}
+已知 $\displaystyle\lim_{x\to+\infty}
+\frac{\int_0^x t^2 e^{x^2-t^2}\,\mathrm dt+ae^{x^2}}{x^b}=-\frac12$，
+求 $a,b$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(J=\int_0^\infty t^2e^{-t^2}\,\mathrm dt\)。
+分部积分给出 \(J=\frac12\int_0^\infty e^{-t^2}\,\mathrm dt=\sqrt\pi/4\)。
+其中高斯积分可将 \(\int_0^\infty e^{-t^2}\,\mathrm dt\) 平方后，
+在第一象限改用极坐标，得 \((\pi/2)\int_0^\infty re^{-r^2}\,\mathrm dr=\pi/4\)。
+
+把原式写为
+\[
+\frac{e^{x^2}}{x^b}\left(a+\int_0^x t^2e^{-t^2}\,\mathrm dt\right).
+\]
+若 \(a+J\ne0\)，绝对值趋于无穷，故 \(a=-J\)。这时括号内为
+\(-\int_x^\infty t^2e^{-t^2}\,\mathrm dt\)。
+将尾积分与 \(xe^{-x^2}\) 相比，两者都趋于零。由洛必达法则，
+\[
+\lim_{x\to+\infty}\frac{\int_x^\infty t^2e^{-t^2}\,\mathrm dt}{xe^{-x^2}}
+=\lim_{x\to+\infty}\frac{-x^2}{1-2x^2}=\frac12.
+\]
+所以原式等价于 \(-\tfrac12x^{1-b}\)，题给的极限成立当且仅当 \(b=1\)。
+故 \(\boxed{a=-\sqrt\pi/4,\quad b=1}\)。
+
+还可通过分部积分给出尾项误差。对 \(x>0\)，
+\[
+\int_x^\infty t^2e^{-t^2}\,\mathrm dt
+=\frac{x}{2}e^{-x^2}+\frac12\int_x^\infty e^{-t^2}\,\mathrm dt,
+\qquad
+0\le\int_x^\infty e^{-t^2}\,\mathrm dt
+\le\frac{e^{-x^2}}{2x}.
+\]
+最后一个界来自 \(t/x\ge1\)。
+因此取 \(a=-J\) 后，原式为
+\(-\tfrac12x^{1-b}[1+O(x^{-2})]\)，也可直接确定 \(b=1\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·36}{54}
+设函数 $f(x)$ 满足
+$\displaystyle\lim_{x\to1}\frac{f(x)}{e^{x-1}-1}=1$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(1)=0$
+\item $\lim_{x\to1}f(x)=0$
+\item $f'(1)=0$
+\item $\lim_{x\to1}f(x)=1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由分母 \(e^{x-1}-1\to0\) 与题设商的极限，可得 \(\lim_{x\to1}f(x)=0\)，
+因此 (B) 成立，(D) 错误。
+若取 \(f(x)=e^{x-1}-1\)（\(x\ne1\)）并另令 \(f(1)=1\)，仍满足题设，
+故 (A) 不一定成立。若 \(f'(1)\) 存在，则 \(f\) 在 \(1\) 连续，\(f(1)=0\)，
+进而
+\[
+f'(1)=\lim_{x\to1}\frac{f(x)}{e^{x-1}-1}\frac{e^{x-1}-1}{x-1}=1.
+\]
+因此 (C) 也错误，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·37}{54}
+设 $g(x)=e^{\sqrt{x^2-2x+1}}$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\lim_{x\to1}g(x)$ 不存在
+\item $\lim_{x\to1}g(x)$ 存在，但在 $x=1$ 处 $g(x)$ 不连续
+\item 在 $x=1$ 处 $g(x)$ 导数存在
+\item 在 $x=1$ 处 $g(x)$ 连续，但不可导
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\[
+g(x)=e^{\sqrt{(x-1)^2}}=e^{|x-1|}.
+\]
+它在 \(x=1\) 连续且值为1；
+右导数为1，左导数为 \(-1\)，
+故在该点不可导。
+所以选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·38(1)}{54}
+若 $f'(x)=1+x^2+x^3+o(x^3)$（$x\to0$），
+$g(x)=\begin{cases}\dfrac{x}{f(x)-f(0)},&x\ne0,\\a,&x=0,\end{cases}$
+且 $g(x)$ 连续。求 $a$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+由给定展开得 \(\lim_{t\to0}f'(t)=1\)。对充分小的 \(x\ne0\)，
+在端点 \(0,x\) 之间应用拉格朗日中值定理，存在介于两者之间的 \(\xi_x\)，使得
+\[
+\frac{f(x)-f(0)}{x}=f'(\xi_x)\longrightarrow1 .
+\]
+故该差商在去心邻域内非零，其倒数趋于 \(1\)。
+\(g\) 在 \(0\) 连续要求 \(\boxed{a=1}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·38(2)}{54}
+在第38题的条件下，当 $x\to0$ 时，计算
+$g(x)$ 到 $3$ 阶的带佩亚诺余项的泰勒公式。
+\end{tcolorbox}
+
+\begin{solution}
+记 $H(x)=f(x)-f(0)-x-x^3/3-x^4/4$。则 $H(0)=0$，
+且 $H'(x)=o(x^3)$。任给 $\varepsilon>0$，对充分小的 $x\ne0$，
+由中值定理在 $0,x$ 之间存在 $\xi$ 使
+\[
+|H(x)|=|x|\,|H'(\xi)|\le\varepsilon|x|\,|\xi|^3\le\varepsilon|x|^4 .
+\]
+故 $H(x)=o(x^4)$。除以 $x$ 后取倒数，并用
+$(1+u)^{-1}=1-u+O(u^2)$（此处 $u=O(x^2)$），得
+\[
+\boxed{g(x)=1-\frac{x^2}{3}-\frac{x^3}{4}+o(x^3)}.
+\]
+上一问的 $g(0)=1$ 与此展开相容。
+
+上式是题设保证的三阶佩亚诺展开。题设未必保证通常的三阶导数存在。
+例如取 $f(0)=0$，对 $x\ne0$ 令
+\[
+f(x)=x+x^3/3+x^4/4+x^7\sin(1/x^2).
+\]
+附加项的导数为 $7x^6\sin(1/x^2)-2x^4\cos(1/x^2)=o(x^3)$，
+符合题设。但对 $x\ne0$，写
+$g(x)=1/[1+x^2/3+x^3/4+x^6\sin(1/x^2)]$ 并求导两次得
+$g''(x)=-2/3+4\sin(1/x^2)+O(|x|)$。
+又 $g'(x)=-2x/3+O(x^2)$ 且 $g'(0)=0$，所以 $g''(0)=-2/3$。
+$g''$ 在 $0$ 不连续，从而 $g'''(0)$ 不存在。
+
+具体地，令 \(u=x^6\sin(1/x^2)\)（\(x\ne0\)），则
+\(u''=30x^4\sin(1/x^2)-18x^2\cos(1/x^2)-4\sin(1/x^2)\)。
+代入倒数的二阶求导公式，即得到上面的振荡项。
+取 \(1/x^2=\pi/2+2k\pi\) 与 \(1/x^2=3\pi/2+2k\pi\)
+得到两列趋零点，沿两列 \(g''\) 的极限分别为 \(-2/3+4\) 和 \(-2/3-4\)。
+因此 \(g''\) 在 \(0\) 既不连续也不可导。
+\end{solution}
+
+
+
+\problem{强化高数第1章·39}{54}
+要使函数
+$f(x)=\frac1{x\arctan x}-\frac1{x^2}$
+在 $x=0$ 处连续，则应补充定义
+$f(0)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+因
+\(\arctan x=x-x^3/3+O(x^5)\)，
+\[
+x\arctan x=x^2(1-x^2/3+O(x^4)).
+\]
+于是
+\[
+\frac1{x\arctan x}-\frac1{x^2}
+=\frac1{x^2}\left[(1-x^2/3+O(x^4))^{-1}-1\right]
+=\frac13+O(x^2).
+\]
+故必须补充
+\(\boxed{f(0)=1/3}\) 才能连续。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第55页}
+
+\problem{强化高数第1章·40}{55}
+函数 $f(x)=\dfrac{x\,|x-1|}{\sin\pi x}$
+的可去间断点的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $2$
+\item $3$
+\item 无穷多个
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+函数
+\(f(x)=x|x-1|/\sin(\pi x)\)
+在整数点可能间断。
+\(x\to0\) 时
+\(\sin\pi x\sim\pi x\)，
+故 \(f(x)\to1/\pi\)，0是可去间断点。
+\(x\to1\) 时
+\[
+f(x)\sim-\frac{|x-1|}{\pi(x-1)},
+\]
+两侧极限为 \(\pm1/\pi\) 且不相等，
+属于跳跃间断点，非可去。
+其余整数 \(k\ne0,1\)，
+分子不为零而分母趋零，至少一侧无界。
+因此可去间断点恰有
+\(\boxed1\) 个，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·41}{55}
+函数 $f(x)=\dfrac{x^2\ln|x|}{(x^2-1)\sin x}$
+的可去间断点的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $2$
+\item $3$
+\item $4$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+函数
+\(f(x)=x^2\ln|x|/[(x^2-1)\sin x]\)
+可能间断处是 \(x=0,\pm1\)
+以及其他整数倍 \(\pi\)。
+在 \(x\to0\) 时
+\(f(x)\sim-x\ln|x|\to0\)，
+故0可去。
+在 \(x\to1\) 时，
+分子与分母对 \(x\) 均一阶趋零，
+首项分别为 \(x-1\) 与 \(2(x-1)\sin1\)，
+故极限 \(1/(2\sin1)\)，1可去。
+在 \(x\to-1\) 时，分子首项为
+\(-(x+1)\)，分母首项为
+\(2(x+1)\sin1\)，
+极限 \(-1/(2\sin1)\)，也可去。
+其余 \(x=k\pi\) 处分子不为零，
+出现非可去的极点。
+所以一共有
+\(\boxed3\) 个可去间断点，选
+\(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第1章·42}{55}
+函数 $f(x)=
+\dfrac{(e^{1/(x-1)}-1)|x|}{(x+1)\ln|x-1|}$
+的第一类间断点的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $1$
+\item $2$
+\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+实定义域排除 $x=1$、$x=-1$ 和 $\ln|x-1|=0$ 的点 $0,2$。
+在 $-1$ 处，分母因 $x+1$ 趋零，分子及余下分母因子都趋于非零值；
+在 $2$ 处，$\ln|x-1|=\ln[1+(x-2)]\sim x-2$，
+分子及另一个分母因子也趋于非零值。因此 $-1,2$ 处均有无界单侧极限。
+
+当 $x\to0$，$\ln|x-1|=\ln(1-x)\sim-x$，同时
+$e^{1/(x-1)}-1\to e^{-1}-1$，故
+\[
+f(x)\sim(1-e^{-1})\frac{|x|}{x}.
+\]
+左右极限有限且相反，所以 $0$ 是跳跃间断点。
+当 $x\to1^-$，指数项趋零而 $\ln|x-1|\to-\infty$，故 $f(x)\to0$。
+令 $h=x-1\downarrow0$ 考察右侧，
+\[
+f(1+h)\sim-\frac{e^{1/h}}{2|\ln h|}\to-\infty ,
+\]
+因为置 $u=1/h$ 后，$e^u/\ln u\to+\infty$。
+所以 $1$ 也是第二类间断点，第一类间断点共 $\boxed1$ 个，选 B。
+\end{solution}
+
+
+
+\problem{强化高数第1章·43}{55}
+函数
+$f(x)=\dfrac{(x^2-x)|x+1|}{e^{1/x}\int_1^x t|\sin t|\,\mathrm dt}$
+的第一类间断点的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $1$
+\item $2$
+\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记 \(I(x)=\int_1^x t|\sin t|\,\mathrm dt\)。被积函数是奇函数，故 \(I(-1)=I(1)=0\)。
+它在负半轴非正、在正半轴非负，且在任意非退化区间内都不恒为零。
+所以 \(I(x)\) 在负半轴严格递减、在正半轴严格递增，零点恰为 \(-1,1\)，并且 \(I(0)<0\)。
+函数只可能在 \(-1,0,1\) 间断。
+\begin{itemize}
+\item \(x\to1\) 时，\(I(x)\sim\sin(1)(x-1)\)，而分子等价于 \(2(x-1)\)。
+故两侧极限均为 \(2/(e\sin1)\)，为可去间断点。
+\item \(x\to-1\) 时，\(I(x)\sim-\sin(1)(x+1)\)，而分子等价于 \(2|x+1|\)。
+故左、右极限分别为 \(2e/\sin1\)、\(-2e/\sin1\)，为跳跃间断点。
+\item \(x\to0\) 时，\(f(x)\sim[-1/I(0)]x e^{-1/x}\)，系数为正。
+右极限为 \(0\)；从左侧令 \(s=-1/x\to+\infty\)，因 \(x e^{-1/x}=-e^s/s\)，左极限为 \(-\infty\)。
+故为第二类间断点。
+\end{itemize}
+第一类间断点共 \(\boxed{2}\) 个，选 C。
+\end{solution}
+
+
+
+\problem{强化高数第1章·44}{55}
+已知 $x=0$ 是函数
+$f(x)=\dfrac{\int_0^x e^{t^2}\,\mathrm dt+ax}{x-b\sin x}$
+的第一类间断点，则 $(a,b)$ 取值不可以是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(1,1)$
+\item $(-1,1)$
+\item $(1,-1)$
+\item $(-1,-1)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+展开分子和分母：
+\[
+\begin{aligned}
+\int_0^x e^{t^2}\,\mathrm dt+ax&=(1+a)x+\frac{x^3}{3}+O(x^5),\\
+x-b\sin x&=(1-b)x+\frac b6 x^3+O(x^5).
+\end{aligned}
+\]
+若 \(b\ne1\)，商趋于 \((1+a)/(1-b)\)，所以 \(0\) 是可去间断点。
+若 \(b=1,a=-1\)，商趋于 \(2\)，也是可去间断点。
+若 \(b=1,a\ne-1\)，商等价于 \(6(1+a)/x^2\)，两侧无有限极限，
+故 \(0\) 是第二类间断点。
+所以题目给出的四组参数中，只有 \(\boxed{(a,b)=(1,1)}\) 不符合题设，选 \(\mathrm A\)。
+
+分子与分母都是奇函数，所以商在零点的去心邻域是偶函数。
+上式对正、负 \(x\) 均有效，故这里没有有限但不相等的左右极限。
+第一类间断点的全部参数为 \(b\ne1\) 时任意 \(a\)，
+以及 \(a=-1,b=1\)。前者可补值 \((1+a)/(1-b)\)，后者可补值 \(2\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/18-强化篇极限连续物理54至55页-仅题目.tex

@@ -1,0 +1,550 @@
+% >>> SOURCE chapters/线性代数/90-第一章强化选择1至5物理91页.tex
+% 原169页扫描PDF逐图核对；题干及独立解析为可编辑LaTeX；未通过整书出版终审。
+\section{线性代数第一章 行列式·强化训练（物理91页）}
+\problem{线性代数·第一章·强化训练·选择(1)}{91}
+排列 \(123ijk689\) 是偶排列，那么 \(i,j,k\) 分别为（\quad）。
+(A) \(4,5,7\)；(B) \(4,7,5\)；(C) \(7,4,5\)；(D) \(5,7,4\)。
+\end{tcolorbox}
+\begin{solution}
+排列中除 $i,j,k$ 外的数字已经固定，所以 $\{i,j,k\}=\{4,5,7\}$。
+这三个数字与固定数字之间只有 $7$ 在 $6$ 前面构成逆序。
+因此全排列的逆序数等于 $1$ 加上 $(i,j,k)$ 内部的逆序数。
+选项 (A)、(B)、(C)、(D) 的内部逆序数依次是 $0,1,2,2$，
+故只有 (B) 使总逆序数为偶数，得到 $\boxed{(i,j,k)=(4,7,5)}$。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(2)}{91}
+行列式
+\[
+\begin{vmatrix}1&3&9&27\\1&-1&1&-1\\2&4&8&16\\1&-2&4&-8\end{vmatrix}
+=(\quad).
+\]
+(A) \(240\)；(B) \(480\)；(C) \(-240\)；(D) \(-480\)。
+\end{tcolorbox}
+\begin{solution}
+先从第三行提出因子 \(2\)，余下各行为 \((1,t_i,t_i^2,t_i^3)\)，
+其中 \((t_1,t_2,t_3,t_4)=(3,-1,2,-2)\)。由 Vandermonde 行列式公式，
+\[
+\begin{aligned}
+D&=2\prod_{1\le i<j\le4}(t_j-t_i)\\
+ &=2(-4)(-1)(-5)(3)(-1)(-4)
+ =\boxed{-480}.
+\end{aligned}
+\]
+节点按原行顺序排列，故选 D。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(3)}{91}
+设 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+0&0&\cdots&0&a&b\\
+0&0&\cdots&a&b&0\\
+\vdots&\vdots&&\vdots&\vdots&\vdots\\
+a&b&\cdots&0&0&0\\
+b&0&\cdots&0&0&a
+\end{vmatrix},
+\]
+求其值（\quad）。原印四个选项为
+\[
+\begin{array}{ll}
+\mathrm{(A)}\ (-1)^{(n^2-n)/2}a^n+(-1)^{(n^2+n)/2}b^n,&
+\mathrm{(B)}\ (-1)^{(n^2+n+2)/2}a^n+(-1)^{(n^2+n)/2}b^n,\\
+\mathrm{(C)}\ (-1)^{(n^2-n+4)/2}a^n+(-1)^{(n^2-3n+2)/2}b^n,&
+\mathrm{(D)}\ (-1)^{(n^2-3n+2)/2}a^n+(-1)^{(n^2-n+4)/2}b^n.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+将前 \(n-1\) 行倒序，需要 \(m=(n-1)(n-2)/2\) 次行交换。
+所得矩阵的主对角元均为 \(a\)，紧邻上方以及左下角为 \(b\)。
+在行列式的排列展开中，某行一旦取 \(b\)，下一列被占用，
+便迫使下一行也取 \(b\)，直至循环所有行。
+所以只剩两个乘积：全取 \(a\) 的 \(a^n\)，和全取 \(b\) 的
+\((-1)^{n-1}b^n\)，后者的排列为一个长度 \(n\) 的循环。
+因此
+\[
+D_n=(-1)^m a^n+(-1)^{m+n-1}b^n.
+\]
+又 \(m+n-1=(n^2-n)/2\)，与选项 D 的第二个指数相差 \(2\)。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(4)}{91}
+多项式
+\[
+f(x)=\begin{vmatrix}x&2x&-x&1\\2&1&0&0\\1&0&-1&0\\-2&0&0&2\end{vmatrix}
+\]
+的常数项是（\quad）。(A) \(1\)；(B) \(-2\)；(C) \(3\)；(D) \(4\)。
+\end{tcolorbox}
+\begin{solution}
+多项式的常数项就是 $f(0)$。代入 $x=0$ 后，首行仅第四个元素 $1$ 非零。
+按首行展开，再按三阶余子式的最后一行展开：
+\[
+f(0)=(-1)^{1+4}
+\begin{vmatrix}2&1&0\\1&0&-1\\-2&0&0\end{vmatrix}
+=-(-2)\begin{vmatrix}1&0\\0&-1\end{vmatrix}=-2 .
+\]
+故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(5)}{91}
+求行列式
+\[
+\begin{vmatrix}
+a_1&a_2&\cdots&a_n&0\\
+1&0&\cdots&0&b_1\\
+0&1&\cdots&0&b_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&b_n
+\end{vmatrix}.
+\]
+(A) \(\sum_{i=1}^n a_ib_i\)；(B) \(-\sum_{i=1}^n a_ib_i\)；
+(C) \((-1)^n\sum_{i=1}^n a_ib_i\)；(D) \((-1)^{n+1}\sum_{i=1}^n a_ib_i\)。
+\end{tcolorbox}
+\begin{solution}
+把首行移动到最后，需要 $n$ 次相邻行交换，此时矩阵为
+$\begin{pmatrix}I_n&\boldsymbol b\\ \boldsymbol a^{\mathsf T}&0\end{pmatrix}$，
+其中 $\boldsymbol a=(a_1,\ldots,a_n)^{\mathsf T}$、$\boldsymbol b=(b_1,\ldots,b_n)^{\mathsf T}$。
+从末行减去前 $n$ 行分别乘 $a_1,\ldots,a_n$ 的和，
+末行的前 $n$ 个元素变为零，最后一个元素变为 $-\sum_{i=1}^n a_ib_i$。
+此时矩阵上三角，故原行列式为
+$\boxed{(-1)^{n+1}\sum_{i=1}^na_ib_i}$，选 (D)。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/90-第一章强化选择1至5物理91页.tex
+
+
+% >>> SOURCE chapters/线性代数/91-第一章强化选择6至9填空10至15物理92页.tex
+% 原169页扫描PDF逐图核对；题干及独立解析为可编辑LaTeX；未通过整书出版终审。
+\section{线性代数第一章 行列式·强化训练（物理92页）}
+\problem{线性代数·第一章·强化训练·选择(6)}{92}
+设 \(A=(a_{ij})_{4\times4}\)，\(\det A=m\)，且 \(c\ne0\)。求行列式
+\[
+\begin{vmatrix}
+a_{11}&a_{12}c&a_{13}c^2&a_{14}c^3\\
+a_{21}c^{-1}&a_{22}&a_{23}c&a_{24}c^2\\
+a_{31}c^{-2}&a_{32}c^{-1}&a_{33}&a_{34}c\\
+a_{41}c^{-3}&a_{42}c^{-2}&a_{43}c^{-1}&a_{44}
+\end{vmatrix}.
+\]
+\(\mathrm{(A)}\ c^{-2}m\qquad\mathrm{(B)}\ m\qquad
+\mathrm{(C)}\ cm\qquad\mathrm{(D)}\ c^3m\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(D=\operatorname{diag}(1,c,c^2,c^3)\)。题设矩阵第 \(i,j\) 个元素为
+\(a_{ij}c^{j-i}\)，即 \(D^{-1}AD\) 的对应元素。
+因此其行列式为 \(\det(D^{-1})\det(A)\det(D)=\boxed{m}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(7)}{92}
+设 \(A\) 为三阶方阵，满足
+\[
+|3A+2E|=0,\quad |A-E|=0,\quad |3E-2A|=0.
+\]
+求 \(|A|\)。(A) \(2\)；(B) \(1\)；(C) \(-1\)；(D) \(-2\)。
+\end{tcolorbox}
+\begin{solution}
+三个条件分别说明 \(-2/3,1,3/2\) 都是 \(A\) 的特征值。它们互不相同且矩阵为三阶，因此
+\[
+|A|=(-2/3)\cdot1\cdot(3/2)=\boxed{-1}.
+\]
+选 C。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(8)}{92}
+设 \(A\) 是 \(n\ (n\ge2)\) 阶方阵，\(|A|=3\)，\(A^*\) 表示伴随矩阵，求
+\(\bigl|(A^*)^*\bigr|\)。
+(A) \(3^{(n-1)^2}\)；(B) \(3^{n^2-1}\)；
+(C) \(3^{n^2-n}\)；(D) \(3^{n-1}\)。
+\end{tcolorbox}
+\begin{solution}
+对任意可逆 \(n\) 阶矩阵 \(M\)，由 \(M^*=(\det M)M^{-1}\) 得
+\(\det(M^*)=(\det M)^{n-1}\)。本题 \(A\) 与 \(A^*\) 均可逆，故
+\[
+|(A^*)^*|=|A^*|^{n-1}=|A|^{(n-1)^2}
+=\boxed{3^{(n-1)^2}}.
+\]
+选 A。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·选择(9)}{92}
+设 \(a_1,\ldots,a_n\) 为互不相同的正实数，\(n>2\)，
+\[
+f(x)=\begin{vmatrix}
+x&a_1&a_2&\cdots&a_n\\
+a_1&x&a_2&\cdots&a_n\\
+a_1&a_2&x&\cdots&a_n\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_1&a_2&a_3&\cdots&x
+\end{vmatrix}.
+\]
+则方程 \(f'(x)=0\) 的实根个数为（\quad）。
+(A) \(1\)；(B) \(n-1\)；(C) \(n\)；(D) \(n+1\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x=a_j\)（\(1\le j\le n\)）时，第 \(j\) 行与第 \(j+1\) 行相同，故 \(x-a_j\) 是因子。
+\(f(x)\) 是 \(n+1\) 次首一多项式，且 \(x^n\) 项系数为零，因为除恒等排列外，任何排列至少选两个非对角元。
+因此剩下的首一次因子为 \(x+\sum_{j=1}^n a_j\)，即
+\[
+f(x)=\Bigl(x+\sum_{j=1}^na_j\Bigr)\prod_{j=1}^n(x-a_j).
+\]
+这 \(n+1\) 个根互不相同（\(a_j>0\)）。Rolle 定理给出 \(n\) 个不同的导数实根；而 \(f'\) 恰为 \(n\) 次多项式，不可能更多。故 \(\boxed n\)，选 C。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(10)}{92}
+设 \(a,b,a+b\) 均非零，计算
+\[
+\begin{vmatrix}a&b&a+b\\b&a+b&a\\a+b&a&b\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿第一行展开并合并同类项，得到
+\[
+D=-2(a+b)(a^2-ab+b^2)=\boxed{-2(a^3+b^3)}.
+\]
+这里条件 \(a,b,a+b\ne0\) 不影响代数恒等式。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(11)}{92}
+设三阶矩阵 \(A\) 的伴随矩阵为 \(A^*\)，且 \(|A|=\frac12\)，求
+\(\bigl|A^{-1}+2A^*\bigr|\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^*=|A|A^{-1}=\frac12A^{-1}\)，
+\[
+A^{-1}+2A^*=2A^{-1}.
+\]
+故行列式为 \(2^3/|A|=\boxed{16}\)。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(12)}{92}
+设
+\[
+A=\begin{pmatrix}1&2&4\\0&1&5\\0&0&3\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&0\\3&1&0\\4&5&1\end{pmatrix}.
+\]
+求 \(\bigl|A^{-1}B^*-A^*B^{-1}\bigr|\)。
+\end{tcolorbox}
+\begin{solution}
+因为 \(|A|=3,\ |B|=1\)，有 \(A^*=3A^{-1},B^*=B^{-1}\)，所以
+\[
+A^{-1}B^*-A^*B^{-1}=-2A^{-1}B^{-1}.
+\]
+三阶行列式为
+\[
+(-2)^3|A|^{-1}|B|^{-1}=\boxed{-\frac83}.
+\]
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(13)}{92}
+设 \(A\) 是 \(n\) 阶矩阵，\(\alpha,\beta\) 是 \(n\) 维列向量，\(a,b,c\) 是实数。已知
+\[
+|A|=a,\qquad
+\begin{vmatrix}A&\alpha\\\beta^{\mathsf T}&b\end{vmatrix}=0.
+\]
+求 \(\begin{vmatrix}A&\alpha\\\beta^{\mathsf T}&c\end{vmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(D(t)=\det\begin{pmatrix}A&\alpha\\\beta^{\mathsf T}&t\end{pmatrix}\)。
+按最后一行展开，只有最后一项依赖 \(t\)。该项的代数余子式为
+\(\det A=a\)，符号为正。因此
+\[
+D(c)-D(b)=a(c-b).
+\]
+利用 \(D(b)=0\) 得 \(\boxed{D(c)=a(c-b)}\)。
+计算在 \(A\) 奇异时同样成立。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(14)}{92}
+计算
+\[
+D_5=\begin{vmatrix}
+0&0&0&x&y\\
+0&0&x&y&0\\
+0&x&y&0&0\\
+x&y&0&0&0\\
+y&0&0&0&x
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+把前四行逆序，需 $4\cdot3/2=6$ 次交换，行列式不变。
+所得矩阵主对角线全是 $x$，超对角线及左下角全是 $y$，其余为零。
+在排列展开中，若第 $i$ 行取 $y$，就占了下一行的主对角线列
+（第 5 行的下一行按第 1 行计），迫使下一行也取 $y$。
+故非零贡献只来自全取主对角线或全取循环位置。
+前者为 $x^5$，后者的排列是五循环，符号为 $(-1)^4=1$，
+因此 $\boxed{D_5=x^5+y^5}$。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·填空(15)}{92}
+计算
+\[
+\begin{vmatrix}
+1&1&1&1+x\\
+1&1&1-x&1\\
+1&1+y&1&1\\
+1-y&1&1&1
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记原矩阵四列为 \(C_1,C_2,C_3,C_4\)。令后三列同时减去 \(C_1\)，
+行列式保持不变，得到
+\[
+D=\begin{vmatrix}
+1&0&0&x\\
+1&0&-x&0\\
+1&y&0&0\\
+1-y&y&y&y
+\end{vmatrix}.
+\]
+
+将第四行减去第三行，第二列仅余第三行的 \(y\)；按第二列展开：
+\[
+D=-y\begin{vmatrix}1&0&x\\1&-x&0\\-y&y&y\end{vmatrix}
+=-y[-xy+xy(1-x)]=\boxed{x^2y^2}.
+\]
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/91-第一章强化选择6至9填空10至15物理92页.tex
+
+
+% >>> SOURCE chapters/线性代数/92-第一章强化16至17巩固1至5物理93页.tex
+% 原169页扫描PDF逐图核对；题干及独立解析为可编辑LaTeX；未通过整书出版终审。
+\section{线性代数第一章 行列式·强化末题及巩固提高（物理93页）}
+\problem{线性代数·第一章·强化训练·解答(16)}{93}
+计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+a_1-b&a_2&\cdots&a_n\\
+a_1&a_2-b&\cdots&a_n\\
+\vdots&\vdots&&\vdots\\
+a_1&a_2&\cdots&a_n-b
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+第 $j$ 列为 $-b e_j+a_j\boldsymbol 1$，其中 $e_j$ 是第 $j$ 个标准基向量，
+$\boldsymbol 1=(1,\ldots,1)^{\mathsf T}$。
+按列多线性展开，若选了两个或更多的 $\boldsymbol1$ 列，则相应行列式为零。
+全选 $-b e_j$ 给 $(-b)^n$；仅第 $j$ 列选 $a_j\boldsymbol1$ 时，
+将 $\boldsymbol1=\sum_i e_i$ 代入，仅 $i=j$ 项保留，贡献为 $a_j(-b)^{n-1}$。
+因此当 $n\ge2$，
+\[
+\boxed{D_n=(-b)^{n-1}\left(\sum_{j=1}^n a_j-b\right)} .
+\]
+该推导允许 $b=0$。$n=1$ 时直接得到 $D_1=a_1-b$。
+\end{solution}
+
+\problem{线性代数·第一章·强化训练·解答(17)}{93}
+计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+x+1&x&\cdots&x\\
+x&x+\frac12&\cdots&x\\
+\vdots&\vdots&&\vdots\\
+x&x&\cdots&x+\frac1n
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+矩阵等于 \(\operatorname{diag}(1,1/2,\ldots,1/n)+x\boldsymbol1\boldsymbol1^{\mathsf T}\)。
+由矩阵行列式引理，
+\[
+D_n=\frac1{n!}\left(1+x\sum_{k=1}^nk\right)
+=\boxed{\frac{1+\frac{n(n+1)}2x}{n!}}.
+\]
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·选择(1)}{93}
+设 \(a_1,\ldots,a_n\) 是 \(n\) 维列向量，
+\(A=[a_1,a_2,\ldots,a_n]\)，
+\(B=[a_n,a_1,a_2,\ldots,a_{n-1}]\)。
+若 \(|A|=1\)，求 \(|A-B|\)。
+(A) \(1+(-1)^n\)；(B) \(1+(-1)^{n+1}\)；(C) \((-1)^n\)；(D) \(0\)。
+\end{tcolorbox}
+\begin{solution}
+各列求和有
+\[
+(A-B)\boldsymbol1=\sum_{j=1}^n a_j-\sum_{j=1}^na_j=0.
+\]
+因此 \(A-B\) 存在非零零向量，行列式为 \(\boxed0\)，选 D。
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(2)}{93}
+设
+\[
+f(x)=\begin{vmatrix}
+x&1&2&3\\
+2&x+1&-1&4\\
+0&2&x&4\\
+5&1&0&x-1
+\end{vmatrix}.
+\]
+求 \(f^{(4)}(x)\)。
+\end{tcolorbox}
+\begin{solution}
+只有四个对角元含一次 \(x\)，故四次项只能从主对角乘积得到，首项系数为 \(1\)。于是
+\(f(x)=x^4+\text{低于四次的多项式}\)，故
+\(\boxed{f^{(4)}(x)=24}\)。
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(3)}{93}
+计算
+\[
+D_{n+1}=\begin{vmatrix}
+a^n&(a+1)^n&\cdots&(a+n)^n\\
+a^{n-1}&(a+1)^{n-1}&\cdots&(a+n)^{n-1}\\
+\vdots&\vdots&&\vdots\\
+a&a+1&\cdots&a+n\\
+1&1&\cdots&1
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+将行序完全逆转，交换次数为 \(n(n+1)/2\)。逆转后为节点 \(a,a+1,\ldots,a+n\) 的 Vandermonde 行列式，故
+\[
+D_{n+1}=(-1)^{n(n+1)/2}
+\prod_{0\le i<j\le n}(j-i)
+=\boxed{(-1)^{n(n+1)/2}\prod_{k=1}^n k!}.
+\]
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(4)}{93}
+计算五阶行列式
+\[
+\begin{vmatrix}
+1-x&x&0&0&0\\
+-1&1-x&x&0&0\\
+0&-1&1-x&x&0\\
+0&0&-1&1-x&x\\
+0&0&0&-1&1-x
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 $D_k$ 为同结构的 $k$ 阶行列式，约定 $D_0=1$、$D_1=1-x$。
+末行的对角元贡献 $(1-x)D_{k-1}$。
+紧邻左侧的元素为 $-1$，其余子式按最后一列展开时仅余最末元素 $x$，
+连同代数余子式符号给出 $xD_{k-2}$。
+所以 $D_k=(1-x)D_{k-1}+xD_{k-2}$。
+令 $S_k=\sum_{j=0}^k(-x)^j$，则
+$(1-x)S_{k-1}+xS_{k-2}=S_{k-1}-x(-x)^{k-1}=S_k$，
+并且 $S_0=D_0,S_1=D_1$。故
+$\boxed{D_5=1-x+x^2-x^3+x^4-x^5}$。
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(5)}{93}
+设 \(D_n\) 为对角元全为 \(2\)、紧邻上下对角元全为 \(1\)、其余元为 \(0\) 的 \(n\) 阶行列式，求
+\(\sum_{i=1}^nD_i\)。本题矩阵从物理93页延续至94页。
+\end{tcolorbox}
+\begin{solution}
+按末行展开，
+\[
+D_n=2D_{n-1}-D_{n-2},\quad D_0=1,\ D_1=2.
+\]
+归纳得 \(D_n=n+1\)。因此
+\[
+\sum_{i=1}^nD_i=\sum_{i=1}^n(i+1)
+=\boxed{\frac{n(n+3)}2}.
+\]
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/92-第一章强化16至17巩固1至5物理93页.tex
+
+
+% >>> SOURCE chapters/线性代数/93-第一章巩固6至10物理94页.tex
+% 原169页扫描PDF逐图核对；题干及独立解析为可编辑LaTeX；未通过整书出版终审。
+\section{线性代数第一章 行列式·巩固提高（物理94页）}
+\problem{线性代数·第一章·巩固提高·填空(6)}{94}
+设 \(D_n\) 为 \(n\) 阶三对角行列式，主对角元均为 \(a+2\)，上对角元均为 \(2a\)，下对角元均为 \(1\)。求 \(n\ge3\) 时
+\[
+\frac{D_n-aD_{n-1}}{D_{n-1}-aD_{n-2}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+按末行展开得 $D_k=(a+2)D_{k-1}-2aD_{k-2}$（$k\ge2$），
+其中 $D_0=1$、$D_1=a+2$。
+令 $E_k=D_k-aD_{k-1}$，则 $E_1=2$，且
+\[
+E_k=2D_{k-1}-2aD_{k-2}=2E_{k-1}.
+\]
+所以 $E_k=2^k$，任何 $a$ 下分母 $E_{n-1}=2^{n-1}>0$。
+故所求比值 $\boxed{E_n/E_{n-1}=2}$。
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(7)}{94}
+计算 \(n\) 阶三对角行列式 \(|A_n|\)，其中主对角元均为 \(6\)，上对角元均为 \(5\)，下对角元均为 \(1\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(D_n=|A_n|\)，则
+\[
+D_n=6D_{n-1}-5D_{n-2},\quad D_0=1,\ D_1=6.
+\]
+特征根为 \(1,5\)，解得
+\[
+\boxed{D_n=\frac{5^{n+1}-1}{4}}.
+\]
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(8)}{94}
+计算 \((n+1)\) 阶行列式
+\[
+D_{n+1}=\begin{vmatrix}
+a&-1&0&\cdots&0\\
+ax&a&-1&\cdots&0\\
+ax^2&ax&a&\ddots&\vdots\\
+\vdots&\vdots&\ddots&\ddots&-1\\
+ax^n&ax^{n-1}&\cdots&ax&a
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+从最后一行向上逐次作 \(R_i\leftarrow R_i-xR_{i-1}\)（必须逆序执行，保证被减行未变），所得矩阵在主对角下方全为零，首个对角元为 \(a\)，其余 \(n\) 个对角元均为 \(a+x\)。故
+\[
+\boxed{D_{n+1}=a(a+x)^n}.
+\]
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(9)}{94}
+设 \(A\) 为奇数阶实方阵，且 \(AA^{\mathsf T}=A^{\mathsf T}A=E\)，\(|A|>0\)，求 \(|A-E|\)。
+\end{tcolorbox}
+\begin{solution}
+正交性给 \(A^{-1}=A^{\mathsf T}\) 且 \((\det A)^2=1\)。由 \(\det A>0\)，
+可知 \(\det A=1\)。记阶数为奇数 \(n\)，则
+\[
+\det(A-E)=\det(A)\det(E-A^{-1})
+=\det(E-A^{\mathsf T})=\det(E-A)=(-1)^n\det(A-E).
+\]
+所以 \(\boxed{\det(A-E)=0}\)。
+\end{solution}
+
+\problem{线性代数·第一章·巩固提高·填空(10)}{94}
+计算
+\[
+\begin{vmatrix}
+a&b&c&d\\
+-b&a&-d&c\\
+-c&d&a&-b\\
+-d&-c&b&a
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设题给矩阵为 $M=aI_4+K$。由各非对角元可见 $K^{\mathsf T}=-K$。
+令 $u=b^2+c^2+d^2$，直接相乘得到 $K^2=-uI_4$，
+故 $MM^{\mathsf T}=(aI_4+K)(aI_4-K)=(a^2+u)I_4$。
+因此 $(\det M)^2=(a^2+u)^4$。
+当 $(a,b,c,d)\ne(0,0,0,0)$ 时，$\det M$ 不为零。
+该参数域 $\mathbb R^4\setminus\{0\}$ 路径连通，而在 $(1,0,0,0)$ 处 $\det M=1$，
+故在整个该域上取正号。原点处两边都为零，最终
+$\boxed{\det M=(a^2+b^2+c^2+d^2)^2}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/93-第一章巩固6至10物理94页.tex
