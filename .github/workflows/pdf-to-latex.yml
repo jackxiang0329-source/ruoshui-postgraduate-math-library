@@ -1,0 +1,193 @@
+name: PDF to LaTeX on GitHub
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pdf/**'
+      - 'docs/book-catalog.json'
+      - 'tools/convert_book.py'
+      - 'tools/ocr_policy.py'
+      - 'tools/test_ocr_policy.py'
+      - 'tools/merge_staged.py'
+      - 'tools/collect_ocr_diagnostics.py'
+      - 'tools/test_merge_staged.py'
+      - 'tools/build_books.py'
+      - 'tools/pdf_quality.py'
+      - 'tools/test_pdf_quality.py'
+      - 'tools/source_fingerprint.py'
+      - 'tools/audit_source_structure.py'
+      - 'tools/tex_native_gate.py'
+      - 'tools/test_tex_native_gate.py'
+      - 'tools/preflight.py'
+      - '.github/workflows/pdf-to-latex.yml'
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book ID or all'
+        required: false
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdf-to-latex
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight catalog and Python regex
+        run: |
+          python3 tools/preflight.py
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          python3 tools/audit_source_structure.py
+          python3 tools/tex_native_gate.py --root books
+      - id: plan
+        env:
+          SELECTED: ${{ inputs.book || 'all' }}
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json,os
+          b=json.load(open('docs/book-catalog.json',encoding='utf-8'))['books']
+          s=os.environ['SELECTED']
+          from pathlib import Path
+          selected=[x for x in b if s in ('all',x['id'])]
+          if not selected and s!='all': raise SystemExit('unknown book ID: '+s)
+          if s=='all':
+              # Recovered/reviewed source packages must not be re-OCRed.
+              def pending(x):
+                  folder=Path(x.get('folder', 'books/'+x['title']+'/'+x['year']+'/'+x['exam']))
+                  return not any((folder/name).exists() for name in
+                                 ('.source-lock','.reviewed-lock','main.pdf','main.tex'))
+              selected=[x for x in selected if pending(x)]
+              # Run the smallest unprocessed PDFs first so early CPU-only
+              # matrix slots can finish useful volumes while larger scans
+              # continue independently. Never skip the larger books.
+              selected.sort(key=lambda x: (Path(x['source']).stat().st_size, x['id']))
+          print('has_work='+str(bool(selected)).lower())
+          print('matrix='+json.dumps([{'id':x['id']} for x in selected],separators=(',',':')))
+          PY
+  extract:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MINERU_MODEL_SMALL_BACKEND: onnx
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install math document parser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pandoc fonts-noto-cjk libgl1 libglib2.0-0
+          python -m pip install --upgrade "mineru>=4.0,<5" "PyMuPDF>=1.24,<2"
+      - name: Restore verified CPU OCR model cache
+        id: model-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.mineru/models
+          key: mineru-4-basic-onnx-ubuntu-py312-v1
+      - name: Provision and verify CPU Basic OCR models
+        id: verify-models
+        # Even on registry failure, run extraction to record per-book diagnostics.
+        continue-on-error: true
+        run: |
+          mineru-kit models download --tier basic --small-backend onnx
+          mineru-kit models verify --tier basic --small-backend onnx
+      - name: Cache only fully verified OCR model assets
+        if: steps.verify-models.outcome == 'success' && steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.mineru/models
+          key: mineru-4-basic-onnx-ubuntu-py312-v1
+      - name: OCR and chapter-level LaTeX extraction
+        run: python tools/convert_book.py --book "${{ matrix.id }}"
+      - name: Save processing outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-${{ matrix.id }}
+          path: generated/
+          retention-days: 7
+          if-no-files-found: warn
+  build:
+    needs: [plan,extract]
+    if: always() && needs.plan.result == 'success' && (needs.extract.result == 'success' || needs.extract.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: book-*
+          path: stage
+          merge-multiple: true
+        continue-on-error: true
+      - name: Install Chinese XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended latexmk \
+            fonts-noto-cjk poppler-utils
+      - name: Install post-build PDF quality check dependency
+        run: python3 -m pip install "PyMuPDF>=1.24,<2"
+      - name: Reject page scans masquerading as LaTeX in OCR stage
+        run: python3 tools/tex_native_gate.py --root stage/books
+      - name: Compile staged OCR packages before publishing any draft
+        run: python3 tools/build_books.py --root stage/books
+      - name: Reject staged PDF with illegible or missing Chinese
+        run: python3 tools/pdf_quality.py chinese --root stage/books
+      - name: Audit staged PDF page counts and text coverage before promotion
+        run: python3 tools/pdf_quality.py scan --root stage/books
+      - name: Promote only successfully compiled packages; preserve manual edits
+        run: |
+          mkdir -p books
+          python3 tools/merge_staged.py
+      - name: Preserve failed and incomplete OCR diagnostics
+        if: always()
+        run: python3 tools/collect_ocr_diagnostics.py
+      - name: Build existing unprotected source packages and audit PDF outputs
+        run: |
+          python3 tools/build_books.py
+          python3 tools/pdf_quality.py scan
+          python3 tools/pdf_quality.py pages
+      - name: Verify compiled Chinese PDFs before any successful-books commit
+        run: python3 tools/pdf_quality.py chinese --root books
+      - name: Commit successful books or failure diagnostics to repository
+        # A failed compile/promotion must not suppress the diagnostic report.
+        # Never commit possibly half-copied book files after a failed step.
+        if: always()
+        env:
+          PREVIOUS_JOB_STATUS: ${{ job.status }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$PREVIOUS_JOB_STATUS" = "success" ]; then
+            git add -A -- books/ reports/
+          else
+            git add -A -- reports/
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Add math OCR chapter TeX drafts and compiled PDFs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
