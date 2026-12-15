@@ -1,4 +1,6 @@
-# 若水数学 · 考研数学题库
+# 三千弱水 · 考研数学题库
+
+[统一目录与命名规范](docs/library-layout-standard.md)
 
 **主要入口** · [逐书目录](books/README.md) · [书目映射](docs/book-catalog.json) · [原始参考 PDF](pdf/) · [全部仓库索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/MATH_REPOSITORIES.md)
 
