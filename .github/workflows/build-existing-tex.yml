@@ -1,0 +1,68 @@
+name: Build existing XeLaTeX source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/**/*.tex'
+      - 'tools/build_books.py'
+      - 'tools/pdf_quality.py'
+      - 'tools/test_pdf_quality.py'
+      - 'tools/source_fingerprint.py'
+      - 'tools/audit_source_structure.py'
+      - 'tools/check_math_sources.py'
+      - 'tools/tex_native_gate.py'
+      - 'tools/test_tex_native_gate.py'
+      - 'tools/test_merge_staged.py'
+      - '.github/workflows/build-existing-tex.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Share the lock with the OCR pipeline to avoid competing commits to books/.
+concurrency:
+  group: pdf-to-latex
+  cancel-in-progress: false
+
+jobs:
+  build-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the repository manifest and source syntax
+        run: |
+          python3 tools/preflight.py
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          python3 tools/audit_source_structure.py
+          python3 tools/check_math_sources.py
+          python3 tools/tex_native_gate.py --root books
+      - name: Install XeLaTeX, TikZ, Chinese fonts and PDF audit support
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended latexmk \
+            fonts-noto-cjk poppler-utils
+          python3 -m pip install "PyMuPDF>=1.24,<2"
+      - name: Compile only books with a main.tex but no protected main.pdf
+        run: python3 tools/build_books.py
+      - name: Block PDFs with missing Chinese glyphs or unsupported font fallback
+        run: python3 tools/pdf_quality.py chinese --root books
+      - name: Compare compiled PDF and queue every page for manual review
+        run: |
+          python3 tools/pdf_quality.py scan
+          python3 tools/pdf_quality.py pages
+      - name: Commit only actual build and QA outputs
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- books/
+          if ! git diff --cached --quiet; then
+            git commit -m "Build existing XeLaTeX sources and record unverified PDF audit"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
