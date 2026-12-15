@@ -26,7 +26,7 @@
 - 原书证明题：[高等数学](books/calculus-proof-examples-500/) · [线性代数与概率统计](books/linear-algebra-probability-proof-examples-500/)。
 - 扩展证明题：[高等数学合订](books/gaoshu-zhengming-1000/) · [线性代数与概率统计合订](books/xiandai-gaitong-zhengming-1000/)。
 - 原创模拟：[统考十五套](books/original-mock-15/) · [数学专业二十套](books/professional-math-mock-20/)。
-- [数学专业历年考研真题汇编](books/professional-math-postgraduate-exams/)。
+- [数学专业历年考研真题汇编](books/professional-math-postgraduate-exams/)（上传 Markdown 原件；1067 页来源范围，36 所高校、519 个明确试卷标题，逐题复审未完成）。
 
 - **文件夹编号与原书原印题号不是一回事。** `chapters/001-函数极限与连续.tex` 表示排在第一个的录入分卷，序号代表卷内排列，后缀代表实际章节内容。原题号、跨页小问、原 PDF 物理页码应以每书 `qa.json` 和原始 PDF 核对。
 - 不得把未做的解答、数学最终审核或 PDF 视觉终验写成完成状态；自动录入遵守 `compiled`、`verified`、`math_final_review` 等实际证据。
@@ -35,12 +35,5 @@
 ## 历史与最新核验
 
 [历史逐题补录记录](docs/problem-entry-history.md) · [章节命名与顺序规范](docs/repository-layout.md) · [当前自动校验](.github/workflows/verify-tex-chapters.yml)。各书当前进度、题量及编译版本以该书 README、qa.json 和实际构建记录为准。
-
-
-## 数学专业自主命题真题
-
-[数学专业历年考研真题汇编](books/professional-math-postgraduate-exams/)（上传 Markdown 原件；1067 页来源范围，36 所高校、519 个明确试卷标题，逐题复审未完成）。
-
-## 2026-12-03 目录精简
 
 历次目录精简和模拟卷整理记录集中维护在[历史质检报告索引](reports/README.md#目录精简历史2026-12-03)。原始记录及固定快照保留；本页只维护当前入口。
