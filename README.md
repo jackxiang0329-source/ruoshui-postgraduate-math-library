@@ -1,6 +1,6 @@
 # 若水数学 · 考研数学题库
 
-**主要入口** · [逐书目录](books/README.md) · [书目映射](docs/book-catalog.json) · [原始参考 PDF](pdf/) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+**主要入口** · [逐书目录](books/README.md) · [书目映射](docs/book-catalog.json) · [原始参考 PDF](pdf/) · [全部仓库索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/MATH_REPOSITORIES.md)
 
 仓库只存放**考研数学原题、考试相关公式资料，以及明确标注为原创的考研强化题**。旧版泛数学资料已移到 Git 备份，不混入原书题量。
 
