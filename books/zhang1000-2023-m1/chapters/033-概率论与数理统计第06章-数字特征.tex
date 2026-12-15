@@ -1,0 +1,1257 @@
+% >>> SOURCE chapters/概率论与数理统计/140-第六章数字特征强化选择1至14填空15至19物理146至147页.tex
+\section{概率论与数理统计第六章：数字特征·强化选择1—14、填空15—19（原PDF物理146—147页）}
+\problem{概率论与数理统计·第六章·强化训练·选择(1)}{146}
+设随机变量 $X\sim E(1)$，记 $Y=\max(X,1)$，求 $E(Y)$。（A）$1$；（B）$1-e^{-1}$；（C）$1+e^{-1}$；（D）$e^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+对非负随机变量 $Y=\max(X,1)$，有
+$E(Y)=1+E[(X-1)_+]=1+\int_1^\infty P(X>t)\,dt
+=1+\int_1^\infty e^{-t}\,dt=\boxed{1+e^{-1}}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(2)}{146}
+设随机变量 $X$ 服从参数为 $\lambda>0$ 的指数分布，若 $P\{X>DX\}=(P\{X>EX\})^3$，求 $\lambda$。（A）3；（B）$\frac32$；（C）$\frac23$；（D）$\frac13$。
+\end{tcolorbox}
+\begin{solution}
+指数分布的期望$EX=1/\lambda$、方差$DX=1/\lambda^2$。因$P(X>t)=e^{-\lambda t}$（$t\ge0$），题给等式为
+$e^{-1/\lambda}=(e^{-1})^3=e^{-3}$，得$\boxed{\lambda=1/3}$，选D。注意$DX$表示方差而非微分。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(3)}{146}
+设 $X\sim N(1,1)$、$Y\sim N(-1,1)$ 且相互独立。以下不正确的是（　）：
+(A) $(X,Y)$ 服从二维正态分布；
+(B) $2X+Y$ 服从正态分布；
+(C) $P(2X+Y>1)=\frac12$；
+(D) $2X+Y$ 与 $X+2Y$ 相互独立。
+\end{tcolorbox}
+\begin{solution}
+独立正态变量构成二维正态，线性组合仍正态，且
+$E(2X+Y)=2\cdot1-1=1$，所以该正态变量超过其均值的概率为1/2，A、B、C正确。另一方面
+$\operatorname{Cov}(2X+Y,X+2Y)=2DX+2DY=4\ne0$，故两个线性组合不独立。选$\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(4)}{146}
+设 $X\sim U[-1,1]$、$Y=X^3$，则 $X$ 与 $Y$（　）。
+(A) 不相关且相互独立；(B) 不相关且不独立；
+(C) 相关且相互独立；(D) 相关且不独立。
+\end{tcolorbox}
+\begin{solution}
+$EX=EX^3=0$（关于原点对称），故
+$\operatorname{Cov}(X,Y)=E(X^4)=\int_{-1}^1x^4\,\frac12dx=\frac15>0$，二者相关。且$Y$由非退化的$X$确定，显然不独立。选$\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(5)}{146}
+设随机变量 $X\sim B(1,\frac34)$、$Y\sim B(1,\frac14)$，且 $P(X=0,Y=0)=\frac18$。求 $E(XY)$。（A）$\frac18$；（B）$\frac14$；（C）$\frac38$；（D）$\frac12$。
+\end{tcolorbox}
+\begin{solution}
+$XY$是取值0或1的指标，$E(XY)=P(X=1,Y=1)$。由容斥
+$P(X=1,Y=1)=1-P(X=0)-P(Y=0)+P(X=0,Y=0)
+=1-\frac14-\frac34+\frac18=\boxed{\frac18}$，选A。无需独立假设。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(6)}{146}
+设随机变量 $X$ 的概率密度
+$f(x)=\begin{cases}\cos x,&0\le x\le\frac{\pi}{2},\\0,&\text{其他},\end{cases}$
+令 $Y=X^2$，求 $DY$。
+(A) $20-2\pi^2$；(B) $4\pi^2-20$；(C) $28-2\pi^2$；(D) $4\pi^2-28$。
+\end{tcolorbox}
+\begin{solution}
+令 \(I_k=\int_0^{\pi/2}x^k\cos x\,dx\)。当 \(k=2,4\) 时，两次分部积分得
+\[
+I_k=\left(\tfrac\pi2\right)^k-k(k-1)I_{k-2},
+\]
+因为第一轮积分的边界项为 \((\pi/2)^k\)，第二轮的边界项
+\([-x^{k-1}\cos x]_0^{\pi/2}\) 为 \(0\)。
+由 \(I_0=1\) 得 \(E(Y)=I_2=\pi^2/4-2\)，
+\(E(Y^2)=I_4=\pi^4/16-3\pi^2+24\)。
+因此 \(\boxed{D Y=I_4-I_2^2=20-2\pi^2}\)，选 A。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(7)}{146}
+某人对同一目标进行独立重复射击，直到“命中”和“未命中”两种结果都出现为止。每次命中的概率为 $p$，$X$ 表示射击次数。若 $EX=3$，求 $p$。（A）$\frac14$；（B）$\frac23$；（C）$\frac12$；（D）$\frac13$。
+\end{tcolorbox}
+\begin{solution}
+若 $p=0$ 或 $p=1$，两类结果不可能都出现，停止时间不可能有有限期望 $3$。设 $0<p<1$。
+第一发命中时，从下一发起要等第一次未命中，等待发数（包括那次未命中）的均值是 $1/(1-p)$。
+第一发未命中时，等待第一次命中的均值是 $1/p$。
+由全期望公式，
+\[
+EX=1+\frac{p}{1-p}+\frac{1-p}{p}
+=3+\frac{(2p-1)^2}{p(1-p)}.
+\]
+故 $EX=3$ 当且仅当 $p=1/2$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(8)}{146}
+一袋中有6个正品、4个次品。按下列方式抽样：每次取1个，取后放回，共取 $n$（$n\le10$）次，其中次品个数记为 $X$；若一次性取出 $n$ 个，其中次品个数记为 $Y$。下列正确的是（　）。
+(A) $EX>EY$；(B) $EX<EY$；(C) $EX=EY$；(D) 若$n$不同则$EX,EY$大小不同。（C）、（D）选项在原PDF物理147页。
+\end{tcolorbox}
+\begin{solution}
+每一次有放回抽取次品概率为$4/10$，所以$EX=n(4/10)$；无放回一次取$n$个属于超几何分布，期望同为$n(4/10)$，也可利用每个位置的次品指示变量期望线性性。故$\boxed{EX=EY=2n/5}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(9)}{147}
+设连续型随机变量 $X$ 的概率密度非零区域为 $[-1,1]$，以下不一定成立的是（　）。
+(A) $|EX|\le1$；(B) $E(X^2)\le1$；(C) $DX\le1$；(D) $EX=0$。
+\end{tcolorbox}
+\begin{solution}
+几乎必然$|X|\le1$，故$|EX|\le E|X|\le1$、$E(X^2)\le1$，且$DX=E(X^2)-(EX)^2\le1$。但支持集在$[-1,1]$不要求密度对称，例如$f(x)=(1+x)/2$于$(-1,1)$，其均值$1/3\ne0$。所以不一定的是$\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(10)}{147}
+甲、乙约定在8—12点之间某地会面，二人分别在8点后 $X,Y$ 小时到达，$X,Y$ 相互独立且均服从 $U[0,4]$。求先到者的平均等待时间（小时）：
+(A) $\frac13$；(B) $\frac23$；(C) 1；(D) $\frac43$。
+\end{tcolorbox}
+\begin{solution}
+先到者需等候的时间为$|X-Y|$。独立均匀变量的差具有三角密度$f_{X-Y}(t)=(4-|t|)/16$（$|t|<4$），所以
+$E|X-Y|=2\int_0^4t(4-t)/16\,dt=\boxed{4/3}$小时，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(11)}{147}
+设 $(X,Y)$ 在 $D=\{(x,y):0\le x\le1,\ 0\le y\le1\}$ 上均匀分布，$Z=\min(X,Y)$，求 $EZ$。（A）$\frac12$；（B）$\frac13$；（C）$\frac14$；（D）$\frac16$。
+\end{tcolorbox}
+\begin{solution}
+$X,Y$独立$U(0,1)$，$P(Z>t)=P(X>t,Y>t)=(1-t)^2$（$0<t<1$），因此
+$EZ=\int_0^\infty P(Z>t)dt=\int_0^1(1-t)^2dt=\boxed{\frac13}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(12)}{147}
+设 $(X,Y)$ 服从二维正态分布，边缘分布为$X\sim N(1,1)$、$Y\sim N(2,4)$，相关系数$\rho_{XY}=-\frac12$。若 $P(aX+bY\le1)=\frac12$，则 $a,b$ 可能为（　）。
+(A) $a=\frac12,b=-\frac14$；
+(B) $a=\frac14,b=-\frac12$；
+(C) $a=-\frac14,b=\frac12$；
+(D) $a=\frac12,b=\frac14$。
+\end{tcolorbox}
+\begin{solution}
+令 $W=aX+bY$。由二维正态性质，$W$ 为正态，其均值为 $a+2b$。
+$\operatorname{Cov}(X,Y)=(-1/2)\cdot1\cdot2=-1$，所以
+$\operatorname{Var}(W)=a^2-2ab+4b^2=(a-b)^2+3b^2$。
+四组选项均非零，因而方差严格为正。对非退化正态分布，分布函数严格递增并且在均值处等于 $1/2$。
+所以 $P(W\le1)=1/2$ 当且仅当 $a+2b=1$。四组选项的均值依次为
+$0,-3/4,3/4,1$，故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(13)}{147}
+设圆的半径 $X$ 在$(0,1)$上均匀分布，其周长与面积分别记为$Y$与$Z$，求$\operatorname{Cov}(Y,Z)$。
+(A) $\frac1{12}\pi^2$；(B) $\frac16\pi^2$；
+(C) $\frac13\pi^2$；(D) $\frac12\pi^2$。
+\end{tcolorbox}
+\begin{solution}
+$Y=2\pi X$，$Z=\pi X^2$，因此
+$\operatorname{Cov}(Y,Z)=2\pi^2(E X^3-E X\,E X^2)
+=2\pi^2(\frac14-\frac12\cdot\frac13)=\boxed{\frac{\pi^2}6}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·选择(14)}{147}
+设 $X_1,X_2$ 独立且都服从标准正态分布$N(0,1)$，记$Y=X_1-X_2$、$Z=X_1X_2$。求相关系数$\rho_{YZ}$：
+(A)$-1$；(B)0；(C)$\frac12$；(D)1。
+\end{tcolorbox}
+\begin{solution}
+$EY=EZ=0$，且
+$E(YZ)=E(X_1^2X_2-X_1X_2^2)
+=EX_1^2\,EX_2-EX_1\,EX_2^2=0$。
+又$DY=2>0$、$DZ=E(X_1^2X_2^2)=1>0$，所以$\boxed{\rho_{YZ}=0}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(15)}{147}
+设随机变量 $X$ 的概率密度
+$f(x)=\begin{cases}1+x,&-1<x<0,\\1-x,&0<x<1,\\0,&\text{其他},\end{cases}$
+求方差 $DX$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+密度为偶函数，$EX=0$，所以
+$DX=E(X^2)=2\int_0^1x^2(1-x)dx=2(\frac13-\frac14)=\boxed{\frac16}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(16)}{147}
+设 $X\sim U[-1,3]$，$Y=\begin{cases}-1,&X\le0,\\1,&X>0.\end{cases}$ 求$DY$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+$P(Y=-1)=P(X\le0)=1/4$、$P(Y=1)=3/4$，所以$EY=(-1)/4+3/4=1/2$、$EY^2=1$。由方差定义
+$\boxed{DY=1-(1/2)^2=3/4}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(17)}{147}
+设随机变量$X,Y$均服从$B(1,\frac12)$，且$D(X+Y)=1$。求相关系数$\rho_{XY}$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+$DX=DY=\frac14$。方差和公式
+$1=D(X+Y)=\frac14+\frac14+2\operatorname{Cov}(X,Y)$
+推出$\operatorname{Cov}(X,Y)=1/4$。故$\boxed{\rho_{XY}=\frac{1/4}{\sqrt{1/4}\sqrt{1/4}}=1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(18)}{147}
+设随机变量$X,Y$的边缘分布律为
+$P(X=0)=\frac14,P(X=1)=\frac34$，
+$P(Y=0)=\frac12,P(Y=1)=\frac12$，且相关系数$\rho_{XY}=\frac{\sqrt3}{3}$。求$(X,Y)$联合分布律\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+$EX=\frac34,EY=\frac12$，$DX=\frac3{16},DY=\frac14$。所以
+$\operatorname{Cov}(X,Y)=\rho\sqrt{DX\,DY}=\frac{\sqrt3}3\cdot\frac{\sqrt3}8=\frac18$。
+故$P(X=1,Y=1)=E(XY)=EX\,EY+\operatorname{Cov}=\frac38+\frac18=\frac12$。
+由边缘概率逐项相减，
+\[
+\boxed{\begin{array}{c|cc}&Y=0&Y=1\\\hline
+X=0&1/4&0\\X=1&1/4&1/2
+\end{array}}.
+\]
+四项非负且总和为1。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(19)}{147}
+设随机变量$X,Y$的相关系数为$0.9$，若$Z=X-0.4$，求$Y$与$Z$的相关系数\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+常数平移不改变方差和协方差：
+$\operatorname{Cov}(Y,Z)=\operatorname{Cov}(Y,X)$，$DZ=DX$。因此
+$\boxed{\rho_{YZ}=\rho_{YX}=0.9}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/140-第六章数字特征强化选择1至14填空15至19物理146至147页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/141-第六章数字特征填空20至35解答36至38物理148至149页.tex
+\section{概率论与数理统计第六章：数字特征·填空20—35与解答36—38（物理148—149页）}
+\problem{概率论与数理统计·第六章·强化训练·填空(20)}{148}
+设随机变量 $X$ 服从正态分布，且概率密度为 $f(x)=Ae^{-x^2/2+Bx}$（$-\infty<x<+\infty$），其中 $A,B$ 为常数。已知 $EX=DX$，求 $E(Xe^{-2X})$。
+\end{tcolorbox}
+\begin{solution}
+由 $-x^2/2+Bx=-(x-B)^2/2+B^2/2$ 和归一化可知 $X\sim N(B,1)$。
+由 $EX=DX$ 得 $B=1$。因此
+\[
+E(Xe^{-2X})=\frac{1}{\sqrt{2\pi}}\int_{\mathbb R}
+ x\,e^{-2x-(x-1)^2/2}\,dx
+=\frac{1}{\sqrt{2\pi}}\int_{\mathbb R}x\,e^{-(x+1)^2/2}\,dx.
+\]
+两积分均绝对收敛。令 $u=x+1$，被积式分为奇函数项 $u e^{-u^2/2}$
+和 $-e^{-u^2/2}$，故答案为 $\boxed{-1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(21)}{148}
+设随机变量 $X$ 的概率密度为 $f(x)=\dfrac{1}{\pi(1+x^2)}$（$-\infty<x<+\infty$），$Y=\min\{|X|,1\}$，求$EY$。
+\end{tcolorbox}
+\begin{solution}
+$0\le Y\le1$，由尾积分公式
+$EY=\int_0^1P(Y>t)\,dt=\int_0^1P(|X|>t)\,dt$。
+标准Cauchy分布满足$P(|X|\le t)=\frac2\pi\arctan t$（$t\ge0$），故
+\[
+EY=\int_0^1\left(1-\frac2\pi\arctan t\right)dt
+=1-\frac2\pi\left(\frac\pi4-\frac12\ln2\right)
+=\boxed{\frac12+\frac{\ln2}{\pi}}.
+\]
+虽$E|X|$发散，但截断变量$Y$期望有限。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(22)}{148}
+若连续型随机变量$X$服从参数为1的指数分布，令$Y=[X+1]$，其中$[\cdot]$表示取整符号，求$EY$。
+\end{tcolorbox}
+\begin{solution}
+因$X\ge0$，$Y=1+\lfloor X\rfloor$。对非负整数值变量用尾和公式，
+\[
+EY=1+\sum_{k=1}^\infty P(X\ge k)
+=1+\sum_{k=1}^\infty e^{-k}
+=1+\frac1{e-1}=\boxed{\frac e{e-1}}.
+\]
+$X$为连续型，整数点取整定义的端点不影响结果。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(23)}{148}
+独立重复试验中事件$A$发生的概率为$\frac13$。随机变量$X$表示事件$A$第一次发生时前面已经进行的试验次数，求$EX$。
+\end{tcolorbox}
+\begin{solution}
+$X$表示首次成功前失败次数，服从取值$0,1,\ldots$的几何分布，
+$P(X=k)=(2/3)^k(1/3)$。
+期望为$(1-p)/p=(2/3)/(1/3)=\boxed2$。注意题目并非把首次成功那一次计入$X$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(24)}{148}
+设随机变量$X$的分布函数为
+$F(x)=\frac15\Phi(x)+\frac45\Phi\!\left(\frac{x-1}{2}\right)$，其中$\Phi$为标准正态分布函数，求$EX$。
+\end{tcolorbox}
+\begin{solution}
+这是权重$\frac15,\frac45$的两种正态分布$N(0,1)$及$N(1,4)$的混合。全期望公式给出
+$\boxed{EX=\frac15\cdot0+\frac45\cdot1=\frac45}$。混合分布的期望线性组合不要求引入两个独立变量。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(25)}{148}
+设$X,Y$相互独立，且$(X,Y)$的分布律如下：
+\[
+\begin{array}{c|ccc}
+ &X=0&X=2&X=4\\\hline
+Y=1&a&1/24&1/12\\
+Y=3&3/8&1/8&b
+\end{array}
+\]
+求$E(XY)$。
+\end{tcolorbox}
+\begin{solution}
+独立性要求各行对应列概率比相同。由$X=2$列，$P(Y=1):P(Y=3)=(1/24):(1/8)=1:3$，因而$a:(3/8)=1:3$得$a=1/8$；又$(1/12):b=1:3$得$b=1/4$。据表$EX=2(1/24+1/8)+4(1/12+1/4)=5/3$，$EY=1(1/4)+3(3/4)=5/2$。因独立，
+$\boxed{E(XY)=EX\cdot EY=\frac{25}{6}}$。也可逐格求和复核。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(26)}{148}
+已知随机变量$X$在$(1,2)$上服从均匀分布，在$X=x$的条件下$Y$服从参数为$x$的指数分布，求$E(XY^2)$。
+\end{tcolorbox}
+\begin{solution}
+在条件$X=x$下，指数分布的二阶矩为$E(Y^2\mid X=x)=2/x^2$。由塔式期望和$X\sim U(1,2)$，
+\[
+E(XY^2)=E[X E(Y^2\mid X)]=\int_1^2x\cdot\frac2{x^2}dx
+=\boxed{2\ln2}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(27)}{148}
+设随机变量$X$落入区间$(0,x)$的概率为$1-e^{-\lambda x}$（$\lambda>0$），求$P(X>\sqrt{DX})$。
+\end{tcolorbox}
+\begin{solution}
+其分布函数对应参数$\lambda$的指数分布，故$DX=1/\lambda^2$、$\sqrt{DX}=1/\lambda$。从生存函数
+$P(X>t)=e^{-\lambda t}$得到
+$\boxed{P(X>\sqrt{DX})=e^{-1}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(28)}{148}
+设二维随机变量$(X,Y)$的联合分布律为
+\[
+\begin{array}{c|ccc}
+ &Y=-1&Y=0&Y=1\\\hline
+X=-5&0&1/9&1/3\\
+X=-1&1/9&0&2/9\\
+X=1&1/9&1/9&0
+\end{array}
+\]
+求$X$与$Y$的协方差。
+\end{tcolorbox}
+\begin{solution}
+依分布律，
+$EX=-5(4/9)-1(3/9)+1(2/9)=-7/3$，
+$EY=-1(2/9)+1(5/9)=1/3$，
+\[
+E(XY)=(-5)(1)(1/3)+(-1)(-1)(1/9)+(-1)(1)(2/9)+(1)(-1)(1/9)=-17/9.
+\]
+故
+$\boxed{\operatorname{Cov}(X,Y)=E(XY)-EX\,EY=-17/9+7/9=-10/9}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(29)}{148}
+设二维随机变量$(X,Y)$的概率密度为
+$f(x,y)=\begin{cases}\frac18(x+y),&0\le x\le2,\ 0\le y\le2,\\0,&\text{其他}.\end{cases}$
+令$U=X+2Y,\ V=-X$，求$\operatorname{Cov}(U,V)$。
+\end{tcolorbox}
+\begin{solution}
+由协方差双线性性，
+$\operatorname{Cov}(U,V)=-DX-2\operatorname{Cov}(X,Y)$。
+直接积分得
+$EX=EY=7/6$、$E(X^2)=5/3$、$E(XY)=4/3$，所以
+$DX=5/3-(7/6)^2=11/36$，$\operatorname{Cov}(X,Y)=4/3-(7/6)^2=-1/36$。
+因此
+$\boxed{\operatorname{Cov}(U,V)=-11/36+2/36=-1/4}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(30)}{148}
+一台设备由三个部件构成，在设备运转中各部件需要调整的概率分别为$0.1,0.2,0.3$，各部件状态相互独立。令$X$表示同时需要调整的部件数，求$DX$。
+\end{tcolorbox}
+\begin{solution}
+令$I_i$为第$i$部件需调整的指示变量，则$X=I_1+I_2+I_3$，三者独立且$DI_i=p_i(1-p_i)$，故
+$\boxed{DX=0.1(0.9)+0.2(0.8)+0.3(0.7)=0.46=\frac{23}{50}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(31)}{149}
+设随机变量$X,Y$的相关系数为$0.5$，若$EX=EY=0$，$E(X^2)=E(Y^2)=2$，求$E[(X+Y)^2]$。
+\end{tcolorbox}
+\begin{solution}
+$DX=DY=2$，所以$\operatorname{Cov}(X,Y)=\rho\sqrt{DX\,DY}=(1/2)\cdot2=1$。因此
+$E[(X+Y)^2]=E(X^2)+2E(XY)+E(Y^2)=2+2+2=\boxed6$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(32)}{149}
+若一设备在任意长度为$t$的时间段内发生故障的次数$N(t)$服从参数为$\lambda t$的Poisson分布（$\lambda>0$），设两次故障之间的时间间隔为$T$，求$ET$。
+\end{tcolorbox}
+\begin{solution}
+按齐次 Poisson 过程模型，设第 $j$ 次故障时刻为 $S_j$。
+由该过程在故障时刻之后的重新起始性质，
+$N(S_j+t)-N(S_j)$ 服从参数 $\lambda t$ 的 Poisson 分布。
+因而 $T=S_{j+1}-S_j$ 满足
+\[
+P(T>t)=P(N(S_j+t)-N(S_j)=0)=e^{-\lambda t}\qquad(t\ge0).
+\]
+由尾积分得 $\boxed{ET=1/\lambda}$。
+使用的是故障时刻以后的过程性质。若题设中的计数分布只针对每个固定时间区间，
+将它用于随机区间 $(S_j,S_j+t]$ 的这一步需要另行论证。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(33)}{149}
+设随机变量$X$的数学期望$EX=75$、方差$DX=5$，由切比雪夫不等式估计$P(|X-75|\ge k)\le0.05$，求满足该估计的$k$。
+\end{tcolorbox}
+\begin{solution}
+对任意 \(k>0\)，切比雪夫不等式给出
+\[
+P(|X-75|\ge k)\le \frac5{k^2}.
+\]
+要使这个上界不超过 \(0.05\)，需 \(k^2\ge100\)，即 \(k\ge10\)。
+故由该估计保证的最小阈值为 \(\boxed{k=10}\)。
+这个阈值对于只知道均值和方差时的统一保证也是最小的。
+当 \(\sqrt5\le k<10\) 时，令 \(X-75\) 以概率 \(5/(2k^2)\) 分别取 \(k\) 和 \(-k\)，
+以其余概率取 \(0\)，则均值为零、方差为 \(5\)，尾概率为 \(5/k^2>0.05\)。
+当 \(0<k<\sqrt5\) 时，取 \(X-75\) 在 \(\pm\sqrt5\) 上等可能，可使尾概率为 \(1\)。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(34)}{149}
+设点$(X,Y)$在以$(0,0),(1,0),(0,1)$为顶点的三角形内服从均匀分布，求$X$与$Y$的相关系数。
+\end{tcolorbox}
+\begin{solution}
+三角形面积$1/2$，故联合密度为2。按区域$0<x<1,0<y<1-x$积分，得
+$EX=EY=1/3$、$EX^2=EY^2=1/6$、$EXY=1/12$。
+因此$DX=DY=1/18$、$\operatorname{Cov}(X,Y)=1/12-1/9=-1/36$，所以
+$\boxed{\rho_{XY}=(-1/36)/(1/18)=-1/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·填空(35)}{149}
+设二维随机变量$(X,Y)$的概率密度为
+$f(x,y)=\begin{cases}6x^2y,&0\le x\le1,\ 0\le y\le1,\\0,&\text{其他}.\end{cases}$
+令$Z=\max\{X,Y\}$，求$\operatorname{Cov}(X+Y,Z)$。
+\end{tcolorbox}
+\begin{solution}
+联合密度在单位正方形上可分解为 $3x^2\cdot 2y$，所以 $EX=3/4$、$EY=2/3$，
+且 $Z=\max(X,Y)$ 在 $[0,1]$ 上的分布函数为 $z^3z^2=z^5$，从而 $EZ=5/6$。
+按 $y\le x$ 和 $x<y$ 分区，分别令 $Z=x$、$Z=y$：
+\[
+\begin{aligned}
+E[(X+Y)Z]
+&=\int_0^1\int_0^x6x^3y(x+y)\,dy\,dx
+ +\int_0^1\int_0^y6x^2y^2(x+y)\,dx\,dy\\
+&=\int_0^1 5x^6\,dx+\int_0^1 \tfrac72 y^6\,dy
+=\frac57+\frac12=\frac{17}{14}.
+\end{aligned}
+\]
+故 $\boxed{\operatorname{Cov}(X+Y,Z)=17/14-(3/4+2/3)(5/6)=17/504}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·解答(36)(1))}{149}
+设随机变量$X,Y$同分布且满足$P(|X|=|Y|)=0$。已知$X$的分布律
+$P(X=-1)=\frac14,\ P(X=0)=\frac12,\ P(X=1)=\frac14$。求$X,Y$的联合分布律，并计算$P(|X+Y|=1)$。
+\end{tcolorbox}
+\begin{solution}
+因$P(|X|=|Y|)=0$，$(X,Y)$仅可能是一方为0、另一方为$\pm1$的四种取值。由$X,Y$的边缘分布相同可确定各概率均为$1/4$，其余联合概率为0：
+\[
+\boxed{\begin{array}{c|ccc}
+&Y=-1&Y=0&Y=1\\\hline
+X=-1&0&1/4&0\\
+X=0&1/4&0&1/4\\
+X=1&0&1/4&0
+\end{array}}
+\]
+每一可能结果都有$|X+Y|=1$，故$\boxed{P(|X+Y|=1)=1}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·解答(36)(2))}{149}
+设随机变量$X,Y$同分布且满足$P(|X|=|Y|)=0$。已知$X$的分布律
+$P(X=-1)=\frac14,\ P(X=0)=\frac12,\ P(X=1)=\frac14$。求$X,Y$的协方差与相关系数，并讨论相关性与独立性。
+\end{tcolorbox}
+\begin{solution}
+$EX=EY=0$，由联合分布可知$XY=0$几乎必然，因此$E(XY)=0$、$\operatorname{Cov}(X,Y)=0$。又$DX=DY=E(X^2)=1/2>0$，故$\boxed{\rho_{XY}=0}$，二者不相关。但例如$P(X=0,Y=0)=0\ne P(X=0)P(Y=0)=1/4$，所以$\boxed{X,Y\text{不独立}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·解答(36)(3))}{149}
+设随机变量$X,Y$同分布且满足$P(|X|=|Y|)=0$。已知$X$的分布律
+$P(X=-1)=\frac14,\ P(X=0)=\frac12,\ P(X=1)=\frac14$。求$D(2X-3Y)$。
+\end{tcolorbox}
+\begin{solution}
+由上一问$DX=DY=1/2$且协方差为0，
+\[
+\boxed{D(2X-3Y)=4DX+9DY-12\operatorname{Cov}(X,Y)=\frac{13}{2}}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·解答(37)}{149}
+在区间$[0,2]$上任取两数$X,Y$，求$|X-Y|$的数学期望与方差。
+\end{tcolorbox}
+\begin{solution}
+按独立均匀抽样理解，$X,Y\sim U(0,2)$且独立。差的绝对值$T=|X-Y|$的密度为$f_T(t)=(2-t)/2$（$0<t<2$），故
+\[
+ET=\int_0^2t\frac{2-t}{2}dt=\boxed{\frac23},\qquad
+ET^2=E(X-Y)^2=DX+DY=\frac23.
+\]
+因此$\boxed{DT=\frac23-(\frac23)^2=\frac29}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·强化训练·解答(38)}{149}
+在$x$轴的闭区间$[-1,1]$上及$y$轴的闭区间$[0,1]$上分别任取一点，求这两点距离平方的数学期望与方差。
+\end{tcolorbox}
+\begin{solution}
+按两轴上分别独立均匀取点解释，令 $X\sim U[-1,1]$，$Y\sim U[0,1]$。
+距离平方 $S=X^2+Y^2$。两变量的二阶矩均为 $1/3$，四阶矩均为 $1/5$，
+由期望的线性性及独立时方差可加，
+\[
+\boxed{ES=2/3,\qquad DS=2(1/5-1/9)=8/45}.
+\]
+若只规定两个均匀边缘，$ES$ 仍为 $2/3$，但 $DS$ 会依赖联合分布。
+例如让 $Y=|X|$，则仍有 $Y\sim U[0,1]$，而 $S=2X^2$，方差为 $16/45$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/141-第六章数字特征填空20至35解答36至38物理148至149页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/142-第六章巩固选择1至6填空7至8解答10至12物理149至150页.tex
+\section{概率论与数理统计第六章：巩固提高（选择1—4、6；填空7—8；解答10—12；物理149—150页）}
+\problem{概率论与数理统计·第六章·巩固提高·选择(1)}{149}
+设$A,B$为两个事件，$0<P(A)<1,\ 0<P(B)<1$，且$A,B$不相容。记随机变量$X=\mathbf1_A$、$Y=\mathbf1_B$。以下结论\textbf{不正确}的是（　）：
+\[
+\begin{array}{ll}
+(A)\ E(XY)<EX\,EY,&(B)\ D(XY)>DX\,DY,\\
+(C)\ D(X-Y)>DX+DY,&(D)\ D(X+Y)<DX+DY.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+由于$A\cap B=\varnothing$，$XY=0$几乎必然，所以$E(XY)=0$、$D(XY)=0$；而$EX\,EY=P(A)P(B)>0$，$DX\,DY=P(A)(1-P(A))P(B)(1-P(B))>0$。因此(A)正确，(B)错误。又$\operatorname{Cov}(X,Y)=0-P(A)P(B)<0$，故$D(X-Y)=DX+DY-2\operatorname{Cov}(X,Y)>DX+DY$、$D(X+Y)=DX+DY+2\operatorname{Cov}(X,Y)<DX+DY$，(C)(D)均正确。故选$\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·选择(2)}{149}
+设$EX=\frac12$、$DX=\frac14$，令$p=P\{-1<X<2\}$，则由切比雪夫不等式可得（　）：
+(A)$p\le\frac19$；(B)$p\ge\frac19$；
+(C)$p\le\frac89$；(D)$p\ge\frac89$。
+\end{tcolorbox}
+\begin{solution}
+事件$-1<X<2$恰为$|X-EX|<\frac32$。由切比雪夫不等式，
+$P(|X-EX|\ge\frac32)\le DX/(\frac32)^2=(1/4)/(9/4)=1/9$。
+故$\boxed{p\ge1-\frac19=\frac89}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·选择(3)}{149}
+设随机变量$(X,Y)$的概率密度满足$f(x,y)=f(-x,y)$，且相关系数$\rho_{XY}$存在，求$\rho_{XY}$：
+(A)1；(B)0；(C)$-1$；(D)$-1$或1。
+\end{tcolorbox}
+\begin{solution}
+联合密度关于$x$对称，因此$EX=\iint x f(x,y)\,dx\,dy=0$；同理，$E(XY)=\iint xy f(x,y)\,dx\,dy=0$（对$x$为奇函数）。于是$\operatorname{Cov}(X,Y)=0$。相关系数已知存在，分母非零，所以$\boxed{\rho_{XY}=0}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·选择(4)}{150}
+设$X$是随机变量，$EX>0$，且$E(X^2)=0.7,\ DX=0.2$。下列不等式成立的是（　）。
+\[
+\begin{array}{ll}
+(A)\ P(-\frac12<X<\frac12)\ge0.2,&(B)\ P(X>\sqrt2)\ge0.6,\\
+(C)\ P(0<X<\sqrt2)\ge0.6,&(D)\ P(0<X<\sqrt2)\le0.6.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+由$DX=E(X^2)-(EX)^2$，$(EX)^2=0.7-0.2=0.5$；又$EX>0$，故$EX=1/\sqrt2$。事件$0<X<\sqrt2$等价于$|X-EX|<1/\sqrt2$。由切比雪夫不等式
+$P(|X-EX|\ge1/\sqrt2)\le DX/(1/2)=0.4$，所以$\boxed{P(0<X<\sqrt2)\ge0.6}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·选择(6)}{150}
+设$a$是区间$(0,1)$上的一个定点，随机变量$X\sim U(0,1)$，用$Y$表示点$X$到$a$的距离，即$Y=|X-a|$。当$X$与$Y$不相关时，$a$为（　）。
+(A)0.1；(B)0.3；(C)0.5；(D)0.7。
+\end{tcolorbox}
+\begin{solution}
+因$EX=1/2$，有
+\[
+\operatorname{Cov}(X,|X-a|)=\int_0^a(x-\tfrac12)(a-x)\,dx+
+\int_a^1(x-\tfrac12)(x-a)\,dx
+=\frac{(2a-1)(2a^2-2a-1)}{12}.
+\]
+当$0<a<1$时$2a^2-2a-1<0$，故协方差为0仅当$2a-1=0$。于是$\boxed{a=1/2}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·填空(7)}{150}
+设二维随机变量$(X,Y)$的概率密度为
+$f(x,y)=\begin{cases}3x,&0<x<1,\ 0<y<x,\\0,&\text{其他}.\end{cases}$
+求随机变量$Z=X-Y$的方差。
+\end{tcolorbox}
+\begin{solution}
+取变换$z=x-y$，则$0<z<x<1$，Jacobian绝对值为1，故
+\[
+f_Z(z)=\int_z^1 3x\,dx=\frac32(1-z^2),\quad0<z<1,
+\]
+其他处为0。由积分
+$EZ=\frac32(\frac12-\frac14)=3/8$，
+$E(Z^2)=\frac32(\frac13-\frac15)=1/5$，
+故
+$\boxed{DZ=\frac15-(\frac38)^2=\frac{19}{320}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·填空(8)}{150}
+已知随机变量$X_1,X_2,X_3$的方差都是$\sigma^2>0$，任意两个随机变量之间的相关系数都是$\rho$，求$\rho$的最小值。
+\end{tcolorbox}
+\begin{solution}
+由三者的和方差非负，
+\[
+D(X_1+X_2+X_3)=3\sigma^2(1+2\rho)\ge0,
+\qquad\text{所以 }\rho\ge-\tfrac12.
+\]
+为证明可取到，取独立标准正态 \(U,V\)，令
+\[
+X_1=\sigma U,\quad X_2=\sigma(-U+\sqrt3V)/2,\quad
+X_3=\sigma(-U-\sqrt3V)/2.
+\]
+三者方差均为 \(\sigma^2>0\)。直接展开给出任意不同两者的协方差为
+\(-\sigma^2/2\)，故 \(\boxed{\rho_{\min}=-1/2}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(9)}{150}
+某股票现价为 \(100\) 元。每年的收益率等可能地为 \(20\%\) 或 \(-10\%\)。求三年后的股价期望。
+\end{tcolorbox}
+\begin{solution}
+记三年的价格乘数为 \(M_1,M_2,M_3\)，每个乘数以相同概率取 \(1.2\) 或 \(0.9\)。
+三年后价格为 \(100M_1M_2M_3\)。
+若补充三年收益率相互独立，则
+\[
+E(100M_1M_2M_3)
+=100\left(\frac{1.2+0.9}{2}\right)^3=\boxed{115.7625\text{ 元}}.
+\]
+原印给的是逐年的边缘分布。若三年都取同一个随机乘数 \(M\)，逐年边缘分布仍符合题意，
+但期望为 \(100E(M^3)=100(1.2^3+0.9^3)/2=122.85\text{ 元}\)。
+所以原条件下的期望无法唯一确定。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(10)}{150}
+某出口商品每年的需求量$X$（吨）服从$U[2000,4000]$。每销售1吨可获利3万元，每积压1吨则需保养费1万元。问需要组织多少吨货源可使期望收益最大？
+\end{tcolorbox}
+\begin{solution}
+设备货 $q\ge0$ 吨。期望收益（单位万元）为
+$G(q)=3E[\min(X,q)]-E[(q-X)_+]$。
+若 $0\le q\le2000$，商品全部售出，$G(q)=3q$。若 $q\ge4000$，
+则 $G(q)=4EX-q$。在 $2000<q<4000$ 时，
+\[
+G(q)=\frac1{2000}\left(\int_{2000}^q(4x-q)\,dx+
+                                \int_q^{4000}3q\,dx\right).
+\]
+求导得到 $G'(q)=3-4(q-2000)/2000$。所以 $G$ 在 $3500$ 之前严格增、
+之后严格减，且端点处连续，唯一最优备货量为 $\boxed{3500\text{ 吨}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(11)}{150}
+设连续型随机变量$X$的概率密度为
+$f(x)=\begin{cases}\frac{2}{\pi(1+x^2)},&x\ge0,\\0,&x<0.\end{cases}$
+求$D(\min\{|X|,1\})$。
+\end{tcolorbox}
+\begin{solution}
+令$Y=\min(X,1)$，$0\le Y\le1$。利用尾积分公式，
+\[
+EY=\int_0^1P(X>t)\,dt
+=\int_0^1\left(1-\frac2\pi\arctan t\right)dt
+=\frac12+\frac{\ln2}{\pi}.
+\]
+类似地
+\[
+E(Y^2)=\int_0^1 2tP(X>t)\,dt
+=1-\frac4\pi\int_0^1t\arctan t\,dt
+=\frac2\pi,
+\]
+其中$\int_0^1t\arctan t\,dt=\frac\pi4-\frac12$。故
+$\boxed{DY=\frac2\pi-\left(\frac12+\frac{\ln2}{\pi}\right)^2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(12)}{150}
+设随机变量$X$服从参数$\lambda=1$的指数分布，$Y_1=2e^{-X}-X$，$Y_2=e^{-X}+\frac12X$。判断$Y_1$与$Y_2$是否相互独立。
+\end{tcolorbox}
+\begin{solution}
+$E(e^{-X})=\frac12$，$E(e^{-2X})=\frac13$，$EX=1$，$E(X^2)=2$，故$EY_1=2\cdot\frac12-1=0$，$EY_2=1$。乘积直接展开：
+\[
+Y_1Y_2=(2e^{-X}-X)(e^{-X}+\tfrac12X)
+=2e^{-2X}-\tfrac12X^2.
+\]
+因此$E(Y_1Y_2)=2/3-1=-1/3$，协方差为$\boxed{-1/3\ne0}$，从而$\boxed{Y_1,Y_2\text{不独立}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/142-第六章巩固选择1至6填空7至8解答10至12物理149至150页.tex
+
+
+\section{概率论与数理统计第六章数字特征补遗}
+\problem{概率论与数理统计·第六章·巩固提高·选择(5)}{150}
+已知二维随机变量$(X,Y)$在下列各区域内服从二维均匀分布，则$X$与$Y$\textbf{不独立且不相关}的是（\quad）。
+下图按原印重绘。图 (D) 的顶点横坐标未在原印标出。
+\begin{center}
+\begin{tikzpicture}[scale=.73,>=stealth]
+\begin{scope}[shift={(0,0)}]
+  \draw[->] (-.25,0)--(2.55,0) node[right]{$x$};
+  \draw[->] (0,-1.25)--(0,1.45) node[above]{$y$};
+  \filldraw[fill=gray!28,draw=black] (1,0) circle (1);
+  \node at (.12,1.45) {(A)}; \node[below] at (1,0) {$a$};
+  \node[below] at (2,0) {$2a$};
+  \node[left] at (0,1) {$a$}; \node[left] at (0,-1) {$-a$};
+\end{scope}
+\begin{scope}[shift={(4.1,0)}]
+  \draw[->] (-.25,0)--(2.5,0) node[right]{$x$};
+  \draw[->] (0,-.25)--(0,1.7) node[above]{$y$};
+  \filldraw[fill=gray!28] (0,0)--(0,1.35)--(2,0)--cycle;
+  \node at (-.15,1.85) {(B)};\node[below] at (2,0) {$a$};\node[left] at (0,1.35) {$b$};
+\end{scope}
+\begin{scope}[shift={(0,-4.2)}]
+  \draw[->] (-.25,0)--(2.55,0) node[right]{$x$};
+  \draw[->] (0,-.25)--(0,2) node[above]{$y$};
+  \filldraw[fill=gray!28] (.75,.45) rectangle (2,1.5);
+  \node at (-.15,2.2) {(C)};
+  \node[below] at (.75,0) {$a$};\node[below] at (2,0) {$b$};
+  \node[left] at (0,.45) {$c$};\node[left] at (0,1.5) {$d$};
+\end{scope}
+\begin{scope}[shift={(4.1,-4.2)}]
+  \draw[->] (-.25,0)--(2.55,0) node[right]{$x$};
+  \draw[->] (0,-.25)--(0,2.05) node[above]{$y$};
+  \filldraw[fill=gray!28] (0,0)--(1,1.55)--(2,0)--cycle;
+  \node at (-.15,2.2) {(D)};
+  \node[below] at (2,0) {$a$};\node[left] at (0,1.55) {$b$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+(A) 圆盘关于 \(y=0\) 对称，因而 \(EY=E(XY)=0\)，故不相关。
+取 \(X\) 靠近 \(2a\)、\(|Y|\) 靠近 \(a\) 的两个事件，它们各有正概率，但不能同时发生，因此不独立。
+(B) 在顶点为 \((0,0),(a,0),(0,b)\) 的均匀三角形中，
+\(EX=a/3\)、\(EY=b/3\)、\(E(XY)=ab/12\)，故协方差为 \(-ab/36\ne0\)。
+(C) 轴对齐矩形的均匀密度是两个边缘密度的乘积，故独立。
+(D) 记三角形顶点为 \((c,b)\)，其中 \(0<c<a\)。在给定 \(Y=y\) 时，
+\(X\) 的水平截面均值是 \(a/2+(c-a/2)y/b\)，故
+\[
+\operatorname{Cov}(X,Y)=\frac{c-a/2}{b}\operatorname{Var}(Y)
+=\frac{b(2c-a)}{36}.
+\]
+截面宽度 \(a(1-y/b)\) 随 \(y\) 改变，故不独立。若按等腰图形理解，\(c=a/2\)，则 (D) 也不相关。
+因此 \(\boxed{\mathrm A}\) 一定符合题意。图 (D) 的顶点横坐标未注明，若另加等腰条件，则两项都符合。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数与概率补漏/155-物理103页矩阵秩选择1及150页概率图形选择5.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/143-第六章巩固解答13至19物理150至151页.tex
+\section{概率论与数理统计第六章：巩固提高解答13—19（原PDF物理150—151页）}
+\problem{概率论与数理统计·第六章·巩固提高·解答(13)(1))}{151}
+设随机变量$X$的概率密度
+\[
+f_X(x)=\begin{cases}
+ax,&0<x<2,\\
+cx+b,&2\le x\le4,\\
+0,&\text{其他}.
+\end{cases}
+\]
+已知$EX=2$，且$P(1<X<3)=\frac34$。求常数$a,b,c$。
+\end{tcolorbox}
+\begin{solution}
+归一化、期望、区间概率三式分别为
+\[
+2a+2b+6c=1,\qquad
+\frac83a+6b+\frac{56}3c=2,\qquad
+\frac32a+b+\frac52c=\frac34.
+\]
+联立解得$\boxed{a=\frac14,\quad b=1,\quad c=-\frac14}$。
+对应密度为$\frac x4$（$0<x<2$）和$\frac{4-x}{4}$（$2\le x\le4$），非负且积分为1。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(13)(2))}{151}
+设随机变量$X$的概率密度
+\[
+f_X(x)=\begin{cases}
+ax,&0<x<2,\\
+cx+b,&2\le x\le4,\\
+0,&\text{其他}.
+\end{cases}
+\]
+已知$EX=2$，且$P(1<X<3)=\frac34$。令$Y=e^X$，求$EY$及$DY$。
+\end{tcolorbox}
+\begin{solution}
+代入第（1）问所得密度，直接积分可得
+\[
+EY=\int_0^2e^x\frac x4dx+\int_2^4e^x\frac{4-x}{4}dx
+=\boxed{\frac{(e^2-1)^2}{4}},
+\]
+\[
+E(Y^2)=\int_0^2e^{2x}\frac x4dx+
+\int_2^4e^{2x}\frac{4-x}{4}dx
+=\frac{(e^4-1)^2}{16}.
+\]
+因此
+\[
+\boxed{DY=\frac{(e^4-1)^2-(e^2-1)^4}{16}
+=\frac{e^2(e^2-1)^2}{4}}.
+\]
+可交叉验证：$X$分布等同于两个独立$U(0,2)$变量之和，故矩母函数为$\bigl[(e^{2t}-1)/(2t)\bigr]^2$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(14)}{151}
+袋中有$n$张卡片，分别记有号码$1,2,\ldots,n$，从中有放回地抽取$k$次，每次抽取1张，以$X$表示所得号码之和，求$EX$及$DX$。
+\end{tcolorbox}
+\begin{solution}
+记第 $i$ 次抽到的号码为 $U_i$。在等可能有放回抽取下，
+$U_1,\ldots,U_k$ 独立，均在 $1,\ldots,n$ 上离散均匀。
+\[
+EU_i=\frac{1}{n}\sum_{j=1}^n j=\frac{n+1}{2},\qquad
+E(U_i^2)=\frac{1}{n}\sum_{j=1}^n j^2=\frac{(n+1)(2n+1)}6.
+\]
+两者给出 $DU_i=(n^2-1)/12$。因此
+$\boxed{EX=k(n+1)/2,\quad DX=k(n^2-1)/12}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(15)(1))}{151}
+设随机变量$X,Y$的边缘分布律分别为
+$P(X=0)=\frac14,\ P(X=1)=\frac34$，
+$P(Y=0)=\frac12,\ P(Y=1)=\frac12$，
+且$\operatorname{Cov}(X,Y)=\frac18$。求$X,Y$的联合概率分布。
+\end{tcolorbox}
+\begin{solution}
+因$X,Y$皆为0—1变量，$E(XY)=P(X=1,Y=1)$。已知$EX=3/4,EY=1/2$及协方差$1/8$，故
+$P(X=1,Y=1)=EX\,EY+\operatorname{Cov}(X,Y)=3/8+1/8=1/2$。
+据边缘分布推出
+\[
+\boxed{\begin{array}{c|cc}
+&Y=0&Y=1\\\hline
+X=0&1/4&0\\
+X=1&1/4&1/2
+\end{array}}
+\]
+四项非负且总和为1，核对边缘均吻合。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(15)(2))}{151}
+设随机变量$X,Y$的边缘分布律分别为
+$P(X=0)=\frac14,\ P(X=1)=\frac34$，
+$P(Y=0)=\frac12,\ P(Y=1)=\frac12$，
+且$\operatorname{Cov}(X,Y)=\frac18$。求$Y$在$X=1$条件下的条件分布。
+\end{tcolorbox}
+\begin{solution}
+$P(X=1)=3/4$，故
+$\boxed{P(Y=0\mid X=1)=\frac{1/4}{3/4}=\frac13,\qquad
+P(Y=1\mid X=1)=\frac{1/2}{3/4}=\frac23}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(15)(3))}{151}
+设随机变量$X,Y$的边缘分布律分别为
+$P(X=0)=\frac14,\ P(X=1)=\frac34$，
+$P(Y=0)=\frac12,\ P(Y=1)=\frac12$，
+且$\operatorname{Cov}(X,Y)=\frac18$。求$E(|X-Y|)$。
+\end{tcolorbox}
+\begin{solution}
+在二值变量上$|X-Y|$是事件$X\ne Y$的指示变量，因此
+$E(|X-Y|)=P(X=0,Y=1)+P(X=1,Y=0)=0+1/4=\boxed{\frac14}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(16)}{151}
+设$(X,Y)$的概率密度为
+\[
+f(x,y)=\begin{cases}4xy e^{-(x^2+y^2)},&x>0,\ y>0,\\0,&\text{其他}.\end{cases}
+\]
+令$Z=\sqrt{X^2+Y^2}$，求$EZ$。
+\end{tcolorbox}
+\begin{solution}
+对第一象限作极坐标变换$x=r\cos\theta,y=r\sin\theta$，其中$r>0,0<\theta<\pi/2$，Jacobian为$r$。则
+\[
+f_{R,\Theta}(r,\theta)=4r^3\cos\theta\sin\theta\,e^{-r^2}.
+\]
+沿$\theta$积分，因$\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta=1/2$，得
+$f_Z(r)=2r^3e^{-r^2}$（$r>0$），其他处0。于是
+\[
+EZ=\int_0^\infty 2r^4e^{-r^2}dr
+=\Gamma(\tfrac52)
+=\boxed{\frac{3\sqrt\pi}{4}}.
+\]
+归一化$\int_0^\infty2r^3e^{-r^2}dr=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(17)(1))}{151}
+$\triangle ABC$的边$AB$上的高$CD$长度为$h>0$。向三角形内部均匀随机投掷一点$P$，令$X$为$P$到边$AB$的距离。求随机变量$X$的概率密度。
+\end{tcolorbox}
+\begin{solution}
+在与$AB$平行、距底边$x$处，三角形横截面长度由相似三角形知等于底边长度$L$乘以$(1-x/h)$。随机点均匀分布，密度与截面长度成正比；三角形面积$Lh/2$，所以
+\[
+\boxed{f_X(x)=\begin{cases}\frac{2(h-x)}{h^2},&0<x<h,\\0,&\text{其他}.\end{cases}}
+\]
+积分$\int_0^h2(h-x)/h^2\,dx=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(17)(2))}{151}
+$\triangle ABC$的边$AB$上的高$CD$长度为$h>0$。向三角形内部均匀随机投掷一点$P$，令$X$为$P$到边$AB$的距离。求$EX$及$DX$。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问密度，
+$EX=\int_0^h x\,2(h-x)/h^2\,dx=h/3$，
+$E(X^2)=\int_0^h x^2\,2(h-x)/h^2\,dx=h^2/6$。
+故
+$\boxed{EX=\frac h3,\qquad DX=\frac{h^2}{6}-\frac{h^2}{9}=\frac{h^2}{18}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(18)(1))}{151}
+设$X$的概率密度为
+\[
+f_X(x)=\begin{cases}
+\frac14,&|x|<1,\\
+\frac18,&1\le|x|\le3,\\
+0,&\text{其他},
+\end{cases}
+\]
+令
+$Y=g(X)=\begin{cases}X^2+1,&X<1,\\2,&X\ge1.\end{cases}$求$Y$的分布函数$F_Y(y)$。
+\end{tcolorbox}
+\begin{solution}
+当$X\in(-1,1)$，$Y=X^2+1\in(1,2)$，两条正负根分支的密度相加为
+$f_Y(y)=1/[4\sqrt{y-1}]$（$1<y<2$），总质量$1/2$。当$X\in(-3,-1)$，$Y=X^2+1\in(2,10)$，只有负根分支，密度为$1/[16\sqrt{y-1}]$，总质量$1/4$。当$X\in[1,3]$，$Y=2$，产生概率质量$1/4$的原子。因此
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y\le1,\\
+\frac12\sqrt{y-1},&1<y<2,\\
+\frac58+\frac18\sqrt{y-1},&2\le y<10,\\
+1,&y\ge10.
+\end{cases}}
+\]
+注意$F_Y(2-)=1/2$，而$F_Y(2)=3/4$；既有连续部分又有跳跃。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(18)(2))}{151}
+设$X$的概率密度为
+\[
+f_X(x)=\begin{cases}
+\frac14,&|x|<1,\\
+\frac18,&1\le|x|\le3,\\
+0,&\text{其他},
+\end{cases}
+\]
+令
+$Y=g(X)=\begin{cases}X^2+1,&X<1,\\2,&X\ge1.\end{cases}$求$\operatorname{Cov}(X,Y)$。
+\end{tcolorbox}
+\begin{solution}
+由$X$的密度关于0对称，$EX=0$，从而$\operatorname{Cov}(X,Y)=E(XY)$。对$X<1$与$X\ge1$分段：
+\[
+\begin{aligned}
+E(XY)&=\frac18\int_{-3}^{-1}x(x^2+1)\,dx+
+\frac14\int_{-1}^{1}x(x^2+1)\,dx+
+\frac18\int_{1}^{3}2x\,dx\\
+&=-3+0+1=\boxed{-2}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(19)(1))}{151}
+设$(U,V)$的联合概率密度为
+$f(u,v)=\begin{cases}1,&0<u<1,\ 0<v<2u,\\0,&\text{其他}.\end{cases}$
+另设离散型随机变量$X$只取$-1,0,1$三个值，$Y$只取$-1,1$两个值，且$EX=0.2,\ EY=0.4$。又
+\[
+P(X=-1,Y=1)=P(X=1,Y=-1)=P(X=0,Y=1)
+=\frac13P\!\left(V\le\frac12\,\middle|\,U\le\frac12\right).
+\]求$(X,Y)$的联合概率分布。
+\end{tcolorbox}
+\begin{solution}
+在三角域$0<u<1,0<v<2u$上，$P(U\le1/2)=\int_0^{1/2}2u\,du=1/4$。且
+\[
+P(U\le1/2,V\le1/2)
+=\int_0^{1/4}2u\,du+\int_{1/4}^{1/2}\frac12\,du
+=\frac1{16}+\frac18=\frac3{16}.
+\]
+故条件概率为$3/4$，题给三个联合概率各等于$1/4$。设未定概率$p_{-1,-1}=a,\ p_{0,-1}=b,\ p_{1,1}=c$。由$EY=0.4=2/5$，得$P(Y=1)=7/10$，于是$c=7/10-(1/4+1/4)=1/5$；由$EX=1/5$，得$-(a+1/4)+(1/4+c)=1/5$，所以$a=0$；余数$b=1-(3/4+c)=1/20$。因此
+\[
+\boxed{\begin{array}{c|cc}
+&Y=-1&Y=1\\\hline
+X=-1&0&1/4\\
+X=0&1/20&1/4\\
+X=1&1/4&1/5
+\end{array}}
+\]
+非负、总和1，且两均值分别为$1/5,2/5$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(19)(2))}{151}
+设$(U,V)$的联合概率密度为
+$f(u,v)=\begin{cases}1,&0<u<1,\ 0<v<2u,\\0,&\text{其他}.\end{cases}$
+另设离散型随机变量$X$只取$-1,0,1$三个值，$Y$只取$-1,1$两个值，且$EX=0.2,\ EY=0.4$。又
+\[
+P(X=-1,Y=1)=P(X=1,Y=-1)=P(X=0,Y=1)
+=\frac13P\!\left(V\le\frac12\,\middle|\,U\le\frac12\right).
+\]求$\operatorname{Cov}(X,Y)$。
+\end{tcolorbox}
+\begin{solution}
+据第（1）问联合分布，
+$E(XY)=(-1)(1)(1/4)+(1)(-1)(1/4)+(1)(1)(1/5)=-1/4-1/4+1/5=-3/10$。
+故
+\[
+\boxed{\operatorname{Cov}(X,Y)=E(XY)-EX\,EY
+=-\frac3{10}-\frac15\cdot\frac25=-\frac{19}{50}}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/143-第六章巩固解答13至19物理150至151页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/144-第六章巩固解答20至31物理152至153页.tex
+\section{概率论与数理统计第六章：巩固提高解答20—31（原PDF物理152—153页）}
+\problem{概率论与数理统计·第六章·巩固提高·解答(20)(1)}{152}
+已知$(X,Y)$的部分联合分布律及边缘分布律：
+\[
+\begin{array}{c|ccc|c}
+&Y=0&Y=1&Y=2&P(X=x_i)\\\hline
+X=0&\square&1/8&\square&\\
+X=1&1/8&c&d&\\\hline
+P(Y=y_j)&&a&b&
+\end{array}
+\]
+其中空白格为待由条件确定的概率。给定
+$P(X=1\mid Y=1)=\frac14$，
+$P(XY=0)=\frac{19}{24}$，$EY=\frac32$。求$a,b,c,d$。
+\end{tcolorbox}
+\begin{solution}
+记 \(u=P(X=0,Y=0),\ v=P(X=0,Y=2)\)。
+由 \(c/(1/8+c)=1/4\) 得 \(c=1/24\)；
+\(XY\ne0\) 恰对应 \(X=1,\ Y=1\) 或 \(2\)，故 \(c+d=5/24\)，得 \(d=1/6\)。
+由 \(EY=(1/8+c)+2(v+d)=3/2\) 解得 \(v=1/2\)，归一化给出 \(u=1/24\)。
+按原表标记，\(a\) 是 \(Y=1\) 的边缘概率，\(b\) 是 \(Y=2\) 的边缘概率，所以
+\[
+\boxed{a=\tfrac16,\quad b=\tfrac23,\quad c=\tfrac1{24},\quad d=\tfrac16.}
+\]
+核验所得完整联合概率表：
+\[
+\begin{array}{c|ccc|c}
+ &Y=0&Y=1&Y=2&P(X=x_i)\\\hline
+ X=0&1/24&1/8&1/2&2/3\\
+ X=1&1/8&1/24&1/6&1/3\\\hline
+ P(Y=y_j)&1/6&1/6&2/3&1
+\end{array}
+\]
+各项非负，总和为 \(1\)，且代回三条概率或期望条件均成立。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(20)(2)}{152}
+已知$(X,Y)$的部分联合分布律及边缘分布律：
+\[
+\begin{array}{c|ccc|c}
+&Y=0&Y=1&Y=2&P(X=x_i)\\\hline
+X=0&\square&1/8&\square&\\
+X=1&1/8&c&d&\\\hline
+P(Y=y_j)&&a&b&
+\end{array}
+\]
+其中空白格为待由条件确定的概率。给定
+$P(X=1\mid Y=1)=\frac14$，
+$P(XY=0)=\frac{19}{24}$，$EY=\frac32$。求$P(\min\{X,Y\}<1)$。
+\end{tcolorbox}
+\begin{solution}
+$X\in\{0,1\}$、$Y\in\{0,1,2\}$。事件$\min(X,Y)\ge1$等价于$X=1,Y\in\{1,2\}$，概率$c+d=5/24$。于是
+$\boxed{P(\min\{X,Y\}<1)=1-\frac5{24}=\frac{19}{24}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(20)(3)}{152}
+已知$(X,Y)$的部分联合分布律及边缘分布律：
+\[
+\begin{array}{c|ccc|c}
+&Y=0&Y=1&Y=2&P(X=x_i)\\\hline
+X=0&\square&1/8&\square&\\
+X=1&1/8&c&d&\\\hline
+P(Y=y_j)&&a&b&
+\end{array}
+\]
+其中空白格为待由条件确定的概率。给定
+$P(X=1\mid Y=1)=\frac14$，
+$P(XY=0)=\frac{19}{24}$，$EY=\frac32$。求$\operatorname{Cov}(X,Y)$。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问完整联合表，
+$EX=P(X=1)=1/8+1/24+1/6=1/3$，
+$EY=3/2$，
+$E(XY)=1\cdot1\cdot c+1\cdot2\cdot d=1/24+1/3=3/8$。
+故
+$\boxed{\operatorname{Cov}(X,Y)=3/8-(1/3)(3/2)=-1/8}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(21)(1)}{152}
+设二维随机变量$(X,Y)$在由$(1,1),(1,-1),(0,0)$组成的三角形区域$D$上服从均匀分布。令$U=\mathbf1_{\{X\ge0.5\}}$，$V=\mathbf1_{\{Y\ge0\}}$。讨论$U,V$是否独立。
+\end{tcolorbox}
+\begin{solution}
+三角形面积为1，其区域为$0<x<1,-x<y<x$，联合密度为1。故$f_X(x)=2x$（$0<x<1$），且给定$X=x$时$Y$在$(-x,x)$均匀。于是
+$P(V=1\mid X=x)=1/2$与$x$无关，故$V$与$X$以及$U$独立。也可直接算
+$P(U=1)=\int_{1/2}^1 2x\,dx=3/4$，
+$P(V=1)=1/2$，
+$P(U=1,V=1)=\int_{1/2}^1x\,dx=3/8=(3/4)(1/2)$。
+因此$\boxed{U,V\text{独立}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(21)(2)}{152}
+设二维随机变量$(X,Y)$在由$(1,1),(1,-1),(0,0)$组成的三角形区域$D$上服从均匀分布。令$U=\mathbf1_{\{X\ge0.5\}}$，$V=\mathbf1_{\{Y\ge0\}}$。求$U$与$Y$的相关系数。
+\end{tcolorbox}
+\begin{solution}
+三角形关于$x$轴对称，所以$EY=0$。同理
+$E(UY)=\int_{1/2}^1\int_{-x}^{x}y\,dy\,dx=0$，故协方差为0。因为$P(U=1)=3/4$、$P(U=0)=1/4$，$DU=3/16>0$；又$DY=\int_0^1\int_{-x}^xy^2\,dy\,dx=1/6>0$，相关系数存在，故$\boxed{\rho_{U,Y}=0}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(22)(1)}{152}
+设随机变量$X$具有有限数学期望$\mu=EX$与方差$\sigma^2=DX$。叙述切比雪夫不等式，并在连续型情形下给出证明。
+\end{tcolorbox}
+\begin{solution}
+对任意$\varepsilon>0$，切比雪夫不等式为
+\[
+\boxed{P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2}}.
+\]
+若$X$为连续型，概率密度为$f$，则
+\[
+\begin{aligned}
+DX&=\int_{-\infty}^\infty(x-\mu)^2f(x)\,dx\\
+&\ge\int_{|x-\mu|\ge\varepsilon}(x-\mu)^2f(x)\,dx
+\ge\varepsilon^2\!\int_{|x-\mu|\ge\varepsilon}f(x)\,dx.
+\end{aligned}
+\]
+两边除以$\varepsilon^2$即得。一般情形可对非负随机变量$(X-\mu)^2$直接应用Markov不等式。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(22)(2)}{152}
+某地区有10000盏电灯，每盏电灯每晚开灯的概率为0.7，各灯开关相互独立。用切比雪夫不等式估计晚间同时开着的灯数为6900—7100盏的概率下限。
+\end{tcolorbox}
+\begin{solution}
+令 $N$ 为亮灯数。由独立性，$N\sim\operatorname{Bin}(10000,0.7)$，
+$EN=7000$、$DN=10000\cdot0.7\cdot0.3=2100$。
+因为 $N$ 为整数，区间 $[6900,7100]$ 的补事件恰为 $|N-7000|\ge101$。
+切比雪夫不等式给出
+\[
+\boxed{P(6900\le N\le7100)\ge 1-\frac{2100}{101^2}
+=\frac{8101}{10201}\approx0.7941}.
+\]
+若以 $100$ 为阈值对更大的尾事件作估计，也可得到较保守的下界 $0.79$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(23)(1)}{152}
+设随机变量$X$的概率密度为$f(x)$，已知$DX=1$；随机变量$Y$的概率密度为$f(-y)$，且$X,Y$的相关系数为$-\frac14$。令$Z=X+Y$。求$EZ,DZ$。
+\end{tcolorbox}
+\begin{solution}
+$Y$的密度为$f(-y)$表明$Y$与$-X$同分布，故$EY=-EX$、$DY=DX=1$。于是
+$\boxed{EZ=EX+EY=0}$。由相关系数
+$\operatorname{Cov}(X,Y)=(-1/4)\sqrt{1\cdot1}=-1/4$，所以
+$\boxed{DZ=DX+DY+2\operatorname{Cov}(X,Y)=1+1-\frac12=\frac32}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(23)(2)}{152}
+设随机变量$X$的概率密度为$f(x)$，已知$DX=1$；随机变量$Y$的概率密度为$f(-y)$，且$X,Y$的相关系数为$-\frac14$。令$Z=X+Y$。用切比雪夫不等式估计$P(|Z|\ge2)$。
+\end{tcolorbox}
+\begin{solution}
+据上一问$EZ=0,DZ=3/2$，切比雪夫不等式给出
+$\boxed{P(|Z|\ge2)=P(|Z-EZ|\ge2)\le\frac{DZ}{2^2}=\frac38}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(24)}{152}
+设随机变量$X_{ij}$（$i,j=1,2,3$）相互独立且同分布，$P(X_{ij}=0)=2/3$、$P(X_{ij}=1)=1/3$。令$X=\det(X_{ij})_{3\times3}$，求$EX$。
+\end{tcolorbox}
+\begin{solution}
+由Leibniz公式
+$X=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\prod_{i=1}^3X_{i,\pi(i)}$。
+每个乘积因不同位置的随机变量独立，期望均为$(1/3)^3=1/27$。因三阶排列中正、负排列各3个，
+$EX=(3-3)/27=\boxed0$。
+亦可交换任意两列：矩阵分布不变，行列式符号反转，因此期望只能为0。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(25)}{152}
+在上半单位圆周$y=\sqrt{1-x^2}$上任取两点$M,N$（按弧长独立均匀取点），记扇形$OMN$的面积为$S_1$、三角形$OMN$的面积为$S_2$，求$\operatorname{Cov}(S_1,S_2)$。
+\end{tcolorbox}
+\begin{solution}
+用圆心角$\Theta_1,\Theta_2$表示两点，均独立服从$U(0,\pi)$。令$\Delta=|\Theta_1-\Theta_2|\in[0,\pi]$，则$f_\Delta(t)=2(\pi-t)/\pi^2$。半径为1，
+$S_1=\Delta/2$，$S_2=\sin\Delta/2$。由积分
+\[
+E\Delta=\frac\pi3,\qquad E(\sin\Delta)=\frac2\pi,\qquad
+E(\Delta\sin\Delta)=\frac2{\pi^2}\int_0^\pi t(\pi-t)\sin t\,dt=\frac8{\pi^2}.
+\]
+因此$ES_1=\pi/6$、$ES_2=1/\pi$、$E(S_1S_2)=2/\pi^2$，故
+$\boxed{\operatorname{Cov}(S_1,S_2)=\frac2{\pi^2}-\frac16}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(26)}{152}
+设$G=\{(x,y):x^2+y^2\le r^2\}$，随机变量$(X,Y)$在圆盘$G$内均匀分布。判断$X,Y$的独立性与相关性。
+\end{tcolorbox}
+\begin{solution}
+联合密度在圆盘内为$1/(\pi r^2)$。圆盘关于$x$轴、$y$轴分别对称，所以$EX=EY=0$，且$\operatorname{Cov}(X,Y)=E(XY)=0$，故$\boxed{X,Y\text{不相关}}$（$r>0$时两方差非零）。但独立性不成立：$P(|X|>r/\sqrt2)>0$、$P(|Y|>r/\sqrt2)>0$，而两事件的交集要求$X^2+Y^2>r^2$，概率为0；若独立，交集概率应严格正，矛盾。故$\boxed{X,Y\text{不独立}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(27)}{153}
+设$X,Y$相互独立且均服从0—1分布，$P(X=1)=P(Y=1)=0.6$。证明$U=X+Y$、$V=X-Y$不相关但不独立。
+\end{tcolorbox}
+\begin{solution}
+因为$DX=DY=0.6(0.4)=0.24$且$X,Y$独立，
+$\operatorname{Cov}(U,V)=\operatorname{Cov}(X+Y,X-Y)=DX-DY=0$，故不相关。
+但事件$\{U=2\}$表示$X=Y=1$，概率$0.6^2=0.36$，且$\{U=2\}\subseteq\{V=0\}$；另一方面$P(V=0)=P(X=Y)=0.6^2+0.4^2=0.52<1$。
+因此$P(U=2,V=0)=0.36\ne0.36\cdot0.52$，故$\boxed{U,V\text{不独立}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(28)}{153}
+对任意两个事件$A_1,A_2$，记$X_i=\mathbf1_{A_i}$（$i=1,2$）。证明随机变量$X_1,X_2$相互独立的充分必要条件是事件$A_1,A_2$相互独立。
+\end{tcolorbox}
+\begin{solution}
+若$X_1,X_2$独立，取$X_1=1,X_2=1$就有
+$P(A_1\cap A_2)=P(X_1=1,X_2=1)=P(X_1=1)P(X_2=1)=P(A_1)P(A_2)$，故事件独立。
+反之，若事件独立，则四种联合取值的概率分别为
+$P(A_1)P(A_2)$、$P(A_1)[1-P(A_2)]$、$[1-P(A_1)]P(A_2)$和$[1-P(A_1)][1-P(A_2)]$。它们均等于相应边缘概率乘积，所以$X_1,X_2$独立。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(29)(1)}{153}
+商店销售某种季节性商品，每售出一件获利500元，季度末未售出商品每件亏损100元。用$X$表示该季节对此商品的需求量，已知$X$服从正态分布$N(100,4)$（印刷中$\Phi(1.65)=0.95,\Phi(0.95)=0.83$）。进货量最少为多少时，商品超过95%的概率保证供货充足？
+\end{tcolorbox}
+\begin{solution}
+若进货 $q$ 件，供货充足的概率是 $\Phi((q-100)/2)$。
+以 $z_{0.95}$ 表示标准正态的 $0.95$ 分位数，
+“超过 $95\%$”依严格单调性等价于 $q>100+2z_{0.95}$。
+给出的 $\Phi(1.65)=0.95$ 是近似值，严格临界点约为 $103.2897$。
+核对相邻整数，$\Phi(1.5)\approx0.9332<0.95$，
+而 $\Phi(2)\approx0.9772>0.95$，故最少进货 $\boxed{104\text{ 件}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(29)(2)}{153}
+商店销售某种季节性商品，每售出一件获利500元，季度末未售出商品每件亏损100元。用$X$表示该季节对此商品的需求量，已知$X$服从正态分布$N(100,4)$（印刷中$\Phi(1.65)=0.95,\Phi(0.95)=0.83$）。进货量为多少时商店获利的期望值最大？
+\end{tcolorbox}
+\begin{solution}
+设进货量为 \(q\ge0\)，期望利润为
+\(g(q)=E[500\min(X,q)-100(q-X)_+]\)。
+连续模型下
+\[
+g'(q)=500-600F_X(q).
+\]
+该导数严格递减，连续最优解满足 \(F_X(q_*)=5/6\)，即
+\(q_*=100+2\Phi^{-1}(5/6)\approx101.935\)。
+由单调性，整数最大值只可能在 \(101\) 或 \(102\) 取得。
+记标准正态密度为 \(\varphi\)，用
+\(\int \Phi(z)\,dz=z\Phi(z)+\varphi(z)\) 计算得
+\[
+g(102)-g(101)=500-600\int_{101}^{102}\Phi\!\left(\tfrac{q-100}{2}\right)dq
+\approx37.38>0.
+\]
+因此整数最优进货量为 \(\boxed{102\text{ 件}}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(30)(1)}{153}
+把一颗均匀骰子独立地掷$n$次。记1点出现次数为$X$，6点出现次数为$Y$；另设$X_i=\mathbf1_{\{\text{第}i\text{次掷出1点}\}}$、$Y_j=\mathbf1_{\{\text{第}j\text{次掷出6点}\}}$（$i,j=1,\ldots,n$）。求$EX,DX$。
+\end{tcolorbox}
+\begin{solution}
+$X=\sum_{i=1}^nX_i\sim\operatorname{Bin}(n,1/6)$，故$\boxed{EX=n/6,\quad DX=n(1/6)(5/6)=5n/36}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(30)(2)}{153}
+把一颗均匀骰子独立地掷$n$次。记1点出现次数为$X$，6点出现次数为$Y$；另设$X_i=\mathbf1_{\{\text{第}i\text{次掷出1点}\}}$、$Y_j=\mathbf1_{\{\text{第}j\text{次掷出6点}\}}$（$i,j=1,\ldots,n$）。分别求$i\ne j$与$i=j$时的$E(X_iY_j)$。
+\end{tcolorbox}
+\begin{solution}
+若$i\ne j$，两次掷骰相互独立，故$E(X_iY_j)=P(X_i=1,Y_j=1)=(1/6)^2=\boxed{1/36}$。若$i=j$，同一次掷骰不可能既为1点又为6点，所以$X_iY_i=0$，$\boxed{E(X_iY_i)=0}$。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(30)(3)}{153}
+把一颗均匀骰子独立地掷$n$次。记1点出现次数为$X$，6点出现次数为$Y$；另设$X_i=\mathbf1_{\{\text{第}i\text{次掷出1点}\}}$、$Y_j=\mathbf1_{\{\text{第}j\text{次掷出6点}\}}$（$i,j=1,\ldots,n$）。求$X$与$Y$的相关系数。
+\end{tcolorbox}
+\begin{solution}
+由方差对称性$DX=DY=5n/36$。对$i\ne j$，$\operatorname{Cov}(X_i,Y_j)=0$；而$\operatorname{Cov}(X_i,Y_i)=0-(1/6)^2=-1/36$。因此
+$\operatorname{Cov}(X,Y)=-n/36$，相关系数为
+$\boxed{\rho_{XY}=\frac{-n/36}{5n/36}=-1/5}$（$n\ge1$）。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(31)(1)}{153}
+产品寿命$T$为非负连续型随机变量，分布函数$F(t)$、密度$f(t)$。已工作到时刻$x$，在$x$后的微小时间段$\Delta x$内失效的条件概率除以$\Delta x$的极限称为瞬时失效率$\lambda(x)$。证明$\lambda(x)=\dfrac{f(x)}{1-F(x)}$（当$1-F(x)>0$时）。
+\end{tcolorbox}
+\begin{solution}
+瞬时失效率按定义为
+\[
+\lambda(x)=\lim_{\Delta x\to0^+}\frac{P(x<T\le x+\Delta x\mid T>x)}{\Delta x}
+=\lim_{\Delta x\to0^+}\frac{F(x+\Delta x)-F(x)}{\Delta x[1-F(x)]}.
+\]
+若$F$在$x$可微且$F'(x)=f(x)$，便有
+$\boxed{\lambda(x)=f(x)/(1-F(x))}$。这就是对剩余寿命条件化得到的危险率。
+\end{solution}
+
+\problem{概率论与数理统计·第六章·巩固提高·解答(31)(2)}{153}
+产品寿命$T$为非负连续型随机变量，分布函数$F(t)$、密度$f(t)$。已工作到时刻$x$，在$x$后的微小时间段$\Delta x$内失效的条件概率除以$\Delta x$的极限称为瞬时失效率$\lambda(x)$。若瞬时失效率恒等于常数$\alpha>0$，求产品寿命$T$的数学期望。
+\end{tcolorbox}
+\begin{solution}
+令 $S(x)=1-F(x)$，则 $S(0)=1$，$S$ 局部绝对连续。
+在 $S(x)>0$ 的范围内，由常数失效率条件得到 $S'=-\alpha S$ 几乎处处。
+于是 $(e^{\alpha x}S(x))'=0$ 几乎处处，绝对连续性给出 $S(x)=e^{-\alpha x}$。
+若生存函数在某个有限处首次为零，连续性会要求该处左极限为零，
+与上述指数函数的正值矛盾。故该式适用于所有 $x\ge0$。
+因此 $\boxed{ET=\int_0^\infty e^{-\alpha x}\,dx=1/\alpha}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/144-第六章巩固解答20至31物理152至153页.tex

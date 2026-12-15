@@ -1,0 +1,2403 @@
+% BEGIN PROOF BATCH: 003-新增501-510-极限微分积分.tex
+\chapter*{原创扩展证明题501--510：极限、导数、积分与函数}
+\addcontentsline{toc}{chapter}{原创扩展证明题501--510}
+
+\section*{例 501\quad 三次扰动函数的全局反函数与曲率}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $g(t)=t+t^3$，对每个 $x\in\mathbb R$ 令 $y(x)$ 为 $g(y)=x$ 的实解。证明解唯一、$y$ 为奇的 $C^2$ 函数，求 $y'$、$y''$ 并判定图像的凹凸区间；证明 $\lim_{x\to+\infty}y(x)/x^{1/3}=1$。
+\paragraph{证明}
+因为 $g'(t)=1+3t^2>0$ 且 $g(t)\to\pm\infty$，$g$ 为全实轴连续严格递增双射。反函数微分规则给出
+\[
+y'=\frac1{1+3y^2},\qquad y''=-\frac{6y}{(1+3y^2)^3}.
+\]
+它们连续，故 $y\in C^2$。$g$ 为奇函数且解唯一，故 $y(-x)=-y(x)$。由于 $y$ 与 $x$ 同号，$x<0$ 时 $y''>0$、$x>0$ 时 $y''<0$，零点 $x=0$ 为拐点。$x\to+\infty$ 时 $y\to+\infty$，由 $x=y^3(1+y^{-2})$ 得 $y/x^{1/3}=(1+y^{-2})^{-1/3}\to1$。
+
+
+\section*{例 502\quad 对数函数三项不等式的严格最优次序}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对所有 $x>0$，证明
+\[
+x-\frac{x^2}{2}<\ln(1+x)<x-\frac{x^2}{2(1+x)}<x.
+\]
+要求给出各差值的导数符号和 $x\downarrow0$ 的相接情形。
+\paragraph{证明}
+设 $A(x)=\ln(1+x)-x+x^2/2$，则 $A(0)=0$ 且 $A'(x)=x^2/(1+x)>0$，所以第一严格不等式成立。再设 $B(x)=x-x^2/[2(1+x)]-\ln(1+x)$，有 $B(0)=0$ 与
+\[
+B'(x)=\frac{x^2}{2(1+x)^2}>0,
+\]
+故第二个严格不等式成立。第三式因 $x^2/[2(1+x)]>0$ 而成立。两差值在 $x\downarrow0$ 时都趋零，所以端点处成为等号；除该端点外均严格。
+
+
+\section*{例 503\quad 双指数函数的最佳二次下界}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+证明对一切 $x\in\mathbb R$ 有 $e^x+e^{-x}\ge2+x^2$，且等号当且仅当 $x=0$。进一步证明系数 $1$ 是不等式 $e^x+e^{-x}\ge2+c x^2$ 对所有实数成立的最大可能 $c$。
+\paragraph{证明}
+记 $h(x)=e^x+e^{-x}-2-x^2$。$h$ 为偶函数，$h(0)=h'(0)=0$，
+\[
+h''(x)=e^x+e^{-x}-2\ge0
+\]
+由正数的算术—几何平均不等式成立，且 $x\ne0$ 时严格正。因此 $h'$ 在 $(0,\infty)$ 严格递增，$h(x)>0$ 对 $x>0$ 成立，由偶性也对 $x<0$ 成立。另一方面 $e^x+e^{-x}=2+x^2+o(x^2)$（在零点作二阶 Taylor 展开）。若 $c>1$，除以 $x^2$ 并令 $x\to0$ 将得到 $1\ge c$ 的矛盾。所以 $c=1$ 是最佳常数。
+
+
+\section*{例 504\quad 二阶导数约束下的中点积分误差双边界}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2([a,b])$，$a<b$，且 $m\le f''(x)\le M$。证明
+\[
+\frac{m(b-a)^2}{24}
+\le\frac1{b-a}\int_a^b f(x)\,dx-f\left(\frac{a+b}{2}\right)
+\le\frac{M(b-a)^2}{24}.
+\]
+证明常数 $1/24$ 最佳，并说明二次函数取等条件。
+\paragraph{证明}
+置 $c=(a+b)/2$、$h=(b-a)/2$，则 Taylor 的积分余项给出对 $0\le t\le h$
+\[
+f(c+t)+f(c-t)-2f(c)
+=\int_0^t(t-s)\,[f''(c+s)+f''(c-s)]\,ds.
+\]
+据 $m\le f''\le M$，两端分别介于 $mt^2$ 与 $Mt^2$。积分 $t\in[0,h]$ 并除以 $2h$，得
+$m h^2/6\le(2h)^{-1}\int_{c-h}^{c+h}f-f(c)\le M h^2/6$，即题式。若 $f(x)=\tfrac m2x^2+\alpha x+\beta$，左端取等；若 $f(x)=\tfrac M2x^2+\alpha x+\beta$，右端取等，因此常数不能改进。
+
+
+\section*{例 505\quad Logistic 初值问题的全局存在与单调性}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $0<a<1$，证明初值问题 $y'=y(1-y)$、$y(0)=a$ 在整个 $\mathbb R$ 上有唯一 $C^1$ 解。求解并证明解始终在 $(0,1)$ 内、严格递增且 $\lim_{x\to+\infty}y(x)=1$、$\lim_{x\to-\infty}y(x)=0$。
+\paragraph{证明}
+候选解为
+\[
+y(x)=\frac1{1+\frac{1-a}{a}e^{-x}}.
+\]
+其分母始终大于 $1$，因此 $0<y<1$，直接求导验证 $y'=y(1-y)$ 和 $y(0)=a$，且 $y'>0$。两端极限由指数项直接得出。唯一性：若 $u,v$ 均满足方程且 $u(0)=v(0)$，在任意有界区间上
+$(u-v)'=(1-u-v)(u-v)$。乘以积分因子 $\exp[-\int_0^x(1-u-v)]$ 后导数为零，故 $u-v=0$；有界区间任意，因此全实轴唯一。此论证也排除了其他解在零点后脱离 $(0,1)$ 的可能。
+
+
+\section*{例 506\quad 对数压缩映射的唯一固定点与迭代误差}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+定义 $T(x)=\ln(2+x)$，$0\le x\le2$。证明 $T$ 在此区间恰有一个固定点 $r$，且对任意初值 $x_0\in[0,2]$，迭代 $x_{n+1}=T(x_n)$ 收敛到 $r$ 并满足 $|x_n-r|\le2^{-n}|x_0-r|$。证明 $1<r<2$。
+\paragraph{证明}
+$T([0,2])=[\ln2,\ln4]\subset[0,2]$；$T'(x)=1/(2+x)\le1/2$。由中值定理，
+$|T(x)-T(y)|\le|x-y|/2$。$T(x)-x$ 在 $x=1$ 处为 $\ln3-1>0$（因为 $e<3$），在 $x=2$ 处为 $\ln4-2<0$（因为 $e^2>4$），故存在 $r\in(1,2)$ 为固定点。若两个固定点不同，压缩不等式给 $|r-s|\le|r-s|/2$ 矛盾，故唯一。由于所有迭代都在 $[0,2]$ 内，反复应用压缩不等式得 $|x_n-r|\le2^{-n}|x_0-r|\to0$。
+
+
+\section*{例 507\quad 交替调和余项的积分表示与精确阶数}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $a_n=\int_0^1x^n/(1+x)\,dx$，$n\ge0$。证明 $a_n>0$、$a_n+a_{n+1}=1/(n+1)$，并求 $\lim_{n\to\infty}(n+1)a_n$。进一步证明交替调和级数部分和 $s_n=\sum_{k=1}^n(-1)^{k-1}/k$ 满足 $|\ln2-s_n|=a_n$。
+\paragraph{证明}
+正性直接来自被积函数正。相加得
+$a_n+a_{n+1}=\int_0^1x^n\,dx=1/(n+1)$。
+利用 $1/2\le(1+x)^{-1}\le1$ 得 $1/[2(n+1)]\le a_n\le1/(n+1)$。为得到精确极限，给定 $\varepsilon>0$，在 $x\in[1-\delta,1]$ 取 $\delta$ 使 $|(1+x)^{-1}-1/2|<\varepsilon$，然后将积分在 $1-\delta$ 处分段：前段乘 $(n+1)$ 后上界为 $(n+1)(1-\delta)^{n+1}\to0$，后段误差不超过 $\varepsilon$。故 $(n+1)a_n\to1/2$。有限几何恒等式
+$(1+x)^{-1}=\sum_{k=0}^{n-1}(-x)^k+(-x)^n/(1+x)$
+积分得
+$\ln2=s_n+(-1)^n a_n$，所以所述余项绝对值精确等于 $a_n$。
+
+
+\section*{例 508\quad 阻尼正弦反常积分的分部积分闭合方程}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对 $a>0$，证明 $I(a)=\int_0^\infty e^{-ax}\sin x\,dx$ 收敛且 $I(a)=1/(1+a^2)$。禁止直接使用复指数或 Laplace 变换表，须从两次分部积分的联立关系推出。
+\paragraph{证明}
+$|e^{-ax}\sin x|\le e^{-ax}$，故绝对收敛。令 $J(a)=\int_0^\infty e^{-ax}\cos x\,dx$，也绝对收敛。对截断积分用分部积分，并令上界 $R\to\infty$；由于 $e^{-aR}\sin R$、$e^{-aR}\cos R$ 都趋零，得到
+\[
+I(a)=\frac1a J(a),\qquad
+J(a)=\frac1a-\frac1a I(a).
+\]
+代入第一式得 $a^2 I(a)=1-I(a)$，即 $I(a)=1/(1+a^2)$。式中每步分部积分均由绝对收敛和边界指数衰减保障。
+
+
+\section*{例 509\quad 带参 Beta 型积分的严格对数凸性}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对 $t>-1$ 定义 $F(t)=\int_0^1 x^t/(1+x)\,dx$。证明 $F(t)>0$、$F$ 在 $(-1,\infty)$ 严格递减，且对于任意 $s\ne t$、$0<\theta<1$，有
+\[
+F((1-\theta)s+\theta t)<F(s)^{1-\theta}F(t)^\theta.
+\]
+可使用积分形式的 Cauchy--Schwarz 或 Hölder 不等式，须证明严格性。
+\paragraph{证明}
+$F(t)$ 在 $t>-1$ 时收敛且正，因为 $0<x<1$ 时 $x^t$ 可积。若 $s<t$，则 $x^s>x^t$ 在 $(0,1)$ 上严格成立，故 $F(s)>F(t)$。用正权函数 $w(x)=1/(1+x)$，积分形式 Hölder 不等式给
+\[
+\int_0^1 (x^s w)^{1-\theta}(x^t w)^\theta dx
+\le F(s)^{1-\theta}F(t)^\theta.
+\]
+等号要求 $x^s w$ 与 $x^t w$ 几乎处处成比例，即 $x^{s-t}$ 在 $(0,1)$ 为常数，这在 $s\ne t$ 时不可能，故严格。左端恰为 $F((1-\theta)s+\theta t)$，结论得证。
+
+
+\section*{例 510\quad 多元三次函数驻点的 Hessian 分类}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f(x,y)=x^3+y^3-3xy$。证明全平面恰有两个驻点，指出其中一个是严格局部极小点、另一个是鞍点；并证明 $f$ 在整个平面既没有绝对最大值也没有绝对最小值。
+\paragraph{证明}
+由 $f_x=3x^2-3y$、$f_y=3y^2-3x$，驻点满足 $y=x^2$、$x=y^2$，于是 $x=x^4$。实解仅 $x=0,1$，分别得到 $(0,0)$、$(1,1)$。Hessian 为
+\[
+H(x,y)=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}.
+\]
+在 $(0,0)$ 处行列式 $-9<0$，故为鞍点；也可沿 $y=x$ 与 $y=-x$ 验证两侧取值。在 $(1,1)$ 处第一顺序主子式 $6>0$、行列式 $27>0$，故 Hessian 正定，是严格局部极小点。沿 $y=0$ 有 $f(x,0)=x^3$，可趋正无穷和负无穷，因此不存在全局最大和最小值。
+% END PROOF BATCH: 003-新增501-510-极限微分积分.tex
+% BEGIN PROOF BATCH: 004-新增511-520-参数积分级数微分方程.tex
+\chapter*{原创扩展证明题511--520：参数积分、级数与多元微积分}
+\addcontentsline{toc}{chapter}{原创扩展证明题511--520}
+
+\section*{例 511\quad 双正参数四次分母反常积分及重参数极限}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对 $a,b>0$，证明
+\[
+\int_0^\infty\frac{dx}{(x^2+a^2)(x^2+b^2)}
+=\frac{\pi}{2ab(a+b)}.
+\]
+不得预先假定 $a\ne b$；须单独证明 $a=b$ 时公式仍成立。
+\paragraph{证明}
+积分在有限区间连续，且 $x\to\infty$ 时为 $O(x^{-4})$，故收敛。若 $a\ne b$，有
+\[
+\frac1{(x^2+a^2)(x^2+b^2)}
+=\frac1{b^2-a^2}\left(\frac1{x^2+a^2}-\frac1{x^2+b^2}\right).
+\]
+由换元 $x=at$ 并取反正切极限得
+$\int_0^\infty(x^2+a^2)^{-1}dx=\pi/(2a)$，因此积分等于
+$\frac{\pi}{2(b^2-a^2)}(a^{-1}-b^{-1})
+=\frac{\pi}{2ab(a+b)}$。若 $a=b$，直接置 $x=a\tan t$ 得
+\[
+\int_0^\infty(x^2+a^2)^{-2}dx
+=a^{-3}\int_0^{\pi/2}\cos^2t\,dt=\frac{\pi}{4a^3},
+\]
+恰与上式在 $b=a$ 相同，完成全部参数情形。
+
+
+\section*{例 512\quad 反射算子与积分型 Cauchy 不等式的精确等号}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f\in C([0,1])$ 为实函数。证明
+\[
+\int_0^1f(x)f(1-x)\,dx\le\int_0^1f(x)^2\,dx,
+\]
+且取等当且仅当 $f(x)=f(1-x)$ 对所有 $x\in[0,1]$ 成立。再求左、右两端之差的非负积分表示。
+\paragraph{证明}
+由换元 $u=1-x$ 得
+$\int_0^1f(1-x)^2dx=\int_0^1f(x)^2dx$。
+直接展开平方，得到恒等式
+\[
+\int_0^1 f(x)^2dx-\int_0^1f(x)f(1-x)dx
+=\frac12\int_0^1[f(x)-f(1-x)]^2dx\ge0.
+\]
+若取等，连续非负函数的积分为零，便有
+$f(x)-f(1-x)=0$ 在整个闭区间成立；反过来对称的 $f$ 显然取等。这个证明还给出了所求的精确差值，且不依赖 $f$ 的符号。
+
+
+\section*{例 513\quad 对数含参定积分的严格凹性及全参数界}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对 $t>0$ 令
+\[
+F(t)=\int_0^1\frac{\ln(1+tx)}x\,dx.
+\]
+证明 $F$ 严格递增、严格凹，且
+\[
+t-\frac{t^2}{4}<F(t)<t,\qquad t>0.
+\]
+要求证明在积分号内求两次参数导数的合法性，并处理 $x=0$ 的可去奇点。
+\paragraph{证明}
+在 $x=0$ 将被积函数连续补为 $t$。固定任一紧参数区间 $[\varepsilon,M]\subset(0,\infty)$，函数及其参数偏导在 $[0,1]\times[\varepsilon,M]$ 上连续：
+\[
+\partial_t\frac{\ln(1+tx)}x=\frac1{1+tx},\quad
+\partial_t^2\frac{\ln(1+tx)}x=-\frac{x}{(1+tx)^2}.
+\]
+所以可用有限区间上连续偏导的积分求导定理，得
+$F'(t)=\int_0^1(1+tx)^{-1}dx>0$、
+$F''(t)=-\int_0^1 x(1+tx)^{-2}dx<0$。
+对 $u>0$，由导数比较有
+$u-u^2/2<\ln(1+u)<u$：
+第一差的导数为 $u^2/(1+u)>0$，
+第二差的导数为 $u/(1+u)>0$，两者在零点为零。
+以 $u=tx$ 代入并除以 $x>0$，在 $(0,1)$ 上积分，
+得到
+$t-\frac{t^2}2\int_0^1x\,dx
+=t-t^2/4<F(t)<t$。
+两不等式均因正长度区间内严格而严格。
+
+
+\section*{例 514\quad 幂级数与对数的严格同一性和端点失效}
+\noindent\textbf{适用：}数一/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+证明对每个 $|x|<1$，
+\[
+-\ln(1-x)=\sum_{n=1}^{\infty}\frac{x^n}{n}.
+\]
+要求用有限几何恒等式的积分余项证明，而不能直接引用对数的 Taylor 级数；并证明 $x=1$ 时右端发散。
+\paragraph{证明}
+对任意整数 $N\ge1$ 与 $|t|<1$，
+\[
+\frac1{1-t}=\sum_{k=0}^{N-1}t^k+\frac{t^N}{1-t}.
+\]
+在从 $0$ 到 $x$ 的有限积分区间上恒等积分，得到
+\[
+-\ln(1-x)=\sum_{n=1}^{N}\frac{x^n}{n}
++\int_0^x\frac{t^N}{1-t}\,dt.
+\]
+若 $r=|x|<1$，余项的绝对值不超过
+$r^{N+1}/[(N+1)(1-r)]\to0$，
+因此极限恰为所述幂级数。
+在 $x=1$，若调和级数收敛，
+其分组
+$1+\frac12+(\frac13+\frac14)
++(\frac15+\cdots+\frac18)+\cdots$
+中除第一项以外每一组和都至少为 $1/2$，
+矛盾，故发散。此结论只适用于数一、数三的无穷级数内容。
+
+
+\section*{例 515\quad Euler 型二阶方程的重根基本解分类}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+在 $x>0$ 上求微分方程
+\[
+x^2y''-3xy'+4y=0
+\]
+的全部 $C^2$ 解，并严格证明所有解必且仅能写成 $y=x^2(C_1+C_2\ln x)$。不得只引用欧拉方程特解表。
+\paragraph{证明}
+令 $t=\ln x$，并设 $z(t)=y(e^t)$。链式法则给
+$xy'=z'$、$x^2y''=z''-z'$，
+故原方程等价于
+\[
+z''-4z'+4z=0.
+\]
+设 $w(t)=e^{-2t}z(t)$，直接计算
+$z''-4z'+4z=e^{2t}w''$，
+所以 $w''=0$。因 $w$ 为二阶可微函数，
+$w=C_1+C_2t$，于是
+$y(e^t)=e^{2t}(C_1+C_2t)$，
+换回 $x$ 得 $y=x^2(C_1+C_2\ln x)$。
+反过来代入原方程均为零，且上述变量代换在 $x>0$ 为一一对应，故无遗漏。
+
+
+\section*{例 516\quad 环形区域二重积分的径向矩精确计算}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+令 $D=\{(x,y):1\le x^2+y^2\le4\}$。证明
+\[
+\iint_D(x^2+y^2)\,dx\,dy=\frac{15\pi}{2},
+\quad
+\iint_Dxy\,dx\,dy=0,
+\]
+并证明对任意连续函数 $\phi$ 有
+\[
+\iint_D \phi(x^2+y^2)\,dx\,dy
+=\pi\int_1^4\phi(s)\,ds.
+\]
+要求说明极坐标 Jacobian 和对称性的作用。
+\paragraph{证明}
+在极坐标 $x=r\cos\theta,y=r\sin\theta$ 中，$1\le r\le2$、$0\le\theta\le2\pi$，Jacobian 为 $r$，因此
+\[
+\iint_D\phi(x^2+y^2)\,dx\,dy
+=2\pi\int_1^2\phi(r^2)r\,dr
+=\pi\int_1^4\phi(s)\,ds,
+\]
+最后一步置 $s=r^2$。取 $\phi(s)=s$，值为
+$\pi[(4^2-1^2)/2]=15\pi/2$。
+函数 $xy$ 在变换 $(x,y)\mapsto(-x,y)$ 下变号，
+而区域 $D$ 与面积元不变，故相应二重积分等于自身的负值，只能为零。
+
+
+\section*{例 517\quad 全微分闭曲线积分的路径无关性}
+\noindent\textbf{适用：}仅数一；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $P(x,y)=2x+y$、$Q(x,y)=x-2y$。证明对平面上任一分段 $C^1$ 曲线 $\Gamma$，从 $A$ 到 $B$ 有
+\[
+\int_\Gamma P\,dx+Q\,dy
+=\bigl(x^2+xy-y^2\bigr)\big|_A^B.
+\]
+据此证明任意同域分段光滑闭曲线的积分为零；不可假定曲线简单或没有自交。
+\paragraph{证明}
+定义 $\Phi(x,y)=x^2+xy-y^2$，直接微分得
+$\Phi_x=2x+y=P$、
+$\Phi_y=x-2y=Q$。若分段光滑参数化为
+$\gamma(t)=(x(t),y(t))$，在每段上由链式法则
+$\frac d{dt}\Phi(\gamma(t))
+=P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)$。
+每段积分后相邻端点的势函数值相消，得到总积分
+$\Phi(B)-\Phi(A)$。若 $A=B$，其值为零；
+这一推导从未使用曲线简单性，因而自交、重复走过等情形全部适用。
+
+
+\section*{例 518\quad 双指数对数和函数的 Hessian 半正定与严格性边界}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $F(x,y)=\ln(e^x+e^y)$。证明其 Hessian 对所有 $(x,y)$ 均半正定且秩恰为 $1$；由此证明 $F$ 为凸函数但不是严格凸函数，给出所有平移不变的仿射方向。
+\paragraph{证明}
+记 $p=e^x/(e^x+e^y)$，则 $0<p<1$ 且
+$F_x=p$、$F_y=1-p$。再求偏导，
+\[
+\nabla^2F=p(1-p)\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+对任意 $v=(v_1,v_2)$，
+$v^{\mathsf T}\nabla^2Fv=p(1-p)(v_1-v_2)^2\ge0$。
+该矩阵特征值为 $0$ 和 $2p(1-p)>0$，故秩为 $1$。沿任意直线的二阶方向导数非负，因此 $F$ 凸。
+但 $F(x+c,y+c)=c+F(x,y)$，
+故沿方向 $(1,1)$ 它是仿射而非严格凸。
+零二次方向要求 $v_1=v_2$，因此所有这样的方向恰为 $\operatorname{span}\{(1,1)\}$。
+
+
+\section*{例 519\quad 单位圆上的不定二次式最优界与取等点}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+在约束 $x^2+y^2=1$ 下，证明函数 $x^2+y^2+xy$ 的最大值为 $3/2$、最小值为 $1/2$，并求全部取等点。要求以初等不等式完成，不能依赖数值优化。
+\paragraph{证明}
+由 $(x-y)^2\ge0$ 得
+$2xy\le x^2+y^2=1$，
+故 $xy\le1/2$，等号当且仅当 $x=y$。
+同理由 $(x+y)^2\ge0$ 得 $-2xy\le1$，
+即 $xy\ge-1/2$，等号当且仅当 $x=-y$。
+因此在单位圆上
+$\tfrac12\le1+xy\le\tfrac32$。
+最大值在 $x=y=\pm1/\sqrt2$ 处取得，
+最小值在 $(x,y)=(1/\sqrt2,-1/\sqrt2)$
+及其相反点取得。
+上述代数不等式给出了全局界，所以不存在其他极值点。
+
+
+\section*{例 520\quad 含参对数方程正根存在阈值及单调分支}
+\noindent\textbf{适用：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对实参数 $a$，讨论方程
+\[
+\ln(1+x)=\frac{ax}{1+x},\quad x>0
+\]
+正解的个数，并证明存在正解当且仅当 $a>1$。当存在唯一正根 $x(a)$ 时证明其严格随 $a$ 递增，并求 $\lim_{a\downarrow1}x(a)/(a-1)$。
+\paragraph{证明}
+方程在 $x>0$ 等价于
+$a=H(x)=(1+x)\ln(1+x)/x$。
+直接求导
+\[
+H'(x)=\frac{x-\ln(1+x)}{x^2}>0,
+\]
+严格性因 $\ln(1+x)<x$。用 Taylor 展开
+$\ln(1+x)=x-x^2/2+O(x^3)$，
+得到 $H(x)=1+x/2+O(x^2)$，
+所以 $H(x)\to1$ 当 $x\downarrow0$。
+当 $x\to\infty$，$H(x)\sim\ln x\to\infty$。
+故 $H$ 连续严格递增地把 $(0,\infty)$ 映到 $(1,\infty)$：
+$a\le1$ 无正根，$a>1$ 恰有一个正根。
+其反函数 $x(a)$ 严格递增。
+由 $a-1=H(x(a))-1=x(a)/2+O(x(a)^2)$
+且 $a\downarrow1$ 时 $x(a)\downarrow0$，
+得到 $x(a)/(a-1)\to2$。
+% END PROOF BATCH: 004-新增511-520-参数积分级数微分方程.tex
+% BEGIN PROOF BATCH: 005-新增521-525-数一专题与综合证明.tex
+% 第521—525题：数一专属的第二类曲面积分与傅里叶正交，另含公共综合证明。
+\chapter*{原创扩展证明题521--525：工程与综合证明}
+\addcontentsline{toc}{chapter}{原创扩展证明题521--525}
+
+\section*{例 521\quad 不同频率三角函数的正交性与奇数频积分}
+\noindent\textbf{卷种：}仅数一；\textbf{类型：}证明题\par
+\paragraph{题目}
+证明对正整数 $m,n$，
+\[
+\int_0^\pi\sin(mx)\sin(nx)\,dx
+=\begin{cases}0,&m\ne n,\\\pi/2,&m=n.\end{cases}
+\]
+进一步对任意正整数 $n$，证明
+\[
+\int_0^\pi x(\pi-x)\sin(nx)\,dx
+=\frac{2[1-(-1)^n]}{n^3}.
+\]
+要求从基本三角恒等式与分部积分推导，解释偶数频率时恰为零。
+\paragraph{证明}
+积化和差公式给
+$2\sin mx\sin nx=\cos((m-n)x)-\cos((m+n)x)$。
+当 $m\ne n$，两余弦在 $[0,\pi]$ 积分均为零；
+当 $m=n$，第一项是 $1$，第二项积分仍为零，
+故得到正交恒等式。令
+$I_n=\int_0^\pi x(\pi-x)\sin(nx)\,dx$。
+第一次分部积分边界项均为零，得
+\[
+I_n=\frac1n\int_0^\pi(\pi-2x)\cos(nx)\,dx.
+\]
+第二次分部积分时，
+$[(\pi-2x)\sin(nx)/n]_0^\pi=0$，
+因此
+\[
+I_n=\frac2{n^2}\int_0^\pi\sin(nx)\,dx
+=\frac{2[1-\cos(n\pi)]}{n^3}
+=\frac{2[1-(-1)^n]}{n^3}.
+\]
+$n$ 偶时 $(-1)^n=1$，精确为零；
+$n$ 奇时等于 $4/n^3$。此题涉及傅里叶正交性，仅列数一。
+
+
+\section*{例 522\quad 球面第二类曲面积分与体积尺度律}
+\noindent\textbf{卷种：}仅数一；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $S_R$ 为外法向取向的半径 $R>0$ 的球面，证明
+\[
+\iint_{S_R}x\,dy\,dz+y\,dz\,dx+z\,dx\,dy
+=4\pi R^3.
+\]
+要求从 Gauss 公式给出推导，并说明反向取向时答案如何变化。
+\paragraph{证明}
+定义向量场 $\mathbf F=(x,y,z)$，
+其散度
+$\nabla\cdot\mathbf F=1+1+1=3$。
+球面 $S_R$ 边界光滑、取向为外法向，
+由 Gauss 散度公式，
+\[
+\iint_{S_R}x\,dy\,dz+y\,dz\,dx+z\,dx\,dy
+=\iiint_{x^2+y^2+z^2\le R^2}3\,dV
+=3\cdot\frac{4\pi R^3}{3}
+=4\pi R^3.
+\]
+若法向改为内侧，第二类曲面积分的有向面积元整体取反，
+故积分为 $-4\pi R^3$。这一结论随 $R^3$ 缩放，
+反映体积分量而非球面面积量纲。
+
+
+\section*{例 523\quad 振荡原函数的无穷多个严格拐点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+定义 $F(x)=\int_0^x\sin(t^2)\,dt$。证明 $F\in C^2(\mathbb R)$，并证明其图像在 $x=0$ 及所有
+\[
+x=\pm\sqrt{\frac\pi2+k\pi},\qquad k=0,1,2,\ldots
+\]
+处都是严格拐点，除此之外没有拐点。
+\paragraph{证明}
+被积函数 $\sin(t^2)$ 为 $C^\infty$，
+故由微积分基本定理
+\[
+F'(x)=\sin(x^2),\qquad F''(x)=2x\cos(x^2),
+\]
+从而 $F\in C^2$。
+$F''(x)=0$ 当且仅当 $x=0$ 或
+$x^2=\pi/2+k\pi$（$k\ge0$），正是题列各点。
+在 $x=0$ 附近 $\cos(x^2)>0$，
+所以 $F''$ 从负变正。
+在任一非零零点 $x_0$，
+函数 $\cos(x^2)$ 对 $x$ 的导数
+$-2x\sin(x^2)$ 在 $x=x_0$ 非零，
+所以该因子经过零点变号；
+同时 $2x$ 在其邻域内不变号，
+故 $F''$ 变号，均为严格拐点。
+在不属于上述零点的位置，$F''$ 连续且非零，
+邻域内符号固定，因而不可能是拐点。
+
+
+\section*{例 524\quad Bernoulli 方程非零解的最大存在区间}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+在 $x>0$ 上考虑
+\[
+y'+\frac yx=xy^2.
+\]
+证明零函数是解；求全部非零解及其最大连续存在区间，解释为什么任何非零解都不能跨过其分母零点，且不能在有限正点与零解接合。
+\paragraph{证明}
+零函数直接满足方程。设 $y$ 是某连通区间上的非零解，
+置 $z=1/y$。因
+$y'=xy^2-y/x$，
+有
+$z'=-y'/y^2=-x+z/x$，
+即 $z'-z/x=-x$。
+乘积分因子 $1/x$ 得
+\[
+(z/x)'=-1,\qquad z/x=C-x.
+\]
+所以
+\[
+y(x)=\frac1{x(C-x)}.
+\]
+反代可验证任一常数 $C\in\mathbb R$
+在 $x>0$ 且 $x\ne C$ 的区间上均为解。
+若 $C>0$，其最大正半轴定义区间分别是
+$(0,C)$ 与 $(C,\infty)$；
+若 $C\le0$，最大区间为 $(0,\infty)$。
+当 $x\to C$（$C>0$）时解的绝对值发散，
+不可能作连续延拓。
+若某非零解在某个有限正点变成零，则初值问题
+$y'=xy^2-y/x$ 的右端关于 $y$ 局部 Lipschitz，
+与同点零解的唯一性矛盾；亦可由上述显式公式
+在有限正点不为零直接看出。
+
+
+\section*{例 525\quad 双端点零值与导数约束的最优积分上界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1([0,1])$、$f(0)=f(1)=0$，且 $|f'(x)|\le M$，其中 $M>0$。证明
+\[
+\int_0^1 f(x)^2\,dx\le\frac{M^2}{12}.
+\]
+证明系数 $1/12$ 最佳，但任何非零 $C^1$ 函数都不能取等，须构造趋近上界的一族 $C^1$ 函数。
+\paragraph{证明}
+由微积分基本定理与导数上界，
+$|f(x)|=|\int_0^x f'(t)\,dt|\le Mx$；
+从右端点反向积分亦得
+$|f(x)|\le M(1-x)$。
+故
+\[
+|f(x)|\le M\min\{x,1-x\},
+\quad
+\int_0^1 f(x)^2\,dx
+\le2M^2\int_0^{1/2}x^2\,dx=M^2/12.
+\]
+若取等，连续非负差函数积分必须为零，
+故 $|f(x)|=M\min(x,1-x)$ 对所有 $x$ 成立。
+在 $(0,1)$ 内函数的绝对值不为零，
+因连续性符号固定，只可能是正、负帐篷函数，
+它们在 $1/2$ 处不可微，与 $f\in C^1$ 矛盾。
+为证上界最佳，取 $\varepsilon>0$ 并令
+\[
+f_\varepsilon(x)=M\left(
+\sqrt{\tfrac14+\varepsilon^2}
+-\sqrt{(x-\tfrac12)^2+\varepsilon^2}
+\right).
+\]
+显然 $f_\varepsilon(0)=f_\varepsilon(1)=0$，
+且
+$|f_\varepsilon'(x)|
+=M|x-1/2|/\sqrt{(x-1/2)^2+\varepsilon^2}
+\le M$。
+当 $\varepsilon\downarrow0$ 时
+$f_\varepsilon$ 一致趋于
+$M\min\{x,1-x\}$（平方根差的绝对值至多 $\varepsilon$），
+故平方积分趋于 $M^2/12$。
+因此常数最优而在给定光滑类中不取等。
+% END PROOF BATCH: 005-新增521-525-数一专题与综合证明.tex
+% BEGIN PROOF BATCH: 006-新增526-535-方程积分级数与多元分析.tex
+% 高数原创证明526—535；反常积分的参数临界、线性方程、三重积分严格分卷。
+\chapter*{原创扩展证明题526--535：综合考研高等数学}
+\addcontentsline{toc}{chapter}{原创扩展证明题526--535}
+
+\section*{例 526\quad 指数乘积方程的唯一正根和渐近尺度}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对每个 $a>0$，证明方程 $xe^x=a$ 有唯一正根 $x(a)$，且 $x(a)$ 在 $(0,\infty)$ 上严格递增、可导，
+\[
+x'(a)=\frac1{e^{x(a)}(1+x(a))}.
+\]
+进一步证明 $x(a)/a\to1$ 当 $a\downarrow0$、$x(a)/\ln a\to1$ 当 $a\to\infty$。
+\paragraph{证明}
+设 $g(x)=xe^x$，$x\ge0$。则
+$g(0)=0$、$g'(x)=e^x(1+x)>0$，
+并且 $g(x)\to\infty$，故它把 $(0,\infty)$
+连续严格递增地映到 $(0,\infty)$，
+对每个 $a$ 有且只有一个正根。
+由反函数微分公式得
+$x'(a)=1/[e^{x(a)}(1+x(a))]>0$。
+当 $a\downarrow0$，逆函数连续性得 $x(a)\downarrow0$，
+由 $a=x(a)e^{x(a)}$，
+$x(a)/a=e^{-x(a)}\to1$。
+当 $a\to\infty$，$x(a)\to\infty$，
+取自然对数：
+$\ln a=x(a)+\ln x(a)$。
+由于 $\ln x/x\to0$ 当 $x\to\infty$，
+故 $\ln a/x(a)\to1$，
+即 $x(a)/\ln a\to1$。
+
+
+\section*{例 527\quad 含参二次分母反常积分的收敛域和三类闭式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $a\in\mathbb R$ 讨论反常积分
+$I(a)=\int_0^\infty dx/(x^2+ax+1)$ 的收敛性，证明收敛的充要条件是 $a>-2$，并分别在 $-2<a<2$、$a=2$、$a>2$ 给出精确值。证明 $I(a)$ 在收敛区间严格递减。
+\paragraph{证明}
+若 $a=-2$，分母 $(x-1)^2$ 在区间内有二重零点；若 $a<-2$，二次式有两个正实零点，均导致一侧积分发散。因此这些参数不收敛。
+若 $a>-2$，对 $x\ge0$ 有 $x^2+ax+1>0$：
+当 $a\ge0$ 显然；
+当 $-2<a<0$，其最小值 $1-a^2/4>0$。
+由于尾部被积函数为 $O(x^{-2})$，积分收敛。
+若 $-2<a<2$，记 $d=\sqrt{4-a^2}$，配方得到
+\[
+I(a)=\frac2d
+\left[\frac\pi2-\arctan\frac a d\right].
+\]
+当 $a=2$，分母 $(x+1)^2$，故 $I(2)=1$。
+当 $a>2$，设 $d=\sqrt{a^2-4}$，
+分母分解成
+$(x+(a-d)/2)(x+(a+d)/2)$，
+经部分分式积分得
+\[
+I(a)=\frac1d\ln\frac{a+d}{a-d}.
+\]
+最后若 $-2<a_1<a_2$，对每个 $x>0$ 有
+$x^2+a_1x+1<x^2+a_2x+1$，
+且两分母均正；取倒数并积分，
+得到 $I(a_1)>I(a_2)$，
+无需未经证实地把导数移进反常积分。
+
+
+\section*{例 528\quad 同向单调函数积分协方差的严格正性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f,g$ 是 $[0,1]$ 上连续非降函数。证明
+\[
+\int_0^1 f(x)g(x)\,dx
+\ge\left(\int_0^1 f(x)\,dx\right)
+\left(\int_0^1 g(x)\,dx\right).
+\]
+进一步证明，若二者都不是常函数，则不等式严格，且任一为常函数时取等。
+\paragraph{证明}
+由单调性，对所有 $x,y\in[0,1]$，
+$(f(x)-f(y))(g(x)-g(y))\ge0$。
+在正方形上积分并展开，利用积分变量对称性，
+\[
+\begin{aligned}
+0&\le\int_0^1\int_0^1
+[f(x)-f(y)][g(x)-g(y)]\,dx\,dy\\
+&=2\left[\int_0^1f(x)g(x)\,dx
+-\left(\int_0^1f\right)\left(\int_0^1g\right)\right].
+\end{aligned}
+\]
+若两者都非常函数，非降且连续意味着可选
+$0<u<v<1$ 使 $f(u)<f(v)$ 与 $g(u)<g(v)$
+同时成立：先分别选取各自严格上升的两点，
+再选足够靠近两端的公共 $u,v$。
+由连续性，在 $(u,v)$ 的两端小邻域配对时
+两个差都严格正，其双重积分有一个正测度的
+严格正贡献，故整体严格大于零。
+若某一函数恒为常数，双重积分显然为零，取等。
+这也完成等号条件。
+
+
+\section*{例 529\quad 幂指数函数的全局严格凸性及其最小值}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+在 $x>0$ 上定义 $f(x)=x^x$。证明 $f$ 在整个 $(0,\infty)$ 上严格凸，且全局最小值恰为 $e^{-1/e}$，仅在 $x=1/e$ 取得。另证明 $\lim_{x\downarrow0}x^x=1$。
+\paragraph{证明}
+写为 $f(x)=e^{x\ln x}$，求导得
+\[
+f'(x)=x^x(\ln x+1),\qquad
+f''(x)=x^x\left[(\ln x+1)^2+\frac1x\right]>0.
+\]
+故严格凸。$f'$ 的符号只由 $\ln x+1$ 决定，
+在 $x<1/e$ 为负，在 $x>1/e$ 为正；
+因此唯一全局极小点为 $x=1/e$，
+其值为 $(e^{-1})^{e^{-1}}=e^{-1/e}$。
+当 $x\downarrow0$，
+$x\ln x\to0$（置 $t=1/x\to\infty$，
+则 $x\ln x=-(\ln t)/t\to0$），
+故 $x^x=e^{x\ln x}\to1$。
+严格凸性也说明不存在另一个极小点。
+
+
+\section*{例 530\quad 幂级数一次二次权系数的有理闭式}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+不用直接引用幂级数求和表，证明对 $|x|<1$，
+\[
+\sum_{n=1}^\infty nx^n=\frac{x}{(1-x)^2},
+\quad
+\sum_{n=1}^\infty n^2x^n=\frac{x(1+x)}{(1-x)^3}.
+\]
+证明这两级数的收敛半径均恰为 $1$。
+\paragraph{证明}
+有限几何和为
+$S_N(x)=\sum_{k=0}^N x^k=(1-x^{N+1})/(1-x)$。
+对任意 $r<1$，在 $|x|\le r$ 上
+$x^{N+1}$ 及其一、二阶导数
+的上界分别由
+$r^{N+1}$、$(N+1)r^N$、
+$N(N+1)r^{N-1}$ 给出，都趋零；
+因此有限和的导数在紧子区间上一致收敛，
+可对极限逐次求导。由
+$\sum_{k=0}^\infty x^k=1/(1-x)$，
+先乘 $x$ 求导得
+$\sum_{n=1}^\infty nx^n=x/(1-x)^2$。
+再对该式微分并乘 $x$，
+得
+$\sum_{n=1}^\infty n^2x^n
+=x(1+x)/(1-x)^3$。
+若 $|x|\ge1$，
+通项 $nx^n$、$n^2x^n$ 均不趋于零，
+故均发散。收敛区间在实轴为 $(-1,1)$，
+两者收敛半径都是 $1$。
+
+
+\section*{例 531\quad 严格凸非线性二元函数的唯一极小值点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $F(x,y)=x^2+y^2+e^{x-y}$。证明 $F$ 在全平面有且仅有一个全局极小点。进一步证明极小点必为 $(-r,r)$，其中 $r>0$ 是方程 $2r=e^{-2r}$ 的唯一正根。
+\paragraph{证明}
+一阶偏导为
+$F_x=2x+e^{x-y}$、
+$F_y=2y-e^{x-y}$。
+Hessian 为
+\[
+H=2I+e^{x-y}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+对非零 $v=(v_1,v_2)$，
+$v^{\mathsf T}Hv=2(v_1^2+v_2^2)+e^{x-y}(v_1-v_2)^2>0$，
+所以 $F$ 严格凸。
+又 $F(x,y)\ge x^2+y^2\to\infty$
+当 $\sqrt{x^2+y^2}\to\infty$；
+由连续性，$F$ 在某个充分大的闭圆盘内取得全局极小值，
+而盘外值更大，因此极小值存在。
+严格凸保证它唯一。
+驻点方程相加得 $2(x+y)=0$，
+故 $y=-x$。
+再由 $2y=e^{x-y}$，设 $r=y>0$，
+得 $2r=e^{-2r}$。
+左端在 $[0,\infty)$ 严格递增从 $0$ 到无穷，
+右端严格递减从 $1$ 到 $0$，
+由介值定理交点唯一。
+该点确为存在的唯一全局极小点，证明完毕。
+
+
+\section*{例 532\quad 非恒定系数一阶线性方程的精确全体解}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+求初值未指定的一阶线性方程
+\[
+y'+2xy=2xe^{-x^2},\qquad x\in\mathbb R
+\]
+的全体 $C^1$ 解，证明每个解有界且满足 $\lim_{|x|\to\infty}y(x)=0$。不能只引用一阶线性方程公式，须由积分因子直接推出。
+\paragraph{证明}
+两边乘以正积分因子 $e^{x^2}$，由乘积求导，
+\[
+(e^{x^2}y)'=e^{x^2}(y'+2xy)=2x.
+\]
+在实轴任意区间上积分得到
+$e^{x^2}y=x^2+C$，
+所以全部解为
+$y(x)=(x^2+C)e^{-x^2}$（$C\in\mathbb R$）。
+反代直接满足原方程。
+任一 $C$ 下，函数连续且
+$|y(x)|\le(x^2+|C|)e^{-x^2}$。
+令 $t=x^2\to\infty$，
+由 $e^t\ge t^2/2$ 或基本指数极限，
+$t e^{-t}\to0$，
+故 $y(x)\to0$ 当 $x\to\pm\infty$。
+连续函数有两端零极限，所以它在整条实轴有界。
+积分因子法同时证明无其他解。
+
+
+\section*{例 533\quad 三角区域内只依赖坐标和的二重积分降维}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $D=\{(x,y):x\ge0,\ y\ge0,\ x+y\le1\}$，
+$\phi$ 连续于 $[0,1]$。证明
+\[
+\iint_D\phi(x+y)\,dx\,dy=\int_0^1s\phi(s)\,ds.
+\]
+由此求 $\iint_D(x+y)^2\,dx\,dy$ 和 $D$ 的面积，要求给出变量替换的 Jacobian。
+\paragraph{证明}
+作线性变量代换
+$s=x+y$、$t=x$，
+则逆变换 $x=t$、$y=s-t$，
+Jacobian
+$\left|\partial(x,y)/\partial(s,t)\right|=1$。
+区域 $D$ 在新变量下恰为
+$0\le t\le s\le1$。
+由二重积分换元和 Fubini 型逐次积分，
+\[
+\iint_D\phi(x+y)\,dx\,dy
+=\int_0^1\int_0^s\phi(s)\,dt\,ds
+=\int_0^1s\phi(s)\,ds.
+\]
+取 $\phi(s)=s^2$ 得
+$\int_0^1s^3ds=1/4$；
+取 $\phi\equiv1$ 得
+$\int_0^1s\,ds=1/2$，
+后者正是直角三角形面积。
+
+
+\section*{例 534\quad 可微乘法型函数方程的指数解唯一性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f:\mathbb R\to\mathbb R$ 在全实轴可微，满足
+$f(x+y)=f(x)f(y)$ 且 $f(0)=1$。
+证明存在唯一常数 $c\in\mathbb R$ 使 $f(x)=e^{cx}$ 对所有实数成立。必须证明 $f$ 不会在某点变为零。
+\paragraph{证明}
+取 $y=-x$，
+$f(x)f(-x)=f(0)=1$，
+故对任何 $x$，$f(x)\ne0$。
+又 $f(x)=f(x/2)^2>0$，
+从而 $\ln f$ 处处有定义。
+直接对恒等式
+$f(x+h)=f(x)f(h)$
+在 $h=0$ 处取差商，
+\[
+f'(x)=f(x)\lim_{h\to0}\frac{f(h)-f(0)}h
+=f(x)f'(0).
+\]
+记 $c=f'(0)$，
+则 $(e^{-cx}f(x))'=0$，
+故 $e^{-cx}f(x)$ 是全实轴常数。
+在 $x=0$ 处其值为 $1$，所以
+$f(x)=e^{cx}$。
+反过来任意 $c$ 的指数函数显然满足函数方程；
+由于 $c=f'(0)$，常数唯一。
+
+
+\section*{例 535\quad 椭球三重积分的严格尺度变换}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a,b,c>0$，记三维椭球
+$E=\{(x,y,z):x^2/a^2+y^2/b^2+z^2/c^2\le1\}$。
+证明
+\[
+\iiint_E1\,dV=\frac{4\pi abc}{3},
+\quad
+\iiint_E\frac{x^2}{a^2}\,dV
+=\frac{4\pi abc}{15}.
+\]
+要求从三重积分的线性变量换元和单位球对称性推导，禁止引用椭球体积公式。
+\paragraph{证明}
+作线性变换 $x=au,y=bv,z=cw$，
+Jacobian 绝对值为 $abc$，
+区域变为单位球 $B=\{u^2+v^2+w^2\le1\}$。
+在球坐标中 $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$，
+因此
+$\iiint_B1\,dV
+=\int_0^1r^2dr\int_0^\pi\sin\theta\,d\theta
+\int_0^{2\pi}d\varphi=4\pi/3$，
+从而椭球体积为 $4\pi abc/3$。
+利用单位球对坐标置换的对称性，
+\[
+\iiint_Bu^2\,dV
+=\frac13\iiint_B(u^2+v^2+w^2)\,dV
+=\frac13\cdot4\pi\int_0^1r^4dr
+=\frac{4\pi}{15}.
+\]
+又 $x^2/a^2=u^2$，故第二个积分为
+$abc(4\pi/15)$，所有结论成立。
+% END PROOF BATCH: 006-新增526-535-方程积分级数与多元分析.tex
+% BEGIN PROOF BATCH: 007-新增536-545-收敛性正则性与积分证明.tex
+% 考研高数第536—545题；数学一/三级数专项、公共反常积分、隐函数及微分不等式。
+\chapter*{原创扩展证明题536--545：收敛、正则性与严格不等式}
+\addcontentsline{toc}{chapter}{原创扩展证明题536--545}
+
+\section*{例 536\quad 交错幂级数型数项级数的全参数收敛分类}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对实参数 $p$，讨论
+$\sum_{n=1}^{\infty}(-1)^{n-1}/n^p$
+的收敛性与绝对收敛性。证明：$p>1$ 绝对收敛；$0<p\le1$ 条件收敛；$p\le0$ 发散。须给出各区间的严格判据。
+\paragraph{证明}
+若 $p>0$，$a_n=n^{-p}$ 正、单调递减且趋零，
+所以 Leibniz 交错级数判别法给原级数收敛。
+若 $p\le0$，
+$|(-1)^{n-1}/n^p|=n^{-p}\not\to0$
+（$p=0$ 时恒为 $1$，$p<0$ 时趋无穷），
+违反级数收敛的必要条件，故发散。
+绝对收敛性等价于正项级数
+$\sum n^{-p}$ 的收敛性。
+对 $p>0$，$x^{-p}$ 在 $[1,\infty)$ 递减，
+由积分比较
+$\sum n^{-p}$ 与
+$\int_1^\infty x^{-p}dx$
+同敛散，而后者恰当 $p>1$ 时收敛。
+所以 $p>1$ 绝对收敛，
+$0<p\le1$ 虽交错收敛但绝对值发散，
+恰为条件收敛。
+该完整分类没有利用数二不要求的额外理论。
+
+
+\section*{例 537\quad 阶乘几何平均的精确极限与端点对数积分}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+不引用 Stirling 公式，证明
+\[
+\lim_{n\to\infty}\frac{(n!)^{1/n}}n=\frac1e.
+\]
+要求把对数化后的求和与 $\int_0^1\ln x\,dx$ 比较，并严格控制 $x=0$ 的反常端点。
+\paragraph{证明}
+令
+$S_n=(1/n)\ln(n!)-\ln n
+=\frac1n\sum_{k=1}^n\ln(k/n)$。
+由于 $\ln x$ 在 $(0,1]$ 递增，
+对区间 $[k/n,(k+1)/n]$（$k=1,\ldots,n-1$）
+有
+\[
+\frac1n\ln(k/n)
+\le\int_{k/n}^{(k+1)/n}\ln x\,dx
+\le\frac1n\ln((k+1)/n).
+\]
+求和得
+\[
+S_n\le\int_{1/n}^{1}\ln x\,dx
+\le S_n+\frac{\ln n}{n},
+\]
+因为 $S_n$ 的末项 $\ln1=0$，
+而右端和与左端和恰差 $\ln n/n$。
+直接积分
+$\int_{1/n}^1\ln x\,dx
+=[x\ln x-x]_{1/n}^1
+=-1+(\ln n+1)/n\to-1$。
+同时 $(\ln n)/n\to0$，
+由夹逼定理 $S_n\to-1$。
+连续指数函数给
+$\frac{(n!)^{1/n}}n=e^{S_n}\to e^{-1}$。
+此过程通过夹逼严格处理了端点 $\ln x$ 的奇性。
+
+
+\section*{例 538\quad 振荡幂函数在原点的可导阶数完整判别}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对整数 $m\ge1$ 设
+$f_m(x)=x^m\sin(1/x)$（$x\ne0$），$f_m(0)=0$。
+证明它对所有 $m$ 连续；在原点可导当且仅当 $m\ge2$；属于 $C^1(\mathbb R)$ 当且仅当 $m\ge3$；属于 $C^2(\mathbb R)$ 当且仅当 $m\ge5$。特别证明 $m=4$ 时二阶导数在原点存在但不连续。
+\paragraph{证明}
+连续性由
+$|f_m(x)|\le|x|^m\to0$ 得到。
+原点一阶差商为
+$f_m(h)/h=h^{m-1}\sin(1/h)$：
+$m=1$ 时振荡无极限，
+$m\ge2$ 时趋零，故 $f_m'(0)=0$。
+对 $x\ne0$，
+\[
+f_m'(x)=m x^{m-1}\sin(1/x)-x^{m-2}\cos(1/x).
+\]
+$m=2$ 时第二项非趋零，$f_m'$ 在原点不连续；
+$m\ge3$ 时两项都趋零，
+故 $f_m\in C^1$。
+当 $m\ge3$，二阶导数在原点的差商为
+\[
+\frac{f_m'(h)-f_m'(0)}h
+=m h^{m-2}\sin(1/h)-h^{m-3}\cos(1/h).
+\]
+$m=3$ 时余下 $-\cos(1/h)$ 无极限，
+$m\ge4$ 时两项趋零，所以 $f_m''(0)=0$。
+对 $x\ne0$ 再求导，
+\[
+f_m''(x)
+=m(m-1)x^{m-2}\sin(1/x)
+-(2m-2)x^{m-3}\cos(1/x)
+-x^{m-4}\sin(1/x).
+\]
+$m=4$ 时最后一项仍为 $-\sin(1/x)$，
+故 $f_m''$ 不在原点连续；
+$m\ge5$ 时所有幂的指数为正，
+三项均趋零，故二阶导数连续。
+所有结论恰如题述。
+
+
+\section*{例 539\quad 单位球面上三坐标乘积的最佳全局界}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+对满足 $x^2+y^2+z^2=1$ 的实数 $x,y,z$，证明
+\[
+|xyz|\le\frac1{3\sqrt3},
+\]
+并求出全部等号点。要求不使用数值搜索，且说明符号为何不影响绝对值极值。
+\paragraph{证明}
+对非负数 $x^2,y^2,z^2$ 应用算术—几何平均，
+\[
+(x^2y^2z^2)^{1/3}
+\le\frac{x^2+y^2+z^2}{3}=\frac13.
+\]
+两边乘方得
+$|xyz|\le(1/3)^{3/2}=1/(3\sqrt3)$。
+算术—几何平均不等式取等当且仅当
+$x^2=y^2=z^2=1/3$。
+因此全部等号点为
+$(x,y,z)=(\varepsilon_1,\varepsilon_2,\varepsilon_3)/\sqrt3$，
+其中每个 $\varepsilon_i\in\{-1,1\}$，
+共八个。
+绝对值只依赖三个坐标的绝对值，
+所以任意符号组合都取得同一个上界。
+该界为全局界而非局部极值猜测。
+
+
+\section*{例 540\quad 椭圆隐函数第一象限支的严格凹性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $0<x<1$，令 $y(x)>0$ 由
+\[
+x^2+xy+y^2=1
+\]
+确定。证明这样的 $y$ 唯一且在 $(0,1)$ 上二次可微、严格递减并严格凹；给出 $y'$、$y''$ 的符号证明，不使用显式根式求导。
+\paragraph{证明}
+固定 $0<x<1$，令
+$h_x(y)=x^2+xy+y^2-1$。
+在 $y\ge0$ 上，
+$h_x'(y)=x+2y>0$，
+且 $h_x(0)=x^2-1<0$，
+$h_x(y)\to\infty$，故恰有一个正根。
+$F_y=x+2y>0$，
+由隐函数求导规则，$y$ 二次可微并满足
+\[
+y'=-\frac{2x+y}{x+2y}<0.
+\]
+对恒等式再次求导，
+\[
+2+2y'+2(y')^2+(x+2y)y''=0,
+\]
+故
+\[
+y''=-\frac{2(1+y'+(y')^2)}{x+2y}.
+\]
+对一切实数 $u$，
+$1+u+u^2=(u+1/2)^2+3/4>0$，
+且分母 $x+2y>0$，
+因此 $y''<0$。
+所以该支严格递减并严格凹。
+证明只用隐函数微分与基本实数不等式。
+
+
+\section*{例 541\quad 振荡反常积分条件收敛但不绝对收敛}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明
+\[
+\int_1^\infty\frac{\sin x}{x}\,dx
+\]
+作为通常广义积分收敛，但
+$\int_1^\infty|\sin x|/x\,dx$ 发散。不得引用 Fourier 变换或复分析，须说明一侧部分积分和发散下界。
+\paragraph{证明}
+对 $R>1$ 作分部积分，
+\[
+\int_1^R\frac{\sin x}{x}\,dx
+=\left[-\frac{\cos x}{x}\right]_1^R
+-\int_1^R\frac{\cos x}{x^2}\,dx.
+\]
+第一边界项在 $R\to\infty$ 时有有限极限；
+第二积分绝对收敛，
+因为 $|\cos x|/x^2\le1/x^2$ 且
+$\int_1^\infty x^{-2}dx<\infty$，
+所以原积分收敛。
+对于绝对值积分，取充分大的整数 $k$，
+在区间
+$[2k\pi+\pi/6,\,2k\pi+5\pi/6]$
+上 $|\sin x|\ge1/2$。
+因此每个这样的区间贡献至少
+\[
+\int\frac{|\sin x|}{x}\,dx
+\ge\frac{(2\pi/3)/2}{2k\pi+5\pi/6}
+=\frac{\pi/3}{2k\pi+5\pi/6}.
+\]
+这些不相交区间的下界与调和级数同阶，
+其和发散，故绝对值积分发散。
+
+
+\section*{例 542\quad 带实参数幂的有理反常积分收敛窗口}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设
+$I(p)=\int_0^\infty x^p/(1+x^2)\,dx$。
+证明它收敛当且仅当 $-1<p<1$；
+并证明在该区间 $I(p)=I(-p)$、
+$I(0)=\pi/2$。不得调用 Beta、Gamma 函数公式。
+\paragraph{证明}
+在 $0<x\le1$ 上有
+$1/2\le(1+x^2)^{-1}\le1$，
+故被积函数与 $x^p$ 同阶，
+而 $\int_0^1x^p dx$ 收敛恰当 $p>-1$。
+在 $x\ge1$ 上，
+$1/(2x^2)\le(1+x^2)^{-1}\le1/x^2$，
+故被积函数与 $x^{p-2}$ 同阶，
+其尾积分收敛恰当 $p-2<-1$，即 $p<1$。
+两段同时收敛的充要条件为 $-1<p<1$。
+在此区间可合法作 $x=1/t$ 换元，
+\[
+I(p)=\int_0^\infty
+\frac{t^{-p}}{1+t^2}\,dt=I(-p),
+\]
+中间通过截断 $[1/R,R]$ 取极限保证端点合法。
+当 $p=0$，由反正切原函数，
+$I(0)=[\arctan x]_0^\infty=\pi/2$。
+
+
+\section*{例 543\quad 余弦函数四次 Taylor 界的全实轴严格性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明对所有 $x\in\mathbb R$，
+\[
+1-\frac{x^2}{2}\le\cos x\le
+1-\frac{x^2}{2}+\frac{x^4}{24},
+\]
+并证明除 $x=0$ 外两个不等式均严格。不得仅写 Taylor 的渐近符号而不控制全实轴误差。
+\paragraph{证明}
+由偶性只需讨论 $x\ge0$。
+已知 $1-\cos t=2\sin^2(t/2)\ge0$，
+且 $|\sin u|\le|u|$，因此
+$0\le1-\cos t\le t^2/2$。
+用两次积分的恒等式（由微积分基本定理），
+\[
+\cos x-1+\frac{x^2}{2}
+=\int_0^x(x-t)[1-\cos t]\,dt.
+\]
+右端因被积函数非负而非负，
+同时
+\[
+\int_0^x(x-t)[1-\cos t]dt
+\le\frac12\int_0^x(x-t)t^2dt
+=\frac{x^4}{24}.
+\]
+当 $x>0$ 时，
+$1-\cos t>0$ 在 $(0,x)$ 内有正长度区间成立，
+并且 $1-\cos t<t^2/2$ 对所有 $t>0$ 成立，
+因为 $\sin(t/2)<t/2$；
+故上下两界在 $x>0$ 严格。
+$x=0$ 时均为等号，
+由偶性推广至全部实轴。
+
+
+\section*{例 544\quad 单位圆盘对数奇性积分与尺度恒等式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $R>0$，$D_R=\{(x,y):x^2+y^2\le R^2\}$。证明函数 $\ln(x^2+y^2)$ 在圆心的对数奇性可积，并证明
+\[
+\iint_{D_R}\ln(x^2+y^2)\,dx\,dy
+=\pi R^2[\ln(R^2)-1].
+\]
+必须解释从删去中心圆盘的二重积分到反常积分的极限。
+\paragraph{证明}
+在删去半径 $\varepsilon>0$ 的小圆盘后，
+极坐标变换给
+\[
+\iint_{\varepsilon\le r\le R}\ln(x^2+y^2)\,dx\,dy
+=2\pi\int_\varepsilon^R r\ln(r^2)\,dr.
+\]
+置 $s=r^2$，$ds=2rdr$，上式为
+\[
+\pi\int_{\varepsilon^2}^{R^2}\ln s\,ds
+=\pi[s\ln s-s]_{\varepsilon^2}^{R^2}.
+\]
+因 $\varepsilon^2\ln(\varepsilon^2)\to0$、
+$\varepsilon^2\to0$，
+极限为
+$\pi R^2[\ln(R^2)-1]$。
+同时以绝对值估计，
+$2\pi\int_0^R r|\ln(r^2)|dr
+=\pi\int_0^{R^2}|\ln s|ds<\infty$，
+证明了在圆心附近绝对可积，
+故删心极限定义合法。
+
+
+\section*{例 545\quad 积分型微分不等式的零初值唯一性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1([0,1])$，$f(0)=0$，且对全部 $x\in[0,1]$ 满足
+$|f'(x)|\le L|f(x)|$，其中 $L\ge0$ 为常数。
+证明 $f\equiv0$。不许直接引用微分方程唯一性定理，须从基本微积分构造一个非负辅助函数。
+\paragraph{证明}
+令
+$F(x)=\int_0^x|f(t)|\,dt$，
+则 $F\ge0$、$F(0)=0$，
+并由 $f$ 连续得 $F'(x)=|f(x)|$。
+利用 $f(0)=0$、微积分基本定理及导数约束，
+\[
+|f(x)|=\left|\int_0^x f'(t)\,dt\right|
+\le\int_0^x|f'(t)|dt
+\le L\int_0^x|f(t)|dt=LF(x).
+\]
+因此 $F'(x)\le LF(x)$。
+计算
+$(e^{-Lx}F(x))'=e^{-Lx}[F'(x)-LF(x)]\le0$，
+所以 $e^{-Lx}F(x)$ 非增。
+它在 $x=0$ 处等于零，
+又由于 $F\ge0$，它处处非负，
+从而只能处处为零。
+因此 $F\equiv0$，
+继而 $|f(x)|=F'(x)=0$ 对所有 $x$ 成立。
+$L=0$ 时同样适用。
+% END PROOF BATCH: 007-新增536-545-收敛性正则性与积分证明.tex
+% BEGIN PROOF BATCH: 008-新增546-550-反常积分极值与边值问题.tex
+\chapter*{原创扩展证明题546--550：极值、几何与边值问题}
+\addcontentsline{toc}{chapter}{原创扩展证明题546--550}
+
+\section*{例 546\quad 对数加权反常积分的精确收敛阈值与闭式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对 $p\in\mathbb R$，讨论
+\[
+J(p)=\int_0^\infty\frac{\ln(1+x)}{(1+x)^p}\,dx
+\]
+的收敛性。证明它收敛当且仅当 $p>1$，此时
+$J(p)=1/(p-1)^2$。必须处理临界参数 $p=1$。
+\paragraph{证明}
+令 $u=1+x$，则
+$J(p)=\int_1^\infty(\ln u)u^{-p}du$。
+被积函数非负，且在 $u=1$ 连续，
+故收敛性由无穷远端决定。
+若 $p>1$，分部积分取
+$v=u^{1-p}/(1-p)$，得
+\[
+\int_1^R(\ln u)u^{-p}du
+=\left[\frac{u^{1-p}\ln u}{1-p}\right]_1^R
+-\frac1{1-p}\int_1^R u^{-p}du.
+\]
+因 $u^{1-p}\ln u\to0$（$p>1$），
+令 $R\to\infty$，
+得到
+$J(p)=\frac1{p-1}\cdot\frac1{p-1}=1/(p-1)^2$。
+若 $p=1$，直接积分
+$\int_1^R(\ln u)/u\,du=\frac12(\ln R)^2\to\infty$。
+若 $p<1$，对 $u\ge e$ 有 $\ln u\ge1$，
+故积分下界为
+$\int_e^\infty u^{-p}du$，
+因 $p\le1$ 而发散。
+因此收敛域恰为 $p>1$。
+
+
+\section*{例 547\quad 心形线极坐标区域的面积与周长}
+\noindent\textbf{卷种：}仅数一；\textbf{类型：}证明题\par
+\paragraph{题目}
+设平面曲线以极坐标方程 $r=1+\cos\theta$，
+$-\pi\le\theta\le\pi$ 描述。证明它围成的区域面积为 $3\pi/2$，整条边界的弧长为 $8$。须验证参数曲线的面积和弧长计算没有因原点尖点产生错误的重复计数。
+\paragraph{证明}
+由于 $r=1+\cos\theta\ge0$，
+且对 $-\pi<\theta<\pi$ 除端点外 $r>0$，
+每条射线在给定角度只到达一个边界点；
+两个端点 $\theta=\pm\pi$ 都映到原点，
+不会导致区域的正面积重复计数。
+因此扇形积分公式合法：
+\[
+A=\frac12\int_{-\pi}^{\pi}(1+\cos\theta)^2d\theta
+=\frac12[2\pi+0+\pi]=\frac{3\pi}2.
+\]
+曲线参数为
+$x=r\cos\theta$、$y=r\sin\theta$。
+链式求导并平方相加得到
+$(dx/d\theta)^2+(dy/d\theta)^2
+=r^2+(dr/d\theta)^2$。
+因 $r'= -\sin\theta$，弧长速度为
+\[
+\sqrt{(1+\cos\theta)^2+\sin^2\theta}
+=\sqrt{2+2\cos\theta}
+=2|\cos(\theta/2)|.
+\]
+在 $[-\pi,\pi]$ 上 $\cos(\theta/2)\ge0$，
+故
+$L=\int_{-\pi}^{\pi}2\cos(\theta/2)\,d\theta
+=4[\sin(\theta/2)]_{-\pi}^{\pi}=8$。
+尖点仅在两个参数端点、速度为零，
+不影响连续速度的积分及弧长极限。
+
+
+\section*{例 548\quad 指数分母型函数的唯一全局极大点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f(x)=x/(1+e^x)$，$x\in\mathbb R$。
+证明 $f$ 恰有一个全局极大点 $\alpha$，
+它位于 $(1,2)$，且由 $\alpha=1+e^{-\alpha}$ 唯一确定。
+进一步证明最大值恰为 $\alpha-1$，
+并说明为什么不存在全局最小值。
+\paragraph{证明}
+直接求导，
+\[
+f'(x)=\frac{1+e^x(1-x)}{(1+e^x)^2}.
+\]
+令分子为 $g(x)=1+e^x(1-x)$，
+有 $g'(x)=-xe^x$。
+当 $x<0$，$g'(x)>0$，
+且 $g(x)>1$，故 $f'(x)>0$。
+当 $x\ge0$，$g$ 严格递减，
+$g(1)=1>0$、
+$g(2)=1-e^2<0$，
+所以存在唯一 $\alpha\in(1,2)$
+使 $g(\alpha)=0$；
+$g$ 在其左右分别正、负。
+因此 $f$ 在 $(-\infty,\alpha)$ 严格递增，
+在 $(\alpha,\infty)$ 严格递减，
+$\alpha$ 是唯一全局极大点。
+$g(\alpha)=0$ 化为
+$e^\alpha(\alpha-1)=1$，
+即 $\alpha=1+e^{-\alpha}$。
+代入得
+\[
+f(\alpha)
+=\frac{\alpha}{1+1/(\alpha-1)}
+=\alpha-1.
+\]
+当 $x\to-\infty$，$e^x\to0$，
+$f(x)\sim x\to-\infty$，
+因此函数没有全局最小值。
+
+
+\section*{例 549\quad 整数参数 Beta 型积分的阶乘恒等式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+对非负整数 $m,n$，证明
+\[
+\int_0^1x^m(1-x)^n\,dx
+=\frac{m!\,n!}{(m+n+1)!}.
+\]
+不允许直接调用 Beta 函数公式；须用逐次分部积分推导并明确 $m=0$ 或 $n=0$ 的边界情形。
+\paragraph{证明}
+记
+$B_{m,n}=\int_0^1x^m(1-x)^n dx$。
+当 $n=0$，直接积分得
+$B_{m,0}=1/(m+1)=m!/(m+1)!$。
+当 $n\ge1$，分部积分取
+$u=(1-x)^n$、$dv=x^m dx$，
+因 $x=0$ 处 $x^{m+1}=0$、
+$x=1$ 处 $(1-x)^n=0$，
+边界项为零，故
+\[
+B_{m,n}
+=\frac n{m+1}\int_0^1x^{m+1}(1-x)^{n-1}dx
+=\frac n{m+1}B_{m+1,n-1}.
+\]
+连续应用 $n$ 次，得到
+\[
+B_{m,n}
+=\frac{n!}{(m+1)(m+2)\cdots(m+n)}
+B_{m+n,0}
+=\frac{n!m!}{(m+n)!}\cdot\frac1{m+n+1}
+=\frac{m!n!}{(m+n+1)!}.
+\]
+当 $n=0$，上述空积定义为 $1$，
+与直接结果一致；当 $m=0$，对称地也成立。
+反向换元 $x\mapsto1-x$ 还验证了
+$B_{m,n}=B_{n,m}$，与阶乘式对称性一致。
+
+
+\section*{例 550\quad 连续外力二阶边值问题的唯一积分解及符号}
+\noindent\textbf{卷种：}数一/二/三；\textbf{类型：}证明题\par
+\paragraph{题目}
+设 $f\in C([0,1])$。证明二阶边值问题
+\[
+y''(x)=f(x),\qquad y(0)=y(1)=0
+\]
+有且仅有一个 $C^2$ 解，求其显式积分公式。
+若 $f\ge0$ 且不恒为零，进一步证明 $y(x)<0$
+对每个 $0<x<1$ 成立。
+\paragraph{证明}
+两次积分得
+$y(x)=C_0+C_1x+\int_0^x(x-t)f(t)\,dt$。
+由 $y(0)=0$ 得 $C_0=0$；
+由 $y(1)=0$ 得
+$C_1=-\int_0^1(1-t)f(t)\,dt$。
+因此唯一候选解为
+\[
+y(x)=\int_0^x(x-t)f(t)\,dt
+-x\int_0^1(1-t)f(t)\,dt.
+\]
+由微积分基本定理，该函数二次可微且
+$y''=f$，两个边界值也直接为零，
+故解存在。
+若 $y_1,y_2$ 是两个解，
+其差 $w$ 满足 $w''=0$ 和
+$w(0)=w(1)=0$，
+只能有 $w\equiv0$，故解唯一。
+分割第二个积分，得到对 $0<x<1$，
+\[
+y(x)=-(1-x)\int_0^x t f(t)\,dt
+-x\int_x^1(1-t)f(t)\,dt.
+\]
+若 $f\ge0$ 且非恒零，由连续性
+$f>0$ 在某个非空开区间成立；
+该开区间必与 $(0,x)$ 或 $(x,1)$
+至少一个集合有正长度交集。
+在 $(0,1)$ 内权函数 $t$ 与 $1-t$ 都严格正，
+故上述两非负积分至少有一个严格正，
+从而 $y(x)<0$。
+% END PROOF BATCH: 008-新增546-550-反常积分极值与边值问题.tex
+% BEGIN PROOF BATCH: 009-新增551-560-单调性积分与参数证明.tex
+% 原创扩展证明题551—560；来源书500题及跨库语义核验未完成。
+\chapter*{原创扩展证明题551--560：单调性、积分与参数}\addcontentsline{toc}{chapter}{原创扩展证明题551--560}
+
+\section*{例 551\quad 弦斜率单调性与切线夹逼}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2([0,1])$，且 $f''(x)>0$（$0<x<1$）。证明对每个 $0<x<1$ 有 $f'(0)<\dfrac{f(x)-f(0)}x<f'(x)$，并证明 $\dfrac{f(x)-f(0)}x$ 在 $(0,1]$ 严格递增。不得直接引用“凸函数的割线性质”。
+\paragraph{证明}
+由微积分基本定理，$f(x)-f(0)=\int_0^x f'(t)\,dt$。因 $f''>0$，$f'$ 严格递增，故 $xf'(0)<\int_0^x f'(t)\,dt<xf'(x)$，除以 $x>0$ 得双边严格不等式。令 $g(x)=[f(x)-f(0)]/x$，直接求导有
+\[
+g'(x)=\frac{xf'(x)-\int_0^x f'(t)\,dt}{x^2}
+=\frac1{x^2}\int_0^x\bigl(f'(x)-f'(t)\bigr)\,dt>0.
+\]
+后一积分严格正是因为 $t<x$ 时 $f'(t)<f'(x)$，所以 $g$ 严格递增。端点 $x=1$ 用连续性处理；这里的证明还显示严格性来自导数严格递增，而不是从某个未经验证的图形直观推出。
+
+\section*{例 552\quad 高斯型积分平均值方程的正根唯一性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+固定 $c\in(0,1)$，定义 $H(x)=\dfrac1x\int_0^x e^{-t^2}\,dt$（$x>0$）。证明方程 $H(x)=c$ 在 $(0,\infty)$ 恰有一个解，并证明此解随 $c$ 严格递减。须说明两端极限。
+\paragraph{证明}
+对每个 $x>0$，由被积函数在 $[0,x]$ 上严格递减，知 $e^{-x^2}<H(x)<1$。求导得
+\[
+H'(x)=\frac{xe^{-x^2}-\int_0^x e^{-t^2}\,dt}{x^2}<0.
+\]
+另一方面，连续性及积分平均值定理给出 $\lim_{x\downarrow0}H(x)=1$；又
+$\int_0^x e^{-t^2}\,dt\le1+\int_1^\infty t^{-2}dt=2$
+（$t\ge1$ 时 $e^{-t^2}\le t^{-2}$），所以 $\lim_{x\to\infty}H(x)=0$。于是 $H$ 连续严格下降且值域正好是 $(0,1)$，介值定理确保任意 $c$ 有且仅有一个正根。若 $0<c_1<c_2<1$，设对应根为 $x_1,x_2$，因为 $H$ 递减，$H(x_1)<H(x_2)$ 蕴含 $x_1>x_2$，故根关于 $c$ 严格递减。
+
+\section*{例 553\quad 反正切差值的严格立方误差界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明对任意 $x>0$，
+\[
+0<x-\arctan x<\frac{x^3}{3}.
+\]
+进一步证明两个常数 $0$ 与 $1/3$ 在所述形式下均不可分别改善为正的统一下界系数或更小的统一上界系数。
+\paragraph{证明}
+由导数公式，
+\[
+x-\arctan x=\int_0^x\frac{t^2}{1+t^2}\,dt.
+\]
+在 $0<t<x$ 有 $0<t^2/(1+t^2)<t^2$，积分立即给出 $0<x-\arctan x<x^3/3$。欲讨论上界的最优性，换元 $t=xu$ 得
+\[
+\frac{x-\arctan x}{x^3}=\int_0^1\frac{u^2}{1+x^2u^2}\,du
+\longrightarrow\int_0^1u^2\,du=\frac13
+\quad(x\downarrow0).
+\]
+因被积函数在 $[0,1]$ 一致趋于 $u^2$，极限成立，任何小于 $1/3$ 的统一上界系数都会在充分小的 $x$ 处失效。另一方面，由 $0<x-\arctan x\le x$，
+$0<(x-\arctan x)/x^3\le1/x^2\to0$（$x\to\infty$），故不存在正的统一下界系数，$0$ 也不可改善。
+
+\section*{例 554\quad Riemann 和到对数积分的定量误差}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $S_n=\dfrac1n\sum_{k=1}^n\dfrac{1}{1+k/n}$。证明
+\[
+0<\ln2-S_n<\frac{1}{2n}\quad(n\ge1),
+\]
+并由此严格求出 $\lim_{n\to\infty}S_n$。不允许只写“由定积分定义”。
+\paragraph{证明}
+令 $f(x)=(1+x)^{-1}$，在 $[0,1]$ 上连续且严格递减。将区间划分为 $n$ 个等长小区间 $I_k=[(k-1)/n,k/n]$，每段有
+\[
+\frac1n f(k/n)<\int_{I_k}f(x)\,dx<\frac1n f((k-1)/n).
+\]
+逐段求和得到
+\[
+S_n<\int_0^1\frac{dx}{1+x}=\ln2
+<S_n+\frac{f(0)-f(1)}{n}
+=S_n+\frac1{2n}.
+\]
+两端的严格性源于 $f$ 在每段严格下降。于是 $0<\ln2-S_n<1/(2n)$；夹逼定理给 $\lim S_n=\ln2$。本题同时量化了右端点和的误差，不仅依赖抽象收敛结论。
+
+\section*{例 555\quad 严格单调映射的反函数与扰动稳定性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1(\mathbb R)$，且存在 $m>0$ 使 $f'(x)\ge m$ 对所有 $x$ 成立。证明 $f$ 是 $\mathbb R$ 到 $\mathbb R$ 的双射，其反函数 $g$ 满足 $|g(u)-g(v)|\le |u-v|/m$；若 $f'(x)>0$，证明 $g'(u)=1/f'(g(u))$。
+\paragraph{证明}
+拉格朗日中值定理给任意 $x>y$，
+$f(x)-f(y)=f'(\xi)(x-y)\ge m(x-y)>0$，故 $f$ 严格递增且单射。再固定 $y=0$，有 $x>0$ 时 $f(x)\ge f(0)+mx\to+\infty$；$x<0$ 时由同样的中值定理得 $f(x)\le f(0)+mx\to-\infty$。连续性及介值定理说明值域为整个实轴。若 $u=f(x),v=f(y)$，上述双点估计得 $|u-v|\ge m|x-y|$，换成反函数即得到所称 Lipschitz 界。最后，对 $h\ne0$，置 $x_h=g(u+h)$、$x=g(u)$，则 $x_h\to x$，并由均值定理
+\[
+\frac{g(u+h)-g(u)}h=\frac{x_h-x}{f(x_h)-f(x)}
+=\frac1{f'(\xi_h)}\longrightarrow\frac1{f'(x)}.
+\]
+故导数公式成立；当 $f'\ge m$ 时额外的 $f'>0$ 自动满足。
+
+\section*{例 556\quad 周期导数的零均值判别原函数周期性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $p:\mathbb R\to\mathbb R$ 连续且以 $T>0$ 为周期，$F(x)=\int_0^x p(t)\,dt$。证明 $F$ 以 $T$ 为周期的充要条件是 $\int_0^T p(t)\,dt=0$；若该积分不为零，证明 $F(x+nT)=F(x)+n\int_0^Tp(t)\,dt$ 对任意整数 $n$ 成立。
+\paragraph{证明}
+记 $C=\int_0^Tp(t)\,dt$。对任意实数 $x$，由积分可加性和周期换元，
+\[
+F(x+T)-F(x)=\int_x^{x+T}p(t)\,dt
+=\int_0^Tp(t)\,dt=C.
+\]
+最后一个等式可通过将积分区间平移整数倍 $T$，或对积分上限求导得其差恒定，再在 $x=0$ 求值而得。若 $C=0$，上式正是 $F(x+T)=F(x)$，即 $T$ 为周期；反之若 $F$ 具有周期 $T$，代入 $x=0$ 得 $C=F(T)-F(0)=0$，故必要性也成立。将单周期公式迭代，对正整数 $n$ 有 $F(x+nT)=F(x)+nC$；对负整数由 $F(x)=F((x-T)+T)$ 反向递推仍成立；$n=0$ 显然。
+
+\section*{例 557\quad 梯形求积误差的二阶导数最佳界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2([a,b])$，$a<b$，且 $m\le f''(x)\le M$。证明
+\[
+\frac{m(b-a)^3}{12}\le
+\frac{b-a}{2}[f(a)+f(b)]-\int_a^b f(x)\,dx
+\le\frac{M(b-a)^3}{12},
+\]
+并给出同时体现两端常数尖锐性的函数。
+\paragraph{证明}
+置 $w(x)=\tfrac12(x-a)(b-x)$，则 $w(a)=w(b)=0$，$w''=-1$，而 $w'(a)=(b-a)/2$、$w'(b)=-(b-a)/2$。两次分部积分得
+\[
+\int_a^b w(x)f''(x)\,dx
+=-[w'(x)f(x)]_a^b+\int_a^bw''(x)f(x)\,dx
+=\frac{b-a}{2}[f(a)+f(b)]-\int_a^bf(x)\,dx.
+\]
+由于 $w(x)\ge0$，对 $m\le f''\le M$ 乘以 $w$ 后积分，并利用
+$\int_a^bw(x)\,dx=(b-a)^3/12$，立即得到双边界。若 $f(x)=\tfrac c2x^2+\alpha x+\beta$，则 $f''\equiv c$，误差恰为 $c(b-a)^3/12$。分别令 $c=m$ 或 $c=M$ 可达到相应端点，故系数 $1/12$ 在这些条件下不可任意减小。
+
+\section*{例 558\quad 正切方程在各渐近区间内唯一交点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对每个整数 $k\ge1$，证明方程 $\tan x=x$ 在区间 $(k\pi,k\pi+\pi/2)$ 恰有一个根 $x_k$；并证明 $0<k\pi+\pi/2-x_k<1/(k\pi)$。须在靠近渐近线时严格处理不等式。
+\paragraph{证明}
+在 $I_k=(k\pi,k\pi+\pi/2)$ 上定义 $h(x)=\tan x-x$。有
+$h(k\pi)=-k\pi<0$，而 $x\uparrow k\pi+\pi/2$ 时 $h(x)\to+\infty$。并且 $h'(x)=\tan^2x>0$（$x\in I_k$），故由连续性及严格单调性，恰有一根。设 $\delta_k=k\pi+\pi/2-x_k\in(0,\pi/2)$。在根处
+\[
+\cot\delta_k=\tan x_k=x_k>k\pi.
+\]
+由于 $\tan t>t$ 对 $0<t<\pi/2$ 成立（由 $\tan t-t$ 导数 $\tan^2t>0$），得到 $\cot t=1/\tan t<1/t$。因此
+$k\pi<\cot\delta_k<1/\delta_k$，即
+$0<\delta_k<1/(k\pi)$。所有不等式均严格，并且未把渐近点纳入区间。
+
+\section*{例 559\quad 积分型绝对值函数的可导性与极小点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $w\in C([0,1])$ 且 $w(t)>0$，令 $G(x)=\int_0^1|x-t|w(t)\,dt$（$0\le x\le1$）。证明 $G$ 在 $(0,1)$ 严格凸，且恰有一个全局极小点 $x_*$，满足 $\int_0^{x_*}w(t)\,dt=\frac12\int_0^1w(t)\,dt$。
+\paragraph{证明}
+按 $t=x$ 拆开绝对值积分，
+\[
+G(x)=\int_0^x(x-t)w(t)\,dt+\int_x^1(t-x)w(t)\,dt.
+\]
+连续被积函数可用变上限积分求导，含端点因子 $(x-x)w(x)$ 为零，故
+\[
+G'(x)=\int_0^xw(t)\,dt-\int_x^1w(t)\,dt
+=2\int_0^xw(t)\,dt-\int_0^1w(t)\,dt,\quad G''(x)=2w(x)>0.
+\]
+因 $G'(0+)=-\int_0^1w<0$，$G'(1-)=\int_0^1w>0$，由连续性和 $G'$ 严格递增，恰有一个零点 $x_*\in(0,1)$。在零点两边，$G'$ 分别为负和正，故它是 $[0,1]$ 上唯一全局极小点。零点等式正是所要求的加权中位条件；严格凸性由二阶导数严格正直接得到。
+
+\section*{例 560\quad 含绝对值参数积分的左右导数分界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $F(a)=\int_{-1}^1|x-a|\,x\,dx$（$a\in\mathbb R$）。证明 $F$ 在整个实轴连续可导，并求出其逐段表达式；进一步证明 $F'$ 在 $a=\pm1$ 连续，但 $F''$ 在这两点均存在跳跃。
+\paragraph{证明}
+因 $x\mapsto x$ 为奇函数，若 $a\ge1$，则 $|x-a|=a-x$，故 $F(a)=-\int_{-1}^1x^2dx=-2/3$；若 $a\le-1$，则 $|x-a|=x-a$，故 $F(a)=2/3$。对 $-1<a<1$，按 $x=a$ 拆分：
+\[
+F(a)=\int_{-1}^a(a-x)x\,dx+\int_a^1(x-a)x\,dx
+=\frac{a^3}{3}-a.
+\]
+在 $a=-1$ 时该式为 $2/3$，在 $a=1$ 时为 $-2/3$，与外侧常值接合，故连续。区间内部 $F'(a)=a^2-1$，在外侧 $F'=0$，且内部导数在 $a=\pm1$ 均趋于零，直接检验差商可得拼接点导数同为零，于是 $F\in C^1(\mathbb R)$。但在 $(-1,1)$ 内 $F''(a)=2a$、在外侧 $F''=0$；在 $a=1$ 的左右极限分别为 $2,0$，在 $a=-1$ 为 $0,-2$，因此两点二阶导数不存在，二阶导数的分段表达式有跳跃。
+% END PROOF BATCH: 009-新增551-560-单调性积分与参数证明.tex
+% BEGIN PROOF BATCH: 010-新增561-570-积分变换方程与最优界.tex
+\chapter*{原创扩展证明题561--570：积分变换、方程与最优界}
+\addcontentsline{toc}{chapter}{原创扩展证明题561--570}
+
+\section*{例 561\quad 三次求导恢复 Volterra 积分核}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C([0,1])$，定义 $F(x)=\int_0^x(x-t)^2f(t)\,dt$。证明 $F\in C^3([0,1])$，且 $F'''(x)=2f(x)$；并证明当 $F\equiv0$ 时 $f\equiv0$，且给出 $F(0),F'(0),F''(0)$。
+\paragraph{证明}
+用变上限积分求导法则，因上端点 $t=x$ 的核 $(x-t)^2$ 消失，得到
+\[
+F'(x)=2\int_0^x(x-t)f(t)\,dt,\qquad
+F''(x)=2\int_0^xf(t)\,dt,\qquad F'''(x)=2f(x).
+\]
+每一步所需的被积函数均连续，故导数连续直至三阶；端点可取单侧导数，且这些公式自然延拓到闭区间。把 $x=0$ 代入三条积分式，得到 $F(0)=F'(0)=F''(0)=0$。如果 $F$ 恒为零，则 $F'''$ 恒为零，所以 $2f(x)=0$ 对所有 $x$ 成立。也就是说，积分变换没有非零连续函数的核；结论不是仅在几乎处处意义上成立，而是利用 $f$ 的连续性在每一点成立。
+
+\section*{例 562\quad 双端点零斜率下二阶导数的两个零点}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2([a,b])$，$a<b$，满足 $f(a)=f(b)$ 且 $f'(a)=f'(b)=0$。证明 $f''$ 在 $(a,b)$ 至少有两个不同的零点。须明确两个点的相对位置。
+\paragraph{证明}
+因 $f$ 连续于 $[a,b]$ 且在 $(a,b)$ 可导，并有 $f(a)=f(b)$，罗尔定理给出某点 $c\in(a,b)$ 满足 $f'(c)=0$。此时 $f'$ 连续于 $[a,c]$、可导于 $(a,c)$，且 $f'(a)=f'(c)=0$，再次应用罗尔定理，存在 $u\in(a,c)$ 使 $f''(u)=0$。同理，$f'(c)=f'(b)=0$，在区间 $[c,b]$ 应用罗尔定理，得 $v\in(c,b)$ 且 $f''(v)=0$。由
+\[
+a<u<c<v<b
+\]
+可知 $u,v$ 必然不同，因而得到至少两个互异零点。注意仅有 $f(a)=f(b)$ 并不足以得到两个零点；本题充分利用了给定的双端点导数约束。
+
+\section*{例 563\quad 指数余项的正性及积分表示}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $x\ge0$，证明
+\[
+e^x\ge1+x+\frac{x^2}{2}+\frac{x^3}{6},
+\]
+且等号仅在 $x=0$ 成立。进一步用同一证明得到余项在 $0<x\le1$ 时的上界 $e^x-1-x-x^2/2-x^3/6\le e x^4/24$。
+\paragraph{证明}
+对 $e^x$ 在 $0$ 点作三阶 Taylor 公式，其积分型余项可以从反复积分牛顿—莱布尼茨公式推出：
+\[
+e^x=1+x+\frac{x^2}2+\frac{x^3}6+
+\frac1{6}\int_0^x(x-t)^3e^t\,dt.
+\]
+当 $x>0$ 时，在 $0<t<x$ 有 $(x-t)^3e^t>0$，故余项严格正；当 $x=0$ 余项为零。若 $0<x\le1$，则 $e^t\le e$，由积分单调性，
+\[
+0<\frac16\int_0^x(x-t)^3e^t\,dt
+\le\frac e6\int_0^x(x-t)^3dt
+=\frac{e x^4}{24}.
+\]
+这样同时证明下界与四次精确阶的控制，且没有误把 $x<0$ 时代数余项的符号延用到本题。
+
+\section*{例 564\quad 指数阻尼峰值及任意水平线交点数}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $f(x)=x^2e^{-x}$（$x\ge0$）。证明 $f$ 在 $x=2$ 处取得唯一正的全局最大值 $4e^{-2}$。进一步对 $c>0$，严格分类方程 $f(x)=c$ 在 $(0,\infty)$ 的解的个数。
+\paragraph{证明}
+计算导数
+$f'(x)=e^{-x}(2x-x^2)=xe^{-x}(2-x)$。因此 $f$ 在 $(0,2)$ 严格递增，在 $(2,\infty)$ 严格递减，并在 $2$ 达到最大值 $4e^{-2}$。由 $x^2e^{-x}\to0$（可两次应用洛必达法则）以及 $f(0)=0$，此最大值在 $[0,\infty)$ 上是唯一的全局最大值。现令 $c>0$：若 $0<c<4e^{-2}$，由两侧严格单调和连续性，在 $(0,2)$ 与 $(2,\infty)$ 各存在且仅存在一根，共两根；若 $c=4e^{-2}$，只有根 $x=2$；若 $c>4e^{-2}$，由全局上界知无根。由于题目只考虑 $c>0$，不会错误地将 $x=0$ 当作额外正根。
+
+\section*{例 565\quad 积分平均恒等式迫使函数为常数}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C([-1,1])$，且对所有 $x\in[-1,1]$ 满足
+\[
+\int_0^x f(t)\,dt=x f(x).
+\]
+证明 $f$ 在整个 $[-1,1]$ 上必为常数。题目并未预先假设 $f$ 可导，不得直接对 $f$ 求导。
+\paragraph{证明}
+记 $F(x)=\int_0^x f(t)\,dt$。由于 $f$ 连续，$F\in C^1([-1,1])$ 且 $F'(x)=f(x)$。对 $x\ne0$，给定恒等式可写为 $f(x)=F(x)/x$。右端在 $(0,1]$ 与 $[-1,0)$ 上可导，因此 $f$ 在这两个区间内的内部可导，且
+\[
+f'(x)=\frac{xF'(x)-F(x)}{x^2}
+=\frac{xf(x)-xf(x)}{x^2}=0.
+\]
+于是由拉格朗日中值定理，$f$ 在 $(0,1]$ 上等于某常数 $c_+$，在 $[-1,0)$ 上等于某常数 $c_-$。最后利用 $f$ 在 $0$ 处连续，得 $c_+=f(0)=c_-$。所以 $f$ 在整个闭区间恒定。反过来任何常数函数确实满足该积分恒等式，说明结论无遗漏。
+
+\section*{例 566\quad 三角权积分的对称消去恒等式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C([0,\pi])$ 且 $f(\pi-x)=f(x)$。证明
+\[
+\int_0^\pi x f(x)\sin x\,dx
+=\frac\pi2\int_0^\pi f(x)\sin x\,dx.
+\]
+进一步证明若 $f\ge0$ 且不恒为零，则该积分严格正。
+\paragraph{证明}
+记 $I=\int_0^\pi xf(x)\sin x\,dx$、$J=\int_0^\pi f(x)\sin x\,dx$。在 $I$ 中换元 $t=\pi-x$，利用 $\sin(\pi-t)=\sin t$ 与 $f(\pi-t)=f(t)$，得
+\[
+I=\int_0^\pi(\pi-t)f(t)\sin t\,dt=\pi J-I.
+\]
+于是 $2I=\pi J$，即题中的精确恒等式。若 $f\ge0$ 且不恒零，连续性保证存在某个 $x_0\in[0,\pi]$ 使 $f(x_0)>0$，并在一个与 $(0,\pi)$ 有正长度交集的邻域内严格正；该处 $\sin x>0$。因此 $J=\int_0^\pi f(x)\sin x\,dx>0$，且 $\pi/2>0$，从公式知 $I>0$。即使 $f$ 仅在端点附近取正，邻域仍与内部相交，故严格性不受影响。
+
+\section*{例 567\quad 积分算子的平方范数上界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C([0,1])$，$F(x)=\int_0^x f(t)\,dt$。证明
+\[
+\int_0^1F(x)^2\,dx\le\frac12\int_0^1f(t)^2\,dt,
+\]
+并证明等号只有在 $f\equiv0$ 时成立。应展示交换积分次序的合法性。
+\paragraph{证明}
+对每个 $x\in[0,1]$，Cauchy--Schwarz 不等式给出
+\[
+F(x)^2=\left(\int_0^x f(t)\cdot1\,dt\right)^2
+\le x\int_0^xf(t)^2\,dt.
+\]
+两边从 $0$ 积到 $1$，右侧被积函数 连续且非负，故可在三角形 $0\le t\le x\le1$ 上交换二重积分：
+\[
+\int_0^1F(x)^2dx
+\le\int_0^1 f(t)^2\left(\int_t^1x\,dx\right)dt
+=\frac12\int_0^1(1-t^2)f(t)^2dt
+\le\frac12\int_0^1f(t)^2dt.
+\]
+若有等号，最后一个不等式要求
+$\int_0^1 t^2 f(t)^2dt=0$。因被积函数连续非负，得 $t f(t)=0$ 对每个 $t\in[0,1]$ 成立，于是 $f(t)=0$ 对 $t>0$，再由连续性 $f(0)=0$。反过来零函数显然取等。
+
+\section*{例 568\quad 线性微分方程的非负外力比较原理}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a,b_1,b_2\in C([0,T])$，$T>0$，且 $b_1(t)\le b_2(t)$。若 $y_i'(t)+a(t)y_i(t)=b_i(t)$，并且 $y_1(0)\le y_2(0)$，证明 $y_1(t)\le y_2(t)$ 在整个 $[0,T]$ 成立；给出严格不等式的充分条件。
+\paragraph{证明}
+令 $w=y_2-y_1$，则 $w'(t)+a(t)w(t)=b_2(t)-b_1(t)\ge0$，并且 $w(0)\ge0$。取积分因子
+$\mu(t)=\exp(\int_0^ta(s)\,ds)>0$，得到
+\[
+(\mu w)'(t)=\mu(t)[b_2(t)-b_1(t)]\ge0.
+\]
+积分后
+\[
+w(t)=\frac{w(0)+\int_0^t\mu(s)[b_2(s)-b_1(s)]\,ds}{\mu(t)}\ge0.
+\]
+因此比较结论对所有 $t$ 都成立。若 $w(0)>0$，则分子始终严格正，从而对所有 $t$ 有 $y_2(t)>y_1(t)$。若 $w(0)=0$，但 $b_2-b_1$ 在某个 $s_0<t$ 的邻域内严格正，则上式中的积分严格正，从而在该 $t$ 也严格不等；这说明严格性不能仅由 $b_1\le b_2$ 无条件推出。
+
+\section*{例 569\quad 三次隐函数的偶性与全局导数符号}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对每个 $x\in\mathbb R$，令 $y(x)$ 为实方程 $y+y^3=x^2$ 的解。证明解唯一且定义出偶的二次连续可导函数；证明 $x>0$ 时 $y'(x)>0$，以及 $y''(0)=2$。
+\paragraph{证明}
+令 $\phi(y)=y+y^3$，则 $\phi'(y)=1+3y^2>0$，且 $\phi(y)\to\pm\infty$ 当 $y\to\pm\infty$。故 $\phi$ 是 $\mathbb R$ 到 $\mathbb R$ 的连续严格递增双射；对任意 $x$ 都有唯一 $y=\phi^{-1}(x^2)$。因方程右侧依赖 $x^2$，解的唯一性给 $y(-x)=y(x)$。由 $\phi'(y)$ 处处非零及反函数求导法则，$y$ 连续可微，且从原方程求导得
+\[
+(1+3y^2)y'=2x,\qquad y'(x)=\frac{2x}{1+3y(x)^2}.
+\]
+由于分母严格正，$x>0$ 时 $y'(x)>0$；并且 $y(0)=0$、$y'(0)=0$。右式再求导，由连续的 $y,y'$ 可知 $y''$ 存在且连续，代入 $x=0$ 得
+$y''(0)=2/(1+3y(0)^2)=2$。这里无须事先假定曲线全局可写成函数，唯一性已证明了这一点。
+
+\section*{例 570\quad 非负系数二阶齐次边值问题的唯一零解}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $q\in C([0,1])$ 且 $q(x)\ge0$。证明边值问题
+\[
+y''(x)-q(x)y(x)=0,\qquad y(0)=y(1)=0
+\]
+在 $C^2([0,1])$ 内只有零解。不得使用一般 Sturm--Liouville 理论。
+\paragraph{证明}
+设 $y$ 是任意符合要求的二次连续可微解。将微分方程两边乘以 $y(x)$ 并在 $[0,1]$ 积分，得
+\[
+0=\int_0^1\bigl(yy''-qy^2\bigr)dx
+=[yy']_0^1-\int_0^1(y')^2dx-\int_0^1q(x)y(x)^2dx.
+\]
+因两端边值均为零，边界项 $[yy']_0^1$ 消失，因此
+\[
+\int_0^1(y')^2dx+\int_0^1q(x)y(x)^2dx=0.
+\]
+两个被积函数连续且非负，积分为零迫使 $(y')^2\equiv0$，即 $y'\equiv0$。于是 $y$ 是常数，由 $y(0)=0$ 得 $y\equiv0$。另一方面零函数显然是该边值问题的一个解，所以解存在且唯一。值得注意的是结论只要求 $q\ge0$，并不要求 $q$ 严格正。
+% END PROOF BATCH: 010-新增561-570-积分变换方程与最优界.tex
+% BEGIN PROOF BATCH: 011-新增571-580-方程反常积分与多元分析.tex
+\chapter*{原创扩展证明题571--580：方程、反常积分及多元分析}
+\addcontentsline{toc}{chapter}{原创扩展证明题571--580}
+
+\section*{例 571\quad 二阶共振方程全体解的降阶构造}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明微分方程 $y''-2y'+y=e^x$ 在全实轴的全体二次可微实解恰为
+\[
+y(x)=e^x\left(C_1+C_2x+\frac{x^2}{2}\right),
+\]
+其中 $C_1,C_2\in\mathbb R$ 任意。须证明无遗漏而非只代入检验。
+\paragraph{证明}
+因指数函数处处不为零，设 $y(x)=e^xu(x)$，则 $u$ 与 $y$ 具有相同的二次可微性。用乘积求导，
+$y'=e^x(u+u')$，$y''=e^x(u+2u'+u'')$，所以
+\[
+y''-2y'+y=e^xu''.
+\]
+原方程因而与 $u''=1$ 完全等价。把 $u''=1$ 连续积分两次，得到 $u'(x)=x+C_2$、$u(x)=x^2/2+C_2x+C_1$，这给出所有可能的 $u$，故所有可能的 $y$ 只能是所列形式。反过来对于任意两个实常数，上述 $u$ 确实满足 $u''=1$，从而 $y=e^xu$ 满足原方程。这样证明了解集的充分性和必要性；没有遗漏任一齐次解，也没有错误地仅取一个特解。
+
+\section*{例 572\quad 奇点一阶方程的有界延拓唯一性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $y\in C^1((0,1])$ 满足 $xy'(x)+y(x)=x^2$。证明所有解具有形式 $y=x^2/3+C/x$；进一步证明能连续延拓到 $x=0$ 的解唯一，并给出延拓值。
+\paragraph{证明}
+观察到乘积求导恒等式 $(xy)'=xy'+y$，原方程可化为
+\[
+(xy(x))'=x^2\qquad(0<x\le1).
+\]
+在任意固定的正区间积分可知 $xy(x)=x^3/3+C$，其中积分常数 $C$ 在整个连通区间 $(0,1]$ 上一致，故
+$y(x)=x^2/3+C/x$。直接求导可验证所有此类函数均满足原方程。若 $C\ne0$，当 $x\downarrow0$ 时 $C/x$ 无界，因而不可能连续延拓到 $0$；若 $C=0$，则 $y(x)=x^2/3\to0$，令 $y(0)=0$ 即得到连续且事实上可微的延拓。由此有界性已经迫使 $C=0$，更强的连续延拓条件自然也只允许这一解。
+
+\section*{例 573\quad 整数阶指数矩的阶乘归纳恒等式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对每个非负整数 $n$，证明反常积分
+\[
+I_n=\int_0^\infty x^n e^{-x}\,dx
+\]
+绝对收敛且 $I_n=n!$。不能直接调用 Gamma 函数公式；须核对分部积分的无穷端边界项。
+\paragraph{证明}
+当 $n=0$ 时，$I_0=\lim_{R\to\infty}(1-e^{-R})=1=0!$。对于整数 $n\ge1$，因指数增长快于任意多项式，可由对 $R^ne^{-R}$ 连续应用 $n+1$ 次洛必达法则得到 $R^ne^{-R}\to0$。因此对 $0<R<\infty$ 分部积分有
+\[
+\int_0^Rx^ne^{-x}dx
+=\left[-x^ne^{-x}\right]_0^R+
+n\int_0^Rx^{n-1}e^{-x}dx.
+\]
+由于 $n\ge1$，零端点边界项为零；无穷端项随 $R\to\infty$ 也为零，故 $I_n=nI_{n-1}$。这些积分被积函数非负且右侧递推归于已收敛的 $I_0$，递推同时建立收敛性。归纳得到 $I_n=n(n-1)\cdots1 I_0=n!$。被积函数非负使绝对收敛与收敛一致，因而无需另设条件。
+
+\section*{例 574\quad 端点对数矩的收敛阈值及符号}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a\in\mathbb R$，考虑
+$J(a)=\int_0^1 x^a\ln x\,dx$。证明该反常积分有限当且仅当 $a>-1$，且在此时
+$J(a)=-1/(a+1)^2<0$；同时说明 $a=-1$ 的发散形式。
+\paragraph{证明}
+在 $(0,1)$ 上 $\ln x<0$，故 $J$ 的绝对收敛等价于 $-J$ 有限。令 $x=e^{-t}$，则 $dx=-e^{-t}dt$，得到
+\[
+J(a)=-\int_0^\infty t\,e^{-(a+1)t}\,dt.
+\]
+若 $a>-1$，记 $c=a+1>0$。分部积分并利用 $te^{-ct}\to0$ 得
+$\int_0^\infty t e^{-ct}dt=(1/c)\int_0^\infty e^{-ct}dt=1/c^2$，故 $J(a)=-1/c^2$。若 $a=-1$，上式是 $-\int_0^\infty t\,dt=-\infty$；若 $a<-1$，指数因子变为 $e^{|a+1|t}$，正积分显然发散，因而 $J(a)=-\infty$。整个分类也处理了 $x=1$ 处的零值；该端点无奇性，不影响结论。
+
+\section*{例 575\quad 齐次函数的 Euler 恒等式与反向推论}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1(\mathbb R^2\setminus\{(0,0)\})$、$k\in\mathbb R$。证明若 $f(tx,ty)=t^k f(x,y)$ 对所有 $t>0$ 成立，则 $xf_x+yf_y=kf$；反之若后一恒等式在非零点处处成立，也必有此前的正齐次关系。
+\paragraph{证明}
+先固定非零点 $(x,y)$，对 $t>0$ 将 $f(tx,ty)=t^kf(x,y)$ 关于 $t$ 求导，在 $t=1$ 得
+\[
+xf_x(x,y)+yf_y(x,y)=kf(x,y).
+\]
+证明逆命题时，不可仅把 $t=1$ 的局部导数等式当成全局关系。固定非零 $(x,y)$，定义 $h(t)=f(tx,ty)$（$t>0$）。链式法则及在点 $(tx,ty)$ 处的假设给
+\[
+th'(t)=txf_x(tx,ty)+tyf_y(tx,ty)=k h(t).
+\]
+故 $(t^{-k}h(t))'=t^{-k-1}(th'(t)-kh(t))=0$，在连通区间 $(0,\infty)$ 上 $t^{-k}h(t)$ 为常数。取 $t=1$ 得此常数为 $f(x,y)$，即 $f(tx,ty)=t^k f(x,y)$。全程只用多元链式法则与一元中值定理，不要求点 $(0,0)$ 处可导。
+
+\section*{例 576\quad 三角形内三次乘积的全局极大值}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+在闭三角形 $D=\{(x,y):x\ge0,\ y\ge0,\ x+y\le1\}$ 上定义 $F(x,y)=xy(1-x-y)$。证明 $F$ 的全局最大值为 $1/27$ 且只在 $(1/3,1/3)$ 取得；同时求所有全局最小值点。
+\paragraph{证明}
+令 $z=1-x-y\ge0$，则 $x,y,z$ 三个非负实数之和为 $1$。由三数的算术—几何平均不等式，
+\[
+F(x,y)=xyz\le\left(\frac{x+y+z}{3}\right)^3=\frac1{27}.
+\]
+等号当且仅当 $x=y=z=1/3$，即 $(x,y)=(1/3,1/3)$，因此最大值及其唯一取等点得证。另一方面，由三个因子均非负，$F(x,y)\ge0$，所以全局最小值是 $0$。积等于零当且仅当至少一个因子为零，即 $x=0$ 或 $y=0$ 或 $x+y=1$。这三段恰为三角形 $D$ 的整个边界；内部三个因子严格正，不可能还有其他极小点。此证明兼顾了闭域边界情况，不能只用驻点方程来代替全局最值证明。
+
+\section*{例 577\quad 三角域坐标和幂函数积分的降维公式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对实数 $p>-2$，令 $D=\{(x,y):x>0,y>0,x+y<1\}$。证明二重反常积分
+\[
+\iint_D(x+y)^p\,dx\,dy=\frac1{p+2}.
+\]
+并证明当 $p\le-2$ 时积分发散至正无穷。
+\paragraph{证明}
+令 $u=x+y$，$v=x/(x+y)$，在 $u>0$ 的区域内反变换是 $x=uv$、$y=u(1-v)$，其 Jacobi 行列式绝对值为 $u$。变换把区域一一对应到 $0<u<1,0<v<1$；唯一排除的原点是零测点。由于被积函数非负，可先对 $u\ge\varepsilon>0$ 的截断区域使用换元，再令 $\varepsilon\downarrow0$：
+\[
+\iint_{\varepsilon<x+y<1}(x+y)^p\,dx\,dy
+=\int_\varepsilon^1\int_0^1u^p\cdot u\,dv\,du
+=\int_\varepsilon^1u^{p+1}du.
+\]
+该一元积分在零端收敛当且仅当 $p+1>-1$，即 $p>-2$；此时积分值是 $1/(p+2)$。若 $p=-2$，原式化为 $\int_\varepsilon^1du/u\to\infty$；若 $p<-2$，幂积分亦发散。故所有参数情形均已覆盖。
+
+\section*{例 578\quad 单位方形距离差矩的精确表达式}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对实数 $p>-1$，证明
+\[
+\int_0^1\int_0^1|x-y|^p\,dx\,dy
+=\frac{2}{(p+1)(p+2)}.
+\]
+并证明当 $p\le-1$ 时该非负二重反常积分发散。
+\paragraph{证明}
+方形关于直线 $x=y$ 对称，且该对角线面积为零。对非负被积函数 的积分可按两侧三角形合并。先截去 $|x-y|\le\varepsilon$ 的带状区域，换元 $t=x-y$ 得相应积分随 $\varepsilon\downarrow0$ 单调增加；若 $p>-1$，直接使用三角形迭代积分合法：
+\[
+\int_0^1\int_0^1|x-y|^pdxdy
+=2\int_0^1\left(\int_0^x(x-y)^pdy\right)dx
+=\frac2{p+1}\int_0^1x^{p+1}dx
+=\frac{2}{(p+1)(p+2)}.
+\]
+当 $p\le-1$，对任何固定的 $x\in(0,1)$，在 $y\uparrow x$ 时
+$\int_{x-\delta}^{x}(x-y)^pdy=\int_0^\delta t^pdt=\infty$，故二重非负积分也为无穷。这样既没有在发散情形非法使用幂积分原函数，也没有遗漏对角线附近的奇性。
+
+\section*{例 579\quad 带参单位区间积分的两端极限}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $t>0$，定义 $A(t)=\int_0^1\dfrac{x^t}{1+x^t}\,dx$。证明 $A(t)$ 关于 $t$ 严格递减，并证明 $\lim_{t\downarrow0}A(t)=1/2$ 与 $\lim_{t\to\infty}A(t)=0$。证明中不得直接援引控制收敛定理。
+\paragraph{证明}
+对 $0<x<1$，$x^t$ 随 $t$ 严格递减，而 $u/(1+u)$ 在 $u>0$ 上严格递增，因此若 $0<t_1<t_2$，有
+$0<x^{t_2}/(1+x^{t_2})<x^{t_1}/(1+x^{t_1})$，积分得到 $A(t_2)<A(t_1)$。当 $t\downarrow0$，对 $0<\delta<1$，函数 $x^t$ 在 $[\delta,1]$ 上一致趋于 $1$，故积分该部分趋于 $(1-\delta)/2$；而 $[0,\delta]$ 上被积函数始终介于 $0$ 与 $1$ 之间，积分误差不超过 $\delta$。先令 $t\downarrow0$ 再令 $\delta\downarrow0$ 得极限为 $1/2$。当 $t\to\infty$，在 $[0,1-\delta]$ 上有 $0\le x^t/(1+x^t)\le(1-\delta)^t\to0$，在余下长度为 $\delta$ 的区间上积分至多 $\delta$；两步取极限得 $A(t)\to0$。
+
+\section*{例 580\quad 连续函数的微分平均值与积分中点判别}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^1([a,b])$ 且 $f'$ 严格递增。证明
+\[
+\int_a^b f(x)\,dx<
+\frac{b-a}{2}\bigl(f(a)+f(b)\bigr)
+\]
+（$a<b$），并证明当且仅当 $f$ 为仿射函数时，对所有子区间的相应不等式取等（将“严格递增”改为“非递减”）。
+\paragraph{证明}
+对每个 $x\in(a,b)$，由导数单调性或对端点的积分平均估计，
+\[
+\frac{f(x)-f(a)}{x-a}<\frac{f(b)-f(a)}{b-a}
+<\frac{f(b)-f(x)}{b-x}.
+\]
+由左侧不等式得到 $f(x)<f(a)+\frac{x-a}{b-a}[f(b)-f(a)]$，即图像严格低于连接端点的弦。把此式在 $[a,b]$ 积分，右侧是梯形面积，得所求严格不等式。若只假设 $f'$ 非递减，则上述弦界为非严格；若对每个子区间梯形误差恒为零，尤其取区间 $[a,b]$，连续非负函数“弦高减去 $f$”的积分为零迫使其处处为零，即 $f$ 恰是 $[a,b]$ 上连接两端的仿射函数。反过来任何仿射函数显然在所有子区间取等。
+% END PROOF BATCH: 011-新增571-580-方程反常积分与多元分析.tex
+% BEGIN PROOF BATCH: 012-新增581-590-多元几何与级数.tex
+\chapter*{原创扩展证明题581--590：多元几何与级数}
+\addcontentsline{toc}{chapter}{原创扩展证明题581--590}
+
+\section*{例 581\quad 偏导存在但全微分失效的参数方向反例}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $f(0,0)=0$，在 $(x,y)\ne(0,0)$ 时令 $f(x,y)=x^2y/(x^2+y^2)$。证明 $f$ 在原点连续、两个偏导数都存在，但在原点不可微；还要计算沿任意非零方向 $(a,b)$ 的方向导数。
+\paragraph{证明}
+由 $|xy|\le(x^2+y^2)/2$ 得
+$|f(x,y)|\le|x|/2$，故 $(x,y)\to(0,0)$ 时 $f\to0$，连续性成立。沿两条坐标轴恒有 $f(x,0)=f(0,y)=0$，所以 $f_x(0,0)=f_y(0,0)=0$。对非零向量 $(a,b)$，沿参数 $t\to0$ 有
+\[
+\frac{f(ta,tb)-f(0,0)}t
+=\frac{(ta)^2(tb)}{t(t^2a^2+t^2b^2)}
+=\frac{a^2b}{a^2+b^2}.
+\]
+因此各个固定方向的导数均存在，但其关于 $(a,b)$ 不是线性函数。若 $f$ 在原点可微，线性主部只能是 $f_x(0,0)x+f_y(0,0)y=0$，故沿 $(1,1)$ 的方向导数应为零；实际却为 $1/2$，矛盾。由此可见仅有全部方向导数和两个偏导数并不足以推出可微。
+
+\section*{例 582\quad 二阶偏导全零仍无二阶 Taylor 主部}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $g(0,0)=0$，当 $(x,y)\ne(0,0)$ 时令 $g(x,y)=x^2y^2/(x^2+y^2)$。证明 $g$ 在原点可微，且原点的 $g_{xx},g_{xy},g_{yx},g_{yy}$ 全部存在并为零，但不存在以这些二阶偏导构成的二阶 Peano 展开 $g=o(x^2+y^2)$。
+\paragraph{证明}
+利用 $4x^2y^2\le(x^2+y^2)^2$ 得
+\[
+0\le g(x,y)\le\frac{x^2+y^2}{4},
+\]
+所以 $g(x,y)/\sqrt{x^2+y^2}\to0$，从而原点可微，且梯度为零。沿坐标轴 $g(x,0)=g(0,y)=0$，所以纯二阶偏导由一元轴上函数立即得 $g_{xx}(0,0)=g_{yy}(0,0)=0$。对 $y\ne0$，先求 $g_x(0,y)=0$，并且 $g_x(0,0)=0$，故 $g_{xy}(0,0)=0$；对称地 $g_{yx}(0,0)=0$。然而沿直线 $y=x=t\ne0$ 有
+\[
+g(t,t)=\frac{t^4}{2t^2}=\frac{t^2}{2},
+\qquad\frac{g(t,t)}{t^2+t^2}=\frac14\not\to0.
+\]
+所以以零梯度和零 Hessian 为系数的二阶 Peano 余项结论不成立。题目没有将二阶偏导存在误认为二阶连续可微。
+
+\section*{例 583\quad 单位球面上不定对角二次型的极值谱界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a<b<c$ 为实数，$Q(x,y,z)=ax^2+by^2+cz^2$。证明在约束 $x^2+y^2+z^2=1$ 下，$Q$ 的最大值为 $c$、最小值为 $a$，并完整描述所有取等点；进一步证明中间值 $b$ 也能取得。
+\paragraph{证明}
+对球面上的点，因 $x^2,y^2,z^2\ge0$ 且三者之和为 $1$，有
+\[
+Q-a=(b-a)y^2+(c-a)z^2\ge0,\qquad
+c-Q=(c-a)x^2+(c-b)y^2\ge0.
+\]
+于是 $a\le Q\le c$。当 $Q=a$ 时，由严格正的系数可知 $y=z=0$，故 $x=\pm1$；反之这些点均使 $Q=a$。同理 $Q=c$ 当且仅当 $x=y=0$、$z=\pm1$。中间值 $b$ 则在点 $(0,\pm1,0)$ 处取得。这些结论还证明了极值的全局性与取等点的唯一类型，避免只求 Lagrange 乘子却没有比较约束边界或证明最值存在。这里球面是紧集，连续的 $Q$ 原本也必达到最大、最小。
+
+\section*{例 584\quad 球面切平面与半径向量正交性的参数证明}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $R>0$，上半球面写为 $z=\sqrt{R^2-x^2-y^2}$（$x^2+y^2<R^2$）。证明在任一点 $P=(x_0,y_0,z_0)$，$z_0>0$，切平面方程为 $x_0x+y_0y+z_0z=R^2$，并证明它与半径向量 $OP$ 垂直。
+\paragraph{证明}
+在开圆盘内 $z(x,y)$ 一阶连续可微，求导得
+$z_x=-x/z$、$z_y=-y/z$。因此图像在 $P$ 处的切平面为
+\[
+z-z_0=-\frac{x_0}{z_0}(x-x_0)-\frac{y_0}{z_0}(y-y_0).
+\]
+乘以 $z_0>0$ 并整理，利用 $x_0^2+y_0^2+z_0^2=R^2$，得到
+$x_0x+y_0y+z_0z=R^2$。该平面的法向量可取 $(x_0,y_0,z_0)$，它恰为从原点到 $P$ 的半径向量，故切平面与该向量正交。由于 $z_0>0$，隐函数的分母不为零，切平面的推导在题设范围合法；赤道处不能沿用本图像求导形式，需要另行采用隐式法。
+
+\section*{例 585\quad 三维标准单纯形的平方坐标矩}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+令 $D=\{(x,y,z):x,y,z\ge0,\ x+y+z\le1\}$。证明
+\[
+\iiint_D z^2\,dx\,dy\,dz=\frac1{60}.
+\]
+须从截面面积出发完整推导，而不是直接调用一般 Dirichlet 多重积分公式。
+\paragraph{证明}
+对固定的 $z\in[0,1]$，截面在 $xy$ 平面上是
+$\{x\ge0,y\ge0,x+y\le1-z\}$，其面积为 $(1-z)^2/2$。被积函数连续且区域有界，可按 Fubini 定理逐层积分，因此
+\[
+\iiint_Dz^2\,dV
+=\int_0^1 z^2\left[\int_0^{1-z}\int_0^{1-z-x}dy\,dx\right]dz
+=\frac12\int_0^1z^2(1-z)^2dz.
+\]
+展开多项式并逐项积分，
+\[
+\frac12\left(\frac13-\frac24+\frac15\right)
+=\frac12\cdot\frac1{30}=\frac1{60}.
+\]
+截面在 $z=1$ 时缩为一个点，并不会产生额外体积；在 $z=0$ 时是面积 $1/2$ 的三角形，整个积分层次与不等式 $x+y+z\le1$ 完全一致。
+
+\section*{例 586\quad 环域旋转向量场的环路积分与洞的影响}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $F(x,y)=(-y/(x^2+y^2),\,x/(x^2+y^2))$，定义在 $\mathbb R^2\setminus\{0\}$。证明它在定义域内满足 $\partial Q/\partial x-\partial P/\partial y=0$，但对任意 $r>0$，沿逆时针圆周 $C_r$ 的第二类曲线积分 $\oint_{C_r}P\,dx+Q\,dy=2\pi$，解释为何不违背 Green 公式。
+\paragraph{证明}
+记 $P=-y/(x^2+y^2)$、$Q=x/(x^2+y^2)$。对非零点直接求偏导，
+\[
+Q_x=\frac{y^2-x^2}{(x^2+y^2)^2},
+\qquad P_y=\frac{y^2-x^2}{(x^2+y^2)^2},
+\]
+所以旋度在穿孔平面上确实为零。参数化逆时针圆周
+$x=r\cos t,\ y=r\sin t$，$0\le t\le2\pi$，得
+$dx=-r\sin t\,dt$、$dy=r\cos t\,dt$，从而
+\[
+P\,dx+Q\,dy
+=(-\sin t/r)(-r\sin t)\,dt
++(\cos t/r)(r\cos t)\,dt=dt.
+\]
+积分正好是 $2\pi$。Green 公式要求向量场在所围闭区域及其邻域具有连续偏导，而 $C_r$ 围成的圆盘包含原点，$F$ 在原点无定义。若对不含原点的环域使用 Green 公式，还必须考虑内边界的顺时针贡献，故不存在矛盾。
+
+\section*{例 587\quad 线性径向场的球面通量及体积对应}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $R>0$，设球面 $S_R:x^2+y^2+z^2=R^2$ 取外侧法向。证明向量场 $F=(x,y,z)$ 穿过 $S_R$ 的通量是 $4\pi R^3$，并解释它与球体体积的精确倍数关系。须核对法向的选择。
+\paragraph{证明}
+球面上向外单位法向为
+$n=(x,y,z)/R$，于是 $F\cdot n=(x^2+y^2+z^2)/R=R$，恒为正常数。球面面积为 $4\pi R^2$，所以按第二类曲面积分的几何定义，
+\[
+\iint_{S_R}F\cdot n\,dS
+=\iint_{S_R}R\,dS=4\pi R^3.
+\]
+作为独立核对，$F$ 的散度为
+$\nabla\cdot F=1+1+1=3$；球体 $B_R$ 的体积是 $(4/3)\pi R^3$。由高斯公式，
+\[
+\iint_{S_R}F\cdot n\,dS
+=\iiint_{B_R}3\,dV
+=3\cdot\frac43\pi R^3=4\pi R^3.
+\]
+两种方法一致；若改用内法向，通量应为负值，因此方向条件不可忽略。
+
+\section*{例 588\quad 抛物线绕轴旋转体的体积与表面积关系}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+曲线 $y=x^2$（$0\le x\le1$）与 $x$ 轴围成的区域绕 $x$ 轴旋转。证明所得旋转体体积为 $\pi/5$；并证明侧表面积为 $\frac{\pi}{32}(18\sqrt5-\ln(2+\sqrt5))$。须从弧长微元直接推导面积。
+\paragraph{证明}
+每个与 $x$ 轴垂直的截面为半径 $y=x^2$ 的圆盘，故圆盘法给出
+\[
+V=\pi\int_0^1x^4\,dx=\frac{\pi}{5}.
+\]
+绕轴旋转时，一段弧长 $ds=\sqrt{1+y'^2}\,dx$ 扫出周长 $2\pi y$ 的环带，所以侧表面积为
+\[
+S=2\pi\int_0^1x^2\sqrt{1+4x^2}\,dx
+=\frac{\pi}{4}\int_0^2u^2\sqrt{1+u^2}\,du,
+\]
+其中采用换元 $u=2x$。为避免遗漏对数项，令 $u=\sinh v$，则 $\sqrt{1+u^2}=\cosh v$、$du=\cosh v\,dv$，积分变成
+$\int\sinh^2v\cosh^2v\,dv=(1/8)\int(\cosh4v-1)\,dv
+=(\sinh4v)/32-v/8+C$。
+由 $\sinh4v=4u\sqrt{1+u^2}(1+2u^2)$，可写成
+\[
+\int u^2\sqrt{1+u^2}\,du
+=\frac18\left[u\sqrt{1+u^2}(1+2u^2)-\ln(u+\sqrt{1+u^2})\right]+C.
+\]
+代入上、下端点 $2,0$，得
+$S=\frac{\pi}{32}(18\sqrt5-\ln(2+\sqrt5))$。
+其中 $\ln1=0$；计算的是侧表面积，端面圆盘不在所求之内。
+
+\section*{例 589\quad 带端点的对数型幂级数求和与连续延拓}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对 $-1\le x\le1$，设 $S(x)=\sum_{n=1}^\infty x^n/[n(n+1)]$。证明该级数在闭区间上一致收敛；求 $-1<x<1,\ x\ne0$ 的闭式，并计算 $S(0),S(1),S(-1)$。
+\paragraph{证明}
+因在 $[-1,1]$ 上有
+$|x^n/[n(n+1)]|\le1/[n(n+1)]$，而后一数项级数收敛，Weierstrass 判别法（亦可直接用一致尾和估计）给一致收敛。对 $|x|<1$，由
+$1/[n(n+1)]=1/n-1/(n+1)$ 及
+$-\ln(1-x)=\sum_{n=1}^\infty x^n/n$，得到
+\[
+S(x)=-\ln(1-x)-\frac{-\ln(1-x)-x}{x}
+=1+\frac{1-x}{x}\ln(1-x)\quad(x\ne0).
+\]
+$x=0$ 时原级数每项均为零，故 $S(0)=0$，亦与闭式极限一致。由于一致收敛保证 $S$ 连续于 $[-1,1]$，对闭式取 $x\uparrow1$ 得 $S(1)=1$，取 $x\downarrow-1$ 得 $S(-1)=1-2\ln2$。特别地 $(1-x)\ln(1-x)\to0$，确保右端点处理没有误用发散的对数本身。
+
+\section*{例 590\quad 交错项扰动导致级数负向发散的判别}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+从 $n=2$ 起定义
+\[
+a_n=\frac{(-1)^n}{\sqrt n+(-1)^n}.
+\]
+证明 $\sum_{n=2}^\infty a_n$ 不收敛，而且其部分和趋于 $-\infty$，尽管 $\sum_{n=2}^\infty(-1)^n/\sqrt n$ 收敛。
+\paragraph{证明}
+记 $s_n=(-1)^n$，则对 $n\ge2$ 分母 $\sqrt n+s_n>0$，并有精确恒等式
+\[
+\frac{s_n}{\sqrt n+s_n}
+=\frac{s_n}{\sqrt n}
+-\frac1{\sqrt n(\sqrt n+s_n)}.
+\]
+因此原级数的第 $N$ 个部分和是交错级数部分和减去一列正数和。$\sum_{n=2}^\infty s_n/\sqrt n$ 由 Leibniz 判别法收敛，故其部分和有界。而对 $n\ge2$，
+$\sqrt n+s_n\le\sqrt n+1\le2\sqrt n$，
+所以
+\[
+\frac1{\sqrt n(\sqrt n+s_n)}\ge\frac1{2n}.
+\]
+正项部分和因调和级数发散而趋于 $+\infty$。于是原级数部分和等于一列有界收敛的数减去趋于 $+\infty$ 的数，必趋于 $-\infty$。这说明单看符号交替并不能应用交错级数判别法，分母中的交错扰动改变了收敛机制。
+% END PROOF BATCH: 012-新增581-590-多元几何与级数.tex
+% BEGIN PROOF BATCH: 013-新增591-600-Fourier旋转几何与综合.tex
+\chapter*{原创扩展证明题591--600：Fourier、旋转几何与综合应用}
+\addcontentsline{toc}{chapter}{原创扩展证明题591--600}
+
+\section*{例 591\quad 锯齿函数的 Fourier 正弦系数与奇数倒数和}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+取 $f(x)=x$（$-\pi<x<\pi$），按 $2\pi$ 周期延拓。证明它的 Fourier 级数为
+$2\sum_{n=1}^\infty(-1)^{n+1}\sin(nx)/n$（$-\pi<x<\pi$），并证明 $\sum_{k=0}^\infty(-1)^k/(2k+1)=\pi/4$。
+\paragraph{证明}
+因 $f$ 在 $(-\pi,\pi)$ 为奇函数，$a_0=a_n=0$。用分部积分计算正弦系数，
+\[
+b_n=\frac1\pi\int_{-\pi}^{\pi}x\sin(nx)\,dx
+=\frac2\pi\left[-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}\right]_0^\pi
+=\frac{2(-1)^{n+1}}n.
+\]
+周期延拓在每个内部点光滑，在端点有有限跳跃；由分段光滑函数的 Fourier 收敛定理，级数在 $-\pi<x<\pi$ 收敛到 $x$，在端点收敛到两侧极限的平均值 $0$。令 $x=\pi/2$，偶数项 $\sin(n\pi/2)$ 为零；当 $n=2k+1$ 时，$\sin((2k+1)\pi/2)=(-1)^k$，且 $(-1)^{n+1}=1$。于是
+$\pi/2=2\sum_{k=0}^\infty(-1)^k/(2k+1)$，两边除以 $2$ 即得结论。
+
+\section*{例 592\quad 平方函数的 Fourier 余弦系数与平方倒数和}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f(x)=x^2$ 在 $[-\pi,\pi]$ 定义并作 $2\pi$ 周期延拓。证明其 Fourier 展开是
+\[
+x^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac{(-1)^n\cos nx}{n^2},
+\]
+并由 $x=\pi$ 推出 $\sum_{n=1}^\infty1/n^2=\pi^2/6$。
+\paragraph{证明}
+$f$ 为偶函数，所以全部正弦系数为零。常数项由
+$a_0=(1/\pi)\int_{-\pi}^{\pi}x^2dx=2\pi^2/3$ 给出，故 $a_0/2=\pi^2/3$。对 $n\ge1$，分部积分两次：
+\[
+a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx
+=\frac2\pi\left[\frac{x^2\sin nx}{n}+\frac{2x\cos nx}{n^2}-\frac{2\sin nx}{n^3}\right]_0^\pi
+=\frac{4(-1)^n}{n^2}.
+\]
+系数绝对可和，且周期延拓在 $x=\pm\pi$ 连续、分段光滑，故 Fourier 级数在各点收敛到 $f$。令 $x=\pi$，有 $\cos(n\pi)=(-1)^n$，因此
+\[
+\pi^2=\frac{\pi^2}{3}+4\sum_{n=1}^\infty\frac1{n^2}.
+\]
+整理得到 $\sum n^{-2}=\pi^2/6$。这里在端点代入是合法的，因为左右周期极限同为 $\pi^2$。
+
+\section*{例 593\quad 反正切幂级数的收敛区间及端点值}
+\noindent\textbf{卷种：}仅数一/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明对 $|x|<1$ 有
+\[
+\arctan x=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+1}}{2n+1},
+\]
+并证明 $x=1$ 和 $x=-1$ 时级数仍收敛，分别求其和。不得将幂级数的内点逐项积分结论未经论证地推广到端点。
+\paragraph{证明}
+几何级数在 $|t|<1$ 满足
+\[
+\frac1{1+t^2}=\sum_{n=0}^\infty(-1)^nt^{2n}.
+\]
+固定 $r<1$，该级数在 $[-r,r]$ 一致收敛，因而可从 $0$ 到 $x$ 逐项积分，得到
+$\arctan x=\int_0^x(1+t^2)^{-1}dt
+=\sum_{n=0}^\infty(-1)^n x^{2n+1}/(2n+1)$。
+当 $x=1$ 时，级数按 Leibniz 判别法收敛；为验证其和，注意截断余项满足
+\[
+\frac1{1+t^2}-\sum_{n=0}^N(-1)^nt^{2n}
+=\frac{(-1)^{N+1}t^{2N+2}}{1+t^2}.
+\]
+在 $[0,1]$ 上积分取绝对值得余项不超过
+$\int_0^1t^{2N+2}dt=1/(2N+3)\to0$，故端点和为 $\int_0^1dt/(1+t^2)=\pi/4$。奇函数对称性立刻给 $x=-1$ 的和为 $-\pi/4$。
+
+\section*{例 594\quad 对称 Beta 型积分的指数根极限}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+对正整数 $n$，令 $I_n=\int_0^1[x(1-x)]^n\,dx$。证明
+\[
+\lim_{n\to\infty}I_n^{1/n}=\frac14.
+\]
+要求只用初等积分估计，不许调用 Laplace 渐近法或 Stirling 公式。
+\paragraph{证明}
+由恒等式 $x(1-x)=\frac14-(x-\frac12)^2\le1/4$，得
+$0<I_n\le (1/4)^n$，所以 $\limsup I_n^{1/n}\le1/4$。为给下界，任取 $0<\delta<1/2$，在
+$E_\delta=[1/2-\delta,1/2+\delta]$ 上有
+$x(1-x)\ge1/4-\delta^2>0$。故
+\[
+I_n\ge\int_{E_\delta}[x(1-x)]^n dx
+\ge2\delta(1/4-\delta^2)^n.
+\]
+两边取 $n$ 次根得到
+$I_n^{1/n}\ge(2\delta)^{1/n}(1/4-\delta^2)$；令 $n\to\infty$，有
+$\liminf I_n^{1/n}\ge1/4-\delta^2$。因 $\delta>0$ 可任意小，再令 $\delta\downarrow0$ 得 $\liminf\ge1/4$。结合上界由夹逼定理得所求极限。这一证明的关键是最大值附近固定小区间的正长度，而不是只估计单个最大点。
+
+\section*{例 595\quad 高次幂乘积的极值与积分渐近}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f_n(x)=x^n(1-x)$（$0\le x\le1$，正整数 $n$）。证明 $f_n$ 在 $x_n=n/(n+1)$ 处取得唯一正的全局最大值，求出该值，并证明 $\max_{0\le x\le1}f_n(x)\to0$ 与 $n^2\int_0^1f_n(x)\,dx\to1$。
+\paragraph{证明}
+由乘积求导，
+\[
+f_n'(x)=x^{n-1}\bigl(n-(n+1)x\bigr).
+\]
+在 $0<x<n/(n+1)$ 时括号严格正，在 $n/(n+1)<x<1$ 时严格负，因此 $f_n$ 在前一段严格递增、后一段严格递减；再注意两端点 $f_n(0)=f_n(1)=0$，可知唯一正的全局最大点恰为 $x_n=n/(n+1)$。代入得
+\[
+M_n=f_n(x_n)=\frac{n^n}{(n+1)^{n+1}}
+=\frac1{n+1}\left(\frac n{n+1}\right)^n.
+\]
+因 $0<M_n\le1/(n+1)$，故 $M_n\to0$。另一方面，直接按多项式积分，
+\[
+\int_0^1f_n(x)\,dx
+=\int_0^1(x^n-x^{n+1})\,dx
+=\frac1{n+1}-\frac1{n+2}
+=\frac1{(n+1)(n+2)}.
+\]
+于是
+$n^2\int_0^1f_n\,dx=n^2/[(n+1)(n+2)]\to1$。
+证明只用一元函数的导数与定积分，且严格区分“最大函数值趋零”与“积分的二阶缩放极限”两种结论。
+
+\section*{例 596\quad 椭圆环流与有向面积的 Green 恒等式}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a,b>0$，$C$ 为椭圆 $x^2/a^2+y^2/b^2=1$ 的逆时针正向边界。证明
+\[
+\oint_C(-y\,dx+x\,dy)=2\pi ab.
+\]
+要求分别用参数化及 Green 公式计算，并解释若反向遍历结果如何变化。
+\paragraph{证明}
+取逆时针参数化 $x=a\cos t,y=b\sin t$，$0\le t\le2\pi$。则 $dx=-a\sin t\,dt$、$dy=b\cos t\,dt$，从而
+\[
+-y\,dx+x\,dy=ab(\sin^2t+\cos^2t)\,dt=ab\,dt.
+\]
+故沿 $C$ 的积分为 $2\pi ab$。也可取平面向量场 $P=-y,Q=x$，它在整个椭圆闭域及邻域内有连续偏导，并满足 $Q_x-P_y=1-(-1)=2$。Green 公式于是给
+\[
+\oint_C P\,dx+Q\,dy
+=\iint_D2\,dxdy=2\operatorname{Area}(D)=2\pi ab.
+\]
+两种计算相符。若曲线方向改为顺时针，参数顺序反转，第二类曲线积分整体改变符号，结果为 $-2\pi ab$。方向条件是等式的必要部分，不能遗漏。
+
+\section*{例 597\quad 上半球第一类曲面积分的轴向矩}
+\noindent\textbf{卷种：}仅数一；\textbf{题型：}证明题\par
+\paragraph{题目}
+设上半球面 $S=\{(x,y,z):x^2+y^2+z^2=R^2,z\ge0\}$（$R>0$）。证明第一类曲面积分
+\[
+\iint_S z\,dS=\pi R^3
+\]
+并说明该结果不取决于球面定向。
+\paragraph{证明}
+用球坐标参数化
+$x=R\sin\theta\cos\phi,\ y=R\sin\theta\sin\phi,\ z=R\cos\theta$，
+其中 $0\le\theta\le\pi/2$、$0\le\phi\le2\pi$。偏导向量的叉积模为
+$|\mathbf r_\theta\times\mathbf r_\phi|=R^2\sin\theta$，故第一类曲面积分中
+$dS=R^2\sin\theta\,d\theta d\phi$。因此
+\[
+\iint_Sz\,dS
+=\int_0^{2\pi}\int_0^{\pi/2}
+R\cos\theta\cdot R^2\sin\theta\,d\theta d\phi
+=2\pi R^3\left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2}
+=\pi R^3.
+\]
+第一类曲面积分只用面元的正值面积，并未与法向量作点积，因此即使把参数方向反过来，叉积模与最终值仍不变。这与取向会改变符号的第二类曲面积分不同。
+
+\section*{例 598\quad Euler 型振荡微分方程的对数换元}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明在 $x>0$ 上二阶微分方程
+\[
+x^2y''+xy'+y=0
+\]
+的所有实解为 $y(x)=C_1\cos(\ln x)+C_2\sin(\ln x)$，其中 $C_1,C_2$ 任意。须证明解空间恰为二维而不仅验证两个特解。
+\paragraph{证明}
+令 $t=\ln x$（$x>0$），并写 $u(t)=y(e^t)$。链式法则给
+$u'(t)=xy'(x)$，
+$u''(t)=xy'(x)+x^2y''(x)$。因此原方程与
+\[
+u''(t)+u(t)=0
+\]
+完全等价，且 $t$ 在整个实轴变化。二阶常系数齐次方程的通解可由特征方程 $r^2+1=0$ 或直接验证基本解的线性独立性得出：
+$u(t)=C_1\cos t+C_2\sin t$。更严格地，对任意初值 $u(0),u'(0)$，右侧可唯一匹配两个常数；两解之差若初值均零，则利用常系数方程唯一性为零，所以无其他解。换回 $t=\ln x$ 得所求全部解。由于 $x=0$ 是原方程的奇点，本结论只在 $x>0$ 上陈述，没有把解不经论证地延拓到零点。
+
+\section*{例 599\quad 对数效用预算约束的唯一最优配置}
+\noindent\textbf{卷种：}仅数三；\textbf{题型：}证明题\par
+\paragraph{题目}
+在 $x>0,y>0,x+y=3$ 的预算约束下，令效用 $U(x,y)=\ln x+2\ln y$。证明 $U$ 有唯一全局最大值点 $(1,2)$，并证明在可行域内没有全局最小值。不得仅列 Lagrange 方程就声称全局最优。
+\paragraph{证明}
+由约束代入 $y=3-x$，可行变量是 $0<x<3$，目标函数化为
+$h(x)=\ln x+2\ln(3-x)$。其导数为
+\[
+h'(x)=\frac1x-\frac2{3-x}
+=\frac{3(1-x)}{x(3-x)},\qquad
+h''(x)=-\frac1{x^2}-\frac2{(3-x)^2}<0.
+\]
+故 $h$ 严格凹，$h'$ 在 $(0,1)$ 为正、在 $(1,3)$ 为负，因此唯一全局最大点是 $x=1$，对应 $y=2$。另一方面，当 $x\downarrow0$ 时 $\ln x\to-\infty$，而 $\ln(3-x)$ 有界，故 $h(x)\to-\infty$；当 $x\uparrow3$ 时 $2\ln(3-x)\to-\infty$，亦同。因可行域为开区间且函数无下界，不存在全局最小值。这也排除了把端点误当成可行解的可能。
+
+\section*{例 600\quad 对数乘积极限的 Riemann 和严格推导}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+令
+\[
+P_n=\prod_{k=1}^n\left(1+\frac{k}{n}\right)^{1/n}
+\quad(n\ge1).
+\]
+证明 $\lim_{n\to\infty}P_n=4/e$，并给出基于单调函数积分的显式误差上界 $0\le\ln P_n-\int_0^1\ln(1+x)dx\le(\ln2)/n$。
+\paragraph{证明}
+因每个因子均为正，取自然对数得到
+\[
+\ln P_n=\frac1n\sum_{k=1}^n\ln\left(1+\frac{k}{n}\right).
+\]
+记 $f(x)=\ln(1+x)$，它在 $[0,1]$ 连续严格递增。对 $I_k=[(k-1)/n,k/n]$，
+\[
+\frac1n f((k-1)/n)\le\int_{I_k}f(x)\,dx
+\le\frac1n f(k/n).
+\]
+逐段相加，注意左、右端点和相差
+$[f(1)-f(0)]/n=(\ln2)/n$，于是
+\[
+0\le\ln P_n-\int_0^1f(x)dx\le\frac{\ln2}n.
+\]
+由于 $\int_0^1\ln(1+x)dx=[(1+x)\ln(1+x)-(1+x)]_0^1=2\ln2-1$，故
+$\ln P_n\to2\ln2-1$。指数函数连续，取指数即得 $P_n\to e^{2\ln2-1}=4/e$。误差界还保证了极限转换的定量合法性。
+% END PROOF BATCH: 013-新增591-600-Fourier旋转几何与综合.tex
+% BEGIN PROOF BATCH: 014-新增601-605-积分比较与参数求导.tex
+\chapter*{扩展证明题601--605：积分比较与参数求导}\addcontentsline{toc}{chapter}{扩展证明题601--605}
+
+\section*{例 601\quad 正权重截断重心的严格单调性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $w\in C([0,1])$ 且 $w(x)>0$。对 $0<x\le1$，记 $M(x)=\frac{\int_0^x tw(t)\,dt}{\int_0^xw(t)\,dt}$。证明 $0<M(x)<x$，$M$ 严格递增，且 $\lim_{x\downarrow0}M(x)/x=1/2$。
+\paragraph{证明}
+令 $A(x)=\int_0^xtw(t)\,dt$、$B(x)=\int_0^xw(t)\,dt$。正权重给 $0<A(x)<xB(x)$，故 $0<M(x)<x$。微积分基本定理及商法则得
+\[
+M'(x)=\frac{w(x)}{B(x)^2}\int_0^x(x-t)w(t)\,dt>0,
+\]
+所以严格递增。换元 $t=xu$ 后，
+\[
+\frac{M(x)}x=\frac{\int_0^1u w(xu)\,du}{\int_0^1w(xu)\,du}.
+\]
+由于 $w$ 在 $0$ 连续且 $w(0)>0$，在 $u\in[0,1]$ 上 $w(xu)$ 一致趋于 $w(0)$，分子趋于 $w(0)/2$、分母趋于 $w(0)$，所以极限为 $1/2$。严格不等式源于区间内部的正权重，而不是假定 $w$ 单调。
+
+\section*{例 602\quad 平方根积分平均的双侧严格夹逼}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+定义 $F(x)=\int_0^x\sqrt{1+t}\,dt$（$x>0$）。证明
+\[
+\frac{x}{2}(1+\sqrt{1+x})<F(x)<x\sqrt{1+x/2}.
+\]
+须分别说明上下界的严格性。
+\paragraph{证明}
+置 $\varphi(t)=\sqrt{1+t}$。有 $\varphi''(t)=-1/[4(1+t)^{3/2}]<0$，故 $\varphi$ 严格凹。对 $0<t<x$，它严格位于连接两端点的弦之上：
+$\varphi(t)>(1-t/x)\varphi(0)+(t/x)\varphi(x)$；积分得
+$F(x)>x[1+\sqrt{1+x}]/2$。另一方面，对于 $0<t<x/2$，两点 $t,x-t$ 以 $x/2$ 为中点，严格凹性给
+$\varphi(t)+\varphi(x-t)<2\varphi(x/2)$。两边从 $0$ 积至 $x/2$ 并作代换，
+\[
+F(x)=\int_0^{x/2}[\varphi(t)+\varphi(x-t)]dt
+<x\varphi(x/2)=x\sqrt{1+x/2}.
+\]
+由于 $x>0$ 且曲率在区间内严格为负，两个积分比较均严格。
+
+\section*{例 603\quad Volterra积分方程的唯一双曲函数解}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设连续函数 $y:[0,1]\to\mathbb R$ 满足
+$y(x)=1+\int_0^x(x-t)y(t)\,dt$。证明该函数必为 $C^2$，并证明它唯一且等于 $(e^x+e^{-x})/2$。
+\paragraph{证明}
+令右侧为 $G(x)$。因 $y$ 连续，变上限求导得到
+$G'(x)=\int_0^xy(t)\,dt$ 和 $G''(x)=y(x)$。由 $y=G$ 知 $y\in C^2$，并且
+\[
+y''=y,\qquad y(0)=1,\quad y'(0)=0.
+\]
+常系数二阶微分方程的通解为 $y=C_1e^x+C_2e^{-x}$；初值给 $C_1=C_2=1/2$，因而任何连续解只能取题给形式。反过来令 $y_0=(e^x+e^{-x})/2$，构造 $H(x)=1+\int_0^x(x-t)y_0(t)dt$，则 $H''=y_0=y_0''$，且 $H(0)=y_0(0)$、$H'(0)=y_0'(0)$，所以 $H-y_0$ 是一次函数且两个初值为零，必恒为零。由此验证存在性，唯一性也已得到。
+
+\section*{例 604\quad 对数两点差商的严格上下界}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $0<a<b$。证明 $(b-a)/b<\ln b-\ln a<(b-a)/a$。进而证明 $(\ln b-\ln a)/(b-a)$ 在 $b\downarrow a$ 时的极限为 $1/a$。
+\paragraph{证明}
+微积分基本定理给
+$\ln b-\ln a=\int_a^b(dt/t)$。由于 $t\in(a,b)$ 时
+$1/b<1/t<1/a$，在长度为正的区间积分立刻得到
+\[
+\frac{b-a}{b}<\int_a^b\frac{dt}{t}<\frac{b-a}{a}.
+\]
+每个内点的不等式均严格，而两侧比较的被积函数之差连续且在内部严格正，所以积分不等式也严格。除以 $b-a>0$ 得
+$1/b<(\ln b-\ln a)/(b-a)<1/a$。固定 $a>0$，当 $b$ 从右侧趋向 $a$ 时，两个边界均趋于 $1/a$，夹逼定理给所述极限。结论也提供了对数函数右导数的独立积分证明。
+
+\section*{例 605\quad 有理参数积分的严格递减与凸性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $t>-1$，$J(t)=\int_0^1(1+tx)^{-1}dx$。证明 $J$ 严格递减且严格凸，求 $J(0)$、$J'(0)$、$J''(0)$；须说明积分号下求导的合法条件。
+\paragraph{证明}
+任取紧区间 $K\subset(-1,\infty)$。函数 $1+tx$ 在 $K\times[0,1]$ 上存在统一正下界，故被积函数及其前两阶关于参数的偏导连续且一致有界，可逐次在积分号下求导。得到
+\[
+J'(t)=-\int_0^1\frac{x}{(1+tx)^2}dx<0,\qquad
+J''(t)=2\int_0^1\frac{x^2}{(1+tx)^3}dx>0.
+\]
+严格符号由被积函数在 $x>0$ 上严格为正给出，于是分别为严格递减和严格凸。代入 $t=0$，
+$J(0)=\int_0^11dx=1$，
+$J'(0)=-\int_0^1x\,dx=-1/2$，
+$J''(0)=2\int_0^1x^2dx=2/3$。当 $t=-1$ 时右端点会产生奇性，所以论证严格限于题设开区间。
+% END PROOF BATCH: 014-新增601-605-积分比较与参数求导.tex
+% BEGIN PROOF BATCH: 015-新增606-610-符号隐函数与凸性.tex
+\chapter*{扩展证明题606--610：符号、隐函数与凸性}\addcontentsline{toc}{chapter}{扩展证明题606--610}
+
+\section*{例 606\quad 变系数线性初值问题的符号保持律}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a\in C([0,1])$，$y'+a(x)y=0$，$y(0)=c$。证明初值问题恰有一个解 $y(x)=c\exp(-\int_0^xa(t)dt)$，且若 $c\ne0$，该解在全区间内与 $c$ 同号。
+\paragraph{证明}
+令积分因子 $\mu(x)=\exp(\int_0^xa(t)dt)$，则 $\mu>0$，且微积分基本定理与链式法则给 $\mu'=a\mu$。原方程等价于
+\[
+(\mu y)'=\mu y'+\mu' y=\mu(y'+ay)=0.
+\]
+因连续可导函数导数恒零必为常数，得到 $\mu(x)y(x)=C$。由 $\mu(0)=1$、$y(0)=c$ 知 $C=c$，所以任何解只能是所列公式。将公式反向求导并检查初值，确实满足原方程，故存在且唯一。指数因子总严格为正，$c>0$ 时 $y>0$，$c<0$ 时 $y<0$；$c=0$ 时解恒为零。这完整证明了零点不发生性，且没有假定 $a$ 恒正或恒负。
+
+\section*{例 607\quad 非负积分零值的加权严格判别}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f,g\in C([a,b])$，$a<b$，且 $f\ge0$、$g>0$。证明 $\int_a^b f(x)g(x)dx=0$ 当且仅当 $f$ 在闭区间恒零；必须说明连续性为什么不可轻易删去。
+\paragraph{证明}
+若 $f\equiv0$，结论显然。反设 $f$ 不恒零，则有 $x_0\in[a,b]$ 使 $f(x_0)>0$。由连续性，可选 $\delta>0$，使 $f(x)>f(x_0)/2$ 在 $[a,b]\cap(x_0-\delta,x_0+\delta)$ 上成立；这个交集含有正长度的小区间。因 $g>0$ 且连续，在这个闭小区间上有正的最小值 $m$，因此
+\[
+\int_a^bf(x)g(x)dx
+\ge\int_{\text{该小区间}}f(x)g(x)dx
+\ge \frac{f(x_0)}2\,m\,(\text{区间长度})>0.
+\]
+与积分为零矛盾。因此只能 $f\equiv0$。若去掉连续性，可以让 $f$ 仅在某个单点为 $1$、其余为 $0$，则其积分为零但不逐点为零，说明证明依赖连续性。
+
+\section*{例 608\quad 三角差商的最优二阶比较系数}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+证明对 $0<x\le1$，
+$0<\sin x/x-\cos x<x^2/3$；并证明在所有足够小的正 $x$ 上统一成立的上界 $C x^2$ 必有 $C\ge1/3$。
+\paragraph{证明}
+求导知
+$\sin x-x\cos x=\int_0^xt\sin t\,dt$，因为左侧在 $x=0$ 为零且导数为 $x\sin x$。在 $0<t\le1$ 内，$0<\sin t<t$，故
+\[
+0<\int_0^xt\sin t\,dt<\int_0^xt^2dt=\frac{x^3}{3}.
+\]
+除以 $x>0$ 即得不等式。为了证明系数的渐近最优性，换元 $t=xu$，
+\[
+\frac{\sin x/x-\cos x}{x^2}
+=\int_0^1u^2\frac{\sin(xu)}{xu}\,du\longrightarrow\int_0^1u^2du=\frac13.
+\]
+在 $u=0$ 处以连续值 $1$ 定义 $\sin(xu)/(xu)$；当 $x\downarrow0$ 时该因子在 $[0,1]$ 上一致趋于 $1$，可将极限移入有限区间积分。故若 $C<1/3$，对充分小的正 $x$ 不可能一直成立。
+
+\section*{例 609\quad 隐式圆锥分支的曲率及严格单调性}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $a>0$，由方程 $y^2+2ay=x^2$ 选出满足 $y(0)=0$ 的连续实分支。证明该分支在全实轴唯一、为偶函数、严格凸，且 $|y'(x)|<1$。
+\paragraph{证明}
+配方得 $(y+a)^2=a^2+x^2$，故两个根为 $y=-a\pm\sqrt{a^2+x^2}$。在 $x=0$，满足 $y(0)=0$ 的根只能选正号；两个连续根分支间距 $2\sqrt{a^2+x^2}>0$，故连续分支不可能在某点跳至负号。因此
+\[
+y(x)=\sqrt{a^2+x^2}-a.
+\]
+由表达式知其为偶函数，且处处二阶可导。求导得到
+$y'(x)=x/\sqrt{a^2+x^2}$ 和
+$y''(x)=a^2/(a^2+x^2)^{3/2}>0$。因此 $y$ 严格凸，且
+$|y'(x)|=|x|/\sqrt{a^2+x^2}<1$，因为 $a>0$。正号分支的唯一性仅针对“连续且在零点取零”的要求，并非说原二次方程每点只有一个实根。
+
+\section*{例 610\quad 积分均值点对凸性的偏移判别}
+\noindent\textbf{卷种：}数一/二/三；\textbf{题型：}证明题\par
+\paragraph{题目}
+设 $f\in C^2([0,1])$，$f'(x)>0$，$f''(x)\ge0$。证明存在唯一 $c\in(0,1)$ 使 $f(c)=\int_0^1f(t)dt$，且 $c\ge1/2$；证明若 $f''$ 不恒零，则 $c>1/2$。
+\paragraph{证明}
+因为 $f'>0$，$f$ 严格递增，有
+$f(0)<\int_0^1f(t)dt<f(1)$，故介值定理给出 $c\in(0,1)$，严格单调性保证唯一。由 $f''\ge0$ 知 $f$ 凸，对任意 $t\in[0,1/2]$，中点不等式为
+$f(t)+f(1-t)\ge2f(1/2)$。从 $0$ 到 $1/2$ 积分得
+$\int_0^1f(t)dt\ge f(1/2)$，所以 $c\ge1/2$。若 $f''$ 连续、非负且不恒零，则在某个内部开区间上严格正。这意味着 $f$ 不是整个 $[0,1]$ 上的仿射函数；因此上述凸函数的配对中点不等式在一组正长度的 $t$ 上严格（否则对所有配对弦都线性，迫使 $f$ 仿射），积分严格大于 $f(1/2)$。于是 $f(c)>f(1/2)$，严格递增性给 $c>1/2$。
+% END PROOF BATCH: 015-新增606-610-符号隐函数与凸性.tex

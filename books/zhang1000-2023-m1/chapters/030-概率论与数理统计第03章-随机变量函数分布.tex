@@ -1,0 +1,215 @@
+% >>> SOURCE chapters/概率论与数理统计/134-第三章函数分布强化1至13巩固1至2物理135至136页.tex
+\section{概率论与数理统计第三章：一维随机变量函数的分布（物理135—136页）}
+\problem{概率论与数理统计·第三章·强化训练·选择(1)}{135}
+设随机变量 $X$ 服从 $(0,1)$ 上的均匀分布，令 $Y=-\ln X$。$Y$ 服从（A）几何分布；（B）标准正态分布；（C）$t$分布；（D）指数分布。
+\end{tcolorbox}
+\begin{solution}
+对 $y\ge0$，$P(Y\le y)=P(X\ge e^{-y})=1-e^{-y}$，对$y<0$概率为0。因此 $\boxed{Y\sim\operatorname{Exp}(1)}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·选择(2)}{135}
+设 $X\sim U[-1,1]$，$Y=g(X)$，其中 $g(x)=\begin{cases}\sqrt x,&0\le x\le1,\\0,&-1\le x<0.\end{cases}$ 求 $Y$ 的分布函数的间断点个数。（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+若 $y<0$，则 $P(Y\le y)=0$。若 $0\le y<1$，两段定义合起来给出
+$\{Y\le y\}=\{X\le y^2\}$，故 $P(Y\le y)=(1+y^2)/2$。
+当 $y\ge1$ 时，此概率为 $1$。因此
+\[
+F_Y(y)=\begin{cases}
+0,&y<0,\\
+(1+y^2)/2,&0\le y<1,\\
+1,&y\ge1.
+\end{cases}
+\]
+在 $0$ 处由 $0$ 跳至 $1/2$，在 $1$ 处左极限与函数值相等，其他各处连续。
+所以恰有一个间断点，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·选择(3)}{135}
+设 $X\sim N(0,1)$、$Y=X+|X|$，求 $Y$ 的分布函数间断点的个数。（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+由 $Y=0$（$X\le0$）和 $Y=2X$（$X>0$），
+对 $y\ge0$ 有 $\{Y\le y\}=\{X\le y/2\}$。
+若记标准正态分布函数为 $\Phi$，得到
+$F_Y(y)=0$（$y<0$），$F_Y(y)=\Phi(y/2)$（$y\ge0$）。
+$F_Y(0-)=0$ 而 $F_Y(0)=1/2$。由于 $\Phi$ 连续，唯一间断点为 $0$，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·选择(4)}{135}
+设 $X\sim N(\mu,\sigma^2)$，$F$ 为其分布函数，令 $Y=F(X)$，则 $Y$ 的分布函数（A）处处可导；（B）恰1个不可导点；（C）恰2个不可导点；（D）恰3个不可导点。
+\end{tcolorbox}
+\begin{solution}
+非退化正态分布的分布函数 \(F\) 连续严格递增，且值域为 \((0,1)\)。
+于是对 \(0<y<1\)，
+\[
+P(F(X)\le y)=P(X\le F^{-1}(y))=F(F^{-1}(y))=y.
+\]
+当 \(y\le0\) 时该概率为 \(0\)，当 \(y\ge1\) 时为 \(1\)。
+所以 \(F(X)\) 的分布函数在 \((0,1)\) 内斜率为 \(1\)，在区间外斜率为 \(0\)，
+恰在 \(0\) 与 \(1\) 处左右导数不同，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·填空(5)}{135}
+设 $X$ 是 $[0,1]$ 上的连续型随机变量，$P(X\le0.3)=0.8$，$Y=1-X$，若 $P(Y\le c)=0.2$，求常数 $c$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+因 \(X\) 无原子，\(P(Y\le c)=P(X\ge1-c)=1-F_X(1-c)\)。
+由 \(F_X(0.3)=0.8\)，得 \(\boxed{c=0.7}\) 是一个解。
+题给条件的全部解为 \(\{c:F_X(1-c)=0.8\}\)，未必只有一个。
+例如取 \(X\) 为权重分别为 \(0.8\) 和 \(0.2\) 的 \(U(0,0.3)\) 与 \(U(0.6,1)\) 的混合，
+此时 \(F_X(t)=0.8\) 对所有 \(t\in[0.3,0.6]\) 成立，因此 \(c\in[0.4,0.7]\) 都满足条件。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·填空(6)}{135}
+设 $X\sim U(0,2)$、$Y=X^2$。求 $Y$ 在 $(0,4)$ 内的概率密度\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+$X\in(0,2)$ 几乎必然，故 $Y\in(0,4)$ 几乎必然。
+对 $0<y<4$，因平方在 $(0,2)$ 单调递增，
+$F_Y(y)=P(X\le\sqrt y)=\sqrt y/2$。
+该式在 $y\downarrow0$ 和 $y\uparrow4$ 时分别趋于 $0$ 和 $1$，与外侧常值相接。
+求导得 $\boxed{f_Y(y)=1/(4\sqrt y),\quad 0<y<4}$，区间外可取零。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(7)(1))}{135}
+设 $X$ 服从参数为1的指数分布，$Y=\max\{X,1\}$。求 $Y$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+$Y\ge1$，所以$y<1$时$F_Y(y)=0$；$y\ge1$时$\{Y\le y\}=\{X\le y\}$，故$\boxed{F_Y(y)=1-e^{-y}}$。合写为 $F_Y(y)=\begin{cases}0,&y<1,\\1-e^{-y},&y\ge1.\end{cases}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(7)(2))}{135}
+设 $X$ 服从参数为1的指数分布，$Y=\max\{X,1\}$。求 $P(Y=1)$。
+\end{tcolorbox}
+\begin{solution}
+$Y=1$当且仅当$X\le1$，故$\boxed{P(Y=1)=1-e^{-1}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(8)(1))}{135}
+设 $F_X(x)=\begin{cases}0,&x<0,\\x/2,&0\le x<1,\\1,&x\ge1.\end{cases}$求 $P(X=0)$、$P(X=1)$。
+\end{tcolorbox}
+\begin{solution}
+CDF在0处无跳跃，$P(X=0)=0$；在1处由左极限$1/2$跃至1，得$\boxed{P(X=1)=1/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(8)(2))}{135}
+设 $F_X(x)=\begin{cases}0,&x<0,\\x/2,&0\le x<1,\\1,&x\ge1.\end{cases}$求 $E(X)$。
+\end{tcolorbox}
+\begin{solution}
+$X$在$(0,1)$有密度$1/2$，在1点有原子$1/2$，故
+$\boxed{E(X)=\int_0^1 x(1/2)\,dx+1(1/2)=3/4}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(8)(3))}{135}
+设 $F_X(x)=\begin{cases}0,&x<0,\\x/2,&0\le x<1,\\1,&x\ge1.\end{cases}$令 $Y=F_X(X)$，求 $Y$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+若 $0\le X<1$，则 $Y=X/2$；若 $X=1$，则 $Y=1$。
+由题给分布函数，$P(0\le X<1)=1/2$，其余质量 $1/2$ 在 $X=1$ 处。
+所以 $0\le y<1/2$ 时，$P(Y\le y)=P(X\le2y)=y$；
+$1/2\le y<1$ 时，该事件包含全部 $X<1$ 的质量，概率为 $1/2$。
+结合两端得到
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y<0,\\
+y,&0\le y<1/2,\\
+1/2,&1/2\le y<1,\\
+1,&y\ge1 .
+\end{cases}}
+\]
+在 $1/2$ 处连续，在 $1$ 处跳跃 $1/2$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(9)}{135}
+设连续型随机变量 $X$ 的概率密度 $f(x)$ 为偶函数。证明 $-X$ 与 $X$ 具有相同概率密度。
+\end{tcolorbox}
+\begin{solution}
+设$Y=-X$，由一维变量变换公式$f_Y(y)=f_X(-y)\,|-1|=f_X(-y)$。因$f_X$是偶函数，$f_X(-y)=f_X(y)$，证明完毕。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(10)}{135}
+设离散型随机变量 $X$ 的分布函数
+$F_X(x)=\begin{cases}
+0,&x<-2,\\
+0.2,&-2\le x<-1,\\
+0.35,&-1\le x<0,\\
+0.6,&0\le x<1,\\
+1,&x\ge1.
+\end{cases}$
+令 $Y=|X+1|$，求 $Y$ 的分布律。（题干跨PDF物理135—136页。）
+\end{tcolorbox}
+\begin{solution}
+$X=-2,-1,0,1$的概率分别为$0.2,0.15,0.25,0.40$。变换$|X+1|$将$-1$映至0，将$-2$和0都映至1，将1映至2。故
+$\boxed{P(Y=0)=0.15,\quad P(Y=1)=0.45,\quad P(Y=2)=0.40}$，和为1。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(11)}{136}
+已知 $f_X(x)=\begin{cases}\dfrac1{x+1},&0<x<e-1,\\0,&\text{其他}.\end{cases}$ 求 $Y=\sqrt X$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+变换$x=y^2$，$dx/dy=2y$，支持集为$0<y<\sqrt{e-1}$，故
+$\boxed{f_Y(y)=\begin{cases}\dfrac{2y}{1+y^2},&0<y<\sqrt{e-1},\\0,&\text{其他}.\end{cases}}$。积分$\ln(1+y^2)|_0^{\sqrt{e-1}}=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(12)}{136}
+设 $X$ 服从参数为$\lambda$的指数分布，求 $Y=1-e^{-\lambda X}$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+当$0<y<1$，由单调变换
+$F_Y(y)=P(X\le-\ln(1-y)/\lambda)=1-e^{\ln(1-y)}=y$。所以$Y\sim U(0,1)$，$\boxed{f_Y(y)=1\ (0<y<1)}$，其他处为0。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·强化训练·解答(13)}{136}
+设 $X$ 的概率密度
+$f_X(x)=\begin{cases}\dfrac1{3\sqrt[3]{x^2}},&1\le x<8,\\0,&\text{其他},\end{cases}$
+$F_X$是其分布函数，求 $Y=F_X(X)$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+在 $1\le x<8$ 时，
+$F_X(x)=\int_1^x (3t^{2/3})^{-1}\,dt=x^{1/3}-1$。
+而 $X$ 在 $[1,8)$ 内取值的概率为 $1$，故在 $0\le y<1$ 时，
+\[
+P(F_X(X)\le y)=P(X\le(1+y)^3)
+=F_X((1+y)^3)=y .
+\]
+因 $Y$ 几乎必然取值于 $[0,1)$，所求分布函数为
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y<0,\\
+y,&0\le y<1,\\
+1,&y\ge1 .
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第三章·巩固提高·选择(1)}{136}
+设随机变量 $X$ 与 $-X$ 服从同一均匀分布 $U[a,b]$，已知其密度 $f(x)$ 的平方 $f^2(x)$ 也是概率密度，求$b$。（A）$-\frac12$；（B）$\frac12$；（C）$-2$；（D）2。
+\end{tcolorbox}
+\begin{solution}
+同分布使区间对称，即$a=-b$、$b>0$。原密度在$[-b,b]$为$1/(2b)$，平方的积分为$2b/(4b^2)=1/(2b)$，归一化得$\boxed{b=1/2}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·巩固提高·解答(2)(1))}{136}
+设 $P(X=1)=0.1$、$P(X=2)=0.2$、$P(X=3)=0.3$、$P(X=4)=0.4$，令 $Y=\frac12[1+(-1)^X]$。求 $Y$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+奇数$X$使$Y=0$，偶数$X$使$Y=1$，故
+$\boxed{P(Y=0)=0.1+0.3=0.4,\quad P(Y=1)=0.2+0.4=0.6}$。
+\end{solution}
+
+\problem{概率论与数理统计·第三章·巩固提高·解答(2)(2))}{136}
+若 $X\sim B(n,p)$，求 $X$ 取偶数值的概率。
+\end{tcolorbox}
+\begin{solution}
+对所有整数 $k$，$(1+(-1)^k)/2$ 是 $k$ 为偶数的指标。
+当 $0<p<1$ 时，由二项式定理，
+\[
+\mathbb E[(-1)^X]=\sum_{k=0}^{n}\binom nk(-p)^k(1-p)^{n-k}
+=(1-2p)^n .
+\]
+取指标的期望即得 $\boxed{P(X\text{ 为偶数})=[1+(1-2p)^n]/2}$。
+当 $p=0$ 或 $p=1$ 时，$X$ 分别恒为 $0$ 或 $n$，代入公式同样一致。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/134-第三章函数分布强化1至13巩固1至2物理135至136页.tex

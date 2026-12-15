@@ -1,0 +1,389 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/107-大数定律中心极限定理-选择973至978.tex
+\section{大数定律与中心极限定理：选择973—978}
+
+\problem{选择973}{492}
+$X_i\sim B(i,0.1)$（$i=1,\ldots,15$）相互独立。利用切比雪夫不等式估计 $P(8<\sum_{i=1}^{15}X_i<16)$，选择正确结论：
+\par\noindent (A) $\le0.675$\quad (B) $\le0.325$\quad (C) $\ge0.675$\quad (D) $\ge0.325$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：D。}令 $S=\sum_{i=1}^{15}X_i$。独立性给
+\[
+ ES=\sum_{i=1}^{15}0.1i=12,\qquad
+ DS=\sum_{i=1}^{15}i\cdot0.1\cdot0.9=10.8.
+\]
+事件 $8<S<16$ 等价于 $|S-12|<4$。切比雪夫不等式给
+\[
+ P(8<S<16)\ge1-\frac{DS}{4^2}=1-\frac{10.8}{16}
+ =\boxed{0.325}.
+\]
+本题要求的是\textbf{由该不等式得出的保守下界}，不能把0.325当成实际精确概率。
+\end{solution}
+
+\problem{选择974}{492}
+$X_1,\ldots,X_n$ 独立同分布，$n$ 充分大。哪种分布使 $\sum_{i=1}^nX_i$ 近似服从正态分布？
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+ \item $P(X_i=c)=1$；
+ \item $P(X_i=k)=2^{-k}$，$k=1,2,\ldots$；
+ \item $f(x)=1/[\pi(1+x^2)]$，$x\in\mathbb R$；
+ \item $f(x)=2/x^3$（$x\ge1$），其余为0。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}经典独立同分布CLT要求 $0<DX_i<\infty$。(A) $DX_i=0$，总和恒等于 $nc$，没有非退化正态近似。(B) 为几何型分布，归一化求和可得
+\[
+ EX_i=\sum_{k\ge1}k2^{-k}=2,\quad
+ EX_i^2=\sum_{k\ge1}k^22^{-k}=6,\quad DX_i=6-4=2,
+\]
+符合CLT。(C) 柯西分布连一阶矩都不存在，而且独立柯西之和仍为柯西。(D) $EX_i=2$，但 $EX_i^2=2\int_1^\infty x^{-1}\,dx=\infty$，方差不存在。因此仅(B)符合本题所问的经典CLT条件。
+\end{solution}
+
+\problem{选择975}{493}
+$X\sim B(n,p)$，$0<p<1$，$n$ 充分大。下列不正确的是：
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+ \item $(X-p)/\sqrt{p(1-p)}\overset{\text{近似}}\sim N(0,1)$；
+ \item $X/n\overset{\text{近似}}\sim N(p,p(1-p)/n)$；
+ \item $X\overset{\text{近似}}\sim N(np,np(1-p))$；
+ \item $X/n$ 依概率趋于 $p$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：A。}把二项变量写成 $n$ 个独立Bernoulli$(p)$变量之和，$EX=np$、$DX=np(1-p)$。中心极限定理给出\textbf{正确的标准化}：
+\[
+ \boxed{\frac{X-np}{\sqrt{np(1-p)}}\xrightarrow{\mathrm d}N(0,1)}.
+\]
+(A)错把中心写为 $p$ 而非 $np$，标准差也少了 $\sqrt n$。切比雪夫不等式给出 $X/n\xrightarrow{\mathrm P}p>0$，所以 $X$ 以及 (A) 的标准化式都依概率趋向正无穷。将CLT作仿射变换得到(B)、(C)的常用大样本近似。具体地，
+$P(|X/n-p|\ge\varepsilon)\le p(1-p)/(n\varepsilon^2)\to0$ 证明(D)，而 (B)、(C) 中的正态参数随 $n$ 变化。
+\end{solution}
+
+\problem{选择976}{493}
+$X_1,\ldots,X_{32}$ 独立且服从率参数2的指数分布，令 $S=\sum X_i$、$a=P(S\le16)$、$b=P(S\ge12)$。比较 $a,b$：
+\par\noindent (A) $a>b$\quad (B) $a<b$\quad (C) $a=b$\quad (D) $a+b\le1$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}有 $ES=32/2=16$、$DS=32/2^2=8$。CLT正态近似给
+\[
+ a\approx\Phi(0)=\frac12,\qquad
+ b\approx1-\Phi\!\left(\frac{12-16}{\sqrt8}\right)
+ =\Phi(\sqrt2)\approx0.9213>\frac12.
+\]
+为避免仅凭近似决定严格不等式，还可用\textbf{整数形状Gamma分布}的精确尾概率公式（积分分部32次）：
+\[
+ a=1-e^{-32}\sum_{k=0}^{31}\frac{32^k}{k!},\qquad
+ b=e^{-24}\sum_{k=0}^{31}\frac{24^k}{k!}.
+\]
+有限和给出 $0.52<a<0.53$、$0.93<b<0.94$，从而确实 $a<b$。若要只用有理运算核查这两个区间，可对 $t\in\{24,32\}$ 取
+\[
+ A_t=\sum_{j=0}^{100}\frac{t^j}{j!},\qquad
+ A_t<e^t<A_t+\frac{t^{101}}{101!}\frac1{1-t/102}.
+\]
+上界来自截断后相邻项之比至多 $t/102$。将这两个界取倒数并代入精确尾概率即可。
+\end{solution}
+
+\problem{选择977}{493}
+$X_1,X_2,\ldots$ 独立同分布于 $U[0,1]$。当 $n$ 充分大时，$n^{-1}\sum_{i=1}^nX_i^2$ 近似服从：
+\par\noindent (A) $N(1/2,1/(12n))$\quad (B) $N(1/2,7/(12n))$\par\noindent
+(C) $N(1/3,4/(45n))$\quad (D) $N(1/3,14/(45n))$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}令 $Y_i=X_i^2$，则 $Y_i$ 仍独立同分布，
+\[
+ EY_i=\int_0^1x^2\,dx=\frac13,\quad
+ EY_i^2=\int_0^1x^4\,dx=\frac15,\quad
+ DY_i=\frac15-\frac19=\frac4{45}.
+\]
+CLT给 $\sqrt n(\bar Y-1/3)\xrightarrow{\mathrm d}N(0,4/45)$，故 $\bar Y$ 的大样本近似分布为
+\[\boxed{N\left(\frac13,\frac4{45n}\right)}.\]
+\end{solution}
+
+\problem{选择978}{494}
+$X_i$ 独立同分布，$EX_i=\mu$、$DX_i=\sigma^2>0$。对任意 $\varepsilon>0$，令
+\[
+ a=\lim_{n\to\infty}P\left(\left|\sum_{i=1}^nX_i-n\mu\right|\ge\varepsilon\right),\quad
+ b=\lim_{n\to\infty}P\left(\left|\frac1n\sum_{i=1}^nX_i-\mu\right|\ge\varepsilon\right).
+\]
+(A) $a=b=0$\quad (B) $a=0,b=1$\quad (C) $a=1,b=0$\quad (D) $a=b=1$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}记 $S_n=\sum X_i$，由CLT，$Z_n=(S_n-n\mu)/(\sigma\sqrt n)\xrightarrow{\mathrm d}Z\sim N(0,1)$。对任意固定 $\delta>0$，当 $n$ 足够大时 $\varepsilon/(\sigma\sqrt n)<\delta$，于是
+\[
+ P\left(|Z_n|<\frac\varepsilon{\sigma\sqrt n}\right)
+ \le P(|Z_n|\le\delta).
+\]
+右侧趋于 $P(|Z|\le\delta)$，故左侧的上极限不超过该值。令 $\delta\downarrow0$，标准正态在0处无原子，得左侧趋于0，故 $a=1$。另一方面切比雪夫不等式给
+\[
+ 0\le P(|S_n/n-\mu|\ge\varepsilon)
+ \le\frac{\sigma^2}{n\varepsilon^2}\to0,
+\]
+故 $b=0$。此处显式处理了CLT中\textbf{随 $n$ 缩小的阈值}，避免直接把变动阈值代入分布收敛公式。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/107-大数定律中心极限定理-选择973至978.tex
+
+% >>> SOURCE chapters/概率论/108-大数定律中心极限定理-填空979至984.tex
+\section{大数定律与中心极限定理：填空979—984}
+
+\problem{填空979}{494}
+以往统计资料表明某办公室电话每天平均呼唤10次。试用切比雪夫不等式估计 $P(5<X<15)$ 的下界。
+\end{tcolorbox}
+\begin{solution}
+\textbf{题设条件不足，不能无条件填入书后0.6。}原题只给 $EX=10$，没有给 $DX$ 或分布。切比雪夫不等式一般只能给
+\[
+ P(5<X<15)=P(|X-10|<5)\ge\max\left\{0,1-\frac{DX}{25}\right\}.
+\]
+若\textbf{额外假设}每天呼唤数服从参数10的泊松分布，则 $DX=EX=10$，得到书后意图答案
+\[\boxed{P(5<X<15)\ge1-\frac{10}{25}=0.6\quad\text{（须补充泊松模型）}}.\]
+原题本身没有这个前提：例如令 $P(X=0)=1/3$、$P(X=15)=2/3$，则 $X$ 为非负整数、$EX=10$，但 $P(5<X<15)=0$。因此仅凭原文能保证的普遍下界是0。此题已标\textbf{正式勘误待审}，不可将条件补全伪装成原题。
+\end{solution}
+
+\problem{填空980}{494}
+$EX=2,EY=3,DX=4,DY=16,E(XY)=14$。利用切比雪夫不等式估计 $P(|3X-2Y|<3)$ 的下界。
+\end{tcolorbox}
+\begin{solution}
+令 $Z=3X-2Y$，有 $EZ=3\cdot2-2\cdot3=0$。由 $\operatorname{Cov}(X,Y)=E(XY)-EX\,EY=14-6=8$，
+\[
+ DZ=9DX+4DY-12\operatorname{Cov}(X,Y)
+ =36+64-96=4.
+\]
+故
+\[
+\boxed{P(|3X-2Y|<3)=P(|Z-EZ|<3)\ge1-\frac{DZ}{3^2}=\frac59}.
+\]
+相关系数为 $8/(2\cdot4)=1$，给定矩彼此相容（存在完全线性相关的模型），没有隐含矛盾。
+\end{solution}
+
+\problem{填空981}{495}
+$X$ 的密度 $f$ 是偶函数，$DX=1$。若由切比雪夫不等式估计得 $P(|X|<\varepsilon)\ge0.96$，求 $\varepsilon$。
+\end{tcolorbox}
+\begin{solution}
+由密度偶对称且二阶矩有限，$EX=0$。切比雪夫给
+\[P(|X|<\varepsilon)\ge1-\frac1{\varepsilon^2}.\]
+若要求\textbf{仅靠这条估计保证下界不低于0.96}，则需
+$1-1/\varepsilon^2\ge0.96$，即 $\varepsilon\ge5$，因此\textbf{最小可选值}为
+\[\boxed{\varepsilon_{\min}=5}.\]
+\textbf{表述精度：}原题未说“最小”或“切比雪夫下界恰为0.96”，所以 $\varepsilon$ 不是唯一的；任意 $\varepsilon\ge5$ 均满足此保证，而原始概率也可能在更小的 $\varepsilon$ 时达到0.96。书后“5”应理解为最小的切比雪夫保证阈值。
+\end{solution}
+
+\problem{填空982}{495}
+$X\sim B(n,p)$。已知“由切比雪夫不等式估计 $P(8<X<16)\ge1/2$”，求 $n$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原题信息不足，$n$ 不唯一。}题面未给 $p$，也未规定区间中点12必须等于均值 $np$，更未要求切比雪夫下界\textbf{恰等于} $1/2$。例如：
+\[
+\begin{array}{c|c|c|c}
+ (n,p)&EX&DX&\text{切比雪夫保证}\\ \hline
+ (24,\frac12)&12&6&P(8<X<16)\ge1-6/16=5/8\\
+ (36,\frac13)&12&8&P(8<X<16)\ge1-8/16=1/2
+\end{array}
+\]
+两组均满足原文，$n$ 却不同。书后给 $\boxed{n=36}$ 是在\textbf{额外指定} $np=12$、$np(1-p)=8$（即切比雪夫下界恰为1/2）时由 $p=1/3$ 得到的一个可行值，\textbf{不能作为题干的唯一答案}。进一步，若只补充 $np=12$，则切比雪夫下界为 $1-\frac34(1-12/n)$。令它不低于 $1/2$ 得 $n\le36$；在 $0<p<1$ 的二项模型下，$p=12/n$ 又要求 $n>12$，故 $n=13,\ldots,36$ 都可。
+\end{solution}
+
+\problem{填空983}{495}
+系统由100个独立同型元件组成，各元件运行期间损坏概率0.10。系统正常至少需要84个元件工作。用中心极限定理估计系统正常的概率。
+\end{tcolorbox}
+\begin{solution}
+设工作元件数为 $N$，则 $N\sim B(100,0.9)$，$EN=90$、$DN=9$。按原书\textbf{不加连续性修正}的正态近似，
+\[
+ P(N\ge84)\approx P\left(Z\ge\frac{84-90}{3}\right)
+ =\Phi(2)\approx\boxed{0.9772}.
+\]
+\textbf{近似精度审校：}本题离散边界为“$\ge84$”，用连续性修正阈值83.5可得 $\Phi(6.5/3)\approx0.9849$；二项分布精确尾和
+$\sum_{k=84}^{100}\binom{100}{k}0.9^k0.1^{100-k}\approx0.9794$。三者不应混同，书后0.9772是指定的\textbf{无连续性修正CLT近似}，并非精确概率。
+\end{solution}
+
+\problem{填空984}{496}
+$X_1,\ldots,X_{100}$ 相互独立，每个 $X_i$ 以各 $1/2$ 的概率取 $e$ 与 $e^2$。利用中心极限定理估计 $P(X_1\cdots X_{100}<e^{150})$。
+\end{tcolorbox}
+\begin{solution}
+令 $Y_i=\ln X_i$，则 $Y_i$ 独立且各以 $1/2$ 概率取1或2，$EY_i=3/2$、$DY_i=1/4$。于是 $S=\sum_{i=1}^{100}Y_i$ 均值150、方差25，
+\[
+ P\left(\prod_{i=1}^{100}X_i<e^{150}\right)
+ =P(S<150)\approx\Phi\!\left(\frac{150-150}{5}\right)
+ =\boxed{\frac12}\quad\text{（未作连续性修正的CLT）}.
+\]
+\textbf{离散性提示：}因 $S=100+K$，$K\sim B(100,1/2)$，严格不等号实际要求 $K\le49$。由对称性，精确概率为
+\[
+ P(K\le49)=\frac{1-P(K=50)}2
+ =\frac12-\frac{\binom{100}{50}}{2^{101}}\approx0.4602.
+\]
+书后0.5是题目要求的正态近似而不是精确值；恰在中心处的原子质量不可忽略，须标注近似误差。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/108-大数定律中心极限定理-填空979至984.tex
+
+% >>> SOURCE chapters/概率论/109-大数定律-解答985至990.tex
+\section{大数定律与中心极限定理：解答985—990}
+
+\problem{解答985}{496}
+设连续型随机变量 $X\ge0$，并且 $EX<\infty$。证明对任意 $\varepsilon>0$，马尔可夫不等式
+\[
+ P(X\ge\varepsilon)\le\frac{EX}{\varepsilon}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设 $f$ 为概率密度，$X\ge0$ 使其在负半轴上的密度可取0。对任意 $\varepsilon>0$，
+在事件 $\{X\ge\varepsilon\}$ 上 $1\le X/\varepsilon$，故
+\[
+ \begin{aligned}
+ P(X\ge\varepsilon)
+ &=\int_\varepsilon^\infty f(x)\,\mathrm dx
+ \le\frac1\varepsilon\int_\varepsilon^\infty xf(x)\,\mathrm dx\\
+ &\le\frac1\varepsilon\int_0^\infty xf(x)\,\mathrm dx
+ =\boxed{\frac{EX}{\varepsilon}}.
+ \end{aligned}
+\]
+本证明没有要求 $DX$ 存在，也不依赖分布的具体形式。其本质是逐点不等式
+$\mathbf1_{\{X\ge\varepsilon\}}\le X/\varepsilon$ 后取期望；因此还可推广到非负离散型与混合型变量。
+
+等号成立当且仅当
+$X/\varepsilon-\mathbf1_{\{X\ge\varepsilon\}}=0$ 几乎处处，
+即 $P(X\in\{0,\varepsilon\})=1$。题设连续型随机变量无法满足
+此条件，故在题设下不等式严格成立。
+\end{solution}
+
+\problem{解答986}{496}
+$X\sim\mathrm B(100,0.2)$，利用中心极限定理求
+$P(14\le X\le30)$ 的近似值。
+\end{tcolorbox}
+\begin{solution}
+$EX=100(0.2)=20$，$DX=100(0.2)(0.8)=16$。
+写 $X$ 为100个独立伯努利变量之和，故按经典中心极限定理
+$(X-20)/4$ 的分布近似标准正态。按\textbf{书后不作连续性修正的约定}，
+\[
+ \begin{aligned}
+ P(14\le X\le30)
+ &\approx\Phi\left(\frac{30-20}{4}\right)
+          -\Phi\left(\frac{14-20}{4}\right)\\
+ &=\boxed{\Phi(2.5)-\Phi(-1.5)\approx0.9270}.
+ \end{aligned}
+\]
+需区别近似与精确概率：原题精确值为
+$\sum_{k=14}^{30}\binom{100}{k}0.2^k0.8^{100-k}\approx0.9470$。
+连续性修正以13.5和30.5为阈值，得到 $\Phi(2.625)-\Phi(-1.625)\approx0.9436$。
+\end{solution}
+
+\problem{解答987}{497}
+检验一件产品先耗10秒，有时还需再检10秒；每件需复检的概率为 $1/2$。
+求8小时内至少检查完1900件产品的概率。
+\end{tcolorbox}
+\begin{solution}
+\textbf{建模条件待审：}原扫描只给每件复检概率 $1/2$，并未明确不同产品是否独立；书后正态近似必须补充“各件复检决定相互独立”这一假设。按此假设，令第 $i$ 件所需时间 $T_i$，则
+$P(T_i=10)=P(T_i=20)=1/2$，
+$ET_i=15$ 秒，$DT_i=25$ 秒。完成1900件的总时间
+$S=\sum_{i=1}^{1900}T_i$ 满足
+\[
+ ES=28500,\qquad DS=47500,\qquad 8\text{小时}=28800\text{秒}.
+\]
+因此按中心极限定理，近似概率为
+\[
+ \boxed{P(S\le28800)\approx
+ \Phi\left(\frac{28800-28500}{\sqrt{47500}}\right)
+ =\Phi\left(\frac6{\sqrt{19}}\right)\approx0.9157}.
+\]
+书后物理第501页给出0.9162，对应先把标准化值约为1.38再查表。若 $K$ 为1900件中的复检数，则完成条件为 $19000+10K\le28800$，即 $K\le980$。因此连续性修正用阈值 $980.5$，给出 $\Phi(30.5/\sqrt{475})\approx0.9192$。若所有产品同时复检或同时不复检，且两情形等可能，各件边缘概率仍为 $1/2$，但8小时内完成的概率为 $1/2$。
+
+独立模型下 $K\sim B(1900,1/2)$，也可写出精确概率
+\[
+P(S\le28800)=2^{-1900}\sum_{k=0}^{980}\binom{1900}{k}
+\approx0.91916767.
+\]
+该数值对应包含 $K=980$ 的完成条件。
+\end{solution}
+
+\problem{解答988}{497}
+生产线组装每件产品的时间相互独立，均为指数分布，平均组装时间10分钟。
+利用中心极限定理估算组装100件产品耗时15—20小时的概率。
+\end{tcolorbox}
+\begin{solution}
+指数分布速率 $\lambda=1/10$（每分钟），单件时间 $T_i$ 的均值为10分钟、方差为100平方分钟。
+总耗时 $S_{100}=\sum_{i=1}^{100}T_i$ 的均值为1000、方差为10000，故
+\[
+ \begin{aligned}
+ P(900<S_{100}<1200)
+ &\approx P\left(-1<
+ \frac{S_{100}-1000}{100}<2\right)\\
+ &=\boxed{\Phi(2)-\Phi(-1)\approx0.8186}.
+ \end{aligned}
+\]
+原书按四位标准正态表给0.8185，属于表值舍入差异。
+精确分布实际上是形状100、速率0.1的Gamma分布；此题明确要求中心极限定理近似，不能将正态分布等式当作有限100件的精确等式。
+\end{solution}
+
+\problem{解答989}{498}
+一大批元件中次品占 $1/6$。从中随机取 $n$ 件，希望样本次品比例与 $1/6$ 的差不超过0.01的概率至少0.95。问至少应取多少件？
+\end{tcolorbox}
+\begin{solution}
+\textbf{模型界限：}书后采用各件独立、次品概率 $p=1/6$ 的伯努利抽样，即 $K\sim\mathrm B(n,1/6)$。若真从某有限批次\emph{不放回}抽取，应是超几何分布并需给总体容量；原题未给容量，因此“至少”是\textbf{二项/正态近似模型下的样本量建议}，不是无条件的精确整数最优值。
+
+设 $\hat p=K/n$，则 $E\hat p=p$、$D\hat p=p(1-p)/n=5/(36n)$。
+按中心极限定理，要求
+\[
+ P(|\hat p-p|\le0.01)
+ \approx 2\Phi\left(\frac{0.01\sqrt n}{\sqrt{5/36}}\right)-1
+ \ge0.95.
+\]
+故
+\[
+ \frac{0.06\sqrt n}{\sqrt5}\ge z_{0.975}\approx1.96
+ \ \Longrightarrow\
+ n\ge \frac{5(1.96)^2}{(0.06)^2}=5335.56\ldots .
+\]
+按书后 $1.96$ 分位数约定，整数向上取整为
+\[
+ \boxed{n_{\min}^{\text{正态近似}}\approx5336}.
+\]
+在同一二项模型下，若要求\emph{精确}的最小样本量，令
+\[
+L_n=\left\lceil\frac{47n}{300}\right\rceil,qquad
+U_n=\left\lfloor\frac{53n}{300}\right\rfloor.
+\]
+需检验 $20\sum_{k=L_n}^{U_n}\binom nk 5^{n-k}\ge 19\cdot6^n$。逐一从 $n=1$ 起按整数比较，首次成立于 $\boxed{n=5253}$，此时区间为 $[823,928]$，概率约为 $0.9502862$。计算可由首项 $w_{L_n}=\binom n{L_n}5^{n-L_n}$ 开始，按 $w_{k+1}=w_k(n-k)/(5(k+1))$ 递推并精确累加。区间端点随 $n$ 离散移动，故逐一比较可避免预设概率关于 $n$ 单调。
+\end{solution}
+
+\problem{解答990（I）}{498}
+某电站服务10000户，假设高峰时各户是否用电相互独立，每户用电概率0.9。
+利用中心极限定理估计同时用电户数不少于9030的概率。
+\end{tcolorbox}
+\begin{solution}
+令 $K$ 为同时用电户数，则 $K\sim\mathrm B(10000,0.9)$，
+$EK=9000$、$DK=900$、标准差30。
+按原书不作连续性修正的近似，
+\[
+ \boxed{P(K\ge9030)\approx
+ P\left(Z\ge\frac{9030-9000}{30}\right)
+ =1-\Phi(1)\approx0.1587}.
+\]
+用9029.5作连续性修正，得 $1-\Phi(29.5/30)\approx0.1627$。精确二项尾概率为
+\[
+ \sum_{k=9030}^{10000}\binom{10000}{k}(0.9)^k(0.1)^{10000-k}
+ \approx0.1627511 .
+\]
+\end{solution}
+
+\problem{解答990（II）}{498}
+沿用上一问，每户用电200W。根据中心极限定理估计电站以至少95\%的概率保证供电所需的发电容量。
+\end{tcolorbox}
+\begin{solution}
+容量为 $A$ W 时总需电功率是 $200K$ W，供电充分事件为 $200K\le A$。
+由中心极限定理估计
+\[
+ P(200K\le A)\approx
+ \Phi\left(\frac{A/200-9000}{30}\right).
+\]
+要求不小于0.95，所以
+\[
+ \frac{A/200-9000}{30}\gtrsim z_{0.95}\approx1.645,
+\qquad
+ A\gtrsim200(9000+30\cdot1.645)=1809870\ \mathrm W.
+\]
+因此按原书近似分位数，需
+$\boxed{A\approx1\,809\,870\ \mathrm W\ (=1.80987\ \mathrm{MW})}$。
+若要求二项模型下概率严格达到 $0.95$，对整数 $m$ 检验
+\[
+20\sum_{k=0}^m\binom{10000}{k}9^k\ge 19\cdot10^{10000}.
+\]
+整数比较表明 $m=9048$ 不满足、$m=9049$ 满足，两者的累计概率分别约为 $0.9478166$、$0.9513286$。累计概率随 $m$ 递增，因此精确最小容量为 $200\cdot9049=\boxed{1\,809\,800\ \mathrm W}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/109-大数定律-解答985至990.tex

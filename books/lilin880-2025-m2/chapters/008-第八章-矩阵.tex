@@ -1,0 +1,668 @@
+% 第八章 矩阵：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/线性代数/04-矩阵基础原书59至60页.tex
+% 原书2025李林880 数学二：PDF物理59-60页，第八章矩阵。
+\section{矩阵：基础选择、填空及解答（PDF第59—60页）}
+
+\problem{第八章·基础选择（1）}{59}
+设 $A=(a_{ij})_{3\times3}$，$B=\begin{pmatrix}a_{21}&a_{22}+a_{23}&a_{23}\\a_{31}&a_{32}+a_{33}&a_{33}\\a_{11}&a_{12}+a_{13}&a_{13}\end{pmatrix}$，
+$P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$、$Q=\begin{pmatrix}1&0&0\\0&1&0\\0&1&1\end{pmatrix}$。下列哪一项等于 $B$？
+\par A. $AQP$；B. $PAQ$；C. $QAP$；D. $APQ$。
+\end{tcolorbox}
+\begin{solution}
+左乘 $P$ 使 $A$ 的三行依次变为原第2、3、1行；右乘 $Q$ 使原第二列变为第2列与第3列之和，第一、三列不变。因此 $\boxed{B=PAQ}$，原选择 B。
+\end{solution}
+
+\problem{第八章·基础选择（2）}{59}
+设 $A$ 为 $n\ge3$ 阶可逆矩阵，判定伴随矩阵的下列恒等式：①$(A^*)^{-1}=(A^{-1})^*$；②$(kA)^*=k^{n-1}A^*$（$k\ne0$）；③$(A^*)^{\mathsf T}=(A^{\mathsf T})^*$；④$(A^*)^*=|A|^{n-2}A$。
+\par A. ①②；B. ②③；C. ③④；D. ①②③④。
+\end{tcolorbox}
+\begin{solution}
+由 $A^*=|A|A^{-1}$ 可得
+$(A^*)^{-1}=|A|^{-1}A=(A^{-1})^*$；
+$(kA)^*=|kA|(kA)^{-1}=k^{n-1}A^*$；
+转置与伴随的交换由 $(A^{\mathsf T})^*=(|A|A^{-1})^{\mathsf T}$ 得到；
+$\det A^*=|A|^{n-1}$，故 $(A^*)^*=\det(A^*)(A^*)^{-1}=|A|^{n-2}A$。
+四式均成立，$\boxed{\text{D（①②③④）}}$。
+\end{solution}
+
+\problem{第八章·基础选择（3）}{59}
+设 $A=\begin{pmatrix}1&0&1\\2&1&0\\-3&2&-5\end{pmatrix}$，求
+$\left|[(I-A)^*]^{-1}\right|$。
+\par A. $1/4$；B. $-1/4$；C. $1/16$；D. $-1/16$。
+\end{tcolorbox}
+\begin{solution}
+设 $M=I-A$。沿第一行展开得
+\[
+\det M=\begin{vmatrix}0&0&-1\\-2&0&0\\3&-2&6\end{vmatrix}
+=(-1)(-2)(-2)=-4.
+\]
+所以 $M$ 可逆，$M^*=(\det M)M^{-1}$ 亦可逆，且
+$\det(M^*)=\det(M)^2=16$。其逆的行列式为倒数，因此
+$\boxed{\frac1{16}}$，原选项 C。
+\end{solution}
+
+\problem{第八章·基础选择（4）}{59}
+四行三列矩阵
+$A=\begin{pmatrix}1&1&1\\0&1&0\\2&k&3\\k-1&5&1\end{pmatrix}$
+与四行三列矩阵
+$B=\begin{pmatrix}1&1&1\\0&1&-1\\2&3&k\\3&5&1\end{pmatrix}$
+等价，选出正确条件。
+\par A. $k=1$；B. $k\ne1$；C. $k=-1$；D. $k\ne-1$。
+\end{tcolorbox}
+\begin{solution}
+两矩阵同为 $4\times3$，等价当且仅当秩相同。
+$A$ 的前三行构成的三阶子式为 $1$，故 $\operatorname{rank}A=3$。
+对 $B$，用第三行减去两倍第一行，再减去第二行，得到 $(0,0,k-1)$；第四行减去三倍第一行，再减去两倍第二行，得到零行。前两行在线性无关的第一、二列中各有一个主元，因此 $\operatorname{rank}B=3$ 当且仅当 $k\ne1$。
+所以 $\boxed{k\ne1}$，选 B。
+
+更具体地，\(k=1\) 时剩余两行仍各含一个主元，
+因此 \(\operatorname{rank}B=2\)。在 \(k\ne1\) 时，
+两矩阵都可行化简成前三行 \(I_3\)、末行为零的形式，
+故也可直接通过行等价复核这一条件。
+\end{solution}
+
+\problem{第八章·基础填空（1）}{59}
+设 $\alpha=(1,2,3)^{\mathsf T},\ \beta=(1,\frac12,\frac13)^{\mathsf T},\ A=\alpha\beta^{\mathsf T}$，求 $A^n$。
+\end{tcolorbox}
+\begin{solution}
+$\beta^{\mathsf T}\alpha=1+1+1=3$，所以
+$A^2=\alpha(\beta^{\mathsf T}\alpha)\beta^{\mathsf T}=3A$。
+归纳得 $\boxed{A^n=3^{n-1}A}$（$n\ge1$）。
+\end{solution}
+
+\problem{第八章·基础填空（2）}{59}
+设 $\alpha=(2,-1,3)^{\mathsf T},\ \beta=(1,2,0)^{\mathsf T},\ A=\alpha\beta^{\mathsf T}$，求 $(A+I)^n$。
+\end{tcolorbox}
+\begin{solution}
+$\beta^{\mathsf T}\alpha=2-2+0=0$，所以 $A^2=0$。二项式定理中 $A^j=0$（$j\ge2$），因此
+$\boxed{(I+A)^n=I+nA}$（正整数 $n$）。
+\end{solution}
+
+\problem{第八章·基础填空（3）}{59}
+设 $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$，求 $A^n$。
+\end{tcolorbox}
+\begin{solution}
+直接矩阵乘法给
+$A^2=\begin{pmatrix}2&0&2\\0&4&0\\2&0&2\end{pmatrix}=2A$，故
+$\boxed{A^n=2^{n-1}A}$（$n\ge1$）。
+\end{solution}
+
+\problem{第八章·基础填空（4）}{59}
+设 $B=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}$、$A=P^{-1}BP$，求 $A^4-2B^2$（$P$ 可逆）。
+\end{tcolorbox}
+\begin{solution}
+由于 $B^2=\operatorname{diag}(-1,-1,1)$、$B^4=I$，有
+$A^4=P^{-1}B^4P=I$。因此
+\[
+\boxed{A^4-2B^2=\operatorname{diag}(3,3,-1)}.
+\]
+\end{solution}
+
+\problem{第八章·基础填空（5）}{60}
+$n$ 阶方阵 $A$ 满足 $|A|=2$。交换 $A$ 的第 $i,j$ 两行得到 $B$，计算 $|B^{-1}B^*B^{\mathsf T}|$，其中 $B^*$ 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+交换两行给出 $|B|=-2$，因此 $B$ 可逆。由 $B^*=|B|B^{-1}$，
+$|B^*|=|B|^{n-1}$，且 $|B^{\mathsf T}|=|B|$。故
+\[
+|B^{-1}B^*B^{\mathsf T}|=|B|^{-1}|B|^{n-1}|B|
+=\boxed{(-2)^{n-1}}.
+\]
+\end{solution}
+
+\problem{第八章·基础填空（6）}{60}
+求 $A=\begin{pmatrix}1&2&3&4\\2&3&4&5\\3&4&5&6\\4&5&6&7\end{pmatrix}$ 的秩。
+\end{tcolorbox}
+\begin{solution}
+矩阵各列均由 $\mathbf1=(1,1,1,1)^{\mathsf T}$ 和 $(1,2,3,4)^{\mathsf T}$ 线性表示，故秩至多2；左上 $2\times2$ 子式 $\begin{vmatrix}1&2\\2&3\end{vmatrix}=-1\ne0$，故秩至少2。答案 $\boxed{r(A)=2}$。
+\end{solution}
+
+\problem{第八章·基础填空（7）}{60}
+若 $A^n=0$（$n$ 为正整数），求 $(I-A)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+有限几何和恒等式
+$(I-A)(I+A+\cdots+A^{n-1})=I-A^n=I$；
+矩阵两者可交换，故
+$\boxed{(I-A)^{-1}=I+A+\cdots+A^{n-1}}$。
+\end{solution}
+
+\problem{第八章·基础填空（8）}{60}
+若 $A^n=I$（$n$ 为正整数），求 $(A^*)^n$。
+\end{tcolorbox}
+\begin{solution}
+由 $A^n=I$ 知 $A$ 可逆，且 $(\det A)^n=\det I=1$。因 $A^*=(\det A)A^{-1}$，
+$(A^*)^n=(\det A)^n A^{-n}=I$，故 $\boxed{(A^*)^n=I}$。
+\end{solution}
+
+\problem{第八章·基础填空（9）}{60}
+若 $A^2-3A-2I=0$，求 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+原式化为 $A(A-3I)=2I$，说明 $A$ 可逆且
+$\boxed{A^{-1}=\tfrac12(A-3I)}$。注意右侧符号不能写反。
+\end{solution}
+
+\problem{第八章·基础填空（10）}{60}
+设方阵 $A^2=A$，求 $(I+A)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+计算
+$(I+A)(I-\frac12A)=I+\frac12A-\frac12A^2=I$，
+于是 $\boxed{(I+A)^{-1}=I-\frac12A}$。
+\end{solution}
+
+\problem{第八章·基础填空（11）}{60}
+设 $A$ 为 $n$ 阶可逆矩阵，将 $A$ 的第 $i,j$ 两行交换得 $B$，求 $|AB^{-1}|$。
+\end{tcolorbox}
+\begin{solution}
+行交换一次使 $\det B=-\det A$，故
+$\boxed{\det(AB^{-1})=\det A/\det B=-1}$。
+\end{solution}
+
+\problem{第八章·基础填空（12）}{60}
+求三阶矩阵 $A$，使任意 $x,y,z$ 均满足
+$A(x,y,z)^{\mathsf T}=(z,x,y)^{\mathsf T}$。
+\end{tcolorbox}
+\begin{solution}
+分别令输入为三维标准基向量，得到 $A$ 的三列依次为 $(0,1,0)^{\mathsf T},(0,0,1)^{\mathsf T},(1,0,0)^{\mathsf T}$，因此
+$\boxed{A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}}$。
+\end{solution}
+
+\problem{第八章·基础填空（13）}{60}
+设 $\alpha=(k,0,\ldots,0,k)^{\mathsf T}$（$k\ne0$），$A=I-\alpha\alpha^{\mathsf T}$，且 $A^{-1}=I+\frac1k\alpha\alpha^{\mathsf T}$，求实数 $k$。
+\end{tcolorbox}
+\begin{solution}
+令 $U=\alpha\alpha^{\mathsf T}$，则 $U^2=(\alpha^{\mathsf T}\alpha)U=2k^2U$。题设两矩阵相乘得到
+\[
+I=(I-U)(I+k^{-1}U)
+=I+(k^{-1}-1-2k)U.
+\]
+因为 $U\ne0$，故 $1-k-2k^2=0$，即 $(k+1)(2k-1)=0$。
+所以 $\boxed{k=-1\ \text{或}\ k=\frac12}$。将两值代入可直接核验逆矩阵存在。
+\end{solution}
+
+% >>> SOURCE chapters/线性代数/20-2025原书矩阵基础解答1秩一遗漏补录.tex
+% 原始2025李林880题 数学二 试题分册 PDF物理第60页，第八章基础解答（1）。
+\problem{第八章·基础解答（1）}{60}
+设
+\[
+A=\begin{pmatrix}
+2&-1&3\\a&1&b\\4&c&6
+\end{pmatrix},
+\]
+且 $BA=O$，其中 $B$ 是三阶矩阵，$\operatorname{rank}B>1$。求正整数 $n$ 的矩阵 $A^n$。
+\end{tcolorbox}
+\begin{solution}
+由 $BA=O$，$\operatorname{im}A\subseteq\ker B$。$\operatorname{rank}B>1$ 说明 $\operatorname{rank}B\ge2$，由秩-零度定理，
+\[
+\operatorname{rank}A\le\dim\ker B=3-\operatorname{rank}B\le1.
+\]
+而 $A$ 的第一行 $(2,-1,3)$ 非零，所以 $\operatorname{rank}A=1$。全部三行必须是第一行的数量倍。比较第三行首元素 $4=2\cdot2$，得到第三行是第一行的2倍，故 $c=-2$。比较第二行中间元素 $1=(-1)\cdot(-1)$，第二行应为第一行的 $-1$ 倍，于是 $a=-2,b=-3$。
+\[
+A=\begin{pmatrix}2&-1&3\\-2&1&-3\\4&-2&6\end{pmatrix}
+=uv^{\mathsf T},\quad
+u=(1,-1,2)^{\mathsf T},\quad v=(2,-1,3)^{\mathsf T}.
+\]
+$\,v^{\mathsf T}u=2+1+6=9$。秩一矩阵的乘法给
+\[
+A^2=uv^{\mathsf T}uv^{\mathsf T}=(v^{\mathsf T}u)A=9A.
+\]
+数学归纳可知对一切 $n\ge1$，$A^n=9^{n-1}A$。因此
+\[
+\boxed{A^n=9^{n-1}\begin{pmatrix}
+2&-1&3\\-2&1&-3\\4&-2&6
+\end{pmatrix},\quad n\ge1}.
+\]
+满足题设的 $B$ 确实存在：$\operatorname{im}A=\operatorname{span}\{u\}$ 为一维，任取以 $\operatorname{span}\{u\}$ 为核的秩2三阶线性映射 $B$，就有 $BA=O$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/20-2025原书矩阵基础解答1秩一遗漏补录.tex
+
+\problem{第八章·基础解答（2）}{60}
+设 $\alpha,\beta$ 是 $n$ 维列向量，$\alpha^{\mathsf T}\beta=2$，证明 $I+\alpha\beta^{\mathsf T}$ 可逆并求其逆。
+\end{tcolorbox}
+\begin{solution}
+标量 $\beta^{\mathsf T}\alpha=2$，因此
+\[
+(I+\alpha\beta^{\mathsf T})
+(I-\tfrac13\alpha\beta^{\mathsf T})
+=I+\left(1-\tfrac13-\tfrac23\right)\alpha\beta^{\mathsf T}=I.
+\]
+故 $\boxed{(I+\alpha\beta^{\mathsf T})^{-1}=I-\tfrac13\alpha\beta^{\mathsf T}}$。
+
+进一步，每个向量 \(v\) 都可唯一写成 \(v=c\alpha+w\)，其中
+\(c=\beta^{\mathsf T}v/2,\ \beta^{\mathsf T}w=0\)。
+原矩阵在 \(\operatorname{span}\{\alpha\}\) 上乘 \(3\)，在
+\(\ker(\beta^{\mathsf T})\) 上恒等。因而逆矩阵分别乘 \(1/3\)
+和 \(1\)，与上式一致。
+
+\end{solution}
+
+\problem{第八章·基础解答（3）}{60}
+已知 $A^{-1}=\begin{pmatrix}1&1&1\\1&2&1\\1&1&3\end{pmatrix}$，求 $(A^*)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+记 $C=A^{-1}$，则
+$(A^*)^{-1}=A/\det A=(\det C)\,C^{-1}$。直接计算 $\det C=2$，并由伴随矩阵恒等式 $(\det C)C^{-1}=C^*$ 得
+\[
+\boxed{(A^*)^{-1}=
+\begin{pmatrix}5&-2&-1\\-2&2&0\\-1&0&1\end{pmatrix}}.
+\]
+代回可检验 $C(A^*)^{-1}=2I$。
+\end{solution}
+
+\problem{第八章·基础解答（4）}{60}
+设 $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$，证明 $A^2=5A-4I$ 并求 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+写成 $A=I+J$，其中 $J=\mathbf1\mathbf1^{\mathsf T}$、$J^2=3J$。故
+$A^2=(I+J)^2=I+5J=5A-4I$。因此 $A(5I-A)=4I$，得
+\[
+\boxed{A^{-1}=\frac14(5I-A)=\frac14
+\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第八章·基础解答（5）}{60}
+设同阶方阵 $A,B$ 满足 $|B|\ne0$、$(A-I)^{-1}=(B-I)^{\mathsf T}$，求用 $B$ 表示 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+先取逆得到 $A-I=[(B-I)^{\mathsf T}]^{-1}=(B^{\mathsf T}-I)^{-1}$。由
+$A=(B^{\mathsf T}-I)^{-1}B^{\mathsf T}$，从而
+\[
+\boxed{A^{-1}=(B^{\mathsf T})^{-1}(B^{\mathsf T}-I)
+=I-(B^{-1})^{\mathsf T}}.
+\]
+
+原题已有 \((A-I)^{-1}\)，所以 \(B^{\mathsf T}-I\) 确实可逆。
+因 \(B^{\mathsf T}\) 也可逆，分解式说明 \(A\) 可逆。
+反向把 \(A=(B^{\mathsf T}-I)^{-1}B^{\mathsf T}\) 代入，
+有 \(A-I=(B^{\mathsf T}-I)^{-1}\)，验证了原关系。
+\end{solution}
+
+\problem{第八章·基础解答（6）}{60}
+设 $A=\begin{pmatrix}1&0&0\\2&3&0\\0&4&5\end{pmatrix}$，$B=(I+A)^{-1}(I-A)$，求 $[(I+B)^2]^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+$I+B=(I+A)^{-1}[(I+A)+(I-A)]=2(I+A)^{-1}$，因此
+$[(I+B)^2]^{-1}=\frac14(I+A)^2$。直接平方得
+\[
+\boxed{\frac14\begin{pmatrix}4&0&0\\12&16&0\\8&40&36\end{pmatrix}
+=\begin{pmatrix}1&0&0\\3&4&0\\2&10&9\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第八章·基础解答（7）}{60}
+设 $A,B,A+B$ 均可逆，求 $(A^{-1}+B^{-1})^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+有
+$A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}$，逐因子取逆得
+\[
+\boxed{(A^{-1}+B^{-1})^{-1}=B(A+B)^{-1}A
+=A(A+B)^{-1}B}.
+\]
+右侧第二个等式来自 $A^{-1}+B^{-1}=B^{-1}(A+B)A^{-1}$。两次分解均保留因子的顺序。
+\end{solution}
+
+\problem{第八章·基础解答（8）}{60}
+已知 $AB=BA$ 且 $A$ 可逆，证明 $A^{-1}B=BA^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+在 $AB=BA$ 两侧左乘 $A^{-1}$ 得 $B=A^{-1}BA$；再右乘 $A^{-1}$ 得
+$\boxed{BA^{-1}=A^{-1}B}$。
+\end{solution}
+% <<< SOURCE chapters/线性代数/04-矩阵基础原书59至60页.tex
+
+% >>> SOURCE chapters/线性代数/05-矩阵综合与解答原书61至62页.tex
+% 原书李林2025数学二 PDF物理第61页和62页首：第八章矩阵。
+\section{矩阵：基础解答与综合选择（PDF第61—62页）}
+
+\problem{第八章·基础解答（9）}{61}
+设 $A^2=A,\ B^2=B,\ (A+B)^2=A+B$，证明 $AB=BA$。
+\end{tcolorbox}
+\begin{solution}
+展开最后一个等式，利用 $A^2=A,B^2=B$ 得 $AB+BA=0$。左乘 $A$ 得 $AB+ABA=0$；右乘 $A$ 得 $ABA+BA=0$，因而 $AB=BA$。再与 $AB+BA=0$ 比较，实数域上还可推出 $AB=BA=0$。
+\end{solution}
+
+\problem{第八章·基础解答（10）}{61}
+设 $A$ 为 $2n+1$ 阶正交矩阵，且 $\det A=1$，证明 $A-I$ 不可逆。
+\end{tcolorbox}
+\begin{solution}
+设 $m=2n+1$ 为奇数。正交性 $A^{-1}=A^{\mathsf T}$，于是
+\[
+\det(A-I)=\det A\det(I-A^{-1})=\det(I-A^{\mathsf T})
+=\det(I-A)=(-1)^m\det(A-I).
+\]
+因 $m$ 为奇数，得 $\det(A-I)=-\det(A-I)$，故 $\boxed{\det(A-I)=0}$。
+\end{solution}
+
+\problem{第八章·基础解答（11）}{61}
+设 $A^2=B^2=I$，且 $\det A+\det B=0$，证明 $A+B$ 不可逆。
+\end{tcolorbox}
+\begin{solution}
+由两矩阵为对合可知 $\det A,\det B\in\{\pm1\}$，且互为相反数。又
+$\det(A+B)=\det A\det(I+A^{-1}B)=\det A\det(I+AB)$；
+同理 $\det(A+B)=\det B\det(I+BA)$。
+由 $A(I+AB)A^{-1}=I+BA$ 可知二者相似，故 $\det(I+AB)=\det(I+BA)$，从而
+$(\det A-\det B)\det(I+AB)=0$。因为两行列式相反且非零，必有 $\det(I+AB)=0$，故 $\det(A+B)=0$。
+\end{solution}
+
+\problem{第八章·基础解答（12）}{61}
+设 $A=\begin{pmatrix}1&0&1\\0&2&0\\-1&0&1\end{pmatrix}$，满足 $AB+I=A^2+B$，求 $B$。
+\end{tcolorbox}
+\begin{solution}
+移项得 $(A-I)B=A^2-I=(A-I)(A+I)$。直接计算 $\det(A-I)=1\ne0$，故
+\[
+\boxed{B=A+I=\begin{pmatrix}2&0&1\\0&3&0\\-1&0&2\end{pmatrix}}.
+\]
+反代验证两侧相同。
+\end{solution}
+
+\problem{第八章·基础解答（13）}{61}
+设 $A=\begin{pmatrix}0&2\\1&2\end{pmatrix}$ 且 $(A^{\mathsf T}B^{-1})^{\mathsf T}-A(B^{\mathsf T}A)^{-1}=(I-B^{-1})^{\mathsf T}$，求 $B$。
+\end{tcolorbox}
+\begin{solution}
+题式中的逆矩阵存在意味着 $A,B$ 可逆。记 $X=(B^{\mathsf T})^{-1}$，则
+$(A^{\mathsf T}B^{-1})^{\mathsf T}=XA$、$A(B^{\mathsf T}A)^{-1}=X$，右端为 $I-X$。
+故 $XA-X=I-X$，即 $XA=I$，所以 $B^{\mathsf T}=A$。
+答案 $\boxed{B=A^{\mathsf T}=\begin{pmatrix}0&1\\2&2\end{pmatrix}}$。
+由于 $\det A=-2$，所得 $B$ 与 $B^{\mathsf T}A=A^2$ 均可逆。
+此时 $X=A^{-1}$，故 $XA-X=I-X$，从而满足原式。
+\end{solution}
+
+\problem{第八章·基础解答（14）}{61}
+设 $A=\operatorname{diag}(1/3,1/4,1/7)$，且 $A^{-1}BA=6A+BA$，求 $B$。
+\end{tcolorbox}
+\begin{solution}
+右乘 $A^{-1}$ 得 $(A^{-1}-I)B=6I$，其中 $A^{-1}-I=\operatorname{diag}(2,3,6)$ 可逆。因此
+\[
+\boxed{B=6(A^{-1}-I)^{-1}=\operatorname{diag}(3,2,1)}.
+\]
+\end{solution}
+
+\problem{第八章·基础解答（15）}{61}
+设 $A=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$、$B=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$、$C=\begin{pmatrix}1&-4&3\\2&0&-1\\1&-2&0\end{pmatrix}$，求 $AXB=C$。
+\end{tcolorbox}
+\begin{solution}
+$A^2=B^2=I$，所以 $X=A^{-1}CB^{-1}=ACB$。直接矩阵相乘得到
+\[
+\boxed{X=\begin{pmatrix}2&-1&0\\1&3&-4\\1&0&-2\end{pmatrix}}.
+\]
+逐项核对 $AXB=C$ 可消除行列交换的顺序误差。
+\end{solution}
+
+\problem{第八章·基础解答（16）}{61}
+二阶实矩阵 $A$ 满足
+$A\begin{pmatrix}1&2\\0&1\end{pmatrix}
+=\begin{pmatrix}2&1\\3&2\end{pmatrix}A$，求 $A$。
+\end{tcolorbox}
+\begin{solution}
+令 $M=\begin{pmatrix}1&2\\0&1\end{pmatrix}$、$N=\begin{pmatrix}2&1\\3&2\end{pmatrix}$。$M$ 唯一特征值为 $1$，而 $N$ 的特征值为 $2\pm\sqrt3$，均不等于 $1$。将 $AM=NA$ 变为 $(N-I)A=A(M-I)$，再用 $M-I$ 的平方为零，得到 $(N-I)^2A=0$。因 $N-I$ 可逆，推出 $\boxed{A=0_{2\times2}}$。
+\end{solution}
+
+\problem{第八章·综合选择（1）}{61}
+设 $A=\begin{pmatrix}1&2&k\\1&k+1&1\\k&2&1\end{pmatrix}$，$B$ 是三阶非零实矩阵，且 $AB=0$，选择正确结论。
+\par A. 当 $k=1$ 时 $\operatorname{rank}B=1$；
+B. 当 $k=-3$ 时 $\operatorname{rank}B=1$；
+\par C. 当 $k=1$ 时 $\operatorname{rank}B=2$；
+D. 当 $k=-3$ 时 $\operatorname{rank}B=2$。
+\end{tcolorbox}
+\begin{solution}
+$\det A=-(k-1)^2(k+3)$。当 $k=-3$ 时，左上二阶子式为 $-4\ne0$，而 $\det A=0$，故 $A$ 的秩为 $2$，其零空间维数为 $1$。$AB=0$ 意味着 $B$ 每列位于该一维零空间，且 $B\ne0$，故 $\boxed{\operatorname{rank}B=1}$，原选项 B。$k=1$ 时三行相同且非零，$A$ 的秩为 $1$。其零空间为二维，从中取一个非零向量或两个线性无关向量作为 $B$ 的非零列，其余列取零，分别可得秩 $1$ 或 $2$。
+\end{solution}
+
+\problem{第八章·综合选择（2）}{61}
+设 $A=\begin{pmatrix}a&b&b\\b&a&b\\b&b&a\end{pmatrix}$，$a,b$ 均不为零，且 $\operatorname{rank}(A^*)=1$，选择必然成立的结论。
+\par A. $a=b$；B. $a=b$ 或 $a+2b\ne0$；
+C. $a+2b=0$；D. $a\ne b$ 且 $a+2b\ne0$。
+\end{tcolorbox}
+\begin{solution}
+若 $\operatorname{rank}A\le1$，所有二阶余子式为零，故 $A^*=0$。若 $A$ 可逆，$A^*=(\det A)A^{-1}$ 也可逆。若 $\operatorname{rank}A=2$，至少一个二阶余子式非零，且 $AA^*=0$ 使 $A^*$ 的列空间包含在一维的 $\ker A$ 中。因此 $\operatorname{rank}(A^*)=1$ 等价于 $\operatorname{rank}A=2$。写 $A=(a-b)I+bJ$，特征值是 $a-b$（二重）与 $a+2b$（单重）。要恰为秩2，必须 $a+2b=0$ 且 $a-b\ne0$，后者由 $a,b$ 均不为零自动得到。故 $\boxed{a+2b=0}$，原选项 C。
+\end{solution}
+
+\problem{第八章·综合选择（3）}{61--62}
+设 $A=(a_{ij})_{3\times3}$、$P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$，且 $P^nAP^m=A$。问正整数 $(n,m)$ 可以取哪一组？
+\par A. $(4,4)$。\quad B. $(5,4)$。\quad C. $(4,5)$。\quad D. $(5,5)$。
+\end{tcolorbox}
+\begin{solution}
+因为 $P^2=I$，$(4,4)$ 对任意 $A$ 均成立，故由题设能普遍保证的选项为 $\boxed{\mathrm A}$。
+原印没有显式写出“对任意 $A$”。如果按某个给定矩阵 $A$ 解释，选项未必唯一，例如 $A=I$ 时 $(5,5)$ 也成立，$A=0$ 时四组都成立。
+
+还可逐项判定：B 等价于 $PA=A$，即首尾两行相同；
+C 等价于 $AP=A$，即首尾两列相同；
+D 等价于 $PAP=A$，即同时交换首尾行、首尾列后不变。
+取 $A=\operatorname{diag}(1,0,2)$ 可同时排除 B、C、D 的普遍性。
+
+首尾行和首尾列同时相等时，四个选项都成立。若 B、C、D 中有任意
+两项成立，则第三项也成立。例如 B、D 成立时，
+\(AP=(PA)P=PAP=A\)，故 C 也成立。这样，给定 \(A\) 时，
+除必成立的 A 外，其余成立的选项数只能为 \(0,1,3\)。
+\end{solution}
+
+\problem{第八章·综合选择（4）}{62}
+设 $A,B$ 均为 $n$ 阶矩阵，
+$M_1=\begin{pmatrix}0&A\\B&I\end{pmatrix}$、
+$M_2=\begin{pmatrix}A&B\\0&I\end{pmatrix}$、
+$M_3=\begin{pmatrix}A&AB\\I&B\end{pmatrix}$，
+秩分别为 $r_1,r_2,r_3$，判断相互大小。
+\par A. $r_2\ge r_1\ge r_3$；B. $r_3\ge r_1=r_2$；
+C. $r_1\ge r_2\ge r_3$；D. $r_3\ge r_2\ge r_1$。
+\end{tcolorbox}
+\begin{solution}
+对 $M_1$、$M_2$，分别用上块行减去 $A$、$B$ 左乘下块行，
+得到 $\begin{pmatrix}-AB&0\\B&I\end{pmatrix}$ 和
+$\begin{pmatrix}A&0\\0&I\end{pmatrix}$。
+再将前者的左块列减去右块列右乘 $B$ 得
+$\operatorname{diag}(-AB,I)$。这些操作保持秩，故
+$r_1=n+\operatorname{rank}(AB)$、$r_2=n+\operatorname{rank}(A)$。
+$M_3$ 上块行减去 $A$ 左乘下块行，得到
+$\begin{pmatrix}0&0\\I&B\end{pmatrix}$，所以 $r_3=n$。
+由 $\operatorname{rank}(AB)\le\operatorname{rank}A$ 得
+$\boxed{r_2\ge r_1\ge r_3}$，选 A。
+取 $A=I,B=0$ 时 $r_2=2n$、$r_1=r_3=n$，可同时检验 B、C、D 均非恒成立。
+
+由 \(\operatorname{im}(AB)=A(\operatorname{im}B)\) 可知
+\(r_1=r_3\) 当且仅当 \(\operatorname{im}B\subseteq\ker A\)。
+由于 \(\operatorname{im}(AB)\subseteq\operatorname{im}A\)，
+\(r_2=r_1\) 当且仅当 \(A(\operatorname{im}B)=\operatorname{im}A\)，
+也即 \(\operatorname{im}B+\ker A=\mathbb R^n\)（在实数域上）。
+后一个等价关系来自：对每个 \(x\) 都能取 \(u\in\operatorname{im}B\)
+使 \(Ax=Au\)，即 \(x-u\in\ker A\)。
+\end{solution}
+% <<< SOURCE chapters/线性代数/05-矩阵综合与解答原书61至62页.tex
+
+% >>> SOURCE chapters/线性代数/06-矩阵综合及拓展原书62至63页.tex
+% 原书2025李林880 数学二 PDF物理62--63页第八章综合题与拓展。
+\section{矩阵：综合填空、解答与拓展（PDF第62—63页）}
+
+\problem{第八章·综合填空（1）}{62}
+设 $A,B$ 为 $n$ 阶可逆矩阵，$\det A=2,\det B=3$，$C=\begin{pmatrix}A&0\\0&B\end{pmatrix}$，求 $C^*$。
+\end{tcolorbox}
+\begin{solution}
+$\det C=(\det A)(\det B)=6$，且 $C^{-1}=\operatorname{diag}(A^{-1},B^{-1})$。因此
+$C^*=6C^{-1}=\operatorname{diag}(6A^{-1},6B^{-1})$。由 $A^*=2A^{-1},B^*=3B^{-1}$，得
+\[
+\boxed{C^*=\begin{pmatrix}3A^*&0\\0&2B^*\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第八章·综合填空（2）}{62}
+设 $A$ 为 $n$ 阶可逆矩阵，每行元素之和均为常数 $k$，求 $A^{-1}$ 每行元素之和。
+\end{tcolorbox}
+\begin{solution}
+令 $\mathbf1=(1,\ldots,1)^{\mathsf T}$，每行和为 $k$ 等价于 $A\mathbf1=k\mathbf1$。因 $A$ 可逆，$k\ne0$。两边左乘 $A^{-1}$ 得 $A^{-1}\mathbf1=k^{-1}\mathbf1$。故每行之和均为 $\boxed{1/k}$。
+\end{solution}
+
+\problem{第八章·综合填空（3）}{62}
+设 $A$ 为 $4\times4$ 矩阵，主对角线元素为 $1$、其他元素为 $-1$。求 $A^n$（$n\ge1$）。
+\end{tcolorbox}
+\begin{solution}
+写成 $A=2I_4-J_4$，其中 $J_4$ 为全1矩阵，$J_4^2=4J_4$。故
+$A^2=4I_4$，归纳得
+\[
+\boxed{A^n=\begin{cases}2^nI_4,&n\text{ 为偶数},\\2^{n-1}A,&n\text{ 为奇数}.\end{cases}}
+\]
+\end{solution}
+
+\problem{第八章·综合填空（4）}{62}
+设 $A=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}$，求 $(I+A)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+$A^4=0$，由有限几何级数
+$(I+A)^{-1}=I-A+A^2-A^3$，即
+\[
+\boxed{\begin{pmatrix}
+1&-1&1&-1\\0&1&-1&1\\0&0&1&-1\\0&0&0&1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第八章·综合解答（1）}{62}
+设 $A=\begin{pmatrix}0&0&0&1\\0&0&0&2\\0&0&0&3\\3&2&1&0\end{pmatrix}$，求 $A^n$（$n\ge1$）。
+\end{tcolorbox}
+\begin{solution}
+令 $u=(1,2,3)^{\mathsf T},v=(3,2,1)^{\mathsf T}$，矩阵为
+$A=\begin{pmatrix}0&u\\v^{\mathsf T}&0\end{pmatrix}$。
+计算 $v^{\mathsf T}u=10$，所以
+$A^2=\operatorname{diag}(uv^{\mathsf T},10)$，
+$A^3=\begin{pmatrix}0&10u\\10v^{\mathsf T}&0\end{pmatrix}=10A$。
+从而 $A^{j+2}=10A^j$（$j\ge1$）。由 $A,A^2$ 分别递推得到
+\[
+\boxed{A^{2m+1}=10^mA\ (m\ge0),\qquad
+A^{2m}=10^{m-1}A^2\ (m\ge1)}.
+\]
+原式对偶数和奇数均有效，不能使用需要 $A$ 可逆的负幂公式。
+\end{solution}
+
+\problem{第八章·综合解答（2）}{62}
+设 $A=\begin{pmatrix}-1&1&1&-1\\1&-1&-1&1\\1&-1&-1&1\\-1&1&1&-1\end{pmatrix}$，证明 $A^2+4A=0$ 并求 $(I+A)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+令 $w=(1,-1,-1,1)^{\mathsf T}$，则 $A=-ww^{\mathsf T}$、$w^{\mathsf T}w=4$，所以
+$A^2=ww^{\mathsf T}ww^{\mathsf T}=4ww^{\mathsf T}=-4A$。于是
+$(I+A)(I+\tfrac13A)=I+\tfrac43A+\tfrac13A^2=I$，故
+\[
+\boxed{(I+A)^{-1}=I+\tfrac13A}.
+\]
+\end{solution}
+
+\problem{第八章·综合解答（3）}{62}
+设 $A=\begin{pmatrix}0&1&0\\1&0&0\\0&1&1\end{pmatrix}$，证明
+$A^n=A^{n-2}+A^2-I$（$n\ge3$），计算 $A^{100}$。
+\end{tcolorbox}
+\begin{solution}
+直接计算得 $A^2=\begin{pmatrix}1&0&0\\0&1&0\\1&1&1\end{pmatrix}$，并且
+$A^3-A=A^2-I$。令 $N=A^2-I$，直接相乘有 $AN=N$。
+据此反复左乘 $A$，得 $A^j N=N$ 对 $j\ge0$ 成立。
+所以 $A^n-A^{n-2}=A^{n-2}N=N$（$n\ge3$）。
+对偶数 $n=2m$，重复递推
+$A^{2m}=I+m(A^2-I)$；取 $m=50$，得到
+\[
+\boxed{A^{100}=\begin{pmatrix}1&0&0\\0&1&0\\50&50&1\end{pmatrix}}.
+\]
+
+又 \(N^2=0\)，故利用 \((I+N)^m=I+mN\) 可同时得到
+\(A^{2m}=I+mN\) 和 \(A^{2m+1}=A+mN\)（\(m\ge0\)）。
+后一式使用了 \(AN=N\)，也说明奇数幂和偶数幂之间的差固定为
+\(A-I\)。
+\end{solution}
+
+\problem{第八章·综合解答（4）}{62}
+设 $A=\begin{pmatrix}1&1&2\\0&-2&-4\\-1&-1&-1\end{pmatrix}$，证明可逆并表示为初等矩阵的乘积。
+\end{tcolorbox}
+\begin{solution}
+通过初等行变换：
+$R_3\leftarrow R_3+R_1$，
+$R_1\leftarrow R_1-2R_3$，
+$R_2\leftarrow R_2+4R_3$，
+$R_2\leftarrow-\frac12R_2$，
+$R_1\leftarrow R_1-R_2$，
+最终得到 $I_3$；因此 $A$ 可逆、行列式为 $-2$。记 $E_{ij}(c)=I+c\,e_ie_j^{\mathsf T}$（$i\ne j$），$D_2(-2)=\operatorname{diag}(1,-2,1)$，逆向恢复得到
+\[
+\boxed{A=E_{31}(-1)E_{13}(2)E_{23}(-4)D_2(-2)E_{12}(1)}.
+\]
+右侧每个因子都是初等矩阵，可直接相乘验算。
+\end{solution}
+
+\problem{第八章·综合解答（5）}{63}
+设 $A=\operatorname{diag}(1,-2,1)$，且 $A^*BA=2BA-8I$，求矩阵 $B$。
+\end{tcolorbox}
+\begin{solution}
+$\det A=-2$，故 $A^*=(\det A)A^{-1}=\operatorname{diag}(-2,1,-2)$。
+于是 $(A^*-2I)BA=-8I$，而 $A^*-2I=\operatorname{diag}(-4,-1,-4)$，其逆存在。得到
+$BA=\operatorname{diag}(2,8,2)$；再右乘 $A^{-1}$，
+$\boxed{B=\operatorname{diag}(2,-4,2)}$。
+\end{solution}
+
+\problem{第八章·综合解答（6）}{63}
+求矩阵方程
+$\begin{pmatrix}1&0&1\\2&1&-1\\-1&-1&2\end{pmatrix}X
+=\begin{pmatrix}0&1\\2&0\\-2&1\end{pmatrix}$ 的全部解。
+\end{tcolorbox}
+\begin{solution}
+系数矩阵的前两行线性无关，且第三行等于第一行减去第二行。右端的第三行也等于第一行减去第二行，因此只需满足前两行方程。设 $X$ 两列分别为 $(x_1,x_2,x_3)^{\mathsf T}$、$(y_1,y_2,y_3)^{\mathsf T}$。令 $x_3=t$、$y_3=s$，分别解前两行方程得到
+$(x_1,x_2,x_3)=(-t,3t+2,t)$，
+$(y_1,y_2,y_3)=(1-s,3s-2,s)$，其中 $s,t\in\mathbb R$ 任意。因此
+\[
+\boxed{X=\begin{pmatrix}-t&1-s\\3t+2&3s-2\\t&s\end{pmatrix},\quad s,t\in\mathbb R}.
+\]
+代回原方程可逐行核验。
+
+从矩阵角度，系数矩阵的核由 \((-1,3,1)^{\mathsf T}\)
+生成。取 \(t=s=0\) 得一个特解矩阵 \(X_0\)，全体解可写成
+\(X_0+(-1,3,1)^{\mathsf T}(t,s)\)。原等式对两列分别成立，
+所以两个参数任意且相互独立。
+\end{solution}
+
+\problem{第八章·综合解答（7）}{63}
+设分块矩阵 $P=\begin{pmatrix}A&C\\0&B\end{pmatrix}$ 是实正交矩阵，其中 $A$ 为 $m$ 阶、$B$ 为 $n$ 阶方阵，证明 $A,B$ 正交。
+\end{tcolorbox}
+\begin{solution}
+$P^{\mathsf T}P=I$ 的左上块给 $A^{\mathsf T}A=I_m$，所以 $A$ 可逆且正交；右上块给 $A^{\mathsf T}C=0$，从而 $C=0$。右下块于是化为 $B^{\mathsf T}B=I_n$，因此 $B$ 也正交。
+\end{solution}
+
+\problem{第八章·拓展解答（1）}{63}
+设 $A=\begin{pmatrix}3&2&2\\0&1&1\\0&0&3\end{pmatrix}$、$B=\operatorname{diag}(1,0,-1)$，矩阵 $X$ 满足 $AX+2B=BA+2X$，求 $X^2$。
+\end{tcolorbox}
+\begin{solution}
+令 $S=A-2I$，方程为 $SX=BS$。由于 $S$ 的主对角元为 $1,-1,1$，故可逆，$X=S^{-1}BS$，所以
+$X^2=S^{-1}B^2S$。直接相乘可得
+\[
+\boxed{X^2=\begin{pmatrix}1&2&-2\\0&0&1\\0&0&1\end{pmatrix}}.
+\]
+注意 $AX+2B=BA+2X$ 中的乘法次序不能交换。
+\end{solution}
+% <<< SOURCE chapters/线性代数/06-矩阵综合及拓展原书62至63页.tex
+
+% 源跨章补遗：chapters/线性代数/19-线性代数遗漏四题原书63至74页核准.tex；原书第八章
+% >>> SOURCE chapters/线性代数/19-线性代数遗漏四题原书63至74页核准.tex
+% 来源：2025李林880数学二原扫描PDF物理第63、64、68、74页；历史审核排除题重新确认。
+% 原跨章合订标题：线性代数：原书历史遗漏四题核准补录
+
+\problem{第八章·拓展解答（2）}{63}
+设 $\alpha=(1,2,1)^{\mathsf T}$、$\beta=(1,\frac12,0)^{\mathsf T}$、$\gamma=(0,0,8)^{\mathsf T}$，$A=\alpha\beta^{\mathsf T}$、$B=\beta^{\mathsf T}\alpha$。若
+\[
+2B^2A^2x=A^4x+B^4x+\gamma,
+\]
+求 $x$。
+\end{tcolorbox}
+\begin{solution}
+$B=\beta^{\mathsf T}\alpha=2$ 是标量，且 $A^2=2A$、$A^4=8A$。代入原方程并整理，得到
+$(8A-16I)x=\gamma$。左乘 $\beta^{\mathsf T}$，因 $\beta^{\mathsf T}A=2\beta^{\mathsf T}$，左端为零；而 $\beta^{\mathsf T}\gamma=0$，故相容。
+又 $A\gamma=0$，因此 $x_0=-\gamma/16=(0,0,-1/2)^{\mathsf T}$ 为特解。齐次方程等价于 $Ax=2x$，即
+$2x=\alpha(\beta^{\mathsf T}x)$，解空间为 $\operatorname{span}\{\alpha\}$。
+所以全体解为
+\[
+\boxed{x=(0,0,-1/2)^{\mathsf T}+c(1,2,1)^{\mathsf T},\quad c\in\mathbb R}.
+\]
+
+更直接地，\(P=A/2\) 满足 \(P^2=P\)。约化后的方程为
+\((I-P)x=-\gamma/16\)，而 \(P\gamma=0\)，故右端属于
+\(\ker P=\operatorname{im}(I-P)\)。在直和
+\(\mathbb R^3=\operatorname{im}P\oplus\ker P\) 中，核分量被唯一
+确定为 \(-\gamma/16\)，像分量可任取 \(c\alpha\)。
+将这两个分量代回 \((I-P)x=-\gamma/16\) 即验证充分性。
+\end{solution}
+

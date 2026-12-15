@@ -1,0 +1,615 @@
+% 第十二章 二次型：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/线性代数/17-二次型基础综合原书79至80页.tex
+% 原书扫描 2025李林880题数学二 PDF物理79–80页，第十二章二次型。
+\section{二次型：基础与综合选择、填空、解答（原PDF第79—80页）}
+\noindent\textbf{术语：}标准形允许非零平方项保留其系数，规范形平方项系数化为 $+1,-1,0$；正交相似、合同与相似不可互换。
+
+\problem{第十二章·基础选择（1）}{79}
+二次型 $f(x_1,x_2,x_3)=x_1x_2+x_2x_3+x_1x_3$ 的矩阵是哪一个？
+\[
+\begin{aligned}
+\mathrm A.\;&I_3;\quad
+\mathrm B.\;\begin{pmatrix}0&1/2&1/2\\1/2&0&1/2\\1/2&1/2&0\end{pmatrix};\\
+\mathrm C.\;&\begin{pmatrix}1&1/2&1/2\\1/2&1&1/2\\1/2&1/2&1\end{pmatrix};\quad
+\mathrm D.\;\begin{pmatrix}1/2&1&1\\1&1/2&1\\1&1&1/2\end{pmatrix}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵为对称阵，非对角元素的交叉项系数应除以2，主对角项均为0。故
+$\boxed{A=\begin{pmatrix}0&1/2&1/2\\1/2&0&1/2\\1/2&1/2&0\end{pmatrix}}$，原选项 B。
+\end{solution}
+
+\problem{第十二章·基础选择（2）}{79}
+求二次型 $(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2$ 可逆线性变换下的一种标准形。
+\par A. $y_1^2+y_2^2+y_3^2$；B. $2y_1^2+\tfrac32y_2^2$；
+\par C. $y_1^2+y_2^2-y_3^2$；D. $2y_1^2+\tfrac32y_2^2+y_3^2$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x_1-x_2$、$v=x_2-x_3$、$w=x_3$，则 $f=u^2+v^2+(u+v)^2=2(u+v/2)^2+\frac32v^2$。
+进一步取 $y_1=u+v/2$、$y_2=v$、$y_3=w$。可由 $x_3=y_3$、$x_2=y_2+y_3$、$x_1=y_1+y_2/2+y_3$ 恢复原变量，因此这是可逆变换，标准形为 $\boxed{2y_1^2+\frac32y_2^2}$，选 B。
+\end{solution}
+
+\problem{第十二章·基础选择（3）}{79}
+设 $A=\operatorname{diag}(1,2,3)$、$B=\operatorname{diag}(2,3,1)$，从四个选项选出合同变换矩阵 $P$ 使 $P^{\mathsf T}AP=B$。
+\[
+\begin{array}{ll}
+\mathrm A.\ \begin{pmatrix}1&0&0\\0&0&1\\1&0&0\end{pmatrix};&
+\mathrm B.\ \begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix};\\[4pt]
+\mathrm C.\ \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix};&
+\mathrm D.\ \begin{pmatrix}0&0&1\\1&0&0\\0&0&1\end{pmatrix}.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+取置换矩阵
+$\boxed{P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}}$，
+其列依次为 $e_2,e_3,e_1$，故
+$P^{\mathsf T}AP=\operatorname{diag}(2,3,1)=B$，即选 B。A、D 均有一列为零，无法作为可逆变换；
+C 只交换第一、第二坐标，所得对角线为 $(2,1,3)$。
+\end{solution}
+
+\problem{第十二章·基础选择（4）}{79}
+设 $A$ 为 $n$ 阶方阵，将 $A$ 的第 $i$ 列与第 $j$ 列交换，再交换第 $i$ 行与第 $j$ 行，得到 $B$。选择正确结论。
+\par A. $A,B$ 等价、相似且合同；B. $A,B$ 相似、合同但不等价；
+\par C. $A,B$ 相似但不合同；D. $A,B$ 等价但不相似。
+\end{tcolorbox}
+\begin{solution}
+令 $P$ 为交换 $e_i,e_j$ 的置换矩阵，则 $P^{\mathsf T}=P=P^{-1}$，并且 $B=P^{\mathsf T}AP=P^{-1}AP$。故 $A,B$ 同时合同且相似，也就等价。故原选项 $\boxed{\mathrm A}$。不要求 $A$ 对称。
+\end{solution}
+
+\problem{第十二章·基础选择（5）}{79}
+求二次型
+$f=x_1^2+4x_2^2+4x_3^2-4x_1x_2+4x_1x_3-8x_2x_3$
+的规范形。
+\par A. $z_1^2$；B. $z_1^2-z_2^2$；
+C. $z_1^2+z_2^2+z_3^2$；D. $z_1^2+z_2^2-z_3^2$。
+\end{tcolorbox}
+\begin{solution}
+直接配方
+$f=(x_1-2x_2+2x_3)^2$。令 $z_1=x_1-2x_2+2x_3,z_2=x_2,z_3=x_3$，此变换可逆，因此规范形为
+$\boxed{f=z_1^2}$，选 A；惯性指数为 $(p,q)=(1,0)$、秩1。
+\end{solution}
+
+\problem{第十二章·基础填空（1）}{79}
+若二次型
+$f=x_1^2+4x_2^2+4x_3^2+2ax_1x_2-2x_1x_3+4x_2x_3$
+正定，求实数 $a$ 的范围。
+\end{tcolorbox}
+\begin{solution}
+对应实对称矩阵
+$A=\begin{pmatrix}1&a&-1\\a&4&2\\-1&2&4\end{pmatrix}$。
+由 Sylvester 判据，顺序主子式须均正：
+$1>0$，
+$\det A_{1:2,1:2}=4-a^2>0$，
+$\det A=-4(a-1)(a+2)>0$。
+交集为 $\boxed{-2<a<1}$。
+
+边界情形可通过
+\[
+f=(x_1+ax_2-x_3)^2+
+(4-a^2)x_2^2+2(a+2)x_2x_3+3x_3^2
+\]
+核验。\(a=-2\) 时为两个平方之和，零空间由
+\((2,1,0)^{\mathsf T}\) 张成。\(a=1\) 时后面三项合为
+\(3(x_2+x_3)^2\)，零空间由 \((2,-1,1)^{\mathsf T}\) 张成。
+在闭区间 \([-2,1]\) 外，剩余二元型的行列式
+\(-4(a-1)(a+2)\) 为负，故可取正值也可取负值，原型不定。
+\end{solution}
+
+\problem{第十二章·基础解答（1）Ⅰ}{79--80}
+设
+$f=2x_1^2+5x_2^2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3$。
+求正交变换 $x=Qy$ 将其化为标准形。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵
+$A=\begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix}
+=I+vv^{\mathsf T}$，其中 $v=(1,2,-2)^{\mathsf T}$。
+故特征值为 $10,1,1$。取单位特征向量
+$q_1=(1,2,-2)^{\mathsf T}/3$、
+$q_2=(2,-1,0)^{\mathsf T}/\sqrt5$、
+$q_3=(-2,-4,-5)^{\mathsf T}/(3\sqrt5)$；三者两两正交。令 $Q=(q_1,q_2,q_3)$，则
+$\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(10,1,1)}$，标准形为 $\boxed{10y_1^2+y_2^2+y_3^2}$。
+\end{solution}
+
+\problem{第十二章·基础解答（1）Ⅱ}{79--80}
+沿用上一小问，利用配方法（不要求正交变换）求二次型的标准形。
+\end{tcolorbox}
+\begin{solution}
+先对 $x_1$ 配方，再对剩余项中的 $x_2$ 配方：
+\[
+\begin{aligned}
+f&=2(x_1+x_2-x_3)^2+3x_2^2-4x_2x_3+3x_3^2\\
+ &=2(x_1+x_2-x_3)^2+3(x_2-\tfrac23x_3)^2+\tfrac53x_3^2 .
+\end{aligned}
+\]
+令 $z_1=x_1+x_2-x_3$、$z_2=x_2-\frac23x_3$、$z_3=x_3$，其系数矩阵为主对角线全 $1$ 的上三角阵，故变换可逆。所得标准形为
+$\boxed{f=2z_1^2+3z_2^2+\tfrac53z_3^2}$。
+\end{solution}
+
+\problem{第十二章·基础解答（2）}{80}
+二次型 $f=2x_1^2+3x_2^2+3x_3^2+2ax_2x_3$（$a>0$）在正交变换后成为 $y_1^2+2y_2^2+5y_3^2$。求 $a$ 及一组正交变换。
+\end{tcolorbox}
+\begin{solution}
+对应对称矩阵的特征值为 $2,3-a,3+a$。与目标的 $1,2,5$ 比较，且 $a>0$，得 $\boxed{a=2}$。取
+$q_1=(0,1,-1)^{\mathsf T}/\sqrt2$（特征值1），
+$q_2=(1,0,0)^{\mathsf T}$（特征值2），
+$q_3=(0,1,1)^{\mathsf T}/\sqrt2$（特征值5）。
+令 $Q=(q_1,q_2,q_3)$，则 $Q^{\mathsf T}AQ=\operatorname{diag}(1,2,5)$，即 $x=Qy$ 为所求。
+\end{solution}
+
+\problem{第十二章·基础解答（3）}{80}
+证明：$n$ 阶实对称矩阵 $A$ 正定当且仅当存在可逆实矩阵 $P$，使 $A=P^{\mathsf T}P$。
+\end{tcolorbox}
+\begin{solution}
+若 $A=P^{\mathsf T}P$ 且 $P$ 可逆，则任意 $x\ne0$ 有
+$x^{\mathsf T}Ax=\|Px\|^2>0$，故 $A$ 正定。
+反之若 $A$ 正定，则由正交谱定理 $A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^{\mathsf T}$ 且各 $\lambda_i>0$。令
+$P=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})Q^{\mathsf T}$，
+则 $P$ 可逆且 $P^{\mathsf T}P=A$。
+
+本题的正定矩阵采用实对称约定。固定一组因子 \(P_0\)。
+对任何另一组因子 \(P\)，有
+\[
+(PP_0^{-1})^{\mathsf T}(PP_0^{-1})=I .
+\]
+因此全体因子为 \(P=UP_0\)，其中 \(U\) 可取任意正交矩阵。
+\end{solution}
+
+\problem{第十二章·综合选择（1）}{80}
+二次型 $x_1x_2+x_2x_3$ 的正、负惯性指数分别为多少？
+\par A. $p=q=1$；B. $p=1,q=2$；C. $p=1,q=0$；D. $p=0,q=2$。
+\end{tcolorbox}
+\begin{solution}
+对称矩阵
+$A=\begin{pmatrix}0&1/2&0\\1/2&0&1/2\\0&1/2&0\end{pmatrix}$，特征值为 $1/\sqrt2,-1/\sqrt2,0$。故正惯性指数 $p=1$、负惯性指数 $q=1$，$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第十二章·综合选择（2）}{80}
+设 $A$ 为 $n$ 阶实对称矩阵。哪组条件等价于 $A$ 与矩阵 $B$ 合同？①$r(A)=r(B)$；②二者正惯性指数相等；③二者均正定；④$B$ 为实对称矩阵。
+\par A. ①成立；B. ④成立；C. ①②④均成立；D. ③成立。
+\end{tcolorbox}
+\begin{solution}
+合同保持对称性和正、负惯性指数，故②、④必要；有二者秩相等（①）再加②，负惯性指数也相等。反之，若①②④成立，由 Sylvester 惯性定律 $A,B$ 合同。故 $\boxed{\mathrm C\ \text{(①②④)}}$。取 $A=I_n,B=-I_n$，可同时排除只要求同秩或只要求 $B$ 对称的 A、B。
+取 $A=B=-I_n$，两矩阵合同但均非正定，因此 D 并非必要条件。
+\end{solution}
+
+\problem{第十二章·综合选择（3）}{80}
+设 $n$ 元二次型
+$f=(x_1+a_1x_2)^2+(x_2+a_2x_3)^2+\cdots+(x_n+a_nx_1)^2$。
+其中 $a_1,\ldots,a_n$ 均为实数。若它正定，则以下何条件必成立？
+\[
+\begin{array}{ll}
+\mathrm A.\ 1+(-1)^{n+1}\prod_i a_i\ne0;&
+\mathrm B.\ 1+(-1)^{n+1}\prod_i a_i=0;\\
+\mathrm C.\ 1-(-1)^{n+1}\prod_i a_i\ne0;&
+\mathrm D.\ 1-(-1)^{n+1}\prod_i a_i=0.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $T$ 为把 $x$ 映为
+$(x_1+a_1x_2,\ldots,x_n+a_nx_1)^{\mathsf T}$ 的循环矩阵，则 $f=\|Tx\|^2$。它正定当且仅当 $\det T\ne0$。当 $n\ge2$，按行选取一项参与行列式展开，只要某行选到 $a_i$，后续各行便依次被迫选择循环位置上的元素；故只有恒等置换与长度 $n$ 的循环有可能产生非零项，后者符号为 $(-1)^{n-1}$。当 $n=1$，直接有 $T=(1+a_1)$。两种情形均给出
+$\det T=1+(-1)^{n+1}\prod_{i=1}^na_i$，所以
+$\boxed{1+(-1)^{n+1}a_1a_2\cdots a_n\ne0}$，选 A。
+
+令 \(a_1=(-1)^{n+1}\)，其余 \(a_i=1\)，则
+\((-1)^{n+1}\prod_i a_i=1\)，所以 \(\det T=2\) 且 \(f\) 正定，
+但选项 C 的不等式不成立。令所有 \(a_i=0\)，则
+\(f=\sum_i x_i^2\) 正定而选项 D 不成立。选项 B 与 \(\det T\ne0\)
+直接矛盾。
+\end{solution}
+
+\problem{第十二章·综合选择（4）}{80}
+设
+$A=\begin{pmatrix}2&1\\-1&0\end{pmatrix}$、
+$B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$、
+$C=\begin{pmatrix}1&0\\1&1\end{pmatrix}$、
+$D=I_2$。
+判断哪项关于相似、合同的断言正确。
+\par A. $A,B$ 相似，$B,C$ 合同；B. $A,D$ 相似，$B,D$ 合同；
+\par C. $A,D$ 合同，$B,C$ 相似；D. $B,D$ 相似，$C,D$ 合同。
+\end{tcolorbox}
+\begin{solution}
+取 $v=e_2$，则 $u=(A-I)v=(1,-1)^{\mathsf T}$，且 $(A-I)u=0$。
+由 $Au=u$、$Av=u+v$ 可见 $A$ 在基 $(u,v)$ 下的矩阵是 $B$，
+故 $A\sim B$。又令 $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $S^{\mathsf T}BS=C$，故 $B,C$ 合同。因此 $\boxed{\mathrm A}$。$D$ 的最小多项式为 $t-1$，不与 $A,B,C$ 相似；并且 $A$ 的对称部分秩1、$D$ 的对称部分秩2，故不合同。
+\end{solution}
+
+\problem{第十二章·综合选择（5）}{80}
+设 $A$ 为三阶实对称矩阵，$\det A=2$ 且其伴随矩阵满足 $A^*=A-I$。求二次型 $x^{\mathsf T}Ax$ 的规范形。
+\par A. $y_1^2+y_2^2+y_3^2$；B. $-y_1^2-y_2^2-y_3^2$；
+\par C. $y_1^2+y_2^2-y_3^2$；D. $-y_1^2-y_2^2+y_3^2$。
+\end{tcolorbox}
+\begin{solution}
+$A^*=2A^{-1}=A-I$，乘 $A$ 得 $A^2-A=2I$，故每个特征值满足 $(\lambda-2)(\lambda+1)=0$。若 $2$ 的重数为 $m$，则 $|\det A|=2^m=2$，所以 $m=1$，其余两个特征值均为 $-1$。按惯性定律规范形有一个正平方项、两个负平方项，故
+$\boxed{-y_1^2-y_2^2+y_3^2}$，选 D。
+\end{solution}
+
+\problem{第十二章·综合选择（6）}{80}
+设
+$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$、
+$B=\begin{pmatrix}1&4\\1&1\end{pmatrix}$。
+下列何项必成立：A 正交相似；B 相似；C 合同；D $A=P^{\mathsf T}P$ 且可逆 $P$？
+\end{tcolorbox}
+\begin{solution}
+两矩阵特征多项式均为 $(t-3)(t+1)$，且两根不同，因此相似，$\boxed{\mathrm B}$。但 $A$ 对称而 $B$ 非对称，不可能合同（更不可能正交相似）；$A$ 特征值含负数，故不正定，不能写成 $P^{\mathsf T}P$。
+\end{solution}
+
+\problem{第十二章·综合选择（7）}{80}
+设三阶实矩阵 $A$ 具有特征向量
+$\alpha_1=(-1,1,0)^{\mathsf T}$、
+$\alpha_2=(1,1,1)^{\mathsf T}$、
+$\alpha_3=(-1,-1,2)^{\mathsf T}$，且三向量对应各自特征值。判断 $A$ 必具有何性质。
+\par A. 可逆；B. 正交；C. 对称；D. 正定。
+\end{tcolorbox}
+\begin{solution}
+三向量两两正交且非零，构成一组正交基。对这些基向量单位化所得正交矩阵 $Q$ 有
+$Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$，因此 $A=Q\Lambda Q^{\mathsf T}$ 为实对称阵，$\boxed{\mathrm C}$。例如 $A=0$ 满足三个特征向量条件，却既不可逆也不正定，
+且 $A^{\mathsf T}A=0$，故也不正交。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/17-二次型基础综合原书79至80页.tex
+
+% >>> SOURCE chapters/线性代数/18-二次型综合拓展原书81至82页.tex
+% 李林2025数学二原扫描PDF物理81–82页；最后二次型综合、拓展。
+\section{二次型：综合填空解答与拓展（原PDF第81—82页）}
+\noindent\textbf{校核：}实对称矩阵用正交谱定理；一般合同变换仅保留惯性而不保留特征值；含参数的边界值分别检查。
+
+\problem{第十二章·综合填空（1）}{81}
+三阶实对称矩阵 $A$ 与 $B=\begin{pmatrix}1&0&0\\0&0&3\\0&3&0\end{pmatrix}$ 合同。求二次型 $x^{\mathsf T}Ax$ 的规范形。
+\end{tcolorbox}
+\begin{solution}
+$B$ 的特征值为 $1,3,-3$，故正惯性指数2、负惯性指数1、秩3。由 Sylvester 惯性定律 $A$ 具有同样惯性，规范形为
+$\boxed{y_1^2+y_2^2-y_3^2}$。
+\end{solution}
+
+\problem{第十二章·综合填空（2）}{81}
+设 $A$ 为 $n$ 阶实方阵，方程组 $Ax=b$ 有唯一解。求二次型 $x^{\mathsf T}(A^{\mathsf T}A)x$ 的正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+唯一解意味着 $A$ 可逆。对任意 $x\ne0$，
+$x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2>0$；故 $A^{\mathsf T}A$ 正定，所有 $n$ 个特征值均为正。正惯性指数为 $\boxed n$。
+\end{solution}
+
+\problem{第十二章·综合填空（3）}{81}
+设三阶实对称矩阵 $A$，二次型 $x^{\mathsf T}Ax$ 经正交变换的标准形为 $y_1^2+y_2^2-y_3^2$。求 $x^{\mathsf T}A^*x$ 的规范形。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值为 $1,1,-1$，故 $\det A=-1$。伴随矩阵 $A^*=(\det A)A^{-1}$ 的特征值分别为 $-1,-1,1$。故 $A^*$ 为实对称阵，其规范形为
+$\boxed{z_1^2-z_2^2-z_3^2}$。
+\end{solution}
+
+\problem{第十二章·综合解答（1）Ⅰ}{81}
+二次型
+$f=x_1^2+ax_2^2+x_3^2+2x_1x_2-2ax_1x_3-2x_2x_3$
+的正、负惯性指数均为1。求 $a$。
+\end{tcolorbox}
+\begin{solution}
+对应矩阵
+$A=\begin{pmatrix}1&1&-a\\1&a&-1\\-a&-1&1\end{pmatrix}$。
+因正负惯性指数均为1，矩阵秩为2，故
+$\det A=-(a-1)^2(a+2)=0$，即 $a=1$ 或 $-2$。
+$a=1$ 时 $f=(x_1+x_2-x_3)^2$，只有一个正惯性指数、负指数为0，不符合。
+$a=-2$ 时 $A$ 左上二阶主子式为 $-3<0$，故有一正一负且秩2，符合。故 $\boxed{a=-2}$。
+\end{solution}
+
+\problem{第十二章·综合解答（1）Ⅱ}{81}
+沿用上一问，求可逆线性变换 $x=By$，把 $f$ 化为标准形。
+\end{tcolorbox}
+\begin{solution}
+取 $a=-2$，直接配方：
+\[
+f=(x_1+x_2+2x_3)^2-3(x_2+x_3)^2.
+\]
+令 $y_1=x_1+x_2+2x_3$，$y_2=\sqrt3(x_2+x_3)$，$y_3=x_3$。从而
+$x_1=y_1-y_2/\sqrt3-y_3$、
+$x_2=y_2/\sqrt3-y_3$、
+$x_3=y_3$，
+可取
+\[
+\boxed{B=\begin{pmatrix}1&-1/\sqrt3&-1\\0&1/\sqrt3&-1\\0&0&1\end{pmatrix}}.
+\]
+其行列式非零，且 $f(By)=\boxed{y_1^2-y_2^2}$。
+\end{solution}
+
+\problem{第十二章·综合解答（2）Ⅰ}{81}
+设三阶实对称阵 $A=(a_{ij})$ 有特征值 $\lambda_1=\lambda_2=2$，并且主对角线之和
+$\sum_{i=1}^3a_{ii}=1$；$\alpha=(1,0,-2)^{\mathsf T}$ 满足 $A^*\alpha=4\alpha$。求 $A$。
+\end{tcolorbox}
+\begin{solution}
+由迹为1，第三个特征值 $\mu$ 满足 $2+2+\mu=1$，故 $\mu=-3$。
+$A^*$ 的特征值为 $\lambda_1\lambda_2=4$（对应 $A$ 的 $\mu=-3$ 特征方向）和 $2\mu=-6$（在两个特征值2方向）。
+因此题给 $\alpha$ 是 $A$ 属于 $-3$ 的特征向量。
+利用实对称阵的正交谱分解，且 $\alpha^{\mathsf T}\alpha=5$，
+\[
+A=2I+(-3-2)\frac{\alpha\alpha^{\mathsf T}}5
+=2I-\alpha\alpha^{\mathsf T}.
+\]
+故
+$\boxed{A=\begin{pmatrix}1&0&2\\0&2&0\\2&0&-2\end{pmatrix}}$。
+直接核对 $\operatorname{tr}A=1$、$A^*\alpha=4\alpha$。
+\end{solution}
+
+\problem{第十二章·综合解答（2）Ⅱ}{81}
+沿用上一问，求正交变换 $x=Qy$，将二次型 $f=x^{\mathsf T}Ax$ 化为标准形。
+\end{tcolorbox}
+\begin{solution}
+取单位特征向量 $q_1=\alpha/\sqrt5=(1,0,-2)^{\mathsf T}/\sqrt5$，对应特征值 $-3$。
+再取 $q_2=(0,1,0)^{\mathsf T}$ 和 $q_3=(2,0,1)^{\mathsf T}/\sqrt5$，它们与 $q_1$ 两两正交，均对应特征值2。
+令 $Q=(q_1,q_2,q_3)$，有 $Q^{\mathsf T}Q=I$ 且
+$\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(-3,2,2)}$，
+所以 $x=Qy$ 将二次型化为 $\boxed{-3y_1^2+2y_2^2+2y_3^2}$。
+\end{solution}
+
+\problem{第十二章·综合解答（3）Ⅰ}{81}
+设
+$f(x_1,\ldots,x_n)=n\sum_{i=1}^nx_i^2-(\sum_{i=1}^nx_i)^2$。
+求二次型矩阵 $A$ 的秩。
+\end{tcolorbox}
+\begin{solution}
+令 $\mathbf1=(1,\ldots,1)^{\mathsf T}$，则
+$A=nI-\mathbf1\mathbf1^{\mathsf T}$。
+在 $\mathbf1$ 方向其特征值为 $n-n=0$；在 $\mathbf1^\perp$ 上特征值为 $n$（重数 $n-1$）。因此
+$\boxed{\operatorname{rank}A=n-1}$，对 $n=1$ 也正确。
+\end{solution}
+
+\problem{第十二章·综合解答（3）Ⅱ}{81}
+沿用上一问，求可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角阵，并求正惯性指数。
+\end{tcolorbox}
+\begin{solution}
+取
+$P=(\mathbf1,e_1-e_n,\ldots,e_{n-1}-e_n)$。各列线性无关，且后 $n-1$ 列均与 $\mathbf1$ 正交。于是
+$\boxed{P^{-1}AP=\operatorname{diag}(0,n,\ldots,n)}$。
+由于 $n>0$，正惯性指数为 $\boxed{n-1}$、负惯性指数为0。注意这里求的是相似对角化，而非 $P^{\mathsf T}AP$ 的合同对角化。
+\end{solution}
+
+\problem{第十二章·综合解答（4）Ⅰ}{81}
+方程组
+$\begin{cases}(k+3)x_1+x_2+2x_3=0,\\2kx_1+(k-1)x_2+x_3=0,\\(k-3)x_1-3x_2+kx_3=0\end{cases}$
+有非零解；同时 $A=\begin{pmatrix}3&1&2\\1&k&-2\\2&-2&9\end{pmatrix}$ 正定。求 $k$。
+\end{tcolorbox}
+\begin{solution}
+原方程的系数行列式为 $k(k-3)(k+1)$，非零解要求 $k\in\{0,3,-1\}$。$A$ 的顺序主子式为 $3,\,3k-1,\,23k-29$；由 Sylvester 判据正定当且仅当 $k>29/23$。交集只剩
+$\boxed{k=3}$。
+
+取 \(k=3\) 后，齐次方程的全部解为
+\(x=t(1,-2,-2)^{\mathsf T}\)（\(t\in\mathbb R\)）。
+前两行在前两列的子式为 \(6\ne0\)，回代又确有上述非零零向量，
+故这就是完整的一维零空间。
+\end{solution}
+
+\problem{第十二章·综合解答（4）Ⅱ}{81}
+沿用上一问，设 $x=(x_1,x_2,x_3)^{\mathsf T}$、$x^{\mathsf T}x=1$，求 $x^{\mathsf T}Ax$ 的最大值。
+\end{tcolorbox}
+\begin{solution}
+取 $k=3$，$A=\begin{pmatrix}3&1&2\\1&3&-2\\2&-2&9\end{pmatrix}$。
+直接相乘可验证 $(2,-2,-1)^{\mathsf T}$、$(1,1,0)^{\mathsf T}$、$(1,-1,4)^{\mathsf T}$ 分别对应特征值 $1,4,10$。将它们单位化，得到一组正交基。在这组基下，$\|x\|=1$ 等价于 $y_1^2+y_2^2+y_3^2=1$，且 $x^{\mathsf T}Ax=y_1^2+4y_2^2+10y_3^2\le10$，故
+$\boxed{\max_{\|x\|=1}x^{\mathsf T}Ax=10}$。等号要求 $y_1=y_2=0$、$y_3=\pm1$，因此全部取等向量为
+$\boxed{x=\pm(1,-1,4)^{\mathsf T}/\sqrt{18}}$。
+
+用上一式还能精确得到
+\[
+10-x^{\mathsf T}Ax=9y_1^2+6y_2^2
+\qquad(\|x\|=1).
+\]
+因此任何在前两个特征方向上有非零分量的单位向量都严格低于
+最大值。
+\end{solution}
+
+\problem{第十二章·综合解答（5）Ⅰ}{81}
+设 $n$ 阶实对称矩阵 $A$ 只有两个不同特征值 $1,\lambda$，且特征值1的特征向量只有 $k(1,0,\ldots,0,1)^{\mathsf T}$（$k\ne0$）。求 $A$。
+\end{tcolorbox}
+\begin{solution}
+令 $v=e_1+e_n$，假设 $n\ge2$。对称矩阵的特征值1对应一维空间 $\operatorname{span}v$，其正交补为特征值 $\lambda$ 的空间。设正交投影 $P_v=vv^{\mathsf T}/(v^{\mathsf T}v)=vv^{\mathsf T}/2$。则
+\[
+\boxed{A=1\cdot P_v+\lambda(I-P_v)=\lambda I+\frac{1-\lambda}{2}vv^{\mathsf T}},
+\]
+其中由于两特征值不同，$\lambda\ne1$。
+\end{solution}
+
+\problem{第十二章·综合解答（5）Ⅱ}{81}
+沿用上一问，求 $A$ 正定的充要条件。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值分别为1（一重）与 $\lambda$（$n-1$重）。实对称阵正定当且仅当所有特征值正。已知1为正，所以充要条件是 $\boxed{\lambda>0}$；再结合“两个不同特征值”的已知条件，仍须保留 $\lambda\ne1$。
+\end{solution}
+
+\problem{第十二章·综合解答（6）}{81}
+设 $A$ 为实对称矩阵。证明 $A$ 可逆当且仅当存在方阵 $B$，使 $AB+B^{\mathsf T}A$ 为正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+若 $A$ 可逆，取 $B=A^{-1}$，利用 $A^{\mathsf T}=A$ 得
+$AB+B^{\mathsf T}A=I+(A^{-1})^{\mathsf T}A=2I$，显然正定。
+反之若 $A$ 奇异，取非零 $v\in\ker A$，对任意 $B$ 有
+$v^{\mathsf T}(AB+B^{\mathsf T}A)v=(Av)^{\mathsf T}Bv+(Bv)^{\mathsf T}Av=0$，与正定矛盾。故充要条件成立。
+
+若 \(A\) 可逆，可进一步给出所有这样的 \(B\)。
+令 \(X=AB\)，则 \(B^{\mathsf T}A=X^{\mathsf T}\)。
+将 \(X\) 唯一写成对称部分 \(H=(X+X^{\mathsf T})/2\)
+与反对称部分 \(K=(X-X^{\mathsf T})/2\) 之和，条件即 \(H\) 正定。
+故所有可行矩阵为 \(B=A^{-1}(H+K)\)，其中 \(H\) 任意实对称正定，
+\(K^{\mathsf T}=-K\) 任意。
+\end{solution}
+
+\problem{第十二章·综合解答（7）Ⅰ}{81}
+设
+$f=ax_1^2-ax_2^2+ax_3^2+2x_1x_3$、
+$g=-y_1^2-y_2^2+a^2y_3^2+2y_1y_2$。
+已知两二次型秩相等（$a\ne0$），求使它们在某个可逆的非正交线性变换下相等的 $a$，并给出变换。
+\end{tcolorbox}
+\begin{solution}
+$g=-(y_1-y_2)^2+a^2y_3^2$，秩2且惯性为 $(1,1)$。$f$ 的特征值为 $a+1,a-1,-a$，与 $g$ 同惯性且秩2仅当 $\boxed{a=1\text{ 或 }a=-1}$。
+若 $a=1$，$f=(x_1+x_3)^2-x_2^2$，取
+$\boxed{x=(y_3-y_2,\ y_1-y_2,\ y_2)^{\mathsf T}}$，则 $f=g$。
+若 $a=-1$，$f=x_2^2-(x_1-x_3)^2$，取
+$\boxed{x=(y_1+y_3,y_3,y_2+y_3)^{\mathsf T}}$，此时 $x_1-x_3=y_1-y_2$、$x_2=y_3$，故 $f=g$。第一组变换的行列式为 $1$，第三列为 $(1,0,0)^{\mathsf T}$、第二列为 $(-1,-1,1)^{\mathsf T}$，两列内积非零。第二组变换的行列式为 $-1$，第三列为 $(1,1,1)^{\mathsf T}$，长度为 $\sqrt3$。故两组变换均可逆且非正交。
+\end{solution}
+
+\problem{第十二章·综合解答（7）Ⅱ}{81--82}
+沿用上一问，问 $a$ 何值时存在正交变换 $x=Qy$ 使 $f(x)=g(y)$，说明理由。
+\end{tcolorbox}
+\begin{solution}
+正交合同也是相似，故两矩阵的特征值（含重数）必须相同。
+当 $a=1$，$f$ 的谱为 $\{2,-1,0\}$，而 $g$ 的谱为 $\{1,-2,0\}$，不可能正交合同。
+当 $a=-1$，取置换变换 $x=(y_1,y_3,y_2)^{\mathsf T}$，其矩阵正交，且
+$f=x_2^2-(x_1-x_3)^2=y_3^2-(y_1-y_2)^2=g$。故 $\boxed{a=-1}$。
+\end{solution}
+
+\problem{第十二章·综合解答（8）Ⅰ}{82}
+设
+$f=ax_1^2+ax_2^2+(a-1)x_3^2+2x_1x_3-2x_2x_3$，其中 $a$ 为常数。求一组正交变换 $x=Qy$ 将 $f$ 化为标准形。
+\end{tcolorbox}
+\begin{solution}
+矩阵
+$A=\begin{pmatrix}a&0&1\\0&a&-1\\1&-1&a-1\end{pmatrix}$。
+其相互正交的特征向量可取
+$u_1=(1,-1,1)^{\mathsf T}$（特征值 $a+1$）、
+$u_2=(1,1,0)^{\mathsf T}$（特征值 $a$）、
+$u_3=(-1,1,2)^{\mathsf T}$（特征值 $a-2$）。
+依次除以 $\sqrt3,\sqrt2,\sqrt6$ 构成正交矩阵 $Q$，便有
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(a+1,a,a-2)},
+\quad
+f=(a+1)y_1^2+ay_2^2+(a-2)y_3^2.
+\]
+
+同一组正交变换与 \(a\) 无关。由对角元符号可直接读出
+\[
+(p,q)=
+\begin{cases}
+(0,3),& a<-1,\\
+(0,2),& a=-1,\\
+(1,2),& -1<a<0,\\
+(1,1),& a=0,\\
+(2,1),& 0<a<2,\\
+(2,0),& a=2,\\
+(3,0),& a>2.
+\end{cases}
+\]
+秩为 \(p+q\)，只有 \(a=-1,0,2\) 时降为 \(2\)。
+\end{solution}
+
+\problem{第十二章·综合解答（8）Ⅱ}{82}
+沿用上一问，设 $x=(x_1,x_2,x_3)^{\mathsf T}$，求方程 $x^{\mathsf T}(aI-A)^2x=0$ 的全部解。
+\end{tcolorbox}
+\begin{solution}
+$aI-A$ 为实对称矩阵，所以
+$x^{\mathsf T}(aI-A)^2x=\|(aI-A)x\|^2$；其值为零当且仅当 $(aI-A)x=0$。上一问中特征值 $a$ 对应特征向量 $(1,1,0)^{\mathsf T}$，所以
+$\boxed{x=t(1,1,0)^{\mathsf T},\ t\in\mathbb R}$，结论与参数 $a$ 的具体值无关。
+\end{solution}
+
+\problem{第十二章·综合解答（9）Ⅰ}{82}
+设实对称阵
+$A=\begin{pmatrix}a&1&b\\1&a&1\\b&1&a\end{pmatrix}$，
+二次型 $x^{\mathsf T}Ax$ 的正交标准形为 $y_1^2+y_2^2+4y_3^2$。求 $a,b$ 与正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+由迹不变性 $3a=1+1+4=6$，故 $a=2$。由 $\operatorname{tr}A^2=1^2+1^2+4^2=18$，而 $\operatorname{tr}A^2=3a^2+2(2+b^2)=16+2b^2$，得 $b=\pm1$。取行列式，$b=-1$ 时 $\det A=0$，不符目标行列式4；故 $\boxed{a=2,b=1}$。此时 $A=I+J$。可取
+$q_1=(1,-1,0)^{\mathsf T}/\sqrt2$、
+$q_2=(1,1,-2)^{\mathsf T}/\sqrt6$、
+$q_3=(1,1,1)^{\mathsf T}/\sqrt3$，
+令 $Q=(q_1,q_2,q_3)$，则
+$\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(1,1,4)}$。
+\end{solution}
+
+\problem{第十二章·综合解答（9）Ⅱ}{82}
+沿用上一问，若正定矩阵 $B$ 满足 $B^2=A+A^*$，其中 $A^*$ 是伴随矩阵，求 $B$。
+\end{tcolorbox}
+\begin{solution}
+由 $A=I+J$、$J^2=3J$ 得 $A^{-1}=I-\frac14J$，$\det A=4$，故 $A^*=4A^{-1}=4I-J$。因此
+$A+A^*=5I$，即 $B^2=5I$。正定对称矩阵 $B$ 的全部特征值严格为正，且平方为5，所以唯一
+$\boxed{B=\sqrt5\,I_3}$。
+\end{solution}
+
+\problem{第十二章·拓展解答（1）}{82}
+设
+$f(x_1,x_2,x_3)=2x_1x_2+3x_2x_3+4x_1x_3$。
+求可逆变换 $x=Pz$，将其化为标准形，并求秩及正、负惯性指数。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x_1+\frac32x_3$，$v=x_2+2x_3$，$w=x_3$，则
+$f=2uv-6w^2$。
+再令 $z_1=(u+v)/\sqrt2$、$z_2=(u-v)/\sqrt2$、$z_3=\sqrt6\,w$。这些都是可逆线性变换的复合，且
+\[
+\boxed{f=z_1^2-z_2^2-z_3^2}.
+\]
+因此秩为 $\boxed{3}$，正、负惯性指数分别为 $\boxed{1}$、$\boxed{2}$。逆写上述变换即 $x=Pz$，其中
+\[
+\boxed{P=\begin{pmatrix}
+1/\sqrt2&1/\sqrt2&-3/(2\sqrt6)\\
+1/\sqrt2&-1/\sqrt2&-2/\sqrt6\\
+0&0&1/\sqrt6
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第十二章·拓展解答（2）Ⅰ}{82}
+设三阶实对称阵 $A$ 在正交变换 $x=Qy$ 下成为
+$-y_1^2+2y_2^2+ay_3^2$，其中 $Q$ 第一列为 $(1,1,1)^{\mathsf T}/\sqrt3$，并知 $\det A=-4$。求 $a$。
+\end{tcolorbox}
+\begin{solution}
+正交变换不改变行列式。目标对角矩阵的行列式是 $(-1)\cdot2\cdot a=-2a$，故 $-2a=-4$，得到 $\boxed{a=2}$。
+\end{solution}
+
+\problem{第十二章·拓展解答（2）Ⅱ}{82}
+沿用上一问，求一组正交变换矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+因 $a=2$，谱为 $-1,2,2$。由给定第一列 $q_1=(1,1,1)^{\mathsf T}/\sqrt3$ 是 $-1$ 的单位特征向量，正交补均属于特征值2。可取
+$q_2=(1,-1,0)^{\mathsf T}/\sqrt2$、
+$q_3=(1,1,-2)^{\mathsf T}/\sqrt6$。
+令 $Q=(q_1,q_2,q_3)$，则
+$A=Q\operatorname{diag}(-1,2,2)Q^{\mathsf T}
+=2I-3q_1q_1^{\mathsf T}=2I-J$，所以
+\[
+\boxed{A=\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}},
+\quad
+Q^{\mathsf T}AQ=\operatorname{diag}(-1,2,2).
+\]
+
+更一般地，记 \(V=(q_2,q_3)\)。
+因为特征值 \(2\) 的特征空间有二维，给定第一列后
+所有满足条件的正交矩阵恰为 \(Q=(q_1,VR)\)，其中
+\(R\) 是任意 \(2\times2\) 正交矩阵。
+\end{solution}
+
+\problem{第十二章·拓展解答（3）Ⅰ}{82}
+实对称阵 $A$ 的二次型经正交变换 $x=Qy$ 成为 $by_2^2+c^2y_3^2$，其中
+$Q=\frac1{\sqrt2}\begin{pmatrix}1&0&a\\0&c&0\\b&0&1\end{pmatrix}$，$b>0,c>0$。求 $a,b,c$ 以及 $A$。
+\end{tcolorbox}
+\begin{solution}
+正交性要求 $Q^{\mathsf T}Q=I$：由三列的范数得到 $1+b^2=2$、$c^2=2$、$a^2+1=2$，再由第一、三列正交得到 $a+b=0$。因此
+$\boxed{a=-1,b=1,c=\sqrt2}$。此时 $Q$ 的列依次为
+$(1,0,1)^{\mathsf T}/\sqrt2$、$e_2$、$(-1,0,1)^{\mathsf T}/\sqrt2$，对应特征值 $0,1,2$。
+故
+\[
+\boxed{A=Q\operatorname{diag}(0,1,2)Q^{\mathsf T}
+=\begin{pmatrix}1&0&-1\\0&1&0\\-1&0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第十二章·拓展解答（3）Ⅱ}{82}
+沿用上一问，求可逆矩阵 $P$ 使 $A+I=P^{\mathsf T}P$。
+\end{tcolorbox}
+\begin{solution}
+上一问得
+$A+I=\begin{pmatrix}2&0&-1\\0&2&0\\-1&0&2\end{pmatrix}$。
+作 Cholesky 分解取上三角阵
+\[
+\boxed{P=\begin{pmatrix}
+\sqrt2&0&-1/\sqrt2\\
+0&\sqrt2&0\\
+0&0&\sqrt{3/2}
+\end{pmatrix}}.
+\]
+其主对角元均非零，且逐项计算
+$P^{\mathsf T}P=A+I$。
+
+若需要全部这样的因子，记上面给出的一组解为 $P_0$。
+任何另一组解 $P$ 都满足 $(PP_0^{-1})^{\mathsf T}(PP_0^{-1})=I$，
+所以恰为 $P=UP_0$，其中 $U$ 是任意三阶正交矩阵。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/18-二次型综合拓展原书81至82页.tex

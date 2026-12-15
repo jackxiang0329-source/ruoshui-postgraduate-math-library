@@ -1,0 +1,938 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/高等数学/54-常微分方程-选择531至540.tex
+\section{常微分方程：选择531--540}
+\noindent\textbf{扫描核对：}原PDF物理第257--259页（印刷251--253页），参考答案物理第271页（印刷265页）。保留原印选项；第531、538题存在实质性条件或答案错误。
+
+\problem{选择531}{257}
+已知 $y(x)$ 满足 $xy'=y\ln\frac yx$，且 $y(1)=e^2$，则 $y(-1)$ 等于（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $-1$\item $0$\item $1$\item $e^{-1}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原方程要求 $x\ne0$ 且 $y/x>0$。在任一满足这些条件的连通区间上，
+令 $w=\ln(y/x)-1$，则
+\[
+ w'=\frac{y'}y-\frac1x=\frac{w}{x},
+ \qquad (w/x)'=0.
+\]
+因此全部解为 $y=x\exp(1+Cx)$，代回原式可直接验证。初值 $y(1)=e^2$
+确定正半轴上的 $C_+=1$。方程在 $x=0$ 处无定义，负半轴上的常数 $C_-$ 独立，
+故 $y(-1)=-\exp(1-C_-)$ 不能由初值唯一确定。
+
+即使把两支用 $y(0)=0$ 拼成 $C^1$ 函数，任意 $C_-$ 仍都可行：
+$y'(0)=\lim_{x\to0}y(x)/x=e$，且两侧 $y'(x)$ 均趋于 $e$。
+只有另加“拼接函数在 $0$ 处二阶可导”的条件，才须使
+\[
+\lim_{x\to0^\pm}\frac{y'(x)-e}{x}=2eC_\pm
+\]
+相等，得到 $C_-=C_+=1$ 和书后的 $y(-1)=-1$。这项延拓条件并未写在原题中。
+\end{solution}
+
+\problem{选择532}{257}
+$y_1(x),y_2(x)$ 是 $y'+p(x)y=0$ 的两个不同特解，则其通解为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $y=C_1y_1+C_2y_2$\item $y=y_1+Cy_2$
+\item $y=y_1+C(y_1+y_2)$\item $y=C(y_1-y_2)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在 $p$ 连续的同一连通区间上，取 $x_0$，令
+$u(x)=\exp(-\int_{x_0}^x p(t)\,\mathrm dt)$。由积分因子法，解空间为
+$\{cu:c\in\mathbb R\}$。因此 $y_1=a_1u$、$y_2=a_2u$，且 $a_1\ne a_2$。
+
+(D)的系数 $C(a_1-a_2)$ 可以独立遍取所有实数，故按含一个独立任意常数的通解形式选(D)。
+(A)给出的系数为 $C_1a_1+C_2a_2$，也能遍取所有实数，但两个参数只有一个有效自由度。
+(B)只有当 $a_2\ne0$ 时才给出全体解，(C)则需要 $a_1+a_2\ne0$，这两项条件题设均未保证。
+所以若只比较所表示的解集，(A)与(D)等价。
+\end{solution}
+
+\problem{选择533}{257}
+一曲线在其上任一点的切线斜率为 $-2x/y$，则此曲线是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item 直线\item 抛物线\item 椭圆\item 双曲线
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在 $y\ne0$ 处由 $y'=-2x/y$ 得 $y\,\mathrm dy=-2x\,\mathrm dx$，积分为 $2x^2+y^2=C$。非退化实曲线须 $C>0$，故是椭圆，\boxed{\text{C}}。$y=0$ 的点切线竖直，原斜率公式只在其有定义的弧段使用。
+\end{solution}
+
+\problem{选择534}{257}
+设 $f$ 处处可微，$f'(0)=1$，且对一切 $x,y$ 有 $f(x+y)=e^xf(y)+e^yf(x)$，则 $f(x)$ 为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $e^x$\item $xe^x$\item $(1-x)e^x$\item $(1+x)e^x$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 $x=y=0$ 得 $f(0)=0$。令 $g(x)=e^{-x}f(x)$，题设化为 $g(x+y)=g(x)+g(y)$。由于 $g$ 可微，$g(x)=g'(0)x$；且 $g'(0)=f'(0)-f(0)=1$。因此 $f(x)=xe^x$，\boxed{\text{B}}。
+\end{solution}
+
+\problem{选择535}{258}
+下列函数族中，可作为某二阶微分方程的通解的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $y=C_1x^2+C_2x+C_3$
+\item $x^2+y^2=C$
+\item $y=\ln(C_1\cos x)+\ln(C_2\sin x)$
+\item $y=C_1\sin^2x+C_2\cos^2x$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A)有三个独立常数；(B)只有一个。(C)在对数有定义的区间内，常数只以 $\ln(C_1C_2)$ 出现，也只有一个。对于(D)，
+\[
+ y=C_2+(C_1-C_2)\sin^2x=A+B\cos2x,
+\]
+含两个独立常数；在 $\sin2x\ne0$ 的任一开区间上，满足
+\[
+ y''-2\cot(2x)y'=0,
+\]
+且其全部解恰为 $A+B\cos2x$。故按\emph{局部二阶微分方程}理解选\boxed{\text{D}}。此方程在 $\sin2x=0$ 处系数奇异，不能未经说明宣称同一正规二阶线性方程在全实轴上有该基本解系。
+\end{solution}
+
+\problem{选择536}{258}
+方程 $y''-3y'+2y=3x-2e^x$ 的特解形式为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $(ax+b)e^x$\item $(ax+b)xe^x$
+\item $ax+b+ce^x$\item $ax+b+cxe^x$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+特征根为 $1,2$，多项式项取 $ax+b$，而 $e^x$ 与齐次解共振一次，取 $cxe^x$。代入算子 $L=D^2-3D+2$：
+\[
+ L(ax+b)=2ax+2b-3a,\qquad L(xe^x)=-e^x.
+\]
+比较系数得 $a=3/2$、$b=9/4$、$c=2$，确有特解 $\frac32x+\frac94+2xe^x$，形式为\boxed{\text{D}}。
+\end{solution}
+
+\problem{选择537}{258}
+方程 $y''+4y=\frac12\cos2x$ 的特解形式为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $a\cos2x$\item $ax\cos2x$
+\item $a\sin2x+b\cos2x$\item $ax\cos2x+bx\sin2x$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+特征根 $\pm2i$ 与右端频率共振，故试探式须乘 $x$，为\boxed{\text{D}}。直接验算
+$ (D^2+4)(x\sin2x)=4\cos2x$，故 $y_p=\frac18x\sin2x$ 确为特解（在D中取 $a=0,b=1/8$）。
+\end{solution}
+
+\problem{选择538}{258}
+若 $y''+ay'+by=e^{-x}\cos x$ 有一个特解
+$y^*=e^{-x}(x\cos x+x\sin x)$，则 $a,b$ 为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $a=-1,b=1$\item $a=1,b=-1$
+\item $a=2,b=1$\item $a=2,b=2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 $y^*=e^{-x}u$、$u=x(\cos x+\sin x)$。则
+\[
+e^x(y^{*\prime\prime}+ay^{*\prime}+by^*)=u''+(a-2)u'+(1-a+b)u.
+\]
+利用 $u'=\cos x+\sin x+x(\cos x-\sin x)$、
+$u''=2(\cos x-\sin x)-x(\cos x+\sin x)$，上式等于
+\[
+[a+(b-2)x]\cos x+[a-4+(b-2a+2)x]\sin x.
+\]
+两边都是实解析函数，若在某开区间上相等，就在全实轴上恒等。
+在 $x=0,\pi$ 处代入即得 $a=1$、$b=2$；
+但此时 $x=\pi/2$ 处左端为 $\pi-3\ne0$，右端为零，矛盾。
+所以原印特解与方程不相容，\textbf{没有正确选项}。
+直接代入书后所选的 $a=b=2$，实际右端为 $2e^{-x}(\cos x-\sin x)$。
+若维持原印右端 $e^{-x}\cos x$ 并取 $a=b=2$，一个正确的特解是
+$\frac12xe^{-x}\sin x$。
+\end{solution}
+
+\problem{选择539}{259}
+具有特解 $y_1=e^{-x}$、$y_2=2xe^{-x}$、$y_3=3e^x$ 的三阶常系数齐次线性方程是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item $y'''-y''-y'+y=0$
+\item $y'''+y''-y'-y=0$
+\item $y'''-6y''+11y'-6y=0$
+\item $y'''-2y''-y'+2y=0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+$e^{-x}$ 与 $xe^{-x}$ 对应特征根 $-1$ 的二重根，$e^x$ 对应根 $1$，故特征多项式为
+\[
+(r+1)^2(r-1)=r^3+r^2-r-1.
+\]
+于是方程 $y'''+y''-y'-y=0$，\boxed{\text{B}}。三解线性无关，确构成三阶齐次方程的基本解系。
+\end{solution}
+
+\problem{选择540}{259}
+设 $y(x)$ 满足 $y''+py'+qy=e^{3x}$，且 $y(0)=y'(0)=0$，求
+$\displaystyle\lim_{x\to0}\frac{\ln(1+x^2)}{y(x)}$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt,topsep=3pt]
+\item 不存在\item $1$\item $2$\item $3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由方程和初值，$y''(0)=1$。常系数线性方程的解足够光滑，故泰勒展开
+\[
+ y(x)=\tfrac12x^2+o(x^2),\qquad \ln(1+x^2)=x^2+o(x^2).
+\]
+因 $y(x)/x^2\to1/2>0$，在充分小的非零 $x$ 上分母不为零，极限为 $\boxed{2}$，选\boxed{\text{C}}，与 $p,q$ 的具体值无关。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/54-常微分方程-选择531至540.tex
+
+% >>> SOURCE chapters/高等数学/55-常微分方程-选择541至542.tex
+\section{常微分方程：选择题541—542}
+\problem{选择541}{259}
+设 $y_1,y_2$ 是 $y''+p(x)y'+q(x)y=0$ 的两个特解，问 $c_1y_1+c_2y_2$ 为通解的充要条件（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt,topsep=2pt]
+\item $y_1y_2'-y_2y_1'=0$
+\item $y_1y_2'+y_2y_1'=0$
+\item $y_1y_2'-y_2y_1'\ne0$
+\item $y_1y_2'+y_2y_1'\ne0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在 $p,q$ 连续的同一正则区间上，令 $W=y_1y_2'-y_1'y_2$。
+利用两函数所满足的方程，直接计算得
+\[
+W'=y_1y_2''-y_1''y_2=-pW,qquad
+W(x)=W(x_0)\exp\left(-\int_{x_0}^x p(t)\,\mathrm dt\right).
+\]
+若 $W(x_0)\ne0$，可用 $c_1,c_2$ 匹配任意一对初值 $(y(x_0),y'(x_0))$，
+由初值唯一性可得到全部解。若 $W(x_0)=0$，则存在不全为零的
+$c_1,c_2$ 使 $c_1y_1+c_2y_2$ 的两项初值均为零，由唯一性它恒为零，
+两函数线性相关，不能张成二维解空间。因此所求充要条件为 $W\ne0$，\textbf{选C}。
+\end{solution}
+\problem{选择542}{259}
+设 $f$ 满足 $f''+f'-e^{\sin x}=0$，且 $f'(x_0)=0$，问 $f$ 在 $x_0$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt,topsep=2pt]
+\item 在某邻域内单调递增\item 在某邻域内单调递减
+\item 取极小值\item 取极大值
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}由方程 $f''(x_0)=e^{\sin x_0}-f'(x_0)=e^{\sin x_0}>0$，二阶导数判别法说明 $x_0$ 为严格局部极小值点，且导数在其左右异号。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/55-常微分方程-选择541至542.tex
+
+% >>> SOURCE chapters/高等数学/56-常微分方程-填空543至551.tex
+\section{常微分方程：填空题543—551}
+\problem{填空543}{260}
+方程 $xy'+y=xyy'$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+原方程等价于 $x(y-1)y'=y$。在 $x\ne0$ 的区间，$y\equiv0$ 是解。
+若一解在这样的区间内某点取零值，方程在该点附近可写成
+$y'=y/[x(y-1)]$，初值唯一性迫使该解在连通区间上恒为零。
+非零解不能取 $y=1$。分离变量得
+\[
+y-\ln|y|=\ln|x|+C_0,\qquad
+\boxed{e^y=Cxy,\quad C\ne0}.
+\]
+此隐式解在 $xy\ne0$、$y\ne1$ 的局部分支上可微并满足原方程。
+若解的区间包含 $0$，原方程在该点要求 $y(0)=0$。
+任何非零分支若连续延至 $0$，则 $e^y=Cxy$ 的左端趋于 $1$、右端趋于 $0$，
+矛盾。因此跨过 $0$ 的经典解只有零解。
+\end{solution}
+\problem{填空544}{260}
+方程 $y'=y/x+\tan(y/x)$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+令 $u=y/x$，则 $xu'=\tan u$，且须 $x\ne0$、$\cos u\ne0$。
+于是 $(\sin u)'=\cos u\,u'=(\sin u)/x$，即 $(\sin u/x)'=0$，
+得到 $\boxed{\sin(y/x)=Cx}$。反向求导可核对原方程。
+
+显式写法为 $y=x[k\pi+(-1)^k\arcsin(Cx)]$，其中 $k\in\mathbb Z$，
+同一连通区间上 $k,C$ 固定，并满足 $x\ne0$、$|Cx|<1$。
+当 $C=0$ 时得到 $y=k\pi x$；当 $C\ne0$ 时，
+$|Cx|=1$ 对应 $\tan u$ 无定义，故端点不能纳入解区间。
+\end{solution}
+\problem{填空545}{260}
+曲线过 $(0,-1)$ 且满足 $y'+2y=4x$，求 $y(1)$。
+\end{tcolorbox}
+\begin{solution}
+$(e^{2x}y)'=4xe^{2x}$，积分得 $y=2x-1+Ce^{-2x}$。由 $y(0)=-1$ 得 $C=0$，故 $\boxed{y(1)=1}$。
+\end{solution}
+\problem{填空546}{260}
+$xy'+(1-x)y=e^{2x}$（$x>0$），且 $\lim_{x\to0^+}y(x)=1$，求 $y$。
+\end{tcolorbox}
+\begin{solution}
+$(xe^{-x}y)'=e^x$，故 $xe^{-x}y=e^x+C$。有限右极限迫使 $C=-1$，且 $\lim_{x\to0}(e^x-1)/x=1$，所以
+$\boxed{y=e^x(e^x-1)/x}$（$x>0$）。
+\end{solution}
+\problem{填空547}{261}
+$y'\sec^2y+\dfrac{x}{1+x^2}\tan y=x$，$y(0)=0$，求特解。
+\end{tcolorbox}
+\begin{solution}
+令 $z=\tan y$，有 $z'+xz/(1+x^2)=x$，故
+$(\sqrt{1+x^2}\,z)'=x\sqrt{1+x^2}$。
+积分得 $z=(1+x^2)/3+C/\sqrt{1+x^2}$，由 $z(0)=0$ 得 $C=-1/3$。因此
+\[
+ \boxed{\tan y=\frac13\left(1+x^2-\frac1{\sqrt{1+x^2}}\right)}.
+\]
+初值分支可取 $y=\arctan z$，在其上 $\cos y\ne0$。
+\end{solution}
+\problem{填空548}{261}
+方程 $y'=\dfrac1{2x-y^2}$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+原式在定义域上 $y'\ne0$，局部反解为 $x'(y)-2x=-y^2$。设二次多项式特解 $x_p=Ay^2+By+D$，比较系数得 $A=B=1/2,D=1/4$，故
+\[
+ \boxed{x=\frac{y^2}{2}+\frac y2+\frac14+Ce^{2y}}.
+\]
+隐式解须限制在 $2x-y^2\ne0$ 的区段。
+\end{solution}
+\problem{填空549}{261}
+方程 $y'=(\sin\ln x+\cos\ln x+a)y$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+原方程的实定义域为 $x>0$。令 $F(x)=x\sin\ln x+ax$，则
+$F'(x)=\sin\ln x+\cos\ln x+a$，故原式等价于
+\[
+(e^{-F(x)}y(x))'=e^{-F(x)}(y'-F'y)=0.
+\]
+于是全部解为 $\boxed{y(x)=Ce^{x\sin\ln x+ax}}$，其中 $C\in\mathbb R$。
+直接使用积分因子无需除以 $y$，所得通解包含正解、负解和零解。
+\end{solution}
+\problem{填空550}{261}
+$y''+16y=\sin(4x+\alpha)$ 的特解形式为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+由于特征根 $\pm4i$ 与右端共振，应乘以 $x$。直接验算
+$(D^2+16)[x\cos(4x+\alpha)]=-8\sin(4x+\alpha)$，故可取
+$\boxed{y^*=-\frac{x}{8}\cos(4x+\alpha)}$，亦可写待定系数形式 $x(A\cos4x+B\sin4x)$。
+\end{solution}
+\problem{填空551}{262}
+方程 $y''-y=4xe^x$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+齐次根为 $\pm1$。令 $y_p=e^xP(x)$，则
+$y_p''-y_p=e^x(P''+2P')$。取 $P=Ax^2+Bx$，由
+$P''+2P'=4x$ 得 $A=1,B=-1$，所以
+$\boxed{y=C_1e^x+C_2e^{-x}+x(x-1)e^x}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/56-常微分方程-填空543至551.tex
+
+% >>> SOURCE chapters/高等数学/57-常微分方程-填空552至560.tex
+\clearpage
+\section{常微分方程：填空题552—560}
+\problem{填空552}{262}
+当 $x\to0$ 时，方程 $(3x^2+2)y''=6xy'$ 的一个解与 $e^x-1$ 等价无穷小，求此解。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y'$，解 $v'=6xv/(3x^2+2)$ 得 $v=C(3x^2+2)$，积分得
+$y=C(x^3+2x)+D$。等价条件要求 $D=0,2C=1$，故
+$\boxed{y=x+\frac12x^3}$。
+\end{solution}
+\problem{填空553}{262}
+方程 $2yy''=(y')^2$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+\textbf{原书仅给非负解，漏掉负值解。}在 $y$ 不为零的区间上，写
+$y=\sigma u^2$，$\sigma\in\{-1,1\}$、$u=\sqrt{|y|}>0$。
+则 $2yy''-(y')^2=4u^3u''$，故 $u''=0$，$u=Ax+B$。
+因此 $\boxed{y=\sigma(Ax+B)^2}$，并有零解 $y\equiv0$。
+在连通区间上，这些式子也穷尽二阶可导解。事实上，非零段若在区间内
+端于 $x_0$，该段必为 $\sigma A^2(x-x_0)^2$ 且 $A\ne0$。
+由方程知 $y'(x_0)=0$，由该段知 $y''(x_0)=2\sigma A^2\ne0$。
+二阶泰勒展开保证 $x_0$ 两侧充分近处均非零且同号，另一侧二次式的
+系数也须为 $y''(x_0)/2$。因此两段只能接成同一个二次式。
+这个二次式只有一个零点，故不存在再接入其他非零段或零区间的情形。
+例如 $y=-x^2$ 满足原方程，却不在原书的 $\frac14(C_1x+C_2)^2$ 中。
+\end{solution}
+\problem{填空554}{262}
+方程 $y'''-4y''+4y'=x$ 的通解为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+特征多项式为 $r(r-2)^2$，齐次通解为 $C_1+(C_2+C_3x)e^{2x}$。
+设特解 $Ax^2+Bx$，代入得 $8Ax+4B-8A=x$，故 $A=1/8,B=1/4$。
+\[
+ \boxed{y=C_1+(C_2+C_3x)e^{2x}+\frac{x^2}{8}+\frac x4}.
+\]
+\end{solution}
+\problem{填空555}{263}
+$y''+4y'+4y=0$，$y(0)=2$，$y'(0)=0$，求 $\int_0^\infty y(x)\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+重根 $-2$ 给出 $y=(A+Bx)e^{-2x}$，初值得 $A=2,B=4$。
+故积分为
+$2\int_0^\infty e^{-2x}\,\mathrm dx+4\int_0^\infty xe^{-2x}\,\mathrm dx=1+1=\boxed2$。
+\end{solution}
+\problem{填空556}{263}
+以 $y_1=x,y_2=\cos2x$ 为特解的二阶齐次线性微分方程为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+在正规式 $y''+py'+qy=0$ 中代入 $y_1=x$、$y_2=\cos2x$ 得
+\[
+p+xq=0,\qquad -4\cos2x-2p\sin2x+q\cos2x=0.
+\]
+令 $H(x)=2x\sin2x+\cos2x$，两方程相当于 $p=-xq$、$Hq=4\cos2x$。
+所以在 $H\ne0$ 的每个区间上，所求方程可写为
+\[
+\boxed{(2x\sin2x+\cos2x)y''-4x\cos2x\,y'+4\cos2x\,y=0}.
+\]
+此时两解的朗斯基行列式为 $-H$，从而构成基本解系。
+若 $H(x)=0$，则 $\cos2x\ne0$：否则 $\sin2x=\pm1$、$x\ne0$，
+使得 $H(x)\ne0$。所以在这样的点，$Hq=4\cos2x$ 无法成立，不能在那里化为正规式。
+书后推导的一处 $\cos x$ 为笔误，题面及其随后代入的函数是 $\cos2x$。
+\end{solution}
+\problem{填空557}{263}
+以 $y=C_1e^{-x}+C_2e^{2x}+\sin x$ 为通解的二阶常系数非齐次方程为\underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $-1,2$，算子为 $L=D^2-D-2$。
+$L(\sin x)=-3\sin x-\cos x$，故
+$\boxed{y''-y'-2y=-3\sin x-\cos x}$。
+\end{solution}
+\problem{填空558}{263}
+$y=(C_1+x)e^x+C_2e^{-2x}$ 是 $y''+ay'+by=de^{cx}$ 的通解，求 $(a,b,c,d)$。
+\end{tcolorbox}
+\begin{solution}
+齐次根 $1,-2$，故 $r^2+ar+b=(r-1)(r+2)=r^2+r-2$，
+即 $a=1,b=-2$。直接代入 $xe^x$ 得 $y''+y'-2y=3e^x$，
+所以 $\boxed{(a,b,c,d)=(1,-2,1,3)}$。
+\end{solution}
+\problem{填空559}{264}
+$p,q,f$ 连续，线性无关的 $y_1,y_2,y_3$ 都是
+$y''+py'+qy=f$ 的解，求通解。
+\end{tcolorbox}
+\begin{solution}
+记 $L[y]=y''+py'+qy$，则 $L[y_1-y_3]=L[y_2-y_3]=0$。
+若 $A(y_1-y_3)+B(y_2-y_3)=0$，三函数线性无关迫使 $A=B=0$。
+两差函数构成齐次解空间的一组基，因此
+$\boxed{y=y_3+C_1(y_1-y_3)+C_2(y_2-y_3)}$。
+\end{solution}
+\problem{填空560}{264}
+常系数齐次方程的特征根 $r_{1,2}=-1$（二重）、$r_{3,4}=\pm i$，求通解。
+\end{tcolorbox}
+\begin{solution}
+二重实根给出 $e^{-x},xe^{-x}$，共轭虚根给出 $\cos x,\sin x$。
+四个基解线性无关，故
+\[
+ \boxed{y=(C_1+C_2x)e^{-x}+C_3\cos x+C_4\sin x}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/57-常微分方程-填空552至560.tex
+
+% >>> SOURCE chapters/高等数学/58-常微分方程-解答561至565.tex
+\section{常微分方程：解答题561—565}
+\problem{解答561}{264}
+已知 $f$ 连续，且 $\displaystyle\int_0^1 f(ux)\,\mathrm du=\frac12f(x)+1$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=0$ 得 $f(0)=2$。对 $x\ne0$，换元 $t=ux$ 得
+\[
+\int_0^x f(t)\,\mathrm dt=\tfrac{x}{2}f(x)+x.
+\]
+由 $f$ 连续，等式左端可微。先将右端的 $f(x)$ 解出，便知它在两半轴上分别可微。
+再对该式求导，得到 $xf'(x)=f(x)-2$，即 $((f(x)-2)/x)'=0$。
+因此全部候选解为
+\[
+\boxed{f(x)=\begin{cases}
+2+C_-x,&x<0,\\
+2,&x=0,\\
+2+C_+x,&x>0,
+\end{cases}\qquad C_-,C_+\in\mathbb R.}
+\]
+验证时，对固定的 $x\ne0$，$ux$ 在 $0<u\le1$ 上与 $x$ 同号，故
+$\int_0^1 f(ux)\,\mathrm du=2+C_\pm x/2=f(x)/2+1$。
+在 $x=0$ 时两端均为 $2$。因此两常数可独立选取。
+例如 $f(x)=2+|x|$ 满足连续性和积分等式，却不属于书后的单一直线解族。
+若另要求 $f'(0)$ 存在，则 $C_-=C_+$。
+\end{solution}
+\problem{解答562}{264}
+求 $k$，使
+\[
+ \frac{x}{y}(x^2+y^2)^k\,\mathrm dx+
+ \left[1-\frac{x^2}{y^2}(x^2+y^2)^k\right]\mathrm dy=0
+\]
+为全微分方程，并求通解。
+\end{tcolorbox}
+\begin{solution}
+在 $y\ne0$ 的开区域设 $M=x(x^2+y^2)^k/y$，
+$N=1-x^2(x^2+y^2)^k/y^2$。求偏导并整理：
+\[
+ M_y-N_x=\frac{x(x^2+y^2)^k}{y^2}(1+2k).
+\]
+因此恒为零当且仅当 $\boxed{k=-\frac12}$。
+此时取势函数 $F=y+\sqrt{x^2+y^2}/y$，
+直接计算
+\[
+ F_x=\frac{x}{y\sqrt{x^2+y^2}},\quad
+ F_y=1-\frac{x^2}{y^2\sqrt{x^2+y^2}}.
+\]
+故所求通积分为 $\boxed{y+\frac{\sqrt{x^2+y^2}}{y}=C}$（$y\ne0$）。
+\end{solution}
+\problem{解答563}{265}
+求 $y''+4y=3|\sin x|$ 在 $[-\pi,\pi]$ 上满足
+$y(\pi/2)=0,y'(\pi/2)=1$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在 $[0,\pi]$ 上右端为 $3\sin x$，通解为
+$A\cos2x+B\sin2x+\sin x$。初值得 $A=1,B=-1/2$，
+所以 $y(0)=1,y'(0)=0$。在 $[-\pi,0)$ 上右端为
+$-3\sin x$，通解为 $\widetilde A\cos2x+
+\widetilde B\sin2x-\sin x$。
+由 $x=0$ 处函数及一阶导数连续，得
+$\widetilde A=1,\widetilde B=1/2$。因此
+\[
+ \boxed{y=\begin{cases}
+ \cos2x+\frac12\sin2x-\sin x,&-\pi\le x<0,\\
+ \cos2x-\frac12\sin2x+\sin x,&0\le x\le\pi.
+ \end{cases}}
+\]
+两侧在 $x=0$ 的二阶导数均为 $-4$，故是整个区间的 $C^2$ 解。
+\end{solution}
+\problem{解答564}{265}
+求 $y''+y=\cos x\cos2x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+$\cos x\cos2x=\frac12(\cos3x+\cos x)$。
+令 $L=D^2+1$，则
+$L(\cos3x)=-8\cos3x$，
+$L(x\sin x)=2\cos x$，故特解为
+$-\cos3x/16+x\sin x/4$。
+齐次解为 $C_1\cos x+C_2\sin x$，从而
+\[
+ \boxed{y=C_1\cos x+C_2\sin x+\frac{x\sin x}{4}-\frac{\cos3x}{16}}.
+\]
+\end{solution}
+\problem{解答565}{265}
+证明：若 $f'(x)=f(1-x)$，则 $f''(x)+f(x)=0$，并求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+由于 $f$ 可微，等式右端可微，因此
+$f''(x)=-f'(1-x)=-f(x)$。记 $t=x-\frac12$，
+二阶方程的通解为 $f=A\cos t+B\sin t$。
+此时 $f'(x)=-A\sin t+B\cos t$，而
+$f(1-x)=A\cos t-B\sin t$，比较系数得 $A=B$。
+故满足原函数方程的全部解为
+\[
+ \boxed{f(x)=C\left[\cos\left(x-\frac12\right)+
+ \sin\left(x-\frac12\right)\right]}.
+\]
+直接代入原式可验证充分性。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/58-常微分方程-解答561至565.tex
+
+% >>> SOURCE chapters/高等数学/59-常微分方程-解答566至570.tex
+\section{常微分方程：解答题566—570}
+\problem{解答566}{266}
+设 $f(x)$ 可微，对任意坐标面内的闭曲线 $C$ 均有
+\[
+\oint_C 2xyf(x^2)\,\mathrm dx+[f(x^2)-x^4]\,\mathrm dy=0,
+\]
+且 $f(0)=0$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 $Q(x)=f(x^2)-x^4$。沿逆时针方向计算顶点为
+$(a,0),(b,0),(b,1),(a,1)$ 的矩形环流，有
+\[
+ Q(b)-Q(a)-\int_a^b2x f(x^2)\,\mathrm dx=0 .
+\]
+固定 $a$，对 $b$ 求导，得到
+$Q'(b)=2bf(b^2)$。这个推导只用到 $f$ 可微。
+此时原被积式恰为 $\mathrm d[yQ(x)]$，也验证了闭路积分为零的充分性。
+于是 $2xf(x^2)=2xf'(x^2)-4x^3$。
+对 $x\ne0$，令 $s=x^2>0$，得到 $f'(s)-f(s)=2s$。积分因子为 $e^{-s}$，从而
+\[
+(e^{-s}f(s))'=2se^{-s},\qquad
+f(s)=Ce^s-2(s+1)\quad(s>0).
+\]
+由 $f$ 在 $0$ 处可微因而连续，$f(0)=0$ 给出 $C=2$。对 $s<0$，原环流条件只出现 $f(x^2)$，并\emph{不约束} $f(s)$ 的负半轴取值。因此，严格按照原题，结论只能是
+\[
+\boxed{f(s)=2e^s-2(s+1)\quad(s\ge0)}.
+\]
+负半轴可任取与 $f(0)=f'(0)=0$ 匹配的可微延拓；例如 $s<0$ 取 $f(s)=0$。原书将上述表达式直接写成全实数上的唯一 $f$，未说明这一自由度。
+\end{solution}
+
+\problem{解答567}{266}
+求微分方程
+\[
+x^2y''-xy'+y=4\ln x
+\]
+的通解。
+\end{tcolorbox}
+\begin{solution}
+由于右端含 $\ln x$，须有 $x>0$。欧拉方程的齐次试探解 $y=x^r$ 给出
+$r(r-1)-r+1=(r-1)^2=0$，故齐次通解为
+$x(C_1+C_2\ln x)$。令 $y_p=A\ln x+B$，则
+\[
+x^2y_p''-xy_p'+y_p=A\ln x+B-2A.
+\]
+比较系数得 $A=4,B=8$。因此
+\[
+\boxed{y=x(C_1+C_2\ln x)+4\ln x+8,\qquad x>0}.
+\]
+代入原方程可逐项核验。
+\end{solution}
+
+\problem{解答568}{266}
+用变换 $t=\tan x$ 化简微分方程
+\[
+\cos^4x\,y''+2(1-\sin x\cos x)\cos^2x\,y'+y=\tan x,
+\]
+并求原方程的通解。
+\end{tcolorbox}
+\begin{solution}
+在任一不经过 $\cos x=0$ 的区间令 $Y(t)=y(x)$、$t=\tan x$。由
+$\mathrm dt/\mathrm dx=\sec^2x$ 得
+\[
+y'=\sec^2x\,Y_t,\qquad
+y''=\sec^4x\,Y_{tt}+2\tan x\sec^2x\,Y_t.
+\]
+代入并合并 $Y_t$ 系数：
+\[
+2\sin x\cos x+2(1-\sin x\cos x)=2,
+\]
+故方程等价于 $Y_{tt}+2Y_t+Y=t$。特征根 $-1$ 为二重根；取一次多项式特解 $Y_p=t-2$，得到
+\[
+\boxed{y(x)=(C_1+C_2\tan x)e^{-\tan x}+\tan x-2}.
+\]
+每个常数组只在一个 $\cos x\ne0$ 的连通区间上适用，不跨越 $\tan x$ 的极点。
+\end{solution}
+
+\problem{解答569（1）}{267}
+已知 $y''+(x+e^{2y})(y')^3=0$。（1）视 $x$ 为 $y$ 的函数，变换此方程。
+\end{tcolorbox}
+\begin{solution}
+在 $y'\ne0$ 的区间，反函数 $x=x(y)$ 存在。记 $x_y=\mathrm dx/\mathrm dy$，则
+\[
+y'=\frac1{x_y},\qquad y''=-\frac{x_{yy}}{x_y^3}.
+\]
+原方程乘以 $x_y^3$ 得
+\[
+\boxed{x_{yy}-x=e^{2y}}.
+\]
+这一变换\emph{只对非驻定解}局部有效；$y'=0$ 的解不能直接反演。
+\end{solution}
+
+\problem{解答569（2）}{267}
+（2）解原微分方程，并说明反函数变换遗漏的解。
+\end{tcolorbox}
+\begin{solution}
+反函数方程的特征根为 $\pm1$，取 $x_p=Ae^{2y}$，代入得 $3A=1$。因此非驻定解由
+\[
+\boxed{x=C_1e^y+C_2e^{-y}+\frac13e^{2y}}
+\]
+隐式给出，但仅在 $x_y\ne0$ 的局部支上构成 $y(x)$。另一方面，任意常数函数
+\[
+\boxed{y(x)\equiv c\quad(c\in\mathbb R)}
+\]
+也满足原方程，书后参考解遗漏了这一族。令 $p=y'$，原方程写为
+$p'=-(x+e^{2y})p^3$，右端对 $(y,p)$ 局部Lipschitz；由初值唯一性，若某点 $p=0$，则该解在其定义区间内恒为常数。因此上述两类覆盖全部局部经典解。
+\end{solution}
+
+\problem{解答570}{267}
+已知方程
+\[
+xy''-(1+6x^2)y'+8x^3y=8x^3
+\]
+的两个特解为 $y_1^*=1$、$y_2^*=e^{x^2}+1$，求其通解。
+\end{tcolorbox}
+\begin{solution}
+令 $z=y-1$。把 $z=e^{ax^2}$ 代入齐次方程，左端为
+$4x^3(a-1)(a-2)e^{ax^2}$，故 $e^{x^2}$、$e^{2x^2}$ 均为齐次解。
+其朗斯基行列式 $2xe^{3x^2}$ 在 $x\ne0$ 时非零，
+因此任一不含 $0$ 的连通区间上的通解为
+\[
+\boxed{y=1+C_1e^{x^2}+C_2e^{2x^2}}.
+\]
+
+若解的区间含 $0$，可先在两侧分别设常数 $C_{1,\pm},C_{2,\pm}$。
+由 $y$ 在 $0$ 连续，$C_{1,+}+C_{2,+}=C_{1,-}+C_{2,-}$；
+原方程在 $0$ 处要求 $y'(0)=0$。
+再由 $y'(x)/x$ 的两侧极限相等，得到
+$C_{1,+}+2C_{2,+}=C_{1,-}+2C_{2,-}$。
+两条件共同迫使两侧的常数分别相同，故同一通解也适用于含 $0$ 的区间。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/59-常微分方程-解答566至570.tex
+
+% >>> SOURCE chapters/高等数学/60-常微分方程-解答571至574.tex
+\section{常微分方程：解答题571—574}
+\problem{解答571}{267}
+设 $u(x,y)=f(\sqrt{x^2+y^2})$，其中 $f$ 具有二阶导数，且满足
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=x^2+y^2,
+\]
+求 $u(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+记 $r=\sqrt{x^2+y^2}>0$。由链式法则，
+\[
+\begin{aligned}
+u_{xx}&=f''(r)\frac{x^2}{r^2}+f'(r)\frac{y^2}{r^3},\\
+u_{yy}&=f''(r)\frac{y^2}{r^2}+f'(r)\frac{x^2}{r^3}.
+\end{aligned}
+\]
+因此 $f''(r)+f'(r)/r=r^2$，即 $(rf'(r))'=r^3$。
+积分得 $rf'(r)=r^4/4+C_1$，再积分得到
+\[
+ u(x,y)=\tfrac1{16}(x^2+y^2)^2+C_1\ln r+C_2,\qquad r>0.
+\]
+这是去心平面上的全部径向经典解。若方程要求在全平面成立，
+$f$ 在 $r=0$ 有二阶导数，因而连续，发散的对数项迫使 $C_1=0$。
+于是全平面径向解为
+$\boxed{u(x,y)=(x^2+y^2)^2/16+C_2}$。
+对这个多项式直接求拉普拉斯算子，得 $x^2+y^2$，所以原点也满足方程。
+\end{solution}
+
+\problem{解答572}{268}
+设 $f$ 满足
+\[
+f(x+y)=\frac{f(x)+f(y)}{1-f(x)f(y)},\qquad f'(0)=1,
+\]
+求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+在定义域内取充分小的 $h$，且 $1-f(0)f(h)\ne0$。
+这样的 $h$ 存在：$f'(0)=1$，所以 $f(h)$ 在零点附近并非常数。
+将 $(0,h)$ 代入关系式，得 $f(0)(1+f(h)^2)=0$，故 $f(0)=0$。
+对定义区间内任意 $x$，由 $f(h)\to0$，当 $h$ 充分小时分母非零，并有
+\[
+ \frac{f(x+h)-f(x)}h
+ =\frac{f(h)}h\frac{1+f(x)^2}{1-f(x)f(h)}
+ \longrightarrow 1+f(x)^2 .
+\]
+因此 $f$ 在区间内可微，且 $f'=1+f^2$。
+由 $f(0)=0$ 积分：$\arctan f(x)=x$（在包含 $0$ 的局部区间上），因此
+\[
+\boxed{f(x)=\tan x}.
+\]
+切线加法公式证明其在分母不为零且 $x,y,x+y$ 均在定义域内时满足原式。\textbf{定义域提示：}若原题要求一个在全体实数上有限且可微的实值函数，则 $f'=1+f^2$ 的解在 $x=\pi/2$ 爆破，不存在这样的全局解；原书答案应理解为局部解。
+\end{solution}
+
+\problem{解答573}{268}
+设连续函数 $\varphi$ 满足
+\[
+\varphi(x)=e^x-\int_0^x(x-t)\varphi(t)\,\mathrm dt,
+\]
+求 $\varphi(x)$。
+\end{tcolorbox}
+\begin{solution}
+连续性保证可对含参数的积分使用莱布尼茨公式，先得
+\[
+\varphi'(x)=e^x-\int_0^x\varphi(t)\,\mathrm dt,
+\qquad \varphi''(x)=e^x-\varphi(x).
+\]
+令 $x=0$ 得 $\varphi(0)=1$、$\varphi'(0)=1$。解初值问题
+$\varphi''+\varphi=e^x$，其通解为
+$A\cos x+B\sin x+e^x/2$，由初值得 $A=B=1/2$。故
+\[
+\boxed{\varphi(x)=\frac{e^x+\cos x+\sin x}{2}}.
+\]
+反向检验：令 $F(x)=\varphi(x)+\int_0^x(x-t)\varphi(t)\,\mathrm dt-e^x$，则 $F''=0$ 且 $F(0)=F'(0)=0$，所以 $F\equiv0$，验证充分性。
+\end{solution}
+
+\problem{解答574}{268}
+求微分方程
+\[
+y''+y'-2y=\min\{e^x,1\}
+\]
+的通解。
+\end{tcolorbox}
+\begin{solution}
+右端在 $x\le0$ 为 $e^x$，在 $x>0$ 为 $1$。齐次特征根为 $1,-2$。在 $x\le0$，共振特解为 $xe^x/3$；在 $x>0$，常数特解为 $-1/2$。于是
+\[
+y=\begin{cases}
+Ae^{-2x}+Be^x+\frac13xe^x,&x\le0,\\
+De^{-2x}+Ee^x-\frac12,&x>0.
+\end{cases}
+\]
+原方程右端连续，经典解应在 $x=0$ 处满足 $y,y'$ 连续。两式给出
+\[
+A+B=D+E-\frac12,\qquad
+-2A+B+\frac13=-2D+E.
+\]
+解得 $D=A+1/18$、$E=B+4/9$。所以全实数上的 $C^2$ 通解为
+\[
+\boxed{y(x)=\begin{cases}
+Ae^{-2x}+Be^x+\dfrac13xe^x,&x\le0,\\[2pt]
+\left(A+\dfrac1{18}\right)e^{-2x}+
+\left(B+\dfrac49\right)e^x-\dfrac12,&x>0.
+\end{cases}}
+\]
+代回两侧方程，且在连接点检查 $y''=-y'+2y+\min\{e^x,1\}$，可知二阶导数也连续。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/60-常微分方程-解答571至574.tex
+
+% >>> SOURCE chapters/高等数学/61-常微分方程-解答575至580.tex
+\section{常微分方程：解答题575—580}
+
+\problem{解答575}{269}
+在过原点和 $(2,3)$ 点的单调光滑曲线上任取一点，作两坐标轴的平行线。其中一条平行线与 $x$ 轴及曲线围成的面积，是另一条平行线与 $y$ 轴及曲线围成面积的两倍。求曲线方程。
+\end{tcolorbox}
+\begin{solution}
+在第一象限单调上升的曲线段上设 $y=f(x)$，$f(0)=0$，并令
+\[
+A(x)=\int_0^x f(t)\,\mathrm dt,
+\qquad B(x)=xf(x)-A(x).
+\]
+前者为曲线下方至 $x$ 轴的面积，后者为直线 $y=f(x)$ 下方、曲线左侧至 $y$ 轴的面积。按题意 $A=2B$，即
+\[
+3A(x)=2xf(x).
+\]
+对 $x>0$ 求导：$3f(x)=2f(x)+2xf'(x)$，故
+\[
+2xf'(x)=f(x),\qquad f(x)=C\sqrt{x}.
+\]
+代入 $f(2)=3$，得 $C=3/\sqrt2$。因此该曲线段满足
+\[
+\boxed{y=\frac32\sqrt{2x}\quad(x\ge0)},
+\qquad\text{等价于}\quad \boxed{x=\frac29y^2\quad(y\ge0)}.
+\]
+反向验证：$A(x)=\frac23Cx^{3/2}$，$B(x)=\frac13Cx^{3/2}$，确有 $A=2B$。\textbf{几何与正则性说明：}上述结论针对与题设面积相符的第一象限弧段。若把“光滑”误解为 $y=f(x)$ 在 $x=0$ 必须具有有限导数，则此解不满足该附加要求；但改以 $y$ 为参数，$\gamma(y)=(2y^2/9,y)$ 在原点导向量非零，作为平面曲线确为正则光滑曲线，原点处切线竖直。
+\end{solution}
+
+\problem{解答576}{269}
+曲线经过 $(1,1)$。对曲线上任一点 $P$，过 $P$ 的切线与 $y$ 轴交于 $Q$；以 $PQ$ 为直径的圆均经过定点 $F(1,0)$。求曲线方程。
+\end{tcolorbox}
+\begin{solution}
+设 $P=(x,y(x))$，则切线在 $y$ 轴上的截点为 $Q=(0,y-xy')$。点 $F$ 在以 $PQ$ 为直径的圆上，当且仅当
+\[
+(F-P)\cdot(F-Q)=0.
+\]
+代入向量 $(1-x,-y)$、$(1,-y+xy')$，得到
+\[
+1-x+y^2-xyy'=0,
+\qquad x(y^2)'=2(y^2+1-x).
+\]
+在 $x\ne0$ 的局部区间令 $u=y^2$，则
+\[
+u'-\frac2x u=\frac2x-2,
+\qquad\left(\frac{u}{x^2}\right)'=\frac2{x^3}-\frac2{x^2}.
+\]
+积分得 $u=Cx^2+2x-1$。因 $y(1)=1$，有 $1=C+2-1$，所以 $C=0$。选择通过 $(1,1)$ 的正分支，得到
+\[
+\boxed{y(x)=\sqrt{2x-1},\qquad x>\frac12}.
+\]
+其切线可导，且代回 $1-x+y^2-xyy'=0$ 恒成立，从而圆过 $F$。只在不经过 $y=0$ 的上述支上，$PQ$ 为非退化直径；原书只给 $y^2=2x-1$，应结合已知点指定正分支。
+\end{solution}
+
+\problem{解答577}{269}
+质量为 $m$ 的质点作直线运动，初速度为零，受大小与时间成正比（比例系数为 $k_1$）的驱动力，同时受到与速度成正比（比例系数为 $k_2$）的阻力。求速度与时间的关系。
+\end{tcolorbox}
+\begin{solution}
+取驱动力方向为正，设 $m>0$、$k_1,k_2>0$。
+由牛顿第二定律，
+\[
+mv'+k_2v=k_1t,\qquad v(0)=0.
+\]
+乘积分因子 $e^{k_2t/m}$ 并从 $0$ 积到 $t$，得
+\[
+v(t)=\frac{k_1}{m}\int_0^t s\,e^{-(k_2/m)(t-s)}\,\mathrm ds
+=\boxed{\frac{k_1}{k_2}t-
+\frac{k_1m}{k_2^2}\left(1-e^{-k_2t/m}\right)}.
+\]
+积分式直接表明 $t\ge0$ 时 $v(t)\ge0$，符合所选方向。
+若取无阻力的边界情形 $k_2=0$，则直接积分得 $v(t)=k_1t^2/(2m)$，
+也等于上式在 $k_2\to0^+$ 时的极限。
+\end{solution}
+
+\problem{解答578}{270}
+一条质量均匀的链条挂在无摩擦的钉子上。运动开始时，两边分别下垂 $8\,\mathrm m$ 与 $10\,\mathrm m$。求整条链条滑过钉子所需时间。
+\end{tcolorbox}
+\begin{solution}
+按原书参考解采用\textbf{从静止释放、链条不可伸长、钉子无摩擦且不损失机械能}的理想模型。设线密度为 $\mu$，较长一侧又下滑 $x(t)$ 米，初值 $x(0)=x'(0)=0$。总质量为 $18\mu$，沿链方向的合重力为
+\[
+\mu g\bigl[(10+x)-(8-x)\bigr]=2\mu g(1+x).
+\]
+因此
+\[
+18\mu x''=2\mu g(1+x),\qquad
+(x+1)''=\frac g9(x+1).
+\]
+结合初值得 $1+x(t)=\cosh(\sqrt g\,t/3)$。短侧长度由 $8$ 变到 $0$ 时，恰有 $x(T)=8$，故
+\[
+\cosh\left(\frac{\sqrt g}{3}T\right)=9,
+\qquad
+\boxed{T=\frac3{\sqrt g}\operatorname{arcosh}9
+=\frac3{\sqrt g}\ln(9+\sqrt{80})\ \mathrm s}.
+\]
+\textbf{条件核查：}原印题面没有明写初速度为零。若初速度 $v_0\ne0$，则\[
+x+1=\cosh\frac{\sqrt g\,t}{3}+\frac{3v_0}{\sqrt g}\sinh\frac{\sqrt g\,t}{3}.
+\]
+滑落时刻依赖 $v_0$，无法由题面唯一确定；上式是从静止释放时的结果。
+\end{solution}
+
+\problem{解答579（1）}{270}
+设级数 $2+\displaystyle\sum_{n=1}^{\infty}\frac{x^{2n}}{(2n)!}$。求其收敛域。
+\end{tcolorbox}
+\begin{solution}
+当 $x=0$ 时，非常数项全为零。对任意固定的 $x\ne0$，
+相邻两项绝对值之比为
+\[
+\frac{|x|^{2(n+1)}/(2n+2)!}{|x|^{2n}/(2n)!}
+=\frac{x^2}{(2n+2)(2n+1)}\longrightarrow0.
+\]
+故绝对收敛于全体实数，\textbf{收敛域为} $\boxed{\mathbb R}$（作为复幂级数亦在整个复平面收敛）。
+\end{solution}
+
+\problem{解答579（2）}{270}
+证明该级数的和函数 $y(x)$ 满足 $y''-y=-1$。
+\end{tcolorbox}
+\begin{solution}
+前问已证明收敛半径为无穷大，故可逐项求导两次。记
+\[
+y(x)=2+\sum_{n=1}^{\infty}\frac{x^{2n}}{(2n)!},
+\qquad y''(x)=\sum_{n=1}^{\infty}\frac{x^{2n-2}}{(2n-2)!}
+=1+\sum_{n=1}^{\infty}\frac{x^{2n}}{(2n)!}.
+\]
+于是 $\boxed{y''-y=-1}$，且 $y(0)=2$、$y'(0)=0$。
+\end{solution}
+
+\problem{解答579（3）}{270}
+求 $y''-y=-1$ 的通解，并由此确定原级数的和函数。
+\end{tcolorbox}
+\begin{solution}
+齐次方程特征根为 $1,-1$，常数 $1$ 是非齐次方程的一个特解，故
+\[
+y(x)=C_1e^x+C_2e^{-x}+1.
+\]
+由前问 $y(0)=2$、$y'(0)=0$，有 $C_1+C_2=1$、$C_1-C_2=0$，因此
+\[
+\boxed{y(x)=1+\frac{e^x+e^{-x}}2=1+\cosh x}.
+\]
+反向检验其麦克劳林展开恰为原级数。
+\end{solution}
+
+\problem{解答580}{270}
+设 $y(x)$ 满足 $(x+1)y''=y'$、$y(0)=3$、$y'(0)=-2$。原书要求证明
+\[
+\int_0^x y(t)(\sin t)^{2n-2}\,\mathrm dt
+\le \frac{4n+1}{n(4n^2-1)},
+\qquad x\ge0,\ n>1.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$。由于 $x\ge0$，微分方程等价于
+$\bigl(p/(x+1)\bigr)'=0$。由 $p(0)=-2$ 和 $y(0)=3$ 得
+$y(x)=3-2x-x^2=(1-x)(x+3)$。
+
+先取整数 $n\ge2$，记
+$I_n(x)=\int_0^x y(t)(\sin t)^{2n-2}\,\mathrm dt$。
+因为幂次是正偶数，因子 $(\sin t)^{2n-2}$ 非负。
+$y(t)$ 在 $0\le t\le1$ 非负、在 $t\ge1$ 非正，所以 $I_n$ 在 $[0,1]$ 上递增，
+在 $[1,\infty)$ 上递减，因而 $I_n(x)\le I_n(1)$。在 $0<t<1$，
+有 $y(t)>0$ 且 $0<\sin t<t$，于是
+\[
+\begin{aligned}
+I_n(x)&\le I_n(1)<\int_0^1(3-2t-t^2)t^{2n-2}\,\mathrm dt\\
+&=\frac3{2n-1}-\frac1n-\frac1{2n+1}
+=\boxed{\frac{4n+1}{n(4n^2-1)}} .
+\end{aligned}
+\]
+这也表明对整数 $n\ge2$，题中不等式处处为严格式。
+
+题面只写 $n>1$。若这表示任意实数，结论是错的，即使选取积分有意义的 $n$ 也不成立。
+例如取 $n=3/2$，指数正好为 $1$，此时由分部积分得
+\[
+I_{3/2}(x)=(x^2+2x-5)\cos x-(2x+2)\sin x+5 .
+\]
+于是 $I_{3/2}(2\pi)=4\pi^2+4\pi>7/12$，而右端在 $n=3/2$ 时等于 $7/12$。
+按书后证明的用法，应明确把 $n$ 取为大于 $1$ 的整数。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/61-常微分方程-解答575至580.tex

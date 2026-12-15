@@ -1,0 +1,245 @@
+% >>> SOURCE chapters/高等数学/16-微分方程原书物理37页-仅题目.tex
+% 2025张宇1000题·数学二，原PDF物理37页（原书印刷26页）。
+% 本章只录题干，解析、数学终审、编译和图像终验均待以后完成。
+\section{第15章 微分方程}
+
+\problem{第15章·1}{37}
+若 $f'(x)-f(x)=2xe^x$ 的积分曲线没有极值点但有拐点，则 $f(x)=($\quad$)$。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $e^x(x+C),\ 1\le C<2$
+\item $e^x(x^2+C),\ 1\le C<2$
+\item $e^x(x^2+C),\ 0\le C<1$
+\item $e^x(x+C),\ 0\le C<1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+乘以积分因子 $e^{-x}$，得 $(e^{-x}f)'=2x$，所以
+$f(x)=e^x(x^2+C)$。求导得
+\[
+f'(x)=e^x[(x+1)^2+C-1],\qquad
+f''(x)=e^x[(x+2)^2+C-2].
+\]
+若 $C<1$，$f'$ 的两个不同实零点处均变号，故有极值。
+若 $C>1$，$f'>0$；若 $C=1$，$f'$ 只有一个孤立零点，
+函数仍严格递增。无极值因此等价于 $C\ge1$。
+若 $C<2$，$f''$ 在两个实零点处均变号，曲线有拐点；
+若 $C\ge2$，$f''$ 始终非负，$C=2$ 时虽有零点但凹凸性未改变。
+合并条件得 $\boxed{1\le C<2}$，选 B。
+\end{solution}
+
+\problem{第15章·2}{37}
+微分方程 $y'\sec^2 y-\sec^2 y-1=0$ 的通解是 \underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+原方程要求 \(\cos y\ne0\)。在任一连续解所在区间内，令 \(z=\tan y\)，
+则 \(z'=y'\sec^2y=\sec^2y+1=z^2+2\)。
+因 \(z^2+2>0\)，直接分离变量：
+\[
+\frac{1}{\sqrt2}\arctan\frac{z}{\sqrt2}=x+C_0.
+\]
+取常数 \(C\in\mathbb R\)，通解在 \(\sqrt2x+C\in(-\pi/2,\pi/2)\) 的区间上可写为
+\[
+\boxed{y(x)=\arctan\!\bigl(\sqrt2\tan(\sqrt2x+C)\bigr)+k\pi,\qquad k\in\mathbb Z.}
+\]
+连续解的整数分支 \(k\) 固定，且原方程在 \(\cos y=0\) 处无定义。
+反向求导可得 \(z'=z^2+2\)，进而还原原方程，因此这些分支给出全部通解。
+\end{solution}
+
+\problem{第15章·3（1）}{37}
+设函数 $y(x)$ 是微分方程
+$y'+\dfrac{1}{x^2}y=2e^{1/x}$
+满足 $y\!\left(\dfrac12\right)=0$ 的解。
+求 $y=y(x)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+在包含 $1/2$ 的区间 $x>0$，原方程乘积分因子 $e^{-1/x}$，
+\[
+\bigl(ye^{-1/x}\bigr)'=2.
+\]
+故 $y=(2x+C)e^{1/x}$。初值 $y(1/2)=0$ 得 $C=-1$，所以
+$\boxed{y=(2x-1)e^{1/x}}\ (x>0)$。代回微分方程与初值均成立。
+\end{solution}
+\problem{第15章·3（2）}{37}
+承上题，求曲线 $y(x)$ 的斜渐近线。
+\end{tcolorbox}
+\begin{solution}
+利用第（1）问求得的 $y=(2x-1)e^{1/x}$。当 $x\to+\infty$，
+$e^{1/x}=1+\frac1x+O(x^{-2})$，于是
+$y=2x+1+O(x^{-1})$。
+故 $\lim_{x\to+\infty}[y-(2x+1)]=0$，斜渐近线为
+$\boxed{y=2x+1}$。这一结论在初值确定的正半轴解域成立。
+\end{solution}
+
+\problem{第15章·4（1）}{37}
+已知微分方程 $e^y=t+\dfrac1{y'}$，满足 $y(0)=0$。
+求该微分方程的特解 $y=y(t)$。
+\end{tcolorbox}
+\begin{solution}
+原印分母是 \(y'\)。初值给出 \(y'(0)=1\)，故在初值附近可将
+\(t\) 看作 \(y\) 的函数，记为 \(t=T(y)\)。原方程变为
+\[
+T'(y)+T(y)=e^y,\qquad T(0)=0.
+\]
+乘以积分因子 \(e^y\)，得到 \((e^yT)'=e^{2y}\)，故
+\[
+T(y)=\frac{e^y-e^{-y}}2=\sinh y.
+\]
+这个函数在全实轴严格递增且值域为 \(\mathbb R\)。
+取反函数，得唯一初值解
+\[
+\boxed{y(t)=\operatorname{arsinh}t=\ln(t+\sqrt{1+t^2})}.
+\]
+由 \(y'(t)=1/\sqrt{1+t^2}>0\) 和
+\(e^{y(t)}=t+\sqrt{1+t^2}\) 可直接验证原方程。
+
+对任意包含 \(0\) 的解区间，原式还要求 \(e^{y(t)}-t\ne0\)。
+这一连续函数在 \(t=0\) 取 \(1\)，故在整段连通解区间保持正值，
+从而 \(y'(t)=1/(e^{y(t)}-t)>0\)。因此该解在整段都可反解为 \(t=T(y)\)，
+必由同一个积分因子和初值确定。显式解在实轴各点均满足分母非零，
+所以其最大实解区间为 \(\mathbb R\)。
+\end{solution}
+
+\problem{第15章·4（2）}{37}
+承上题，设 $\begin{cases}x=\sqrt{1+t^2},\\y=y(t),\end{cases}$
+计算 $\left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{t=1}$。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，\(y_t=1/\sqrt{1+t^2}\)，且
+\(x_t=t/\sqrt{1+t^2}\)。在 \(t=1\) 附近 \(x_t\ne0\)，故
+\[
+\frac{\mathrm dy}{\mathrm dx}=\frac1t,\qquad
+\frac{\mathrm d^2y}{\mathrm dx^2}
+=\frac{(\mathrm d/\mathrm dt)(1/t)}{\mathrm dx/\mathrm dt}
+=-\frac{\sqrt{1+t^2}}{t^3}.
+\]
+在 \(t=1\) 处得到 \(\boxed{-\sqrt2}\)。
+\end{solution}
+
+
+\problem{第15章·5}{37}
+设函数 $y=y(x)$ 是微分方程
+$2xy'-4y=2\ln x-1$ 满足条件 $y(1)=\dfrac14$ 的解，
+求曲线 $y=y(x)$ 在 $[1,e]$ 上的平均值。
+\end{tcolorbox}
+\begin{solution}
+原方程在 $x>0$ 上化为
+$y'-2y/x=(\ln x-\frac12)/x$。
+积分因子 $x^{-2}$ 给出
+$(y/x^2)'=(\ln x-\frac12)/x^3$，积分得
+$y=Cx^2-\frac12\ln x$。由 $y(1)=1/4$ 得 $C=1/4$。
+区间 $[1,e]$ 上平均值为
+\[
+\frac1{e-1}\int_1^e\left(\frac{x^2}4-\frac12\ln x\right)dx
+=\boxed{\frac{e^3-7}{12(e-1)}}.
+\]
+\end{solution}
+
+\problem{第15章·6}{37}
+设曲线 $y=y(x)$（$x>0$）经过点 $(1,0)$，该曲线上任一点 $P(x,y)$ 到
+$y$ 轴的距离等于该点处的切线在 $y$ 轴上的截距，
+求 $y(x)$ 在区间 $(0,1)$ 上与 $x$ 轴所围平面图形的面积。
+\end{tcolorbox}
+\begin{solution}
+对 \(x>0\)，点到纵轴的距离为 \(x\)，切线在纵轴上的有向截距为
+\(y-xy'\)。按截距的通常定义，
+\[
+y-xy'=x,\qquad (y/x)'=-1/x.
+\]
+由 \(y(1)=0\) 得 \(y=-x\ln x\)。该函数在 \((0,1)\) 上为正，故
+\[
+S=\int_0^1 -x\ln x\,\mathrm dx=\boxed{\frac14}.
+\]
+若只要求截距的绝对值等于 \(x\)，还允许 \(y=x\ln x\) 的分支，
+它也给出相同面积。确切地说，此时 \((y/x)'=\pm1/x\)；
+导数具有介值性质，且在 \(x>0\) 始终非零，所以符号在此区间只能固定。
+\end{solution}
+
+\problem{第15章·7}{37}
+设 $y=y(x)$ 满足 $y''-2y'+y=0$，且 $y(0)=0,\ y'(0)=1$，
+则 $\displaystyle\int_{-\infty}^{0} y(x)\,\mathrm dx
+=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+特征方程 $(r-1)^2=0$，通解 $y=(C_1+C_2x)e^x$。
+初值 $y(0)=0,y'(0)=1$ 得 $C_1=0,C_2=1$。
+积分收敛且
+\[
+\int_{-\infty}^0xe^x\,dx
+=[(x-1)e^x]_{-\infty}^0=\boxed{-1}.
+\]
+\end{solution}
+
+\problem{第15章·8}{37}
+已知某齐次线性微分方程的通解为
+$y=C_1+e^x(C_2\cos 2x+C_3\sin 2x)$，
+则该微分方程为 \underline{\hspace{3cm}}。
+\end{tcolorbox}
+\begin{solution}
+基解 $1$、$e^x\cos 2x$、$e^x\sin 2x$ 分别对应特征根
+$0$ 及共轭对 $1\pm2i$。设 $D=\mathrm d/\mathrm dx$，则
+由算子 $D[(D-1)^2+4]$ 得三阶实常系数方程
+\[
+\boxed{y'''-2y''+5y'=0}.
+\]
+三个基解的 Wronskian 为 $10e^{2x}$，处处非零，
+因而它们构成该三阶方程的基本解系。
+若允许三阶系数依赖 $x$，在最高阶系数非零并归一化后，
+把三个基解逐个代入会在每个 $x$ 给出一个以 Wronskian
+为行列式（至多差一个符号）的线性系统，低阶系数仍唯一，
+故归一化方程相同。
+\end{solution}
+
+\problem{第15章·9}{37}
+正方体冰块放在空气中，其边长为 $m$，在温度恒定的情况下，
+冰块的融化速度（即体积减少速度）与冰块的表面积成正比，
+比例常数为 $k>0$。设冰块在融化过程中始终保持正方体形状。
+经过一个小时的融化，冰块的体积减少了四分之一。
+求冰块完全融化需要的时间。
+\end{tcolorbox}
+\begin{solution}
+设边长 $s(t)>0$、体积 $V=s^3$、表面积 $6s^2$。体积减少速度满足
+$V'=-6ks^2$，而 $V'=3s^2s'$，故 $s'=-2k$。
+若初始边长 $m$，经过1小时体积变为 $\frac34m^3$，故
+$s(1)=m(3/4)^{1/3}=m-2k$。
+全部融化时间 $T=m/(2k)$，消去 $k$ 得
+$\boxed{T=1/[1-(3/4)^{1/3}]\text{ 小时}}$。
+
+约分 \(s^2\) 的步骤仅用于 \(0\le t<T\) 的有冰阶段。
+此时 \(s(t)=m-2kt>0\)，所以体积从 \(m^3\) 严格降到 \(0\)，
+首次融尽恰在 \(t=T\)，其后不能再用负边长延续该式。
+\end{solution}
+
+\problem{第15章·10（1）}{37}
+现有容量为 $10000\,\mathrm{m}^3$ 的污水处理池，开始时池中全部是清水，
+现含污染物的质量浓度为 $\dfrac13\,\mathrm{kg}/\mathrm{m}^3$ 的污水流经该处理池，
+流速为 $50\,\mathrm{m}^3/\mathrm{min}$，已知每分钟处理 $2\%$ 的污染物。
+求任意时刻 $t$ 池中污染物总质量 $y(t)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+按连续处理且池水充分混合的模型，池容积保持 \(10000\,\mathrm m^3\)，
+流入与流出的体积速率均为 \(50\,\mathrm m^3/\mathrm{min}\)。
+设污染物质量为 \(y(t)\) 千克。流入速率为 \(50/3\)，
+流出速率为 \(50y/10000=y/200\)，处理使污染物以 \(0.02y=y/50\) 的速率被移除。
+以上质量速率均以 \(\mathrm{kg}/\mathrm{min}\) 计。故
+\[
+y'=\frac{50}{3}-\frac{y}{200}-\frac{y}{50}
+=\frac{50}{3}-\frac{y}{40},\qquad y(0)=0.
+\]
+乘 \(e^{t/40}\) 积分得
+\(\boxed{y(t)=\frac{2000}{3}(1-e^{-t/40})\ \mathrm{kg}}\)。
+这里的每分钟 \(2\%\) 表示连续比例处理速率。
+\end{solution}
+\problem{第15章·10（2）}{37}
+承上题，经过多长时间，从池中流出的污染物的质量浓度为
+$\dfrac1{30}\,\mathrm{kg}/\mathrm{m}^3$？
+\end{tcolorbox}
+\begin{solution}
+从池流出的污染物浓度等于池内均匀浓度 $y(t)/10000$。
+要达到 $1/30\,\mathrm{kg/m^3}$，须 $y(t)=1000/3$。
+代入第（1）问结果：
+$2000(1-e^{-t/40})/3=1000/3$，
+故 $e^{-t/40}=1/2$，
+$\boxed{t=40\ln2\text{ 分钟}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/16-微分方程原书物理37页-仅题目.tex

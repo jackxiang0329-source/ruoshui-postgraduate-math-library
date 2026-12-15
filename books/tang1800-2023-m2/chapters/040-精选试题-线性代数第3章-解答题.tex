@@ -1,0 +1,299 @@
+% >>> SOURCE chapters/线性代数/130-精选线性代数选择14至17与解答1至4物理146页.tex
+% 2023汤家凤1800题数学二原PDF物理第146页；疑点另列隔离。
+\section{精选试题·线性代数（原PDF物理146页）}
+
+\problem{精选试题线性代数选择14}{146}
+设 $A=\begin{pmatrix}-7&4&-4\\-18&10&-8\\2&-1&3\end{pmatrix}$，下列哪个不是其特征向量？(A)$(-1,1,-1)^T$；(B)$(1,2,0)^T$；(C)$(0,1,1)^T$；(D)$(2,4,-1)^T$。
+\end{tcolorbox}
+\begin{solution}
+直接计算：$A(1,2,0)^T=(1,2,0)^T$，$A(0,1,1)^T=(0,2,2)^T$，$A(2,4,-1)^T=(6,12,-3)^T$，三者均为特征向量；$A(-1,1,-1)^T=(15,36,-6)^T$，不与原向量成比例。故 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{精选试题线性代数选择15}{146}
+下列哪个矩阵不能相似对角化？(A)$\begin{pmatrix}1&-1&3\\-1&2&0\\3&0&6\end{pmatrix}$；(B)$\begin{pmatrix}1&0&0\\0&2&0\\5&0&3\end{pmatrix}$；(C)$\begin{pmatrix}7&8&0\\0&0&9\\0&0&0\end{pmatrix}$；(D)$\begin{pmatrix}0&0&0\\0&0&0\\7&8&9\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+(A) 实对称可正交对角化；(B) 特征值 $1,2,3$ 两两不同；(D) 特征值 $0,0,9$，零空间维数 $2$，可对角化。(C) 特征值为 $7,0,0$，但 $\operatorname{rank}(C)=2$，故 $\dim\ker C=1$，不足以提供 $0$ 的两个线性无关特征向量。故 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{精选试题线性代数选择16}{146}
+设 $A,B$ 均为 $n$ 阶实对称矩阵，若 $A$ 与 $B$ 合同，哪项必成立？(A)相同特征值；(B)相同秩；(C)相同特征向量；(D)相同行列式。
+\end{tcolorbox}
+\begin{solution}
+合同指 $B=P^TAP$，$P$ 可逆；于是 $\operatorname{rank}B=\operatorname{rank}A$，而 $\det B=(\det P)^2\det A$ 一般不相等，特征值及特征向量亦不必相同。故 $\boxed{\mathrm B}$。
+例如取 \(A=\operatorname{diag}(1,2)\)、\(P=\begin{pmatrix}1&1\\0&1\end{pmatrix}\)。
+则 \(B=P^{\mathsf T}AP=\begin{pmatrix}1&1\\1&3\end{pmatrix}\)。
+两个矩阵的迹不同，且 \(e_1\) 是 \(A\) 的特征向量却不是 \(B\) 的。
+若另取 \(P=2E\)，则 \(\det B=16\det A\)，排除（D）。
+\end{solution}
+
+\problem{精选试题线性代数选择17}{146}
+设 $A$ 为 $4\times4$ 全 $1$ 矩阵，$B=\operatorname{diag}(4,0,0,0)$。下列关系正确的是：(A)合同且相似；(B)合同但不相似；(C)不合同但相似；(D)不合同且不相似。
+\end{tcolorbox}
+\begin{solution}
+$A=vv^T$，$v=(1,1,1,1)^T$，谱为 $4,0,0,0$，且 $A$ 实对称，故与 $B$ 正交相似，因正交相似亦为合同。$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{精选试题线性代数解答1}{146}
+设 $A=\begin{vmatrix}4&3&2&1\\-1&2&0&4\\2&1&-1&0\\1&2&1&2\end{vmatrix}$，求 (1)$2A_{11}+A_{12}-A_{13}$；(2)$A_{11}+4A_{21}+A_{31}+2A_{41}$（$A_{ij}$ 为代数余子式）。
+\end{tcolorbox}
+\begin{solution}
+逐个计算对应的三阶余子式并乘以符号 $(-1)^{i+j}$，得 $A_{11}=8,\ A_{12}=-14,\ A_{13}=2$，所以 (1) $2A_{11}+A_{12}-A_{13}=16-14-2=\boxed0$。第一列的四个代数余子式依次为 $A_{11}=8,\ A_{21}=7,\ A_{31}=-2,\ A_{41}=-18$，故 (2) $8+4\cdot7-2+2(-18)=\boxed{-2}$。
+可不逐项算余子式。第（1）问把第一行换成 \((2,1,-1,0)\)，它与第三行相同，故行列式为零。
+第（2）问把第一列换成 \((1,4,1,2)^{\mathsf T}\)，沿该列展开即得到所给线性组合。
+\end{solution}
+
+\problem{精选试题线性代数解答2}{146}
+设 $A$ 为三阶方阵，$A^*$ 为伴随矩阵，且 $|A|=1/3$。求 $\left|4A-(3A^*)^{-1}\right|$。
+\end{tcolorbox}
+\begin{solution}
+$3A^*=3|A|A^{-1}=A^{-1}$，故 $(3A^*)^{-1}=A$，原式即 $|3A|=3^3|A|=27/3=\boxed9$。
+\end{solution}
+
+\problem{精选试题线性代数解答3}{146}
+$A$ 为三阶矩阵，$\beta_1,\beta_2,\beta_3$ 线性无关，且 $A\beta_1=\beta_2+\beta_3$，$A\beta_2=\beta_1+\beta_3$，$A\beta_3=\beta_1+\beta_2$，求 $|A|$。
+\end{tcolorbox}
+\begin{solution}
+令 $P=(\beta_1,\beta_2,\beta_3)$，它可逆。由条件 $AP=PM$，$M=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$；故 $A=PMP^{-1}$，$|A|=|M|=\boxed2$。
+\end{solution}
+
+\problem{精选试题线性代数解答4}{146--147}
+设四阶矩阵 $A=(a_{ij})$ 可逆，$B$ 的第 $i$ 行为 $(a_{i4},a_{i3},a_{i2},a_{i1})$。另给 $P_1=\begin{pmatrix}0&0&0&1\\0&1&0&0\\0&0&1&0\\1&0&0&0\end{pmatrix},\quad P_2=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}$。求 $B^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+$P_1$ 交换第 $1,4$ 列，$P_2$ 交换第 $2,3$ 列，故 $B=AP_1P_2$。两矩阵均为对称自反的置换矩阵，$(P_1P_2)^{-1}=P_2P_1$，因此 $\boxed{B^{-1}=P_2P_1A^{-1}}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/130-精选线性代数选择14至17与解答1至4物理146页.tex
+
+
+% >>> SOURCE chapters/线性代数/131-精选线性代数解答5至13物理147页.tex
+% 原书2023汤家凤1800题·数学二物理第147页，原生LaTeX题面与独立解析。
+\section{精选试题·线性代数（物理147页）}
+
+\problem{精选试题线性代数解答5}{147}
+设 $A,B$ 为三阶矩阵，满足 $AB+E=A^2+B$，且 $A=\begin{pmatrix}1&0&1\\0&2&0\\-1&0&1\end{pmatrix}$，求 $B$。
+\end{tcolorbox}
+\begin{solution}
+将原式整理为 $(A-E)B=(A-E)(A+E)$。$A-E=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix}$ 可逆（行列式为 $1$），故 $B=A+E=\boxed{\begin{pmatrix}2&0&1\\0&3&0\\-1&0&2\end{pmatrix}}$。代回原方程成立。
+\end{solution}
+
+\problem{精选试题线性代数解答6}{147}
+已知 $B=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}$，$P=\begin{pmatrix}1&0&0\\2&-1&0\\2&1&1\end{pmatrix}$，$AP=PB$。求 $A$ 与 $A^5$。
+\end{tcolorbox}
+\begin{solution}
+$\det P=-1$，$P$ 可逆，故 $A=PBP^{-1}=\boxed{\begin{pmatrix}1&0&0\\2&0&0\\6&-1&-1\end{pmatrix}}$。又 $B^5=B$，所以 $A^5=PB^5P^{-1}=A$，即 $\boxed{A^5=\begin{pmatrix}1&0&0\\2&0&0\\6&-1&-1\end{pmatrix}}$。
+\end{solution}
+
+\problem{精选试题线性代数解答7}{147}
+设 $A=\begin{pmatrix}1/2&0&0\\0&1&-3/4\\0&-2/3&1\end{pmatrix}$，$B=(0,1,-1)^T$，满足 $A^{-1}(E-BB^TA^{-1})^{-1}C^{-1}=E$，求 $C$。
+\end{tcolorbox}
+\begin{solution}
+由题式按逆序左乘消去得 $C^{-1}=(E-BB^TA^{-1})A=A-BB^T$。直接计算 $A-BB^T=\begin{pmatrix}1/2&0&0\\0&0&1/4\\0&1/3&0\end{pmatrix}$，可逆，因此 $C=(A-BB^T)^{-1}=\boxed{\begin{pmatrix}2&0&0\\0&0&3\\0&4&0\end{pmatrix}}$。
+原阵 \(\det A=1/4\ne0\)，而 \(\det(A-BB^{\mathsf T})=-1/24\ne0\)。
+由 \(E-BB^{\mathsf T}A^{-1}=(A-BB^{\mathsf T})A^{-1}\)，原式中的另一逆矩阵也确实存在。
+\end{solution}
+
+\problem{精选试题线性代数解答8}{147}
+解矩阵方程 $\begin{pmatrix}1&2&-3\\1&1&-1\end{pmatrix}X=\begin{pmatrix}3&-1\\2&0\end{pmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+设 $X$ 的第三行为 $(s,t)$。对每一列联立方程：$x_1+2x_2-3s=3$，$x_1+x_2-s=2$，解得 $x_1=1-s,x_2=1+2s$；第二列同理得 $y_1=1-t,y_2=-1+2t$。全体解为 $\boxed{X=\begin{pmatrix}1-s&1-t\\1+2s&-1+2t\\s&t\end{pmatrix}},\ s,t\in\mathbb R$。
+\end{solution}
+
+\problem{精选试题线性代数解答9}{147}
+设向量组 (I) $\alpha_1,\alpha_2,\alpha_3$ 与 (II) $\alpha_1,\alpha_2,\alpha_4$ 的秩分别为 $2$ 与 $3$。证明向量组 $\alpha_1,\alpha_2,\alpha_3+\alpha_4$ 的秩为 $3$。
+\end{tcolorbox}
+\begin{solution}
+由 $\operatorname{rank}(\alpha_1,\alpha_2,\alpha_4)=3$ 知 $\alpha_1,\alpha_2$ 线性无关，且 $\alpha_4\notin U=\operatorname{span}(\alpha_1,\alpha_2)$。由第一组秩为 $2$ 知 $\alpha_3\in U$。若 $\alpha_3+\alpha_4\in U$，则 $\alpha_4=(\alpha_3+\alpha_4)-\alpha_3\in U$，矛盾。故第三向量与 $\alpha_1,\alpha_2$ 线性无关，秩为 $\boxed3$。
+\end{solution}
+
+\problem{精选试题线性代数解答10}{147}
+讨论含参数线性方程组
+$\begin{cases}
+x_1+x_2+2x_3+3x_4=1,\\
+x_1+3x_2+6x_3+x_4=3,\\
+3x_1-x_2-k_1x_3+15x_4=3,\\
+x_1-5x_2-10x_3+12x_4=k_2
+\end{cases}$
+无解、唯一解及无穷多解的参数条件；有无穷多解时写出一般解。
+\end{tcolorbox}
+\begin{solution}
+系数矩阵行列式为 $-6(k_1-2)$。当 $k_1\ne2$ 时行列式非零，任意 $k_2$ 均有唯一解。当 $k_1=2$ 时系数矩阵秩为 $3$，行之间存在关系 $\frac72R_1-\frac32R_3+R_4=0$，增广列应满足 $\frac72\cdot1-\frac32\cdot3+k_2=0$，即 $k_2=1$。因此 $\boxed{k_1=2,k_2\ne1\text{ 时无解}}$；$\boxed{k_1\ne2\text{ 时唯一解}}$；$\boxed{k_1=2,k_2=1\text{ 时无穷多解}}$。最后一种情况下以 $x_3=t$ 为自由变量，通解为 $\boxed{(x_1,x_2,x_3,x_4)=(-8,\,3-2t,\,t,\,2)},\ t\in\mathbb R$。代回四方程可验证。
+验证秩时，第 \(1,2,4\) 行在第 \(1,2,4\) 列形成的三阶子式为 \(6\ne0\)。
+所以在 \(k_1=2\) 时恰只有一条独立的行关系，增广列满足这条关系就确保相容。
+\end{solution}
+
+\problem{精选试题线性代数解答11}{147}
+设 $\alpha_1=(a,2,10)^T,\ \alpha_2=(-2,1,5)^T,\ \alpha_3=(-1,1,4)^T,\ \beta=(1,b,c)^T$。讨论：(1)$\beta$ 可唯一表示为三向量的线性组合；(2)可表示但不唯一并求一般表达；(3)不能表示的 $a,b,c$ 条件。
+\end{tcolorbox}
+\begin{solution}
+列矩阵 $M=(\alpha_1,\alpha_2,\alpha_3)$ 的行列式为 $-a-4$。(1) $\boxed{a\ne-4}$ 时 $M$ 可逆，任意 $b,c$ 唯一表示。(2) $a=-4$ 时 $\operatorname{rank} M=2$，其列空间的左零向量为 $(1,-3,1)^T$，故可表示当且仅当 $1-3b+c=0$，即 $c=3b-1$。当 $a=-4$ 时 $\alpha_1=(-4,2,10)^T=2\alpha_2$，而 $\alpha_2,\alpha_3$ 线性无关。令系数 $\alpha_1$ 前为 $t$，求解 $2t+u$ 与 $v$：由 $\beta=u'\alpha_2+v\alpha_3$，解 $-2u'-v=1,\ u'+v=b$ 得 $u'=-(b+1),\ v=2b+1$；于是 $u=u'-2t=-(b+1)-2t$。故 $\boxed{\beta=t\alpha_1-(b+1+2t)\alpha_2+(2b+1)\alpha_3}$，$t\in\mathbb R$。(3) $\boxed{a=-4,\ 1-3b+c\ne0}$ 时不能表示。
+
+当 \(a\ne-4\) 时，也可给出唯一表示的系数。
+设 \(p,q,r\) 分别为三个系数，由第二、三坐标可得
+\(r=5b-c\)、\(2p+q=c-4b\)。
+代入第一坐标得 \((a+4)p=1+c-3b\)。
+因此 \(p=(1+c-3b)/(a+4)\)、\(q=c-4b-2p\)、\(r=5b-c\)。
+这一消元也再次说明 \(a=-4\) 时的相容条件。
+\end{solution}
+
+\problem{精选试题线性代数解答12}{147}
+设两个齐次方程组为
+\[
+\text{(I)}\quad\begin{cases}
+x_1+2x_2+x_3-x_4=0,\\
+2x_1+3x_2+x_3-3x_4=0,\\
+3x_1+5x_2+2x_3-4x_4=0,
+\end{cases}
+\qquad
+\text{(II)}\quad\begin{cases}
+x_1+x_2+mx_4=0,\\
+x_1+nx_2+2x_3=0.
+\end{cases}
+\]
+(1) 求(I)的通解；(2) 求两组有非零公共解的参数；(3) 求两组同解的参数。
+\end{tcolorbox}
+\begin{solution}
+(1) (I)的第三式是前两式之和，前两式独立。令 $x_3=s$、$x_4=t$，
+解得 $x_2=-s-t$、$x_1=s+3t$。因此通解为
+\[
+x=s(1,-1,1,0)^{\mathsf T}+t(3,-1,0,1)^{\mathsf T}.
+\]
+(2) 将通解代入(II)得
+\[
+\begin{pmatrix}0&m+2\\3-n&3-n\end{pmatrix}
+\binom{s}{t}=0 .
+\]
+有非零解当且仅当行列式为零，即 $\boxed{m=-2\text{ 或 }n=3}$。
+
+(3) 若同解，上式必须对任意 $s,t$ 成立，故 $m=-2,n=3$。
+反之此时(I)的解空间包含于(II)的解空间；而(II)的两行独立
+（第二行的 $x_3$ 系数为 $2$，第一行为 $0$），故两个解空间同为二维，
+从而相等。所求为 $\boxed{(m,n)=(-2,3)}$。
+
+若只有 \(m=-2\) 成立，则 \(s+t=0\)，公共解由
+\((2,0,-1,1)^{\mathsf T}\) 张成。若只有 \(n=3\) 成立，则 \(t=0\)，
+公共解由 \((1,-1,1,0)^{\mathsf T}\) 张成。
+两条件同时成立时，公共解正是第（1）问所列的二维解空间。
+\end{solution}
+
+\problem{精选试题线性代数解答13}{147--148}
+四元齐次线性方程组(I)：$2x_1+3x_2-x_3=0,\ x_1+2x_2+x_3-x_4=0$。另一个四元齐次方程组(II) 的一个基础解系为 $\alpha_1=(2,-1,a+2,1)^T,\alpha_2=(-1,2,4,a+8)^T$。(1)求(I)的基础解系；(2)求使两组有非零公共解的 $a$。
+\end{tcolorbox}
+\begin{solution}
+(I) 系数矩阵秩 $2$，取 $x_3=s,x_4=t$，得 $\boxed{x=s(5,-3,1,0)^T+t(-3,2,0,1)^T}$。代入(I) 的两个方程得 $A_I\alpha_1=(-a-1,a+1)^T$，$A_I\alpha_2=(0,-a-1)^T$。因为(II)的解向量都是 $\alpha_1,\alpha_2$ 的线性组合，公共解存在非零系数当且仅当 $\begin{pmatrix}-a-1&0\\a+1&-a-1\end{pmatrix}$ 不满秩，故 $\boxed{a=-1}$。此时两基向量恰均落入(I) 的二维解空间且线性无关，事实上两组同解。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/131-精选线性代数解答5至13物理147页.tex
+
+
+% >>> SOURCE chapters/线性代数/132-精选线性代数解答14至23物理148页.tex
+% 原书2023汤家凤1800题·数学二物理第148页，原生LaTeX题面与独立解析。
+\section{精选试题·线性代数（物理148页）}
+
+\problem{精选试题线性代数解答14}{148}
+已知 $0$ 是 $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&a\end{pmatrix}$ 的特征值，求 $a$、其余特征值及线性无关的特征向量。
+\end{tcolorbox}
+\begin{solution}
+因 $0$ 是特征值，$0=|A|=2(a-1)$，故 $a=1$。
+此时矩阵在第一、三坐标张成的子空间上的表示为
+$\begin{pmatrix}1&1\\1&1\end{pmatrix}$，特征值为 $0,2$；
+第二坐标轴上的特征值也是 $2$。
+可取 $\lambda=0$ 的特征向量 $(1,0,-1)^{\mathsf T}$，
+并取 $\lambda=2$ 的两个特征向量 $(1,0,1)^{\mathsf T}$、
+$(0,1,0)^{\mathsf T}$。三者两两正交，故线性无关。
+\end{solution}
+
+\problem{精选试题线性代数解答15}{148}
+设三阶矩阵 $A$ 的特征值为 $1,2,3$，且 $A$ 与 $B$ 相似，求 $|B^*+E|$。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵有相同特征值；$|B|=6$。伴随矩阵 $B^*=|B|B^{-1}$ 的特征值为 $6,3,2$，因此 $B^*+E$ 的特征值为 $7,4,3$，行列式为 $\boxed{84}$。
+\end{solution}
+
+\problem{精选试题线性代数解答16}{148}
+已知二次型 $f=2x_1^2+3x_2^2+3x_3^2+2ax_2x_3$（$a>0$），经正交变换化为 $f=y_1^2+2y_2^2+5y_3^2$。求 $a$ 及一个正交变换矩阵。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵 $S=\begin{pmatrix}2&0&0\\0&3&a\\0&a&3\end{pmatrix}$ 的特征值为 $2,3-a,3+a$。题设给出目标谱 $\{1,2,5\}$，且 $a>0$，故 $3-a=1,3+a=5$，于是 $\boxed{a=2}$。取正交矩阵 $Q=\begin{pmatrix}0&1&0\\1/\sqrt2&0&1/\sqrt2\\-1/\sqrt2&0&1/\sqrt2\end{pmatrix}$，满足 $Q^TQ=E$ 且 $Q^TSQ=\operatorname{diag}(1,2,5)$。所求变换为 $\boxed{x=Qy}$。
+\end{solution}
+
+\problem{精选试题线性代数解答17}{148}
+设整数 $a$，对称矩阵 $A=\begin{pmatrix}1&-2&2\\-2&a&4\\2&4&-2\end{pmatrix}$ 的伴随矩阵 $A^*$ 的特征值为 $4,-14,-14$。求正交矩阵 $Q$ 使 $Q^TAQ$ 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+$\operatorname{tr}(A^*)=-a-26$，而题给伴随特征值之和为 $4-14-14=-24$，故 $a=\boxed{-2}$。此时 $A=2E-uu^T$，$u=(1,2,-2)^T$，$u^Tu=9$，故原矩阵特征值为 $-7,2,2$。取三个两两正交的单位向量 $q_1=\frac13(1,2,-2)^T$，$q_2=\frac1{\sqrt5}(2,-1,0)^T$，$q_3=\frac1{3\sqrt5}(-2,-4,-5)^T$。于是 $\boxed{Q=(q_1,q_2,q_3)}$ 为正交矩阵且 $\boxed{Q^TAQ=\operatorname{diag}(-7,2,2)}$。其伴随谱确为 $4,-14,-14$。
+由 \(Aq_1=-7q_1\)、\(Aq_2=2q_2\)、\(Aq_3=2q_3\) 得 \(\det A=-28\)。
+故伴随谱由 \(-28/\lambda\) 得到，按对应顺序是 \(4,-14,-14\)，验证了参数的充分性。
+\end{solution}
+
+\problem{精选试题线性代数解答18}{148}
+设 $n$ 阶矩阵 $A$ 满足 $A^2-2A-3E=O$，证明 $A$ 能相似对角化。
+\end{tcolorbox}
+\begin{solution}
+题设等价于 $(A-3E)(A+E)=O$。对任意向量 $v$，写成
+\[
+v=\frac{(A+E)v}{4}+\frac{(3E-A)v}{4}.
+\]
+第一项属于 $\ker(A-3E)$，第二项属于 $\ker(A+E)$，因为两个因子可交换。
+若一个向量同时在两个核中，则它同时满足 $Aw=3w$ 与 $Aw=-w$，故 $w=0$。
+于是整个空间是两个特征空间的直和。各取一组基，合起来就是一组特征向量基，
+从而 $A$ 可相似对角化。
+\end{solution}
+
+\problem{精选试题线性代数解答19}{148}
+设 $A=\begin{pmatrix}1&-1&1\\a&4&b\\-3&-3&5\end{pmatrix}$ 有三个线性无关的特征向量，$\lambda=2$ 是 $A$ 的二重特征值。求可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角矩阵。
+\end{tcolorbox}
+\begin{solution}
+$A$ 可对角化且 $2$ 的代数重数为 $2$，故 $\dim\ker(A-2E)=2$，即 $\operatorname{rank}(A-2E)=1$。$A-2E=\begin{pmatrix}-1&-1&1\\a&2&b\\-3&-3&3\end{pmatrix}$，第二行须为第一行的 $-2$ 倍，得到 $a=2,b=-2$。此时 $\operatorname{tr}A=10$，另一个特征值为 $6$。$2$ 的特征向量可取 $(-1,1,0)^T,(1,0,1)^T$，$6$ 的特征向量取 $(1,-2,3)^T$。因此 $\boxed{P=\begin{pmatrix}-1&1&1\\1&0&-2\\0&1&3\end{pmatrix}}$，其行列式非零，且 $\boxed{P^{-1}AP=\operatorname{diag}(2,2,6)}$。
+\end{solution}
+
+\problem{精选试题线性代数解答20}{148}
+设 $A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&t\end{pmatrix}$，$B=\begin{pmatrix}1&2&3\\4&5&6\\3&3&3\end{pmatrix}$，$C=\begin{pmatrix}1&2&3\\0&3&5\\0&0&5\end{pmatrix}$，$D=\begin{pmatrix}2&0&0\\0&2&1\\0&1&0\end{pmatrix}$。讨论：(1)$A$ 正定；(2)$A$ 与 $B$ 等价；(3)$A$ 与 $C$ 相似；(4)$A$ 与 $D$ 合同的 $t$ 范围。
+\end{tcolorbox}
+\begin{solution}
+$A$ 的特征值为 $3,1,t$。(1)正定等价于 $\boxed{t>0}$。(2)$r(B)=2$（第三行为第二行减第一行），且 $r(A)=2$ 当且仅当 $\boxed{t=0}$；相同尺寸矩阵等价当且仅当秩相等。(3)$C$ 有互异特征值 $1,3,5$；$A$ 与之相似当且仅当其谱相同，即 $\boxed{t=5}$。(4)$D$ 的特征值为 $2,1+\sqrt2,1-\sqrt2$，惯性指数为 $(2,1,0)$；$A$ 的惯性指数同为 $(2,1,0)$ 当且仅当 $\boxed{t<0}$。实对称矩阵合同当且仅当惯性指数相同。
+\end{solution}
+
+\problem{精选试题线性代数解答21}{148}
+考虑二次型 $f=x_1^2+4x_2^2+4x_3^2+2\lambda x_1x_2-2x_1x_3+4x_2x_3$，求其正定的 $\lambda$ 范围。
+\end{tcolorbox}
+\begin{solution}
+对应矩阵 $S=\begin{pmatrix}1&\lambda&-1\\\lambda&4&2\\-1&2&4\end{pmatrix}$。Sylvester 判别法要求各顺序主子式均正：$1>0$、$4-\lambda^2>0$、$|S|=-4(\lambda-1)(\lambda+2)>0$。联立 $-2<\lambda<2$ 与 $-2<\lambda<1$，得 $\boxed{-2<\lambda<1}$。
+也可先配出平方：
+\[
+f=(x_1+\lambda x_2-x_3)^2
+  +(4-\lambda^2)x_2^2+2(2+\lambda)x_2x_3+3x_3^2.
+\]
+第二部分的矩阵行列式为 \(3(4-\lambda^2)-(2+\lambda)^2=-4(\lambda+2)(\lambda-1)\)，
+独立复核了两个端点处都不能正定。
+
+当 \(\lambda=-2\) 时，取 \(X=(2,1,0)^{\mathsf T}\)，两个平方部分均为零。
+当 \(\lambda=1\) 时，取 \(X=(-2,1,-1)^{\mathsf T}\)，二次型值也为零。
+两点均给出非零向量，所以端点不能纳入正定范围。
+\end{solution}
+
+\problem{精选试题线性代数解答22}{148}
+三阶实对称矩阵 $A$ 满足 $A^2+2A=O$ 且 $r(A)=2$。(1)求全部特征值；(2)求使 $A+kE$ 正定的实数 $k$。
+\end{tcolorbox}
+\begin{solution}
+$A(A+2E)=O$，故每一特征值 $\mu$ 满足 $\mu(\mu+2)=0$，只可能 $0,-2$。对称矩阵可对角化，又 $\operatorname{rank}A=2$，故恰有两个非零特征值，于是谱为 $\boxed{-2,-2,0}$。$A+kE$ 的特征值为 $k-2,k-2,k$，全正当且仅当 $\boxed{k>2}$。
+\end{solution}
+
+\problem{精选试题线性代数解答23}{148}
+求二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2-x_3)^2+(x_3+x_1)^2$ 的秩和正、负惯性指数。
+\end{tcolorbox}
+\begin{solution}
+对称矩阵为
+\[
+S=\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}.
+\]
+特征多项式为 \(t(t-3)^2\)，谱为 \(3,3,0\)，故
+\(\boxed{\operatorname{rank}f=2,\ p=2,\ q=0}\)。
+三个线性式中的第三个等于前两个的差；前两个线性无关。
+令 \(L\) 以这三个线性式的系数为行，则 \(S=L^{\mathsf T}L\)，
+且 \(Sv=0\) 当且仅当 \(Lv=0\)。由此直接得秩为 \(2\) 且无负惯性指数。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/132-精选线性代数解答14至23物理148页.tex

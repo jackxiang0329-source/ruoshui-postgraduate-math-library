@@ -1,0 +1,681 @@
+% 依据原书章序与PDF物理页归并原主卷和补遗，原题及已有解答全文保留。
+\section{高等数学第10章：积分几何应用}
+
+\subsection{原书 PDF 物理第42页}
+% >>> SOURCE chapters/高等数学/38-第十章几何强化1至8物理42页.tex
+% !TeX encoding = UTF-8
+% 2023张宇1000题 数学一 原PDF物理42页（印刷34页）第十章强化1--8
+% 历史原节标题：第十章 积分几何应用：强化训练第1—8题（PDF物理42页）
+\problem{第十章·强化训练·选择(1)}{42}
+曲线 \(y=\int_0^x e^{-\sqrt{t}}\,dt\) 与 \(y\) 轴及 \(x\to+\infty\) 方向的水平渐近线所围图形的面积为多少？
+(A) 4；(B) 8；(C) 12；(D) 16。
+\end{tcolorbox}
+\begin{solution}
+令 $u=\sqrt t$，则 $y=2\int_0^{\sqrt x}ue^{-u}\,du=2-2(1+\sqrt x)e^{-\sqrt x}$，所以水平渐近线是 $y=2$。
+对任意 $R>0$，从 $x=0$ 到 $R$ 的面积为
+\[
+\int_0^R(2-y)\,dx=4\int_0^{\sqrt R}(u+u^2)e^{-u}\,du.
+\]
+分部积分给出 $\int_0^\infty ue^{-u}\,du=1$ 和 $\int_0^\infty u^2 e^{-u}\,du=2$（各边界项中的多项式乘 $e^{-u}$ 均趋于零）。
+因此原图形面积为 $\boxed{12}$，选 (C)。
+\end{solution}
+
+
+\problem{第十章·强化训练·选择(2)}{42}
+曲线 \(y=2\sqrt{x}\)、它在点 \((t,2\sqrt t)\) 处的切线以及直线 \(x=1,x=3\) 所围成图形的面积记为 \(A(t)\)（\(t>0\)）。
+当 \(A(t)\) 取得最小值时，切线方程是哪个？
+(A) \(y=\sqrt2x+1/\sqrt2\)；
+(B) \(y=x+1/2\)；
+(C) \(y=x/2+2\)；
+(D) \(y=x/\sqrt2+\sqrt2\)。
+\end{tcolorbox}
+\begin{solution}
+凹函数 \(2\sqrt x\) 的切线处处在图像上方，
+切线为 \(y=x/\sqrt t+\sqrt t\)。所以
+\[
+A(t)=\int_1^3\left(\frac{x}{\sqrt t}+\sqrt t-2\sqrt x\right)dx
+=\frac4{\sqrt t}+2\sqrt t-\frac43(3\sqrt3-1).
+\]
+令 \(u=\sqrt t>0\)，由 \(4/u+2u\ge4\sqrt2\)
+知唯一极小在 \(u=\sqrt2\)，即 \(t=2\)，切线为
+\(\boxed{y=x/\sqrt2+\sqrt2}\)，选D。
+\end{solution}
+
+
+\problem{第十章·强化训练·选择(3)}{42}
+底面为 \(y=x^2-1\) 与 \(y=0\) 所围区域、垂直于 \(x\) 轴的截面均为等边三角形的立体体积为多少？
+(A) \(\sqrt3/15\)；(B) \(2\sqrt3/15\)；
+(C) \(3\sqrt3/15\)；(D) \(4\sqrt3/15\)。
+\end{tcolorbox}
+\begin{solution}
+\(-1\le x\le1\)，截面等边三角形边长 \(1-x^2\)，
+面积 \(\frac{\sqrt3}4(1-x^2)^2\)。
+故
+\[
+V=\frac{\sqrt3}4\int_{-1}^1(1-2x^2+x^4)dx
+=\boxed{\frac{4\sqrt3}{15}},
+\]
+选D。
+\end{solution}
+
+
+\problem{第十章·强化训练·选择(4)}{42}
+由 \(y=\sqrt{2x-x^2}\) 与 \(y=x\) 围成的区域绕直线 \(x=2\) 一周所得旋转体体积为多少？
+(A) \(\pi^2/2+2\pi/3\)；(B) \(\pi^2/2+4\pi/3\)；
+(C) \(\pi^2/2-2\pi/3\)；(D) \(\pi^2/2-4\pi/3\)。
+\end{tcolorbox}
+\begin{solution}
+两曲线交于 \(x=0,1\)；在 \((0,1)\) 上根号曲线在上。
+距旋转轴 \(x=2\) 的距离为 \(2-x\)，故柱壳法给出
+\[
+V=2\pi\int_0^1(2-x)\left(\sqrt{2x-x^2}-x\right)dx.
+\]
+根号项令 \(u=x-1\)，得到
+\[
+\int_{-1}^0(1-u)\sqrt{1-u^2}\,du
+=\frac\pi4+\frac13.
+\]
+其中第一项是单位圆的四分之一面积，第二项来自原函数
+\((1-u^2)^{3/2}/3\)。又 \(\int_0^1(2-x)x\,dx=2/3\)，代入得
+\(\boxed{V=\pi^2/2-2\pi/3}\)，选 C。
+\end{solution}
+
+
+\problem{第十章·强化训练·填空(5)}{42}
+设 \(y=\int_{-\pi/2}^x\sqrt{\cos t}\,dt\)，
+\(-\pi/2\le x\le\pi/2\)，求弧长。
+\end{tcolorbox}
+\begin{solution}
+\(y'=\sqrt{\cos x}\)，故
+\[
+L=\int_{-\pi/2}^{\pi/2}\sqrt{1+\cos x}\,dx
+=\sqrt2\int_{-\pi/2}^{\pi/2}\cos(x/2)dx
+=\boxed4.
+\]
+\end{solution}
+
+
+\problem{第十章·强化训练·填空(6)}{42}
+极坐标曲线 \(r=1+\cos\theta\) 在 \(0\le\theta\le\pi\) 的弧长。
+\end{tcolorbox}
+\begin{solution}
+极坐标弧长微元为
+\(\sqrt{r^2+(dr/d\theta)^2}\,d\theta\)。
+\[
+L=\int_0^\pi\sqrt{(1+\cos\theta)^2+\sin^2\theta}\,d\theta
+=2\int_0^\pi\cos(\theta/2)d\theta=\boxed4.
+\]
+\end{solution}
+
+
+\problem{第十章·强化训练·填空(7)}{42}
+函数 \(f(x)=\int_x^1\cos(t^2)\,dt\) 在 \([0,1]\) 上的平均值。
+\end{tcolorbox}
+\begin{solution}
+交换连续函数在三角形上的积分次序：
+\[
+\int_0^1f(x)dx
+=\int_0^1\int_x^1\cos(t^2)\,dt\,dx
+=\int_0^1t\cos(t^2)dt=\boxed{\tfrac12\sin1}.
+\]
+区间长度为1。
+\end{solution}
+
+
+\problem{第十章·强化训练·填空(8)}{42}
+由 \(y=\cos x\)（\(0\le x\le\pi/2\)）及坐标轴围成的区域，被曲线 \(y=a\sin x\)（\(a>0\)）分为面积相等的两部分，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+在 $(0,\pi/2)$ 上，$\cot x$ 严格递减，值域为 $(0,+\infty)$。两曲线唯一交点的横坐标 $c$ 满足 $\cot c=a$。
+原图形总面积为 $1$，而在 $y=a\sin x$ 上方的部分只出现于 $0\le x\le c$，其面积为
+\[
+\int_0^c(\cos x-a\sin x)\,dx=\sqrt{1+a^2}-a.
+\]
+令其等于 $1/2$，得到 $\sqrt{1+a^2}=a+1/2$。两边在 $a>0$ 时都为正，平方等价于 $a=3/4$。
+所以唯一能平分面积的参数为 $\boxed{3/4}$。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第43页}
+
+
+% <<< SOURCE chapters/高等数学/38-第十章几何强化1至8物理42页.tex
+
+
+% >>> SOURCE chapters/高等数学/39-第十章几何强化9_11_12_15_16物理43页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理43页/印刷35页；9,11,12,15(1)(2),16(1)(2)(3)。
+% 强化10重新核验：两抛物线第二交点是 x=a/(a+1)，不是 x=1；面积在 a=-3 有最小值。图题13、14暂缓。
+% 历史原节标题：第十章 几何应用：强化9、11、12、15、16（物理43页）
+\problem{第十章·强化训练·填空(9)}{43}
+令 \(D=\{(x,y):0\le y\le\sqrt{4x-x^2},\ x\le1\}\)，求 \(D\) 绕 \(y\) 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+根式要求 \(0\le x\le4\)，合并 \(x\le1\) 得 \(0\le x\le1\)。
+用圆柱壳法，
+\[
+V=2\pi\int_0^1x\sqrt{4x-x^2}\,dx
+=2\pi\int_{-2}^{-1}(u+2)\sqrt{4-u^2}\,du,\qquad u=x-2.
+\]
+含 \(u\) 的一项用原函数 \(-(4-u^2)^{3/2}/3\) 得 \(-\sqrt3\)。
+另一项令 \(u=2\sin\theta\)，得到
+\[
+2\int_{-2}^{-1}\sqrt{4-u^2}\,du
+=8\int_{-\pi/2}^{-\pi/6}\cos^2\theta\,d\theta
+=\frac{4\pi}{3}-\sqrt3.
+\]
+两项相加，得 \(\boxed{V=\frac{4\pi}{3}(2\pi-3\sqrt3)}\)。
+\end{solution}
+
+% 历史原节标题：第十章几何应用原印图题与填空补遗
+% 原PDF物理43、44页；新增为原印历史漏题，完整数学出版终审及全书XeLaTeX未做。
+\problem{第十章·强化训练·解答(13)(1)}{43}
+如图~1-10-2 所示，设曲线 \(L\) 具有如下性质：
+中间曲线 \(y=2x^2\) 上每一点 \(P\) 都使图中 \(A\) 的面积等于 \(B\) 的面积。
+求曲线 \(L\) 的方程。
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=1.1cm,>=stealth]
+\draw[->] (0,0)--(2,0) node[right]{$x$};
+\draw[->] (0,0)--(0,3.1) node[above]{$y$};
+\node[below left] at (0,0) {$O$};
+\fill[teal!12] (0,0) plot[domain=0:1,samples=40] (\x,{(\x)^2})
+  --(1,2) --(.65,2)
+  plot[domain=.65:0,samples=40] (\x,{2*(\x/.65)^2}) --cycle;
+\draw[thick,domain=0:1.18,samples=40] plot (\x,{2*(\x)^2});
+\draw[thick,domain=0:1.6,samples=40] plot (\x,{(\x)^2});
+\draw[thick,domain=0:.71,samples=40] plot (\x,{2*(\x/.65)^2});
+\draw[densely dashed] (1,0)--(1,2) (0,2)--(1,2);
+\fill (1,2) circle (.035);
+\node[right] at (1,2){$P$};
+\node[right] at (1.13,2.55){$y=2x^2$};
+\node[left] at (.65,2.15){$L$};
+\node[right] at (1.45,2.15){$y=x^2$};
+\node at (.83,1.07){$A$};
+\node at (.61,1.46){$B$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+设 \(P=(p,2p^2)\)，\(p>0\)。图中 \(A\) 在 \(x^2\) 与 \(2x^2\) 之间，以 \(x=p\) 为右界；
+\(B\) 在 \(L\) 与 \(y=2x^2\) 之间，以 \(y=2p^2\) 为上界。
+记 \(y\) 高度处 \(L\) 的横坐标为 \(X(y)\)，则
+\[
+A=\int_0^p(2x^2-x^2)\,dx=\frac{p^3}{3},
+\qquad
+B=\int_0^{2p^2}\bigl(\sqrt{y/2}-X(y)\bigr)\,dy.
+\]
+令 \(h=2p^2\)。面积等式对任意 \(h>0\) 成立，故
+\[
+\sqrt{h/2}-X(h)
+=\frac{d}{dh}\frac{(h/2)^{3/2}}3
+=\frac14\sqrt{h/2}.
+\]
+于是 \(X(h)=\frac34\sqrt{h/2}\)，即
+\(\boxed{L:\ y=\frac{32}{9}x^2\ (x\ge0)}\)。
+将 \(X(y)\) 代回上式并积分，可验证面积恒相等。
+\end{solution}
+
+\problem{第十章·强化训练·解答(13)(2)}{43}
+如图~1-10-2 所示，若 \(A,B\) 绕 \(y\) 轴旋转一周所得的旋转体体积相等，
+求曲线 \(L\) 的方程。
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=1.1cm,>=stealth]
+\draw[->] (0,0)--(2,0) node[right]{$x$};
+\draw[->] (0,0)--(0,3.1) node[above]{$y$};
+\node[below left] at (0,0) {$O$};
+\fill[teal!12] (0,0) plot[domain=0:1,samples=40] (\x,{(\x)^2})
+  --(1,2) --(.65,2)
+  plot[domain=.65:0,samples=40] (\x,{2*(\x/.65)^2}) --cycle;
+\draw[thick,domain=0:1.18,samples=40] plot (\x,{2*(\x)^2});
+\draw[thick,domain=0:1.6,samples=40] plot (\x,{(\x)^2});
+\draw[thick,domain=0:.71,samples=40] plot (\x,{2*(\x/.65)^2});
+\draw[densely dashed] (1,0)--(1,2) (0,2)--(1,2);
+\fill (1,2) circle (.035);
+\node[right] at (1,2){$P$};
+\node[right] at (1.13,2.55){$y=2x^2$};
+\node[left] at (.65,2.15){$L$};
+\node[right] at (1.45,2.15){$y=x^2$};
+\node at (.83,1.07){$A$};
+\node at (.61,1.46){$B$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+仍设 \(P=(p,2p^2)\)、\(L\) 在高度 \(y\) 处的横坐标为 \(X(y)\)。
+对图中 \(A\) 用圆柱壳法，对 \(B\) 用水平圆环法：
+\[
+V_A=2\pi\int_0^p x(2x^2-x^2)\,dx=\frac{\pi p^4}{2},
+\qquad
+V_B=\pi\int_0^{2p^2}\bigl(y/2-X(y)^2\bigr)\,dy.
+\]
+令 \(h=2p^2\)，则 \(V_A=\pi h^2/8\)。体积等式对任意 \(h>0\) 成立，
+对 \(h\) 求导得 \(h/2-X(h)^2=h/4\)，即 \(X(h)=\sqrt h/2\)。
+因此 \(\boxed{L:\ y=4x^2\ (x\ge0)}\)。
+代入圆环积分可验证体积恒相等。
+\end{solution}
+
+\problem{第十章·强化训练·解答(10)}{43}
+设抛物线 \(y=ax^2+bx+c\) 经过 \((0,0)\) 与 \((1,2)\)，其中 \(a<-2\)。求 \(a,b,c\)，使该抛物线与 \(y=-x^2+2x\) 围成图形的面积最小。
+\end{tcolorbox}
+\begin{solution}
+由两给定点得 \(c=0,\ a+b=2\)，即 \(b=2-a\)。
+两曲线纵坐标之差
+\[
+\Delta(x)=ax^2+(2-a)x-(-x^2+2x)
+=x[(a+1)x-a].
+\]
+因此两交点横坐标为 \(0\) 和
+\(r=a/(a+1)\)，注意在 \(a<-2\) 时 \(1<r<2\)，
+\textbf{第二交点绝不是} \(x=1\)。
+在 \(0<x<r\)，\(\Delta(x)>0\)，所围面积
+\[
+S(a)=\int_0^{a/(a+1)}x[(a+1)x-a]dx
+=-\frac{a^3}{6(a+1)^2}.
+\]
+\[
+S'(a)=-\frac{a^2(a+3)}{6(a+1)^3}.
+\]
+由于 \(a<-2\)，分母负，故导数符号等于
+\(a+3\) 的符号。
+所以 \(S\) 在 \((-\infty,-3)\) 严格下降，
+在 \((-3,-2)\) 严格上升，
+唯一全局极小点 \(a=-3\)。
+对应 \(b=2-a=5,\ c=0\)，
+\[
+\boxed{(a,b,c)=(-3,5,0)},\qquad
+\boxed{S_{\min}=9/8}.
+\]
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(11)}{43}
+设 \(0<a<1\)。曲线 \(y=ax\) 与抛物线 \(y=x^2\) 所围区域为 \(S_1\)，它们交点之后与直线 \(x=1\) 所围区域为 \(S_2\)。求使 \(S_1,S_2\) 绕 \(x\) 轴旋转所得两旋转体体积之和最小的 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+曲线交于 \(0,a\)。在 \([0,a]\)，直线位于抛物线上方；在 \([a,1]\) 则相反。
+\[
+V(a)=\pi\int_0^a(a^2x^2-x^4)dx+
+\pi\int_a^1(x^4-a^2x^2)dx
+=\pi\left(\frac15-\frac{a^2}3+\frac{4a^5}{15}\right).
+\]
+\(V'(a)=\frac{2\pi a}{3}(2a^3-1)\)，在 \((0,1)\) 内由负转正，故唯一最小点
+\(\boxed{a=2^{-1/3}}\)。
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(12)}{43}
+由 \(y=x^2-2x\)（\(1\le x\le3\)）、\(y=0\)、\(x=1\)、\(x=3\) 所围平面图形，求面积及绕 \(y\) 轴旋转体积。
+\end{tcolorbox}
+\begin{solution}
+两部分在 $x=2$ 处分开。令 $u=x-2$，则 $x^2-2x=u^2+2u$，从而
+\[
+S=\int_{-1}^{0}(-u^2-2u)\,du+\int_0^1(u^2+2u)\,du
+=\frac23+\frac43=\boxed{2}.
+\]
+绕 $y$ 轴时，半径 $x=u+2$ 随 $x$ 严格增加，各圆柱壳的高度为 $|u^2+2u|$。
+故
+\[
+V=2\pi\left[\int_{-1}^0-(u^3+4u^2+4u)\,du+\int_0^1(u^3+4u^2+4u)\,du\right]
+=2\pi\left(\frac{11}{12}+\frac{43}{12}\right)=\boxed{9\pi}.
+\]
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/39-第十章几何强化9_11_12_15_16物理43页.tex
+
+
+% 历史原节标题：高等数学第十章积分应用补遗
+\problem{第十章·强化训练·解答(14)}{43}
+如图1-10-3所示，阴影部分由曲线$y=\sin x$（$0\le x\le\pi$）、直线$y=a$（$0\le a\le1$）、$x=\pi$及$y$轴围成。此图形绕直线$y=a$旋转一周形成旋转体。
+问$a$为何值时，旋转体有最小体积、最大体积？
+\emph{原书图形为正弦曲线和水平线夹出的整个$0\le x\le\pi$区域，转轴为$y=a$。}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.55cm,>=stealth]
+\fill[teal!15] (0,0.55)--(0,0)
+  plot[domain=0:0.58236,samples=35] (\x,{sin(\x r)}) --cycle;
+\fill[teal!15] (0.58236,0.55)
+  plot[domain=0.58236:2.55923,samples=80] (\x,{sin(\x r)})
+  --(2.55923,0.55)--cycle;
+\fill[teal!15] (2.55923,0.55)--(3.14159,0.55)--(3.14159,0)
+  plot[domain=3.14159:2.55923,samples=35] (\x,{sin(\x r)})--cycle;
+\draw[->] (-.15,0)--(3.52,0) node[right]{$x$};
+\draw[->] (0,-.08)--(0,1.36) node[above]{$y$};
+\draw[thick,domain=0:3.14159,samples=90]
+  plot (\x,{sin(\x r)});
+\draw[dashed,thick] (0,0.55)--(3.14159,0.55)
+  node[right]{$y=a$};
+\draw[dotted] (3.14159,0)--(3.14159,1.07);
+\node[below] at (0,0) {$O$};
+\node[below] at (3.14159,0) {$\pi$};
+\node[above right] at (1.02,1) {$y=\sin x$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+在任意竖直截线$x\in[0,\pi]$上，被围区域是$y=a$与$y=\sin x$之间的线段，绕水平转轴$y=a$旋转形成半径$|\sin x-a|$的圆盘。即使曲线与直线相交，平方半径公式仍成立。由圆盘法
+\[
+\begin{aligned}
+V(a)&=\pi\int_0^\pi(\sin x-a)^2\,dx\\
+&=\pi\left(\int_0^\pi\sin^2x\,dx-2a\int_0^\pi\sin x\,dx+a^2\pi\right)\\
+&=\frac{\pi^2}{2}-4\pi a+\pi^2a^2,\qquad 0\le a\le1.
+\end{aligned}
+\]
+二次函数二阶导数$V''(a)=2\pi^2>0$，因此唯一极小点在
+$V'(a)=2\pi^2a-4\pi=0$，即$\boxed{a_{\min}=2/\pi}$，其最小体积为
+\[
+\boxed{V_{\min}=\frac{\pi^2}{2}-4}.
+\]
+最大值必在区间端点取得。比较
+\[
+V(0)=\frac{\pi^2}{2},\qquad
+V(1)=\frac{3\pi^2}{2}-4\pi,
+\]
+而$V(0)-V(1)=\pi(4-\pi)>0$，故$\boxed{a_{\max}=0}$，最大体积$\boxed{V_{\max}=\frac{\pi^2}{2}}$。
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(15)(1)}{43}
+曲线
+\[
+y=\lim_{a\to-\infty}\frac{x}{1+x^2-e^{ax}}
+\]
+与直线 \(y=x/2\) 围成的平面图形为 \(D\)。求 \(D\) 的面积 \(S\)。
+\end{tcolorbox}
+\begin{solution}
+对固定 $x>0$，$e^{ax}\to0$，故极限为 $x/(1+x^2)$。对固定 $x<0$，$e^{ax}\to+\infty$，故极限为 $0$。
+在 $x=0$，原分式对每个 $a$ 都为 $0/0$，将极限曲线用其两侧共同极限 $0$ 连续补齐，得到闭合区域的边界。
+负半轴曲线 $y=0$ 与 $y=x/2$ 不相交；正半轴上等高条件 $1/(1+x^2)=1/2$ 唯一解为 $x=1$。
+因此唯一有界区域的横向范围为 $[0,1]$，其面积为
+\[
+S=\int_0^1\left(\frac{x}{1+x^2}-\frac{x}{2}\right)\,dx
+=\left[\frac12\ln(1+x^2)-\frac{x^2}{4}\right]_0^1=\boxed{\frac{\ln2}{2}-\frac14}.
+\]
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(15)(2)}{43}
+承第15(1)小问，求 \(D\) 绕 \(y\) 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+用圆柱壳：
+\[
+V=2\pi\int_0^1x\left(\frac{x}{1+x^2}-\frac x2\right)dx
+=2\pi\left(1-\frac\pi4-\frac16\right)
+=\boxed{\frac{5\pi}3-\frac{\pi^2}2}.
+\]
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(16)(1)}{43}
+星形线参数方程 \(x=a\cos^3t,\ y=a\sin^3t\)（\(a>0\)），求星形线所围面积。
+\end{tcolorbox}
+\begin{solution}
+星形线关于两坐标轴对称。在第一象限，$x=a\cos^3t$ 从 $a$ 单调降至 $0$，$y=a\sin^3t$ 为上边界。
+面积为
+\[
+S=4\int_0^{\pi/2}y(t)(-x'(t))\,dt=12a^2\int_0^{\pi/2}\sin^4t\cos^2t\,dt.
+\]
+用 $\sin^4t\cos^2t=\sin^4t-\sin^6t$。若 $J_m=\int_0^{\pi/2}\sin^m t\,dt$，分部积分得 $J_m=(m-1)J_{m-2}/m$（$m\ge2$），且 $J_0=\pi/2$。
+因此 $J_4=3\pi/16$、$J_6=5\pi/32$，所求面积为 $12a^2(\pi/32)=\boxed{3\pi a^2/8}$。
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(16)(2)}{43}
+承第16题，求星形线弧长。
+\end{tcolorbox}
+\begin{solution}
+\[
+\sqrt{(x')^2+(y')^2}=3a|\sin t\cos t|.
+\]
+每一象限弧长 \(\int_0^{\pi/2}3a\sin t\cos t\,dt=3a/2\)。
+故总弧长 \(\boxed{L=6a}\)。
+\end{solution}
+
+
+\problem{第十章·强化训练·解答(16)(3)}{43}
+承第16题，求图形绕 \(x\) 轴旋转一周所得旋转体的体积与表面积。
+\end{tcolorbox}
+\begin{solution}
+由上半平面两象限的圆盘积分与旋转曲面公式，
+\[
+V=2\pi\int_0^{\pi/2}(a^2\sin^6t)
+(3a\cos^2t\sin t)dt
+=6\pi a^3\int_0^{\pi/2}\sin^7t\cos^2t\,dt
+=\boxed{\frac{32\pi a^3}{105}}.
+\]
+末步令 \(u=\cos t\)，则
+\[
+\int_0^{\pi/2}\sin^7t\cos^2t\,dt
+=\int_0^1(1-u^2)^3u^2\,du
+=\frac13-\frac35+\frac37-\frac19=\frac{16}{315}.
+\]
+\[
+A=2\pi\cdot2\int_0^{\pi/2}
+(a\sin^3t)(3a\sin t\cos t)dt
+=12\pi a^2\int_0^{\pi/2}\sin^4t\cos t\,dt
+=\boxed{\frac{12\pi a^2}{5}}.
+\]
+\end{solution}
+
+
+\subsection{原书 PDF 物理第44页}
+
+
+% <<< SOURCE chapters/高等数学/161-第六章巩固选择1及第十章强化解答14物理31与43页.tex
+
+
+% >>> SOURCE chapters/高等数学/40-第十章几何巩固1至4与填空6_7_9物理44页.tex
+% !TeX encoding = UTF-8
+% PDF物理44页/书内36页：第十章巩固提高1,2,3,4,6,7,9。
+% 原图复杂题5、8不以推测代替原题校核。
+% 历史原节标题：第十章 几何应用：巩固提高1—4、6、7、9（物理44页）
+\problem{第十章·巩固提高·选择(1)}{44}
+三条路 \(L_1:y=\sin x,\ L_2:y=\frac12\sin2x,\ L_3:y=\frac13\sin3x\)，从 \(O(0,0)\) 至 \(A(2\pi,0)\) 的弧长分别记作 \(l_1,l_2,l_3\)，比较长度。
+(A) \(l_2<l_1<l_3\)；
+(B) \(l_3<l_2<l_1\)；
+(C) \(l_1<l_3<l_2\)；
+(D) \(l_1=l_2=l_3\)。
+\end{tcolorbox}
+\begin{solution}
+对 $k=1,2,3$，路线的函数方程为 $y=\sin(kx)/k$，其导数是 $\cos(kx)$。由弧长公式，令 $u=kx$ 后有
+\[
+l_k=\frac1k\int_0^{2k\pi}\sqrt{1+\cos^2u}\,du.
+\]
+被积函数以 $\pi$ 为周期，上式是 $2k$ 个相同的周期积分之和再除以 $k$。
+因此 $l_1=l_2=l_3$，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+
+\problem{第十章·巩固提高·选择(2)}{44}
+摆线 \(x=a(t-\sin t),\ y=a(1-\cos t)\)（\(0\le t\le2\pi,\ a>0\)）的一拱弧长的数值等于该弧段绕 \(x\) 轴旋转一周所得旋转曲面的面积，求 \(a\)。
+(A) \(3/(64\pi)\)；(B) \(64/(3\pi)\)；(C) \(3/(8\pi)\)；(D) \(8/(3\pi)\)。
+\end{tcolorbox}
+\begin{solution}
+速度 \(\sqrt{(x')^2+(y')^2}=2a\sin(t/2)\)。
+弧长 \(L=8a\)。
+旋转曲面面积
+\[
+S=2\pi\int_0^{2\pi}y(t)\sqrt{(x')^2+(y')^2}\,dt
+=8\pi a^2\int_0^{2\pi}\sin^3(t/2)\,dt
+=\frac{64\pi a^2}{3}.
+\]
+等式 \(8a=64\pi a^2/3\)，由 \(a>0\) 得
+\(\boxed{a=3/(8\pi)}\)，选C。注意这里是曲面面积，不能误用旋转体体积。
+\end{solution}
+
+
+\problem{第十章·巩固提高·选择(3)}{44}
+心形线 \(r=2(1+\cos\theta)\) 与 \(\theta=0,\theta=\pi/2\) 围成的平面图形绕极轴旋转一周，求旋转体积。
+(A) \(20\pi\)；(B) \(40\pi\)；(C) \(80\pi\)；(D) \(160\pi\)。
+\end{tcolorbox}
+\begin{solution}
+原区域位于第一象限，可写为 $0\le\theta\le\pi/2$、$0\le r\le2(1+\cos\theta)$。
+用柱坐标 $(x,\rho,\phi)$ 描述旋转体时，$\rho=y\ge0$ 为到极轴的距离。除旋转轴上的零体积集合，$0\le\phi<2\pi$ 恰覆盖一周，故体积为 $2\pi\iint_D y\,dx\,dy$。
+在生成区域改用极坐标，得到
+\[
+V=2\pi\int_0^{\pi/2}\int_0^{2(1+\cos\theta)}r^2\sin\theta\,dr\,d\theta
+=\frac{16\pi}{3}\int_0^{\pi/2}(1+\cos\theta)^3\sin\theta\,d\theta
+=\frac{16\pi}{3}\cdot\frac{2^4-1}{4}=\boxed{20\pi}.
+\]
+故选 (A)。
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(4)}{44}
+当 \(x\ge0\)，由
+\(y=\frac14\int_0^2x\sqrt{12-x^2t^2}\,dt\)
+确定的曲线全长。
+\end{tcolorbox}
+\begin{solution}
+实数定义域 \(0\le x\le\sqrt3\)。
+令 \(u=xt\)，得
+\(y=\frac14\int_0^{2x}\sqrt{12-u^2}\,du\)，
+所以 \(y'=\frac12\sqrt{12-4x^2}=\sqrt{3-x^2}\)。
+由弧长公式
+\[
+L=\int_0^{\sqrt3}\sqrt{1+y'^2}\,dx
+=\int_0^{\sqrt3}\sqrt{4-x^2}\,dx
+=\boxed{\frac{\sqrt3}{2}+\frac{2\pi}{3}}.
+\]
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(5)}{44}
+曲线
+\[
+r=1+\cos\theta
+\]
+与其在点 $\left(\frac{\pi}{4},\,1+\frac{\sqrt2}{2}\right)$
+处的切线及 $x$ 轴所围图形的面积为 $\underline{\hspace{2.8cm}}$。
+% 原书点坐标按极坐标次序(θ,r)排印，未擅换成直角坐标。
+
+\end{tcolorbox}
+\begin{solution}
+按原印极坐标顺序 $(\theta,r)$，取
+$r=1+\cos\theta$，则
+$x=(1+\cos\theta)\cos\theta$、
+$y=(1+\cos\theta)\sin\theta$。
+在 $\theta_0=\pi/4$ 处切点的直角坐标是
+$P=(A,A)$，其中 $A=(1+\sqrt2)/2$。
+求导得切线斜率
+\[
+m=\left.\frac{dy/d\theta}{dx/d\theta}\right|_{\pi/4}
+=1-\sqrt2,
+\]
+其与 $x$ 轴的交点横坐标为
+$X_0=A-A/m=2+3\sqrt2/2$。
+为确定围成区域，令 \(\lambda=\sqrt2-1\)、\(H(\theta)=y(\theta)+\lambda x(\theta)\)。
+由
+\[
+H'(\theta)=2\cos(\theta/2)
+   \bigl[\cos(3\theta/2)-\lambda\sin(3\theta/2)\bigr]
+\]
+知 \(H\) 在 \([0,\pi]\) 先增后减再增，变号点为 \(\pi/4,11\pi/12\)。
+因 \(H(\pi)=0<H(\pi/4)\)，故上半心形线只在 \(P\) 接触该切线，
+其余部分均在切线下方。下半心形线有 \(y\le0\)、\(x\le2<X_0\)，
+也不与切线相交。
+右侧封闭区域由切线、$x$ 轴与心形线从
+$\theta=0$ 至 $\theta=\pi/4$ 的弧围成，
+所以面积等于切线下三角形面积减曲线弧下方面积：
+\[
+S=\frac{A(X_0-A)}2
+-\int_{\theta=0}^{\pi/4}y(\theta)\bigl(-x'(\theta)\bigr)\,d\theta.
+\]
+第一项为 $(7+5\sqrt2)/8$；
+积分项用 $-x'=(1+2\cos\theta)\sin\theta$
+得到
+$-1/4+\sqrt2/4+3\pi/16$。
+因此以正半轴上的交点 \((2,0)\) 为曲线端点时，右侧较小封闭区域的面积为
+\[
+\boxed{S_{\mathrm{right}}=\frac{9+3\sqrt2}{8}-\frac{3\pi}{16}}.
+\]
+切线在切点左侧还与上半心形线形成另一块封闭区域，其 \(x\) 轴边界从原点延伸到 \(X_0\)。
+两块区域面积之差为心形线的上半面积：
+\[
+S_{\mathrm{left}}-S_{\mathrm{right}}
+=\frac12\int_0^\pi(1+\cos\theta)^2\,d\theta=\frac{3\pi}{4}.
+\]
+因此若取以原点为曲线端点的另一块区域，面积为
+\(\boxed{S_{\mathrm{left}}=(9+3\sqrt2)/8+9\pi/16}\)。
+原题未指定所取的弧段，作答时须说明采用哪一块封闭区域。
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(6)}{44}
+质线 \(L=[-\pi/2,\pi/2]\) 上点 \(x\) 的线密度为 \(\rho(x)=1+\sin x\)，求质心横坐标。
+\end{tcolorbox}
+\begin{solution}
+总质量 \(M=\int_{-\pi/2}^{\pi/2}(1+\sin x)dx=\pi\)。
+一阶矩
+\(\int_{-\pi/2}^{\pi/2}x(1+\sin x)dx
+=\int_{-\pi/2}^{\pi/2}x\sin x\,dx=2\)。
+故 \(\boxed{\bar x=2/\pi}\)。
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(7)}{44}
+双纽线 \(r^2=a^2\cos2\theta\)（\(a>0\)）绕极轴旋转一周所得旋转曲面的面积 \(S\)。
+\end{tcolorbox}
+\begin{solution}
+右瓣的上半弧可用 $0\le\theta\le\pi/4$ 表示，且 $r=a\sqrt{\cos2\theta}$。
+当 $0<\theta<\pi/4$，
+\[
+r'=-a\frac{\sin2\theta}{\sqrt{\cos2\theta}},\qquad
+\sqrt{r^2+(r')^2}=\frac{a}{\sqrt{\cos2\theta}}.
+\]
+虽然参数速度在 $\theta\uparrow\pi/4$ 发散，但乘以旋转半径 $r\sin\theta$ 后为 $a^2\sin\theta$，故以截断积分定义的面积收敛。
+右瓣下半弧与上半弧旋转生成同一曲面。左右两瓣互为镜像，所生成曲面只在原点相接。因此
+\[
+S=4\pi a^2\int_0^{\pi/4}\sin\theta\,d\theta=\boxed{4\pi a^2(1-1/\sqrt2)}.
+\]
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(8)}{44}
+两个相互外切的圆同时内切于半径为 $R$ 的圆 $M$。
+连接三个圆心的直线垂直于圆 $M$ 外的直线 $EF$，
+且圆心 $M$ 到直线 $EF$ 的距离为 $2R$。
+求两个小圆的半径，使得这三个圆所围成的平面图形绕 $EF$
+旋转时所形成的旋转体体积最大。
+\end{tcolorbox}
+\begin{solution}
+三个圆心共线，两个小圆均内切于大圆并相互外切，故小圆半径和为 $R$。设靠近旋转轴 $EF$ 的小圆半径为 $s$，远离的半径为 $r=R-s$，其中 $0<r,s<R$。轴 $EF$ 到大圆中心的距离为 $2R$；远侧小圆中心与轴的距离为 $3R-r$，近侧距离为 $R+s$。
+由于旋转轴不穿过任何圆盘，按 Pappus 质心定理，
+大圆盘旋转体体积减去两个小圆盘旋转体体积为
+\[
+V=2\pi^2\bigl[2R^3-(3R-r)r^2-(R+s)s^2\bigr].
+\]
+代入 $s=R-r$ 并化简，
+\[
+\frac{V}{2\pi^2}=r(2r-5R)(r-R),
+\quad
+\frac{V'}{2\pi^2}=6r^2-14Rr+5R^2.
+\]
+临界点为 $r=R(7\pm\sqrt{19})/6$，
+只有小根落在 $(0,R)$；
+此时二阶导数为 $2\pi^2(12r-14R)<0$，
+且两端旋转体体积均为0，故取得全局最大值。
+两小圆的最佳半径为
+\[
+\boxed{r_{\rm far}=\frac{7-\sqrt{19}}6R,\qquad
+r_{\rm near}=\frac{\sqrt{19}-1}6R}.
+\]
+换言之，较大的小圆应位于靠近外部旋转轴的一侧。
+\end{solution}
+
+
+\problem{第十章·巩固提高·填空(9)}{44}
+曲线 \(x=4\cos^3t,\ y=4\sin^3t\)（\(0\le t\le\pi/2\)）的 \(A(4,0)\)、\(B(0,4)\) 间取一点 \(M\)，使弧 \(BM\) 长度等于弧 \(AM\) 的3倍，求 \(M\)。
+\end{tcolorbox}
+\begin{solution}
+速度为 \(12\sin t\cos t\)；
+由 \(A\) 至参数 \(t\) 的弧长 \(AM=6\sin^2t\)，
+\(BM=6\cos^2t\)。
+条件给 \(\cos^2t=3\sin^2t\)，取 \(t=\pi/6\)，
+故
+\(\boxed{M=(3\sqrt3/2,\ 1/2)}\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/40-第十章几何巩固1至4与填空6_7_9物理44页.tex

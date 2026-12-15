@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,oneside,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont[AutoFakeSlant=0.2]{Noto Serif CJK SC}
+\xeCJKDeclareCharClass{CJK}{"2160 -> "216B, "2460 -> "246F}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,xcolor,hyperref}
+\usepackage{esint} % \oiint for oriented surface integrals
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{173B59}
+\definecolor{accent}{HTML}{137D85}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\ctexset{section={format=\Large\bfseries\color{ink}}}
+\newcommand{\problem}[2]{\begin{tcolorbox}[enhanced,breakable,colback=accent!3,colframe=accent,boxrule=.6pt,arc=2mm,title={原题 #1\hfill\ifstrequal{#2}{待核}{原PDF页码待核}{PDF第 #2 页}},fonttitle=\small]}
+\newenvironment{solution}{\par\noindent\textcolor{ink}{\bfseries【独立解析】}\quad}{\par\medskip}
+\title{考研数学过关新千题\\\large 数学一·原生可编辑 LaTeX 原题与解析}
+\author{逐页核对录入稿（尚未终审）}
+\date{2026年10月}
+\begin{document}
+\maketitle
+\noindent\textbf{来源与核验进度：}
+题目源自用户提供的原PDF《考研数学过关新千题 数一.pdf》（物理548页）
+及辅助MinerU识别稿。原书题号1--1065已有录入，
+对应22份按主题整理的LaTeX章节文件和1214个独立题目或小问；
+此数仅表示录入覆盖，不表示数学、字形、图形和版式已经出版终审。
+B54--B62分段复审了原题71--1065，B63对原题1--70回归，
+B64按原扫描恢复原题1--25的完整四选项，B65复核26--49，
+B66复核71--120，B67再次对照原PDF物理53--64页复核121--150，
+修正145题被额外加强的连续性假设。B68复扫151--190，
+澄清158题存在点可相同、171题选项量词歧义，
+并恢复185题原印未注明$n$取值范围的条件缺口。B69复核191--220并恢复原印哑变量及未限定的参数范围；B70复扫221--260并对照书后参考答案，纠正224、238、247、255等题题面被编辑性说明侵入的问题，保留227原参考答案与238原印条件矛盾等勘误。
+本版从概率统计的原题811接续至1065，逐题对照原印、独立解析与书后答案，
+完成全书原印首轮核验。原印与书后答案有出入处保留原印条件，并给出可复核的推导。
+整书编译及本轮修订见书级QA，独立的全书官方答案对照、图形和数学终审待完成。
+
+\tableofcontents
+
+
+
+
+
+
+
+
+\input{chapters/001-高等数学-函数极限与连续.tex}
+\input{chapters/002-高等数学-一元函数微分学.tex}
+\input{chapters/003-高等数学-一元函数积分学.tex}
+\input{chapters/004-高等数学-向量代数与空间解析几何.tex}
+\input{chapters/005-高等数学-多元函数微分学.tex}
+\input{chapters/006-高等数学-多元函数积分学.tex}
+\input{chapters/007-高等数学-无穷级数.tex}
+\input{chapters/008-高等数学-常微分方程.tex}
+\input{chapters/009-线性代数-行列式.tex}
+\input{chapters/010-线性代数-矩阵.tex}
+\input{chapters/011-线性代数-向量与线性方程组.tex}
+\input{chapters/012-线性代数-特征值与特征向量.tex}
+\input{chapters/013-线性代数-二次型.tex}
+\input{chapters/014-线性代数-向量空间.tex}
+\input{chapters/015-概率统计-随机事件与概率.tex}
+\input{chapters/016-概率统计-一维随机变量及其分布.tex}
+\input{chapters/017-概率统计-多维随机变量及其分布.tex}
+\input{chapters/018-概率统计-随机变量的数字特征.tex}
+\input{chapters/019-概率统计-大数定律与中心极限定理.tex}
+\input{chapters/020-概率统计-数理统计基本概念.tex}
+\input{chapters/021-概率统计-参数估计.tex}
+\input{chapters/022-概率统计-假设检验.tex}
+\end{document}

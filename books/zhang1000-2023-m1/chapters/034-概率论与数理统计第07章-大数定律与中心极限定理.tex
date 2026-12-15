@@ -1,0 +1,201 @@
+% >>> SOURCE chapters/概率论与数理统计/145-第七章强化选择1至3填空4至5物理154至155页.tex
+\section{概率论第七章大数定律与中心极限定理：强化选择1—3、填空4—5（PDF物理154—155页）}
+\problem{概率论与数理统计·第七章·强化训练·选择(1)}{154}
+随机变量$X_1,X_2,\ldots$相互独立。以下哪种条件能使$X_1^2,X_2^2,\ldots$满足独立同分布中心极限定理？
+(A) $P(X_i=m)=p^m(1-p)^{1-m}$（$m=0,1$，$0<p<1$）；
+(B) $X_i$同服从密度$1/[\pi(1+x^2)]$的Cauchy分布；
+(C) $P(|X_i|=m)=c/m^2$（$m=1,2,\ldots$，$c=(\sum_{m=1}^{\infty}2m^{-2})^{-1}$）；
+(D) $X_i$服从参数为$i$的指数分布。
+\end{tcolorbox}
+\begin{solution}
+(A)中$X_i^2=X_i$为共同的Bernoulli$(p)$随机变量，$DX_i^2=p(1-p)\in(0,\infty)$，符合独立同分布CLT。(B)的Cauchy平方没有有限均值；(C)按原印给出的常数，所列概率之和为 $1/2$。若把常数改为归一化所需的 $(\sum_{m=1}^{\infty}m^{-2})^{-1}$，仍有 $E(X_i^2)=\sum_{m=1}^{\infty}m^2(c/m^2)=\infty$；(D)参数依赖$i$而非同分布。故$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·选择(2)}{154}
+设$X_1,X_2,\ldots$独立同分布。以下概率密度$f$不能满足辛钦大数定律的有限期望条件的是哪一个？
+(A) $f(x)=0$（$x<0$）、$x/4$（$0\le x<2$）、$1/x^2$（$x\ge2$）；
+(B) $f(x)=x+1$（$-1\le x<0$）、$1-x$（$0\le x<1$），其余为0；
+(C) $f(x)=\cos x$（$0\le x<\pi/2$），其余为0；
+(D) $f(x)=\sin x$（$0\le x<\pi/2$），其余为0。
+\end{tcolorbox}
+\begin{solution}
+(A) 的密度在 $[0,2)$ 与 $[2,\infty)$ 上积分都为 $1/2$，因此确为密度。
+但 $\int_2^R x\cdot x^{-2}\,dx=\log(R/2)\to\infty$，
+故其一阶绝对矩发散。另三个密度分别是三角密度、余弦密度与正弦密度，
+在各自支持区间积分都为 $1$，且都具有有界支持，一阶绝对矩均有限。
+因此只有 (A) 不满足辛钦大数定律的有限期望条件，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·选择(3)}{154}
+设$X_1,\ldots,X_n$独立同分布，均服从参数为$1/2$的指数分布。$n$充分大时，样本均值$Y_n=\frac1n\sum_iX_i$近似服从：
+(A)$N(2,4)$；(B)$N(2,4/n)$；(C)$N(1/2,1/(4n))$；(D)$N(2n,4n)$。
+\end{tcolorbox}
+\begin{solution}
+单个指数变量的均值为2、方差为4。由中心极限定理，$\sqrt n(Y_n-2)/2$近似$N(0,1)$，所以$\boxed{Y_n\approx N(2,4/n)}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·填空(4)}{154}
+已知某产品废品率为$p=0.005$，利用正态近似求10000件产品中废品数不大于70的概率（题给$\Phi(2.84)=0.9977$）。
+\end{tcolorbox}
+\begin{solution}
+按每件产品独立且废品概率均为 $p=0.005$ 的模型，
+废品数 $N\sim B(10000,p)$，均值 $50$、方差 $49.75$。
+按题给表值，不作连续性修正有
+\[
+P(N\le70)\approx\Phi\!\left(\frac{70-50}{\sqrt{49.75}}\right)
+\approx\boxed{0.9977}.
+\]
+若作连续性修正，阈值改为 $70.5$，正态近似约为 $0.99817$。
+两者都是近似；独立模型下精确二项分布给出 $P(N\le70)\approx0.997097$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·填空(5)}{154}
+设$X_1,\ldots,X_{40}$相互独立同分布，$f(x)=2x$（$0\le x<1$），其余处为0。令$Y=\sum_{i=1}^{40}X_i$。根据中心极限定理，$\frac{Y-\mu}{\sigma}$近似服从$N(0,1)$，其中$\sigma>0$。求$\mu,\sigma$。（题目由物理154页续至155页。）
+\end{tcolorbox}
+\begin{solution}
+$EX_i=\int_0^1 2x^2dx=2/3$，$E(X_i^2)=\int_0^1 2x^3dx=1/2$，故$DX_i=1/2-4/9=1/18$。独立求和得到$EY=40(2/3)=80/3$、$DY=40/18=20/9$，故$\boxed{\mu=80/3,\ \sigma=2\sqrt5/3}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/145-第七章强化选择1至3填空4至5物理154至155页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/146-第七章强化填空6至9巩固1至7物理155至156页.tex
+\section{概率论第七章：强化填空6—8、解答9及巩固提高1—7（原PDF物理155—156页）}
+\problem{概率论与数理统计·第七章·强化训练·填空(6)}{155}
+一本书有100万个印刷符号，排版时每个符号被排错概率为0.0001，校对时每个排版错误被改正的概率为0.9。估计校对后排版错误不超过15个的概率（给定$\Phi(1.58)=0.9429$）。
+\end{tcolorbox}
+\begin{solution}
+单个符号校对后仍错误的概率为 \(0.0001(1-0.9)=10^{-5}\)。
+按不同符号校对后出错事件相互独立的模型，剩余错误数 \(N\sim B(10^6,10^{-5})\)。
+它的均值为 \(10\)，方差为 \(10(1-10^{-5})\)。
+按照题给表值作不加连续性修正的正态近似，
+\[
+P(N\le15)\approx \Phi\!\left(\frac{15-10}{\sqrt{10(1-10^{-5})}}\right)
+\approx\Phi(1.58)=\boxed{0.9429}.
+\]
+同一模型下，精确二项概率为
+\(\sum_{k=0}^{15}\binom{10^6}k(10^{-5})^k(1-10^{-5})^{10^6-k}\approx0.951260\)。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·填空(7)}{155}
+设随机变量$X_1,\ldots,X_{2n}$相互独立且均服从$B(1,\frac12)$，若
+$\displaystyle\lim_{n\to\infty}P\{a\sum_{i=1}^n(X_{2i}-X_{2i-1})\le\sqrt n\,x\}=\Phi(x)$（$a>0$），求$a$。
+\end{tcolorbox}
+\begin{solution}
+令 $W_i=X_{2i}-X_{2i-1}$。配对使用互不重合且相互独立的样本，
+故 $W_i$ 独立同分布，且 $EW_i=0$、$DW_i=1/4+1/4=1/2$。
+中心极限定理给出 $\sqrt{2/n}\sum_{i=1}^nW_i\Rightarrow N(0,1)$。
+因为 $a>0$，题中概率的极限对每个实数 $x$ 为 $\Phi(\sqrt2\,x/a)$。
+取 $x=1$，由 $\Phi$ 严格递增可知 $\sqrt2/a=1$；
+反之此值适用于任意 $x$。所以 $\boxed{a=\sqrt2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·填空(8)}{155}
+设$X_1,\ldots,X_n$（$n>2$）为来自总体$N(0,1)$的简单随机样本。由切比雪夫不等式估计$P\{0<\sum_{i=1}^nX_i^2<2n\}$的下限。
+\end{tcolorbox}
+\begin{solution}
+令 $S=\sum_{i=1}^nX_i^2$。标准正态四阶矩为 $3$：
+用 $\varphi'(x)=-x\varphi(x)$ 分部积分得
+$\int_{\mathbb R}x^4\varphi(x)\,dx=3\int_{\mathbb R}x^2\varphi(x)\,dx=3$；
+边界项因高斯密度衰减而为零。
+因此 $ES=n$、$DS=n(3-1)=2n$。所求事件是 $|S-n|<n$，
+其补事件为 $|S-n|\ge n$。由切比雪夫不等式，
+$\boxed{P(0<S<2n)\ge1-2/n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·强化训练·解答(9)}{155}
+设$X_1,\ldots,X_n$相互独立，均服从标准正态分布$N(0,1)$。$k$为固定正奇数，令$Y_n=\frac1n\sum_{i=1}^nX_i^k$，求$n\to\infty$时$Y_n$依概率收敛的值。
+\end{tcolorbox}
+\begin{solution}
+因标准正态分布关于0对称，固定正奇数$k$满足$E(X_i^k)=0$、$E|X_i|^k<\infty$。变量$X_i^k$独立同分布，依辛钦大数定律$Y_n\xrightarrow P E(X_1^k)=\boxed0$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·选择(1)}{155}
+设$Z\sim N(0,1)$、$X=\mu+\sigma Z$，且$X_1,\ldots,X_n$是来自总体$X$的简单随机样本。求$n\to\infty$时$Y_n=\frac1n\sum_iX_i^3$依概率收敛的值：
+(A)$\mu^3$；(B)$\sigma^3$；(C)$\mu^3+3\mu\sigma^2$；(D)$\mu^3+3\mu^2\sigma^3$。
+\end{tcolorbox}
+\begin{solution}
+依大数定律$Y_n\xrightarrow P E(X^3)$。展开
+$E(\mu+\sigma Z)^3=\mu^3+3\mu\sigma^2EZ^2=\boxed{\mu^3+3\mu\sigma^2}$，因$EZ=EZ^3=0,EZ^2=1$，故选C。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·选择(2)}{155}
+设$X_1,\ldots,X_n$独立同分布，且$E(X_i^2)=\mu_2$、$DX_i=\sigma^2$，定义原点二阶矩$A_2=\frac1n\sum_iX_i^2$、中心二阶矩$B_2=\frac1n\sum_i(X_i-\bar X)^2$。选择正确结论：
+(A)$A_2\xrightarrow P\mu_2,B_2\xrightarrow P\sigma^2$；
+(B)仅$A_2$收敛；(C)仅$B_2$收敛；(D)二者均不收敛。
+\end{tcolorbox}
+\begin{solution}
+因$EX_i^2$有限，大数定律适用于$X_i^2$及$X_i$，故$A_2\xrightarrow P\mu_2$、$\bar X\xrightarrow PEX_1$。由$B_2=A_2-\bar X^2$，
+$B_2\xrightarrow P\mu_2-(EX_1)^2=DX_1=\sigma^2$。选$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·选择(3)}{155}
+设$X_1,\ldots,X_n$独立同分布且服从$U[1,4]$，$\Phi$为标准正态CDF。求
+$\lim_{n\to\infty}P\{(2\sum_{i=1}^nX_i-5n)/\sqrt n\le x\}$：
+(A)$\Phi(x)$；(B)$\Phi(\sqrt3 x)$；(C)$\Phi(x/\sqrt3)$；(D)$\Phi(2x/\sqrt3)$。（选项跨原PDF物理156页。）
+\end{tcolorbox}
+\begin{solution}
+$EX_i=(1+4)/2=5/2$，$DX_i=(4-1)^2/12=3/4$。题给随机量等于$2\sum_i(X_i-5/2)/\sqrt n$，极限分布为均值0、方差$4(3/4)=3$的正态分布，所以极限概率为$\boxed{\Phi(x/\sqrt3)}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·解答(4)}{156}
+设$X_1,\ldots,X_n$独立同分布，$EX_i=\mu$、$DX_i=\sigma^2$。令
+$Y_n=\frac2{n(n+1)}\sum_{i=1}^n iX_i$。证明$Y_n$依概率收敛于$\mu$。
+\end{tcolorbox}
+\begin{solution}
+由$\sum_i i=n(n+1)/2$得$EY_n=\mu$。由独立性与平方和公式，
+\[
+DY_n=\frac{4\sigma^2}{n^2(n+1)^2}\sum_i i^2
+=\frac{2\sigma^2(2n+1)}{3n(n+1)}\longrightarrow0.
+\]
+任意$\varepsilon>0$满足$P(|Y_n-\mu|\ge\varepsilon)\le DY_n/\varepsilon^2\to0$（切比雪夫），所以$\boxed{Y_n\xrightarrow P\mu}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·解答(5)}{156}
+计算机做加法时各加数四舍五入为最接近整数，假设每个取整误差独立且服从$U(-0.5,0.5)$。现有300个加数相加，求误差总和绝对值超过15的概率（给定$\Phi(3)=0.9987$）。
+\end{tcolorbox}
+\begin{solution}
+每个误差的均值为0、方差为$1/12$。300项独立相加总误差$S$的标准差为$\sqrt{300/12}=5$。按中心极限定理$S/5$近似标准正态，所以
+$\boxed{P(|S|>15)\approx2[1-\Phi(3)]=2(1-0.9987)=0.0026}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·解答(6)(1)}{156}
+设$X_1,\ldots,X_{100}$相互独立同分布，密度
+$f(x)=\begin{cases}x,&0\le x<1,\\2-x,&1\le x\le2,\\0,&\text{其他}.\end{cases}$
+且$\bar X=\frac1{100}\sum_{i=1}^{100}X_i$。证明它们满足列维—林德伯格中心极限定理所要求的独立同分布和有限非零方差条件。
+\end{tcolorbox}
+\begin{solution}
+记两个相互独立的 $U(0,1)$ 变量为 $U,V$。
+$U+V$ 在 $x$ 处的密度是区间 $(0,1)\cap(x-1,x)$ 的长度，
+因而在 $(0,1)$ 为 $x$，在 $(1,2)$ 为 $2-x$，其余为零。
+这与题给密度相同，于是 $EX_i=EU+EV=1$、
+$DX_i=DU+DV=2/12=1/6$。样本独立同分布且方差有限并严格为正，
+所以同分布样本序列的标准化均值满足列维—林德伯格中心极限定理。
+在本题的 $100$ 个样本上应用的是这个极限所提供的近似。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·解答(6)(2)}{156}
+设$X_1,\ldots,X_{100}$相互独立同分布，密度
+$f(x)=\begin{cases}x,&0\le x<1,\\2-x,&1\le x\le2,\\0,&\text{其他}.\end{cases}$
+且$\bar X=\frac1{100}\sum_{i=1}^{100}X_i$。估计$P(|\bar X|\le1.1)$（给定$\Phi(2.45)=0.9929$）。
+\end{tcolorbox}
+\begin{solution}
+$E\bar X=1$、$D\bar X=(1/6)/100=1/600$。又$X_i\ge0$，故$|\bar X|\le1.1$等价于$\bar X\le1.1$。标准化阈值
+$(1.1-1)/\sqrt{1/600}=\sqrt6\approx2.45$，所以
+$\boxed{P(|\bar X|\le1.1)\approx\Phi(2.45)=0.9929}$。
+\end{solution}
+
+\problem{概率论与数理统计·第七章·巩固提高·解答(7)}{156}
+设$X_1,\ldots,X_n$独立同分布且均服从$N(0,1)$，$\bar X=\frac1n\sum_iX_i$。求当$n\to\infty$时
+$\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2$依概率收敛的值。
+\end{tcolorbox}
+\begin{solution}
+代数恒等式给出
+\[
+\frac1{n-1}\sum_i(X_i-\bar X)^2
+=\frac n{n-1}\left[\frac1n\sum_iX_i^2-\bar X^2\right].
+\]
+由大数定律$\frac1n\sum_iX_i^2\xrightarrow P1$、$\bar X\xrightarrow P0$，且$n/(n-1)\to1$，所以极限为$\boxed1$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/146-第七章强化填空6至9巩固1至7物理155至156页.tex

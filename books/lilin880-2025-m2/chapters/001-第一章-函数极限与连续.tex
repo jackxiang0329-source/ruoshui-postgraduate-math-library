@@ -1,0 +1,1666 @@
+% 第一章 函数极限与连续：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/高等数学/35-函数极限基础选择原书9至10页查漏.tex
+% 源扫描2025李林880题数学二：PDF物理第9页（基础选择1-8）及第10页（基础选择9-10）。
+\section{函数、极限与连续：基础选择题（物理第9—10页）}
+
+\problem{第一章·基础选择（1）}{9}
+设 $f(x)=|x\sin x|\,e^{\cos x}$，$x\in(-\infty,+\infty)$。判断该函数属于下列哪一项：
+A. 单调函数；B. 周期函数；C. 偶函数；D. 有界函数。
+\end{tcolorbox}
+\begin{solution}
+因 $x\sin x$、$\cos x$ 均为偶函数，故 $f(-x)=f(x)$，选 $\boxed{\mathrm C}$。
+又 $f(-\pi/2)=f(\pi/2)=\pi/2>f(0)=0$，故在
+$[-\pi/2,0]$ 上这两个端点排除了全实轴单调不减，
+在 $[0,\pi/2]$ 上这两个端点排除了全实轴单调不增。
+取 $x_k=\pi/2+2k\pi$，则 $f(x_k)=x_k\to+\infty$，故 D 错。连续周期函数在一个周期上有界，进而在全实轴上有界，故 B 也错。
+\end{solution}
+
+\problem{第一章·基础选择（2）}{9}
+设 $f(x)=\cos(\sin x)$、$g(x)=\sin(\cos x)$，比较它们在 $x\in(0,\pi/2)$ 上的单调性。
+\par A. $f$ 单调增加，$g$ 单调减少；B. $f$ 单调减少，$g$ 单调增加；
+C. $f$ 与 $g$ 都单调增加；D. $f$ 与 $g$ 都单调减少。
+\end{tcolorbox}
+\begin{solution}
+对 $0<x<\pi/2$，
+$0<\sin x<1$ 且 $\cos x>0$，故 $f'(x)=-\sin(\sin x)\cos x<0$。
+$g'(x)=-\cos(\cos x)\sin x<0$，因为 $0<\cos x<1<\pi/2$，$\cos(\cos x)>0$。两者均严格递减，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第一章·基础选择（3）}{9}
+设 $f(x)=\sqrt{1+x+x^2}-\sqrt{1-x+x^2}$，判断下列选项：
+A. 偶函数；B. 奇函数；C. 无界函数；D. $\displaystyle\lim_{x\to\infty}f(x)=1$。
+\end{tcolorbox}
+\begin{solution}
+两根号内可写成 $(x\pm 1/2)^2+3/4$，因此全实轴有定义。
+交换 $x$ 的符号时两个根式互换，故 $f(-x)=-f(x)$，B 成立。
+由于 $f(1)=\sqrt3-1\ne0$，A 错。有理化得
+\[
+f(x)=\frac{2x}{\sqrt{(x+1/2)^2+3/4}+\sqrt{(x-1/2)^2+3/4}}.
+\]
+分母严格大于 $|x+1/2|+|x-1/2|\ge2|x|$，故 $|f(x)|<1$，C 错。
+对 $x\ne0$，将分子和分母同除以 $|x|$：
+\[
+f(x)=\frac{2x/|x|}{\sqrt{1+x^{-1}+x^{-2}}+\sqrt{1-x^{-1}+x^{-2}}}.
+\]
+所以 $\lim_{x\to+\infty}f(x)=1$，$\lim_{x\to-\infty}f(x)=-1$。
+原印 D 写 $x\to\infty$。按 $|x|\to+\infty$ 的解释，仅 $\boxed{\mathrm B}$ 成立。
+若约定该记号表示 $x\to+\infty$，则 B、D 同时成立。
+
+还可用导数核对界的锐性。设 \(h(t)=t/\sqrt{t^2+3/4}\)。
+由 \(h'(t)=\frac34(t^2+3/4)^{-3/2}>0\)，
+\[
+f'(x)=h(x+1/2)-h(x-1/2)>0.
+\]
+所以 \(f\) 在实轴上严格递增，结合两端极限和连续性，
+精确值域为 \((-1,1)\)。
+\end{solution}
+
+\problem{第一章·基础选择（4）}{9}
+设当 $x\to+\infty$ 时，$f(x),g(x)$ 都是无穷大，判断：
+A. $f-g$ 必为无穷小；
+B. $f+g$ 必为无穷大；
+C. $g/f\to1$；
+D. $(f+g)/(fg)$ 必为无穷小。
+\end{tcolorbox}
+\begin{solution}
+这里“无穷大”是指函数绝对值趋于 $+\infty$，符号可以不同。于是
+$\frac{f+g}{fg}=\frac1f+\frac1g\to0$，故 $\boxed{\mathrm D}$ 必然成立。
+取 $f=x,\ g=-x$，则 $f-g=2x$、$f+g=0$、$g/f=-1$，分别否定 A、B、C。
+\end{solution}
+
+\problem{第一章·基础选择（5）}{9}
+当 $x\to0$ 时，判断 $x^{-2}\sin(1/x)$ 是无穷大、无穷小、有界但非无穷小，还是无界且非无穷大。
+\par A. 无穷大；B. 无穷小；C. 有界但非无穷小；D. 无界且非无穷大。
+\end{tcolorbox}
+\begin{solution}
+取 $x_n=[\pi/2+2n\pi]^{-1}\to0^+$，有
+$x_n^{-2}\sin(1/x_n)=x_n^{-2}\to+\infty$；
+取 $y_n=[3\pi/2+2n\pi]^{-1}\to0^+$，有
+$y_n^{-2}\sin(1/y_n)=-y_n^{-2}\to-\infty$。
+这说明函数无界。另取 $z_n=1/(n\pi)\to0^+$，沿此列函数值恒为零，故其绝对值也不趋于无穷。选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第一章·基础选择（6）}{9}
+若 $\displaystyle\lim_{x\to\infty}\left(\frac{x^2}{x+1}-ax-b\right)=0$，求常数 $a,b$。
+\par A. $a=1,b=1$；B. $a=-1,b=1$；C. $a=1,b=-1$；D. $a=-1,b=-1$。
+\end{tcolorbox}
+\begin{solution}
+多项式除法给
+$\frac{x^2}{x+1}=x-1+\frac1{x+1}$。
+故括号内为 $(1-a)x-1-b+1/(x+1)$；极限为0当且仅当 $1-a=0$ 且 $-1-b=0$。因此 $\boxed{a=1,b=-1}$，选 C。
+\end{solution}
+
+\problem{第一章·基础选择（7）}{9}
+设 $x\to0$ 时 $(x-\sin x)\tan x$ 是比 $\ln(1+x^n)$ 高阶的无穷小，而 $\ln(1+x^n)$ 是比 $x^2$ 高阶的无穷小。求正整数 $n$。
+\par A. $4$；B. $3$；C. $2$；D. $1$。
+\end{tcolorbox}
+\begin{solution}
+泰勒展开
+$x-\sin x=x^3/6+O(x^5)$、$\tan x=x+O(x^3)$，故
+$(x-\sin x)\tan x\sim x^4/6$。
+另一方面 $\ln(1+x^n)\sim x^n$，且 $1+x^n>0$ 在零点附近成立。
+在充分小的去心邻域内，
+\[
+\frac{(x-\sin x)\tan x}{\ln(1+x^n)}
+=x^{4-n}\left(\frac16+o(1)\right),\qquad
+\frac{\ln(1+x^n)}{x^2}=x^{n-2}(1+o(1)).
+\]
+两个比值同时趋于 $0$，当且仅当 $4-n>0$、$n-2>0$。
+因此 $\boxed{n=3}$，选 B。
+\end{solution}
+
+\problem{第一章·基础选择（8）}{9}
+设 $f(x)=\ln^2x$、$g(x)=x$、$h(x)=e^{x/2}$（$x>1$），比较 $x$ 充分大时三个函数的大小。
+\par A. $f(x)<g(x)<h(x)$；B. $g(x)<h(x)<f(x)$；
+C. $h(x)<g(x)<f(x)$；D. $g(x)<f(x)<h(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\ln x$，由洛必达法则两次得到 $t^2/e^t\to0$，
+所以 $(\ln x)^2/x\to0$。再对 $x/e^{x/2}$ 用一次洛必达法则，
+得其极限与 $2e^{-x/2}$ 相同，也为零。
+故存在 $X>1$，对所有 $x>X$，均有
+$\boxed{f(x)<g(x)<h(x)}$，原选择 A。
+\end{solution}
+
+\problem{第一章·基础选择（9）}{10}
+设数列 $\{a_n\},\{b_n\}$ 的极限均不存在。判断关于 $\lim(a_n+b_n)$ 与 $\lim(a_n-b_n)$ 的必然关系：
+A. 若和数列不收敛，则差数列必不收敛；
+B. 若和数列不收敛，则差数列必收敛；
+C. 若和数列收敛，则差数列必不收敛；
+D. 若和数列收敛，则差数列必收敛。
+\end{tcolorbox}
+\begin{solution}
+若二者的和数列与差数列均收敛，则
+$a_n=\tfrac12[(a_n+b_n)+(a_n-b_n)]$、
+$b_n=\tfrac12[(a_n+b_n)-(a_n-b_n)]$
+也收敛，与题设矛盾。因此若 $a_n+b_n$ 收敛，则 $a_n-b_n$ 必不收敛，选 $\boxed{\mathrm C}$。取 $a_n=b_n=(-1)^n$，和不收敛、差恒为零，故 A 错。取 $a_n=(-1)^n$、$b_n=2(-1)^n$，和与差均不收敛，故 B 错。取 $a_n=-b_n=(-1)^n$，和收敛而差不收敛，故 D 错。
+\end{solution}
+
+\problem{第一章·基础选择（10）}{10}
+函数
+$f(x)=\displaystyle\frac{2+e^{1/x}}{1+e^{2/x}}+\frac{\sin x}{|x|}$
+在 $x=0$ 处属于可去间断点、跳跃间断点、无穷间断点还是振荡间断点？
+\par A. 可去间断点；B. 跳跃间断点；C. 无穷间断点；D. 振荡间断点。
+\end{tcolorbox}
+\begin{solution}
+当 $x\to0^+$，第一项可乘以 $e^{-2/x}$ 化为 $(2e^{-2/x}+e^{-1/x})/(1+e^{-2/x})\to0$，且 $\sin x/|x|\to1$，所以右极限为1。
+当 $x\to0^-$，$e^{1/x},e^{2/x}\to0$，第一项趋于2，而 $\sin x/|x|\to-1$，故左极限同为1。
+原表达式在0处未定义，但 $\lim_{x\to0}f(x)=1$，因此为 $\boxed{\text{可去间断点（A）}}$。
+
+补定义 \(f(0)=1\) 后，可以继续核对零点的光滑性。
+第一项在右侧是 \(O(e^{-1/x})\)，在左侧是 \(2+O(e^{1/x})\)。
+这两项中的指数余量及其一阶导数均比任意正幂的 \(|x|\) 更快趋零
+（求导只多出 \(x^{-2}\) 和趋于有限值的因子）。
+于是延拓函数在两侧分别为 \(1-x^2/6+O(x^4)\)（右）、
+\(1+x^2/6+O(x^4)\)（左），所以 \(f'(0)=0\)。
+再分别对光滑表达式 \(\pm\sin x/x\) 求导并加上指数余量的导数，
+得 \(f'(x)/x\to -1/3\)（右）与 \(1/3\)（左），故延拓后在零点无二阶导数。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/35-函数极限基础选择原书9至10页查漏.tex
+
+% >>> SOURCE chapters/高等数学/01-函数极限连续-基础题.tex
+\section{第一章\quad 函数、极限、连续：基础题}
+\subsection*{二、填空题（PDF物理第10页）}
+% 以下全部基于源PDF实页视觉核对，保持原书此题型内的题号。
+
+\problem{填空（1）}{10}
+设
+$f(x)=\begin{cases}
+1,&|x|\le1,\\
+0,&|x|>1.
+\end{cases}$
+求 $f\{f[f(x)]\}$。
+\end{tcolorbox}
+\begin{solution}
+$f(x)$ 只可能取 $0$ 或 $1$，而 $f(0)=f(1)=1$；
+故 $f(f(x))\equiv1$，再复合一次仍是 $f(1)=1$。
+所以答案为 $\boxed1$。
+\end{solution}
+
+\problem{填空（2）}{10}
+当 $x\to0$ 时，
+$(1+ax^2)^{1/3}-1$ 与 $\cos x-1$ 是等价无穷小，
+求常数 $a$。
+\end{tcolorbox}
+\begin{solution}
+两者的主项分别为
+$\frac a3x^2+o(x^2)$ 与 $-\frac12 x^2+o(x^2)$。
+对充分小的非零 $x$，两式同除以 $x^2$ 后的极限分别为
+$a/3$ 和 $-1/2$，所以原两式之比趋于 $-2a/3$。
+这也涵盖 $a=0$。比值等于 $1$ 当且仅当 $\boxed{a=-\frac32}$。
+\end{solution}
+
+\problem{填空（3）}{10}
+设
+\[
+ f(x)=\begin{cases}
+ \dfrac{\sin 2x+e^{2ax}-1}{x},&x\ne0,\\[5pt]
+ a,&x=0,
+ \end{cases}
+\]
+若 $f$ 在 $x=0$ 处连续，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+$\sin 2x=2x+o(x)$，$e^{2ax}-1=2ax+o(x)$，
+故 $\lim_{x\to0}f(x)=2+2a$。
+连续性要求 $2+2a=f(0)=a$，
+于是 $\boxed{a=-2}$。
+\end{solution}
+
+\problem{填空（4）}{10}
+设 $a>0$，已知
+$\displaystyle\lim_{x\to+\infty}x^p\bigl(a^{1/x}-a^{1/(x+1)}\bigr)$
+存在，求 $p$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+当 $a\ne1$ 时，令 $c=\ln a$。对指数函数用中值定理，得到
+$e^{c/x}-e^{c/(x+1)}=\frac{c}{x(x+1)}e^{\theta_x}$，
+其中 $\theta_x$ 介于 $c/x$ 与 $c/(x+1)$ 之间，
+故 $e^{\theta_x}=1+O(x^{-1})$。于是
+\[
+x^p\bigl(a^{1/x}-a^{1/(x+1)}\bigr)
+=c\,x^{p-2}(1+O(x^{-1})).
+\]
+若 $a\ne1$，有限极限存在当且仅当 $\boxed{p\le2}$：
+$p<2$ 时极限为零，$p=2$ 时极限为 $\ln a$，
+$p>2$ 时绝对值趋于无穷。若 $a=1$，原式恒为零，
+任意 $\boxed{p\in\mathbb R}$ 都允许。
+\end{solution}
+
+\problem{填空（5）}{10}
+求
+$\displaystyle\lim_{x\to+\infty}
+\frac{x^3+x^2+1}{e^x+x^3}(\sin x+\cos x)$。
+\end{tcolorbox}
+\begin{solution}
+由 $|\sin x+\cos x|\le\sqrt2$，且
+$\frac{x^3+x^2+1}{e^x+x^3}\to0$，
+夹逼得到 $\boxed0$。
+\end{solution}
+
+\problem{填空（6）}{10}
+求
+$\displaystyle\lim_{x\to0}
+\frac{e^{x^2}-e^{\,2-2\cos x}}{e^{x^4}-1}$。
+\end{tcolorbox}
+\begin{solution}
+$2-2\cos x=x^2-\frac{x^4}{12}+O(x^6)$，
+所以
+\[
+e^{x^2}-e^{\,2-2\cos x}
+=e^{x^2}\!\left[1-e^{-x^4/12+O(x^6)}\right]
+=\frac{x^4}{12}+O(x^6).
+\]
+分母 $e^{x^4}-1=x^4+O(x^8)$，故极限为
+$\boxed{\frac1{12}}$。
+
+另一种核验可避开两个接近的指数值相减。对 \(x\ne0\)，分别应用指数函数的中值定理：
+\[
+e^{x^2}-e^{2-2\cos x}=e^{\xi_x}\bigl(x^2-2+2\cos x\bigr),\qquad
+e^{x^4}-1=e^{\eta_x}x^4.
+\]
+其中 \(\xi_x\) 介于 \(x^2\) 和 \(2-2\cos x\) 之间，\(0<\eta_x<x^4\)，两者均趋零。
+余下的四阶余量 \((x^2-2+2\cos x)/x^4\to1/12\)，与原结果一致。
+\end{solution}
+
+\problem{填空（7）}{10}
+设 $f(x)=a+bx+cx^2+dx^3-\tan x$，
+当 $x\to0$ 时 $f(x)$ 是比 $x^3$ 高阶的无穷小，
+求 $a+b+c+d$。
+\end{tcolorbox}
+\begin{solution}
+$\tan x=x+\frac13x^3+O(x^5)$，
+所以
+$f(x)=a+(b-1)x+cx^2+(d-\frac13)x^3+O(x^5)$。
+由 $f(x)=o(x^3)$，先取极限得 $a=0$。
+再逐次除以 $x$、$x^2$、$x^3$ 并取极限，依次得到
+$b=1$、$c=0$、$d=\frac13$。
+这些取值也使 $f(x)=O(x^5)=o(x^3)$，所以 $\boxed{a+b+c+d=\frac43}$。
+\end{solution}
+
+\subsection*{三、解答题（PDF物理第10页）}
+
+\problem{解答（1）}{10}
+设 $f(x)$ 是定义在对称区间 $(-a,a)$ 内的函数。
+证明 $f(x)$ 可以表示为一个偶函数和一个奇函数之和。
+\end{tcolorbox}
+\begin{solution}
+定义
+\[
+E(x)=\frac{f(x)+f(-x)}2,\qquad
+O(x)=\frac{f(x)-f(-x)}2.
+\]
+对所有 $x\in(-a,a)$，有 $E(-x)=E(x)$、$O(-x)=-O(x)$，
+且 $E(x)+O(x)=f(x)$。
+故所求表示成立，且该表示唯一：
+若 $f=E_1+O_1$，利用 $x,-x$ 两点解线性方程，必得上述两式。
+\end{solution}
+
+\problem{解答（2）}{10}
+已知
+$a f(x)+b f(1/x)=c/x$，其中 $a,b,c$ 为常数，
+$|a|\ne|b|$，求 $f(x)$，并证明它是奇函数。
+（定义域中 $x\ne0$。）
+\end{tcolorbox}
+\begin{solution}
+把 $x$ 换成 $1/x$，有
+\[
+\begin{cases}
+a f(x)+b f(1/x)=c/x,\\
+b f(x)+a f(1/x)=cx.
+\end{cases}
+\]
+由于 $a^2-b^2\ne0$，消去 $f(1/x)$ 得
+\[
+\boxed{f(x)=\frac{c(a/x-bx)}{a^2-b^2}}\qquad(x\ne0).
+\]
+把所得 $f(x)$、$f(1/x)$ 代回左端，
+含 $x$ 的两项抵消，剩下 $c(a^2-b^2)/[x(a^2-b^2)]=c/x$。
+因此该表达式确实满足原方程。再由 $f(-x)=-f(x)$，
+故 $f$ 在关于原点对称的非零定义域上是奇函数。
+\end{solution}
+
+\problem{解答（3）}{10}
+设函数 $f$ 在 $(-a,a)$ 内有定义，$a>0$，
+并且对任意 $x_1,x_2\in(-a,a)$ 都有
+$|f(x_1)-f(x_2)|\le|x_1-x_2|$。
+证明 $F(x)=f(x)+x$ 在 $(-a,a)$ 内单调增加。
+\end{tcolorbox}
+\begin{solution}
+任取 $x_1<x_2$，由给定不等式，
+\[
+ f(x_2)-f(x_1)\ge -(x_2-x_1).
+\]
+因此
+$F(x_2)-F(x_1)
+=[f(x_2)-f(x_1)]+(x_2-x_1)\ge0$。
+故 $F$ 单调不减。注意原条件是非严格不等式，
+\textbf{不能}擅自加强为严格单调递增，
+例如 $f(x)=-x$ 时 $F$ 为常函数。
+\end{solution}
+
+\problem{解答（4）}{10}
+设数列 $\{x_n\}$ 满足
+$\lim_{n\to\infty}x_{2n}=\lim_{n\to\infty}x_{2n+1}=a$。
+证明 $\lim_{n\to\infty}x_n=a$。
+\end{tcolorbox}
+\begin{solution}
+给定 $\varepsilon>0$，可分别找到正整数 $N_1,N_2$，
+使 $n\ge N_1$ 时 $|x_{2n}-a|<\varepsilon$，
+$n\ge N_2$ 时 $|x_{2n+1}-a|<\varepsilon$。
+取 $N=2\max(N_1,N_2)+1$。
+对所有 $k\ge N$，按 $k$ 的奇偶性应用相应不等式，
+均有 $|x_k-a|<\varepsilon$。
+这正是 $x_n\to a$ 的定义。
+\end{solution}
+
+\problem{解答（5）Ⅰ}{10}
+求 $\displaystyle\lim_{x\to\infty}
+\frac{x^2-x\sin x}{x^2+x\sin(1/x)}$。
+\end{tcolorbox}
+\begin{solution}
+分子、分母除以 $x^2$，得
+$\frac{1-\sin x/x}{1+\sin(1/x)/x}$，
+后两项均趋于零，故极限为 $\boxed1$。
+\end{solution}
+
+\problem{解答（5）Ⅱ}{10}
+求 $\displaystyle\lim_{x\to+\infty}
+\left(\frac{a^{1/x}+b^{1/x}+c^{1/x}}3\right)^x$
+（$a,b,c>0$）。
+\end{tcolorbox}
+\begin{solution}
+设 $L=\ln a+\ln b+\ln c$，则
+$a^{1/x}=1+\ln a/x+O(x^{-2})$，其他两项同理。
+括号内 $=1+L/(3x)+O(x^{-2})$；
+取对数并乘以 $x$，其极限为 $L/3$。
+故原极限为 $\boxed{(abc)^{1/3}}$。
+\end{solution}
+
+\problem{解答（5）Ⅲ}{11}
+求 $\displaystyle\lim_{x\to0}
+\frac{\ln(\sin^2x+e^x)-x}{\ln(e^{2x}-x^2)-2x}$。
+\end{tcolorbox}
+\begin{solution}
+将线性项吸收到对数内。对充分小的 $x$，两个对数的真数均为正，且
+\[
+\begin{aligned}
+\ln(\sin^2x+e^x)-x
+&=\ln(1+e^{-x}\sin^2x)=x^2+O(x^3),\\
+\ln(e^{2x}-x^2)-2x
+&=\ln(1-e^{-2x}x^2)=-x^2+O(x^3).
+\end{aligned}
+\]
+这里 $e^{-x}\sin^2x=x^2+O(x^3)$、$e^{-2x}x^2=x^2+O(x^3)$，
+再用 $\ln(1+u)=u+O(u^2)$。分母在充分小的去心邻域内非零，
+因此极限为 $\boxed{-1}$。
+\end{solution}
+
+\problem{解答（5）Ⅳ}{11}
+求 $\displaystyle\lim_{x\to0}
+\frac{(1+x)^{3/x}-e^3}{x}$。
+\end{tcolorbox}
+\begin{solution}
+由
+$\frac3x\ln(1+x)=3-\frac32x+O(x^2)$，
+有 $(1+x)^{3/x}=e^3(1-\frac32x+O(x^2))$。
+极限为 $\boxed{-\frac32e^3}$。
+\end{solution}
+
+\problem{解答（5）Ⅴ}{11}
+求 $\displaystyle\lim_{x\to0}\frac{e^{\tan x}-e^x}{x^3}$。
+\end{tcolorbox}
+\begin{solution}
+利用指数函数的增量公式及
+$\tan x-x=x^3/3+O(x^5)$，有
+\[
+e^{\tan x}-e^x=e^x\left(e^{\tan x-x}-1\right)
+=\frac{x^3}3+o(x^3),
+\]
+所以极限为 $\boxed{\frac13}$。
+\end{solution}
+
+\problem{解答（5）Ⅵ}{11}
+求 $\displaystyle\lim_{x\to0}
+\cot x\left(\frac1{\sin x}-\frac1x\right)$。
+\end{tcolorbox}
+\begin{solution}
+在零点的去心邻域中重排为
+\[
+\cot x\left(\frac1{\sin x}-\frac1x\right)
+=\cos x\left(\frac{x}{\sin x}\right)^{\!2}\frac{x-\sin x}{x^3}.
+\]
+由 $\cos x\to1$、$\sin x/x\to1$ 和
+$x-\sin x=x^3/6+O(x^5)$，可得极限为 $\boxed{\frac16}$。
+\end{solution}
+
+\problem{解答（5）Ⅶ}{11}
+求 $\displaystyle\lim_{x\to0}
+(1-x^2)^{1/(1-\sqrt{1-x^2})}$。
+\end{tcolorbox}
+\begin{solution}
+该正数表达式取自然对数：
+\[
+\frac{\ln(1-x^2)}{1-\sqrt{1-x^2}}
+=\frac{-x^2+O(x^4)}{\frac12x^2+O(x^4)}\to-2.
+\]
+故原极限为 $\boxed{e^{-2}}$。
+\end{solution}
+
+\problem{解答（5）Ⅷ}{11}
+求 $\displaystyle\lim_{x\to0^+}x^{\sin x}$。
+\end{tcolorbox}
+\begin{solution}
+对 $x>0$，原式的自然对数为
+$(\sin x/x)(x\ln x)$。
+令 $s=-\ln x\to+\infty$，则 $x\ln x=-se^{-s}\to0$；
+同时 $\sin x/x\to1$。对数趋于 $0$，由指数函数连续性得原极限为 $\boxed1$。
+\end{solution}
+
+\problem{解答（6）Ⅰ}{11}
+求 $\displaystyle\lim_{n\to\infty}
+\sum_{k=1}^{n}\frac{k}{n^2+n+k}$。
+\end{tcolorbox}
+\begin{solution}
+由 $1\le k\le n$，
+\[
+\frac{n(n+1)}{2(n^2+2n)}
+\le\sum_{k=1}^{n}\frac{k}{n^2+n+k}
+\le\frac{n(n+1)}{2(n^2+n+1)}.
+\]
+两端均趋于 $1/2$，夹逼得 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{解答（6）Ⅱ}{11}
+求 $\displaystyle\lim_{n\to\infty}
+\left[\sqrt{1+\cdots+n}-\sqrt{1+\cdots+(n-1)}\right]$。
+\end{tcolorbox}
+\begin{solution}
+将括号内有理化为
+\[
+\frac{n}{\sqrt{n(n+1)/2}+\sqrt{n(n-1)/2}},
+\]
+令 $n\to\infty$ 得 $\boxed{\frac1{\sqrt2}}$。
+\end{solution}
+
+\problem{解答（6）Ⅲ}{11}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac1{4k^2-1}$。
+\end{tcolorbox}
+\begin{solution}
+分式裂项为
+$\frac1{4k^2-1}=\frac12(\frac1{2k-1}-\frac1{2k+1})$，
+故和为 $\frac12(1-\frac1{2n+1})$，
+极限为 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{解答（6）Ⅳ}{11}
+求 $\displaystyle\lim_{n\to\infty}
+\sqrt[n]{1+\frac12+\frac13+\cdots+\frac1n}$。
+\end{tcolorbox}
+\begin{solution}
+每项 $1/k$ 至多等于 $1$，而首项为 $1$，故
+$1\le\sum_{k=1}^n1/k\le n$。
+取 $n$ 次方根，得到
+$1\le(\sum_{k=1}^n1/k)^{1/n}\le e^{(\ln n)/n}\to1$。
+由夹逼定理，极限为 $\boxed1$。
+\end{solution}
+
+\problem{解答（6）Ⅴ}{11}
+求 $\displaystyle\lim_{n\to\infty}
+\left(\frac{1+\sqrt[n]{3}}{2}\right)^n$。
+\end{tcolorbox}
+\begin{solution}
+$\sqrt[n]{3}=e^{(\ln3)/n}
+=1+\frac{\ln3}{n}+O(n^{-2})$，
+所以
+$n\ln\frac{1+\sqrt[n]{3}}2\to\frac12\ln3$。
+故极限为 $\boxed{\sqrt3}$。
+\end{solution}
+
+\problem{解答（7）}{11}
+求 $f(x)=(1+x)^{\,x/\tan(x-\pi/4)}$ 在 $(0,2\pi)$ 内的间断点，并指出类型。
+\end{tcolorbox}
+\begin{solution}
+在原式有定义处，
+\[
+\ln f(x)=x\ln(1+x)\cot(x-\pi/4).
+\]
+原式在正切的零点 $\pi/4,5\pi/4$，以及正切无定义的点 $3\pi/4,7\pi/4$ 处无定义，其余各点连续。
+设 $a$ 为前两个零点之一。由于 $\tan(x-\pi/4)\sim x-a$，且 $a\ln(1+a)>0$，当 $x\to a^-$ 时 $f(x)\to0$，当 $x\to a^+$ 时 $f(x)\to+\infty$。故 $\pi/4,5\pi/4$ 是第二类间断点。
+在 $3\pi/4,7\pi/4$ 处，余切连续且取值为零，故原式的双侧极限均为 $1$，这两处是可去间断点。
+\end{solution}
+
+\problem{解答（8）}{11}
+讨论
+$\displaystyle f(x)=\lim_{n\to\infty}
+\frac{x^{n+2}-x^{-n}}{x^n+x^{-n}}$
+的连续性。
+\end{tcolorbox}
+\begin{solution}
+原式只在 $x\ne0$ 有定义。乘分子、分母以 $x^n$，得到
+$\frac{x^{2n+2}-1}{x^{2n}+1}$。当 $0<|x|<1$ 时，
+两个幂均趋于 $0$；当 $|x|=1$ 时，分子恒为 $0$；
+当 $|x|>1$ 时，同除以 $x^{2n}$ 后，分子趋于 $x^2$、
+分母趋于 $1$。因此
+\[
+\boxed{
+f(x)=\begin{cases}
+-1,&0<|x|<1,\\
+0,&|x|=1,\\
+x^2,&|x|>1.
+\end{cases}}
+\]
+在 $(-\infty,-1),(-1,0),(0,1),(1,\infty)$ 内连续；
+在 $x=1$ 时左右极限分别为 $-1,1$；在 $x=-1$ 时为 $1,-1$，
+故均为跳跃间断点。$x=0$ 不在原定义域，
+但函数可连续延拓为 $f(0)=-1$。
+\end{solution}
+
+\problem{解答（9）}{11}
+设 $f$ 在 $[a,b]$ 上连续，且 $a<c<d<b$。
+证明在 $(a,b)$ 内必存在一点 $\xi$，使
+$m f(c)+n f(d)=(m+n)f(\xi)$，
+其中 $m,n$ 为任意给定的自然数。
+\end{tcolorbox}
+\begin{solution}
+若采用包含零的自然数约定，且 $m=n=0$，则等式两边恒为 $0$，
+任取 $\xi\in(a,b)$ 即可。以下设 $m+n>0$，令
+\[
+M=\frac{m}{m+n}f(c)+\frac{n}{m+n}f(d).
+\]
+两个权重非负且和为 $1$，所以 $M$ 介于 $f(c),f(d)$ 之间。
+由 $f$ 在 $[c,d]$ 连续及介值定理，存在
+$\xi\in[c,d]\subset(a,b)$ 满足 $f(\xi)=M$，即得所需等式。
+\end{solution}
+
+\problem{解答（10）}{11}
+设 $x_1=\sqrt a$（$a>0$），
+$x_{n+1}=\sqrt{a+x_n}$。证明 $\lim_{n\to\infty}x_n$
+存在，并求其值。
+\end{tcolorbox}
+\begin{solution}
+令 $L=(1+\sqrt{1+4a})/2>0$，
+则 $L^2=a+L$，故 $L=\sqrt{a+L}>\sqrt a=x_1$。
+设 $g(t)=\sqrt{a+t}$（$t\ge0$）。有 $x_2=g(x_1)>g(0)=x_1$，
+且 $g$ 严格递增。若 $0<x_n<x_{n+1}<L$，则
+$x_{n+1}<g(x_{n+1})=x_{n+2}<g(L)=L$；
+基步的 $x_2<L$ 来自 $x_1<L$。于是数列递增且以 $L$ 为上界。
+故收敛；极限 $t\ge0$ 满足 $t^2-t-a=0$，
+唯一非负解为
+$\boxed{L=\frac{1+\sqrt{1+4a}}2}$。
+
+把不动点方程与原递推式相减并有理化，可得
+\[
+L-x_{n+1}=\frac{L-x_n}{L+x_{n+1}}.
+\]
+因 \(L>1\)，所以 \(0<L-x_n\le (L-x_1)L^{-(n-1)}\)；
+又 \(x_{n+1}\to L\)，故相邻误差比趋于 \(1/(2L)\)。
+\end{solution}
+
+\problem{解答（11）}{11}
+设 $x_1=a\ge0$、$y_1=b\ge0$、$a\le b$，
+\[
+x_{n+1}=\sqrt{x_ny_n},\qquad
+y_{n+1}=\frac{x_n+y_n}2.
+\]
+证明 $\lim_{n\to\infty}x_n=\lim_{n\to\infty}y_n$。
+\end{tcolorbox}
+\begin{solution}
+由算术--几何平均不等式归纳可得
+$0\le x_n\le x_{n+1}\le y_{n+1}\le y_n\le b$。
+因而两列均收敛。记 $d_n=y_n-x_n\ge0$，则
+\[
+d_{n+1}=\frac12(\sqrt{y_n}-\sqrt{x_n})^2
+\le\frac12(y_n-x_n)=\frac12d_n.
+\]
+故 $d_n\le2^{-(n-1)}(b-a)\to0$，
+两列极限相同。$a=0$ 等边界情况也包含在证明中。
+
+当 \(a=0\) 时，\(x_n=0\) 且 \(y_n=b\,2^{-(n-1)}\)。
+当 \(a=b>0\) 时两列恒为 \(a\)。
+若 \(0<a<b\)，两列共同极限 \(L\ge a>0\)，且 \(d_n>0\)。
+将平方根差有理化，
+\[
+d_{n+1}=\frac{d_n^2}{2(\sqrt{y_n}+\sqrt{x_n})^2}
+\le\frac{d_n^2}{8a},\qquad
+\frac{d_{n+1}}{d_n^2}\longrightarrow\frac1{8L}.
+\]
+这也验证了正初值时两列间距的二次收敛。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/01-函数极限连续-基础题.tex
+
+% >>> SOURCE chapters/高等数学/09-函数极限综合选择原书11至13页.tex
+% !TeX encoding = UTF-8
+% 原书数学二2025试题分册 物理11--13页，第一章综合选择1--14。
+% 含各选项独立核验；同原卷重合题目仍保留数学二独立来源编号。
+\section{第一章：函数、极限、连续——综合选择题}
+
+\problem{综合选择（1）}{11}
+已知极限
+\[
+\lim_{x\to\infty}
+\frac{e^{\sin(1/x)}-1}
+{(1+1/x)^k-(1+1/x)}
+=a\ne0,
+\]
+问此极限存在的充要条件。原书选项：
+A. $k\ne1$；B. $k>1$；C. $k>0$；D. 与 $k$ 无关。
+\end{tcolorbox}
+\begin{solution}
+当 $|x|\to\infty$ 时，底数 $1+1/x$ 为正，
+分子 $e^{\sin(1/x)}-1=1/x+O(x^{-2})$。
+分母 $(1+1/x)^k-(1+1/x)=(k-1)/x+O(x^{-2})$。
+若 $k\ne1$，极限为 $1/(k-1)$，是有限非零实数；
+若 $k=1$，分母恒为零，表达式无定义。
+故充要条件 $\boxed{k\ne1}$，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{综合选择（2）}{11--12}
+已知
+\[
+\lim_{x\to0}
+\frac{2\arctan x-\ln\frac{1+x}{1-x}}{x^\rho}
+=c\ne0,
+\]
+求 $(\rho,c)$。选项为
+A. $(3,-4/3)$；B. $(-3,4/3)$；
+C. $(4/3,3)$；D. $(-4/3,-3)$。
+\end{tcolorbox}
+\begin{solution}
+在 $|x|<1$ 时展开
+\[
+2\arctan x=2x-\frac23x^3+O(x^5),\quad
+\ln\frac{1+x}{1-x}=2x+\frac23x^3+O(x^5).
+\]
+分子 $=-\frac43x^3+O(x^5)$。先令 $x\to0^+$，
+比值为 $x^{3-\rho}[-4/3+O(x^2)]$，
+有限非零的右极限迫使 $\rho=3$。
+在这个指数下，$x^3$ 在整个去心邻域非零，同一展开给出双侧极限
+$\boxed{c=-4/3}$，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{综合选择（3）}{12}
+当 $x\to0$，令
+\[
+\alpha=\tan x-\sin x,\quad
+\beta=\sqrt{1+x^2}-\sqrt{1-x^2},\quad
+\gamma=\int_0^{1-\cos x}\sin t\,dt.
+\]
+按无穷小阶数从低到高排列：
+A. $\alpha,\beta,\gamma$；B. $\alpha,\gamma,\beta$；
+C. $\gamma,\alpha,\beta$；D. $\beta,\alpha,\gamma$。
+\end{tcolorbox}
+\begin{solution}
+Taylor 展开给
+$\alpha=\frac12x^3+O(x^5)$，
+$\beta=x^2+O(x^6)$，且
+\[
+\gamma=1-\cos(1-\cos x)
+=\frac{x^4}{8}+O(x^6).
+\]
+阶数从低至高意味着从较慢趋零到较快趋零：
+$\boxed{\beta,\alpha,\gamma}$，因此选 $\boxed{\mathrm D}$。
+特别注意题面要求的是“阶数从低到高”，不能反向排列。
+\end{solution}
+
+\problem{综合选择（4）}{12}
+函数 $y(x)$ 满足
+$y''+2y'+y=e^{3x}$，$y(0)=y'(0)=0$。
+当 $x\to0$，与 $y(x)$ 等价的无穷小为：
+A. $\sin x^2$；B. $\sin x$；
+C. $\ln(1+x^2)$；D. $\ln\sqrt{1+x^2}$。
+\end{tcolorbox}
+\begin{solution}
+把 $y(0)=y'(0)=0$ 代入方程得 $y''(0)=1$。
+且 $y''=e^{3x}-2y'-y$ 在零点连续，因为 $y,y'$ 在零点可导。
+所以在零点的二阶泰勒展开给 $y(x)=\frac12x^2+o(x^2)$。
+四个选项的主项分别为 $x^2,x,x^2,x^2/2$，其中
+$\ln\sqrt{1+x^2}=\tfrac12\ln(1+x^2)$。
+因此唯一等价者为
+$\boxed{\ln\sqrt{1+x^2}}$，选 $\boxed{\mathrm D}$。
+
+也可令 \(u=e^xy\)。原方程变成 \(u''=e^{4x}\)，
+初值为 \(u(0)=u'(0)=0\)。两次积分得
+\[
+y(x)=\frac{e^{-x}}{16}\bigl(e^{4x}-1-4x\bigr).
+\]
+指数括号为 \(8x^2+O(x^3)\)，因此 \(y(x)\sim x^2/2\)。
+\end{solution}
+
+\problem{综合选择（5）}{12}
+设
+\[
+F(x)=\begin{cases}f(x)/x,&x\ne0,\\f(0),&x=0,\end{cases}
+\]
+$f$ 在零点可导，$f'(0)\ne0$ 且 $f(0)=0$。
+判断零点是 $F$ 的何种点：
+A. 连续；B. 第一类间断；C. 第二类间断；D. 均错误。
+\end{tcolorbox}
+\begin{solution}
+$\lim_{x\to0}F(x)=f'(0)\ne f(0)=F(0)$。
+左右极限相等且有限，故 $x=0$ 是可去间断点，
+属于第一类间断，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{综合选择（6）}{12}
+设
+\[
+f(x)=\begin{cases}
+(x+1)\arctan\dfrac1{x^2-1},&x\ne\pm1,\\
+0,&x=\pm1.
+\end{cases}
+\]
+A. 两处均连续；B. 两处均间断；
+C. $-1$ 间断而 $1$ 连续；D. $-1$ 连续而 $1$ 间断。
+\end{tcolorbox}
+\begin{solution}
+在 $x=-1$，$\arctan$ 有界且 $x+1\to0$，故连续。
+在 $x=1$ 附近，$x+1>0$，所以 $x^2-1$ 与 $x-1$ 同号。
+于是 $x\to1^-$ 时 $\arctan(1/(x^2-1))\to-\pi/2$，
+$x\to1^+$ 时趋于 $\pi/2$。再乘以 $x+1\to2$，
+得到 $f(1^-)=-\pi$、$f(1^+)=\pi$。
+因此 $-1$ 连续、$1$ 为跳跃间断点，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{综合选择（7）}{12}
+判断下列数列结论中错误的一个：
+A. 若 $a_n\to a>1$，则最终 $a_n>M$，其中某 $M>1$；
+B. 若 $a_n\to a<b\leftarrow b_n$，则最终 $a_n<b_n$；
+C. 若 $M\le a_n\le N$ 且 $a_n\to a$，则 $M\le a\le N$；
+D. 若 $a_n\to a\ne0$，则最终 $a_n>a-1/n$。
+\end{tcolorbox}
+\begin{solution}
+A 取 $M=(1+a)/2$，则 $1<M<a$，由收敛性最终有 $a_n>M$。
+B 取 $m=(a+b)/2$，由两列收敛最终有 $a_n<m<b_n$。
+C 把两侧的非严格不等式取极限，得 $M\le a\le N$。D 取
+$a_n=a-1/\sqrt n$，则 $a_n\to a$，
+但对 $n>1$，
+$a_n<a-1/n$。选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{综合选择（8）}{12}
+对于数列 $\{x_n\},\{y_n\}$，何者必真？
+A. 二者无界则和无界；
+B. 二者无界则积无界；
+C. 一个有界、一个无界则积无界；
+D. 二者都是无穷大量则积为无穷大量。
+\end{tcolorbox}
+\begin{solution}
+若 $|x_n|,|y_n|\to+\infty$，则乘积绝对值趋向无穷，D 真。
+A 取 $x_n=n,y_n=-n$；
+B 当 $n$ 为奇数时取 $(x_n,y_n)=(n,1/n)$，
+当 $n$ 为偶数时取 $(x_n,y_n)=(1/n,n)$。
+两列各有无界子列，但乘积恒为 $1$。
+C 取 $x_n\equiv0,y_n=n$，均可反驳。
+故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{综合选择（9）}{12}
+设正项数列满足 $e^{x_n}=x_n+e^{y_n}$（$n\ge1$），且 $x_n\to0$。判断：
+A. $y_n$ 比 $x_n$ 高阶；B. $x_n$ 比 $y_n$ 高阶；C. 二者等价；D. 二者同阶但不等价。
+\end{tcolorbox}
+\begin{solution}
+由 $e^{y_n}=e^{x_n}-x_n\to1$ 可知 $y_n\to0$。进一步，
+\[
+e^{x_n}-x_n=1+\frac{x_n^2}{2}+O(x_n^3),\qquad
+y_n=\ln(e^{x_n}-x_n)=\frac{x_n^2}{2}+O(x_n^3).
+\]
+所以 $y_n\sim x_n^2/2$，从而 $y_n/x_n\to0$。选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{综合选择（10）}{13}
+对数列 $\{x_n\}$，判断以下命题：
+① 若 $\{\arctan x_n\}$ 收敛，则 $\{x_n\}$ 收敛；
+② 若 $\{\arctan x_n\}$ 单调，则 $\{x_n\}$ 收敛；
+③ 若 $x_n\in[-1,1]$ 且 $x_n$ 收敛，则 $\{\arcsin x_n\}$ 收敛；
+④ 若 $x_n\in[-1,1]$ 且 $x_n$ 单调，则 $\{\arcsin x_n\}$ 收敛。
+选项：A. ①②；B. ③④；C. ①③；D. ②④。
+\end{tcolorbox}
+\begin{solution}
+① 反例 $x_n=n$，$\arctan n\to\pi/2$；
+② 同一反例，$\arctan n$ 单调但 $x_n$ 不收敛。
+③ 由 $\arcsin$ 在 $[-1,1]$ 连续得真；
+④ 单调有界数列 $x_n$ 收敛，再用连续性得真。
+故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{综合选择（11）}{13}
+下列极限存在的是：
+A. $\displaystyle\lim_{x\to1}
+\frac1{1+2^{1/(1-x)}}$；
+B. $\displaystyle\lim_{x\to+\infty}
+(1+\sin x/x)^x$；
+C. $\displaystyle\lim_{n\to\infty}[n+(-1)^n(n+1)]$；
+D. $\displaystyle\lim_{n\to\infty}
+(1+1/2^2+\cdots+1/n^2)^{1/n}$。
+\end{tcolorbox}
+\begin{solution}
+A 中 $1/(1-x)$ 左趋于 $+\infty$、右趋于 $-\infty$，所以左右极限为 $0,1$。
+B 取 $x_m=\pi/2+2m\pi$ 与 $y_m=3\pi/2+2m\pi$；
+两列都趋于 $+\infty$，沿它们的值分别为 $(1+1/x_m)^{x_m}\to e$
+和 $(1-1/y_m)^{y_m}\to e^{-1}$。
+C 在下标 $n=2m$ 时等于 $4m+1$，在 $n=2m+1$ 时等于 $-1$。
+D 的底数至少是 $1$；对 $k\ge2$，
+$1/k^2\le1/[k(k-1)]=1/(k-1)-1/k$，故底数至多为 $2$。
+取 $n$ 次根夹逼趋向 $1$。故选 $\boxed{\mathrm D}$。
+
+选项 B 的对数实际上满足
+\(x\ln(1+\sin x/x)=\sin x+O(1/x)\)，
+这是因为 \(|\sin x/x|\le1/x\)，可统一应用对数的二阶余项界。
+因此其所有子列极限都在 \([e^{-1},e]\) 内。
+任取 \(\lambda\in[-1,1]\)，取 \(\sin\theta=\lambda\)，沿 \(x_m=\theta+2m\pi\)
+就得到极限 \(e^\lambda\)。
+\end{solution}
+
+\problem{综合选择（12）}{13}
+设 $f$ 为 $\mathbb R$ 上连续奇函数，$a$ 为常数，
+下列哪一个必是偶函数？
+\[
+\begin{array}{ll}
+\mathrm A.\ \displaystyle\int_0^xdu\int_a^u t f(t)\,dt,&
+\mathrm B.\ \displaystyle\int_a^xdu\int_0^u f(t)\,dt,\\[4pt]
+\mathrm C.\ \displaystyle\int_0^xdu\int_a^u f(t)\,dt,&
+\mathrm D.\ \displaystyle\int_a^xdu\int_0^u t f(t)\,dt.
+\end{array}
+\]
+\end{tcolorbox}
+\begin{solution}
+$tf(t)$ 为偶函数，故 $H(u)=\int_0^u tf(t)\,dt$ 为奇函数。
+换元 $u=-v$ 给出 $\int_0^{-x}H(u)\,du=\int_0^xH(v)\,dv$，
+所以 $\int_a^xH(u)\,du$ 也是偶函数。
+检验其余选项时取 $f(t)=t$、$a=1$。直接积分，A、B、C 分别为
+\[
+\frac{x^4}{12}-\frac{x}{3},\qquad
+\frac{x^3-1}{6},\qquad
+\frac{x^3}{6}-\frac{x}{2}.
+\]
+这三个函数均有非零奇次项，只有 $\boxed{\mathrm D}$ 对任意 $f,a$ 成立。
+\end{solution}
+
+\problem{综合选择（13）}{13}
+设
+\[
+f(x)=\lim_{t\to+\infty}\frac{x+2^{tx}}{1+2^{tx}},
+\quad F(x)=\int_{-1}^x f(t)\,dt.
+\]
+判断 $F$ 在 $x=0$ 的性质：
+A. 可导；B. 不连续；C. 不可导但连续；D. 无法判定。
+\end{tcolorbox}
+\begin{solution}
+固定 $x<0$ 时，$2^{tx}\to0$，故 $f(x)=x$；
+固定 $x>0$ 时，同除以 $2^{tx}$ 得 $f(x)=1$；
+$x=0$ 时分式恒等于 $1/2$，故 $f(0)=1/2$。
+单点值 $f(0)$ 不影响积分。由分段式直接得到
+\[
+F(x)=\begin{cases}
+(x^2-1)/2,&x\le0,\\
+x-1/2,&x>0.
+\end{cases}
+\]
+两段在 $0$ 处的极限均为 $F(0)=-1/2$，故连续。
+差商在 $h<0$ 时为 $h/2$，在 $h>0$ 时为 $1$；
+左右导数分别为 $0$、$1$，故不可导，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{综合选择（14）}{13}
+设
+\[
+f(x)=\begin{cases}
+\dfrac{(x^3-1)\sin x}{|x|(1+x^2)},&x\ne0,\\0,&x=0.
+\end{cases}
+\]
+判断以下结论：A. $f$ 在 $\mathbb R$ 有界；
+B. 存在 $X>0$，在 $|x|<X$ 有界而 $|x|>X$ 无界；
+C. 存在 $X>0$，在 $|x|<X$ 无界而 $|x|>X$ 有界；
+D. 对任意 $X>0$，$|x|\le X$ 有界而全实轴无界。
+\end{tcolorbox}
+\begin{solution}
+由 $\sin x/|x|\to-1$（左侧）或 $1$（右侧），知 $f$ 在零点的左右极限分别为 $1$ 与 $-1$，因此零点附近有界。
+在 $|x|\to\infty$ 时，$|(x^3-1)/[|x|(1+x^2)]|\to1$，乘子有界；
+其余闭区间连续有界，故全实轴有界，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/09-函数极限综合选择原书11至13页.tex
+
+% >>> SOURCE chapters/高等数学/10-函数极限综合填空原书13至14页.tex
+% !TeX encoding = UTF-8
+% 原书数学二2025试题分册物理13--14页，第一章综合填空。
+\section{第一章：函数、极限、连续——综合填空题}
+
+\problem{综合填空（1）}{13}
+当 $x\to0$，
+$f(x)=3x-4\sin x+\sin x\cos x$
+是关于 $x$ 的几阶无穷小？
+\end{tcolorbox}
+\begin{solution}
+将 $\sin x\cos x$ 化为 $\frac12\sin 2x$ 后分别展开：
+\[
+f(x)=3x-4\left(x-\frac{x^3}6+\frac{x^5}{120}\right)
++\left(x-\frac23x^3+\frac2{15}x^5\right)+O(x^7)
+=\frac{x^5}{10}+O(x^7).
+\]
+所以 $\boxed{\text{五阶无穷小}}$。
+
+也可先求导并配方：
+\[
+f'(x)=3-4\cos x+\cos 2x=2(1-\cos x)^2.
+\]
+由 \(f(0)=0\) 以及
+\(2(1-\cos t)^2=t^4/2+O(t^6)\)，
+在 \(0\) 到 \(x\) 的有向区间积分，得
+\(f(x)=x^5/10+O(|x|^7)\)。同一推导适用于零点两侧。
+\end{solution}
+
+\problem{综合填空（2）}{13}
+计算
+\[
+\lim_{x\to0}
+\frac{(\cos x-e^{x^2})\sin(x^2)}
+{\frac{x^2}{2}+1-\sqrt{1+x^2}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+分子
+$\cos x-e^{x^2}=-\frac32x^2+O(x^4)$，
+$\sin(x^2)=x^2+O(x^6)$，
+故分子 $=-\frac32x^4+O(x^6)$。
+分母
+$\frac{x^2}2+1-\sqrt{1+x^2}=\frac18x^4+O(x^6)$，
+所以极限为 $\boxed{-12}$。
+
+令 \(s=x^2\)。分母恒等于
+\[
+1+\frac s2-\sqrt{1+s}
+=\frac{(\sqrt{1+s}-1)^2}{2}
+=\frac{s^2}{2(\sqrt{1+s}+1)^2}.
+\]
+所以分母在 \(x\ne0\) 时严格为正，且除以 \(x^4\) 后趋于 \(1/8\)。
+\end{solution}
+
+\problem{综合填空（3）}{13}
+设 $f$ 连续且
+$\displaystyle\lim_{x\to0}\frac{f(x)}{1-\cos x}=-1$。
+当 $x\to0$ 时，
+$\displaystyle\int_0^{\sin^2x}f(t)\,dt$
+为几阶无穷小？
+\end{tcolorbox}
+\begin{solution}
+由条件 $f(t)=-\frac12t^2+r(t)$，其中 $r(t)=o(t^2)$。
+对任意 $\varepsilon>0$，充分小的 $u>0$ 满足
+$\left|\int_0^u r(t)\,dt\right|\le\varepsilon u^3/3$，
+故余项积分为 $o(u^3)$。取 $u=\sin^2x=x^2+O(x^4)$，得到
+\[
+\int_0^{\sin^2x}f(t)\,dt
+=-\frac16(\sin^2x)^3+o(x^6)
+=-\frac16x^6+o(x^6).
+\]
+答案为 $\boxed{\text{六阶无穷小}}$。
+\end{solution}
+
+\problem{综合填空（4）}{13}
+若 $\displaystyle\lim_{x\to a}\frac{f(x)-b}{x-a}=A$，
+求 $\displaystyle\lim_{x\to a}
+\frac{e^{f(x)}-e^b}{x-a}$。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=f(x)-b$。题设给出 $h(x)/(x-a)\to A$，故 $h(x)\to0$。
+使用对任意实数 $h$ 都成立的恒等式
+$e^h-1=h\int_0^1e^{th}\,dt$，得到
+\[
+\frac{e^{f(x)}-e^b}{x-a}
+=e^b\frac{h(x)}{x-a}\int_0^1e^{t h(x)}\,dt
+\longrightarrow e^b A.
+\]
+其中积分由 $e^{-|h(x)|}$ 与 $e^{|h(x)|}$ 夹逼趋于 $1$，
+推导也涵盖 $h(x)=0$ 的点。
+\end{solution}
+
+\problem{综合填空（5）}{13}
+设
+\[
+a_n=\frac32\int_0^{\frac{n}{n+1}}
+x^{n-1}\sqrt{1+x^n}\,dx,
+\]
+求 $\displaystyle\lim_{n\to\infty}n a_n$。
+\end{tcolorbox}
+\begin{solution}
+作严格换元 $t=x^n$，其中 $dt=n x^{n-1}\,dx$。
+记
+$u_n=(\frac{n}{n+1})^n$，则
+$\ln u_n=-n\ln(1+1/n)\to-1$，即 $u_n\to e^{-1}$。
+因此
+\[
+\begin{aligned}
+n a_n
+&=\frac32\int_0^{u_n}\sqrt{1+t}\,dt\\
+&=\left[(1+t)^{3/2}\right]_0^{u_n}
+=(1+u_n)^{3/2}-1.
+\end{aligned}
+\]
+故
+\[
+\boxed{\lim_{n\to\infty}n a_n=
+\left(1+\frac1e\right)^{3/2}-1}.
+\]
+原书物理第13页印刷积分上限为 $n/(n+1)$；
+若错读为 $1/(n+1)$ 会产生错误答案。
+\end{solution}
+
+\problem{综合填空（6）}{14}
+若 $k\ne\frac12$，计算
+\[
+\lim_{n\to\infty}
+\ln\!\left[\left(\frac{n-2nk+1}{n(1-2k)}\right)^n\right].
+\]
+\end{tcolorbox}
+\begin{solution}
+括号内等于
+$1+\frac1{n(1-2k)}$，对于充分大 $n$ 为正。
+因此极限
+\[
+\lim_{n\to\infty}n\ln\left(1+\frac1{n(1-2k)}\right)
+=\boxed{\frac1{1-2k}}.
+\]
+\end{solution}
+
+\problem{综合填空（7）}{14}
+设 $0<a_1<a_2$，求
+$\displaystyle\lim_{n\to\infty}
+\left(a_1^{-n}+a_2^{-n}\right)^{1/n}$。
+\end{tcolorbox}
+\begin{solution}
+令 $r=a_1/a_2\in(0,1)$。提取 $a_1^{-n}$ 后，
+\[
+(a_1^{-n}+a_2^{-n})^{1/n}=a_1^{-1}(1+r^n)^{1/n}.
+\]
+由 $1\le (1+r^n)^{1/n}\le 2^{1/n}\to1$，极限为 $\boxed{1/a_1}$。
+\end{solution}
+
+\problem{综合填空（8）}{14}
+若
+$\displaystyle\lim_{x\to\infty}
+\left(\sqrt[3]{1-x^6}-ax^2-b\right)=0$，
+求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+对足够大的实数 $x$，
+\[
+\sqrt[3]{1-x^6}
+=-x^2(1-x^{-6})^{1/3}
+=-x^2+O(x^{-4}).
+\]
+极限为零要求 $a=-1$ 和 $b=0$。
+故 $\boxed{a=-1,\ b=0}$。这里必须取实三次根的负支。
+\end{solution}
+
+\problem{综合填空（9）}{14}
+设 $[x]$ 是不超过 $x$ 的最大整数，若
+\[
+\lim_{x\to0}
+\left(a[x]+\frac{\ln(1+e^{2/x})}
+{\ln(1+e^{1/x})}\right)=b,
+\]
+求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$x\to0^+$ 时，$[x]=0$。将两个对数分别写为
+$2/x+\ln(1+e^{-2/x})$ 和 $1/x+\ln(1+e^{-1/x})$，
+乘分子和分母以 $x$ 得比值趋于 $2$，
+故 $b=2$。
+$x\to0^-$ 时，$[x]=-1$，两对数均指数趋零，
+其比值等价于 $e^{1/x}\to0$，左侧极限为 $-a$。
+两侧极限一致要求 $-a=b=2$。
+故 $\boxed{a=-2,\ b=2}$。
+\end{solution}
+
+\problem{综合填空（10）}{14}
+已知连续函数 $y=f(x)$ 关于点 $(a,0)$（$a\ne0$）
+中心对称，求常数 $c$ 所对应的积分
+$\displaystyle I=\int_{-c}^c f(a-x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+中心对称表示 $f(a+t)=-f(a-t)$。
+因此 $g(x)=f(a-x)$ 是关于 $x=0$ 的奇函数，
+由对称区间上奇函数积分为零，
+$\boxed{I=0}$。注意题面是“关于点”，不是关于竖直轴对称。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/10-函数极限综合填空原书13至14页.tex
+
+% >>> SOURCE chapters/高等数学/11-函数极限综合解答原书14页.tex
+% !TeX encoding = UTF-8
+% 原书数学二2025试题分册物理14页，第一章综合解答(1)--(8)。
+\section{第一章：函数、极限、连续——综合解答题}
+
+\problem{综合解答（1）}{14}
+设数列满足
+$\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=q$，
+且 $|q|<1$，证明 $\lim_{n\to\infty}a_n=0$。
+\end{tcolorbox}
+\begin{solution}
+取 $|q|<r<1$。由极限定义，存在 $N$，
+$n\ge N$ 时 $|a_{n+1}/a_n|\le r$。
+比值极限有意义，故可使 $a_n$ 在 $n\ge N$ 时非零。
+逐次使用 $|a_{n+1}|\le r|a_n|$，得 $|a_n|\le |a_N|r^{n-N}\to0$。
+该结论不要求 $a_n$ 全为正数。
+\end{solution}
+
+\problem{综合解答（2）}{14}
+已知 $a_k=2^{1/2^k}$，
+$u_n=a_1a_2\cdots a_n$，求 $\lim_{n\to\infty}u_n$。
+\end{tcolorbox}
+\begin{solution}
+\[
+u_n=2^{\sum_{k=1}^n2^{-k}}
+=2^{1-2^{-n}}\to\boxed2.
+\]
+\end{solution}
+
+\problem{综合解答（3）}{14}
+设 $x_n=(1+a)^n+(1-a)^n$，证明
+\[
+\lim_{n\to\infty}\frac{x_{n+1}}{x_n}
+=\begin{cases}1+|a|,&a\ne0,\\1,&a=0.\end{cases}
+\]
+\end{tcolorbox}
+\begin{solution}
+若 $a=0$，$x_n=2$，比值恒为 $1$。
+若 $a\ne0$，记 $A=1+|a|$、$r=(1-|a|)/A$。
+两项底数为 $A$ 与 $Ar$，且 $|r|<1$，故
+$x_n=A^n(1+r^n)>0$。于是
+\[
+\frac{x_{n+1}}{x_n}=A\frac{1+r^{n+1}}{1+r^n}\longrightarrow
+\boxed{1+|a|}.
+\]
+这里 $r$ 可为负数，$|r|<1$ 同时保证了分母非零和 $r^n\to0$。
+\end{solution}
+
+\problem{综合解答（4）}{14}
+对 $a_1,\dots,a_k>0$，证明
+\[
+\lim_{n\to\infty}
+\sqrt[n]{a_1^n+a_2^n+\cdots+a_k^n}
+=\max\{a_1,\ldots,a_k\}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设 $M=\max_i a_i>0$。
+显然 $M^n\le\sum_i a_i^n\le kM^n$，
+取 $n$ 次方根得
+$M\le(\sum_i a_i^n)^{1/n}\le k^{1/n}M\to M$。
+故结论成立。
+\end{solution}
+
+\problem{综合解答（5）Ⅰ}{14}
+已知 $x_1=1,\ x_2=2$，
+$x_{n+2}=\tfrac12(3x_{n+1}-x_n)$，求
+$\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+令 $d_n=x_{n+1}-x_n$。原递推式给 $d_{n+1}=d_n/2$，
+且 $d_1=1$，故 $d_n=2^{1-n}$。于是
+\[
+x_n=x_1+\sum_{j=1}^{n-1}d_j=1+2(1-2^{1-n})=3-2^{2-n}.
+\]
+所以 $x_n\to\boxed{3}$。
+\end{solution}
+
+\problem{综合解答（5）Ⅱ}{14}
+已知 $x_1=1,\ x_2=2$，
+$x_{n+2}=\tfrac12(x_n+x_{n+1})$，求
+$\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+令 $d_n=x_{n+1}-x_n$。原递推式给 $d_{n+1}=-d_n/2$，
+且 $d_1=1$，故 $d_n=(-1/2)^{n-1}$。于是
+\[
+x_n=1+\sum_{j=0}^{n-2}(-1/2)^j
+=\frac53-\frac23(-1/2)^{n-1}.
+\]
+因此 $\boxed{\lim_{n\to\infty}x_n=5/3}$。
+\end{solution}
+
+\problem{综合解答（6）Ⅰ}{14}
+设 $f_n(x)=1-(1-\cos x)^n$，$n\ge1$。
+证明方程 $f_n(x)=1/2$ 在 $(0,\pi/2)$
+内有且仅有一个实根 $x_n$。
+\end{tcolorbox}
+\begin{solution}
+方程等价于
+$1-\cos x=2^{-1/n}$，
+即 $\cos x=1-2^{-1/n}\in(0,1)$。
+因 $\cos x$ 在 $(0,\pi/2)$ 上连续严格递减且值域为 $(0,1)$，
+故唯一根
+$\boxed{x_n=\arccos(1-2^{-1/n})}$。
+\end{solution}
+
+\problem{综合解答（6）Ⅱ}{14}
+沿用上一问根 $x_n$，证明
+$\arccos(1/n)<x_n<\pi/2$，
+并求 $\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=(\ln2)/n>0$。由
+$1-e^{-t}=\int_0^t e^{-u}\,du<t$，
+且 $\ln2=\int_1^2du/u<1$，得 $1-e^{-t}<t<1/n$，所以
+$0<1-2^{-1/n}<1/n$。
+余弦反函数严格递减，
+故 $\arccos(1/n)<x_n<\pi/2$。
+两端均趋于 $\pi/2$，夹逼得
+$\boxed{x_n\to\pi/2}$。
+\end{solution}
+
+\problem{综合解答（7）Ⅰ}{14}
+证明方程 $x=1+2\ln x$ 在 $(e,+\infty)$
+内有且仅有一个根 $\xi$。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=x-1-2\ln x$，则
+$h(e)=e-3<0$，且 $h(x)\to+\infty$。
+对 $x>e>2$，$h'(x)=1-2/x>0$。
+故由介值定理和严格单调性，唯一根 $\xi\in(e,\infty)$。
+\end{solution}
+
+\problem{综合解答（7）Ⅱ}{14}
+沿用上一问唯一根 $\xi$，
+取 $x_0\in(e,\xi)$，
+$x_n=1+2\ln x_{n-1}$（$n\ge1$）。
+证明 $x_n\to\xi$。
+\end{tcolorbox}
+\begin{solution}
+记 $g(x)=1+2\ln x$，它在 $(e,\xi)$ 上递增。
+对 $e<x<\xi$，$h(x)=x-g(x)<0$，
+即 $x<g(x)<g(\xi)=\xi$。
+从 $x_0\in(e,\xi)$ 归纳得
+$x_n$ 严格递增且上界为 $\xi$。
+其极限 $L\in[x_0,\xi]$ 满足 $L=g(L)$，
+由上问在 $(e,\infty)$ 的唯一性知
+$\boxed{L=\xi}$。
+
+令 \(e_n=\xi-x_n>0\)，对 \(\ln\) 在 \([x_n,\xi]\) 上用中值定理，
+得 \(e_{n+1}=2e_n/\theta_n\)，其中 \(x_n<\theta_n<\xi\)。
+故
+\[
+0<e_n\le (2/x_0)^n e_0,\qquad
+\lim_{n\to\infty}\frac{e_{n+1}}{e_n}=\frac2{\xi}.
+\]
+由于 \(x_0>e>2\)，上界确为几何衰减。
+\end{solution}
+
+\problem{综合解答（8）Ⅰ}{14}
+设 $f$ 在 $[0,1]$ 上连续，
+$f(0)=f(1)$。证明至少存在
+$\xi\in(0,1)$ 使 $f(\xi)=f(\xi+1/2)$。
+\end{tcolorbox}
+\begin{solution}
+在 $[0,1/2]$ 上令 $g(x)=f(x)-f(x+1/2)$，
+则 $g$ 连续且
+$g(0)=f(0)-f(1/2)=-g(1/2)$。
+若 $g(0)\ne0$，由介值定理在 $(0,1/2)$ 有零点；
+若 $g(0)=0$，则 $g(1/2)=0$，可取 $\xi=1/2$。
+所取 $\xi\in(0,1)$，且右端点 $\xi+1/2\le1$。
+\end{solution}
+
+\problem{综合解答（8）Ⅱ}{14}
+沿用上一问条件，证明对每个自然数 $n\ge2$，
+至少存在 $\xi\in(0,1)$ 使
+$f(\xi)=f(\xi+1/n)$。
+\end{tcolorbox}
+\begin{solution}
+在 $[0,1-1/n]$ 上定义
+$g(x)=f(x)-f(x+1/n)$。望远镜求和有
+\[
+\sum_{j=0}^{n-1}g(j/n)
+=f(0)-f(1)=0.
+\]
+若这些数不全为零，必有正负两种，
+由连续性在其间存在零点
+$\xi\in(0,1-1/n)$。
+若全为零，则取 $\xi=1/n$（$n\ge2$），满足
+$0<\xi<1$、$\xi+1/n\le1$，并有 $g(\xi)=0$。
+证明完毕。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/11-函数极限综合解答原书14页.tex
+
+% >>> SOURCE chapters/高等数学/14-第一章综合解答余题与拓展15至16页.tex
+% !TeX encoding = UTF-8
+% 原书2025数学二物理15-16页，第一章综合解答9-17及拓展1-4；逐小问原书实录。
+\section{第一章：函数、极限、连续——综合解答余题与拓展}
+
+\problem{第一章·综合解答（9）}{15}
+计算
+$\displaystyle\lim_{x\to0}\frac{\int_0^x[(3+2\tan t)^t-3^t]\,dt}{e^{3x^3}-1}$。
+\end{tcolorbox}
+\begin{solution}
+在 $t=0$ 附近，
+$\ln\frac{3+2\tan t}{3}=\frac23t+O(t^2)$。
+故 $(3+2\tan t)^t-3^t
+=3^t(\exp[t\ln(1+\frac23\tan t)]-1)
+=\frac23t^2+O(t^3)$。
+对余项有 $\left|\int_0^x O(t^3)\,dt\right|\le C|x|^4/4$，
+其中 $C$ 可以在零点的同一个邻域内选取。因此无论 $x$ 从哪一侧趋于零，
+积分分子均为 $\frac29x^3+O(x^4)$。分母为 $3x^3+O(x^6)$，
+所以极限为 $\boxed{\frac2{27}}$。
+\end{solution}
+
+\problem{第一章·综合解答（10）Ⅰ}{15}
+设 $0<x_1<\pi$ 且 $x_{n+1}=\sin x_n$，证明 $\lim_{n\to\infty}x_n$ 存在并求值。
+\end{tcolorbox}
+\begin{solution}
+$x_2=\sin x_1\in(0,1]$，以后 $0<x_{n+1}=\sin x_n<x_n$（$x_n\in(0,1]$）。故从第二项起递减有下界，极限 $L\in[0,1]$ 满足 $L=\sin L$。对 $L>0$ 有 $\sin L<L$，故唯一可能 $\boxed{L=0}$。
+
+由前述 \(x_n\to0^+\)，用 \(\sin u=u-u^3/6+O(u^5)\) 得
+\[
+\frac1{x_{n+1}^2}-\frac1{x_n^2}
+=\frac1{\sin^2 x_n}-\frac1{x_n^2}
+=\frac13+O(x_n^2)\longrightarrow\frac13.
+\]
+将差式从第 \(1\) 项加到第 \(n-1\) 项，再除以 \(n\)，
+由收敛数列的算术平均仍收敛于同一极限，有
+\(1/(n x_n^2)\to1/3\)，亦即 \(x_n\sim\sqrt{3/n}\)。
+\end{solution}
+
+\problem{第一章·综合解答（10）Ⅱ}{15}
+沿用上问，求
+$\displaystyle\lim_{n\to\infty}\left(\frac{x_{n+1}}{x_n}\right)^{1/x_n^2}$。
+\end{tcolorbox}
+\begin{solution}
+由上问 $x_n\to0^+$，
+$\ln(x_{n+1}/x_n)=\ln(\sin x_n/x_n)=-x_n^2/6+O(x_n^4)$。
+对原正数取对数后极限为 $-1/6$，因此答案 $\boxed{e^{-1/6}}$。
+\end{solution}
+
+\problem{第一章·综合解答（11）}{15}
+已知
+$\displaystyle\frac1{n+1}<\ln(1+1/n)<1/n$，
+证明极限
+$\displaystyle\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n-\ln n\right)$
+存在。
+\end{tcolorbox}
+\begin{solution}
+记 $u_n=H_n-\ln n$。
+由 $\ln(1+1/n)>1/(n+1)$，
+$u_{n+1}-u_n=\frac1{n+1}-\ln(1+1/n)<0$。
+又积分比较给 $\ln(n+1)\le H_n$，
+所以 $u_n\ge\ln(1+1/n)>0$。
+故 $u_n$ 单调下降且有下界，必收敛（其极限即欧拉常数）。
+\end{solution}
+
+\problem{第一章·综合解答（12）}{15}
+设 $x_1>0$，
+$x_{n+1}=\ln(e^{x_n}-1)-\ln x_n$，
+证明 $\lim_{n\to\infty}x_n$ 存在并求值。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=\ln[(e^x-1)/x]$。对 $x>0$，
+由 $\frac{e^x-1}{x}=\int_0^1 e^{xt}\,dt$ 及
+$1<e^{xt}<e^x$（$0<t<1$），得
+$1<(e^x-1)/x<e^x$，故 $0<g(x)<x$。
+于是正数列严格递减，有极限 $L\ge0$。
+若 $L>0$，连续性给 $L=g(L)<L$，矛盾。
+故 $\boxed{\lim x_n=0}$。
+\end{solution}
+
+\problem{第一章·综合解答（13）Ⅰ}{15}
+当 $|x|<1$ 时，求
+$\displaystyle\lim_{n\to\infty}(1+x)(1+x^2)(1+x^4)\cdots(1+x^{2^n})$。
+\end{tcolorbox}
+\begin{solution}
+连乘望远镜恒等式
+$(1-x)\prod_{j=0}^n(1+x^{2^j})=1-x^{2^{n+1}}$。
+$|x|<1$ 时右端趋1，故极限为
+$\boxed{1/(1-x)}$。
+\end{solution}
+
+\problem{第一章·综合解答（13）Ⅱ}{15}
+设 $|x|\ne0$，求
+$\displaystyle\lim_{n\to\infty}\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}$。
+\end{tcolorbox}
+\begin{solution}
+由 $\sin(2u)=2\sin u\cos u$ 反复应用，
+$\prod_{j=1}^n\cos(x/2^j)=\frac{\sin x}{2^n\sin(x/2^n)}$，
+在分母非零处该等式成立。取 $n\to\infty$，分母趋 $x$，故极限
+$\boxed{\frac{\sin x}{x}}$。确切地说，因 $x\ne0$，
+充分大 $n$ 满足 $0<|x/2^n|<\pi$，这些 $n$ 的分母非零，
+所以可以在恒等式上直接取极限。
+\end{solution}
+
+\problem{第一章·综合解答（13）Ⅲ}{15}
+对固定整数 $n\ge2$，计算
+\[
+\lim_{x\to\pi/2}
+\frac{(1-\sqrt{\sin x})(1-\sqrt[3]{\sin x})\cdots
+(1-\sqrt[n]{\sin x})}{(1-\sin x)^{n-1}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $t=\sin x\to1^-$，对每个整数 $k\ge2$，
+$\frac{1-t^{1/k}}{1-t}\to1/k$。
+有限连乘得到 $\prod_{k=2}^n(1/k)$，
+故 $\boxed{1/n!}$。
+此处先固定 $n$，原书只有 $x\to\pi/2$ 的极限。
+\end{solution}
+
+\problem{第一章·综合解答（14）Ⅰ}{15}
+若 $a>0,a\ne1$，且
+$\displaystyle\lim_{x\to0}
+\frac{\ln[1+f(x)/\sin x]}{a^x-1}=\frac12$，
+求 $\displaystyle\lim_{x\to0}f(x)/x^2$。
+\end{tcolorbox}
+\begin{solution}
+因 $a>0$ 且 $a\ne1$，有 $\ln a\ne0$，
+且 $a^x-1=x\ln a+O(x^2)$。由题设，记
+$u(x)=\ln[1+f(x)/\sin x]$，则
+$u(x)=\frac12x\ln a+o(x)$，特别地 $u(x)=O(x)$。
+在原对数有定义的去心邻域内取指数，
+\[
+\frac{f(x)}{\sin x}=e^{u(x)}-1
+=u(x)+O(u(x)^2)=\frac12x\ln a+o(x).
+\]
+再用 $\sin x/x\to1$ 得
+$\boxed{\lim f(x)/x^2=\frac12\ln a}$。
+\end{solution}
+
+\problem{第一章·综合解答（14）Ⅱ}{15}
+设 $f(x)$ 是三次多项式，且 $a\ne0$，
+$\displaystyle\lim_{x\to2a}\frac{f(x)}{x-2a}
+=\lim_{x\to4a}\frac{f(x)}{x-4a}=1$。
+求 $\displaystyle\lim_{x\to3a}\frac{f(x)}{x-3a}$。
+\end{tcolorbox}
+\begin{solution}
+因两个极限有限非零，$2a,4a$ 均为 $f$ 的单根，
+$f'(2a)=f'(4a)=1$。
+写 $f(x)=c(x-2a)(x-4a)(x-r)$。
+两导数条件为
+$-2ac(2a-r)=1$、$2ac(4a-r)=1$。
+两式相等，且 $2ac\ne0$，故 $-(2a-r)=4a-r$，
+从而 $r=3a$。将其代回任一导数式得 $c=1/(2a^2)$。
+因此目标极限为 $c(a)(-a)=\boxed{-1/2}$。
+\end{solution}
+
+\problem{第一章·综合解答（15）}{15}
+设 $f$ 在 $(a,b)$ 内连续，
+$\lim_{x\to a^+}f(x)=\lim_{x\to b^-}f(x)=-\infty$。
+证明 $f$ 在 $(a,b)$ 内有最大值。
+\end{tcolorbox}
+\begin{solution}
+任选 $x_0\in(a,b)$，记 $M=f(x_0)$。
+由两端极限为 $-\infty$，可取 $a<c<x_0<d<b$，
+使 $(a,c)\cup(d,b)$ 上 $f(x)<M$。
+在紧区间 $[c,d]$，连续函数取得最大值 $f(\xi)\ge M$。
+该值又大于两侧区间上的值，故是整个 $(a,b)$ 的最大值。
+\end{solution}
+
+\problem{第一章·综合解答（16）}{15}
+设 $x_1=1/2$，$x_{n+1}=x_n^2+x_n$，求
+$\displaystyle\lim_{n\to\infty}\left(\frac1{x_1+1}+\cdots+\frac1{x_n+1}\right)$。
+\end{tcolorbox}
+\begin{solution}
+由 $x_{n+1}=x_n(1+x_n)$ 及 $x_1=1/2$，归纳得
+$x_n\ge1/2$，所以 $x_{n+1}\ge(3/2)x_n$，进而
+$x_n\ge\frac12(3/2)^{n-1}\to+\infty$。
+递推式还给出
+\[
+\frac1{x_n}-\frac1{x_{n+1}}
+=\frac{(1+x_n)-1}{x_n(1+x_n)}=\frac1{1+x_n}.
+\]
+从第 $1$ 项加到第 $n$ 项得 $1/x_1-1/x_{n+1}$，所以极限为 $\boxed2$。
+\end{solution}
+
+\problem{第一章·综合解答（17）Ⅰ}{15}
+设
+$a_n=\int_0^1\sin(x^n)\,dx$、
+$b_n=\int_0^1\sin^n x\,dx$（$n\in\mathbb N^+$），
+证明 $0\le b_n\le a_n$。
+\end{tcolorbox}
+\begin{solution}
+对 $0\le x\le1$，有
+$0\le\sin x\le x$，所以
+$(\sin x)^n\le x^{n-1}\sin x$（$n\ge2$）。
+又 $\sin$ 在 $[0,1]$ 上凹，由 $\sin(\lambda u)\ge\lambda\sin u$（$0\le\lambda\le1$），
+取 $\lambda=x^{n-1}$、$u=x$，得到
+$x^{n-1}\sin x\le\sin(x^n)$。
+在 $[0,1]$ 上积分即证。$n=1$ 时两个被积函数相同，
+故 $a_1=b_1\ge0$。
+\end{solution}
+
+\problem{第一章·综合解答（17）Ⅱ}{15}
+沿用上问的 $a_n,b_n$，证明
+$\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=0$。
+\end{tcolorbox}
+\begin{solution}
+$0\le b_n\le a_n$，又由 $\sin t\le t$（$t\ge0$），
+$0\le a_n=\int_0^1\sin(x^n)\,dx\le\int_0^1x^n\,dx=1/(n+1)\to0$。
+夹逼得 $\boxed{a_n\to0,\quad b_n\to0}$。
+\end{solution}
+
+\problem{第一章·拓展解答（1）Ⅰ}{15}
+设 $f$ 在 $[a,b]$ 可导，且 $|f'(x)|<1$、
+$a<f(x)<b$。令 $F(x)=\frac12[x+f(x)]$。
+证明存在 $x^*\in(a,b)$ 使 $F(x^*)=x^*$。
+\end{tcolorbox}
+\begin{solution}
+$F$ 连续，$F(a)>a$、$F(b)<b$。
+故 $F(x)-x$ 在两端异号，介值定理给 $x^*\in(a,b)$ 满足 $F(x^*)=x^*$。
+此时也满足 $f(x^*)=x^*$。
+\end{solution}
+
+\problem{第一章·拓展解答（1）Ⅱ}{16}
+沿用上问，对 $x_0\in[a,b]$，原印给出递推
+$x_{n+1}=F(x_n)$（$n=1,2,\ldots$）。证明 $x_n\to x^*$。
+\end{tcolorbox}
+\begin{solution}
+题给 $F$ 在 $[a,b]$ 上满足 $a<F(x)<b$。原印递推从 $n=1$ 起写，
+没有用 $x_0$ 指定 $x_1$。若从所给 $x_0$ 启动，取 $x_1=F(x_0)$；
+即使任取 $x_1\in[a,b]$，下述结论也成立。
+
+在 $(a,b)$ 上，$0<F'(x)=(1+f'(x))/2<1$。
+由中值定理，$F$ 在 $[a,b]$ 严格递增，
+$H(x)=F(x)-x$ 在 $[a,b]$ 严格递减，故其零点 $x^*$ 唯一。
+若 $x_n<x^*$，由 $H(x_n)>H(x^*)=0$ 和 $F$ 的单调性，
+有 $x_n<F(x_n)<F(x^*)=x^*$。若 $x_n>x^*$，则
+$x^*=F(x^*)<F(x_n)<x_n$。若某项等于 $x^*$，其后各项恒等于 $x^*$。
+因此数列单调有界，且各项都在 $[a,b]$ 内。
+由 $F$ 的连续性，极限 $L$ 满足 $F(L)=L$，唯一性给出 $\boxed{L=x^*}$。
+\end{solution}
+
+\problem{第一章·拓展解答（2）Ⅰ}{16}
+设 $f$ 为 $[0,\infty)$ 上单调减少且非负的连续函数，
+证明对正整数 $k$，
+$\displaystyle f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $x\in[k,k+1]$，单调不增性给
+$f(k+1)\le f(x)\le f(k)$。在长度为 $1$ 的区间上积分即得。
+若任一端取等，由连续性及被积差同号可知 $f$ 在 $[k,k+1]$ 上恒定，
+此时两端都取等。
+\end{solution}
+
+\problem{第一章·拓展解答（2）Ⅱ}{16}
+证明
+$\ln(n+1)\le1+\frac12+\cdots+\frac1n\le1+\ln n$，
+并求
+$\displaystyle\lim_{n\to\infty}\frac{1+\frac12+\cdots+\frac1n}{\ln n}$。
+\end{tcolorbox}
+\begin{solution}
+$1/x$ 在正半轴递减。于是
+$\int_1^{n+1}\frac{dx}x\le\sum_{k=1}^n1/k
+\le1+\int_1^n\frac{dx}x$，得所列不等式。
+除以 $\ln n>0$（$n>1$）并夹逼，
+$\boxed{\lim H_n/\ln n=1}$。
+\end{solution}
+
+\problem{第一章·拓展解答（3）Ⅰ}{16}
+设 $f_n(x)=x^n-\cos x$（$n\in\mathbb N^+$），
+证明方程 $f_n(x)=0$ 在 $(0,1)$ 中存在唯一实根 $x_n$。
+\end{tcolorbox}
+\begin{solution}
+$f_n(0)=-1<0$，$f_n(1)=1-\cos1>0$，
+连续性保证至少一根。
+对 $0<x<1$，
+$f_n'(x)=nx^{n-1}+\sin x>0$，故严格递增，根唯一。
+\end{solution}
+
+\problem{第一章·拓展解答（3）Ⅱ}{16}
+沿用上问唯一根 $x_n$，求
+$\displaystyle\lim_{n\to\infty}
+(1-x_n)^{\frac1n\ln\cos x_n}$。
+\end{tcolorbox}
+\begin{solution}
+由 $x_n^n=\cos x_n$ 及 $0<x_n<1$，
+若某子列 $x_n\le1-\varepsilon$，则 $x_n^n\to0$，
+但 $\cos x_n\ge\cos1>0$，矛盾；故 $x_n\to1^-$。
+取对数，
+$\frac1n\ln(\cos x_n)\,\ln(1-x_n)
+=\ln x_n\,\ln(1-x_n)$，
+令 $u_n=1-x_n\to0^+$。此乘积等于
+$\frac{\ln(1-u_n)}{u_n}\cdot u_n\ln u_n$；
+第一因子趋于 $-1$，第二因子趋于 $0$。
+故原极限为 $\boxed1$。
+
+还可得到收敛的速度。取对数有 $n\ln x_n=\ln(\cos x_n)$，
+由 $x_n\to1^-$ 和 $\ln x_n/(1-x_n)\to-1$，得到
+$n(1-x_n)\to-\ln(\cos1)>0$。
+\end{solution}
+
+\problem{第一章·拓展解答（4）Ⅰ}{16}
+证明对正整数 $n$，
+$\displaystyle\frac1n-\ln(1+\frac1n)<\frac1{2n^2}$。
+\end{tcolorbox}
+\begin{solution}
+设 $t=1/n>0$，
+$t-\ln(1+t)=\int_0^t\frac{u}{1+u}\,du
+<\int_0^t u\,du=t^2/2$，即为所证。
+\end{solution}
+
+\problem{第一章·拓展解答（4）Ⅱ}{16}
+计算
+$\displaystyle\lim_{n\to\infty}
+\prod_{k=1}^{n}\left(1+\frac{k}{n^2}\right)$。
+\end{tcolorbox}
+\begin{solution}
+设乘积为 $P_n$，取对数并利用
+$0\le t-\ln(1+t)\le t^2/2$（$t\ge0$）：
+\[
+0\le\frac1{n^2}\sum_{k=1}^n k-\ln P_n
+\le\frac1{2n^4}\sum_{k=1}^n k^2=O(1/n).
+\]
+而 $\frac1{n^2}\sum k=(n+1)/(2n)\to1/2$，
+所以 $\ln P_n\to1/2$，答案 $\boxed{\sqrt e}$。
+
+若保留下一阶，对 \(t\in[0,1/n]\) 有一致展开
+\(\ln(1+t)=t-t^2/2+O(t^3)\)。
+代入 \(t=k/n^2\)，三阶项之和为 \(O(n^{-2})\)，于是
+\[
+\ln P_n
+=\frac{n+1}{2n}-\frac{n(n+1)(2n+1)}{12n^4}+O(n^{-2})
+=\frac12+\frac1{3n}+O(n^{-2}).
+\]
+因此 \(P_n=\sqrt e\,\bigl(1+1/(3n)+O(n^{-2})\bigr)\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/14-第一章综合解答余题与拓展15至16页.tex

@@ -1,0 +1,1485 @@
+% 原书同一强化章节多份分卷合并，题干、已有解答及源注释不抹除。
+\section{强化高等数学第15章：微分方程}
+
+\subsection{原书 PDF 物理第88页}
+% 原归档标题：强化篇 第15章 微分方程：原题1—30
+% 原PDF物理88—89页；仅原题题干，题20分两框，原印四选项完整保留。
+\problem{强化高数第15章 1}{88}
+以 $y_1=x^2$ 和 $y_2=x^2-e^{2x}$ 为特解的一阶非齐次线性微分方程为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+设方程 \(y'+p(x)y=q(x)\)。
+两已知特解之差 \(e^{2x}\) 是对应齐次方程的非零解，
+故 \(2+p(x)=0\)，即 \(p=-2\)。
+代入特解 \(x^2\)，得 \(q=2x-2x^2\)。
+因此
+\[
+\boxed{y'-2y=2x-2x^2}.
+\]
+将 \(x^2-e^{2x}\) 代回也完全成立。
+\end{solution}
+
+
+
+\problem{强化高数第15章 2}{88}
+已知微分方程 $y'+y=e^{\sin x}$，证明方程存在唯一的以 $2\pi$ 为周期的解。
+\end{tcolorbox}
+
+\begin{solution}
+线性方程 \(y'+y=e^{\sin x}\)
+的一般解为
+\[
+y(x)=e^{-x}\left(C+\int_0^xe^{t+\sin t}\,\mathrm dt\right).
+\]
+令 \(T=2\pi\)、\(A=\int_0^{T}e^{t+\sin t}\,\mathrm dt>0\)，
+周期条件 \(y(T)=y(0)\) 给
+\(C=A/(e^T-1)\)，存在且唯一。
+由于右端 \(e^{\sin x}\) 是 \(T\) 周期函数，
+\(y(x+T)\) 与 \(y(x)\) 满足同一线性方程
+且在 \(x=0\) 的初值相同，唯一性保证
+\(y(x+T)=y(x)\) 对所有实数成立。
+若另有周期解，两解之差 \(K e^{-x}\) 也须周期，
+由 \(e^{-T}\ne1\) 迫使 \(K=0\)。
+故该 \(2\pi\) 周期解确为唯一。
+\end{solution}
+
+
+
+\problem{强化高数第15章 3}{88}
+设 $f(u,v)$ 具有连续偏导数，且满足 $f'_u(u,v)+f'_v(u,v)=uv$，则函数 $y=e^{-2x}f(x,x)$ 满足条件
+\[
+\left.y\right|_{x=0}=1
+\]
+的表达式为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(g(x)=f(x,x)\)。沿对角线应用链式法则：
+\[
+g'(x)=f_u(x,x)+f_v(x,x)=x^2.
+\]
+所以 \(g(x)=x^3/3+C\)。
+\(y=e^{-2x}g(x)\) 且 \(y(0)=1\) 给 \(C=1\)，
+因此
+\[
+\boxed{y(x)=e^{-2x}(1+x^3/3)}.
+\]
+本题不需要在对角线之外臆定 \(f(u,v)\) 的具体形式。
+\end{solution}
+
+
+
+\problem{强化高数第15章 4}{88}
+设 $f(x)$ 在 $[0,+\infty)$ 上连续且有水平渐近线 $y=b\ne0$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 当 $a>0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ba$。
+\item 当 $a>0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ab$。
+\item 当 $a<0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ba$。
+\item 当 $a<0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ab$。
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+先取 \(a>0\)。令 \(h(t)=f(t)-b\)、\(w=y-b/a\)，则
+\[
+w(x)=e^{-ax}w(0)+\int_0^x e^{-a(x-t)}h(t)\,\mathrm dt .
+\]
+给定 \(\varepsilon>0\)，可取 \(T\) 使 \(t\ge T\) 时 \(|h(t)|\le a\varepsilon\)。
+当 \(x\ge T\) 时，积分在 \([0,T]\) 上的绝对值不超过
+\(e^{-a(x-T)}\int_0^T|h(t)|\,\mathrm dt\)，在 \([T,x]\) 上的绝对值不超过
+\(\varepsilon(1-e^{-a(x-T)})\)。
+因此积分趋零，且首项也趋零，故所有解趋于 \(b/a\)，(A) 成立。
+(B) 声称的 \(a/b\) 一般不同于 \(b/a\)，如 \(a=1,f\equiv b=2\)。
+若 \(a<0\)，任意两组不同初值的解相差 \(Ce^{-ax}\)（\(C\ne0\)），其差无界，
+所以这些解不可能都有有限极限，排除 (C)、(D)。故选 \(\boxed{\mathrm A}\)。
+
+若 \(a<0\)，令 \(c=-a>0\)。由于 \(f\) 连续且有有限极限，\(f\) 在半轴有界。
+函数
+\(y_*(x)=-e^{cx}\int_x^\infty e^{-ct}f(t)\,\mathrm dt\)
+定义良好且有界，求导可验 \(y_*'-cy_*=f\)。
+它与 \(b/a=-b/c\) 的差的绝对值不超过
+\(\sup_{t\ge x}|f(t)-b|/c\)，故也趋于 \(b/a\)。
+其余解与它的差是非零的 \(Ce^{cx}\)，因此没有有限的极限。
+\end{solution}
+
+
+
+\problem{强化高数第15章 5}{88}
+若二阶常系数齐次微分方程 $y''+ay'+by=0$ 的解在 $(-\infty,+\infty)$ 上均有周期性，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a<0,\ b<0$\qquad\item $a>0,\ b>0$
+\item $a=0,\ b<0$\qquad\item $a=0,\ b>0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设特征方程为 \(\lambda^2+a\lambda+b=0\)。
+若有非零实根 \(\lambda\)，则 \(e^{\lambda x}\) 是非周期解；
+若有复根 \(\alpha\pm i\beta\) 且 \(\alpha\ne0\)，则
+\(e^{\alpha x}\cos(\beta x)\) 在一端无界，也不周期。
+若有零根，则另一根为实数；两根都为零时 \(y=x\) 是解，同样不周期。
+因此全部解周期要求特征根为 \(\pm i\beta\)（\(\beta>0\)），
+即 \(a=0,\ b=\beta^2>0\)。
+反之，在此条件下，\(C_1\cos(\beta x)+C_2\sin(\beta x)\) 以 \(2\pi/\beta\) 为周期。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 6}{88}
+微分方程 $x+yy'=y-xy'$ 的通解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原方程等价于
+\((x-y)\,\mathrm dx+(x+y)\,\mathrm dy=0\)。
+在 \(r=\sqrt{x^2+y^2}>0\) 的局部区间，选取连续极角 \(\theta\)。
+由 \(x\,\mathrm dx+y\,\mathrm dy=r\,\mathrm dr\) 和
+\(x\,\mathrm dy-y\,\mathrm dx=r^2\,\mathrm d\theta\)，得
+\(\mathrm dr/r+\mathrm d\theta=0\)，故
+\[
+\boxed{\ln r+\theta=C}
+\qquad\text{即}\qquad
+r=C_1e^{-\theta},\quad C_1>0.
+\]
+参数化以后 \(\mathrm dx/\mathrm d\theta=-r(\cos\theta+\sin\theta)=-(x+y)\)。
+因此取 \(x+y\ne0\) 的各个局部弧段，就可解出 \(y=y(x)\)，对上式求导得到原方程。
+若 \(x+y=0\) 而 \((x,y)\ne(0,0)\)，原式
+\((x+y)y'=y-x\) 无法成立。
+
+原点虽满足原式在该点的代数关系，但不能有经过原点的可导解。
+否则在原点任意可用的一侧（例如 \(x>0\)），可取有界的极角
+\(\theta=\arctan(y/x)\)。公式 \(r=C_1e^{-\theta}\) 使 \(r\) 有正下界，
+与连续性所要求的 \(r\to0\) 矛盾。
+\end{solution}
+
+
+
+\problem{强化高数第15章 7}{88}
+以 $y=x$ 与 $y=xe^{-2x}$ 为特解的最低阶常系数齐次线性微分方程为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y'''+2y''=0$
+\item $y'''+4y''+4y'-4y=0$
+\item $y^{(4)}+2y'''=0$
+\item $y^{(4)}+4y'''+4y''=0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+常系数齐次方程的解若含 \(x\)，
+特征根 \(0\) 至少二重；若含
+\(x e^{-2x}\)，特征根 \(-2\) 至少二重。
+最低阶为四阶，特征多项式
+\[
+\lambda^2(\lambda+2)^2
+=\lambda^4+4\lambda^3+4\lambda^2.
+\]
+因此所求为
+\[
+\boxed{y^{(4)}+4y'''+4y''=0},
+\]
+选择 \(\boxed{\mathrm D}\)。
+
+设 \(P\) 是方程的特征多项式，\(\mathrm D=\mathrm d/\mathrm dx\)。
+对任意常数 \(\mu\) 有
+\(P(\mathrm D)(xe^{\mu x})=e^{\mu x}[xP(\mu)+P'(\mu)]\)，
+因为移去指数因子后只保留作用到一次多项式上的零阶和一阶项。
+所以取 \(\mu=0\) 与 \(\mu=-2\) 时，各自都必须同时令 \(P(\mu)=P'(\mu)=0\)，
+四阶的下界由此直接成立。
+\end{solution}
+
+
+
+\problem{强化高数第15章 8}{88}
+已知函数 $y=y(x)$ 在任意点 $x$ 处的增量
+\[
+\Delta y=\frac{xy}{1+x^2}\Delta x+o(\Delta x),
+\]
+且 $y(0)=1$，则 $y'(1)=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $\frac{\sqrt2}{2}$\qquad\item $\sqrt2$\qquad\item $2$\qquad\item $2\sqrt2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+增量条件给
+\(y'=xy/(1+x^2)\)。
+在 \(y(0)=1\) 的解附近分离变量：
+\[
+\frac{y'}y=\frac{x}{1+x^2},\quad
+\ln y=\tfrac12\ln(1+x^2)+C.
+\]
+由初值得 \(y(x)=\sqrt{1+x^2}\)；
+回代原方程全实数成立。
+因此
+\[
+\boxed{y'(1)=1/\sqrt2=\sqrt2/2},
+\]
+选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 9}{88}
+微分方程 $(x+y)\mathrm dy+(y+1)\mathrm dx=0$ 满足 $\left.y\right|_{x=1}=2$ 的特解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+左端是 \(x(y+1)+y^2/2\) 的全微分，因此
+\(x(y+1)+y^2/2=C\)。由初值 \((x,y)=(1,2)\) 得 \(C=5\)。
+解二次方程并取经过初值点的根：
+\[
+\boxed{y(x)=-x+\sqrt{(x-1)^2+9}} .
+\]
+它在全实轴上满足 \(x+y(x)>0\) 且代回积分关系恒等成立，
+故对该关系求导即恢复原方程，初值也满足。
+另一根在 \(x=1\) 时为 \(-4\)，不满足初值。
+\end{solution}
+
+
+
+\problem{强化高数第15章 10}{88}
+微分方程
+\[
+\frac{\mathrm dy}{\mathrm dx}=\frac{y}{x+y^2}
+\]
+满足初始条件 $\left.y\right|_{x=2}=1$ 的特解是 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \((2,1)\) 处，原方程右端为 \(1/3\ne0\)，故可局部用 \(y\) 为自变量。
+反解后有
+\[
+\frac{\mathrm dx}{\mathrm dy}=\frac{x}{y}+y,\qquad
+\frac{\mathrm d}{\mathrm dy}\left(\frac xy\right)=1.
+\]
+故 \(x=y^2+Cy\)，初值给出 \(C=1\)。取经过 \((2,1)\) 的根：
+\[
+\boxed{y(x)=\frac{\sqrt{1+4x}-1}{2}},\qquad x>0.
+\]
+对 \(x>0\)，此解有 \(y>0\)，而
+\(x+y^2=y(2y+1)>0\)。此时 \(y'=1/(2y+1)\)，
+恰等于 \(y/(x+y^2)\)，并且 \(y(2)=1\)。
+原方程右端在 \(x+y^2\ne0\) 处光滑，因此该分支是初值问题的唯一解。
+当 \(x\downarrow0\) 时 \(y(x)\to0\)，而 \((0,0)\) 处原方程无定义，
+所以包含初值点的最大解区间为 \((0,+\infty)\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 11}{88}
+设当 $x\ge0$ 时，$f(x)$ 有连续的一阶导数，并且满足
+\[
+f(x)=-1+x+2\int_0^x(x-t)f(t)f'(t)\,\mathrm dt,
+\]
+则 $f(x)=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+题中
+\(f(x)=-1+x+2\int_0^x(x-t)f(t)f'(t)\,\mathrm dt\)。
+令 \(x=0\) 得 \(f(0)=-1\)，一阶求导得 \(f'(0)=1\)；
+再求导两次（\(f,f'\) 连续）：
+\[
+f''(x)=2f(x)f'(x)=\frac{\mathrm d}{\mathrm dx}f(x)^2.
+\]
+积分给 \(f'=f^2+C\)，由初值知 \(C=0\)。
+对 \(f' =f^2,\ f(0)=-1\) 分离变量，得到
+\[
+\boxed{f(x)=-\frac1{1+x}},\qquad x\ge0.
+\]
+代回原方程：两端有相同二阶导数，且在0处有相同
+函数值和一阶导数，所以确为原积分方程解。
+\end{solution}
+
+
+
+\problem{强化高数第15章 12}{88}
+设 $f(x)$ 是 $(0,+\infty)$ 上的连续函数，且对任意 $x>0$ 满足
+\[
+x\int_0^1 f(tx)\,\mathrm dt=-2\int_0^x f(t)\,\mathrm dt+xf(x)+x^4,
+\quad f(1)=0.
+\]
+求函数 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 \(F(x)=\int_0^x f(t)\,\mathrm dt\)，其中下端按题意可作反常积分。
+将左端用 \(u=xt\) 换元，得到 \(F=-2F+xF'+x^4\)，故
+\[
+(F/x^3)'=\frac{xF'-3F}{x^4}=-1\qquad(x>0).
+\]
+于是 \(F=Cx^3-x^4\)，\(f=3Cx^2-4x^3\)。用 \(f(1)=0\) 得 \(C=4/3\)，
+所以 \(\boxed{f(x)=4x^2(1-x)}\)。
+对此候选，积分收敛且确有 \(F(x)=\frac43x^3-x^4\)；
+又 \(xF'+x^4=3F\)，这同时回验了原积分方程。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第89页}
+
+\problem{强化高数第15章 13}{89}
+设函数 $y=f(x)$ 满足
+\[
+f'(x)+2f(x)+2x\int_0^1f(xt)\,\mathrm dt+e^{-x}=0,
+\]
+且 $f(x)-x$ 在 $x=0$ 处取得极值，求 $f(x)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+写 \(F(x)=\int_0^x f(t)\,\mathrm dt\)，原式化为
+\(f'+2f+2F+e^{-x}=0\)。题设 \(f(x)-x\) 在 \(0\) 取极值，
+故 \(f'(0)=1\)，代入原式得 \(f(0)=-1\)。
+求导后得到 \(f''+2f'+2f=e^{-x}\)，其通解为
+\(e^{-x}(1+C\cos x+D\sin x)\)。初值给 \(C=-2,D=0\)，
+所以 \(\boxed{f(x)=e^{-x}(1-2\cos x)}\)。
+此函数使原等式左边的导数恒为 \(0\)，且在 \(0\) 处为 \(0\)，故满足原式。
+此外 \(f''(0)=1\)，故 \(f(x)-x\) 确实在 \(0\) 处取得严格极小值。
+\end{solution}
+
+
+
+\problem{强化高数第15章 14}{89}
+已知函数 $y=y(x)$ 满足 $y'-2\sqrt2\,x\sqrt y=0$，且其积分曲线的拐点的横坐标为 $-2$，则 $y(x)=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+在 $y>0$ 的区间令 $u=\sqrt y$，则 $u'=\sqrt2 x$，
+故 $u=(x^2+C)/\sqrt2>0$，且 $y''=4x^2+2(x^2+C)>0$。
+在 $x<0$ 有 $y'\le0$，因此在 $-2$ 附近正支至多与右侧零解相接。
+由原方程，接点的斜率为零，接点两侧的导数合起来仍单调不减，
+所以不会发生凹凸性改变。
+若接点恰在 $-2$，则正支须有 $C=-4$，左侧二阶导数趋向 $16$，
+右侧二阶导数为 $0$。尽管接点处二阶导数不存在，一阶导数仍单调不减。
+因此原方程没有横坐标为 $-2$ 的拐点。
+若把 $(x^2+C)^2/2$ 延用到 $x^2+C<0$，其平方根须取绝对值，
+故延用后的函数不满足原方程。
+
+若只对形式表达式 \((x^2+C)^2/2\) 的二阶导数令 \(x=-2\) 时为零，
+会得到 \(C=-12\)。但此时 \(x^2+C=-8<0\)，并不在由
+\(u=\sqrt y>0\) 推出的那条分支上。直接代入原一阶方程，
+可见该形式解在 \(-2\) 的邻域内导数符号与右端相反。
+\end{solution}
+
+
+
+\problem{强化高数第15章 15}{89}
+若函数 $f(x)$ 满足关系式
+\[
+f'(x)+af(x)=\int_x^0 f(t)\,\mathrm dt,\qquad a>0,
+\]
+求 $\displaystyle\int_0^{+\infty}f(x)\,\mathrm dx$。
+\end{tcolorbox}
+
+\begin{solution}
+置 \(F(x)=\int_0^x f(t)\,\mathrm dt\)，
+题设 \(f'+af=-F\) 等价于
+\[
+F''+aF'+F=0,\qquad F(0)=0.
+\]
+由于 \(a>0\)，特征方程
+\(\lambda^2+a\lambda+1=0\)
+的全部根实部严格为负（重根时亦成立），
+故其任意实解及其导数均随 \(x\to+\infty\) 衰减至0，
+尤其 \(F(x)\to0\)。
+所以
+\[
+\boxed{\int_0^{+\infty}f(x)\,\mathrm dx
+=\lim_{R\to\infty}F(R)=0}.
+\]
+原题没有规定 \(f(0)\)，但结论与其取值无关。
+\end{solution}
+
+
+
+\problem{强化高数第15章 16}{89}
+已知函数 $y=y(x)$ 满足
+\[
+x(\ln x-1)y'(x)+(3-\ln x^2)y(x)=0,\qquad x>e,
+\]
+且 $y(e^2)=e^4/2$，求 $y=y(x)$ 的最小值。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(t=\ln x-1>0\)，有
+\(x\,\mathrm d/\mathrm dx=\mathrm d/\mathrm dt\)。
+又 \(3-\ln x^2=3-2(t+1)=1-2t\)，
+原方程化为
+\[
+t y_t+(1-2t)y=0.
+\]
+分离变量，
+\(\mathrm dy/y=(2-1/t)\,\mathrm dt\)，
+故 \(y=C e^{2t}/t=A x^2/(\ln x-1)\)。
+初值 \(y(e^2)=e^4/2\) 给 \(A=1/2\)，即
+\[
+y(x)=\frac{x^2}{2(\ln x-1)},\quad x>e.
+\]
+对数导数 \(y'/y=(2\ln x-3)/(x(\ln x-1))\)，
+于 \(x=e^{3/2}\) 由负变正。
+当 \(x\to e^+\) 或 \(x\to+\infty\)，\(y\to+\infty\)，
+故唯一全局最小值为
+\(\boxed{y_{\min}=e^3}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 17}{89}
+设 $y=y(x)$ 满足 $y'+2(\ln x+1)y=0$，$y(1)=1$，则 $y(x)$ 在 $(0,1]$ 上的最大值为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+方程
+\(y'+2(\ln x+1)y=0\) 在 \(x>0\) 上
+积分因子给出
+\[
+y(x)=C\exp[-2x\ln x]=Cx^{-2x}.
+\]
+由 \(y(1)=1\)，\(C=1\)。
+求极值只须最大化
+\(\ln y=-2x\ln x\)，
+其导数为 \(-2(\ln x+1)\)，
+在 \(x=e^{-1}\) 由正变负。
+端点 \(x\to0^+\) 时 \(x\ln x\to0\)，
+故 \((0,1]\) 上最大值确为
+\[
+\boxed{e^{\,2/e}}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 18}{89}
+若微分方程 $\frac{\mathrm dy}{\mathrm dx}+(a+\sin^2x)y=0$ 的所有解都以 $\pi$ 为周期，则 $a=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+任意非零解在长度为 \(\pi\) 的区间内满足
+\[
+\frac{y(x+\pi)}{y(x)}
+=\exp\!\left[-\int_x^{x+\pi}(a+\sin^2t)\,\mathrm dt\right]
+=\exp[-\pi(a+\tfrac12)].
+\]
+原方程的所有解都以 \(\pi\) 为周期的充要条件是
+该乘子为 \(1\)，实数指数给
+\(\boxed{a=-\frac12}\)。
+零解始终周期，不提供额外限制。
+\end{solution}
+
+
+
+\problem{强化高数第15章 19}{89}
+当 $x>0$ 时，函数 $f(x)$ 满足关系式
+\[
+x^2f'(x)+(-1+\ln x)f(x)=0,\qquad f(1)=1,
+\]
+则 $f(x)$ 的最大值为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $e^{-e}$\qquad\item $e^{e}$\qquad\item $e^{-1/e}$\qquad\item $e^{1/e}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原微分方程可分离为
+\[
+\frac{f'}{f}=\frac{1-\ln x}{x^2}
+=\left(\frac{\ln x}{x}\right)'.
+\]
+由 \(f(1)=1\)，得
+\(f(x)=\exp(\ln x/x)>0\)。
+指数 \(\ln x/x\) 的导数为
+\((1-\ln x)/x^2\)，于 \(x=e\) 由正变负，
+在 \(x\to0^+\) 时趋于负无穷、
+在 \(x\to+\infty\) 时趋于0，
+故全局最大值
+\(\boxed{e^{1/e}}\)，选择 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 20（1）}{89}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，且满足
+\[
+f(x)-\int_0^x f(t)\,\mathrm dt=-\frac12+\sin x.
+\]
+求 $f(x)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+题设
+\(f(x)-\int_0^x f(t)\mathrm dt=-1/2+\sin x\)
+在 \(x=0\) 给 \(f(0)=-1/2\)。
+微分得 \(f'-f=\cos x\)，其通解为
+\[
+f(x)=Ce^x+\tfrac12(\sin x-\cos x).
+\]
+由 \(f(0)=-1/2\) 得 \(C=0\)，所以
+\[
+\boxed{f(x)=\frac{\sin x-\cos x}{2}}.
+\]
+把它代回原积分式可直接得到所需恒等式。
+\end{solution}
+
+
+
+\problem{强化高数第15章 20（2）}{89}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，且满足
+\[
+f(x)-\int_0^x f(t)\,\mathrm dt=-\frac12+\sin x.
+\]
+求曲线 $y=f(x)$ 与 $y=0$ 在 $\left[\frac\pi4,\frac{5\pi}4\right]$ 上围成的图形绕 $x$ 轴旋转一周所成旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+由上一问
+\(f=(\sin x-\cos x)/2\)，
+在 \([\pi/4,5\pi/4]\) 内除端点外 \(f>0\)。
+与 \(x\) 轴围成区域绕 \(x\) 轴旋转一周，
+盘法给
+\[
+V=\pi\int_{\pi/4}^{5\pi/4}f(x)^2\,\mathrm dx
+=\frac\pi4\int_{\pi/4}^{5\pi/4}(1-\sin2x)\,\mathrm dx
+=\boxed{\frac{\pi^2}{4}}.
+\]
+被积函数非负，且 \(\sin2x\) 积分于长度 \(\pi\)
+区间正好为0。
+\end{solution}
+
+
+
+\problem{强化高数第15章 21}{89}
+已知函数 $f(x),g(x)$ 满足方程
+\[
+f'(x)-g(x)=e^x,\qquad g'(x)-f(x)=0,\qquad f(0)=g(0)=0,
+\]
+计算
+\[
+\int_0^1 e^{-x^2}[f'(x)-2xg'(x)]\,\mathrm dx.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+原方程
+\(f'-g=e^x,\ g'-f=0\)
+给 \(f''-f=e^x\)，
+由 \(f(0)=g(0)=0\) 还得 \(f'(0)=1\)。
+解这一共振方程，
+\[
+f(x)=\frac{e^x-e^{-x}}4+\frac x2e^x.
+\]
+原积分利用 \(g'=f\) 直接合成全导数：
+\[
+\begin{aligned}
+I&=\int_0^1 e^{-x^2}(f'(x)-2xg'(x))\,\mathrm dx\\
+&=\int_0^1\frac{\mathrm d}{\mathrm dx}
+(e^{-x^2}f(x))\,\mathrm dx
+=e^{-1}f(1)-f(0)\\
+&=\boxed{\frac34-\frac1{4e^2}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 22}{89}
+设连续函数 $f(x)$ 满足方程
+\[
+f(x)=xe^x-\int_0^x tf(x-t)\,\mathrm dt,
+\]
+求函数 $f(x)$ 的解析式。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(G(x)=\int_0^x(x-u)f(u)\,\mathrm du\)。
+由 \(u=x-t\) 得原积分为 \(G(x)\)，且 \(G''=f\)、\(G(0)=G'(0)=0\)。
+于是
+\[
+G''+G=xe^x,\qquad G(0)=G'(0)=0 .
+\]
+取 \(G_p=e^x(Ax+B)\)，代入得 \(A=1/2,B=-1/2\)。
+加上齐次解并应用初值，得到 \(G=(x-1)e^x/2+\cos x/2\)，所以
+\[
+\boxed{f(x)=G''(x)=\frac{(x+1)e^x-\cos x}{2}}.
+\]
+由 \(G(0)=G'(0)=0\)，两次积分 \(G''=f\) 可恢复 \(G\) 的原积分形式，
+再用 \(G''+G=xe^x\) 即回到题给方程。
+\end{solution}
+
+
+
+\problem{强化高数第15章 23}{89}
+设下列 $A,B,C$ 为任意常数，则微分方程 $y''+4y=\sin^2x$ 有特解形如（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A\sin^2x$
+\item $A\cos^2x$
+\item $x(A+B\cos2x+C\sin2x)$
+\item $A+x(B\cos2x+C\sin2x)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\(\sin^2x=(1-\cos2x)/2\)。
+方程 \(y''+4y=\sin^2x\) 的常数部分
+可由 \(y=1/8\) 提供；
+而因为频率2与齐次解共振，
+取 \(y_p=1/8-x\sin2x/8\)。
+直接计算
+\((\mathrm D^2+4)(x\sin2x)=4\cos2x\)，
+故
+\[
+(\mathrm D^2+4)y_p=\frac12-\frac12\cos2x=\sin^2x.
+\]
+其形式属于 \(\boxed{\mathrm D}\)：
+\(A+x(B\cos2x+C\sin2x)\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 24}{89}
+求微分方程
+\[
+y''-2y'-3y=-3x-5
+\]
+满足条件 $y(0)=1,\ y'(0)=5$ 的解。
+\end{tcolorbox}
+
+\begin{solution}
+齐次特征方程
+\(\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)\)，
+通解为 \(C_1e^{3x}+C_2e^{-x}\)。
+对右端 \(-3x-5\) 试取 \(Ax+B\)，
+代入得 \(A=B=1\)。
+由 \(y(0)=1,y'(0)=5\)，
+得 \(C_1+C_2=0\)，\(3C_1-C_2=4\)，
+故 \(C_1=1,C_2=-1\)。
+因此
+\[
+\boxed{y(x)=e^{3x}-e^{-x}+x+1}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 25}{89}
+求微分方程 $y''+2y'+y=(3x+2)e^{-x}$ 的通解。
+\end{tcolorbox}
+
+\begin{solution}
+置 \(y=e^{-x}u\)，则
+\(y''+2y'+y=e^{-x}u''\)，
+原方程变为 \(u''=3x+2\)。
+积分两次得
+\(u=\tfrac12x^3+x^2+C_1x+C_2\)，
+所以
+\[
+\boxed{y=e^{-x}(\tfrac12x^3+x^2+C_1x+C_2)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 26}{89}
+微分方程 $y''-3y'+2y=xe^x$ 的通解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原方程写为
+\((\mathrm D-1)(\mathrm D-2)y=xe^x\)。
+齐次解为 \(C_1e^x+C_2e^{2x}\)。
+设特解 \(y_p=e^xP(x)\)，则
+\(P''-P'=x\)。
+令 \(P=ax^2+bx\)，对比系数有
+\(-2a=1,\ 2a-b=0\)，故
+\(a=-1/2,b=-1\)。
+因此
+\[
+\boxed{y=C_1e^x+C_2e^{2x}
+-(\tfrac12x^2+x)e^x}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 27}{89}
+微分方程 $y''-4y'=x$ 的通解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(p=y'\)，方程 \(p'-4p=x\)。
+试取 \(p=Ax+B\)，得
+\(A=-1/4,B=-1/16\)，
+叠加齐次解 \(Ce^{4x}\)。
+再积分一次：
+\[
+\boxed{y=C_1e^{4x}+C_2-\frac{x^2}{8}-\frac{x}{16}}.
+\]
+二次求导回代即得 \(y''-4y'=x\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 28}{89}
+设 $y=1,\ y=e^{-x},\ y=2e^{-x}$ 为某二阶常系数线性微分方程的解，则该微分方程为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+将方程归一化为 \(y''+py'+qy=g(x)\)。
+两解之差满足对应齐次方程，因此题给三个解的差产生
+\(e^{-x}\) 和 \(1-e^{-x}\)，相加知常数函数 \(1\) 也满足齐次方程。
+将 \(1\) 代入齐次方程得 \(q=0\)；再将 \(e^{-x}\) 代入得 \(1-p=0\)。
+最后，将已知非齐次解 \(1\) 代入原方程得 \(g(x)=0\)。
+所以唯一的归一化方程为 \(\boxed{y''+y'=0}\)，三条解均可直接验证。
+\end{solution}
+
+
+
+\problem{强化高数第15章 29}{89}
+设三阶常系数齐次线性微分方程有特解 $\cos x$ 与 $e^{2x}$，则该微分方程为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y'''+2y''+y'+2y=0$
+\item $y'''-2y''+y'-2y=0$
+\item $y'''+2y''-y'+2y=0$
+\item $y'''-2y''-y'+2y=0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+常系数实系数齐次方程若有特解 \(\cos x\)，
+必须同时有特征根 \(\pm i\)；
+若有 \(e^{2x}\)，还须特征根 \(2\)。
+已知方程为三阶，故归一化后的特征多项式恰为
+\[
+(\lambda^2+1)(\lambda-2)
+=\lambda^3-2\lambda^2+\lambda-2.
+\]
+故方程
+\(\boxed{y'''-2y''+y'-2y=0}\)，
+选择 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 30}{89}
+以函数 $y_1=xe^x,\ y_2=e^x\sin x$ 为特解的最低阶常系数齐次线性微分方程是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y'''-3y''+4y'-2y=0$
+\item $y'''+y''-y'+y=0$
+\item $y^{(4)}-2y'''+y''+2y'-2y=0$
+\item $y^{(4)}-4y'''+7y''-6y'+2y=0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+特解 \(xe^x\) 要求实特征根 \(1\) 至少二重；
+\(e^x\sin x\) 要求另有共轭根 \(1\pm i\)。
+最低阶特征多项式必须是
+\[
+(\lambda-1)^2[(\lambda-1)^2+1]
+=\lambda^4-4\lambda^3+7\lambda^2-6\lambda+2.
+\]
+所以所求四阶方程为
+\[
+\boxed{y^{(4)}-4y'''+7y''-6y'+2y=0},
+\]
+选择 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第90页}
+% 原归档标题：强化篇 第15章 微分方程：原题31—46
+% 原PDF物理90页；只录题干，第49题附原生可编辑TikZ示意图。
+\problem{强化高数第15章 31}{90}
+设函数 $y(x)$ 满足微分方程 $y^{(4)}-y''=0$，且当 $x\to0$ 时
+$y(x)\sim x^3$，求 $y(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+原印方程为 \(y^{(4)}-y''=0\)。特征多项式
+\(\lambda^4-\lambda^2=\lambda^2(\lambda-1)(\lambda+1)\)，
+故 \(y=A+Bx+Ce^x+De^{-x}\)。
+由 \(y(x)\sim x^3\)，该解析函数在 \(0\) 满足
+\(y(0)=y'(0)=y''(0)=0,\ y'''(0)=6\)。
+代入通解给出 \(C+D=0,\ C-D=6,\ A=0,\ B=-6\)。
+因此
+\[
+\boxed{y(x)=3(e^x-e^{-x})-6x}.
+\]
+直接求导得 \(y^{(4)}=y''=3(e^x-e^{-x})\)，且展开为 \(x^3+O(x^5)\)，满足两项条件。
+\end{solution}
+
+
+
+\problem{强化高数第15章 32}{90}
+设函数 $y=y(x)$ 满足方程 $y''-2y'+y=0$，且在 $x=0$ 处取得极值 $-1$，则曲线 $y=y(x)$ 的拐点坐标为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+方程 \(y''-2y'+y=0\)
+特征根 \(1\) 二重，所以 \(y=(C_1+C_2x)e^x\)。
+在 \(x=0\) 取得极值 \(-1\)
+给 \(y(0)=-1,y'(0)=0\)，
+即 \(C_1=-1,C_2=1\)，故 \(y=(x-1)e^x\)。
+由 \(y''=(x+1)e^x\)，
+\(x=-1\) 是二阶导数变号的唯一位置，
+对应
+\[
+\boxed{\text{拐点 }(-1,-2/e)}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 33}{90}
+将以 $y=y(x)$ 为未知函数的微分方程
+\[
+y''+(x+e^y+\sin y)(y')^3=0
+\]
+化为以 $x=x(y)$ 为未知函数的形式，并求其通解。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(y'\ne0\) 的局部区间可取反函数 \(x=x(y)\)，有
+\[
+y'=\frac1{x_y},\qquad y''=-\frac{x_{yy}}{x_y^3}.
+\]
+代入并乘 \(x_y^3\)，得到 \(\boxed{x_{yy}-x=e^y+\sin y}\)。
+齐次解为 \(C_1e^y+C_2e^{-y}\)，两个右端分别可取特解
+\(\frac12ye^y\) 和 \(-\frac12\sin y\)。故
+\[
+\boxed{x(y)=(C_1+y/2)e^y+C_2e^{-y}-\tfrac12\sin y}.
+\]
+反解为 \(y=y(x)\) 时应取 \(x_y\ne0\) 的区间。
+此外，原方程还允许 \(y\) 为任意常数，这些解不能取反函数。
+确实，令 \(p=y'\)，原方程对应系统 \(y'=p\)、
+\(p'=-(x+e^y+\sin y)p^3\)，解在 \(p=0\) 的点由初值唯一性只能是常值分支。
+\end{solution}
+
+
+
+\problem{强化高数第15章 34}{90}
+设 $y=y(x)$ 满足关系式
+\[
+e^{2x}(y''+y')+y=e^{-x},
+\]
+且 $x=-\ln t,\ t>0,\ y\!\left(\ln\frac2\pi\right)=\frac\pi2$，则 $y(x)=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+置 $t=e^{-x}$、$Y(t)=y(-\ln t)$。
+由 $y'=-tY'$、$y''=tY'+t^2Y''$ 得 $Y''+Y=t$。
+因此 $Y=t+C_1\cos t+C_2\sin t$。
+给定点对应 $t=\pi/2$，故 $C_2=0$。原题只给一个初值，
+解为 $\boxed{y(x)=e^{-x}+C_1\cos(e^{-x}),\ C_1\in\mathbb R}$。
+逐一代回 $Y''+Y=t$ 和 $Y(\pi/2)=\pi/2$ 均成立。
+又在 $x_0=\ln(2/\pi)$ 有 $y'(x_0)=-\tfrac{\pi}{2}(1-C_1)$，
+因此再给定该点斜率才可唯一确定 $C_1$。
+\end{solution}
+
+
+
+\problem{强化高数第15章 35}{90}
+已知某三阶常系数齐次线性微分方程有两个特解，分别为
+\[
+e^{-x/2}\cos\frac{\sqrt3}{2}x
+\quad\text{与}\quad e^x,
+\]
+则该微分方程为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+题给实特解
+\(e^{-x/2}\cos(\sqrt3 x/2)\) 强制有
+共轭特征根 \(-1/2\pm i\sqrt3/2\)，
+\(e^x\) 强制根 \(1\)。
+最低三阶常系数齐次特征多项式为
+\[
+\bigl(\lambda^2+\lambda+1\bigr)(\lambda-1)
+=\lambda^3-1.
+\]
+因此微分方程是
+\(\boxed{y'''-y=0}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 36}{90}
+若某三阶常系数齐次线性微分方程具有特解 $y=2xe^x$ 与 $y=3e^{-2x}$，
+则该微分方程为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y'''-y''-4y'+4y=0$
+\item $y'''+3y''-4y=0$
+\item $y'''+2y''-y'-2y=0$
+\item $y'''-3y'+2y=0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+出现特解 \(2xe^x\) 要求特征根 \(1\) 至少二重，
+出现 \(3e^{-2x}\) 要求根 \(-2\)。
+三阶方程的特征多项式必须是
+\[
+(\lambda-1)^2(\lambda+2)
+=\lambda^3-3\lambda+2.
+\]
+故方程为
+\(\boxed{y'''-3y'+2y=0}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 37}{90}
+设函数 $f(x)$ 在 $[0,+\infty)$ 上连续，在 $(0,+\infty)$ 上可导，$f(0)=0$，
+且存在反函数，其反函数为 $g(x)$。若
+\[
+\int_0^{f(x)}g(t)\,\mathrm dt+\int_0^x f(t)\,\mathrm dt=xe^x-e^x+1,
+\]
+求 $f(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+设
+\[
+H(x)=\int_0^{f(x)}g(t)\,\mathrm dt+\int_0^x f(t)\,\mathrm dt .
+\]
+连续单射 \(f\) 在区间上严格单调，因此 \(g\) 在其像上连续。
+由有向积分的微积分基本定理及 \(g(f(x))=x\)，对 \(x>0\) 有
+\(H'(x)=xf'(x)+f(x)=(xf(x))'\)。
+两者在 \(x=0\) 的值均为零，故 \(H(x)=xf(x)\)。
+与题设比较得
+\[
+\boxed{f(x)=e^x-\frac{e^x-1}{x}\quad(x>0),\qquad f(0)=0}.
+\]
+由 \(f(x)=x/2+O(x^2)\) 知在零点连续。
+此外，
+\(x^2 f'(x)=e^x(x^2-x+1)-1\)，右端从零出发且导数
+\(e^x(x^2+x)>0\)，故 \(f\) 严格增加，有连续反函数。
+由已证明的积分恒等式，此候选满足原积分条件。
+\end{solution}
+
+
+
+\problem{强化高数第15章 38}{90}
+微分方程 $y'+xy=e^{-x^2/2}$ 满足 $y(0)=0$ 的积分曲线的拐点个数为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1$\qquad\item $2$\qquad\item $3$\qquad\item $4$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+方程 \(y'+xy=e^{-x^2/2}\) 的积分因子
+\(e^{x^2/2}\) 给
+\((e^{x^2/2}y)'=1\)。
+由 \(y(0)=0\)，
+\[
+y(x)=xe^{-x^2/2},\qquad
+y''(x)=x(x^2-3)e^{-x^2/2}.
+\]
+二阶导数在 \(-\sqrt3,0,\sqrt3\) 处均变号，
+所以有 \(\boxed{3}\) 个拐点，选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 39}{90}
+若微分方程 $y'+py=e^{qx}$ 的任何积分曲线均有拐点，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $p+q>0$
+\item $p+q<0$
+\item $p=-q\ne0$
+\item $p+q\ne0,\ pq\ne0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(p+q\ne0\)，方程通解为
+\[
+y=C e^{-px}+\frac{e^{qx}}{p+q}.
+\]
+取 \(C=0\)，则第二导数不变号
+（\(q=0\) 时该特解为常数），
+所以不可能每一条积分曲线都有拐点。
+若 \(p+q=0\)，方程为共振情形，
+\[
+y=e^{qx}(C+x),\qquad q=-p.
+\]
+当 \(q\ne0\) 时，
+\(y''=q^2e^{qx}(x+C+2/q)\)，
+对任意 \(C\) 均有一个且仅一个简单零点，
+确有拐点。若 \(q=0\)，则所有解都是直线，
+没有严格拐点。
+因此必要充分条件
+\[
+\boxed{p=-q\ne0},
+\]
+选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 40（1）}{90}
+设当 $x>-1$ 时，可微函数 $f(x)$ 满足
+\[
+f'(x)+f(x)=\frac1{x+1}\int_0^x f(t)\,\mathrm dt.
+\]
+求证 $f(x)$ 满足微分方程
+\[
+(x+1)y''+(x+2)y'=0.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+设 \(F(x)=\int_0^xf(t)\,\mathrm dt\)，
+原式 \(f'+f=F/(x+1)\) 等价于
+\[
+(x+1)(f'+f)=F(x),\quad x>-1.
+\]
+两边求导得
+\[
+(x+1)(f''+f')+f'+f=f,
+\]
+所以
+\[
+\boxed{(x+1)f''+(x+2)f'=0}.
+\]
+原积分方程右端可导，足以使 \(f\) 的所需二阶导数存在；
+并未无根据预先假设更高阶光滑性。
+\end{solution}
+
+
+
+\problem{强化高数第15章 40（2）}{90}
+设当 $x>-1$ 时，可微函数 $f(x)$ 满足
+\[
+f'(x)+f(x)=\frac1{x+1}\int_0^x f(t)\,\mathrm dt.
+\]
+若 $f(0)=1,\ f'(0)=-1$，则对任意 $x\ge0$，证明
+\[
+e^{-x}\le f(x)\le1.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+由第一问令 \(u=f'\)，在 \(x\ge0\) 上
+\[
+u'+\left(1+\frac1{x+1}\right)u=0.
+\]
+初值 \(f'(0)=-1\) 使
+\[
+f'(x)=-\frac{e^{-x}}{x+1},\qquad
+f(x)=1-\int_0^x\frac{e^{-t}}{1+t}\,\mathrm dt.
+\]
+因为被积函数非负，立即得 \(f(x)\le1\)。
+又
+\[
+f(x)-e^{-x}=
+\int_0^x e^{-t}\left(1-\frac1{1+t}\right)\mathrm dt\ge0.
+\]
+故对一切 \(x\ge0\)，
+\[
+\boxed{e^{-x}\le f(x)\le1}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 41}{90}
+求微分方程
+\[
+\frac{\mathrm d^2y}{\mathrm dx^2}=2y(y-a)(2y-a)
+\]
+满足条件 $y(0)=1,\ y'(0)=\sqrt2(1-a)$ 的解，其中 $x>0$，常数 $a>1$。
+\end{tcolorbox}
+
+\begin{solution}
+观察题设非线性方程
+\(y''=2y(y-a)(2y-a)\) 有一阶积分分支
+\[
+y'=\sqrt2\,y(y-a),
+\]
+因为对其求导恰得
+\(y''=2y(y-a)(2y-a)\)。
+当 \(y(0)=1\) 时，此分支初始导数
+\(\sqrt2(1-a)\) 正好满足原印条件。
+原二阶方程右端为多项式，满足局部唯一性，
+故该分支就是给定初值问题的唯一解。
+分离变量
+\[
+\frac{\mathrm dy}{y(y-a)}=\sqrt2\,\mathrm dx,\quad
+\frac1a\ln\left|\frac{y-a}{y}\right|=\sqrt2x+C,
+\]
+由 \(y(0)=1\)、\(a>1\) 得
+\((y-a)/y=(1-a)e^{a\sqrt2x}\)，所以
+\[
+\boxed{y(x)=\frac{a}{1+(a-1)e^{a\sqrt2x}}},\quad x>0.
+\]
+正分母使该解在全部要求区间有定义。
+\end{solution}
+
+
+
+\problem{强化高数第15章 42}{90}
+求二阶微分方程 $y''-y'=e^{2x}$ 满足条件 $y(0)=\frac12,\ y'(0)=1$ 的解。
+\end{tcolorbox}
+
+\begin{solution}
+原方程 \(y''-y'=e^{2x}\) 的齐次解为
+\(C_1+C_2e^x\)，取特解 \(e^{2x}/2\)。
+由 \(y(0)=1/2,\ y'(0)=1\) 得
+\(C_1+C_2=0,\ C_2+1=1\)，
+所以 \(C_1=C_2=0\)。
+因此
+\[
+\boxed{y(x)=\frac12e^{2x}}.
+\]
+\end{solution}
+
+
+
+\problem{强化高数第15章 43}{90}
+微分方程 $xy''-y'=x$ 的通解是 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\ne0\)，记 \(p=y'\)，则 \(xp'-p=x\)，从而 \((p/x)'=1/x\)。
+积分得 \(p=x\ln|x|+Cx\)，再积分得到
+\[
+\boxed{y(x)=\tfrac12 x^2\ln|x|+C_1x^2+C_2}.
+\]
+此为任一不跨过 \(0\) 的区间上的通解。若要求解二阶可导地跨过 \(0\)，
+原方程在 \(0\) 给出 \(y'(0)=0\)，但任一侧的
+\([y'(x)-y'(0)]/x=\ln|x|+C\) 均趋于 \(-\infty\)，
+故不存在这样的二阶可导延拓。
+
+若仅要求将两条解支拼成 \(C^1\) 函数，
+两侧的 \(C_2\) 必须相同并作为 \(y(0)\)，但 \(C_1\) 可独立选取。
+因为 \(x^2\ln|x|\to0\) 且 \(x\ln|x|\to0\)，这样的拼接确有 \(y'(0)=0\)。
+这仍不能消除二阶差商中的 \(\ln|x|\) 发散。
+\end{solution}
+
+
+
+\problem{强化高数第15章 44}{90}
+已知函数 $y=y(x)$ 可导，将区间 $[0,x]$ 上以 $y=y(x)$ 为曲边的曲边梯形面积记为 $S$，
+在 $[0,x]$ 上的弧长记为 $aS$（$a>0$），且 $y(0)=1/a$，求曲线 $y=y(x)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+记 $L$ 为弧长函数。由曲边梯形面积关系得
+$L'(x)=a|y(x)|$。任意子区间的弧长至少等于其水平投影长度，
+故 $L'(x)\ge1$，由 $y(0)=1/a$ 和连续性知 $y(x)\ge1/a$。
+同理，弧长还不小于端点间的弦长，于是对 $x$ 处的差商取极限得
+\[
+  \sqrt{1+[y'(x)]^2}\le L'(x)=a y(x).
+\]
+因此 $y'(0)=0$（右导数），而且 $y$ 局部 Lipschitz。
+应用 Lipschitz 图像的弧长积分公式，
+得 $L'(x)=\sqrt{1+[y'(x)]^2}$ 几乎处处成立。
+为恢复逐点等式，取开集 $\{x:y(x)>1/a\}$ 的任一连通分支，
+置 $z(x)=\operatorname{arcosh}(a y(x))$。
+则 $z$ 可导且 $|z'|=a$ 几乎处处成立。
+由导数的 Denjoy--Clarkson 性质（如 M.~Zelený 的
+实分析讲义第7.4定理），若导数取值落在某一开区间，
+其取值落在该区间的点集必有正测度。
+取避开 $\{-a,a\}$ 的开区间即知 $|z'|=a$ 处处成立。
+在 $y=1/a$ 处弦长不等式给出 $y'=0$，所以全域均有
+\[
+ [y'(x)]^2=a^2y(x)^2-1.
+\]
+\textbf{非唯一性关键：}右端平方根形式
+$y'=\sqrt{a^2y^2-1}$ 在平衡值$y=1/a$
+处不满足局部Lipschitz条件，
+不能只报立即起升的双曲余弦特解。
+任取等待时间 $c\ge0$，定义
+\[
+ \boxed{y_c(x)=
+ \begin{cases}
+ \dfrac1a,&0\le x\le c,\\[3pt]
+ \dfrac1a\cosh\bigl(a(x-c)\bigr),&x\ge c.
+ \end{cases}}
+\]
+两段在$x=c$函数值及一阶导数相同（均为$1/a,0$），
+故$y_c$在 $[0,\infty)$ 可导；并且
+\[
+\sqrt{1+y_c'^2}=
+\begin{cases}
+1,&x\le c,\\
+\cosh(a(x-c)),&x\ge c
+\end{cases}
+=a\,y_c(x).
+\]
+加上$x=0$时两边积分均为0，
+确证每个$c$都满足原题面积与弧长关系。
+此外常数解 $\boxed{y(x)\equiv1/a}$ 同样满足。
+
+\textbf{完备性证明：}任一满足条件的解均有
+$y\ge1/a$。在任何连通的开区间
+$y>1/a$ 上，$y'$ 从上述平方等式可知处处非零，
+结合导数的介值性，其符号不变。
+由$y(0)=1/a$，第一次离开平坦值只能上升；
+一旦上升就不能再回到$1/a$。
+故存在$c\ge0$，使前段平坦，
+而后段满足 $y'>0$ 及
+\[
+ \frac{dy}{\sqrt{a^2y^2-1}}=dx,\qquad y(c)=1/a.
+\]
+积分得
+$\operatorname{arcosh}(a y)=a(x-c)$，
+即前述$y_c$。若始终不离开，则为常数解。
+这给出原题仅要求可导时的\emph{全部解族}；
+除非附加例如“$y(x)>1/a$对一切$x>0$”
+等条件，否则不存在唯一的$y=\cosh(ax)/a$。
+\end{solution}
+
+
+
+\problem{强化高数第15章 45}{90}
+已知微分方程（I）的通解为
+\[
+y_1=e^x(C_1\cos2x+C_2\sin2x),
+\]
+微分方程（II）为 $y''+2y'+2y=0$，其通解记为 $y_2$。
+又曲线 $y_1$ 与 $y_2$ 在原点有公切线，且 $y_2-x$ 在 $x=\frac\pi2$ 处取得极值。
+求 $y_1$ 与 $y_2$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+因两曲线在原点有公切线，均经过 \((0,0)\)。
+方程（II）的通解为 \(e^{-x}(A\cos x+B\sin x)\)，故 \(A=C_1=0\)；
+共同斜率给 \(2C_2=B\)。
+令 \(g(x)=y_2(x)-x\)、\(s=\pi/2\)。若 \(g\) 在 \(s\) 取极值，
+则 \(g'(s)=0\)，即 \(-Be^{-s}=1\)，所以 \(B=-e^s\)。
+于是唯一候选为
+\[
+y_2=-e^{s-x}\sin x,\qquad y_1=-\tfrac12e^{s+x}\sin 2x.
+\]
+但在 \(s\)，\(y_2(s)=-1,y_2'(s)=1\)。由方程（II）得
+\(g''(s)=y_2''(s)=0\)，再对方程求导得 \(g'''(s)=y_2'''(s)=-2\)。
+因此 \(g(s+h)-g(s)=-h^3/3+o(h^3)\)，在两侧异号，
+说明 \(s\) 不是极值点。
+故按原印条件，\(\boxed{\text{不存在这样的两条曲线}}\)。
+若把“取得极值”改为“有驻点”，以上候选才满足改后的条件。
+\end{solution}
+
+
+
+\problem{强化高数第15章 46}{90}
+设曲线 $y=y(x)$ 过原点且在原点处与曲线 $y=\sin x$ 有公共切线，
+且函数 $y(x)$ 满足方程 $y''+4y'+4y=0$，则
+\[
+\int_0^{+\infty}y(x)\,\mathrm dx=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+二阶方程 \(y''+4y'+4y=0\)
+有重特征根 \(-2\)，所以
+\(y=e^{-2x}(A+Bx)\)。
+经过原点给 \(A=0\)；
+与 \(y=\sin x\) 在原点有公切线
+给 \(y'(0)=\cos0=1\)，所以 \(B=1\)。
+因此 \(y=xe^{-2x}\)，且
+\[
+\boxed{\int_0^\infty y(x)\,\mathrm dx
+=\int_0^\infty xe^{-2x}\,\mathrm dx=\frac14}.
+\]
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第91页}
+% 原归档标题：强化篇 第15章 微分方程：原题47（1）—52
+% 原PDF物理91页；只录题干，第49题附原生可编辑TikZ示意图。
+\problem{强化高数第15章 47（1）}{91}
+设位于坐标轴原点的甲追踪位于 $x$ 轴上点 $A(1,0)$ 处的乙，甲始终对准乙。
+已知乙以匀速 $v_0$ 沿平行于 $y$ 轴正向的方向前进，甲的速度是 $kv_0$（$k>0$）。
+设甲追踪乙的曲线方程为 $y=y(x)$。
+证明：
+\[
+k(1-x)y''=\sqrt{1+(y')^2},\qquad y(0)=0,\quad y'(0)=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+以 $\tau$ 表示时间。追上前 $x<1$，甲的速度指向乙 $(1,v_0\tau)$，
+故 $v_0\tau=y+(1-x)y'$。甲的速率为 $kv_0$，
+所以 $\mathrm d\tau/\mathrm dx=\sqrt{1+(y')^2}/(kv_0)$。
+将前式对 $x$ 求导即得
+$k(1-x)y''=\sqrt{1+(y')^2}$。甲起于原点，初始视线水平，
+因此 $y(0)=y'(0)=0$。
+\end{solution}
+
+
+
+\problem{强化高数第15章 47（2）}{91}
+设位于坐标轴原点的甲追踪位于 $x$ 轴上点 $A(1,0)$ 处的乙，甲始终对准乙。
+已知乙以匀速 $v_0$ 沿平行于 $y$ 轴正向的方向前进，甲的速度是 $kv_0$（$k>0$）。
+求 $k$ 为何值时甲可追上乙，并求出甲追上乙时的坐标。
+\end{tcolorbox}
+\begin{solution}
+令 $p=y'$。分离变量得
+$\operatorname{arsinh}p=-\ln(1-x)/k$，
+故 $\sqrt{1+p^2}=[(1-x)^{-1/k}+(1-x)^{1/k}]/2$。
+到达 $x=1$ 的时间有限当且仅当 $k>1$，此时
+\[
+\tau_*=\frac1{2kv_0}\left(\frac{k}{k-1}+\frac{k}{k+1}\right)
+=\frac{k}{v_0(k^2-1)}.
+\]
+因 $(1-x)p\to0$，由 $v_0\tau=y+(1-x)p$，
+甲乙在 $\boxed{(1,k/(k^2-1))}$ 相遇。$0<k\le1$ 时到达时间发散。
+
+追赶阶段两者的距离为
+\[
+d(x)=(1-x)\sqrt{1+p(x)^2}
+=\tfrac12[(1-x)^{1-1/k}+(1-x)^{1+1/k}].
+\]
+若 \(k>1\)，在有限时间到达 \(x=1\) 时该距离趋于零。
+当 \(k=1\) 时它反而趋于 \(1/2\)，且所需时间无限；若 \(0<k<1\)，距离最终趋于无穷。
+这说明仅凭横坐标趋于同一直线不能判断相遇。
+\end{solution}
+
+
+
+\problem{强化高数第15章 48}{91}
+设函数 $f(x)$ 在区间 $(0,+\infty)$ 上连续可导，且
+\[
+\lim_{x\to1}\frac{f(x)-1}{x-1}=\frac13.
+\]
+当 $x>0$ 时，曲线 $y=f(x)$ 上点 $(x,f(x))$ 处的切线在 $y$ 轴上的截距等于
+$\dfrac1x\int_0^x f(t)\,\mathrm dt$，求 $f(x)$ 的表达式。
+\end{tcolorbox}
+\begin{solution}
+极限条件给出 $f(1)=1$ 与 $f'(1)=1/3$。
+令 $F(x)=\int_0^x f(t)\,\mathrm dt$。切线的纵截距为
+$f(x)-xf'(x)$，故 $F=xf-x^2f'$。此式说明 $f'$ 可微，
+两侧求导得 $0=xf'+x^2f''$，即 $(xf')'=0$。
+所以 $\boxed{f(x)=1+\tfrac13\ln x}$（$x>0$）。
+零端点的反常积分收敛，直接计算
+$F=x(1+\tfrac13\ln x)-x/3$，满足原截距关系。
+\end{solution}
+
+
+
+\problem{强化高数第15章 49}{91}
+如图所示，设连续函数 $f(x)$（$0\le x<+\infty$）满足：
+① $f(0)=0,\ 0\le f(x)\le kx$（$k>0$）；
+② 平行 $y$ 轴的动直线 $MN$ 与曲线 $y=f(x)$ 及直线 $y=kx$ 分别交于 $P_1,P_2$；
+③ 曲线 $y=f(x)$ 与直线 $MN$、$x$ 轴所围图形的面积 $S$ 恒等于线段
+$P_1P_2$ 的长度。则 $f(x)$ 的表达式为（\quad）。
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.9cm,>=stealth]
+\fill[gray!25] (0,0) .. controls (1.5,0.05) and (2.5,.5) .. (3.3,.98) -- (3.3,0) -- cycle;
+\draw[->] (-.2,0)--(3.85,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,3.5) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (0,0)--(3.3,3.15) node[pos=.52,above left] {$y=kx$};
+\draw[thick] (0,0) .. controls (1.5,.05) and (2.5,.5) .. (3.3,.98);
+\draw (3.3,0) node[below] {$N$} --(3.3,3.15) node[above] {$M$};
+\node[right] at (3.3,.98) {$P_1$};
+\node[right] at (3.3,3.15) {$P_2$};
+\node[below left] at (1.7,.3) {$y=f(x)$};
+\node at (2.75,.27) {$S$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\Alph*)]
+\item $\dfrac k2(1-e^{-x})$
+\item $k(1-e^{-x})$
+\item $\dfrac k2(e^x-1)$
+\item $k(e^x-1)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+固定动直线横坐标 \(x\)。由 \(0\le f(x)\le kx\)，面积
+\(S=\int_0^x f(t)\,\mathrm dt\)，且 \(|P_1P_2|=kx-f(x)\)。
+因 \(f\) 连续，这个等式先推出 \(f\) 可导，再求导得到
+\(f'+f=k,\ f(0)=0\)。乘积分因子 \(e^x\) 可得
+\(\boxed{f(x)=k(1-e^{-x})}\)，选 \(\mathrm B\)。
+利用 \(0\le1-e^{-x}\le x\) 可验证约束，直接积分也得到
+\(\int_0^x f(t)\,\mathrm dt=k(x-1+e^{-x})=kx-f(x)\)。
+原印示意保留面积与线段的位置关系，实际解的二阶导数为 \(-ke^{-x}<0\)。
+\end{solution}
+
+
+
+\problem{强化高数第15章 50}{91}
+求一条凹曲线，已知其上任意一点处的曲率
+\[
+k=\frac1{2y^2\cos\alpha},
+\]
+其中 $\alpha$ 为该曲线在相应点处的切线的倾斜角（$\cos\alpha>0$），
+且该曲线在点 $(1,1)$ 处的切线水平。
+\end{tcolorbox}
+\begin{solution}
+采用 \(y''>0\) 的凹曲线约定，令 \(p=y'\)。
+因 \(\cos\alpha=(1+p^2)^{-1/2}\)，曲率条件给出
+\[
+p'=\frac{1+p^2}{2y^2},\qquad
+\bigl[\ln(1+p^2)\bigr]'=\frac{p}{y^2}=(-1/y)'.
+\]
+用 \(y(1)=1,\ p(1)=0\)，得到 \(\ln(1+p^2)=1-1/y\)。
+在经过 \((1,1)\) 的正值分支上，取
+\[
+\begin{aligned}
+y(p)&=\frac{1}{1-\ln(1+p^2)},\\
+x(p)&=1+\int_0^p \frac{2\,\mathrm ds}
+ {(1+s^2)[1-\ln(1+s^2)]^2},
+ & |p|&<\sqrt{e-1}.
+\end{aligned}
+\]
+其中 \(\mathrm dx/\mathrm dp>0\) 且
+\((\mathrm dy/\mathrm dp)/(\mathrm dx/\mathrm dp)=p\)，所以这是函数图像，
+并满足初始点、斜率和曲率条件。
+在两个参数端点 \(p=\pm\sqrt{e-1}\) 处，
+\(1-\ln(1+p^2)\) 有简单零点，因而 \(x(p)\) 的积分分别趋于
+\(-\infty\) 和 \(+\infty\)。故该表示给出了定义在整个实轴上的凹曲线。
+
+上述换算中，\(\cos\alpha=1/\sqrt{1+p^2}\) 取的是朝 \(x\) 增大方向的单位切向量
+的水平分量。若将“倾斜角”严格限定为 \([0,\pi)\) 的常用直线倾角，
+则题给 \(\cos\alpha>0\) 限制斜率 \(p\ge0\)，参数解只能用 \(p\ge0\) 的右支。
+正曲率和水平切线使 \(p\) 在切点两侧异号，因此在后一约定下不能要求两侧都满足原条件。
+\end{solution}
+
+
+
+\problem{强化高数第15章 51}{91}
+已知曲线 $y=y(x)$ 上点 $P(x,y)$（$y\ne0$）处的法线与 $x$ 轴、$y$ 轴的交点分别为
+$Q,R$，且 $|PR|=|RQ|$，且 $C$ 为任意常数，则曲线方程为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $2x^2+y^2=C$
+\item $x^2-2y^2=C$
+\item $x^2+2y^2=C$
+\item $2x^2-y^2=C$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由于 $P,Q,R$ 共线、$|PR|=|RQ|$ 且 $P\ne Q$，
+$R$ 是 $PQ$ 的中点，故 $Q=(-x,0)$、$R=(0,y/2)$。
+在两截点唯一的弧段，法线斜率为 $y/(2x)$，
+切线斜率为 $-2x/y$，所以 $(2x^2+y^2)'=0$。
+故 $\boxed{2x^2+y^2=C}$，选 A。
+取相应的 $y\ne0$ 弧段，并避开法线与坐标轴重合的位置。
+\end{solution}
+
+
+
+\problem{强化高数第15章 52}{91}
+求一条曲线 $L:y=y(x)$，其中 $y(x)$ 在 $(-\infty,+\infty)$ 上连续可微，
+并使得曲线 $L$ 上每一点处的切线与横轴交点的坐标等于切点横坐标的一半。
+\end{tcolorbox}
+\begin{solution}
+在横坐标为 \(x\) 处，切线经过 \((x/2,0)\) 当且仅当
+\(0=y(x)-(x/2)y'(x)\)，即 \(xy'=2y\)。
+对 \(x\ne0\)，此式等价于 \((y/x^2)'=0\)，故连续可微解为
+\[
+y(x)=
+\begin{cases}
+C_- x^2,&x<0,\\
+0,&x=0,\\
+C_+ x^2,&x>0 ,
+\end{cases}
+\]
+其中两个常数独立，且任一选取都满足 \(y'(0)=0\)。
+按“切线经过该点”理解，可取 \(\boxed{y=x^2}\)；
+在每个 \(x\ne0\) 处，其切线确实唯一交横轴于 \((x/2,0)\)。
+若要求在原点也有唯一交点，则任何候选的原点切线均与横轴重合，
+所以不存在满足该解释的全实轴曲线。
+\end{solution}
+

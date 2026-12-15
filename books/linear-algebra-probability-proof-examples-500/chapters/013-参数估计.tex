@@ -1,0 +1,212 @@
+% BEGIN ORIGINAL SOURCE: 025-参数估计-题面.tex
+\begin{ProofSection}{1.7.1}{未知参数的点估计}{213--215}
+
+\ProofProblem{1}{213}{在 \(n\) 次独立重复试验中，事件 \(A\) 出现 \(\nu_n\) 次，令 \(f_n=\nu_n/n\)。证明 \(f_n\) 是 \(p=P(A)\) 的无偏估计量和相合估计量。}
+
+\ProofProblem{2}{213}{设 \(\widehat\alpha_k=n^{-1}\sum_i X_i^k\)、\(\alpha_k=EX^k\) 为简单随机样本的第 \(k\) 阶样本原点矩和总体原点矩，所涉绝对矩有限。证明样本原点矩无偏且相合，固定有限多个样本矩的连续函数相合，并证明样本方差是总体方差的相合估计量。}
+
+\ProofProblem{3}{213}{设简单随机样本 \(X_1,\ldots,X_n\) 来自均值为 \(\mu\)、方差为 \(\sigma^2\) 的总体，\(n\ge2\)，且 \(D=[2(n-1)]^{-1}\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2\)。证明 \(ED=\sigma^2\) 和 \(\operatorname{Cov}(\bar X,X_i-\bar X)=0\)。}
+
+\ProofProblem{4}{213--214}{设估计量 \(\widehat\theta\) 有有限二阶矩。在固定其分布后，证明 \(E(\widehat\theta-E\widehat\theta)^2=\min_{c\in\mathbb R}E(\widehat\theta-c)^2\)。}
+
+\ProofProblem{5}{214}{设样本独立同分布、均值为 \(\mu\)、方差为 \(\sigma^2\)，\(\bar X=n^{-1}\sum_iX_i\)、\(\widetilde X=\sum_i w_iX_i\)，其中 \(w_i\ge0\)、\(\sum_iw_i=1\)。证明两者都是 \(\mu\) 的无偏估计，且 \(\bar X\) 的方差不超过 \(\widetilde X\) 的方差。}
+
+\ProofProblem{6}{214}{设样本是来自 \(\operatorname{Pois}(\lambda)\) 的简单随机样本，容量 \(n\ge2\)。\(\bar X\) 为样本均值，\(S^2\) 为修正样本方差。证明任意 \(\alpha\in[0,1]\) 下 \(T=\alpha\bar X+(1-\alpha)S^2\) 是 \(\lambda\) 的无偏估计。}
+
+\ProofProblem{7}{214}{设独立样本来自 \(\operatorname{Pois}(\lambda)\)，\(\lambda>0\)。证明样本均值为 \(\lambda\) 的有效估计量。
+\variant{} 若样本来自参数为 \(p\in(0,1)\) 的 0–1 分布，证明成功频率为 \(p\) 的有效估计量。}
+
+\ProofProblem{8}{214}{设简单随机样本来自 \(U(0,\theta)\)，\(\theta>0\)。证明 \(X_{(n)}=\max_i X_i\) 是 \(\theta\) 的相合估计量。}
+
+\ProofProblem{9}{214}{设 \(\widehat\theta_1,\widehat\theta_2\) 是 \(\theta\) 的独立无偏估计量，且 \(D\widehat\theta_1=2D\widehat\theta_2\)。在系数为常数且权重和为 1 的线性组合中求方差最小者。}
+
+\ProofProblem{10}{214--215}{设样本来自 \(U(\theta,\theta+1)\)，取 \(\widehat\theta_1=\bar X-1/2\)、\(\widehat\theta_2=X_{(1)}-1/(n+1)\)。证明它们无偏，并按样本量比较方差。}
+
+\ProofProblem{11}{215}{设大小为 \(N\) 的有限总体中，特征 \(A\) 的比例为 \(p\)。以 0–1 变量表示是否具备该特征，且 \(1\le n\le N\)、\(N\ge2\)。比较等概率有放回与不放回抽样得到的样本均值，证明二者无偏，并比较方差。}
+
+\ProofProblem{12*}{215}{设 \(\widehat\theta\) 是 \(\theta\) 的有效估计量，\(a\ne0\)、\(b\) 为常数。证明 \(\widehat T=a\widehat\theta+b\) 是 \(\tau=a\theta+b\) 的有效估计量。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.7.2}{求估计量的方法}{215--217}
+
+\ProofProblem{1}{215}{设 \(u=h(\theta)\)，且 \(h\) 在参数空间上有反函数。若 \(\widehat\theta\) 是 \(\theta\) 的最大似然估计量，证明 \(h(\widehat\theta)\) 是 \(u\) 的最大似然估计量。}
+
+\ProofProblem{2}{215--216}{设样本来自 \(U(\theta,\theta+1)\)，\(\theta\in\mathbb R\)。证明 \(X_{(1)}\)、\(X_{(n)}-1\) 和 \((X_{(1)}+X_{(n)}-1)/2\) 均为 \(\theta\) 的最大似然估计量。}
+
+\ProofProblem{3}{216}{设简单随机样本来自 \(B(m,p)\)，\(m\) 为已知正整数，\(p\in[0,1]\)。证明 \(p\) 的矩估计量和最大似然估计量均无偏。}
+
+\ProofProblem{4*}{216}{设容量为 \(n\) 的简单随机样本来自率参数为 \(\lambda>0\) 的指数分布。分别考虑 \(n=1\)、\(n>1\) 时最大似然估计量的期望。证明 \(\lambda\) 的最大似然估计量有偏，并给出由它构造的渐近有效无偏估计量。}
+
+\ProofProblem{5}{216}{设总体的概率质量为 \(P_\theta(X=x)=a_x\theta^x/f(\theta)\)（\(x=0,1,\ldots\)），其中 \(a_x\ge0\)、\(f(\theta)=\sum_{x\ge0}a_x\theta^x>0\)，\(\theta\) 位于幂级数正收敛域的内部。证明矩估计和内部最大似然估计满足 \(\bar X=\theta f'(\theta)/f(\theta)\)。}
+
+\ProofProblem{6}{216}{从 \(\{0,1,\ldots,N\}\) 中均匀有放回抽取 \(n\) 次。证明未知非负整数 \(N\) 的最大似然估计量为 \(\max_i X_i\)。}
+
+\ProofProblem{7}{216--217}{对 \(0<\theta<1\) 的对数级数分布，\(P(X=k)=-\theta^k/[k\ln(1-\theta)]\)（\(k\ge1\)）。证明 \(\widehat\theta=1-\widehat\alpha_1/\widehat\alpha_2\) 是由一阶、二阶原点矩之比得到的矩估计量。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.7.3}{正态总体参数的估计}{217--218}
+
+\ProofProblem{1}{217}{设简单随机样本来自 \(N(\mu,\sigma^2)\)，\(\sigma^2>0\)，样本容量 \(n\ge2\)。在样本未全部相同时，证明 \((\mu,\sigma^2)\) 的最大似然估计为 \((\bar X,S_0^2)\)，其中 \(S_0^2=n^{-1}\sum_i(X_i-\bar X)^2\)，并求 \(\sigma\) 的最大似然估计。}
+
+\ProofProblem{2}{217}{设两独立正态样本容量为 \(m,n\ge2\)，总体均值可不同，方差同为 \(\sigma^2>0\)，两组修正样本方差为 \(S_X^2,S_Y^2\)。证明 \(S_p^2=[(m-1)S_X^2+(n-1)S_Y^2]/(m+n-2)\) 无偏，并且在这三个估计量中方差最小。}
+
+\ProofProblem{3}{217}{设简单随机样本来自 \(N(\mu,\sigma^2)\)，\(\sigma^2>0\)、样本容量 \(n\ge2\)。证明样本均值为 \(\mu\) 的有效估计量，而修正与未修正样本方差都渐近有效地估计 \(\sigma^2\)。}
+
+\ProofProblem{4}{217--218}{设 \(X_1,X_2,X_3\) 来自 \(N(\mu,\sigma^2)\) 的简单随机样本。证明 \((X_1+X_2+X_3)/3\)、\((3X_2+2X_3)/5\)、\(X_1/2+X_2/3+X_3/6\) 均为 \(\mu\) 的无偏估计，并比较有效性。}
+
+\ProofProblem{5}{218}{设正态总体的标准差 \(\sigma_0>0\) 已知。设 \(0<\alpha<1\)。写出均值 \(\mu\) 的双侧等尾 \(1-\alpha\) 置信区间，并证明它的长度由样本量 \(n\) 决定（包括原题所举 \(0.95\)）。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.7.4}{非正态总体参数的区间估计}{218--219}
+
+\ProofProblem{1}{218}{设简单随机样本来自均值 \(\mu\)、有限正方差 \(\sigma^2\) 的总体，\(0<\alpha<1\)，\(S_n\) 为修正或未修正样本标准差。证明 \(\bar X_n\pm zS_n/\sqrt n\) 给出近似 \(1-\alpha\) 置信区间，其中 \(z=\Phi^{-1}(1-\alpha/2)\)。}
+
+\ProofProblem{2}{218}{设简单随机样本来自 \(\operatorname{Pois}(\lambda)\)，\(\lambda>0\)，设 \(0<\alpha<1\)，令 \(\widehat\lambda=\bar X\) 及 \(z=\Phi^{-1}(1-\alpha/2)\)。利用中心极限定理证明，\(\lambda\) 的近似 \(1-\alpha\) 置信区间端点是 \[v^2-(2\widehat\lambda+z^2/n)v+\widehat\lambda^2=0\] 的两个根。}
+
+\ProofProblem{3}{218--219}{设 \(\widehat p=\nu_n/n\) 为独立伯努利试验的成功频率，\(0<p<1\)、\(0<\alpha<1\)，\(z=\Phi^{-1}(1-\alpha/2)\)。证明参数 \(p\) 的近似 \(1-\alpha\) 置信区间可由方程 \[(n+z^2)v^2-(2n\widehat p+z^2)v+n\widehat p^2=0\] 的两根确定。}
+
+\ProofProblem{4}{219}{设简单随机样本来自 \(U(0,\theta)\)，\(\theta>0\)、\(0<\alpha<1\)，\(M=X_{(n)}\)。证明最大似然估计有偏，并证明 \[(M/(1-\alpha/2)^{1/n},\ M/(\alpha/2)^{1/n})\] 是置信度为 \(1-\alpha\) 的区间。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 025-参数估计-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{概率统计·第七章 参数估计}
+\fi
+% BEGIN ORIGINAL SOURCE: 026-参数估计-解析.tex
+\begin{SolutionSection}{1.7.1}{2.7.1}{未知参数的点估计}{452--463}
+
+\noindent\textbf{第 452–453 页方法提示}\enspace 无偏性要求 \(E_\theta T=\theta\)，相合性要求样本量增大时 \(T_n\xrightarrow{P}\theta\)。在正则一参数独立同分布模型中，若单个观测的费歇尔信息为 \(I(\theta)\)，无偏估计的方差下界为 \(1/[nI(\theta)]\)。达到等号的估计在该意义下有效。
+
+\ProofSolution{1}{将 \(\nu_n\) 写成 \(n\) 个独立伯努利变量的和，则 \(Ef_n=p\)、\(Df_n=p(1-p)/n\)。前式为无偏性，后式配合切比雪夫不等式给出依概率收敛。
+依概率收敛也可直接引用伯努利大数定律。\(p=0,1\) 时频率几乎必然等于 \(p\)。}
+
+\ProofSolution{2}{线性性给出 \(E\widehat\alpha_k=\alpha_k\)，对 \(X_i^k\) 应用弱大数定律得到相合性。有限维联合的依概率收敛由并集界得到，再用连续映射定理。未修正样本方差为 \(\widehat\alpha_2-\widehat\alpha_1^2\)，极限为 \(\alpha_2-\alpha_1^2\)；修正因子 \(n/(n-1)\to1\)。
+\checknote{原印第 454 页把连续函数的维数和样本容量都记为 \(n\)。这里维数固定，只有样本容量趋于无穷。}}
+
+\ProofSolution{3}{每个差的均值为零、方差为 \(2\sigma^2\)，故第一式成立。又 \(\operatorname{Cov}(\bar X,X_i)=\sigma^2/n=D(\bar X)\)，相减得到第二式。}
+
+\ProofSolution{4}{记 \(T=\widehat\theta\)。在样本分布固定时，\(E(T-ET)=0\)，故
+\[
+E(T-c)^2=E(T-ET)^2+(ET-c)^2.
+\]
+右侧第二项非负，且仅在 \(c=ET\) 时为零。
+\checknote{原印以参数 \(\theta\) 作最小化指标，且第 456 页最后一式把中心平方的期望误写为中心期望的平方。最小化是在固定分布下对确定性常数作的，所得最小值为 \(DT\)。}
+原印建议对照 1.6.1 第 4 题：一个用期望消掉中心化交叉项，另一个对给定样本用残差和为零消掉交叉项。}
+
+\ProofSolution{5}{期望均为 \(\mu\)。独立性得方差分别为 \(\sigma^2/n\) 和 \(\sigma^2\sum_iw_i^2\)。由柯西–施瓦茨，\(\sum_iw_i^2\ge1/n\)；若 \(\sigma^2>0\)，等号当且仅当权重相等。}
+
+\ProofSolution{6}{泊松总体的均值、方差均为 \(\lambda\)。又 \(E\bar X=\lambda\)、\(ES^2=\lambda\)，后式由样本中心平方和的期望为 \((n-1)\lambda\) 得到。线性组合的权重和为 1，所以无偏。}
+
+\ProofSolution{7}{单个观察值的得分为 \(X/\lambda-1\)，信息为 \(1/\lambda\)，故样本的克拉默–拉奥下界为 \(\lambda/n\)。样本均值无偏且方差恰为 \(\lambda/n\)，所以达到下界。
+\variant{} 伯努利变量的得分为 \((X-p)/[p(1-p)]\)，信息为 \(1/[p(1-p)]\)。频率无偏且方差为 \(p(1-p)/n\)，同样达到下界。}
+
+\ProofSolution{8}{因 \(X_{(n)}\le\theta\) 几乎必然，对 \(0<\varepsilon<\theta\)，\(P(|X_{(n)}-\theta|>\varepsilon)=(1-\varepsilon/\theta)^n\to0\)。当 \(\varepsilon\ge\theta\) 时偏差超过阈值的概率为零。
+\checknote{原解析的切比雪夫估计要先使 \(n\) 足够大，保证 \(\varepsilon-\theta/(n+1)>0\)。上面的最大值分布直接给出偏差概率。}
+\par\smallskip\noindent\textbf{原印矩方法}\enspace 最大值 \(M\) 的分布函数在 \([0,\theta]\) 上为 \((x/\theta)^n\)，故
+\[
+ EM=\frac{n\theta}{n+1},\qquad DM=\frac{n\theta^2}{(n+1)^2(n+2)}.
+\]
+对固定 \(\varepsilon>0\)，当 \(\theta/(n+1)<\varepsilon\) 时，可用 \(DM/[\varepsilon-\theta/(n+1)]^2\) 控制误差概率，该界趋零。}
+
+\ProofSolution{9}{在线性组合的权重和为 1 时，设第一权重为 \(w\)，其方差为 \([2w^2+(1-w)^2]D\widehat\theta_2\)。因 \(2w^2+(1-w)^2=3(w-1/3)^2+2/3\)，故可取权重 \((1/3,2/3)\)，最小方差为 \(2D\widehat\theta_2/3\)。若两方差均为零，则所有无偏组合方差均为零。}
+
+\ProofSolution{10}{因 \(X_{(1)}-\theta\) 的尾概率为 \((1-t)^n\)（\(0\le t\le1\)），由积分得到均值 \(1/(n+1)\)、方差 \(n/[(n+1)^2(n+2)]\)。样本均值的方差为 \(1/(12n)\)。两方差比较的符号由 \((n+1)^2(n+2)-12n^2=(n-1)(n^2-7n-2)\) 决定。因此 \(n=1\) 时方差相等，\(2\le n\le7\) 时第一估计方差较小，\(n\ge8\) 时第二估计方差较小。
+\checknote{原印称第二估计量总是更有效，缺少 \(n\ge8\) 的限制。}
+例如 \(n=2\) 时两方差依次为 \(1/24\) 与 \(1/18\)，直接否定原题不加样本容量限制的说法。
+由于 \(E\bar X=\theta+1/2\) 且 \(EX_{(1)}=\theta+1/(n+1)\)，题给两估计都无偏；比较方差就是比较均方误差。}
+
+\ProofSolution{11}{每个抽取位置的边缘均值为 \(p\)，故均无偏。有放回方差为 \(p(1-p)/n\)。不放回时，不同位置同时抽中该特征的概率是 \(Np(Np-1)/[N(N-1)]\)，协方差为 \(-p(1-p)/(N-1)\)。故样本均值方差为 \(\frac{p(1-p)}n\frac{N-n}{N-1}\)，不超过前者，且在 \(n>1,0<p<1\) 时严格较小。
+原印把不放回的特征计数写成超几何变量，参数为 \((N,Np,n)\)，方差为 \(np(1-p)(N-n)/(N-1)\)。再除以 \(n^2\) 同样得到结论。}
+
+\ProofSolution{12*}{无偏性由期望的线性性得到。任一 \(\tau\) 的无偏估计量 \(W\) 都对应 \(\theta\) 的无偏估计量 \((W-b)/a\)，方差比固定为 \(a^2\)，故最小方差性保持。若采用达到克拉默–拉奥下界定义有效性，则 \(I_\tau=I_\theta/a^2\)，方差和下界也同时乘 \(a^2\)。
+\checknote{原印第 463 页把费歇尔信息的自变量写成估计量。费歇尔信息按模型参数计算，新参数的信息记作 \(I_\tau(\tau)\)。}}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.7.2}{2.7.2}{求估计量的方法}{463--472}
+
+\noindent\textbf{第 463–464 页方法提示}\enspace 矩估计以样本矩代替总体矩。极大似然以样本联合密度或概率质量关于参数的最大点为估计。似然方程只给出可微内点的必要条件，还要检查边界与参数相关的样本支持。
+
+\ProofSolution{1}{新参数的似然为 \(L(h^{-1}(u))\)。遍历 \(u\) 的取值等同于遍历原参数，因此其最大值在 \(u=h(\widehat\theta)\) 取得。}
+
+\ProofSolution{2}{采用在端点赋值为 1 的密度版本。样本似然为 1 当且仅当 \(X_{(n)}-1\le\theta\le X_{(1)}\)，其余为零。来自该模型的样本几乎必然使此区间非空。三者分别是区间右端点、左端点和中点，均使似然最大。
+\checknote{原印第 465 页把样本极差下界写成 \(\theta\)。极差满足 \(0\le X_{(n)}-X_{(1)}\le1\)。}}
+
+\ProofSolution{3}{由 \(EX=mp\)，矩估计为 \(\bar X/m\)。设样本和为 \(S\)，则似然中含参数的因子为 \(p^S(1-p)^{nm-S}\)，最大值在 \(S/(nm)\) 处取得，边界样本也在相应端点取最大值。两者相同，期望为 \(p\)。
+\checknote{若把参数空间限制为 \((0,1)\)，全成功或全失败样本下似然只有上确界。这里采用闭参数空间处理端点。}}
+
+\ProofSolution{4*}{总和 \(T=\sum_i X_i\) 几乎必然为正，极大化 \(\lambda^ne^{-\lambda T}\) 得 \(\widehat\lambda=n/T\)。因 \(T\sim\Gamma(n,\lambda)\)，当 \(n>1\) 时 \(E(1/T)=\lambda/(n-1)\)，故 \(E\widehat\lambda=n\lambda/(n-1)\)；\(n=1\) 时期望无穷。取 \(\widetilde\lambda=(n-1)/T\) 则无偏。对 \(n>2\)，由 \(E(T^{-2})=\lambda^2/[(n-1)(n-2)]\)，求得 \(D\widetilde\lambda=\lambda^2/(n-2)\)。样本信息为 \(n/\lambda^2\)，方差与克拉默–拉奥下界的比趋于 1。
+当 \(n=2\) 时 \(\widetilde\lambda\) 仍无偏，但 \(E(T^{-2})=\infty\)，方差无穷。计算这些逆矩时，伽马密度乘 \(t^{-k}\) 后在零点附近与 \(t^{n-1-k}\) 同阶，因此仅在 \(n>k\) 时可积。
+按原印的伽马积分路线，\(E(T^{-k})=\lambda^k\Gamma(n-k)/\Gamma(n)\)（\(n>k\)）。未修正估计在 \(n>1\) 时的偏差为 \(\lambda/(n-1)\)；修正估计在 \(n>2\) 时的相对效率为 \((n-2)/n\)。}
+
+\ProofSolution{5}{在收敛域内部逐项求导，得到 \(E_\theta X=\theta f'(\theta)/f(\theta)\)。另一方面令 \(\eta=\ln\theta\)，样本对数似然的导数为 \(n(\bar X-E_\theta X)\)，二阶导数为 \(-nD_\theta(X)\le0\)。因此内部极大点满足同一矩方程；在非退化模型中该方程的内部解唯一且确为最大点。若无内部解，最大值可能在边界或仅有上确界。
+\checknote{原印只列似然方程，驻点是否存在、是否为最大点还需检查。比如泊松样本全为零时，\(\bar X=0\)，在参数空间 \((0,\infty)\) 中无解，似然的上确界在 \(\theta\downarrow0\) 时逼近。}
+\par 原印的两个例子可直接代入。泊松族 \(f(\theta)=e^\theta\)，内部方程为 \(\theta=\bar X\)。若每次观察为 \(B(m,p)\)，以 \(\theta=p/(1-p)\) 参数化时 \(f(\theta)=(1+\theta)^m\)，方程化为 \(\bar X=m\theta/(1+\theta)=mp\)。\checknote{第 469 页归一化的级数应从 \(x=0\) 开始。}}
+
+\ProofSolution{6}{记样本最大值为 \(m\)。似然在 \(N<m\) 时为零，在 \(N\ge m\) 时为 \((N+1)^{-n}\)，后者随 \(N\) 严格递减，故最大值在 \(m\) 取得。}
+
+\ProofSolution{7}{由几何级数及其导数，\(EX=-\theta/[(1-\theta)\ln(1-\theta)]\)，\(EX^2=-\theta/[(1-\theta)^2\ln(1-\theta)]\)。故 \(EX/EX^2=1-\theta\)，将总体矩换成样本矩得式。样本全为 1 时，矩方程在开参数空间内无解，按连续延拓可取边界值 0。其余样本的估计在 \((0,1)\) 内。}
+
+\end{SolutionSection}
+
+\begingroup\let\proofsectionspace\relax
+\begin{SolutionSection}{1.7.3}{2.7.3}{正态总体参数的估计}{472--477}
+
+\ProofSolution{1}{对任意固定正方差，由 \(\sum_i(X_i-\mu)^2=n S_0^2+n(\bar X-\mu)^2\) 可知似然在 \(\mu=\bar X\) 取得最大值。以 \(v=\sigma^2\) 表示方差，剖面对数似然对 \(v\) 的导数为 \(n(S_0^2-v)/(2v^2)\)，由正到负，故最优值是 \(S_0^2\)。标准差估计由参数变换得 \(S_0\)。
+\checknote{样本全同时 \(S_0^2=0\) 不在参数空间内，似然在 \(\sigma^2\downarrow0\) 时无界。对 \(n\ge2\) 的非退化正态样本，此事件概率为零。}
+原解析还讨论了修正样本标准差 \(S\)。因为 \(ES^2=\sigma^2\) 且 \(S^2\) 非常数，严格的詹森不等式给出 \(ES<\sigma\)。
+\checknote{原印第 473–474 页称样本量较大时可视为无偏。精确结论是每个有限 \(n\ge2\) 均有 \(ES<\sigma\)，而 \(S\xrightarrow{P}\sigma\) 且 \(ES^2=\sigma^2\) 给出 \(ES\to\sigma\)。后一步可由二阶矩一致有界推出一致可积性。}}
+
+\ProofSolution{2}{有 \((m+n-2)S_p^2/\sigma^2\sim\chi^2_{m+n-2}\)，故 \(ES_p^2=\sigma^2\)、\(D(S_p^2)=2\sigma^4/(m+n-2)\)。单组样本方差的方差分别为 \(2\sigma^4/(m-1)\)、\(2\sigma^4/(n-1)\)，均较大。}
+
+\ProofSolution{3}{记 \(v=\sigma^2\)。单个观察值关于 \(\mu,v\) 的得分分别为 \((X-\mu)/v\) 和 \(((X-\mu)^2-v)/(2v^2)\)。利用中心正态的二、三、四阶矩 \(v,0,3v^2\)，样本的费歇尔信息矩阵为 \(\operatorname{diag}(n/v,n/(2v^2))\)，两个参数同时未知时交叉项也为零。样本均值无偏，方差 \(v/n\) 达到对应的克拉默–拉奥下界。
+因为 \((n-1)S^2/v=nS_0^2/v\sim\chi^2_{n-1}\)，有
+\[
+\begin{aligned}
+ES^2&=v,                 & D(S^2)&=\frac{2v^2}{n-1},\\
+ES_0^2&=\frac{n-1}{n}v, & D(S_0^2)&=\frac{2(n-1)}{n^2}v^2.
+\end{aligned}
+\]
+从而未修正方差的均方误差为 \((2n-1)v^2/n^2\)，与修正方差的均方误差 \(2v^2/(n-1)\) 均同阶于信息下界，且除以 \(2v^2/n\) 的比值均趋于 1。由独立正态平方和的中心极限定理，两种估计量的 \(\sqrt n\) 标准化误差均依分布趋于 \(N(0,2v^2)\)。
+\checknote{原印第 476 页把 \(nS_0^2/v\) 的自由度写成 \(n\)，继而误称 \(S_0^2\) 无偏。该页展开方差参数得分的平方时，交叉项应取负号。}
+若总体均值 \(\mu\) 已知，另一个估计 \(n^{-1}\sum_i(X_i-\mu)^2\) 才有自由度 \(n\) 的卡方表示并达到方差信息下界；原题使用的是估计出来的 \(\bar X\)。}
+
+\ProofSolution{4}{三组权重的和均为 1，故均无偏。各方差为 \(\sigma^2\) 乘相应权重的平方和，三者分别为 \[\frac{\sigma^2}{3},\qquad \frac{13\sigma^2}{25},\qquad \frac{7\sigma^2}{18}.\]当方差正时，从方差最小到最大依次为第一、第三、第二个估计量。}
+
+\ProofSolution{5}{令 \(z=\Phi^{-1}(1-\alpha/2)\)。由 \(\sqrt n(\bar X-\mu)/\sigma_0\sim N(0,1)\)，得到区间 \((\bar X-z\sigma_0/\sqrt n,\bar X+z\sigma_0/\sqrt n)\)。长度为 \(2z\sigma_0/\sqrt n\)，固定置信度和总体标准差后只随 \(n\) 变化。取 \(\alpha=0.05\) 时 \(z\approx1.96\)。
+若要求区间长度不超过 \(L_0>0\)，最小正整数样本量为 \(\lceil(2z\sigma_0/L_0)^2\rceil\)。}
+
+\end{SolutionSection}
+\endgroup
+
+\begin{SolutionSection}{1.7.4}{2.7.4}{非正态总体参数的区间估计}{478--483}
+
+\ProofSolution{1}{由中心极限定理及 \(S_n\xrightarrow{P}\sigma\)，斯卢茨基定理给出 \(\sqrt n(\bar X_n-\mu)/S_n\xrightarrow{d}N(0,1)\)。事件该统计量绝对值小于 \(z\) 的概率趋于 \(1-\alpha\)，将不等式对 \(\mu\) 求解即得。样本标准差为零的事件概率趋于零。
+\checknote{总体方差必须为正。若总体恒等于 \(\mu\)，则 \(S_n=0\) 恒成立，写成开区间时为空集。}}
+
+\ProofSolution{2}{对固定 \(\lambda>0\)，由中心极限定理，\(\sqrt n(\widehat\lambda-\lambda)/\sqrt\lambda\xrightarrow{d}N(0,1)\)。该统计量的绝对值小于 \(z\) 的事件等价于 \((\widehat\lambda-\lambda)^2<z^2\lambda/n\)。把 \(\lambda\) 视为待反演的参数 \(v>0\)，得到题给二次式小于零。设 \(c=z^2/n\)，判别式 \(c(4\widehat\lambda+c)>0\)，两根为
+\[
+\widehat\lambda+\frac{c}{2}\ \pm\ z\sqrt{\frac{\widehat\lambda}{n}+\frac{z^2}{4n^2}}.
+\]
+所求区间为两根之间与 \((0,\infty)\) 的交。若 \(\widehat\lambda=0\)，两根为 \(0,c\)。由于标准正态在 \(\pm z\) 无原子，覆盖概率趋于 \(1-\alpha\)。由 \(\widehat\lambda\xrightarrow{P}\lambda>0\)，端点的一阶近似为 \(\widehat\lambda\pm z\sqrt{\widehat\lambda/n}\)，误差为 \(O_P(n^{-1})\)。
+\checknote{原印第 479 页首次列二次式时常数项漏写平方，第 480 页根式误用 \(4\widehat\lambda^2/n\)，应为 \(4\widehat\lambda/n\)。}}
+
+\ProofSolution{3}{由棣莫弗–拉普拉斯定理，\(\sqrt n(\widehat p-p)/\sqrt{p(1-p)}\) 近似标准正态。绝对值小于 \(z\) 等价于 \(n(\widehat p-p)^2<z^2p(1-p)\)，展开得到所给二次式小于零。区间为两根中间与 \((0,1)\) 的交。判别式为 \(z^4+4nz^2\widehat p(1-\widehat p)>0\)，故包括边界样本在内均有两相异根。
+当 \(0<\widehat p<1\) 时，二次式在 \(v=0,1\) 为正，在 \(v=\widehat p\) 为负，故两根均在 \((0,1)\)。当 \(\widehat p=0\) 或 \(1\) 时，其中一个根为相应边界点。对任一固定 \(p\in(0,1)\)，反演事件的概率由连续正态极限趋于 \(1-\alpha\)。
+显式端点也可写为
+\[
+ \frac{2n\widehat p+z^2\ \pm\ \sqrt{z^4+4nz^2\widehat p(1-\widehat p)}}
+      {2(n+z^2)}.
+\]
+对于固定 \(p\in(0,1)\)，\(\widehat p\xrightarrow{P}p\)，故原印的一阶展开为 \(\widehat p\pm z\sqrt{\widehat p(1-\widehat p)/n}+O_P(n^{-1})\)。}
+
+\ProofSolution{4}{按照在区间端点也取 \(1/\theta\) 的密度版本，似然为 \(\theta^{-n}\mathbf1_{\{\theta\ge M\}}\)，当 \(M>0\) 时最大值在 \(M\) 取得。\(M=0\) 的事件在模型下概率为零。\(M/\theta\) 的分布函数在 \([0,1]\) 为 \(u^n\)，故 \(EM=n\theta/(n+1)\)，偏差为负。枢轴量 \((M/\theta)^n\) 服从 \(U(0,1)\)，其落在 \((\alpha/2,1-\alpha/2)\) 的概率为 \(1-\alpha\)。对 \(\theta\) 解此不等式得到给定区间。
+原印还给出无偏估计 \((n+1)M/n\)。反演枢轴事件时，\(M/\theta\) 的上、下分位数分别成为置信区间的下、上端点的分母。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 026-参数估计-解析.tex

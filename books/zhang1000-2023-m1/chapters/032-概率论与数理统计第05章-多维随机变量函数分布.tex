@@ -1,0 +1,492 @@
+% >>> SOURCE chapters/概率论与数理统计/138-第五章多维函数强化选择1至5填空6至8解答9至13物理142至143页.tex
+\section{概率论与数理统计第五章：多维随机变量函数的分布·强化选择1—5、填空6—8、解答9—13（原PDF物理142—143页）}
+\problem{概率论与数理统计·第五章·强化训练·选择(1)}{142}
+已知随机变量 $(X_1,X_2)$ 的概率密度为 $f_1(x_1,x_2)$，设 $Y_1=2X_1,\ Y_2=\frac13X_2$，则 $(Y_1,Y_2)$ 的概率密度为（　）。
+\begin{itemize}
+\item[(A)] $f_1(\frac{y_1}{2},3y_2)$；
+\item[(B)] $\frac32 f_1(\frac{y_1}{2},3y_2)$；
+\item[(C)] $f_1(2y_1,\frac{y_2}{3})$；
+\item[(D)] $\frac23 f_1(2y_1,\frac{y_2}{3})$。
+\end{itemize}
+\end{tcolorbox}
+\begin{solution}
+逆变换是 $x_1=y_1/2,\ x_2=3y_2$，其Jacobian行列式为 $(1/2)\cdot3=3/2$。由二维密度变换公式，
+\[
+\boxed{f_2(y_1,y_2)=\frac32 f_1\!\left(\frac{y_1}2,3y_2\right)}
+\]
+故选B。独立与否均不影响该结论。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·选择(2)}{142}
+设随机变量 $X,Y$ 独立同分布，且 $X$ 的分布函数为 $F(x)$，则 $Z=\min\{X,Y\}$ 的分布函数为（　）。
+\begin{itemize}
+\item[(A)] $F^2(z)$；
+\item[(B)] $F(x)F(y)$；
+\item[(C)] $1-[1-F(z)]^2$；
+\item[(D)] $[1-F(x)][1-F(y)]$。
+\end{itemize}
+\end{tcolorbox}
+\begin{solution}
+由 $\{Z>z\}=\{X>z,Y>z\}$ 及独立性，$P(Z>z)=[1-F(z)]^2$，故
+$\boxed{F_Z(z)=1-[1-F(z)]^2}$，选C。无需连续性假设。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·选择(3)}{142}
+某并联系统由三个元件构成，三个元件同时开始工作。第一元件寿命 $X$（小时）服从参数为 $\lambda>0$ 的指数分布，第二元件寿命 $Y$（小时）服从参数为 $\mu,\sigma^2$（$\sigma>0$）的正态分布，第三元件工作2小时即停止；三元件工作相互独立。记系统寿命为 $Z$，则 $F_Z(z)$（　）。
+\begin{itemize}
+\item[(A)] 连续；\item[(B)] 恰有一个间断点；\item[(C)] 恰有两个间断点；\item[(D)] 恰有三个间断点。
+\end{itemize}
+\end{tcolorbox}
+\begin{solution}
+并联系统只在全部元件停止时结束，因此 $Z=\max\{X,Y,2\}$。$z<2$ 时 $F_Z(z)=0$；$z\ge2$ 时由独立性
+$F_Z(z)=F_X(z)F_Y(z)=(1-e^{-\lambda z})\Phi((z-\mu)/\sigma)$。在 $z=2$，右侧为严格正值，而左极限为0，因而恰在2处有一次跳跃；$z>2$处连续。故选$\boxed{\mathrm B}$。正态分布允许负值不改变这一数学结论。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·选择(4)}{142}
+设随机变量 $X,Y$ 相互独立，且 $X\sim N(0,1)$，$Y\sim B(n,p)$（$0<p<1$）。则 $X+Y$ 的分布函数（　）。
+\begin{itemize}
+\item[(A)] 为连续函数；\item[(B)] 恰有 $n+1$ 个间断点；\item[(C)] 恰有1个间断点；\item[(D)] 有无穷多个间断点。
+\end{itemize}
+\end{tcolorbox}
+\begin{solution}
+设 $p_k=P(Y=k)=\binom nkp^k(1-p)^{n-k}$，则
+$F_{X+Y}(t)=\sum_{k=0}^n p_k\,\Phi(t-k)$，是有限个连续函数的线性组合，故处处连续。选$\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·选择(5)}{142}
+设随机变量 $X$ 与 $Y$ 相互独立，$X\sim B(1,\frac12)$，$Y$ 服从参数为1的指数分布，求 $P(X+Y\ge1)$：
+\begin{itemize}
+\item[(A)] $e^{-1}$；\item[(B)] $1-e^{-1}$；
+\item[(C)] $\frac12(1+e^{-1})$；
+\item[(D)] $\frac12(1-e^{-1})$。
+\end{itemize}
+\end{tcolorbox}
+\begin{solution}
+以 $X=1$、$X=0$ 分类：若 $X=1$，因 $Y\ge0$ 故必满足；若 $X=0$，要求 $Y\ge1$，概率为 $e^{-1}$。由全概率公式
+$P(X+Y\ge1)=\frac12+\frac12e^{-1}=\boxed{\frac12(1+e^{-1})}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·填空(6)}{143}
+二维随机变量 $(X,Y)$ 的分布律为
+\[
+\begin{array}{c|ccc}
+ &Y=1&Y=2&Y=3\\\hline
+X=0&\frac16&\frac19&\frac1{18}\\
+X=1&\frac13&\frac29&\frac19
+\end{array}.
+\]
+求 $Z=Y\cdot\min\{X,Y\}$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+表中 $Y\in\{1,2,3\}$，故 $\min(X,Y)=X$。$X=0$时 $Z=0$，概率 $\frac16+\frac19+\frac1{18}=\frac13$；$X=1$时 $Z=Y$，据该行读取概率。因此
+\[
+\boxed{P(Z=0)=\frac13,\quad P(Z=1)=\frac13,\quad
+P(Z=2)=\frac29,\quad P(Z=3)=\frac19}.
+\]
+四项相加为1。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·填空(7)}{143}
+设随机变量 $X,Y$ 相互独立，且都服从参数为1的指数分布，求 $Z=Y/X$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+$X,Y$ 几乎必然为正，故 $Z=Y/X>0$。若 $z>0$，利用独立性对 $X$ 积分，
+\[
+F_Z(z)=\int_0^\infty P(Y\le zx)e^{-x}\,dx
+=\int_0^\infty (1-e^{-zx})e^{-x}\,dx=1-\frac1{1+z}.
+\]
+若 $z\le0$，则 $F_Z(z)=0$；在 $z=0$ 连续。对 $z>0$ 求导得
+$\boxed{f_Z(z)=(1+z)^{-2}}$，其余处可取零。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·填空(8)}{143}
+二维随机变量 $(X,Y)$ 的概率密度为 $f(x,y)$，则随机变量 $(2X,Y+1)$ 的概率密度 $f_1(x,y)=$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+逆变换为 $X=x/2,\ Y=y-1$，Jacobian绝对值为 $1/2$。故 $\boxed{f_1(x,y)=\frac12 f(\frac{x}{2},y-1)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(9)(1))}{143}
+设 $(X,Y)$ 的联合概率密度
+\[
+f(x,y)=\begin{cases}2,&0<x<1,\ 0<y<x,\\0,&\text{其他}.\end{cases}
+\]
+求 $Z=X-2Y$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+作变换 $(x,y)\mapsto(x,z=x-2y)$，即 $y=(x-z)/2$，Jacobian绝对值为 $1/2$。在原区域内，$0<(x-z)/2<x$ 等价于 $-x<z<x$，且 $0<x<1$。故
+\[
+f_Z(z)=\int_{|z|}^1 2\cdot\tfrac12\,dx
+=\boxed{\begin{cases}1-|z|,&|z|<1,\\0,&\text{其他}.\end{cases}}
+\]
+归一化 $\int_{-1}^1(1-|z|)dz=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(9)(2))}{143}
+沿用第9题联合密度，求 $P(X\le\frac34\mid Y=\frac12)$。
+\end{tcolorbox}
+\begin{solution}
+对 $0<y<1$，边缘密度 $f_Y(y)=\int_y^1 2\,dx=2(1-y)$。当 $y=\frac12$ 时，$f_Y(1/2)=1$，条件密度 $f_{X\mid Y}(x\mid\frac12)=2$（$\frac12<x<1$）。故所求
+$\boxed{\int_{1/2}^{3/4}2\,dx=\frac12}$。由于 $Y$ 连续，这里条件于 $Y=1/2$ 按条件密度定义理解。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(10)(1))}{143}
+设 $(X,Y)$ 在区域
+$D=\{(x,y):0\le y\le1,\ -y\le x\le y\}$ 上均匀分布。求 $X,Y$ 各自的边缘概率密度。
+\end{tcolorbox}
+\begin{solution}
+区域面积 $\int_0^1 2y\,dy=1$，联合密度在$D$内为1。故
+\[
+\boxed{f_Y(y)=\begin{cases}2y,&0<y<1,\\0,&\text{其他},\end{cases}}\qquad
+\boxed{f_X(x)=\begin{cases}1-|x|,&|x|<1,\\0,&\text{其他}.\end{cases}}
+\]
+分别对固定$y$积分$x\in[-y,y]$，或对固定$x$积分$y\in[|x|,1]$即得。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(10)(2))}{143}
+沿用第10题均匀区域，求 $Z=X-Y$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+令 $z=x-y$，则 $x=z+y$，Jacobian为1。条件 $-y\le z+y\le y$ 给出 $-2y\le z\le0$。当 $-2<z<0$，可行的 $y$ 为 $-z/2\le y\le1$，从而
+\[
+\boxed{f_Z(z)=\begin{cases}1+\frac z2,&-2<z<0,\\0,&\text{其他}.\end{cases}}
+\]
+积分 $\int_{-2}^0(1+z/2)\,dz=1$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(11)(1))}{143}
+设 $(X,Y)$ 联合概率密度
+$f(x,y)=\begin{cases}A x^2y,&0\le x\le1,\ 0\le y\le1,\\0,&\text{其他},\end{cases}$，令 $Z=X^2+Y^2$。求常数 $A$。
+\end{tcolorbox}
+\begin{solution}
+归一化
+$1=A\int_0^1x^2dx\int_0^1 y\,dy=A\cdot\frac13\cdot\frac12$，所以 $\boxed{A=6}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(11)(2))}{143}
+沿用第11题的联合密度，求 $Z=X^2+Y^2$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，$f(x,y)=3x^2\cdot2y$（$0<x,y<1$），所以 $X,Y$ 相互独立。
+对 $U=X^2,V=Y^2$ 求导得 $f_U(u)=\tfrac32\sqrt u$、$f_V(v)=1$
+（各自在 $(0,1)$ 内，区间外为零），且 $U,V$ 独立。
+卷积对 $u$ 的积分限由 $0<u<1$、$0<z-u<1$ 确定。
+\[
+f_Z(z)=\int_{\max(0,z-1)}^{\min(1,z)}\tfrac32\sqrt u\,du
+=\boxed{\begin{cases}
+z^{3/2},&0<z<1,\\
+1-(z-1)^{3/2},&1\le z<2,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+这里积分公式用于 $0<z<2$，在 $z=1$ 两段的值均为 $1$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(12)(1))}{143}
+设联合概率密度
+$f(x,y)=\begin{cases}Ax+By,&0\le x\le1,\ 0\le y\le1-x,\\0,&\text{其他},\end{cases}$
+且 $P(Y>X)=\frac5{12}$，令 $Z=\min\{X,Y\}$。求常数 $A,B$。
+\end{tcolorbox}
+\begin{solution}
+在全支持域上，$x$、$y$ 两个单项的积分因对称相等，均为
+$\int_0^1 x(1-x)\,dx=1/6$，故归一化给出 $A+B=6$。
+在 $Y>X$ 对应的 $0<x<1/2,\ x<y<1-x$ 内，
+\[
+P(Y>X)=A\int_0^{1/2}x(1-2x)\,dx
+       +\frac{B}{2}\int_0^{1/2}\bigl((1-x)^2-x^2\bigr)\,dx
+       =\frac{A}{24}+\frac{B}{8}.
+\]
+由题给 $5/12$ 得 $A+3B=10$，与 $A+B=6$ 联立得 $\boxed{A=4,\ B=2}$。
+两个系数为正，故函数在支持域上非负，并满足归一化和指定概率。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(12)(2))}{143}
+沿用第12题联合密度及 $A=4,B=2$，求 $Z=\min\{X,Y\}$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+\(Z\) 的取值在 \([0,1/2]\) 内。对 \(0\le z\le1/2\)，
+\(Z>z\) 对应 \(x>z,y>z,x+y\le1\)。令 \(u=x-z,\ v=y-z,\ h=1-2z\)，
+则积分区域为 \(u,v\ge0,\ u+v\le h\)，且密度变成 \(4u+2v+6z\)。
+此三角形内 \(\iint1=h^2/2,\ \iint u=\iint v=h^3/6\)，故
+\[
+P(Z>z)=h^3+3zh^2=(1-2z)^2(1+z).
+\]
+该尾概率在 \(0,1/2\) 两端连续接上常数 \(1,0\)，所以无端点质量。
+在内部求负导数得
+\[
+\boxed{f_Z(z)=\begin{cases}3(1-4z^2),&0<z<1/2,\\0,&\text{其他}.\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(13)(1))}{143}
+设 $Y$ 服从参数为1的指数分布，且
+$X_k=\begin{cases}0,&Y\le k,\\1,&Y>k,\end{cases}\quad k=1,2$。
+求二维随机变量 $(X_1,X_2)$ 的概率分布。
+\end{tcolorbox}
+\begin{solution}
+$Y\le1$时$(X_1,X_2)=(0,0)$，概率 $1-e^{-1}$；$1<Y\le2$时为$(1,0)$，概率 $e^{-1}-e^{-2}$；$Y>2$时为$(1,1)$，概率$e^{-2}$；$(0,1)$不可能。故
+\[
+\boxed{\begin{array}{c|cc}&X_2=0&X_2=1\\\hline X_1=0&1-e^{-1}&0\\X_1=1&e^{-1}-e^{-2}&e^{-2}\end{array}}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·强化训练·解答(13)(2))}{143}
+沿用第13题条件，求 $Z=X_1-X_2$ 的概率分布。
+\end{tcolorbox}
+\begin{solution}
+仅 $1<Y\le2$ 时有$Z=1$，其余时$Z=0$。所以
+$\boxed{P(Z=1)=e^{-1}-e^{-2},\quad P(Z=0)=1-e^{-1}+e^{-2}}$，二者和为1。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/138-第五章多维函数强化选择1至5填空6至8解答9至13物理142至143页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/139-第五章巩固选择1至解答11物理144至145页.tex
+\section{概率论与数理统计第五章：巩固提高选择1、解答2—11（原PDF物理144—145页）}
+\problem{概率论与数理统计·第五章·巩固提高·选择(1)}{144}
+设 $(X,Y)$ 是二维连续型随机变量，以下各式均有意义：
+\[
+\begin{array}{ll}
+\text{①}\ E(XY)=E(X)\,E(Y),&\text{②}\ f_{X\mid Y}(x\mid y)=f_X(x),\\
+\text{③}\ P(X>x,Y>y)=1-F_X(x)F_Y(y),&
+\text{④}\ F_{X+Y}(z)=\displaystyle\int_{-\infty}^{+\infty}F_X(z-y)f_Y(y)\,dy.
+\end{array}
+\]
+若 $X$ 与 $Y$ 独立，则其中必成立的个数为（　）。（A）1；（B）2；（C）3；（D）4。
+\end{tcolorbox}
+\begin{solution}
+独立时①成立（题设已说各式有意义），②由联合密度分解成立，④由条件于$Y$的全概率积分成立。③错误，独立时应有
+$P(X>x,Y>y)=[1-F_X(x)][1-F_Y(y)]$，一般不等于$1-F_X(x)F_Y(y)$。恰有3个成立，选$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·选择(2)}{144}
+已知 $X_1,X_2,X_3$ 独立同分布，密度均为
+$f_i(x)=\begin{cases}2e^{-2x},&x>0,\\0,&x\le0,\end{cases}$（$i=1,2,3$）。
+令 $X=\max\{\min(X_1,X_2),X_3\}$，求 $x>0$ 时 $F_X(x)$。
+\end{tcolorbox}
+\begin{solution}
+令$M=\min(X_1,X_2)$，则$P(M>x)=P(X_1>x,X_2>x)=e^{-4x}$，所以$F_M(x)=1-e^{-4x}$。$M$与$X_3$独立，$X=\max(M,X_3)$，故
+$\boxed{F_X(x)=(1-e^{-4x})(1-e^{-2x}),\quad x>0}$；$x\le0$时为0。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(3)(1))}{144}
+已知 $(X,Y)$ 的联合密度
+$f(x,y)=\begin{cases}2e^{-(x+y)},&0<x<y,\\0,&\text{其他}.\end{cases}$
+令 $U=X,\ V=Y-X$。求 $X,Y$ 各自的边缘密度，并判断是否独立。
+\end{tcolorbox}
+\begin{solution}
+在$0<x<y$上积分：
+\[
+f_X(x)=\int_x^\infty 2e^{-(x+y)}dy=2e^{-2x}\quad(x>0),
+\]
+\[
+f_Y(y)=\int_0^y2e^{-(x+y)}dx=2e^{-y}(1-e^{-y})\quad(y>0).
+\]
+其余处两密度为0。若独立，联合密度应为边缘乘积，但在如$x>y>0$处联合密度为0而边缘乘积严格正，所以$\boxed{X,Y\text{不独立}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(3)(2))}{144}
+已知 $(X,Y)$ 的联合密度
+$f(x,y)=\begin{cases}2e^{-(x+y)},&0<x<y,\\0,&\text{其他}.\end{cases}$
+令 $U=X,\ V=Y-X$。求 $(U,V)$ 的联合分布函数，并判断 $U,V$ 是否独立。
+\end{tcolorbox}
+\begin{solution}
+反变换 \(x=u,\ y=u+v\) 的绝对雅可比为 \(1\)，且 \(0<x<y\) 对应 \(u>0,v>0\)。
+联合密度为 \(2e^{-2u-v}\)（\(u,v>0\)），其余处为零。
+积分得边缘密度分别为 \(2e^{-2u}\)（\(u>0\)）与 \(e^{-v}\)（\(v>0\)），
+乘积等于联合密度，故 \(U,V\) 独立。所求分布函数为
+\[
+\boxed{F_{U,V}(u,v)=
+\begin{cases}
+(1-e^{-2u})(1-e^{-v}),&u>0,\ v>0,\\
+0,&u\le0\text{ 或 }v\le0.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(4)}{144}
+设一元二次方程 $x^2-Xx+Y=0$ 的两个根相互独立，且都服从 $(0,2)$ 上的均匀分布。分别求随机变量 $X,Y$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+设两根为 $R_1,R_2$，则韦达定理给出 $X=R_1+R_2$、$Y=R_1R_2$，
+而 $(R_1,R_2)$ 在 $(0,2)^2$ 上的联合密度为 $1/4$。
+
+对于和，$0<x<4$ 时，既要 $0<r_1<2$，又要 $0<x-r_1<2$。
+所以卷积区间是 $(\max(0,x-2),\min(x,2))$，得
+\[
+\boxed{f_X(x)=\begin{cases}x/4,&0<x<2,\\
+(4-x)/4,&2\le x<4,\\0,&\text{其他}.\end{cases}}
+\]
+对于积，保留 $r_1$ 并令 $r_2=y/r_1$，逆变换雅可比绝对值为 $1/r_1$。
+由 $0<y/r_1<2$ 及 $0<r_1<2$，当 $0<y<4$ 时积分区间为 $(y/2,2)$。
+故 $f_Y(y)=\int_{y/2}^2(4r_1)^{-1}dr_1
+=\boxed{\tfrac14\ln(4/y)}$（$0<y<4$），区间外可取零。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(5)}{144}
+设 $X,Y$ 相互独立，均服从 $U(0,1)$，求 $Z=|X-Y|$ 的概率密度与 $P(-\frac12<X-Y<\frac12)$。
+\end{tcolorbox}
+\begin{solution}
+$(X,Y)$ 在单位正方形内联合均匀。对 $0\le z\le1$，
+事件 $|X-Y|>z$ 是两块互不重叠的角三角形，各有直角边长 $1-z$，
+故 $P(Z>z)=(1-z)^2$。所以 $F_Z(z)=1-(1-z)^2$（$0\le z\le1$）。
+两端与区间外的常值 $0,1$ 连续相接，求导得
+$\boxed{f_Z(z)=2(1-z),\ 0<z<1}$，其他处可取零。
+因为 $Z$ 无单点概率，$P(-1/2<X-Y<1/2)=F_Z(1/2)=\boxed{3/4}$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(6)(1))}{144}
+设 $(X,Y)$ 的联合密度
+$f(x,y)=\begin{cases}\frac12,&-1\le x\le1,\ 0\le y\le1,\\0,&\text{其他},\end{cases}$
+并令 $Z=|X|+Y$。求 $Z$ 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+$X\sim U[-1,1]$与$Y\sim U[0,1]$独立。$|X|$在$(0,1)$上均匀且与$Y$独立，故$Z$是两个独立$U(0,1)$之和，卷积为
+\[
+\boxed{f_Z(z)=\begin{cases}
+z,&0<z<1,\\
+2-z,&1\le z<2,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(6)(2))}{144}
+设 $(X,Y)$ 的联合密度
+$f(x,y)=\begin{cases}\frac12,&-1\le x\le1,\ 0\le y\le1,\\0,&\text{其他},\end{cases}$
+并令 $Z=|X|+Y$。求 $E(Z)$。
+\end{tcolorbox}
+\begin{solution}
+利用期望的线性性，
+$E(Z)=E|X|+EY=\int_{-1}^1|x|\,\frac12dx+\int_0^1y\,dy=\frac12+\frac12=\boxed1$。与第（1）问的密度积分结果一致。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(7)}{144}
+设 $X_1,\ldots,X_n$ 相互独立，且 $X_i$ 服从参数为 $\lambda_i>0$ 的指数分布，求 $P\{X_1=\min(X_1,\ldots,X_n)\}$。
+\end{tcolorbox}
+\begin{solution}
+同时取相同最小值的事件概率为0。以$X_1=x$为条件，其他变量均超过$x$的概率是$\prod_{i=2}^ne^{-\lambda_i x}$，因此
+\[
+P(X_1\text{最小})=\int_0^\infty\lambda_1e^{-\lambda_1x}\prod_{i=2}^ne^{-\lambda_i x}dx
+=\boxed{\frac{\lambda_1}{\lambda_1+\cdots+\lambda_n}}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(8)(1))}{144}
+设 $X_1\sim P(\lambda_1)$、$X_2\sim P(\lambda_2)$ 为相互独立的Poisson随机变量（$\lambda_i>0$）。证明 $X_1+X_2\sim P(\lambda_1+\lambda_2)$。
+\end{tcolorbox}
+\begin{solution}
+对$n=0,1,\ldots$，利用独立性及二项式公式，
+\[
+\begin{aligned}
+P(X_1+X_2=n)
+&=\sum_{k=0}^n\frac{e^{-\lambda_1}\lambda_1^k}{k!}\frac{e^{-\lambda_2}\lambda_2^{n-k}}{(n-k)!}\\
+&=\frac{e^{-(\lambda_1+\lambda_2)}}{n!}\sum_{k=0}^n\binom nk\lambda_1^k\lambda_2^{n-k}\\
+&=\boxed{\frac{e^{-(\lambda_1+\lambda_2)}(\lambda_1+\lambda_2)^n}{n!}}.
+\end{aligned}
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(8)(2))}{144}
+设 $X_1\sim P(\lambda_1)$、$X_2\sim P(\lambda_2)$ 为相互独立的Poisson随机变量（$\lambda_i>0$）。求在 $X_1+X_2=n$（$n\ge1$）条件下，$X_1$ 的条件分布。
+\end{tcolorbox}
+\begin{solution}
+由条件概率和第（1）问，对$k=0,1,\ldots,n$，
+\[
+P(X_1=k\mid X_1+X_2=n)=\frac{e^{-(\lambda_1+\lambda_2)}\lambda_1^k\lambda_2^{n-k}/[k!(n-k)!]}{e^{-(\lambda_1+\lambda_2)}(\lambda_1+\lambda_2)^n/n!}
+=\boxed{\binom nk\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}}.
+\]
+即条件二项分布。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(9)}{144}
+设随机变量 $X,Y$ 相互独立，且 $P(X=0)=P(X=1)=\frac12$、$Y\sim U(0,1)$，求 $Z=XY$ 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+当$X=0$时$Z=0$，概率$1/2$；当$X=1$时$Z=Y$，连续均匀于$(0,1)$。因此
+\[
+\boxed{F_Z(z)=\begin{cases}
+0,&z<0,\\
+\frac12+\frac z2,&0\le z<1,\\
+1,&z\ge1.
+\end{cases}}
+\]
+在$z=0$处跳跃$1/2$。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(10)(1))}{145}
+设 $X,Y$ 相互独立且同分布，$P(X=k)=\frac13$（$k=1,2,3$）；另设 $Z\sim U[0,1]$，记 $V=\min\{X,Y\}$、$T=Z+V$。求 $V$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+$V$ 只取 $1,2,3$。对于 $k=1,2,3$，
+$\{V\ge k\}=\{X\ge k,Y\ge k\}$，所以由独立性，
+$P(V\ge k)=P(X\ge k)^2$，三个值依次是 $1,4/9,1/9$。
+再用 $P(V\ge4)=0$，相邻尾概率相减得
+\[
+\boxed{P(V=1)=5/9,\qquad P(V=2)=1/3,\qquad P(V=3)=1/9}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(10)(2)}{145}
+设 \(X,Y\) 独立且均在 \(\{1,2,3\}\) 上等可能取值，\(Z\sim U[0,1]\)，
+\(V=\min\{X,Y\}\)，\(T=Z+V\)。求 \(T\) 的分布函数。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，\(V=1,2,3\) 的概率依次为 \(5/9,1/3,1/9\)。
+若补充 \(Z\) 与 \(V\) 独立，则按 \(V\) 的取值用全概率公式，得
+\[
+\boxed{F_T(t)=
+\begin{cases}
+0,&t<1,\\
+5(t-1)/9,&1\le t<2,\\
+5/9+(t-2)/3,&2\le t<3,\\
+8/9+(t-3)/9,&3\le t<4,\\
+1,&t\ge4.
+\end{cases}}
+\]
+原印给出 \(X,Y\) 相互独立及 \(Z\) 的边缘分布，未给定 \(Z\) 与 \(V\) 的依赖关系。
+例如取 \(U\sim U[0,1]\) 与 \((X,Y)\) 独立，并令 \(Z=(X-1+U)/3\)，则 \(Z\sim U[0,1]\)。
+此时 \(T\le3/2\) 等价于 \(V=1\) 且 \(Z\le1/2\)。
+按 \(X=1,2,3\) 分组，三组概率分别为 \(1/3,1/18,0\)，总和 \(7/18\)。
+独立情形下同一点的分布函数值为 \(5/18\)，故原条件下答案不唯一。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(11)(1))}{145}
+某商品一周的需求量 $X$ 的概率密度为
+$f(x)=\begin{cases}xe^{-x},&x>0,\\0,&\text{其他}.\end{cases}$
+各周需求量相互独立，以 $U_k$ 表示 $k$ 周的总需求量。求 $U_2$ 和 $U_3$ 的概率密度函数 $f_k(x)$（$k=2,3$）。
+\end{tcolorbox}
+\begin{solution}
+设每周需求量 \(X_i\) 独立且同密度 \(f(x)=xe^{-x}\)（\(x>0\)）。
+按独立和的卷积公式，对 \(x>0\)，
+\[
+\begin{aligned}
+ f_2(x)&=e^{-x}\int_0^x t(x-t)\,dt=e^{-x}\frac{x^3}{6},\\
+ f_3(x)&=\frac{e^{-x}}6\int_0^x t^3(x-t)\,dt=e^{-x}\frac{x^5}{120}.
+\end{aligned}
+\]
+两个密度在 \(x\le0\) 时均为零。结果分别是形状 \(4,6\)、率 \(1\) 的 Gamma 密度。
+\end{solution}
+
+\problem{概率论与数理统计·第五章·巩固提高·解答(11)(2))}{145}
+某商品一周的需求量 $X$ 的概率密度为
+$f(x)=\begin{cases}xe^{-x},&x>0,\\0,&\text{其他}.\end{cases}$
+各周需求量相互独立，以 $U_k$ 表示 $k$ 周的总需求量。求接连三周中的周最大需求量的概率密度函数 $f_{(3)}(x)$。
+\end{tcolorbox}
+\begin{solution}
+记一周需求量的分布函数为 $F$。对 $x>0$，
+\[
+F(x)=\int_0^x te^{-t}\,dt
+=\left[-(t+1)e^{-t}\right]_0^x=1-(1+x)e^{-x}.
+\]
+当 $x\le0$ 时 $F(x)=0$。若 $M$ 是连续三周的最大需求量，
+则由三周需求量独立，$P(M\le x)=F(x)^3$。
+该函数在 $0$ 处连续，所以没有额外的点质量。求导得
+\[
+\boxed{f_{(3)}(x)=3xe^{-x}[1-(1+x)e^{-x}]^2,\qquad x>0},
+\]
+其余处可取零。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/139-第五章巩固选择1至解答11物理144至145页.tex

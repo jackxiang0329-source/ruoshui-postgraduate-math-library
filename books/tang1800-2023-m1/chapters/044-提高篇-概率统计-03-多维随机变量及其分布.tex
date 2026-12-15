@@ -1,0 +1,309 @@
+% 原书目录：提高篇 / 概率统计 / 第3章
+\newfontfamily\TangCircledNumberFont{Noto Serif CJK SC}
+\section{提高篇·概率统计·第3章：多维随机变量及其分布（续录与历史补录）}
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页163
+\subsection{跨章回补：提高篇概率统计：随机变量分布与二维分布引入（物理163页）}
+\problem{概率·第三章·填空(1)}{163}
+随机变量 \(X,Y\) 相互独立，\(X\sim N(0,4)\)，\(Y\) 取 \(1,2,3\) 的概率依次为 \(1/5,1/2,3/10\)。求 \(P(X+2Y\le4)\)。
+\end{tcolorbox}
+\begin{solution}
+对离散变量 \(Y\) 条件分解，且 \(X\) 的标准差为2，故 \(\displaystyle P(X+2Y\le4)=\frac15\Phi(1)+\frac12\Phi(0)+\frac3{10}\Phi(-1)\)。利用 \(\Phi(0)=1/2,\ \Phi(-1)=1-\Phi(1)\)，化简为 \(\boxed{\frac{11}{20}-\frac1{10}\Phi(1)}\)，其中 \(\Phi\) 为标准正态分布函数。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/198-提高篇概率-随机变量与二维分布引入物理163页.tex
+% >>> SOURCE chapters/概率统计/199-提高篇概率-二维随机变量填空选择物理164页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页164
+\subsection{提高篇概率统计：二维随机变量填空与选择（物理164页）}
+
+\problem{概率·第三章·填空(2)}{164}
+二维随机变量 \((X,Y)\) 的联合分布函数为 \(F(x,y)=1-e^{-2x}-e^{-3y}+e^{-(2x+3y)}\)（\(x>0,y>0\)），其他情况为0。求 \(P(\max\{X,Y\}>1)\)。
+\end{tcolorbox}
+\begin{solution}
+\(F(x,y)=(1-e^{-2x})(1-e^{-3y})\) 在正象限内，说明 \(X,Y\) 分别服从参数2、3的指数分布且独立。故 \(P(\max\{X,Y\}>1)=1-P(X\le1,Y\le1)=1-F(1,1)=\boxed{e^{-2}+e^{-3}-e^{-5}}\)。
+\end{solution}
+
+\problem{概率·第三章·填空(3)}{164}
+随机变量 \(X,Y\) 相互独立且均服从 \((0,2)\) 上的均匀分布，令 \(Z=\min\{X,Y\}\)，求 \(P(0<Z<1)\)。
+\end{tcolorbox}
+\begin{solution}
+因为 \(X,Y>0\) 几乎处处，故 \(Z>0\) 几乎必然。\(Z\ge1\) 当且仅当 \(X\ge1\) 且 \(Y\ge1\)，独立性给其概率 \((1/2)^2=1/4\)。因此 \(\boxed{P(0<Z<1)=3/4}\)。
+\end{solution}
+
+\problem{概率·第三章·填空(4)}{164}
+随机变量 \(X,Y\) 独立，分布函数 \(F_X(x)=0\ (x<0),\,3/4\ (0\le x<1),\,1\ (x\ge1)\)；\(F_Y(y)=0\ (y<0),\,(y+1)/2\ (0\le y<1),\,1\ (y\ge1)\)。令 \(U=X+Y\)，求 \(F_U(u)\)。
+\end{tcolorbox}
+\begin{solution}
+\(X=0\) 的概率为3/4，\(X=1\) 的概率为1/4，且与 \(Y\) 独立，所以 \(F_U(u)=\frac34F_Y(u)+\frac14F_Y(u-1)\)。逐段代入得 \(\boxed{F_U(u)=\begin{cases}0,&u<0,\\3(u+1)/8,&0\le u<1,\\3/4+u/8,&1\le u<2,\\1,&u\ge2.\end{cases}}\) 特别地 \(u=0,1\) 处的跳跃不可遗漏，对应 \(Y=0\) 的原子。
+两点质量分别为 $P(U=0)=3/8$、$P(U=1)=1/8$。在 $u=1$，左极限为 $3/4$，而 $F_U(1)=7/8$；在 $u=2$ 左极限已为1，故没有额外原子。
+\end{solution}
+
+\problem{概率·第三章·填空(5)}{164}
+二维随机变量联合密度为 \(f(x,y)=e^{-x}\)（\(0<y<x\)），其余为0。求 \(P(X>5\mid Y\le3)\)。
+\end{tcolorbox}
+\begin{solution}
+先验核 \(\int_0^\infty\int_0^x e^{-x}\,dy\,dx=1\)。分子 \(P(X>5,Y\le3)=\int_5^\infty\int_0^3 e^{-x}\,dy\,dx=3e^{-5}\)。分母为 \(\int_0^3xe^{-x}dx+\int_3^\infty3e^{-x}dx=1-e^{-3}\)。故 \(\boxed{\frac{3e^{-5}}{1-e^{-3}}}\)。
+\end{solution}
+
+\problem{概率·第三章·填空(6)}{164}
+已知 \(P(X\ge0,Y\ge0)=3/7\)，\(P(X\ge0)=P(Y\ge0)=4/7\)，求 \(P(\max\{X,Y\}\ge0)\)。
+\end{tcolorbox}
+\begin{solution}
+事件 \(\{\max(X,Y)\ge0\}\) 等于 \(\{X\ge0\}\cup\{Y\ge0\}\)。由容斥，\(P=\frac47+\frac47-\frac37=\boxed{5/7}\)。不需假设 \(X,Y\) 独立。
+\end{solution}
+
+\problem{概率·第三章·选择(1)}{164}
+若 \(X,Y\) 独立、分布函数为 \(F_X,F_Y\)，令 \(Z=\min(X,Y)\)，选其分布函数：(A) \(\max(F_X,F_Y)\)；(B) \(\min(F_X,F_Y)\)；(C) \(1-[1-F_X(z)][1-F_Y(z)]\)；(D) \(F_Y\)。
+\end{tcolorbox}
+\begin{solution}
+\(Z>z\) 当且仅当 \(X>z\) 与 \(Y>z\) 同时成立。由独立性，
+\[
+P(Z>z)=[1-F_X(z)][1-F_Y(z)].
+\]
+取补事件得到 \(F_Z(z)=1-[1-F_X(z)][1-F_Y(z)]\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{概率·第三章·选择(2)}{164}
+设 \(X,Y\) 独立，分布函数分别为 \(F_X,F_Y\)，令 \(Z=\max\{X,Y\}\)。
+求 \(Z\) 的分布函数。
+\par (A) \(\max\{F_X(z),F_Y(z)\}\)；(B) \(F_X(z)F_Y(z)\)；
+(C) \(\max\{F_X(z),F_Y(z)\}\)；(D) \(F_Y(z)\)。
+\end{tcolorbox}
+\begin{solution}
+\(Z\le z\) 当且仅当 \(X\le z\) 且 \(Y\le z\)，由独立性得
+\[
+F_Z(z)=P(X\le z)P(Y\le z)=\boxed{F_X(z)F_Y(z)}.
+\]
+所以选 \(\boxed{\mathrm B}\)。原印（A）与（C）均写成同一个最大值表达式。
+\end{solution}
+
+\problem{概率·第三章·选择(3)}{164}
+随机变量 \(X,Y\) 独立且都服从参数 \(\lambda\) 的指数分布，选出仍服从参数 \(2\lambda\) 指数分布的随机变量：(A) \(X+Y\)；(B) \(X-Y\)；(C) \(\max(X,Y)\)；(D) \(\min(X,Y)\)。
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm D}\)。\(P(\min(X,Y)>t)=P(X>t,Y>t)=e^{-\lambda t}e^{-\lambda t}=e^{-2\lambda t}\)（\(t\ge0\)），恰为参数 \(2\lambda\) 的指数分布生存函数。和为Gamma分布，差可取负值，最大值的生存函数亦不为该式。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/199-提高篇概率-二维随机变量填空选择物理164页.tex
+% >>> SOURCE chapters/概率统计/200-提高篇概率-二维正态与联合分布物理165页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页164
+\subsection{提高篇概率统计：二维正态、联合分布（物理165页）}
+
+\problem{概率·第三章·选择(4)}{164--165}
+设 \(X,Y\) 都服从正态分布。判断：(A) \(X+Y\) 一定正态；(B) \((X,Y)\) 一定二维正态；(C) 零相关一定独立；(D) 若 \(X,Y\) 独立，则 \(X-Y\) 正态。（选项续于物理165页。）
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm D}\)。独立正态之差仍正态，差的均值相减、方差相加。只知道各自正态不保证联合正态：若 \(X\sim N(0,1)\)，独立符号 \(S=\pm1\) 各半概率，\(Y=SX\)，则两者各自正态且零相关，却由于 \(|X|=|Y|\) 几乎处处而不独立，\(X+Y\) 甚至有零点原子质量。
+\end{solution}
+
+
+\problem{概率·第三章·选择(5)}{165}
+若 \((X,Y)\) 服从二维正态，{\TangCircledNumberFont ①}一定独立；{\TangCircledNumberFont ②}若 \(\rho_{XY}=0\) 则独立；{\TangCircledNumberFont ③}各边际均一维正态；{\TangCircledNumberFont ④}任意线性组合一维正态。选正确组合：(A){\TangCircledNumberFont ①}{\TangCircledNumberFont ②}{\TangCircledNumberFont ③}；(B){\TangCircledNumberFont ②}{\TangCircledNumberFont ③}{\TangCircledNumberFont ④}；(C){\TangCircledNumberFont ①}{\TangCircledNumberFont ③}{\TangCircledNumberFont ④}；(D){\TangCircledNumberFont ①}{\TangCircledNumberFont ②}{\TangCircledNumberFont ④}。
+\end{tcolorbox}
+\begin{solution}
+联合正态的各边际均正态，任何线性组合也正态，因此按通常约定
+{\TangCircledNumberFont ③}{\TangCircledNumberFont ④}成立。
+若线性组合的方差为零（例如两个系数都取零），分布退化为一个点。
+联合正态下，零相关推出独立，故{\TangCircledNumberFont ②}成立。
+取独立标准正态 \(U,V\)，令 \(X=U,\ Y=U+V\)，则 \((X,Y)\) 联合正态但
+\(\operatorname{Cov}(X,Y)=1\)，因此{\TangCircledNumberFont ①}错误。选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{概率·第三章·选择(6)}{165}
+随机变量 \(X,Y\) 各自正态且不相关，判断：(A) 一定独立；(B) \((X,Y)\) 必二维正态；(C) 不一定独立；(D) \(X+Y\) 必正态。
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm C}\)。取标准正态 \(X\) 与独立对称符号 \(S=\pm1\)，令 \(Y=SX\)，则 \(Y\) 也是标准正态且 \(E(XY)=E(S)E(X^2)=0\)，然而 \(|X|=|Y|\) 几乎必然，所以二者不独立；\(X+Y\) 在 \(S=-1\) 时恒为0，也非普通正态分布。
+\end{solution}
+
+
+\problem{概率·第三章·选择(7)}{165}
+独立的 \(X\sim N(0,1/2),Y\sim N(1,1/2)\)，令 \(Z=Y-X\)。与 \(Z\) 同分布的是：(A) \(X-Y\)；(B) \(X+Y\)；(C) \(X-2Y\)；(D) \(Y-2X\)。
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm B}\)。\(Z\sim N(1,1/2+1/2)=N(1,1)\)，而 \(X+Y\sim N(1,1)\)。另外(A)均值-1；(C)均值-2且方差5/2；(D)均值1但方差5/2。
+\end{solution}
+
+
+\problem{概率·第三章·解答(1)}{165}
+独立同分布 \(X_1,\ldots,X_4\)，取0的概率为0.6、取1概率0.4，求随机行列式 \(X=\begin{vmatrix}X_1&X_2\\X_3&X_4\end{vmatrix}\) 的概率分布。
+\end{tcolorbox}
+\begin{solution}
+令 \(U=X_1X_4,V=X_2X_3\)，独立且各为成功率 \(0.4^2=4/25\) 的伯努利变量，\(X=U-V\)。所以 \(P(X=1)=P(U=1,V=0)=(4/25)(21/25)=84/625\)；对称地 \(P(X=-1)=84/625\)；\(P(X=0)=1-168/625=457/625\)。\(\boxed{P(X=-1,0,1)=(84,457,84)/625}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(2)(1)}{165}
+设 \(X,Y\) 独立同分布，\(P(X=i)=1/3\ (i=1,2,3)\)。令 \(U=\max(X,Y),V=\min(X,Y)\)，求联合分布。
+\end{tcolorbox}
+\begin{solution}
+九个有序对 \((X,Y)\) 等可能，每个概率1/9。若 \(u=v\in\{1,2,3\}\)，仅原对 \((u,u)\) 对应，概率1/9；若 \(1\le v<u\le3\)，有 \((u,v),(v,u)\) 两原对，概率2/9。因此 \(\boxed{P(U=u,V=v)=1/9\ (u=v),\ 2/9\ (1\le v<u\le3),\ 0\text{ 其他}}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(2)(2)}{165}
+承接解答(2)(1)，求 \(Z=UV\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+由六种 \((U,V)\) 组合 \((1,1),(2,1),(2,2),(3,1),(3,2),(3,3)\)，概率依次为 \(1,2,1,2,2,1\) 个九分之一。对应乘积分别为 \(1,2,4,3,6,9\)，故 \(\boxed{P(Z=1,2,3,4,6,9)=(1,2,2,1,2,1)/9}\)。原书这里是乘积 \(UV\)，不能误作差 \(U-V\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(2)(3)}{165}
+承接解答(2)(1)，判断 \(U,V\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+不独立。因为 \(P(U=1,V=3)=0\)，但 \(P(U=1)=1/9>0\)、\(P(V=3)=1/9>0\)。若独立交概率应为1/81，与0矛盾。
+\end{solution}
+
+
+\problem{概率·第三章·解答(2)(4)}{165}
+承接解答(2)(1)，求 \(P(U=V)\)。
+\end{tcolorbox}
+\begin{solution}
+由于最大值与最小值相等当且仅当 \(X=Y\)，而 \((1,1),(2,2),(3,3)\) 三个有序对各概率1/9，故 \(\boxed{P(U=V)=1/3}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(3)}{165}
+设 \(X,Y\) 独立，联合分布表的两行是 \(x_1,x_2\)，三列是 \(y_1,y_2,y_3\)。已知 \(P(x_1,y_2)=1/8,\ P(x_2,y_1)=1/8,\ P(Y=y_1)=1/6\)，填出全表及两边缘分布。
+\end{tcolorbox}
+\begin{solution}
+由独立性 \(P(X=x_2)=(1/8)/(1/6)=3/4\)，故 \(P(X=x_1)=1/4\)。再由 \(P(x_1,y_2)=1/8\)，得 \(P(Y=y_2)=1/2\)，余下 \(P(Y=y_3)=1/3\)。联合表按 \(x_1,x_2\) 两行、\(y_1,y_2,y_3\) 三列是 \(\boxed{\begin{pmatrix}1/24&1/8&1/12\\1/8&3/8&1/4\end{pmatrix}}\)，行和分别 \(1/4,3/4\)，列和分别 \(1/6,1/2,1/3\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/200-提高篇概率-二维正态与联合分布物理165页.tex
+% >>> SOURCE chapters/概率统计/201-提高篇概率-联合分布与数字特征物理166页.tex
+% !TeX encoding = UTF-8
+
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页166
+\subsection{提高篇概率统计：联合分布与数字特征（物理166页）}
+
+\problem{概率·第三章·解答(4)(1)}{166}
+设联合密度 \(f_{X,Y}(x,y)=2e^{-(x+2y)}\)（\(x>0,y>0\)），其他为0。求 \(X,Y\) 边缘密度。
+\end{tcolorbox}
+\begin{solution}
+积分 \(f_X(x)=\int_0^\infty 2e^{-(x+2y)}dy=e^{-x}\)（\(x>0\)），\(f_Y(y)=\int_0^\infty2e^{-(x+2y)}dx=2e^{-2y}\)（\(y>0\)）；其余取0。两者都归一化为1。
+\end{solution}
+
+
+\problem{概率·第三章·解答(4)(2)}{166}
+承接解答(4)(1)，判断 \(X,Y\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+对 \(x,y>0\)，\(f_{X,Y}(x,y)=e^{-x}\cdot2e^{-2y}=f_X(x)f_Y(y)\)，在其他区域联合密度与边缘密度乘积也都为0。因此几乎处处分解成立，\(\boxed{X,Y\text{ 独立}}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(4)(3)}{166}
+承接解答(4)(1)，求 \(Z=X+2Y\) 的分布函数及密度。
+\end{tcolorbox}
+\begin{solution}
+\(X\sim\operatorname{Exp}(1),Y\sim\operatorname{Exp}(2)\) 且独立，故 \(W=2Y\sim\operatorname{Exp}(1)\) 并与 \(X\) 独立。卷积 \(f_Z(z)=\int_0^ze^{-x}e^{-(z-x)}dx=ze^{-z}\)（\(z>0\)）；其余0。积分得 \(\boxed{F_Z(z)=0\ (z\le0),\ 1-(1+z)e^{-z}\ (z>0)}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(5)(1)}{166}
+设联合密度 \(f(x,y)=2-x-y\)（\(0<x<1,\ 0<y<1\)），其他为0。求 \(P(X>2Y)\)。
+\end{tcolorbox}
+\begin{solution}
+概率积分区域为 \(0<y<1/2,\ 2y<x<1\)，故 \(\displaystyle P(X>2Y)=\int_0^{1/2}\int_{2y}^1(2-x-y)\,dx\,dy=\boxed{7/24}\)。可独立核对 \(\int_0^1\int_0^1(2-x-y)\,dx\,dy=1\)，所以原联合密度合法。
+\end{solution}
+
+
+\problem{概率·第三章·解答(5)(2)}{166}
+承接解答(5)(1)，令 \(Z=X+Y\)，求其概率密度。
+\end{tcolorbox}
+\begin{solution}
+作变换 \((x,y)\mapsto (x,z=x+y)\)，逆变换的雅可比绝对值为1。
+固定 \(z\)，原正方形约束给出 \(\max(0,z-1)<x<\min(1,z)\)。
+被积函数为 \(2-z\)，故
+\[
+\boxed{f_Z(z)=\begin{cases}
+z(2-z),&0<z<1,\\
+(2-z)^2,&1\le z<2,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+两段密度的积分分别为 $\int_0^1z(2-z)\,dz=2/3$ 与 $\int_1^2(2-z)^2\,dz=1/3$，其和为1；分界点1两侧密度也都趋于1。
+\end{solution}
+
+
+\problem{概率·第三章·解答(6)}{166}
+设独立 \(X\sim N(\mu,\sigma^2)\)、\(Y\sim U[-\pi,\pi]\)，求 \(Z=X+Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+由卷积 \(f_Z(z)=\frac1{2\pi}\int_{-\pi}^{\pi}\frac1{\sqrt{2\pi}\sigma}e^{-(z-y-\mu)^2/(2\sigma^2)}dy\)。令标准化变量 \(t=(z-y-\mu)/\sigma\)，注意上下限因负导数而反转，可得 \(\boxed{f_Z(z)=\frac1{2\pi}\bigl[\Phi((z+\pi-\mu)/\sigma)-\Phi((z-\pi-\mu)/\sigma)\bigr]}\)，\(z\in\mathbb R,\sigma>0\)。
+反验总质量时，由卷积的非负性可交换积分，从而 $\int_{\mathbb R}f_Z(z)\,dz=(2\pi)^{-1}\int_{-\pi}^{\pi}1\,dy=1$。此换元中 $\sigma$ 因子已由 $dy=-\sigma\,dt$ 约去。
+\end{solution}
+
+
+\problem{概率·第三章·解答(7)(1)}{166}
+若 \(X\sim U(0,1)\)，给定 \(X=x\in(0,1)\) 后 \(Y\sim U(0,x)\)，求 \((X,Y)\) 联合密度。
+\end{tcolorbox}
+\begin{solution}
+条件密度 \(f_{Y\mid X}(y\mid x)=1/x\) 在 \(0<y<x\)；边缘 \(f_X(x)=1\) 在 \(0<x<1\)。相乘得 \(\boxed{f_{X,Y}(x,y)=1/x\ (0<y<x<1),\ 0\text{ 其他}}\)。归一化 \(\int_0^1[\int_0^x(1/x)\,dy]dx=\int_0^1 1dx=1\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(7)(2)}{166}
+承接解答(7)(1)，求 \(Y\) 的边缘密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(0<y<1\)，合法 \(x\in(y,1)\)，所以 \(f_Y(y)=\int_y^1\frac{dx}{x}=-\ln y\)，其余为0。核验 \(\int_0^1-\ln y\,dy=1\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(8)}{166}
+独立变量 \(X\) 在0、1上的概率 \(1/3,2/3\)，\(Y\) 在0、\(-1/2\) 上的概率 \(1/4,3/4\)。若 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，求 \(\alpha_1+\alpha_2,\alpha_2+X\alpha_3,Y\alpha_1\) 线性相关的概率。
+\end{tcolorbox}
+\begin{solution}
+\((\alpha_1,\alpha_2,\alpha_3)\) 是它们所张成的子空间的一组基。
+这三个随机向量的坐标列分别为
+\((1,1,0)^{\mathsf T},(0,1,X)^{\mathsf T},(Y,0,0)^{\mathsf T}\)，
+所成坐标矩阵的行列式为 \(XY\)。三个向量线性无关当且仅当 \(XY\ne0\)，
+其概率由独立性为 \((2/3)(3/4)=1/2\)。取补得线性相关的概率为 \(\boxed{1/2}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(9)}{166}
+独立变量 \(X\sim P(1),Y\sim P(2)\)，求 \(P(\max\{X,Y\}\ne0)\) 和 \(P(\min\{X,Y\}\ne0)\)。
+\end{tcolorbox}
+\begin{solution}
+泊松变量非负，\(\max(X,Y)=0\) 当且仅当二者都为0，概率 \(e^{-1}e^{-2}=e^{-3}\)；\(\min(X,Y)\ne0\) 当且仅当二者都严格正，概率 \((1-e^{-1})(1-e^{-2})\)。答案依次 \(\boxed{1-e^{-3}}\)、\(\boxed{(1-e^{-1})(1-e^{-2})}\)。
+\end{solution}
+
+
+\problem{概率·第三章·解答(10)}{166}
+独立 \(X\) 以各1/2概率取1或2，\(Y\sim E(4)\)，令 \(U=X+2Y\)，求 \(f_U\)。
+\end{tcolorbox}
+\begin{solution}
+\(2Y\) 为参数2的指数分布，其密度 \(2e^{-2w}\mathbf1_{\{w>0\}}\)。按 \(X=1,2\) 混合平移得到 \(\boxed{f_U(u)=e^{-2(u-1)}\mathbf1_{\{u>1\}}+e^{-2(u-2)}\mathbf1_{\{u>2\}}}\)，两项积分各1/2，归一正确。
+\end{solution}
+
+
+\problem{概率·第三章·解答(11)(1)}{166}
+在 \(D=\{0<x<1,0<y<1\}\) 上均匀取 \((X,Y)\)，定义 \(Z=0\) 若 \(X<Y\)，\(Z=1\) 若 \(X\ge Y\)。令 \(U=X+Z\)，求 \(F_U\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(0\le u<1\)，须 \(Z=0\) 且 \(X\le u\)，概率 \(\int_0^u(1-x)\,dx=u-u^2/2\)。当 \(1\le u<2\)，\(Z=0\) 的概率1/2，另 \(Z=1,X\le u-1\) 概率 \(\int_0^{u-1}x\,dx=(u-1)^2/2\)。故 \(\boxed{F_U(u)=0\ (u<0),\ u-u^2/2\ (0\le u<1),\ 1/2+(u-1)^2/2\ (1\le u<2),\ 1\ (u\ge2)}\)。
+两段密度分别为 $1-u$（$0<u<1$）与 $u-1$（$1<u<2$）。在 $u=0,1,2$ 处的分布函数都连续，没有点质量。
+\end{solution}
+
+
+\problem{概率·第三章·解答(11)(2)}{166}
+承接解答(11)(1)，判断 \(X,Z\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+在单位正方形中，\(\{Z=1\}\) 对应半个正方形，故 \(P(Z=1)=1/2\)。
+而 \(P(X\le1/2)=1/2\)。两事件交集对应 \(0<x\le1/2,\ 0<y\le x\)，
+其面积为 \(\int_0^{1/2}x\,dx=1/8\)，与概率乘积 \(1/4\) 不同。故 \(X,Z\) 不独立。
+\end{solution}
+
+

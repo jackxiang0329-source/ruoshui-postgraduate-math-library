@@ -1,0 +1,825 @@
+% 2026-11-09 原书第八章依原PDF物理页整理历史补遗，题面及解答块原样保留。
+\section{第八章 一元函数积分学的概念与性质：强化选择题}
+
+\subsection{原书 PDF 物理第34页}
+% >>> SOURCE chapters/高等数学/26-第八章积分概念强化1_2_3_5_6物理34页.tex
+% !TeX encoding = UTF-8
+% 原扫描PDF物理34页，印刷26页；第八章强化选择1/2/3/5/6。
+% 第4题选项积分的外下限a可能使偶函数判别不成立，待放大原印重新核销。
+% 原始章节段落：第八章 一元函数积分学的概念与性质：强化选择题
+\problem{第八章·强化训练·选择(1)}{34}
+已知 \(f(x)\) 的一个原函数为 \(\cos x\)，则
+\(f'(x)\) 等于（\quad）。
+(A) \(\cos x\)；(B) \(-\cos x\)；
+(C) \(\sin x\)；(D) \(-\sin x\)。
+\end{tcolorbox}
+\begin{solution}
+原函数为 \(\cos x\) 意味着
+\(f(x)=(\cos x)'=-\sin x\)，
+故 \(f'(x)=-\cos x\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(2)}{34}
+设 \(F(x)\) 是 \(f(x)\) 的一个原函数，
+\(a\) 为非零常数，下列命题正确的是（\quad）。
+(A) \(\int\frac1x f(\ln ax)\,dx=\frac1aF(\ln ax)+C\)；
+(B) \(\int\frac1x f(\ln ax)\,dx=F(\ln ax)+C\)；
+(C) \(\int\frac1x f(\ln ax)\,dx=aF(\ln ax)+C\)；
+(D) \(\int\frac1x f(\ln ax)\,dx=\frac1xF(\ln ax)+C\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(ax>0\) 的定义域上
+\(d[\ln(ax)]/dx=1/x\)，所以
+\[
+\frac d{dx}F(\ln(ax))
+=f(\ln(ax))\frac1x.
+\]
+故选 \(\boxed{\mathrm B}\)。
+原式在实数中还隐含 \(\ln(ax)\) 可定义的条件 \(ax>0\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(3)}{34}
+设
+\[
+f(x)=\begin{cases}x^2,&x\le0,\\2x+a,&x>0,\end{cases}
+\qquad F(x)=\int_{-1}^xf(t)\,dt,
+\]
+其中 \(a\) 为常数，则 \(F\) 在 \(x=0\) 处（\quad）。
+(A) 不一定连续；(B) 一定连续但不可导；
+(C) 一定连续但不一定可导；(D) 一定可导。
+\end{tcolorbox}
+\begin{solution}
+按区间分别积分，得
+\[
+F(x)-F(0)=\int_0^xf(t)\,dt=
+\begin{cases}x^3/3,&x\le0,\\x^2+ax,&x>0.\end{cases}
+\]
+故无论 \(a\) 如何，\(F(x)\to F(0)\)。
+在两侧各除以 \(x\) 再取极限，得 \(F'_-(0)=0,\ F'_+(0)=a\)。
+仅当 \(a=0\) 时左右导数相等。
+所以选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/26-第八章积分概念强化1_2_3_5_6物理34页.tex
+
+
+% >>> SOURCE chapters/高等数学/159-第八章历史漏录选择4填空18解答21及巩固1至4物理34至37页.tex
+% 原始章节段落：第八章一元积分：原PDF物理34—37页历史漏题七道
+\noindent\textbf{来源：}《2023张宇1000题·数学一》习题分册原169页扫描；均为此前未登记的原印主问题，跨页选项及题设均已合并。
+\problem{第八章·强化训练·选择(4)}{34}
+设$f(u)$为$(-\infty,+\infty)$上的连续函数，$a$为常数。下列积分为$x$的偶函数的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_a^x du\int_0^u f(v^2)\,dv$；
+\item $\displaystyle\int_a^x du\int_0^u f(v^3)\,dv$；
+\item $\displaystyle\int_a^x du\int_0^u[f(v)]^2\,dv$；
+\item $\displaystyle\int_a^x du\int_0^u[f(v)]^3\,dv$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对连续函数 $h$，记 $G(x)=\int_a^x\int_0^u h(v)\,dv\,du$，则 $G''=h$。
+若 $G$ 是偶函数，则两次求导可知 $G''$ 也为偶函数，所以 $h$ 必为偶函数。
+反过来，若 $h$ 为偶函数，则 $g(u)=\int_0^u h(v)\,dv$ 是奇函数，因而
+\[
+G(x)-G(-x)=\int_{-x}^x g(u)\,du=0.
+\]
+此判据与常数下限 $a$ 无关。选项 (A) 的 $h(v)=f(v^2)$ 总为偶函数。
+取 $f(v)=1+v$，则 (B)、(C)、(D) 的 $h$ 分别为 $1+v^3$、$(1+v)^2$、$(1+v)^3$，在 $v=1,-1$ 处各取不同值，均非偶函数。
+故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(5)}{34}
+设 \(f\) 是以2为周期的连续函数，
+\[
+G(x)=2\int_0^xf(t)\,dt-x\int_0^2f(t)\,dt.
+\]
+下列命题正确的是（\quad）。
+(A) \(G,G'\) 都以2为周期；
+(B) \(G\) 是以2为周期函数而 \(G'\) 不是；
+(C) \(G\) 不是以2为周期函数而 \(G'\) 是；
+(D) \(G,G'\) 都不以2为周期。
+\end{tcolorbox}
+\begin{solution}
+令 \(H(x)=\int_x^{x+2}f(t)\,dt\)，
+则 \(H'(x)=f(x+2)-f(x)=0\)，所以 \(H(x)=H(0)\) 对任意实数 \(x\) 成立。于是
+\[
+G(x+2)-G(x)=2\int_x^{x+2}f(t)dt
+-2\int_0^2f(t)dt=0.
+\]
+同时
+\(G'(x)=2f(x)-\int_0^2f(t)dt\) 显然以2为周期。
+故选 \(\boxed{\mathrm A}\)。
+这里的“以2为周期”不声称2一定是最小正周期。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(6)}{34}
+设 \(f\) 在 \([0,1]\) 上连续，
+为单调减少的正值函数，记
+\[
+I_1=\int_0^1f(x)dx,\quad
+I_2=\int_0^1f(\sin x)dx,\quad
+I_3=\int_0^1\sin[f(x)]dx.
+\]
+下列正确的是（\quad）。
+(A) \(I_1<I_2<I_3\)；(B) \(I_3<I_2<I_1\)；
+(C) \(I_2<I_3<I_1\)；(D) \(I_3<I_1<I_2\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<x<1\)，\(\sin x<x\)，由 \(f\) 严格递减，
+\(f(\sin x)>f(x)\)；
+而对任何正数 \(u>0\) 有 \(\sin u<u\)，
+故 \(\sin[f(x)]<f(x)\)。
+连续被积函数在整个开区间上严格满足这些不等式，
+逐项积分得到 \(\boxed{I_3<I_1<I_2}\)，选 \(\boxed{\mathrm D}\)。
+这里按原题选项将「单调减少」理解为严格递减。
+若允许单调不增且恒为正的常函数，则可有 \(I_2=I_1\)，
+此时原印的四个严格比较都不成立。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第35页}
+
+
+% <<< SOURCE chapters/高等数学/159-第八章历史漏录选择4填空18解答21及巩固1至4物理34至37页.tex
+
+
+% >>> SOURCE chapters/高等数学/27-第八章积分概念强化7至17物理35页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理35页（印刷27）第八章强化训练题7—17。
+% 原始章节段落：第八章 积分概念、反常积分与和式极限：强化7—17
+\problem{第八章·强化训练·选择(7)}{35}
+设
+\[
+f(x)=\begin{cases}e^{x^2}+x^2,&x\ne0,\\0,&x=0,\end{cases}
+\quad F(x)=\int_0^xf(t)dt.
+\]
+则 \(F\) 是（\quad）。
+(A) 可导的奇函数；(B) 连续但在0不可导的奇函数；
+(C) 可导的偶函数；(D) 连续但在0不可导的偶函数。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=e^{x^2}+x^2$。$g$ 连续且为偶函数，与题给 $f$ 只在 $0$ 处不同。
+改变一个点的函数值不改变定积分，所以对任意实数 $x$，
+$F(x)=\int_0^x f(t)\,dt=\int_0^x g(t)\,dt$。
+由微积分基本定理，$F'(x)=g(x)$ 在全实轴上成立，特别地 $F'(0)=1$。
+又因 $g$ 为偶函数，换元 $t=-u$ 得 $F(-x)=-F(x)$。故 $F$ 是可导的奇函数，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(8)}{35}
+设 \(f\) 在 \([-1,1]\) 二阶可导，
+\(f''(x)>0\)，且 \(|f(x)|\le x^2\)。
+令 \(I=\int_{-1}^1f(x)dx\)。
+则（\quad）。
+(A) \(I>0\)；(B) \(I<0\)；
+(C) \(I=0\)；(D) \(I\) 与0的大小关系不确定。
+\end{tcolorbox}
+\begin{solution}
+由 \(|f(x)|\le x^2\)，得 \(f(0)=0\) 和
+\[
+f'(0)=\lim_{h\to0}[f(h)-f(0)]/h=0.
+\]
+因 \(f''>0\)，导函数严格递增，
+所以 \(f\) 在0左侧严格递减、0右侧严格递增，
+均有 \(f(x)>f(0)=0\)（\(x\ne0\)）。
+故 \(I>0\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(9)}{35}
+设
+\[
+\begin{aligned}
+M&=\int_{-\pi/2}^{\pi/2}\frac{\sin x}{1+x^2}\cos^6x\,dx,\\
+N&=\int_{-\pi/2}^{\pi/2}(\sin^3x+\cos^6x)\,dx,\\
+P&=\int_{-\pi/2}^{\pi/2}(x^2\sin^3x-\cos^6x)\,dx.
+\end{aligned}
+\]
+则（\quad）。
+(A) \(N<P<M\)；(B) \(M<P<N\)；
+(C) \(N<M<P\)；(D) \(P<M<N\)。
+\end{tcolorbox}
+\begin{solution}
+奇函数在对称区间上的积分为0，所以
+\[
+M=0,\quad
+N=\int_{-\pi/2}^{\pi/2}\cos^6x\,dx>0,\quad
+P=-\int_{-\pi/2}^{\pi/2}\cos^6x\,dx<0.
+\]
+故 \(\boxed{P<M<N}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(10)}{35}
+不定积分 \(\displaystyle\int e^{-|x|}\,dx\) 的正确表达式是（\quad）。
+(A) \(\begin{cases}-e^{-x}+C,&x\ge0,\\e^x+C,&x<0;\end{cases}\)
+(B) \(\begin{cases}-e^{-x}+C,&x\ge0,\\e^x-2+C,&x<0;\end{cases}\)
+(C) \(\begin{cases}-e^{-x}+C,&x\ge0,\\e^x+2+C,&x<0;\end{cases}\)
+(D) \(\begin{cases}e^x+C,&x\ge0,\\-e^{-x}+C,&x<0.\end{cases}\)
+\end{tcolorbox}
+\begin{solution}
+当 \(x\ge0\)，原函数为 \(-e^{-x}+C_+\)；
+当 \(x<0\)，为 \(e^x+C_-\)。
+要在0处取得一个全实轴可导的原函数，必须连续，
+即 \(-1+C_+=1+C_-\)，故 \(C_-=C_+-2\)。
+代回后，零点左右差商均趋于 \(1=e^{-|0|}\)，
+因此选项 \(\boxed{\mathrm B}\) 确实给出全实轴上的原函数。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(11)}{35}
+设 \(f\) 在 \([0,2]\) 连续，并满足
+\[
+f(x)=\int_0^1e^{x+t}f(t)\,dt+x.
+\]
+求 \(f(0)/f(2)\)。
+(A) \(1/(3e^2)\)；(B) \(1/(2e^2)\)；
+(C) \(1/3\)；(D) \(1/2\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(K=\int_0^1e^tf(t)dt\)，
+则 \(f(x)=Ke^x+x\)。
+再代回求 \(K\)：
+\[
+K=K\int_0^1e^{2t}dt+\int_0^1te^t dt
+=K\frac{e^2-1}{2}+1.
+\]
+故 \(K=2/(3-e^2)\)，
+\(f(0)=K,\ f(2)=Ke^2+2=6/(3-e^2)\)。
+于是
+\(\boxed{f(0)/f(2)=1/3}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(12)}{35}
+下列反常积分收敛的是（\quad）。
+(A) \(\int_1^{+\infty}\frac{dx}{\sqrt{x^2-1}}\)；
+(B) \(\int_1^{+\infty}\frac{dx}{x(x^2-1)}\)；
+(C) \(\int_1^{+\infty}\frac{dx}{\sqrt{x(x-1)}}\)；
+(D) \(\int_1^{+\infty}\frac{dx}{x^2\sqrt{x^2-1}}\)。
+\end{tcolorbox}
+\begin{solution}
+在无穷远处，A、C的被积函数均与 \(1/x\) 等价，
+所以发散；B在 \(x\downarrow1\) 时与
+\(1/[2(x-1)]\) 等价，亦发散。
+D在 \(x\downarrow1\) 时与
+\(1/\sqrt{2(x-1)}\) 等价，局部可积；
+在 \(+\infty\) 时与 \(x^{-3}\) 等价，可积。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·选择(13)}{35}
+设 \(m,n\) 为常数，反常积分
+\[
+\int_0^{+\infty}
+\frac{x^n(1-e^{-x})}{(1+x)^m}\,dx
+\]
+收敛，则 \(m,n\) 的范围是（\quad）。
+(A) \(n>-2,\ m>n+1\)；
+(B) \(n>-2,\ m<n+1\)；
+(C) \(n<-2,\ m<n+1\)；
+(D) \(n<-2,\ m>n+1\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\downarrow0\)，有 \(1-e^{-x}\sim x\)，
+且 \((1+x)^m\to1\)，所以被积函数与
+\(x^{n+1}\) 等价；零端收敛要求 \(n+1>-1\)，即 \(n>-2\)。
+当 \(x\to+\infty\)，
+\(1-e^{-x}\to1\)，被积函数与 \(x^{n-m}\) 等价；
+无穷端收敛要求 \(n-m<-1\)，即 \(m>n+1\)。
+综合选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·填空(14)}{35}
+求
+\[
+\lim_{n\to\infty}\ln
+\sqrt[n]{\left(1+\frac1n\right)^2
+\left(1+\frac2n\right)^2\cdots
+\left(1+\frac nn\right)^2}.
+\]
+\end{tcolorbox}
+\begin{solution}
+取对数后原式成为
+\[
+\lim_{n\to\infty}\frac2n
+\sum_{k=1}^n\ln\left(1+\frac kn\right)
+=2\int_0^1\ln(1+t)dt.
+\]
+积分为 \([ (1+t)\ln(1+t)-(1+t)]_0^1=2\ln2-1\)。
+所以极限为 \(\boxed{4\ln2-2}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·填空(15)}{35}
+求极限
+\[
+\lim_{n\to\infty}
+\frac{\sqrt[n]{(n+1)(n+2)\cdots(n+n)}}n.
+\]
+\end{tcolorbox}
+\begin{solution}
+取对数，
+\[
+\frac1n\sum_{k=1}^n\ln(n+k)-\ln n
+=\frac1n\sum_{k=1}^n\ln(1+k/n)
+\longrightarrow2\ln2-1.
+\]
+指数化，原极限
+\(\boxed{e^{2\ln2-1}=4/e}\)。
+\end{solution}
+
+
+\problem{第八章·强化训练·填空(16)}{35}
+求
+\[
+\lim_{n\to\infty}\frac1n\left(
+\frac1{n+1}+\frac2{n+2}+\cdots+
+\frac{3n}{4n}\right).
+\]
+\end{tcolorbox}
+\begin{solution}
+对 $k=1,\ldots,3n$，第 $k$ 项 $k/(n+k)$ 等于 $g(k/n)$，其中 $g(t)=t/(1+t)$。
+把 $[0,3]$ 等分为 $3n$ 段，每段长度 $1/n$，则原和式恰为取右端点的黎曼和。
+由于 $g$ 在 $[0,3]$ 上连续，极限是
+\[
+\int_0^3\frac{t}{1+t}\,dt=[t-\ln(1+t)]_0^3=\boxed{3-\ln4}.
+\]
+\end{solution}
+
+
+\problem{第八章·强化训练·填空(17)}{35}
+已知 \(f(x)=a^{x^3}\)，\(a>0,\ a\ne1\)。
+求
+\[
+\lim_{n\to\infty}\frac1{n^4}
+\ln[f(1)f(2)\cdots f(n)].
+\]
+\end{tcolorbox}
+\begin{solution}
+因 \(\ln f(k)=k^3\ln a\)，
+\[
+\frac1{n^4}\sum_{k=1}^n\ln f(k)
+=\frac{\ln a}{n^4}
+\left[\frac{n(n+1)}2\right]^2
+\longrightarrow\boxed{\frac{\ln a}{4}}.
+\]
+\end{solution}
+
+
+\problem{第八章·强化训练·填空(18)}{35}
+设函数$f(x)$在$[1,+\infty)$上连续，反常积分$\displaystyle\int_1^{+\infty}f(x)\,dx$收敛，且满足
+\[
+f(x)=\frac{\ln x}{(1+x)^2}
++\frac{1+x^2}{1+x^4}\int_1^{+\infty}f(t)\,dt,\qquad x\ge1.
+\]
+求$\displaystyle\int_1^{+\infty}f(x)\,dx$。
+\emph{原印题干从PDF物理35页跨至36页，积分方程第二项见36页页首。}
+\end{tcolorbox}
+\begin{solution}
+设 $C=\int_1^\infty f(x)\,dx$，并记
+\[
+A=\int_1^\infty\frac{\ln x}{(1+x)^2}\,dx,
+\qquad B=\int_1^\infty\frac{1+x^2}{1+x^4}\,dx.
+\]
+两个被积函数均连续且非负，以下计算给出有限值。对 $A$ 先在有限区间分部积分再取上限，得
+\[
+A=\left[-\frac{\ln x}{1+x}\right]_1^\infty+\int_1^\infty\frac{dx}{x(1+x)}=\ln2.
+\]
+对 $B$ 令 $u=x-1/x$，则 $du=(1+x^{-2})dx$，且 $1+x^4=x^2(u^2+2)$，所以
+\[
+B=\int_0^\infty\frac{du}{u^2+2}=\frac{\pi}{2\sqrt2}.
+\]
+对原方程两侧积分得到 $C=A+BC$。由于 $\pi>3>2\sqrt2$，有 $B\ne1$，故
+$\boxed{C=2\sqrt2\ln2/(2\sqrt2-\pi)}$。
+反过来，把该常数代入题给等式右边，所得函数连续、绝对可积，且其积分为 $A+BC=C$，故确实满足原方程。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第36页}
+
+\problem{第八章·巩固提高·选择(1)}{36}
+设$f(x)$在$(-\infty,+\infty)$上连续，下述命题：
+① 对任意$a$，$\displaystyle\int_{-a}^a f(x)\,dx=0$的充要条件是$f$为奇函数；
+② 对任意$a$，$\displaystyle\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx$的充要条件是$f$为偶函数；
+③ 对任意$a$，$\displaystyle\int_a^x f(t)\,dt$具有周期$T$的充要条件是$f$具有周期$T$。
+正确的个数为（\quad）。
+(A)0；(B)1；(C)2；(D)3。
+\end{tcolorbox}
+\begin{solution}
+① 若积分对任意$a$为零，两侧对$a$求导得$f(a)+f(-a)=0$，故$f$为奇函数；反向由奇函数积分对称抵消，故正确。
+② 移项得到$\int_0^a[f(-x)-f(x)]\,dx=0$对任意$a$成立，求导得$f(-a)=f(a)$，即$f$偶；反向亦显然，故正确。
+③ 取连续的常函数$f(t)\equiv1$，它有任意正周期$T$，但$\int_a^x f(t)\,dt=x-a$没有正周期。事实上原函数有周期$T$还要求$\int_a^{a+T}f(t)\,dt=0$。故③错误。
+共有$\boxed{2}$个正确命题，选$\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{第八章·巩固提高·选择(2)}{36}
+对于反常积分
+\[
+I=\int_1^2\left[\frac{1}{x\ln^2x}-\frac{k}{(x-1)^2}\right]dx,
+\]
+其中$k$为常数，下列结论正确的是（\quad）：
+(A)当$k=1$时积分收敛；
+(B)当$k\ne1$时积分收敛；
+(C)当$k=0$时积分收敛；
+(D)当$k\ne0$时积分收敛。
+\end{tcolorbox}
+\begin{solution}
+利用导数
+$\frac d{dx}(-1/\ln x) =1/(x\ln^2x)$及$\frac d{dx}\bigl(k/(x-1)\bigr)=-k/(x-1)^2$，有
+\[
+I=\lim_{\varepsilon\downarrow0}
+\left[-\frac1{\ln x}+\frac{k}{x-1}\right]_{1+\varepsilon}^{2}.
+\]
+当$\varepsilon\downarrow0$，
+\[
+-\frac1{\ln(1+\varepsilon)}+\frac{k}{\varepsilon}
+=\frac{k-1}{\varepsilon}-\frac12+O(\varepsilon).
+\]
+只有$k=1$时奇异项完全抵消且下限有有限极限，其余$k$均发散。因此选$\boxed{\mathrm A}$，而且$k=1$时积分的值为$-1/\ln2+1+1/2=3/2-1/\ln2$。
+\end{solution}
+
+
+\problem{第八章·巩固提高·选择(3)}{36}
+下列反常积分中，收敛的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_0^2\frac{dx}{\sqrt{x^2+x^3}}$；
+\item $\displaystyle\int_0^2\frac{dx}{x\sqrt{x+2}}$；
+\item $\displaystyle\int_1^{+\infty}\frac{x\,dx}{\sqrt{x+1}\,\ln(1+x)}$；
+\item $\displaystyle\int_0^{+\infty}\frac{x\,dx}{e^{x^4}}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A) 当$x\downarrow0$时，被积函数为$1/[x\sqrt{1+x}]\sim1/x$，发散。(B) 在零点附近为$1/(\sqrt2\,x)$，发散。(C) 被积函数与 $\sqrt{x}/\ln x$ 等价，后者趋于 $+\infty$，所以被积函数在充分大的区间上始终大于 $1$，积分发散。(D) 无穷远指数衰减且原点附近为$O(x)$；更可计算
+\[
+\int_0^\infty xe^{-x^4}\,dx=\frac12\int_0^\infty e^{-u^2}\,du=\frac{\sqrt\pi}{4}
+\quad(u=x^2).
+\]
+因此仅(D)收敛，选$\boxed{\mathrm D}$。
+\end{solution}
+
+
+\problem{第八章·巩固提高·选择(4)}{36}
+下列反常积分中，收敛的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle\int_0^{+\infty}\frac{dx}{x^2+x^3}$；
+\item $\displaystyle\int_2^{+\infty}\frac{dx}{x\ln x}$；
+\item $\displaystyle\int_0^{\pi/2}\frac{dx}{\sqrt{\sin 2x}}$；
+\item $\displaystyle\int_1^{+\infty}\frac{dx}{\sqrt{x\ln x}}$。
+\end{enumerate}
+选项(C)、(D)由原PDF物理36页续至37页。
+\end{tcolorbox}
+\begin{solution}
+(A) 被积函数在$x\downarrow0$时$\sim x^{-2}$，发散。(B) 原函数为$\ln(\ln x)$，无穷上限发散。
+(C) 在$x\downarrow0$时$\sin2x\sim2x$，在$x\uparrow\pi/2$时$\sin2x\sim2(\pi/2-x)$，故两个端点均为可积的$p=1/2<1$型奇点；中间连续，积分收敛。
+(D) 在$x\to\infty$时因$\ln x\le x$最终成立，有$1/\sqrt{x\ln x}\ge1/x$，所以无穷远处发散。故选$\boxed{\mathrm C}$。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/27-第八章积分概念强化7至17物理35页.tex
+
+
+% >>> SOURCE chapters/高等数学/28-第八章强化积分方程19_20_22_23物理36页.tex
+% !TeX encoding = UTF-8
+% PDF物理36页/印刷28页，原印第八章强化(19)(20)(22)(23)；
+% 第18题从上一页跨至本页，源公式已核对；第21题附独立证明。
+% 原始章节段落：第八章 积分方程与积分均值的单调性：强化19、20、22、23
+\problem{第八章·强化训练·解答(19)}{36}
+设可导函数 \(f\) 满足
+\[
+f(x)=x+x\int_0^1f(t)dt
++x^2\lim_{x\to0}\frac{f(x)}x,
+\]
+求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(I=\int_0^1f(t)dt\)，
+\(L=\lim_{x\to0}f(x)/x\)。
+题设要求该极限存在，并给 \(f(0)=0\)。
+当 \(x\ne0\) 两侧除以 \(x\)，取 \(x\to0\)，
+得 \(L=1+I\)，故
+\[
+f(x)=Lx+Lx^2.
+\]
+由此
+\(I=L(\frac12+\frac13)=5L/6\)，所以
+\(L=1+5L/6\)，即 \(L=6\)。
+因此唯一解
+\[
+\boxed{f(x)=6x+6x^2}.
+\]
+直接核验 \(I=5,\ \lim f(x)/x=6\)，
+代入原方程即还原。
+\end{solution}
+
+
+\problem{第八章·强化训练·解答(20)}{36}
+已知 \(f\) 在 \([-1,1]\) 连续，且
+\[
+f(x)=3x-\sqrt{1-x^2}\int_0^1[f(t)]^2dt,
+\]
+求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令
+\(C=\int_0^1[f(t)]^2dt\ge0\)，则
+\(f(x)=3x-C\sqrt{1-x^2}\)。
+反代入积分方程得到
+\[
+\begin{aligned}
+C&=\int_0^1\bigl(9t^2-6Ct\sqrt{1-t^2}
++C^2(1-t^2)\bigr)dt\\
+&=3-2C+\frac23C^2,
+\end{aligned}
+\]
+其中
+\(\int_0^1 t\sqrt{1-t^2}\,dt=1/3\)。
+所以 \(2C^2-9C+9=0\)，即
+\(C=3\) 或 \(C=\frac32\)，均非负且回代成立。
+全部解为
+\[
+\boxed{f(x)=3x-3\sqrt{1-x^2}}
+\quad\text{或}\quad
+\boxed{f(x)=3x-\frac32\sqrt{1-x^2}}.
+\]
+\end{solution}
+
+
+\problem{第八章·强化训练·解答(21)}{36}
+证明
+\[
+\int_0^1\frac{x\sin\frac{\pi x}{2}}{1+x}\,dx
+>\int_0^1\frac{x\cos\frac{\pi x}{2}}{1+x}\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+令$w(x)=\frac{x}{1+x}$，$h(x)=\sin\frac{\pi x}{2}-\cos\frac{\pi x}{2}$。$w$在$[0,1]$严格单调递增，并且$h(1-x)=-h(x)$。
+差值
+\[
+\begin{aligned}
+\Delta&=\int_0^1w(x)h(x)\,dx\\
+&=\int_{1/2}^1\bigl[w(x)-w(1-x)\bigr]h(x)\,dx.
+\end{aligned}
+\]
+对$x\in(\frac12,1)$，有$w(x)>w(1-x)$且
+$\sin(\pi x/2)>\cos(\pi x/2)$，即$h(x)>0$。
+故被积函数在具有正测度的区间上严格大于零，从而$\boxed{\Delta>0}$，原不等式成立。
+\end{solution}
+
+
+\problem{第八章·强化训练·解答(22)}{36}
+设 \(f\) 在 \([0,+\infty)\) 上连续，且 \(f(x)>0\)。
+证明
+\[
+F(x)=\frac{\int_0^x t f(t)\,dt}
+{\int_0^x f(t)\,dt}
+\]
+在 \((0,+\infty)\) 上严格单调增加。
+\end{tcolorbox}
+\begin{solution}
+记 \(N(x)=\int_0^x tf(t)dt\)，
+\(D(x)=\int_0^xf(t)dt>0\)（\(x>0\)）。
+由基本定理，\(N'=xf(x),D'=f(x)\)，
+\[
+F'(x)=\frac{f(x)}{D(x)^2}
+\{xD(x)-N(x)\}
+=\frac{f(x)}{D(x)^2}
+\int_0^x(x-t)f(t)dt>0
+\]
+因为 \(0\le t<x\) 且 \(f(t)>0\)。
+故 \(F\) 在 \((0,\infty)\) 严格递增。
+\end{solution}
+
+
+\problem{第八章·强化训练·解答(23)}{36}
+设 \(F\) 是 \(f\) 的一个原函数，
+\(F(1)=\frac{\sqrt2}{4}\pi\)，
+且在定义域 \((0,+\infty)\) 上满足
+\[
+f(x)F(x)=\frac{\arctan\sqrt x}{\sqrt x(1+x)}.
+\]
+求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+\(F'=f\)，故
+\[
+(F^2)'=2FF'
+=\frac{2\arctan\sqrt x}{\sqrt x(1+x)}
+=2\frac d{dx}\bigl(\arctan\sqrt x\bigr)^2.
+\]
+因而
+\(F(x)^2=2(\arctan\sqrt x)^2+C\)。
+在 \(x=1\)，
+\(F(1)^2=\pi^2/8\)，
+\(2(\arctan1)^2=\pi^2/8\)，故 \(C=0\)。
+\(F(1)>0\)，且在连通域 \((0,\infty)\)
+中 \(2(\arctan\sqrt x)^2>0\)，
+所以 \(F(x)=\sqrt2\arctan\sqrt x\) 在全域取正号。
+求导即
+\[
+\boxed{f(x)=\frac1{\sqrt2\,\sqrt x(1+x)}}.
+\]
+\end{solution}
+
+
+\subsection{原书 PDF 物理第37页}
+
+
+% <<< SOURCE chapters/高等数学/28-第八章强化积分方程19_20_22_23物理36页.tex
+
+
+% >>> SOURCE chapters/高等数学/29-第八章巩固选择5至6填空7至12物理37页.tex
+% !TeX encoding = UTF-8
+% 原书PDF物理37页/印刷29页，第八章巩固提高题5—12，均有原印编号。
+% 原始章节段落：第八章 积分概念与性质：巩固提高第5—12题（物理37页）
+\problem{第八章·巩固提高·选择(5)}{37}
+设 \(a>0\)，
+\[
+f(x)=\begin{cases}
+\dfrac{\arctan x}{x^{(a+1)/2}},&0<x<1,\\
+\dfrac{\ln(1+\sin x^{-a})}{x^b\ln\cos(x^{-1})},&1\le x<+\infty.
+\end{cases}
+\]
+若反常积分 \(\displaystyle\int_0^{+\infty} f(x)\,dx\) 收敛，则（\quad）。
+(A) \(a>3\) 且 \(a+b>3\)；
+(B) \(a>3\) 且 \(a+b<3\)；
+(C) \(a<3\) 且 \(a+b>3\)；
+(D) \(a<3\) 且 \(a+b<3\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\to0^+\)，\(\arctan x\sim x\)，故
+\(f(x)\sim x^{(1-a)/2}\)；零端可积当且仅当
+\((1-a)/2>-1\)，即 \(a<3\)。
+当 \(x\to+\infty\)，由于 \(a>0\)，
+\(\ln(1+\sin x^{-a})\sim x^{-a}\)，且
+\(\ln\cos(x^{-1})\sim-\tfrac12x^{-2}\)，
+故 \(f(x)\sim-2x^{2-a-b}\)。
+无穷端可积当且仅当 \(2-a-b<-1\)，
+即 \(a+b>3\)。故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·选择(6)}{37}
+反常积分
+\(\displaystyle\int_0^1 x^a(1-x)^b\ln x\,dx\)
+收敛的充分必要条件是（\quad）。
+(A) \(a<-1\) 且 \(a+b>-3\)；
+(B) \(b<-2\) 且 \(a+b>-3\)；
+(C) \(a>-1\) 且 \(b<-2\)；
+(D) \(a>-1\) 且 \(b>-2\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\to0^+\)，被积函数与 \(x^a\ln x\) 等价且为负。
+令 \(x=e^{-s}\)，其绝对值积分化为
+\(\int^{+\infty}s e^{-(a+1)s}\,ds\)，故当且仅当 \(a>-1\) 时收敛。
+特别地 \(a=-1\) 时变成 \(\int^{+\infty}s\,ds\)，仍发散。
+在 \(x\to1^-\)，\(\ln x\sim-(1-x)\)，
+故被积函数与 \(-(1-x)^{b+1}\) 等价，
+收敛条件 \(b+1>-1\)，即 \(b>-2\)。
+两端条件同时满足，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·填空(7)}{37}
+求
+\[
+\lim_{n\to\infty}
+\frac{(\sqrt1+\sqrt2+\cdots+\sqrt n)
+(1+1/\sqrt2+\cdots+1/\sqrt n)}
+{(n+1)(n+2)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对第一项用连续函数 $\sqrt t$ 的黎曼和，
+\[
+\frac1{n^{3/2}}\sum_{k=1}^n\sqrt k\longrightarrow\int_0^1\sqrt t\,dt=\frac23.
+\]
+对第二项，用递减函数 $t^{-1/2}$ 作积分比较：
+\[
+2(\sqrt{n+1}-1)\le \sum_{k=1}^n k^{-1/2}\le 1+2(\sqrt n-1).
+\]
+故第二项与 $2\sqrt n$ 等价。
+分母与 \(n^2\) 等价，故极限
+\(\boxed{\frac43}\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·填空(8)}{37}
+求
+\[
+\lim_{n\to\infty}\left[
+\frac1{n+1/n}+\frac1{n+(1+1)/n}
++\frac1{n+(4+1)/n}+\cdots+
+\frac1{n+((n-1)^2+1)/n}\right].
+\]
+\end{tcolorbox}
+\begin{solution}
+把第 \(k\) 项（\(k=0,\ldots,n-1\)）写成
+\[
+\frac1{n+(k^2+1)/n}
+=\frac1n\frac1{1+(k/n)^2+1/n^2}.
+\]
+因 \(0\le t\le1\) 时
+\(\left|(1+t^2+1/n^2)^{-1}-(1+t^2)^{-1}\right|\le n^{-2}\)，
+去掉 \(1/n^2\) 所引起的总误差趋于零。
+剩余和式为连续函数 \(1/(1+t^2)\) 在 \([0,1]\) 上的黎曼和，故极限为
+\(\int_0^1dt/(1+t^2)=\boxed{\pi/4}\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·填空(9)}{37}
+求
+\[
+\lim_{n\to\infty}
+\left(\frac{3^{1/n}}{n+1}
++\frac{3^{2/n}}{n+1/2}
++\cdots+\frac{3^{n/n}}{n+1/n}\right).
+\]
+\end{tcolorbox}
+\begin{solution}
+原和式第 $k$ 项为 $n^{-1}3^{k/n}/(1+1/(nk))$。与右端点黎曼和相比，其误差满足
+\[
+\begin{aligned}
+\left|\sum_{k=1}^n\frac{3^{k/n}}{n+1/k}-\frac1n\sum_{k=1}^n3^{k/n}\right|
+&\le\frac1n\sum_{k=1}^n3^{k/n}\frac{1/(nk)}{1+1/(nk)}\\
+&\le\frac3n.
+\end{aligned}
+\]
+因此二者极限相同。由 $3^t$ 在 $[0,1]$ 上连续，极限为
+$\int_0^1 3^t\,dt=\boxed{2/\ln3}$。
+\end{solution}
+
+
+\problem{第八章·巩固提高·填空(10)}{37}
+设
+\[
+f(x)=\begin{cases}
+e^{-x},&x\ne0,\\[2pt]
+\displaystyle\lim_{n\to\infty}
+2\left[\frac n{(n+1)^2}+\frac n{(n+2)^2}
++\cdots+\frac n{(n+n)^2}\right],&x=0.
+\end{cases}
+\]
+求 \(f'(0)\)。
+\end{tcolorbox}
+\begin{solution}
+由Riemann和，
+\[
+f(0)=2\lim_{n\to\infty}\frac1n
+\sum_{k=1}^n\frac1{(1+k/n)^2}
+=2\int_0^1\frac{dt}{(1+t)^2}=1.
+\]
+所以该分段函数实际就是全实轴上的 \(e^{-x}\)；
+故 \(f'(0)=\boxed{-1}\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·解答(11)}{37}
+判断反常积分
+\[
+\int_1^{+\infty}
+\left[\ln\left(1+\frac1x\right)-\frac1{1+x}\right]dx
+\]
+的敛散性。
+\end{tcolorbox}
+\begin{solution}
+直接求导可验证
+\[
+\frac{d}{dx}\left[x\ln\!\left(1+\frac1x\right)\right]
+=\ln\!\left(1+\frac1x\right)-\frac1{1+x}.
+\]
+先在 \([1,R]\) 上积分，再利用
+\(R\ln(1+1/R)\to1\)，得反常积分 \(\boxed{\text{收敛}}\)，
+且积分值为 \(1-\ln2\)。
+\end{solution}
+
+
+\problem{第八章·巩固提高·解答(12)}{37}
+设 \(f(x)\) 连续且积分
+\(\displaystyle\int_0^1[f(x)+xf(xt)]dt\)
+的结果与 \(x\) 无关，求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(F(x)=\int_0^xf(u)du\)，则对任意实数 \(x\)
+（包括 \(x=0\)，按连续延拓理解）
+\[
+\int_0^1[f(x)+xf(xt)]dt=f(x)+F(x)=C.
+\]
+即 \(F'(x)+F(x)=C,\ F(0)=0\)。
+解常系数一阶方程得
+\(F(x)=C(1-e^{-x})\)，故
+\(\boxed{f(x)=Ce^{-x}}\)，其中 \(C\) 为常数。
+直接回代成立。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/29-第八章巩固选择5至6填空7至12物理37页.tex

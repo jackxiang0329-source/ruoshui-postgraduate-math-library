@@ -1,0 +1,140 @@
+% >>> SOURCE chapters/线性代数/94-第二章强化1至3巩固1至2物理95页.tex
+% 原169页扫描PDF逐图核对；题干及独立解析为可编辑LaTeX；未通过整书出版终审。
+\section{线性代数第二章 余子式和代数余子式的计算（物理95页）}
+\problem{线性代数·第二章·强化训练·填空(1)}{95}
+已知 \(n>2\) 且
+\[
+D_n=\begin{vmatrix}
+1&2&3&\cdots&n\\
+1&2&0&\cdots&0\\
+1&0&3&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&0&0&\cdots&n
+\end{vmatrix}.
+\]
+求第一行各元素的代数余子式之和 \(A_{11}+\cdots+A_{1n}\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(H_n=\sum_{k=1}^n1/k\)。把第一行改成全 \(1\)，
+第一行各代数余子式不变，所以新行列式等于 \(\sum_{j=1}^n A_{1j}\)。
+随后对 \(k=2,\ldots,n\)，依次从第一行减去第 \(k\) 行的 \(1/k\) 倍。
+这样第一行除首项 \(1-\sum_{k=2}^n 1/k\) 外均为零。
+按第一行展开，余下主对角线上依次为 \(2,\ldots,n\)，于是
+\[
+\sum_{j=1}^n A_{1j}=n!\left(1-\sum_{k=2}^n\frac1k\right)
+=\boxed{n!(2-H_n)}.
+\]
+\end{solution}
+
+\problem{线性代数·第二章·强化训练·解答(2)}{95}
+设
+\[
+A=\begin{pmatrix}
+1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1
+\end{pmatrix}.
+\]
+求 \(|A|\) 的所有元素的代数余子式之和。
+\end{tcolorbox}
+\begin{solution}
+令 $N$ 为四阶超对角线上全为 $1$ 的矩阵，则 $N^4=O$，题给 $A=I+2N+3N^2+4N^3$。
+相乘有 $(I-N)^2 A=I$，因为一次、二次、三次项的系数分别为 $2-2$、$3-4+1$、$4-6+2$，均为零。
+故 $A^{-1}=I-2N+N^2$。
+又 $\det A=1$，所以伴随矩阵 $\operatorname{adj}A=A^{-1}$。
+转置不会改变所有元素的和，故代数余子式总和为
+$\boldsymbol1^{\mathsf T}A^{-1}\boldsymbol1=4-2\cdot3+2=\boxed{0}$。
+\end{solution}
+
+\problem{线性代数·第二章·强化训练·证明(3)}{95}
+设 \(|A|\) 是 \(n\) 阶行列式，其中有一行（或一列）元素全为 \(1\)。证明：这个行列式全部元素的代数余子式之和等于该行列式的值。
+\end{tcolorbox}
+\begin{solution}
+设第 \(r\) 行全为 \(1\)。固定行号 \(i\)，将第 \(i\) 行替换为全 \(1\)，所得行列式按第 \(i\) 行展开，等于 \(\sum_j A_{ij}\)，因为该行的代数余子式与原矩阵相同。若 \(i\ne r\)，替换后有两行相同，故和为零；若 \(i=r\)，行列式不变，和为 \(|A|\)。再对 \(i\) 求和即得结论。列全为 \(1\) 的情形同理。
+\end{solution}
+
+\problem{线性代数·第二章·巩固提高·选择(1)}{95}
+设 \(A\) 为三阶非零矩阵，满足 \(a_{ij}=A_{ij}\ (i,j=1,2,3)\)，其中 \(A_{ij}\) 为 \(a_{ij}\) 的代数余子式。判断：① \(A\) 可逆；② \(A\) 对称；③ \(A\) 不可逆；④ \(A\) 正交。正确结论个数为（\quad）。(A) \(1\)；(B) \(2\)；(C) \(3\)；(D) \(4\)。
+\end{tcolorbox}
+\begin{solution}
+在本题的实数矩阵约定下，$a_{ij}=A_{ij}$ 等价于
+$\operatorname{adj}A=A^{\mathsf T}$。因此
+\[
+AA^{\mathsf T}=(\det A)I_3 .
+\]
+若 $\det A=0$，比较每个对角元可知每行的平方和均为零，因而 $A=O$，矛盾。
+故 $A$ 可逆。对上式取行列式得 $(\det A)^2=(\det A)^3$，所以 $\det A=1$，且 $AA^{\mathsf T}=I_3$。
+反之，任意行列式为 $1$ 的实正交矩阵均满足 $\operatorname{adj}A=A^{\mathsf T}$。
+例如 $A=\operatorname{diag}(\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix},1)$ 符合条件且 $A\ne A^{\mathsf T}$。
+故恰有①④两个结论成立，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第二章·巩固提高·选择(2)}{95}
+设
+\[
+D=\begin{vmatrix}
+3&0&4&0\\
+2&2&2&2\\
+0&-7&0&0\\
+5&3&-2&2
+\end{vmatrix}.
+\]
+求其第 \(4\) 行各元素的\emph{余子式}（非代数余子式）之和。
+(A) \(28\)；(B) \(-28\)；(C) \(20\)；(D) \(-29\)。
+\end{tcolorbox}
+\begin{solution}
+记普通余子式为 \(M_{4j}\)。若把第四行依次改为 \((-1,1,-1,1)\)，
+则新行列式按第四行展开时各项恰是 \(M_{4j}\)，因为两组交替符号相消。
+因此
+\[
+\sum_{j=1}^4M_{4j}
+=\begin{vmatrix}
+3&0&4&0\\
+2&2&2&2\\
+0&-7&0&0\\
+-1&1&-1&1
+\end{vmatrix}
+=7\begin{vmatrix}3&4&0\\2&2&2\\-1&-1&1\end{vmatrix}.
+\]
+最后一个三阶行列式按首行展开为 \(3\cdot4-4\cdot4=-4\)，
+故答案是 \(\boxed{-28}\)，选 B。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/94-第二章强化1至3巩固1至2物理95页.tex
+
+
+% >>> SOURCE chapters/线性代数/95-第二章巩固选择3填空4物理96页.tex
+% 2023张宇1000题数学一原PDF物理96页／书内90页，真实原印题干和独立解析。
+\section{线性代数第二章 余子式和代数余子式的计算·巩固提高（物理96页）}
+\problem{线性代数·第二章·巩固提高·选择(3)}{96}
+已知三阶方阵 \(A\) 的特征值为 \(1,-2,3\)，求 \(|A|\) 中元素
+\(a_{11},a_{22},a_{33}\) 的代数余子式之和 \(A_{11}+A_{22}+A_{33}\)。
+(A) \(6\)；(B) \(-5\)；(C) \(-2\)；(D) \(3\)。
+\end{tcolorbox}
+\begin{solution}
+已知三个特征值 $1,-2,3$ 互异，所以相应特征向量构成基，且 $\det A=-6$。
+对任一满足 $Av=\lambda v$ 的非零向量，
+\[
+(\operatorname{adj}A)v=(\det A)A^{-1}v=(-6/\lambda)v .
+\]
+因此 $\operatorname{adj}A$ 的三个特征值为 $-6,3,-2$。
+其对角元正是三个主对角元素的代数余子式，故所求为迹 $-6+3-2=\boxed{-5}$，选 (B)。
+\end{solution}
+
+\problem{线性代数·第二章·巩固提高·填空(4)}{96}
+设 \(n>1\)，\(n\) 阶行列式 \(|A|=4\)，\(A\) 中各列元素之和均为 \(2\)，记 \(a_{ij}\) 的代数余子式为 \(A_{ij}\)。求
+\(\displaystyle\sum_{i=1}^{n}\sum_{j=1}^{n}A_{ij}\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(\boldsymbol1=(1,\ldots,1)^{\mathsf T}\)，由列和条件
+\(\boldsymbol1^{\mathsf T}A=2\boldsymbol1^{\mathsf T}\)。
+因 \(|A|=4\ne0\)，右乘 \(A^{-1}\) 得
+\(\boldsymbol1^{\mathsf T}A^{-1}=\frac12\boldsymbol1^{\mathsf T}\)。
+全部代数余子式之和等于 \(\operatorname{adj}A\) 的全部元素之和，所以
+\[
+\sum_{i,j}A_{ij}
+=|A|\boldsymbol1^{\mathsf T}A^{-1}\boldsymbol1
+=4\cdot\frac n2=\boxed{2n}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/95-第二章巩固选择3填空4物理96页.tex

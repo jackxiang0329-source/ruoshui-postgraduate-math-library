@@ -1,0 +1,257 @@
+\section{强化篇线性代数 第5章：线性方程组1—7}
+% 题面与解析对照原PDF物理第98页复核。
+
+\problem{强化线代第5章1}{98}
+方程组
+\[
+\begin{cases}ax+y+z=1,\\x+ay+z=1,\\x+y+az=-2\end{cases}
+\]
+有无穷多解，则 $a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(e=(1,1,1)^{\mathsf T}\)、\(J=ee^{\mathsf T}\)。
+系数矩阵 \(A(a)=(a-1)I_3+J\) 在 \(\operatorname{span}\{e\}\) 上乘以 \(a+2\)，
+在 \(e^\perp\) 上乘以 \(a-1\)。
+无穷多解要求 \(A(a)\) 奇异，因此 \(a\in\{1,-2\}\)。
+
+当 \(a=1\)，三行左端相同而右端不一致，方程组无解。
+当 \(a=-2\)，右端 \(b=(1,1,-2)^{\mathsf T}\) 属于 \(e^\perp\)，
+而 \(A(-2)\) 在 \(e^\perp\) 上乘以 \(-3\)。
+所以 \(x_0=-b/3\) 是特解，\(\ker A(-2)=\operatorname{span}\{e\}\)。
+此时通解为 \(x=-b/3+te\)，\(t\in\mathbb R\)，确有无穷多解。
+综上 \(\boxed{a=-2}\)。
+\end{solution}
+
+
+\problem{强化线代第5章2}{98}
+设 $A$ 为 $m$ 阶正定矩阵，$B$ 为 $m\times n$ 实矩阵，
+$C=B^{\mathrm T}AB$，则 $C$ 与 $n$ 阶单位矩阵 $E$ 合同的充分必要条件为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 齐次线性方程组 $Bx=0$ 只有零解
+\item 齐次线性方程组 $B^{\mathrm T}x=0$ 有非零解
+\item 齐次线性方程组 $BB^{\mathrm T}x=0$ 只有零解
+\item 齐次线性方程组 $B^{\mathrm T}Bx=0$ 有非零解
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由于 \(A\) 是实正定矩阵，
+对任意 \(x\in\mathbb R^n\)，有
+\[
+x^{\mathsf T}Cx=(Bx)^{\mathsf T}A(Bx)\ge0,
+\]
+且等号当且仅当 \(Bx=0\)。
+由 Sylvester 惯性定理，
+\(C\) 与单位矩阵 \(I_n\) 合同当且仅当 \(C\) 正定，
+等价于 \(\ker B=\{0\}\)。
+因此
+\[
+\boxed{Bx=0\text{ 只有零解}},
+\]
+选 \(\boxed{\mathrm A}\)。
+这同时要求 \(B\) 列满秩，特别 \(m\ge n\)。
+\end{solution}
+
+
+\problem{强化线代第5章3}{98}
+设方程组
+\[
+\begin{cases}
+x_1+ax_2-2x_3=0,\\
+x_1+2x_2+x_3=1,\\
+2x_1+3x_2+(a+2)x_3=3
+\end{cases}
+\]
+的系数矩阵为 $A$，自由项为 $b$。
+若 $Ax=b$ 无解，$A^{\mathrm T}Ax=A^{\mathrm T}b$ 有解，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $-1$\item $1$\item $-3$\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记三行系数为 \(R_i\)，三项右端组成 \(b\)。
+有 \(\det A=-(a-3)(a+1)\)，故无解只可能在 \(a=3,-1\) 时出现。
+两种情形下前两行独立；当 \(a=3\) 时，\(R_3=-R_1+3R_2\)，
+右端也满足 \(3=-0+3\cdot1\)，所以方程有解。
+当 \(a=-1\) 时，\(R_3=\tfrac13 R_1+\tfrac53 R_2\)，
+右端却不满足 \(3=\tfrac13\cdot0+\tfrac53\cdot1\)，故原系统无解。
+
+对任意实矩阵 \(A\)，由 \(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2\) 有
+\(\ker(A^{\mathsf T}A)=\ker A\)。因而
+\[
+\operatorname{im}(A^{\mathsf T}A)=(\ker A)^\perp=\operatorname{im}(A^{\mathsf T}),
+\]
+所以 \(A^{\mathsf T}b\) 总在 \(A^{\mathsf T}A\) 的像空间中。
+所求 \(\boxed{a=-1}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{强化线代第5章4}{98}
+设 $A$ 是 $n$ 阶矩阵，$\alpha$ 是 $n$ 维列向量。若
+\[
+r\!\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}=r(A),
+\]
+则线性方程组（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $Ax=\alpha$ 必有无穷多解
+\item $Ax=\alpha$ 必有唯一解
+\item $\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}=0$ 仅有零解
+\item $\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&0\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}=0$ 必有非零解
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记 \(M=\begin{pmatrix}A&\alpha\\\alpha^{\mathsf T}&0\end{pmatrix}\)。
+由于 \(r(M)=r(A)\le n\)，而 \(M\) 有 \(n+1\) 列，
+所以齐次系统至少有一个自由变量，必有非零解，故选 \(\boxed{\mathrm D}\)。
+截取 \(M\) 前 \(n\) 行可知
+\(r(A)\le r([A\ \alpha])\le r(M)=r(A)\)，故 \(Ax=\alpha\) 总有解。
+其解的个数取决于 \(r(A)\)。例如取 \(\alpha=0\)，
+\(A=I_n\) 时只有零解，\(A=O\) 时有无穷多解。
+
+具体取 \(Au=\alpha\) 的一个解 \(u\)。用末列减去前 \(n\) 列以 \(u\) 为系数的组合，
+末列变为 \((0,\ldots,0,-\alpha^{\mathsf T}u)^{\mathsf T}\)。
+若 \(\alpha^{\mathsf T}u\ne0\)，此列不在原先前 \(n\) 列的张成空间内：
+前 \(n\) 列的秩必为 \(r(A)\)，把这些列投影至前 \(n\) 个分量时秩也为 \(r(A)\)，
+所以该投影在其列空间上单射。
+这与题给块矩阵秩不变矛盾。故 \(\alpha^{\mathsf T}u=0\)，
+可取 \(\binom{-u}{1}\) 为一个非零解，整个核空间维数为 \(n+1-r(A)\)。
+\end{solution}
+
+
+\problem{强化线代第5章5}{98}
+已知 $n$ 阶矩阵 $A$ 的各行元素之和均为零，且 $r(A)=n-1$，
+则线性方程组 $Ax=0$ 的通解是 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+因 \(A\) 每行元素和为0，
+令 \(e=(1,\ldots,1)^{\mathsf T}\)，则 \(Ae=0\)。
+又题给 \(r(A)=n-1\)，
+所以 \(\dim\ker A=1\)。
+非零向量 \(e\) 已在零空间内，故它张成全部零空间。
+因此齐次方程组通解为
+\[
+\boxed{x=t(1,\ldots,1)^{\mathsf T}},
+\qquad t\in\mathbb R.
+\]
+\end{solution}
+
+
+\problem{强化线代第5章6（1）}{98}
+已知 $A,B$ 均为 $2\times4$ 矩阵，$Ax=0$ 的基础解系是
+\[
+\alpha_1=(1,1,2,1)^{\mathrm T},\qquad
+\alpha_2=(0,-3,1,0)^{\mathrm T},
+\]
+$Bx=0$ 的基础解系是
+\[
+\beta_1=(1,3,0,2)^{\mathrm T},\qquad
+\beta_2=(1,2,-1,a)^{\mathrm T}.
+\]
+求矩阵 $A$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(r=(r_1,r_2,r_3,r_4)\) 是 \(A\) 的任一行。由
+\(r\alpha_1=r\alpha_2=0\)，得到
+\[
+r_1+r_2+2r_3+r_4=0,\qquad -3r_2+r_3=0.
+\]
+故 \(r=r_2(-7,1,3,0)+r_4(-1,0,0,1)\)。
+记 \(A_0\) 为以这两个独立行向量为行的矩阵。
+因题给基础解系有两个向量，秩–零度定理要求 \(r(A)=2\)。
+所以 \(A\) 的两行需构成同一二维行空间的一组基，即
+\[
+\boxed{A=RA_0,\qquad A_0=\begin{pmatrix}-7&1&3&0\\-1&0&0&1\end{pmatrix},
+\quad R\in\mathrm{GL}_2(\mathbb R)}.
+\]
+反过来，所有这样的 \(A\) 都有秩 \(2\) 且消去 \(\alpha_1,\alpha_2\)，
+因此其零空间恰由这两个向量张成。取 \(R=I_2\) 即给出一组具体矩阵。
+\end{solution}
+
+
+\problem{强化线代第5章6（2）}{98}
+已知 $A,B$ 均为 $2\times4$ 矩阵，$Ax=0$ 的基础解系是
+$\alpha_1=(1,1,2,1)^{\mathrm T}$、$\alpha_2=(0,-3,1,0)^{\mathrm T}$；
+$Bx=0$ 的基础解系是 $\beta_1=(1,3,0,2)^{\mathrm T}$、
+$\beta_2=(1,2,-1,a)^{\mathrm T}$。
+如果 $Ax=0$ 和 $Bx=0$ 有非零公共解，求 $a$ 的值及所有非零公共解。
+\end{tcolorbox}
+
+\begin{solution}
+两个齐次系统有非零公共解，
+当且仅当两零空间交集非平凡。
+设
+\[
+u\alpha_1+v\alpha_2=s\beta_1+t\beta_2.
+\]
+把四个坐标方程按 \(u,v,s,t\) 写为齐次系统，
+其系数矩阵
+\((\alpha_1,\alpha_2,-\beta_1,-\beta_2)\)
+行列式为
+\[
+4(a-3).
+\]
+故存在非零系数解的必要条件是 \(a=3\)；
+此时直接检查
+\[
+-\alpha_1+\alpha_2
+=(-1,-4,-1,-1)^{\mathsf T}
+=-2\beta_1+\beta_2.
+\]
+系数矩阵左上三阶子式
+\(\begin{vmatrix}1&0&-1\\1&-3&-3\\2&1&0\end{vmatrix}=-4\)，
+故 \(a=3\) 时秩恰为3，其零空间一维。
+又因两方各自的基础解系线性无关，
+非零系数组对应非零公共解，且两个公共解相同当且仅当系数组相同。
+所以全部非零公共解是
+\[
+\boxed{x=t(-1,-4,-1,-1)^{\mathsf T}},
+\quad t\in\mathbb R\setminus\{0\},
+\qquad\boxed{a=3}.
+\]
+
+也可直接消元。第一、三坐标给 \(u=s+t\)、\(v=-t-2u\)，
+再代入第二坐标得 \(u=-t\)，所以 \(s=-2t,\ v=t\)。
+第四坐标化为 \((a-3)t=0\)。
+若所求公共向量非零，则 \(t\ne0\)，故只能有 \(a=3\)，
+此时公共向量为 \(t(-\alpha_1+\alpha_2)\)。
+\end{solution}
+
+
+\problem{强化线代第5章7}{98}
+设 $A$ 为 $m\times n$ 矩阵，$e=(1,1,\ldots,1)^{\mathrm T}$。
+若方程组 $Ay=e$ 有解，则对于
+\[
+\text{（I） }A^{\mathrm T}x=0,\qquad
+\text{（II） }\begin{cases}A^{\mathrm T}x=0,\\ e^{\mathrm T}x=0,\end{cases}
+\]
+说法正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item （I）的解都是（II）的解，但（II）的解未必是（I）的解
+\item （II）的解都是（I）的解，但（I）的解未必是（II）的解
+\item （I）的解不是（II）的解，且（II）的解也不是（I）的解
+\item （I）的解都是（II）的解，且（II）的解也都是（I）的解
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题给 \(Ay=e\) 有解，取一个特解 \(y_0\)，
+使 \(Ay_0=e\)。
+若 \(x\) 满足系统(I)的 \(A^{\mathsf T}x=0\)，
+则
+\[
+e^{\mathsf T}x=(Ay_0)^{\mathsf T}x
+=y_0^{\mathsf T}A^{\mathsf T}x=0.
+\]
+所以 (I) 的任意解自动满足 (II) 的附加条件。
+反过来 (II) 明显包含(I)的全部方程，
+因此两者解集相同。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+

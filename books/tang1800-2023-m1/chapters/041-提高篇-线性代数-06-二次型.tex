@@ -1,0 +1,126 @@
+% 原书目录：提高篇 / 线性代数 / 第6章
+\section{提高篇·线性代数·第6章：二次型（续录与历史补录）}
+% 来源：013-提高篇线性代数第四章-线性方程组解答4-8精选-物理153页.tex，源PDF物理页159
+\subsection{提高篇线性代数：二次型（物理159页）}
+
+\problem{线代·第六章·填空(1)}{159}
+设四元二次型 \(f=X^{\mathsf T}AX\) 的正惯性指数为 \(2\)，且 \(A^2-2A=O\)，求该二次型的规范形。
+\end{tcolorbox}
+\begin{solution}
+二次型矩阵 \(A\) 实对称，\(A^2-2A=O\)，故其特征值仅可能为0或2，且均非负。正惯性指数为2，所以恰有两个正特征值2，其余两个为0。合同变换化为规范形时，正平方项系数可归一为1，因此 \(\boxed{y_1^2+y_2^2}\)（另两项为0）。若问的是正交标准形，则为 \(2y_1^2+2y_2^2\)；二者不可混淆。
+\end{solution}
+
+
+\problem{线代·第六章·选择(1)}{159}
+设 \(A=\begin{pmatrix}2&0&0\\0&5&-4\\0&-4&5\end{pmatrix},\ B=\begin{pmatrix}2&1&0\\1&2&0\\0&0&3\end{pmatrix}\)。判断：(A)合同且相似；(B)相似但不合同；(C)合同但不相似；(D)既不相似又不合同。
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm C}\)。\(A\) 特征值为 \(2,1,9\)，\(B\) 为 \(1,3,3\)，均全正，故二者实对称正定，按惯性定理合同于 \(E_3\)，所以彼此合同。但两者特征值多重集不同，相似变换必须保留特征多项式，故不相似。
+\end{solution}
+
+
+\problem{线代·第六章·选择(2)}{159}
+设 \(A\) 为三阶实对称矩阵，对任意三维列向量 \(X\) 有 \(X^{\mathsf T}AX=0\)，判断：(A) \(|A|=0\)；(B) \(|A|>0\)；(C) \(|A|<0\)；(D)均不对。
+\end{tcolorbox}
+\begin{solution}
+选 \(\boxed{\mathrm A}\)。分别取 \(X=e_i\) 得 \(a_{ii}=0\)；取 \(X=e_i+e_j\)，由 \(A\) 对称，得到 \(2a_{ij}=0\)。所以 \(A=O_3\)，当然 \(|A|=0\)。注意：对不对称阵，仅有二次型恒零并不一定整个矩阵为零。
+即使去掉“实对称”，恒等式也只能说明对称部分为零。例如 $a_{12}=1,a_{21}=-1$、其他元素为零的矩阵，其二次型恒为零但矩阵非零。
+\end{solution}
+
+
+\problem{线代·第六章·解答(1)}{159}
+设 \(A\) 为 \(m\times n\) 实矩阵，且 \(r(A)=n\)。证明 \(A^{\mathsf T}A\) 的特征值全部大于零。
+\end{tcolorbox}
+\begin{solution}
+对任意非零 \(x\in\mathbb R^n\)，列满秩意味着 \(Ax\ne0\)，从而 \(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2>0\)。因此 \(A^{\mathsf T}A\) 为实对称正定阵，所有特征值为正数。特别注意 \(m\ge n\)，且 \(A^{\mathsf T}A\) 的阶数为 \(n\)，不能写成 \(m\) 阶。
+若 $v$ 是实单位特征向量，则 $\lambda=v^{\mathsf T}A^{\mathsf T}Av=\|Av\|_2^2>0$，直接得到题求结论。
+\end{solution}
+
+
+\problem{线代·第六章·解答(2)}{159}
+设 \(A\) 为 \(n\) 阶正定矩阵。证明对任意 \(n\) 阶可逆矩阵 \(P\)，\(P^{\mathsf T}AP\) 正定。
+\end{tcolorbox}
+\begin{solution}
+任取 \(x\ne0\)，因 \(P\) 可逆而 \(Px\ne0\)，故 \(x^{\mathsf T}(P^{\mathsf T}AP)x=(Px)^{\mathsf T}A(Px)>0\)。同时 \(P^{\mathsf T}AP\) 对称，所以它正定。这是合同变换保持正惯性指数的直接证明。
+\end{solution}
+
+
+\problem{线代·第六章·解答(3)}{159}
+设可逆矩阵 \(P\) 满足 \(A=P^{\mathsf T}P\)，证明 \(A\) 是正定矩阵。
+\end{tcolorbox}
+\begin{solution}
+\(A=P^{\mathsf T}P\) 对称，且对 \(x\ne0\) 有 \(x^{\mathsf T}Ax=\|Px\|^2\)。可逆性保证 \(Px\ne0\)，于是该值严格为正。因此 \(\boxed{A\text{ 正定}}\)。若仅假定 \(P\) 任意而不满列秩，结论只能是半正定。
+\end{solution}
+
+
+\problem{线代·第六章·解答(4)}{159}
+设 \(A,B\) 为 \(n\) 阶正定矩阵，证明 \(A+B\) 仍正定。
+\end{tcolorbox}
+\begin{solution}
+\(A+B\) 对称。任意 \(x\ne0\)，有 \(x^{\mathsf T}(A+B)x=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0+0=0\)，因为两项各自严格大于零。因此 \(A+B\) 正定。
+\end{solution}
+
+
+\problem{线代·第六章·解答(5)}{159}
+三元二次型 \(f=X^{\mathsf T}AX\) 经正交变换化为 \(y_1^2+y_2^2-2y_3^2\)，而 \(A^*+2E\) 的非零特征值对应的特征向量为 \(\alpha=(1,0,1)^{\mathsf T}\)。求该二次型。
+\end{tcolorbox}
+\begin{solution}
+由正交标准形，\(A\) 的特征值为 \(1,1,-2\)，\(\det A=-2\)。因此 \(A^*=-2A^{-1}\) 的特征值为 \(-2,-2,1\)，而 \(A^*+2E\) 的唯一非零特征值为3，与之对应的 \(\alpha\) 必是 \(A\) 的特征值 \(-2\) 的特征向量。对称谱投影得 \(A=E_3-3\alpha\alpha^{\mathsf T}/(\alpha^{\mathsf T}\alpha)=E_3-\frac32\alpha\alpha^{\mathsf T}\)，故 \(\boxed{f=-\frac12x_1^2+x_2^2-\frac12x_3^2-3x_1x_3}\)。注意原题是伴随矩阵 \(A^*\)，不是 \(A^2\)。
+\end{solution}
+
+
+\problem{线代·第六章·解答(6)}{159}
+设 \(f=2x_1^2+2x_2^2+ax_3^2+2x_1x_2+2bx_1x_3+2x_2x_3\) 经正交变换 \(X=QY\) 化为 \(y_1^2+y_2^2+4y_3^2\)，求 \(a,b\) 及正交矩阵 \(Q\)。
+\end{tcolorbox}
+\begin{solution}
+对称矩阵 \(M=\begin{pmatrix}2&1&b\\1&2&1\\b&1&a\end{pmatrix}\) 的特征值应为 \(1,1,4\)。迹等于6，先得 \(a=2\)。再要求 \(\operatorname{tr}(M^2)=1+1+16=18\)，而代入 \(a=2\) 得 \(\operatorname{tr}(M^2)=16+2b^2\)，所以 \(b^2=1\)。比较行列式 \(\det M=4\)，可排除 \(b=-1\)，得到 \(\boxed{a=2,b=1}\)。此时 \(M=E_3+J_3\)，可取正交列向量 \(u_1=(1,-1,0)^{\mathsf T}/\sqrt2,\ u_2=(1,1,-2)^{\mathsf T}/\sqrt6,\ u_3=(1,1,1)^{\mathsf T}/\sqrt3\)。令 \(\boxed{Q=(u_1,u_2,u_3)}\)，即有 \(Q^{\mathsf T}MQ=\operatorname{diag}(1,1,4)\)。
+代入 $a=2$，两种候选参数分别给出 $\det M|_{b=1}=4$、$\det M|_{b=-1}=0$。而 $J_3$ 在 $(1,1,1)^{\mathsf T}$ 方向的特征值为 $3$，在其正交补上为 $0$，所以所给三列确实产生题定标准形。
+\end{solution}
+
+
+\problem{线代·第六章·解答(7)}{159}
+齐次线性方程组 \(\begin{cases}(a+3)x_1+x_2+2x_3=0,\\2ax_1+(a-1)x_2+x_3=0,\\(a-3)x_1-3x_2+ax_3=0\end{cases}\) 有非零解，且 \(A=\begin{pmatrix}3&1&2\\1&a&-2\\2&-2&9\end{pmatrix}\) 为正定矩阵。求 \(a\)，并求 \(\|X\|=\sqrt2\) 时 \(X^{\mathsf T}AX\) 的最大值。
+\end{tcolorbox}
+\begin{solution}
+非零解存在，故系数行列式必须为零。按第一行展开得
+\[
+\begin{vmatrix}a+3&1&2\\2a&a-1&1\\a-3&-3&a\end{vmatrix}
+=a(a-3)(a+1),
+\]
+即 \(a\in\{-1,0,3\}\)。正定性要求 \(\det A=23a-29>0\)，因此只可能取 \(a=3\)。
+此时系数矩阵确实奇异，且 \(A\) 的顺序主子式为 \(3,8,40\)，故满足正定性。
+\[
+\det(\lambda E-A)=(\lambda-1)(\lambda-4)(\lambda-10).
+\]
+设 \(Q\) 是以对应单位特征向量为列的正交矩阵，写 \(Y=Q^{\mathsf T}X\)。
+因为 \(\|Y\|^2=2\)，
+\[
+X^{\mathsf T}AX=y_1^2+4y_2^2+10y_3^2\le10\|Y\|^2=20.
+\]
+向量 \((1,-1,4)^{\mathsf T}\) 对应特征值 \(10\)，取
+\(X=\pm(1,-1,4)^{\mathsf T}/3\) 即达上界。因此 \(\boxed{a=3,\ \max X^{\mathsf T}AX=20}\)。
+齐次方程的非零解条件只用于确定参数；原题求最大值时给定的约束为 \(\|X\|=\sqrt2\)。
+\end{solution}
+
+
+\problem{线代·第六章·解答(8)}{159}
+设 \(A\) 为实对称矩阵，且全部特征值均大于零。证明 \(A\) 正定。
+\end{tcolorbox}
+\begin{solution}
+实对称阵可正交对角化为 \(A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^{\mathsf T}\)，其中 \(\lambda_i>0\)。对 \(x\ne0\)，令 \(y=Q^{\mathsf T}x\ne0\)，则 \(x^{\mathsf T}Ax=\sum_i\lambda_iy_i^2>0\)。所以 \(A\) 正定。
+\end{solution}
+
+
+\problem{线代·第六章·解答(9)}{159}
+设 \(A\) 为 \(m\) 阶正定矩阵，\(B\) 为 \(m\times n\) 阶实矩阵。证明：\(B^{\mathsf T}AB\) 正定的充分必要条件是 \(r(B)=n\)。
+\end{tcolorbox}
+\begin{solution}
+因为 $A$ 正定，对 $x\ne0$，
+$x^{\mathsf T}B^{\mathsf T}ABx=(Bx)^{\mathsf T}A(Bx)$
+严格为正当且仅当 $Bx\ne0$。
+又 $B^{\mathsf T}AB$ 实对称，所以其正定等价于 $\ker B=\{0\}$，即 $\boxed{r(B)=n}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/194-提高篇二次型-填空选择解答物理159页.tex
+% >>> SOURCE chapters/概率统计/195-提高篇概率-随机事件填空1至9物理160页.tex
+% !TeX encoding = UTF-8

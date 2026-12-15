@@ -1,0 +1,279 @@
+\appendix
+\part{历年真题证明题附录}
+\chapter{考研数学证明题}
+% BEGIN EXAM SOURCE: kaoyan/2026-math1-q21-proof.tex
+% 2026考研数学一第21题第(1)问；只收入证明部分，计算部分不占证明题数量。
+\subsection*{2026年考研数学一·第21题第(1)问\quad 极大线性无关组}
+\noindent\textbf{来源：}2026年全国硕士研究生招生考试数学（一），第21题第(1)问。
+\href{https://cdn.liiistem.cn/library/2026-test-math1.pdf}{公开试卷及参考解答（第10页）}。
+\par\noindent\textbf{题目（证明部分）：}
+给定四个四维列向量
+\[
+\alpha_1=\begin{pmatrix}1\\0\\-1\\-1\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}1\\-1\\0\\-2\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}0\\-1\\1\\-1\end{pmatrix},\quad
+\alpha_4=\begin{pmatrix}0\\1\\-1\\1\end{pmatrix}.
+\]
+证明 $\alpha_1,\alpha_2$ 构成这四个向量的极大线性无关组。
+\par\noindent\textbf{证明：}
+假设 $s\alpha_1+t\alpha_2=0$。
+比较向量第二个坐标可得 $-t=0$，故 $t=0$；
+再比较第一个坐标得 $s=0$。
+因此 $\alpha_1,\alpha_2$ 线性无关。
+
+直接逐坐标计算有
+\[
+\alpha_3=\alpha_2-\alpha_1,\qquad
+\alpha_4=\alpha_1-\alpha_2.
+\]
+故四个向量均属于 $\operatorname{span}
+\{\alpha_1,\alpha_2\}$，而这两个向量自身线性无关，
+所以
+\[
+\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=2.
+\]
+于是 $\alpha_1,\alpha_2$ 是给定向量组的
+极大线性无关组。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 原第21题另含矩阵计算问，本附录只收录其证明问；题面作语言整理，证明为本汇编独立撰写。}
+% END EXAM SOURCE: kaoyan/2026-math1-q21-proof.tex
+\chapter{全国大学生数学竞赛证明题}
+% BEGIN EXAM SOURCE: cmc/2024-16-prelim-math-a-q04.tex
+\subsection*{第十六届全国大学生数学竞赛初赛·数学A类·第四题}
+\noindent\textbf{来源：}2024年，第十六届全国大学生数学竞赛初赛数学A类，第四题（15分）。
+\href{https://nhatchim37-sudo.github.io/cmc-preliminary-papers/}{公开整理版试题与参考答案索引（第十六届数学A类第7--8页）}。
+\par\noindent\textbf{题目：}
+设 $f_1(x),\ldots,f_{2024}(x)\in\mathbb R[x]$，
+并记 $n_i=\deg f_i$，约定零多项式的次数为 $-\infty$。
+已知
+\[
+\sum_{i=1}^{2024}n_i<2047276.
+\]
+证明：$f_1,\ldots,f_{2024}$ 在 $\mathbb R[x]$ 中线性相关。
+\par\noindent\textbf{证明：}
+若某一 $f_i$ 是零多项式，则结论显然成立。
+以下反设所有 $f_i$ 均非零，并且这个多项式组线性无关。
+
+对任意线性无关的非零多项式组
+$(g_1,\ldots,g_N)$，定义其总次数
+$D=\sum_{i=1}^N\deg g_i$。
+如果其中有两个多项式 $g_i,g_j$ 次数相同，
+设公共次数为 $d$，最高次项系数分别为
+$a\ne0$ 和 $b\ne0$。
+将 $g_i$ 替换为
+\[
+\widetilde g_i=g_i-\frac ab g_j.
+\]
+这是一个可逆的初等线性换基操作，
+因此新多项式组仍线性无关。
+特别地，$\widetilde g_i$ 不可能为零；
+又其最高次项已消去，故
+$\deg\widetilde g_i<d$。
+于是多项式组的总次数 $D$ 严格下降，
+其余多项式次数不变。
+
+只要存在重复次数，便继续上述操作。
+总次数是非负整数且每步严格下降，
+所以有限步后必得到一个与原组张成同一线性空间的
+线性无关非零多项式组，其 $N$ 个次数
+两两不同。将这些次数从小到大排列为
+$d_1<\cdots<d_N$。
+由于次数均为非负整数，必有
+$d_i\ge i-1$，从而最终的总次数至少为
+\[
+\sum_{i=1}^N(i-1)=\frac{N(N-1)}2.
+\]
+而每次换基操作都使总次数减少，故原组总次数满足
+\[
+\sum_{i=1}^{N}\deg g_i\ge\frac{N(N-1)}2.
+\]
+对 $N=2024$ 应用，得到
+$\sum_i n_i\ge2024\cdot2023/2=2047276$，
+与题设严格不等式矛盾。
+因此原多项式组线性相关，得证。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 已按公开第十六届初赛数学A类试卷逐题核对题意，证明由本汇编独立撰写。}
+% END EXAM SOURCE: cmc/2024-16-prelim-math-a-q04.tex
+% BEGIN EXAM SOURCE: cmc/2025-17-prelim-math-a-q01.tex
+% 来源：第十七届全国大学生数学竞赛初赛，数学A类，2025年11月，第一题。
+\subsection*{第十七届全国大学生数学竞赛·初赛数学A类·第一题}
+\noindent\textbf{来源：}2025年11月，第十七届全国大学生数学竞赛初赛数学A类，第一题（15分）。
+\href{https://kmath.cn/math/papername.aspx?paperid=2107}{公开试题目录}。
+\par\noindent\textbf{题目：}
+在非退化四面体 $ABCD$ 内取严格内点 $O$，记
+$V_A=\operatorname{Vol}(OBCD)$，并类似定义
+$V_B,V_C,V_D$，下标表示被省去的顶点。
+证明
+\[
+\left[\overrightarrow{OA}\cdot
+(\overrightarrow{OC}\times\overrightarrow{OD})\right]
+\left[\overrightarrow{OB}\cdot
+(\overrightarrow{OC}\times\overrightarrow{OD})\right]<0,
+\]
+以及
+\[
+V_A\overrightarrow{OA}
++V_B\overrightarrow{OB}
++V_C\overrightarrow{OC}
++V_D\overrightarrow{OD}=\boldsymbol0.
+\]
+\noindent\textbf{证明：}
+令 $V=\operatorname{Vol}(ABCD)>0$。
+由于 $O$ 严格位于四面体内部，
+存在唯一的重心坐标 $\lambda_A,\lambda_B,\lambda_C,\lambda_D>0$，
+满足
+\[
+\lambda_A+\lambda_B+\lambda_C+\lambda_D=1,\qquad
+O=\lambda_A A+\lambda_B B+\lambda_C C+\lambda_D D.
+\]
+对该式两端减去 $O$，得
+\[
+\lambda_A\overrightarrow{OA}+
+\lambda_B\overrightarrow{OB}+
+\lambda_C\overrightarrow{OC}+
+\lambda_D\overrightarrow{OD}=\boldsymbol0. \tag{1}
+\]
+取法向向量
+$\boldsymbol n=\overrightarrow{OC}\times\overrightarrow{OD}$。
+由于 $O$ 为严格内点，四面体 $OACD$ 和 $OBCD$
+都具有正体积，因此
+$\overrightarrow{OA}\cdot\boldsymbol n$、
+$\overrightarrow{OB}\cdot\boldsymbol n$ 均非零。
+将式 (1) 与 $\boldsymbol n$ 作内积：
+\[
+\lambda_A(\overrightarrow{OA}\cdot\boldsymbol n)+
+\lambda_B(\overrightarrow{OB}\cdot\boldsymbol n)=0.
+\]
+因 $\lambda_A,\lambda_B>0$，两个非零内积异号，
+故其乘积严格为负，得第一结论。
+
+以体积比表示重心坐标，有
+\[
+\lambda_A=\frac{V_A}{V},\quad
+\lambda_B=\frac{V_B}{V},\quad
+\lambda_C=\frac{V_C}{V},\quad
+\lambda_D=\frac{V_D}{V}.
+\]
+这一恒等式可由四面体共底三角形的高度比得到，
+亦可由行列式的多重线性及
+$V_A+V_B+V_C+V_D=V$ 推出。
+将其代入式 (1) 并乘以 $V$，
+即得所求的加权向量恒等式。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对命题，题面作语言整理；证明为本汇编独立撰写。}
+% END EXAM SOURCE: cmc/2025-17-prelim-math-a-q01.tex
+
+% 第十八届（2026）用户文件库整理版；逐题核对官方扫描原卷前保留来源警示。
+\section*{第十八届初赛证明题}
+{\footnotesize 来源为试题整理版；官方原卷核验状态以仓库索引为准。\par}
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-math-a-q03.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·数学A类·第三题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，数学A类第三题（20分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第4页。同届数学B类第四题含同一命题，作为同题来源记录而不重复录入。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $V,W$ 分别为 $n$ 维和 $m$ 维实欧氏空间，
+内积记为 $\langle\cdot,\cdot\rangle_V$、
+$\langle\cdot,\cdot\rangle_W$。
+证明：对每个线性映射 $A:V\to W$，存在唯一线性映射
+$A^\ast:W\to V$，使得
+\[
+\langle Ax,y\rangle_W
+=\langle x,A^\ast y\rangle_V
+\quad(x\in V,\;y\in W).
+\]
+若 $v_1,\ldots,v_n$、$w_1,\ldots,w_m$
+分别是两空间的标准正交基，
+$A$ 与 $A^\ast$ 在对应基下的矩阵分别为
+$M\in\mathbb R^{m\times n}$、
+$N\in\mathbb R^{n\times m}$，
+再证明 $N=M^{\mathsf T}$。
+\par\noindent\textbf{证明：}
+固定 $V$ 的标准正交基 $(v_i)_{i=1}^{n}$。
+对每个 $y\in W$ 定义
+\[
+A^\ast y=\sum_{i=1}^{n}
+\langle Av_i,y\rangle_Wv_i.
+\]
+由于实内积对各变量分别线性，$A^\ast$ 为线性映射。
+任取 $x=\sum_{i=1}^{n}x_iv_i$，则
+\[
+\begin{aligned}
+\langle x,A^\ast y\rangle_V
+&=\sum_{i=1}^{n}x_i\langle Av_i,y\rangle_W\\
+&=\left\langle A\sum_{i=1}^{n}x_iv_i,y\right\rangle_W
+=\langle Ax,y\rangle_W.
+\end{aligned}
+\]
+故所求映射存在。
+若另一线性映射 $B:W\to V$ 也满足此恒等式，
+则对于任意 $x\in V$、$y\in W$，
+有 $\langle x,(A^\ast-B)y\rangle_V=0$。
+固定 $y$ 并取 $x=(A^\ast-B)y$，得
+$\|(A^\ast-B)y\|_V^2=0$，
+故 $A^\ast=B$，唯一性得证。
+
+对于矩阵结论，由标准正交基下的坐标公式，
+\[
+M_{ji}=\langle Av_i,w_j\rangle_W
+=\langle v_i,A^\ast w_j\rangle_V=N_{ij}
+\quad(1\le i\le n,\;1\le j\le m).
+\]
+因此 $N=M^{\mathsf T}$。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：按用户文件库2026年整理版第4页核对题意，证明独立整理；同届数学B类第四题重复命题不再次计算条目。尚待官方原卷独立核验。}
+% END EXAM SOURCE: cmc/2026-18-prelim-math-a-q03.tex
+% BEGIN EXAM SOURCE: cmc/2026-18-prelim-math-a-q04.tex
+\subsection*{第十八届全国大学生数学竞赛初赛·数学A类·第四题}
+\noindent\textbf{来源：}2026年11月14日，第十八届全国大学生数学竞赛初赛，数学A类第四题（15分）；用户文件库《第十八届全国大学生数学竞赛初赛试题与解答.pdf》第4页。
+\href{https://www.cmathc.org.cn/shiti/684.html}{当届竞赛试题资料入口}。
+\par\noindent\textbf{题目：}
+设 $V$ 与 $W$ 是有限维实欧氏空间，
+$\dim V=n$，任给线性映射 $A:V\to W$。
+证明存在整数 $r$，$0\le r\le n$，
+和 $V$ 的标准正交基 $\alpha_1,\ldots,\alpha_n$，满足
+\[
+\langle A\alpha_i,A\alpha_j\rangle_W=0
+\quad(i\ne j),\qquad
+A\alpha_i=0\quad(i>r);
+\]
+若 $r\ge1$，还满足
+\[
+\|A\alpha_1\|_W^2\ge\cdots\ge
+\|A\alpha_r\|_W^2>0.
+\]
+\par\noindent\textbf{证明：}
+设 $A^\ast:W\to V$ 为 $A$ 的伴随映射。
+令 $T=A^\ast A:V\to V$。
+由伴随关系，对任意 $x,y\in V$ 有
+\[
+\langle Tx,y\rangle_V
+=\langle Ax,Ay\rangle_W
+=\langle x,Ty\rangle_V,
+\qquad
+\langle Tx,x\rangle_V=\|Ax\|_W^2\ge0.
+\]
+故 $T$ 是自伴且半正定的线性变换。
+有限维实谱定理保证存在 $V$ 的标准正交特征向量基
+$\alpha_1,\ldots,\alpha_n$。
+按非增顺序排列相应特征值
+$\lambda_1\ge\cdots\ge\lambda_n\ge0$，
+其中 $T\alpha_i=\lambda_i\alpha_i$。
+于是
+\[
+\langle A\alpha_i,A\alpha_j\rangle_W
+=\langle T\alpha_i,\alpha_j\rangle_V
+=\lambda_i\delta_{ij}.
+\]
+当 $i\ne j$ 时得到两两正交。
+令 $r$ 为严格正的特征值个数（含重数），
+则 $\lambda_i=0$ 对 $i>r$ 成立。
+由
+$\|A\alpha_i\|_W^2
+=\langle T\alpha_i,\alpha_i\rangle_V=\lambda_i$
+可知 $A\alpha_i=0$ 对 $i>r$ 成立，
+并且 $i\le r$ 时
+\[
+\|A\alpha_1\|_W^2=\lambda_1
+\ge\cdots\ge\lambda_r
+=\|A\alpha_r\|_W^2>0.
+\]
+若 $A=0$，则 $r=0$，上述结论仍然成立。
+证毕。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 核验说明：按用户文件库2026年整理版第4页核对题意，证明独立整理；尚未与官方扫描原卷逐题比对。}
+% END EXAM SOURCE: cmc/2026-18-prelim-math-a-q04.tex

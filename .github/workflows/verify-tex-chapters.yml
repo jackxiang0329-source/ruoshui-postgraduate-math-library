@@ -1,0 +1,79 @@
+name: 统一源码与章节质量检查
+on:
+  push:
+    paths:
+      - "books/**"
+      - "tools/check_tex_chapter_order.py"
+      - "tools/check_proof_books.py"
+      - "tools/build_proof_books.py"
+      - "tools/pdf_quality.py"
+      - "tools/test_pdf_quality.py"
+      - "tools/ocr_policy.py"
+      - "tools/test_ocr_policy.py"
+      - "tools/audit_2021_solution_coverage.py"
+      - ".github/workflows/verify-tex-chapters.yml"
+  pull_request:
+    paths:
+      - "books/**"
+      - "tools/check_tex_chapter_order.py"
+      - "tools/check_proof_books.py"
+      - "tools/build_proof_books.py"
+      - "tools/pdf_quality.py"
+      - "tools/test_pdf_quality.py"
+      - "tools/ocr_policy.py"
+      - "tools/test_ocr_policy.py"
+      - "tools/audit_2021_solution_coverage.py"
+      - ".github/workflows/verify-tex-chapters.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check chapter references, filenames and QA index
+        run: python3 tools/check_tex_chapter_order.py
+      - name: 统一书籍与章节命名门禁（只读）
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf-8').split('\0')
+          book = re.compile(r'books/[a-z0-9]+(?:-[a-z0-9]+)*')
+          chapter = re.compile(r'books/[a-z0-9]+(?:-[a-z0-9]+)*/chapters/[0-9]{3}-[^/]+\.tex')
+          errors = []
+          for path in paths:
+              if not path.startswith('books/') or path.count('/') < 2:
+                  continue
+              if not book.fullmatch('/'.join(path.split('/')[:2])):
+                  errors.append(path)
+              if '/chapters/' in path and not chapter.fullmatch(path):
+                  errors.append(path)
+          if errors:
+              raise SystemExit('命名不符合统一规范：\n' + '\n'.join(errors))
+          print('PASS: stable book IDs and descriptive chapter filenames')
+          PY
+  proof-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 统一检查扩展题与真题附录来源
+        run: python tools/check_proof_books.py --group source
+  utility-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 公共工具语法与纯Python回归（不依赖OCR模型或XeLaTeX）
+        run: |
+          python3 -m compileall -q tools
+          python3 -m unittest discover -s tools -p 'test_ocr_policy.py'
+          python3 -m unittest discover -s tools -p 'test_pdf_quality.py'

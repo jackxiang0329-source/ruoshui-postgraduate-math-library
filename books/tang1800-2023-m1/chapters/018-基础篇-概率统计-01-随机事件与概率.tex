@@ -1,0 +1,436 @@
+% 原书目录：基础篇 / 概率统计 / 第1章
+\section{基础篇·概率统计·第1章：随机事件与概率（续录与历史补录）}
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页92
+% >>> SOURCE chapters/概率统计/120-随机事件-入门填空1至11选择1物理92页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第92页（原印086页），概率统计开篇；填空12的两个分问见下文。
+\subsection{随机事件与概率：填空1—11（物理92页）}
+\problem{概率·随机事件·入门填空(1)}{92}
+设 \(P(B)=0.5,\ P(A\setminus B)=0.3\)，求 \(P(A\cup B)\)。
+\end{tcolorbox}
+\begin{solution}
+并集是不交并 \(B\sqcup(A\setminus B)\)，故 \(P(A\cup B)=0.5+0.3=\boxed{0.8}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(2)}{92}
+设 \(P(A)=0.6,\ P(B)=0.5,\ P(A\setminus B)=0.4\)，求 \(P(B\setminus A)\) 与 \(P(A\cup B)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(P(A\cap B)=P(A)-P(A\setminus B)=0.2\)，得 \(P(B\setminus A)=0.5-0.2=\boxed{0.3}\)，并集概率 \(0.6+0.5-0.2=\boxed{0.9}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(3)}{92}
+事件 \(A,B\) 相互独立，\(P(A)=0.3\)，且 \(P(A\cup\overline B)=0.7\)，求 \(P(B)\)。
+\end{tcolorbox}
+\begin{solution}
+补事件为 \(\overline A\cap B\)，由独立性 \(1-0.7=P(\overline A\cap B)=P(\overline A)P(B)=0.7P(B)\)，故 \(\boxed{P(B)=3/7}\)。
+也可直接写
+ $P(\overline A\cap B)=P(B)-P(A\cap B)=P(B)[1-P(A)]$，
+ 其中最后一步只使用题设的 $A,B$ 独立。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(4)}{92}
+设 \(P(A)=0.7,\ P(A\setminus B)=0.3\)，求 \(P(\overline{A\cap B})\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(A\cap B)=P(A)-P(A\setminus B)=0.4\)，所以 \(P(\overline{A\cap B})=1-0.4=\boxed{0.6}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(5)}{92}
+设 \(P(A)=0.4\)，且 \(P(A\cap B)=P(\overline A\cap\overline B)\)，求 \(P(B)\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(t=P(A\cap B)\)，则 \(P(\overline A\cap\overline B)=1-P(A\cup B)=1-0.4-P(B)+t\)。两者相等，消去 \(t\) 得 \(P(B)=\boxed{0.6}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(6)}{92}
+对任意事件 \(A,B\)，求 \(P\bigl((\overline A\cup B)(A\cup B)(\overline A\cup\overline B)(A\cup\overline B)\bigr)\)，括号相乘表示交。
+\end{tcolorbox}
+\begin{solution}
+按原式次序，前两个因子的交为
+$(\overline A\cup B)\cap(A\cup B)=B$，后两个因子的交为
+$(\overline A\cup\overline B)\cap(A\cup\overline B)=\overline B$。
+因而四个因子的交为 $B\cap\overline B=\varnothing$，概率为 $\boxed0$。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(7)}{92}
+设 \(P(A)=P(B)=P(C)=1/4,\ P(A\cap B)=0,\ P(A\cap C)=P(B\cap C)=1/8\)。求三个事件都不发生的概率。
+\end{tcolorbox}
+\begin{solution}
+由于 \(A\cap B\cap C\subseteq A\cap B\)，三重交概率为0。容斥给出
+\(P(A\cup B\cup C)=3/4-0-1/8-1/8+0=1/2\)，故三者都不发生的概率 \(\boxed{1/2}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(8)}{92}
+事件 \(A,B,C\) 两两独立，\(A\cap B\cap C=\varnothing\)，\(P(A)=P(B)=P(C)=p\)，且 \(P(A\cup B\cup C)=9/16\)。求 \(p\)。
+\end{tcolorbox}
+\begin{solution}
+两两独立给出三个两两交的概率均为 $p^2$，三重交为空。
+由容斥，$3p-3p^2=9/16$，解得 $p=1/4$ 或 $3/4$。
+由于 $A\subseteq A\cup B\cup C$，必有 $p\le9/16$，故 $\boxed{p=1/4}$。
+
+该值可行：取三个两两交各占 $1/16$、三个恰有一个事件发生的区域各占 $1/8$，
+三重交为空、三者皆不发生占 $7/16$。各质量非负且和为1，所需边际概率和两两交概率均成立。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(9)}{92}
+16件产品中12件一等品、4件二等品；不放回随机取3件，求至少有一件一等品的概率。
+\end{tcolorbox}
+\begin{solution}
+对立事件是取出的3件全为二等品，其概率为 \(\binom43/\binom{16}3=4/560=1/140\)。故所求为 \(\boxed{139/140}\)。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(10)}{92}
+袋中10只红球、15只白球，不放回依次取2只，求第二次取到红球的概率。
+\end{tcolorbox}
+\begin{solution}
+按第一次颜色分类，
+\[
+P(R_2)=\frac{10}{25}\frac9{24}+\frac{15}{25}\frac{10}{24}
+=\frac{10}{25}=\boxed{\frac25}.
+\]
+这也可由无放回抽样位置的对称性直接得到。
+\end{solution}
+
+\problem{概率·随机事件·入门填空(11)}{92}
+从 \(n\) 阶行列式展开式中等可能地任取一项，该项不含 \(a_{11}\) 的概率为 \(8/9\)，求 \(n\)。
+\end{tcolorbox}
+\begin{solution}
+行列式共有 \(n!\) 个按排列展开的项，包含因子 \(a_{11}\) 的有 \((n-1)!\) 项，故不含该因子的概率为 \(1-1/n\)。令 \(1-1/n=8/9\)，得 \(\boxed{n=9}\)。这里按排列展开的形式项等可能抽取，不把数值抵消后的项数当作样本量。
+\end{solution}
+
+
+
+% 补遗回归原书第1章：原 PDF 物理第92页至第93页上端；历史来源218。
+\subsection{随机事件与概率：填空（12）与跨页选择（2）}
+\problem{概率·随机事件·入门填空(12)(1)}{92}
+设一次试验中事件 \(A\) 发生的概率为 \(p\)，求 \(n\) 次试验中事件 \(A\) \textbf{至少发生一次}的概率。\textbf{原印题面未明确写出各次试验独立。}
+\end{tcolorbox}
+\begin{solution}
+\textbf{若各次试验独立且每次事件概率均为 \(p\)}，\(A\) 一次也不发生的概率为 \((1-p)^n\)。取补事件得
+\(\boxed{P(A\text{ 至少一次})=1-(1-p)^n}\)。
+对 \(p=0,1\) 的端点值仍成立（\(n\ge1\)）。\textbf{若不补充独立性，单次边缘概率 \(p\) 不足以唯一确定答案。例如取 \(n=2,p=1/2\)，若两次事件完全相同，至少一次的概率为 \(1/2\)，而独立时为 \(3/4\)。}
+
+若只假定每次试验的边际概率均为 \(p\)，则由包含关系和并集上界得到
+\[
+p\le P(N\ge1)\le\min\{1,np\}.
+\]
+两端可达。下界可令所有发生事件相同；上界可令总次数 \(N\)
+在 \(\lfloor np\rfloor,\lceil np\rceil\) 两值之间取值（权重调为 \(EN=np\)），
+再给定 \(N=k\) 时从 \(n\) 个位置中均匀选择 \(k\) 个发生位置。
+各位置边际概率均为 \(EN/n=p\)，且 \(P(N\ge1)=\min\{1,np\}\)。
+若 $m=np$ 非整数，令 $P(N=\lfloor m\rfloor)=\lceil m\rceil-m$，
+ $P(N=\lceil m\rceil)=m-\lfloor m\rfloor$；若 $m$ 是整数，直接取 $N=m$。
+ 给定 $N=k$，每个指定位置落入所选 $k$ 个位置的概率均为 $k/n$，
+ 故该模型确实给出边际概率 $p$。
+\end{solution}
+
+
+\problem{概率·随机事件·入门填空(12)(2)}{92}
+承接上题，求事件 \(A\) 在 \(n\) 次试验中\textbf{至多发生一次}的概率（原印同样未明言独立性）。
+\end{tcolorbox}
+\begin{solution}
+\textbf{若补充各次独立、同分布的条件}，发生次数 \(N\sim\mathrm{Bin}(n,p)\)，则
+\[
+\boxed{P(N\le1)=P(N=0)+P(N=1)
+=(1-p)^n+np(1-p)^{n-1}}.
+\]
+\(n=1,p=1\) 时第二项按二项分布概率定义为1；例如 \(n=2,p=1/2\) 时，若两次事件完全相同，至多一次的概率为 \(1/2\)，而独立时为 \(3/4\)。
+
+若只给各次边际概率 \(p\)，记 \(q=P(N\le1)\)、\(m=EN=np\)。
+在 \(N\le1\) 上有 \(0\le N\le1\)，其余情形有 \(2\le N\le n\)。
+故 \(2(1-q)\le m\le q+n(1-q)\)。当 \(n\ge2\) 时，精确范围为
+\[
+\boxed{\max(0,1-m/2)\le q\le\min\!\left(1,\frac{n-m}{n-1}\right)}.
+\]
+下界可在 \(m\le2\) 时混合 \(N=0,2\)，在 \(m\ge2\) 时混合 \(N=2,n\)；
+上界可在 \(m\le1\) 时混合 \(N=0,1\)，在 \(m\ge1\) 时混合 \(N=1,n\)。
+各混合按 \(EN=m\) 取权重，并在给定次数时均匀选取发生位置，
+故每次的边际概率都为 \(p\)。再混合两端的模型可实现所有中间值。
+\(n=1\) 时 \(q=1\)。
+为避免端点的 $0^0$ 写法，可先处理 $n=1$，此时概率恒为1。
+ 当 $n\ge2$ 且 $p=1$，每次均发生，因而概率为0；
+ 当 $p=0$，每次均不发生，概率为1。
+\end{solution}
+
+
+\problem{概率·随机事件·入门选择(1)}{92}
+对任意事件 \(A,B\)，若 \(P(A\cap B)=0\)，判断必然成立者：(A) \(A\cap B=\varnothing\)；(B) \(\overline A\cap\overline B=\varnothing\)；(C) \(P(A)P(B)=0\)；(D) \(P(A\setminus B)=P(A)\)。
+\end{tcolorbox}
+\begin{solution}
+由 $A=(A\setminus B)\sqcup(A\cap B)$ 得 $P(A\setminus B)=P(A)$，故选 $\boxed{\mathrm D}$。
+在 $[0,1]$ 上取均匀概率和 $A=[0,1/3]$、$B=[1/3,2/3]$，
+则 $A\cap B=\{1/3\}$ 非空且概率为零，$\overline A\cap\overline B$ 非空，
+而 $P(A)P(B)=1/9$。同一例子排除（A）、（B）、（C）。
+\end{solution}
+
+\problem{概率·随机事件·入门选择(2)}{92--93}
+电炉上安装了四个温控器，显示误差具有随机性。使用时只要\textbf{有两个}温控器显示的温度不低于临界温度 \(t_0\)，电炉就断电。将四个显示温度按从小到大排列为 \(T_{(1)}\le T_{(2)}\le T_{(3)}\le T_{(4)}\)，事件 \(E=\{\text{电炉断电}\}\) 对应以下哪一项？
+\[
+\text{(A) }\{T_{(1)}\ge t_0\},\
+\text{(B) }\{T_{(2)}\ge t_0\},\
+\text{(C) }\{T_{(3)}\ge t_0\},\
+\text{(D) }\{T_{(4)}\ge t_0\}.
+\]
+原题题干在物理92页末、四项选项位于物理93页上端。
+\end{tcolorbox}
+\begin{solution}
+至少有两项达到 \(t_0\)，当且仅当排序之后\textbf{第二高}的读数 \(T_{(3)}\) 达到 \(t_0\)。所以
+\[
+\boxed{E=\{T_{(3)}\ge t_0\}},\quad\boxed{\text{选(C)}}.
+\]
+选(D)只要求一项达到阈值；选(B)与选(A)分别要求至少三项及四项达到阈值，均不是原事件。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/120-随机事件-入门填空1至11选择1物理92页.tex
+% >>> SOURCE chapters/概率统计/121-随机事件-基础选择3至6解答1至7物理93页.tex
+% !TeX encoding = UTF-8
+% 原始题目册物理第93页（印刷087页）；选择题(2)跨页、题面需连页另审，不虚增。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页93
+\subsection{概率·随机事件：基础选择3—6及解答1—7（PDF第93页）}
+\problem{概率·第一章·选择(3)}{93}
+设 \(A,B\) 为任意两个不相容事件，且 \(P(A)>0,P(B)>0\)。判断正确的结论：
+(A) \(\overline A\,\overline B=\varnothing\)；
+(B) \(\overline A\,\overline B\ne\varnothing\)；
+(C) \(P(AB)=P(A)P(B)\)；
+(D) \(P(A-B)=P(A)\)。
+\end{tcolorbox}
+\begin{solution}
+不相容即 \(A\cap B=\varnothing\)，故 \(A-B=A\)，必有 \(P(A-B)=P(A)\)，选 \(\boxed{\mathrm D}\)。
+由 \(P(A)P(B)>0\) 且 \(P(AB)=0\)，(C)不成立；(A)(B)都不由不相容性单独决定。
+取均匀样本空间 $\{1,2\}$，$A=\{1\},B=\{2\}$，
+ 有 $\overline A\cap\overline B=\varnothing$。
+ 换成均匀样本空间 $\{1,2,3\}$ 且保持 $A,B$，则补交为 $\{3\}$。
+\end{solution}
+
+\problem{概率·第一章·选择(4)}{93}
+设 \(A,B\) 是事件，\(0<P(A)<1,P(B)>0\)，且
+\(P(B\mid A)=P(B\mid\overline A)\)。判断：
+(A) \(P(A\mid B)=P(\overline A\mid B)\)；
+(B) 两者不相等；
+(C) \(P(AB)=P(A)P(B)\)；
+(D) \(P(AB)\ne P(A)P(B)\)。
+\end{tcolorbox}
+\begin{solution}
+令公共条件概率为 \(q\)。由全概率公式
+\(P(B)=qP(A)+qP(\overline A)=q\)，故
+\(P(B\mid A)=P(B)\)，所以 \(A,B\) 独立且
+\(\boxed{P(AB)=P(A)P(B)}\)，选（C）。
+题目并未规定 \(P(A)=1/2\)，故(A)(B)均非必真。
+因为 $P(B)>0$ 且已证独立，
+ $P(A\mid B)=P(A)$，$P(\overline A\mid B)=1-P(A)$。
+ 两条件概率相等当且仅当 $P(A)=1/2$。
+\end{solution}
+
+\problem{概率·第一章·选择(5)}{93}
+设 \(0<P(A)<1,0<P(B)<1\)，且
+\(P(A\mid B)+P(\overline A\mid\overline B)=1\)。
+判断：(A) \(A,B\) 互斥；(B) \(A,B\) 独立；
+(C) \(A,B\) 不独立；(D) \(A,B\) 对立。
+\end{tcolorbox}
+\begin{solution}
+利用 \(P(\overline A\mid\overline B)=1-P(A\mid\overline B)\)，题设化为
+\(P(A\mid B)=P(A\mid\overline B)=q\)。
+全概率公式得 \(P(A)=q\)，所以 \(P(A\mid B)=P(A)\)；
+\(A,B\) 独立，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{概率·第一章·选择(6)}{93}
+设 \(A,B,C\) 相互独立，\(P(A)>0,0<P(C)<1\)。
+下列四对事件中不相互独立者：
+(A) \(\overline{A+B}\) 与 \(C\)；
+(B) \(\overline{AC}\) 与 \(\overline C\)；
+(C) \(\overline{A-B}\) 与 \(\overline C\)；
+(D) \(\overline{AB}\) 与 \(\overline C\)。
+这里 \(A+B=A\cup B,AB=A\cap B,A-B=A\cap\overline B\)。
+\end{tcolorbox}
+\begin{solution}
+将样本空间按 $A,\overline A$ 与 $B,\overline B$ 划分为四个互斥事件。
+由 $A,B,C$ 相互独立，四个事件各自与 $C$ 独立；例如
+\[
+P(A\cap\overline B\cap C)=P(A\cap C)-P(A\cap B\cap C)
+=P(A)[1-P(B)]P(C).
+\]
+这些事件的任意并也与 $C$ 及 $\overline C$ 独立，由此排除（A）、（C）、（D）。
+若（B）中的两个事件独立，取补可知 $A\cap C$ 与 $C$ 独立。
+但 $P(A\cap C)>0$，且 $P(C)<1$，从而
+$P((A\cap C)\cap C)=P(A\cap C)>P(A\cap C)P(C)$。所以选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率·第一章·解答(1)(1)}{93}
+袋中有12只球，其中红球4个、白球8个，一次抽取两球，求恰有一个红球一个白球的概率。
+\end{tcolorbox}
+\begin{solution}
+等可能的无序二球样本数为 \(\binom{12}{2}=66\)，有利样本数
+\(\binom41\binom81=32\)，故
+\(\boxed{P=\frac{32}{66}=\frac{16}{33}}\)。
+\end{solution}
+
+\problem{概率·第一章·解答(1)(2)}{93}
+承上题，求两球颜色相同的概率。
+\end{tcolorbox}
+\begin{solution}
+有利样本数为 \(\binom42+\binom82=6+28=34\)。
+故 \(\boxed{P=34/66=17/33}\)。
+\end{solution}
+
+\problem{概率·第一章·解答(2)(1)}{93}
+盒中有5个红球、5个白球，求一次性抽取4个球恰有2红2白的概率。
+\end{tcolorbox}
+\begin{solution}
+超几何分布：
+\(\displaystyle\boxed{P=\frac{\binom52\binom52}{\binom{10}4}
+=\frac{100}{210}=\frac{10}{21}}\)。
+\end{solution}
+
+\problem{概率·第一章·解答(2)(2)}{93}
+仍为盒中5红5白，逐个抽球、取后\emph{不放回}，求四次中恰有2红2白的概率。
+\end{tcolorbox}
+\begin{solution}
+按四次抽取的所有颜色顺序可有 \(\binom42=6\) 种，
+每一种对应概率
+\((5\cdot4\cdot5\cdot4)/(10\cdot9\cdot8\cdot7)\)。
+因此 \(P=6\cdot400/5040=\boxed{10/21}\)，与一次抽取4球一致。
+可把每个球编号；任一有序抽样结果的概率均为
+ $1/(10\cdot9\cdot8\cdot7)$。对指定的两个红球位置有 $5\cdot4$ 种有序红球编号，
+ 两个白球位置也有 $5\cdot4$ 种，故六种颜色顺序的概率确实相同。
+\end{solution}
+
+\problem{概率·第一章·解答(2)(3)}{93}
+仍为盒中5红5白，逐个抽球、每次取后\emph{放回}，求四次中恰有2红2白的概率。
+\end{tcolorbox}
+\begin{solution}
+每次独立取红概率 \(1/2\)，所以
+\(\boxed{P=\binom42(1/2)^4=3/8}\)。
+放回与不放回不可混用。
+\end{solution}
+
+\problem{概率·第一章·解答(3)(1)}{93}
+10件产品有4件次品、6件正品，抽取两件，逐件取且不放回。求第一次正品、第二次次品的概率。
+\end{tcolorbox}
+\begin{solution}
+按乘法公式
+\(\displaystyle\boxed{P=\frac6{10}\cdot\frac49=\frac4{15}}\)。
+\end{solution}
+
+\problem{概率·第一章·解答(3)(2)}{93}
+承上题，已知第一次取到正品，求第二次取到次品的概率。
+\end{tcolorbox}
+\begin{solution}
+剩下9件中次品仍为4件，所以
+\(\displaystyle\boxed{P=\frac49}\)。
+\end{solution}
+
+\problem{概率·第一章·解答(3)(3)}{93}
+承上题，求第二次取到正品的概率。
+\end{tcolorbox}
+\begin{solution}
+由全概率公式
+\[
+P(B_2)=\frac6{10}\frac59+\frac4{10}\frac69
+=\frac{30+24}{90}=\boxed{\frac35}.
+\]
+亦可利用随机抽取位置对称性：第二次为正品的边际概率与第一次同为 \(6/10\)。
+\end{solution}
+
+\problem{概率·第一章·解答(4)(1)}{93}
+10件产品有3件次品、7件正品，不放回抽样。求第三次取得次品的概率。
+\end{tcolorbox}
+\begin{solution}
+把无放回抽样表示为 \(10\) 件产品的均匀随机排列。第三个位置
+等可能落在任一件产品上，故所求概率为 \(\boxed{3/10}\)。
+直接计数也得到同一值：第三个位置有 \(3\) 件次品可选，其他位置有
+\(9!\) 种排列，所以概率是 \(3\cdot 9!/10!\)。
+\end{solution}
+
+\problem{概率·第一章·解答(4)(2)}{93}
+承上题，求\emph{第三次才}取得第一件次品的概率。
+\end{tcolorbox}
+\begin{solution}
+前三次颜色次序必须为正、正、次，故
+\[
+\boxed{P=\frac7{10}\frac69\frac38=\frac7{40}}.
+\]
+\end{solution}
+
+\problem{概率·第一章·解答(4)(3)}{93}
+承上题，已知前两次均未取到次品，求第三次取到次品的概率。
+\end{tcolorbox}
+\begin{solution}
+设 \(G_1,G_2\) 表示前两次为正品，\(D_3\) 表示第三次为次品。
+条件事件概率为 \(P(G_1G_2)=(7/10)(6/9)>0\)。
+在 \(G_1G_2\) 发生时，还余 \(8\) 件且 \(3\) 件次品都未取走，
+故
+\[
+P(D_3\mid G_1G_2)
+=\frac{(7/10)(6/9)(3/8)}{(7/10)(6/9)}
+=\boxed{3/8}.
+\]
+\end{solution}
+
+\problem{概率·第一章·解答(4)(4)}{93}
+承上题，求不超过三次抽取就取到次品的概率。
+\end{tcolorbox}
+\begin{solution}
+取补事件前三次均正品：
+\[
+\boxed{P=1-\frac7{10}\frac69\frac58
+=1-\frac{\binom73}{\binom{10}3}=\frac{17}{24}}.
+\]
+\end{solution}
+
+\problem{概率·第一章·解答(5)}{93}
+一批产品有10件正品、2件次品，任意抽取两次，每次一件且取后不放回，求第二次抽到次品的概率。
+\end{tcolorbox}
+\begin{solution}
+抽样位置对称，第二次次品概率为
+\(\boxed{2/12=1/6}\)。
+也可按第一次是正品/次品分类，计算
+\((10/12)(2/11)+(2/12)(1/11)=1/6\)。
+\end{solution}
+
+\problem{概率·第一章·解答(6)}{93}
+甲乙丙厂产量比重分别为60%、25%、15%，次品率分别为3%、5%、8%。任选一件，求为次品的概率。
+\end{tcolorbox}
+\begin{solution}
+全概率公式：
+\[
+P(D)=\frac35\frac3{100}+\frac14\frac5{100}
++\frac3{20}\frac8{100}
+=\frac{17}{400}=\boxed{4.25\%}.
+\]
+\end{solution}
+
+\problem{概率·第一章·解答(7)(1)}{93--94}
+三个箱子等概率任选一个，箱1有4红3白，箱2有3红3白，箱3有3红5白，随后从所选箱取一球，求取到白球的概率。
+\end{tcolorbox}
+\begin{solution}
+全概率公式得
+\[
+\boxed{P(W)=\frac13\Bigl(\frac37+\frac36+\frac58\Bigr)
+=\frac{29}{56}}.
+\]
+\end{solution}
+
+\problem{概率·第一章·解答(7)(2)}{94}
+承上题。已知取到红球，求这只红球来自第二个箱子的概率。
+\end{tcolorbox}
+\begin{solution}
+贝叶斯公式，
+\[
+P(B_2\mid R)=
+\frac{\frac13\frac36}{\frac13(\frac47+\frac36+\frac38)}
+=\boxed{\frac{28}{81}}.
+\]
+分子和分母的箱子先验概率必须都包含。
+前问给 $P(W)=29/56$，因此 $P(R)=27/56>0$。
+ 同时 $P(B_2\cap R)=(1/3)(1/2)=1/6$，相除得到 $28/81$。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/121-随机事件-基础选择3至6解答1至7物理93页.tex
+% >>> SOURCE chapters/概率统计/122-随机变量分布-基础填空1至12物理94页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第94页（原书印刷088），第二章随机变量及其分布，基础填空1-12

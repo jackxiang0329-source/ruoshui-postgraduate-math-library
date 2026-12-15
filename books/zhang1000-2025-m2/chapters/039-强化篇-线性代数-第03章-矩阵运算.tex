@@ -1,0 +1,421 @@
+\section{强化篇 线代第三章 矩阵运算1—12}
+% 原PDF物理95、96页；原题题干及矩阵原生TeX；答案/数学/排版终审后置。
+
+\problem{强化线代第三章 1}{95}
+设
+\[
+A=\begin{pmatrix}0&0&-1\\0&1&0\\1&0&0\end{pmatrix},
+\]
+则 $A^{13}=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+由题给
+\[
+A=\begin{pmatrix}0&0&-1\\0&1&0\\1&0&0\end{pmatrix},
+\]
+在第1、3坐标平面上是转角为 \(90^\circ\) 的旋转，
+第2坐标固定。
+直接相乘有
+\[
+A^2=\operatorname{diag}(-1,1,-1),\qquad A^4=I.
+\]
+因为 \(13=4\cdot3+1\)，故
+\[
+\boxed{A^{13}=A=
+\begin{pmatrix}0&0&-1\\0&1&0\\1&0&0\end{pmatrix}}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 2}{95}
+设
+\[
+A=\begin{pmatrix}1&1&-1\\0&1&1\\0&0&1\end{pmatrix},
+\]
+则 $A^{10}=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(N=A-I\)，
+\[
+N=\begin{pmatrix}0&1&-1\\0&0&1\\0&0&0\end{pmatrix},
+\qquad N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix},
+\quad N^3=0.
+\]
+由二项式定理（\(I\) 与 \(N\) 交换）：
+\[
+A^{10}=(I+N)^{10}
+=I+10N+\binom{10}{2}N^2.
+\]
+计算得到
+\[
+\boxed{A^{10}=\begin{pmatrix}
+1&10&35\\0&1&10\\0&0&1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 3}{95}
+计算
+\[
+\begin{pmatrix}1&0\\-1&1\end{pmatrix}^{3}
+\begin{pmatrix}1&2\\-1&3\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}^{5}
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+令 \(L=\begin{pmatrix}1&0\\-1&1\end{pmatrix}=I+N\)，
+其中 \(N^2=0\)，故
+\(L^3=I+3N=\begin{pmatrix}1&0\\-3&1\end{pmatrix}\)。
+交换矩阵 \(S=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 满足
+\(S^2=I\)，所以 \(S^5=S\)。
+依题给顺序逐项乘积：
+\[
+\begin{aligned}
+L^3\begin{pmatrix}1&2\\-1&3\end{pmatrix}S
+&=\begin{pmatrix}1&0\\-3&1\end{pmatrix}
+\begin{pmatrix}1&2\\-1&3\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}\\
+&=\boxed{\begin{pmatrix}2&1\\-3&-4\end{pmatrix}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 4}{95}
+设 $A,B,C$ 均为三阶矩阵，且满足 $AB=B^2-BC$，其中
+\[
+B=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix},
+\qquad
+C=\begin{pmatrix}0&1&1\\0&0&1\\0&0&1\end{pmatrix}.
+\]
+求 $A^{99}$。
+\end{tcolorbox}
+
+\begin{solution}
+题给 \(B\) 是上三角单位对角矩阵，因此可逆。
+由
+\(AB=B^2-BC\) 得
+\[
+A=(B^2-BC)B^{-1}=B-BCB^{-1}.
+\]
+代入给出的 \(B,C\) 计算，
+\[
+A=\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&0\end{pmatrix}.
+\]
+直接相乘得 \(A^2=A\)，故对所有正整数 \(m\)，
+\(A^m=A\)。
+因此
+\[
+\boxed{A^{99}=
+\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&0\end{pmatrix}}.
+\]
+不能把题式未经 \(B,C\) 交换性证明就化成 \(A=B-C\)。
+\end{solution}
+
+
+\problem{强化线代第三章 5}{95}
+设 $A$ 为 $n\,(n\ge2)$ 阶实对称矩阵，且满足
+\[
+E-2A+A^2-2A^3=O,
+\]
+其中 $E$ 为 $n$ 阶单位矩阵，则 $A=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+因 \(A\) 实对称，对任意非零 \(u\in\mathbb R^n\)，
+\[
+u^{\mathsf T}(I_n+A^2)u=\|u\|^2+\|Au\|^2>0.
+\]
+所以 \(I_n+A^2\) 正定且可逆。题设等式可写为
+\[
+(I_n-2A)(I_n+A^2)=O.
+\]
+右乘 \((I_n+A^2)^{-1}\) 即得 \(\boxed{A=\tfrac12 I_n}\)。
+代回时 \(I_n-2A=O\)，故此矩阵确实满足原式。
+\end{solution}
+
+
+\problem{强化线代第三章 6}{95}
+设 $A$ 为 $n$ 阶可逆矩阵，$\alpha$ 为 $n$ 维列向量，记分块矩阵
+\[
+Q=\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&1\end{pmatrix}.
+\]
+则 $Q$ 可逆的充分必要条件为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\alpha^{\mathrm T}A\alpha\ne1$
+\item $\alpha^{\mathrm T}A\alpha\ne-1$
+\item $\alpha^{\mathrm T}A^{-1}\alpha\ne1$
+\item $\alpha^{\mathrm T}A^{-1}\alpha\ne-1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+以可逆分块矩阵消去左下块，可得
+\[
+\begin{pmatrix}I&0\\-\alpha^{\mathsf T}A^{-1}&1\end{pmatrix}
+Q
+=\begin{pmatrix}A&\alpha\\0&1-\alpha^{\mathsf T}A^{-1}\alpha\end{pmatrix}.
+\]
+左乘矩阵的行列式为 \(1\)，从而
+\(\det Q=(\det A)(1-\alpha^{\mathsf T}A^{-1}\alpha)\)。
+由于 \(A\) 可逆，所求充要条件为
+\(\boxed{\alpha^{\mathsf T}A^{-1}\alpha\ne1}\)，选 \(\boxed{\mathrm C}\)。
+
+若 \(Q\binom{x}{t}=0\)，第一块方程给 \(x=-tA^{-1}\alpha\)，
+代回第二块得 \((1-\alpha^{\mathsf T}A^{-1}\alpha)t=0\)。
+因此在临界值 \(1\) 时，核恰由 \(\binom{-A^{-1}\alpha}{1}\) 张成；
+其余情形只有零解。
+\end{solution}
+
+
+\problem{强化线代第三章 7}{95}
+设 $A$ 为二阶方阵，$\alpha$ 为二维非零列向量，
+且 $\alpha$ 不是 $A$ 的特征向量，
+\[
+P=[\alpha,A\alpha],\qquad A^2\alpha+A\alpha-2\alpha=0.
+\]
+若矩阵 $B$ 满足 $AP=PB$，则 $B=(\quad)$。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{pmatrix}-1&0\\1&2\end{pmatrix}$
+\item $\begin{pmatrix}0&1\\2&-1\end{pmatrix}$
+\item $\begin{pmatrix}-1&1\\0&2\end{pmatrix}$
+\item $\begin{pmatrix}0&2\\1&-1\end{pmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题给 \(\alpha\ne0\) 且不是 \(A\) 的特征向量，
+因此 \(\alpha,A\alpha\) 线性无关，
+\(P=(\alpha,A\alpha)\) 可逆。
+在该基下，
+\[
+AP=(A\alpha,A^2\alpha).
+\]
+题给关系
+\(A^2\alpha+A\alpha-2\alpha=0\)
+可改写为
+\(A^2\alpha=2\alpha-A\alpha\)。
+故
+\[
+AP=P\begin{pmatrix}0&2\\1&-1\end{pmatrix},
+\]
+于是
+\(\boxed{B=\begin{pmatrix}0&2\\1&-1\end{pmatrix}}\)，
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化线代第三章 8（1）}{95}
+已知 $a$ 是常数，且矩阵
+\[
+A=\begin{pmatrix}1&2&a\\1&3&0\\2&7&-a\end{pmatrix}
+\]
+可经初等列变换化为矩阵
+\[
+B=\begin{pmatrix}1&a&2\\0&1&1\\-1&1&1\end{pmatrix}.
+\]
+求 $a$。
+\end{tcolorbox}
+
+\begin{solution}
+初等列变换即右乘可逆矩阵，所以
+\(A\) 与 \(B\) 的列空间相同。
+题给 \(A(a)\) 的行列式恒为零且秩恒为2；
+而
+\[
+|B(a)|=2-a.
+\]
+若两矩阵列空间相同，必须同秩，故 \(a=2\)。
+回代 \(a=2\) 时 \(\operatorname{rank}B=2\)，且可直接验证
+两者列空间相同（下一问构造可逆 \(P\) 满足 \(AP=B\)）。
+因此
+\[
+\boxed{a=2}.
+\]
+
+具体地，\(A\) 的第三行始终是第二行的三倍减第一行，
+而前两行与前两列交出的二阶子式等于 \(1\)，故 \(r(A)=2\)。
+在 \(a=2\) 时，\(B\) 的第三行也等于第二行的三倍减第一行，
+且其前两行、列的二阶子式非零。
+因此两者的列空间都等于平面
+\(\{(u,v,w)^{\mathsf T}:w=3v-u\}\)，这也独立证明了 \(a=2\) 的充分性。
+\end{solution}
+
+
+\problem{强化线代第三章 8（2）}{95}
+已知 $a$ 是常数，且矩阵
+\[
+A=\begin{pmatrix}1&2&a\\1&3&0\\2&7&-a\end{pmatrix}
+\]
+可经初等列变换化为
+\[
+B=\begin{pmatrix}1&a&2\\0&1&1\\-1&1&1\end{pmatrix}.
+\]
+求满足 $AP=B$ 的可逆矩阵 $P$。
+\end{tcolorbox}
+
+\begin{solution}
+由第一问 \(a=2\)。记 \(I_3\) 的列为 \(e_1,e_2,e_3\)。
+按列解 \(AP=B\)，可分别取
+\(p_1=3e_1-e_2\)、\(p_2=4e_1-e_2\)、\(p_3=-2e_1+e_2+e_3\)。
+这给出
+\[
+\boxed{P_0=\begin{pmatrix}3&4&-2\\-1&-1&1\\0&0&1\end{pmatrix}}.
+\]
+逐列代入 \(AP_0=B\)，且 \(\det P_0=1\)，故 \(P_0\) 可逆。
+沿 \(A\) 的零空间也可调整各列。例如令 \(v=(-6,2,1)^{\mathsf T}\)，则
+\(\ker A=\operatorname{span}\{v\}\)；所有解为 \(P_0+vw^{\mathsf T}\)，
+其中 \(w=(w_1,w_2,w_3)^{\mathsf T}\in\mathbb R^3\)。
+因为 \(P_0^{-1}v=(0,-1,1)^{\mathsf T}\)，由秩一行列式公式
+\[
+\det(P_0+vw^{\mathsf T})=\det P_0\,(1+w^{\mathsf T}P_0^{-1}v)
+=1-w_2+w_3.
+\]
+因此可逆解恰为上述矩阵中满足 \(1-w_2+w_3\ne0\) 的那些。
+\end{solution}
+
+
+\problem{强化线代第三章 9（1）}{95}
+设 $A$ 为 $n$ 阶可逆矩阵，$\alpha$ 为 $n$ 维列向量，$b$ 为常数，
+分块矩阵
+\[
+P=\begin{pmatrix}
+E&0\\-\alpha^{\mathrm T}A^*&|A|
+\end{pmatrix},
+\qquad
+Q=\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&b\end{pmatrix},
+\]
+其中 $A^*$ 为矩阵 $A$ 的伴随矩阵，$E$ 为 $n$ 阶单位矩阵。
+计算并化简 $PQ$。
+\end{tcolorbox}
+
+\begin{solution}
+按分块乘法，
+\[
+PQ=
+\begin{pmatrix}
+I&0\\-\alpha^{\mathsf T}A^*&|A|
+\end{pmatrix}
+\begin{pmatrix}A&\alpha\\\alpha^{\mathsf T}&b\end{pmatrix}.
+\]
+因伴随恒等式 \(A^*A=|A|I\)，
+左下块为
+\(-\alpha^{\mathsf T}A^*A+|A|\alpha^{\mathsf T}=0\)。
+右下块为
+\(|A|b-\alpha^{\mathsf T}A^*\alpha\)。
+由于 \(A\) 可逆，\(A^*=|A|A^{-1}\)，故
+\[
+\boxed{PQ=\begin{pmatrix}
+A&\alpha\\
+0&|A|\bigl(b-\alpha^{\mathsf T}A^{-1}\alpha\bigr)
+\end{pmatrix}}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 9（2）}{95}
+设 $A$ 为 $n$ 阶可逆矩阵，$\alpha$ 为 $n$ 维列向量，$b$ 为常数，
+分块矩阵 $Q=\begin{pmatrix}A&\alpha\\\alpha^{\mathrm T}&b\end{pmatrix}$。
+证明：矩阵 $Q$ 可逆的充分必要条件是
+$\alpha^{\mathrm T}A^{-1}\alpha\ne b$。
+\end{tcolorbox}
+
+\begin{solution}
+利用第（1）问，
+\(|P|=|A|\ne0\)，并且
+\[
+|PQ|=|A|\cdot|A|
+\bigl(b-\alpha^{\mathsf T}A^{-1}\alpha\bigr).
+\]
+另一方面 \(|PQ|=|P||Q|=|A||Q|\)，
+消去非零 \(|A|\) 得
+\[
+|Q|=|A|\bigl(b-\alpha^{\mathsf T}A^{-1}\alpha\bigr).
+\]
+故 \(Q\) 可逆当且仅当
+\[
+\boxed{\alpha^{\mathsf T}A^{-1}\alpha\ne b}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 10}{96}
+求与矩阵
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\]
+可交换的全部二阶矩阵。
+\end{tcolorbox}
+
+\begin{solution}
+设一般二阶矩阵
+\(X=\begin{pmatrix}u&v\\w&z\end{pmatrix}\)。
+由
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix}=I+E_{12}
+\]
+及 \(AX=XA\)，等价于 \(E_{12}X=XE_{12}\)。
+逐项乘积：
+\[
+\begin{pmatrix}w&z\\0&0\end{pmatrix}
+=\begin{pmatrix}0&u\\0&w\end{pmatrix}.
+\]
+故 \(w=0,z=u\)，\(u,v\) 任意。
+因此所有可交换矩阵为
+\[
+\boxed{X=\begin{pmatrix}u&v\\0&u\end{pmatrix},
+\quad u,v\in\mathbb R}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 11}{96}
+设二阶正交矩阵 $A$ 的主对角线元素满足 $a_{11}+2=a_{22}$，
+则 $A=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+实正交矩阵每个元素的绝对值都不超过1。
+题设 \(a_{22}=a_{11}+2\)，
+而 \(-1\le a_{11},a_{22}\le1\)，
+两边差恰为2，只能有
+\(a_{11}=-1,a_{22}=1\)。
+正交矩阵第一行的平方和为1，
+且首元平方已是1，故 \(a_{12}=0\)；
+第二行同理给 \(a_{21}=0\)。
+所以
+\[
+\boxed{A=\begin{pmatrix}-1&0\\0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+
+\problem{强化线代第三章 12}{96}
+设
+\[
+A=\begin{pmatrix}2&-2&-4\\-1&3&4\\1&-2&-3\end{pmatrix}.
+\]
+问是否存在非单位矩阵 $B$，使得 $AB=A$？
+若不存在，请说明理由；若存在，求出所有满足 $AB=A$ 的 $B$。
+\end{tcolorbox}
+
+\begin{solution}
+将方程写为 \(A(B-I)=O\)。因此 \(B-I\) 的每一列都在 \(\ker A\) 中，
+这个条件也充分。
+原矩阵的左上二阶子式为 \(2\cdot3-(-2)(-1)=4\ne0\)。
+同时 \(v=(1,-1,1)^{\mathsf T}\) 满足 \(Av=0\)。
+两式分别给出 \(r(A)\ge2\) 和 \(r(A)\le2\)，所以
+\(\ker A=\operatorname{span}\{v\}\)。
+全部解是
+\[
+\boxed{B=I+\begin{pmatrix}1\\-1\\1\end{pmatrix}(u_1,u_2,u_3)},
+\qquad (u_1,u_2,u_3)\in\mathbb R^3.
+\]
+这组参数不全为零时恰好得到全部非单位矩阵；例如取 \((1,0,0)\) 即可。
+\end{solution}
+

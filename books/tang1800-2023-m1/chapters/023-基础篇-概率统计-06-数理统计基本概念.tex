@@ -1,0 +1,292 @@
+% 本文件按原书物理页码及同页题型/题号重新编排；原题框与解答文本逐字保留。
+\section{基础篇·概率统计·第6章：数理统计基本概念（续录与历史补录）}
+
+\subsection{原书 PDF 物理第103页}
+
+
+% <<< SOURCE chapters/概率统计/218-历史缺题回补-概率入门填空12选择2及统计选择1物理92至104页.tex
+% >>> SOURCE chapters/概率统计/219-历史缺题回补-辛钦大数定律基础选择1物理103页.tex
+% !TeX encoding = UTF-8
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页103
+% 原归档小节：跨章回补：第五章大数定律、中心极限定理与第六章统计初步（第103页）
+\problem{概率·第六章·填空(1)}{103}
+总体 \(X\sim N(\mu,\sigma^2)\)，\(X_1,\ldots,X_n\) 是简单随机样本，\(\overline X=n^{-1}\sum_{i=1}^nX_i\)。求 \(\overline X\) 的分布与 \(E(\overline X^2)\)。
+\end{tcolorbox}
+\begin{solution}
+正态独立样本均值仍正态，\(E\overline X=\mu,\ D\overline X=\sigma^2/n\)。因此 \(\boxed{\overline X\sim N(\mu,\sigma^2/n)}\)，并由二阶矩恒等式得 \(\boxed{E(\overline X^2)=\mu^2+\sigma^2/n}\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第104页}
+
+
+
+% <<< SOURCE chapters/概率统计/131-大数定律中心极限定理与统计入门物理103页.tex
+% >>> SOURCE chapters/概率统计/132-统计量与抽样分布-填空选择物理104页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理103-105页跨页核对；出版终审未完成。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页104
+% 原归档小节：数理统计基本概念：抽样分布与统计量（物理第104页）
+\problem{概率·第六章·填空(2)}{103--104}
+总体满足 \(EX=\mu,\ DX=\sigma^2\)，\(X_1,\ldots,X_n\) 为简单随机样本，\(S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\overline X)^2\)（题首在物理第103页）。求 \(E(S^2)\)。
+\end{tcolorbox}
+\begin{solution}
+由恒等式 \(\sum(X_i-\overline X)^2=\sum(X_i-\mu)^2-n(\overline X-\mu)^2\)，取期望为 \(n\sigma^2-n(\sigma^2/n)=(n-1)\sigma^2\)。故 \(\boxed{E(S^2)=\sigma^2}\)（\(n\ge2\)）。
+逐项写 $X_i-\mu=(X_i-\overline X)+(\overline X-\mu)$，
+ 平方求和时交叉项含 $\sum_i(X_i-\overline X)=0$。
+ 此证明只用有限方差和样本独立同分布，无须总体正态。
+\end{solution}
+
+
+\problem{概率·第六章·填空(3)}{104}
+总体 \(X\sim N(\mu,\sigma^2)\)，容量为10的简单随机样本，其样本方差为 \(S^2\)。求 \(D(S^2)\)。
+\end{tcolorbox}
+\begin{solution}
+正态总体下 \(9S^2/\sigma^2\sim\chi^2(9)\)，卡方变量方差为自由度的2倍，故 \(D(S^2)=\sigma^4\,D(\chi^2_9)/81=\boxed{2\sigma^4/9}\)。
+\end{solution}
+
+
+\problem{概率·第六章·填空(4)}{104}
+总体 \(X\sim N(2,4^2)\)，容量16的简单随机样本，求 \((\overline X-2)^2\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+样本均值 \(\overline X\sim N(2,16/16)=N(2,1)\)，故 \(\overline X-2\sim N(0,1)\)，平方服从 \(\boxed{\chi^2(1)}\)。
+\end{solution}
+
+
+\problem{概率·第六章·填空(5)}{104}
+相互独立的 \(X\sim N(1,2),Y\sim N(-1,2),Z\sim N(0,9)\)，若 \(a(X+Y)^2+bZ^2\sim\chi^2(n)\) 且 \(ab\ne0\)，求 \(a,b,n\)。
+\end{tcolorbox}
+\begin{solution}
+由独立性，\(X+Y\sim N(0,4)\)，并与 \(Z\) 独立。令
+\(U=(X+Y)^2/4\)、\(V=Z^2/9\)，则 \(U,V\) 独立且均服从 \(\chi^2(1)\)。
+记 \(c=4a,d=9b\)。因 \(cU+dV\) 服从卡方分布，必须非负；若某个系数为负，可让该项所乘变量足够大而另一个足够小，使和以正概率为负。因此 \(c,d>0\)。
+在 \(t=0\) 的邻域比较矩母函数，并平方取倒数，得
+\[
+(1-2ct)(1-2dt)=(1-2t)^n.
+\]
+比较次数得 \(n=2\)，再比较根得 \(c=d=1\)。反之这两个系数使两项为独立的 \(\chi^2(1)\)，和为 \(\chi^2(2)\)。故 \(\boxed{a=1/4,\ b=1/9,\ n=2}\)。
+在 $t=0$ 附近，各因子 $1-2ct,1-2dt,1-2t$ 均为正，
+ 可以平方并取倒数。卡方自由度 $n$ 为正整数，
+ 所以两边是同一多项式；左端二次项系数 $4cd$ 非零，故 $n=2$。
+\end{solution}
+
+
+\problem{概率·第六章·填空(6)}{104}
+\(X_1,\ldots,X_9\) 是 \(N(0,3^2)\) 总体的简单随机样本，\(Y=\frac19\sum_{i=1}^9X_i^2\)。求 \(Y\) 的分布及自由度。
+\end{tcolorbox}
+\begin{solution}
+每个 \(X_i/3\) 是独立标准正态，故 \(Y=\sum_{i=1}^9(X_i/3)^2\sim\boxed{\chi^2(9)}\)，自由度 \(\boxed{9}\)。
+\end{solution}
+
+
+\problem{概率·第六章·填空(7)}{104}
+\(X_1,\ldots,X_5\) 是 \(N(0,4)\) 的简单随机样本，\(Y=a(X_1-2X_2)^2+b(3X_3-4X_4)^2+cX_5^2\sim\chi^2(n)\)，\(abc\ne0\)。求 \(a,b,c,n\)。
+\end{tcolorbox}
+\begin{solution}
+三个正态线性组合分别使用不相交的样本，故独立，方差依次为 \(20,100,4\)。标准化平方后均服从 \(\chi^2(1)\)。记 \(c_1=20a,c_2=100b,c_3=4c\)，则 \(Y\) 是三个独立 \(\chi^2(1)\) 变量以 \(c_i\) 为权的和。任一负权会使 \(Y\) 以正概率为负，故三个非零权均为正。
+在零点邻域比较矩母函数并平方取倒数，得到
+\[
+\prod_{j=1}^3(1-2c_j t)=(1-2t)^n.
+\]
+比较次数与根，得 \(n=3\) 且各 \(c_j=1\)。此时三项之和确为 \(\chi^2(3)\)，所以
+\[
+\boxed{a=1/20,\qquad b=1/100,\qquad c=1/4,\qquad n=3}.
+\]
+若 $c_i<0$，可令另外两项所乘的卡方变量均落在 $(0,1)$，
+ 再令第 $i$ 个卡方变量大到 $|c_i|U_i>\sum_{j\ne i}|c_j|+1$。
+ 各事件概率都为正且相互独立，交事件就会使 $Y<0$，矛盾。
+\end{solution}
+
+
+\problem{概率·第六章·填空(8)}{104}
+\(X_1,\ldots,X_{n+m}\) 来自 \(N(0,\sigma^2)\) 的简单随机样本，\(U=\dfrac{m\sum_{i=1}^{n}X_i^2}{n\sum_{i=n+1}^{n+m}X_i^2}\)。求 \(U\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+前后两组平方和除以 \(\sigma^2\) 分别独立服从 \(\chi^2(n)\)、\(\chi^2(m)\)，故 \(U=(\chi^2_n/n)/(\chi^2_m/m)\sim\boxed{F(n,m)}\)（\(n,m\ge1,\sigma>0\)）。
+\end{solution}
+
+
+\problem{概率·第六章·填空(9)}{104}
+\(U\sim N(\mu,1)\)，\(V\sim\chi^2(n)\) 且相互独立，\(T=\dfrac{U-\mu}{\sqrt V}\sqrt n\)。求 \(T\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+\(U-\mu\sim N(0,1)\)，且与 \(V\) 独立，故 \(T=(U-\mu)/\sqrt{V/n}\sim\boxed{t(n)}\)。
+\end{solution}
+
+
+\problem{概率·第六章·填空(10)}{104}
+总体 \(DX=\sigma^2\)，简单随机样本容量为 \(n\)，\(S_0^2=\frac1n\sum_{i=1}^n(X_i-\overline X)^2\)。求 \(E(S_0^2)\)。
+\end{tcolorbox}
+\begin{solution}
+使用 \(\sum(X_i-\overline X)^2=\sum(X_i-\mu)^2-n(\overline X-\mu)^2\)，取期望得 \((n-1)\sigma^2\)。故 \(\boxed{E(S_0^2)=\frac{n-1}{n}\sigma^2}\)。
+当 $n\ge2$，等价地 $S_0^2=(n-1)S^2/n$，
+ 其中 $S^2$ 用分母 $n-1$ 并且无偏。$n=1$ 时直接有 $S_0^2=0$，
+ 期望公式仍适用。
+\end{solution}
+
+% 原书目录：基础篇 / 概率统计 / 第6章
+% 原归档小节：基础篇·概率统计·第6章：数理统计基本概念（续录与历史补录）
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页104
+% 原归档小节：数理统计基本概念：原书物理104页疑题补录
+\problem{概率·第六章·选择(1)}{104}
+设 \((X_1,X_2,X_3)\) 是总体 \(X\) 的简单随机样本，原印题目问“下列不是统计量的是”：
+\[
+\begin{aligned}
+\text{(A) }&\tfrac13X_1+\tfrac23X_2+X_3,\\
+\text{(B) }&kX_1^2+(1+k)X_2^2+X_3^2,\\
+\text{(C) }&X_1^2+2X_2^2+X_3^2,\\
+\text{(D) }&\tfrac13\sum_{i=1}^3(X_i-\overline X)^2.
+\end{aligned}
+\]
+\textbf{原印疑义：题面未说明 \(k\) 是已知常数还是未知总体参数。}
+\end{tcolorbox}
+\begin{solution}
+统计量的定义是仅由样本构成、\textbf{不含未知总体参数}的函数。A、C、D 均为统计量；B 项只有在 \(k\) 是未知总体参数时才不是统计量，此时应选 \(\boxed{\mathrm B}\)。但是如果 \(k\) 是事先给定的常数，B 项也是统计量，此时A—D四项全是统计量，原题将没有正确选项。由于扫描原印并未定义 \(k\)，本题无法无条件给出唯一选项，必须保留出版勘误标记；不能默认为 \(k\) 未知而隐去条件缺失。
+\end{solution}
+
+
+\problem{概率·第六章·选择(2)}{104}
+\(X_1,\ldots,X_n\ (n\ge2)\) 来自标准正态总体，判断正确项：(A) \(n\overline X\sim N(0,1)\)；(B) \(nS^2\sim\chi^2(n)\)；(C) \((n-1)\overline X/S\sim t(n-1)\)；(D) \(\dfrac{(n-1)X_1^2}{\sum_{i=2}^nX_i^2}\sim F(1,n-1)\)。
+\end{tcolorbox}
+\begin{solution}
+\(n\overline X\sim N(0,n)\)，排除(A)；通常 \(S^2\) 是无偏样本方差，\((n-1)S^2\sim\chi^2(n-1)\)，排除(B)；标准 \(t\) 统计量是 \(\sqrt n\,\overline X/S\)，排除(C)。\(X_1^2\sim\chi^2(1)\)，与 \(\sum_{i=2}^nX_i^2\sim\chi^2(n-1)\) 独立，按定义得到 \(\boxed{\text{(D)}}\)。
+
+原印 (C) 的常数 \((n-1)\) 与 \(\sqrt n\) 不相等，因为
+\((n-1)^2=n\) 无整数解。所以 (C) 确实是对标准 \(t\) 变量的非单位尺度变换。
+(D) 中用于比值的两个卡方变量来自不相交的样本组，独立性直接来自简单随机抽样。
+\end{solution}
+
+
+\problem{概率·第六章·选择(3)}{104}
+若 \(X\sim t(2)\)，则 \(1/X^2\) 服从哪一分布？(A) \(\chi^2(2)\)；(B) \(F(1,2)\)；(C) \(F(2,1)\)；(D) \(\chi^2(4)\)。
+\end{tcolorbox}
+\begin{solution}
+写 \(X=Z/\sqrt{W/2}\)，其中 \(Z^2\sim\chi^2(1)\)，\(W\sim\chi^2(2)\) 且独立。则 \(1/X^2=(W/2)/(Z^2/1)\sim\boxed{F(2,1)}\)，选 \(\boxed{\text{(C)}}\)。
+因为 $Z$ 为连续标准正态，$P(Z=0)=0$；
+ 独立的 $W\sim\chi^2(2)$ 也严格为正几乎处处。
+ 所以倒数统计量几乎处处有定义，且分子、分母的自由度分别确为2和1。
+\end{solution}
+
+
+\problem{概率·第六章·选择(4)}{104--105}
+\(X\sim F(m,n)\)，上侧分位点 \(F_\alpha(m,n)\) 满足 \(P\{X>F_\alpha(m,n)\}=\alpha\)。若 \(P(X<k)=\alpha\)，则 \(k\) 是：(A) \(F_\alpha(m,n)\)；(B) \(F_{1-\alpha}(m,n)\)；(C) \(1/F_\alpha(m,n)\)；(D) \(1/F_{1-\alpha}(n,m)\)（选项印于物理第105页）。
+\end{tcolorbox}
+\begin{solution}
+由 $F$ 分布的连续性，$P(X<k)=\alpha$ 等价于 $P(X>k)=1-\alpha$。
+在正半轴上分布函数严格递增，故 $k$ 唯一且
+$\boxed{k=F_{1-\alpha}(m,n)}$，选（B）。
+另由 $1/X\sim F(n,m)$，得到 $P(1/X>1/k)=\alpha$，
+即 $1/k=F_\alpha(n,m)$。所以一般可用的倒数写法为 $1/F_\alpha(n,m)$；
+特殊参数下其他选项也可能在数值上与（B）重合，例如 $\alpha=1/2$ 时（A）与（B）相同。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第105页}
+
+
+
+% <<< SOURCE chapters/概率统计/132-统计量与抽样分布-填空选择物理104页.tex
+% >>> SOURCE chapters/概率统计/133-抽样分布解答与参数估计引入物理105页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第105页，含跨入106页的参数估计填空(1)。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页105
+% 原归档小节：抽样分布解答题及参数估计引入（物理第105页）
+\problem{概率·第六章·选择(5)}{105}
+\(X,Y\) 都服从标准正态分布，未给出相互独立条件。判断：(A) \(X+Y\) 必服从正态分布；(B) \(X^2+Y^2\) 必服从 \(\chi^2\) 分布；(C) \(X^2,Y^2\) 都服从 \(\chi^2\) 分布；(D) \(X^2/Y^2\) 必服从 \(F\) 分布。
+\end{tcolorbox}
+\begin{solution}
+任一标准正态变量平方均服从 $\chi^2(1)$，故（C）成立。
+为排除（A），取独立的 $Z\sim N(0,1)$ 与符号变量 $S$，其中 $P(S=\pm1)=1/2$，
+令 $X=Z$、$Y=SZ$。则 $X,Y$ 均标准正态，但 $X+Y$ 在零点具有概率 $1/2$ 的原子，
+同时以概率 $1/2$ 取非零值，所以不是正态变量。
+在同一例中 $X^2+Y^2=2Z^2$ 的均值为2、方差为8，和均值为2的卡方变量方差4不同。
+而 $X^2/Y^2=1$ 几乎处处成立，故不服从任何通常的 $F$ 分布。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{概率·第六章·选择(6)}{105}
+\(X\sim F(m,m)\)，\(p=P(X\le1),q=P(X\ge1)\)。比较 \(p,q\)：(A) \(p<q\)；(B) \(p>q\)；(C) \(p=q\)；(D) 取决于自由度。
+\end{tcolorbox}
+\begin{solution}
+由 \(X=(U/m)/(V/m)\)（独立 \(U,V\sim\chi^2(m)\)），交换 \(U,V\) 可见 \(X\overset d=1/X\)。且 \(P(X=1)=0\)，所以 \(P(X<1)=P(X>1)=1/2\)。故 \(\boxed{p=q=1/2}\)，选(C)。
+\end{solution}
+
+
+\problem{概率·第六章·解答(1)}{105}
+\(X_1,\ldots,X_{20}\) 是 \(N(0,\sigma^2)\) 的简单随机样本。求 \(U=\dfrac{\sum_{i=1}^{10}(-1)^iX_i}{\sqrt{\sum_{i=11}^{20}X_i^2}}\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+分子是前10个独立正态的线性组合，服从 \(N(0,10\sigma^2)\)。后10个平方和除以 \(\sigma^2\) 服从 \(\chi^2(10)\)，并与分子独立。令 \(Z=\sum_{i=1}^{10}(-1)^iX_i/(\sigma\sqrt{10})\sim N(0,1)\)，\(W=\sum_{i=11}^{20}X_i^2/\sigma^2\sim\chi^2(10)\)，则 \(U=Z/\sqrt{W/10}\sim\boxed{t(10)}\)。
+\end{solution}
+
+
+\problem{概率·第六章·解答(2)}{105}
+\(X_1,\ldots,X_{30}\) 来自 \(N(0,2^2)\) 的简单随机样本，求 \(U=\dfrac12\dfrac{X_1^2+\cdots+X_{20}^2}{X_{21}^2+\cdots+X_{30}^2}\) 的分布及自由度。
+\end{tcolorbox}
+\begin{solution}
+设 \(A=\sum_{i=1}^{20}X_i^2/4\sim\chi^2(20)\)，\(B=\sum_{i=21}^{30}X_i^2/4\sim\chi^2(10)\)，且独立。于是 \(U=\frac12 A/B=(A/20)/(B/10)\sim\boxed{F(20,10)}\)，自由度依次为 \(\boxed{20,10}\)。
+\end{solution}
+
+
+\problem{概率·第六章·解答(3)(1)}{105}
+\(X_1,\ldots,X_4\) 来自 \(N(0,4)\) 的简单随机样本。已知 \(a(X_1-X_2)^2+b(X_3+2X_4)^2\sim\chi^2(2)\)，求 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+两线性组合独立，方差分别为8和20。令
+\(U=(X_1-X_2)^2/8\)、\(V=(X_3+2X_4)^2/20\)，则 \(U,V\) 独立且均服从 \(\chi^2(1)\)。
+记 \(c=8a,d=20b\)。由 \(cU+dV\sim\chi^2(2)\)，比较期望与方差得到
+\[
+c+d=2,\qquad c^2+d^2=2.
+\]
+两式推出 \((c-d)^2=0\)，故 \(c=d=1\)。反过来独立的 \(\chi^2(1)\) 之和确为 \(\chi^2(2)\)，所以 \(\boxed{a=1/8,\ b=1/20}\)。
+由独立性，$D(cU+dV)=2(c^2+d^2)$。
+ 从两矩方程得到 $(c-d)^2=2(c^2+d^2)-(c+d)^2=0$，
+ 再用 $c+d=2$ 即给 $c=d=1$。
+\end{solution}
+
+
+\problem{概率·第六章·解答(3)(2)}{105}
+同上，求 \(T=\dfrac{\sqrt3\,X_1}{\sqrt{X_2^2+X_3^2+X_4^2}}\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+令 \(Z=X_1/2\sim N(0,1)\)，\(W=(X_2^2+X_3^2+X_4^2)/4\sim\chi^2(3)\)，两者独立。\(T=\sqrt3\,Z/\sqrt W=Z/\sqrt{W/3}\sim\boxed{t(3)}\)。
+\end{solution}
+
+
+\problem{概率·第六章·解答(4)}{105}
+\(X_1,\ldots,X_{2n}\) 来自 \(N(\mu,\sigma^2)\) 的简单样本，\(\overline X=(2n)^{-1}\sum_{i=1}^{2n}X_i\)，\(T=\sum_{i=1}^n(X_i+X_{n+i}-2\overline X)^2\)。求 \(ET,DT\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(Y_i=X_i+X_{n+i}\)，则 \(Y_1,\ldots,Y_n\) 独立同分布于 \(N(2\mu,2\sigma^2)\)，且 \(2\overline X=\overline Y\)。因此 \(T=\sum_{i=1}^n(Y_i-\overline Y)^2\)，\(T/(2\sigma^2)\sim\chi^2(n-1)\)。卡方的均值和方差为 \(r,2r\)，故 \(\boxed{ET=2(n-1)\sigma^2,\quad DT=8(n-1)\sigma^4}\)。当 \(n=1\) 时 \(T=0\)，公式仍成立。
+两两不同的 $Y_i$ 由互不重叠的两项原样本构成，因而独立。
+ 再由 $\sum_{i=1}^n Y_i=\sum_{i=1}^{2n}X_i$ 得 $\overline Y=2\overline X$，
+ 此处样本方差自由度由配对后的样本量 $n$ 决定。
+\end{solution}
+
+
+\problem{概率·第六章·解答(5)}{105}
+\(X_1,\ldots,X_7\) 来自 \(N(0,4)\) 的简单随机样本。求 \(P(\sum_{i=1}^7X_i^2\le64)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\sum_{i=1}^7 X_i^2/4\sim\chi^2(7)\)，所求概率为
+\[
+\boxed{P(\chi^2_7\le16)=\frac{1}{\Gamma(7/2)}\int_0^8 u^{5/2}e^{-u}\,du\approx0.9749}.
+\]
+也可从 $\gamma(s+1,x)=s\gamma(s,x)-x^s e^{-x}$ 递推，
+ 从 $\gamma(1/2,8)=\sqrt\pi\,\operatorname{erf}(\sqrt8)$ 出发。
+ 除以 $\Gamma(7/2)$ 得约 $0.97488364$。
+\end{solution}
+
+
+\problem{概率·第六章·解答(6)}{105}
+\(X_1,\ldots,X_{100}\) 是 \(N(\mu,25)\) 的简单随机样本，求样本均值与总体均值之差不超过 \(1.5\) 的概率。
+\end{tcolorbox}
+\begin{solution}
+样本均值 \(\overline X\sim N(\mu,25/100)=N(\mu,1/4)\)，所以 \(Z=(\overline X-\mu)/(1/2)\sim N(0,1)\)。于是 \(P(|\overline X-\mu|\le1.5)=P(|Z|\le3)=\boxed{2\Phi(3)-1\approx0.99730}\)。
+\end{solution}
+
+

@@ -1,0 +1,1351 @@
+\section{数学分析}
+\exam{第一套（基础）}
+\Q{25}{综合计算·第一套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}n\bigl[(1+\frac{1}{n})^3-1\bigr]$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{1-\cos(3x)}{x^2}$}
+\subcalc{3}{$\displaystyle\int\frac{\dd x}{x^2+4x+5}$}
+\subcalc{4}{$\displaystyle\int_0^{\frac{\pi}{2}}\frac{\sin^3x}{\sin^3x+\cos^3x}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(n+1)(n+2)}$}}{
+\step{5}\textbf{（1）} 先用二项式定理展开三次幂，再乘以 $n$：\[\begin{aligned}n\left[\left(1+\frac{1}{n}\right)^3-1\right]&=n\left(\frac{3}{n}+\frac3{n^2}+\frac1{n^3}\right)\\&=3+\frac{3}{n}+\frac1{n^2}.\end{aligned}\] 后两项均趋于零，故所求极限为 $3$。
+\calcscore{正确二项展开}{乘以 $n$ 后整理为常数与消失项}{取极限得 $3$}
+\step{5}\textbf{（2）} 利用半角公式，$1-\cos(3x)=2\sin^2(3x/2)$。令 $t=\frac32x$，则 $t\to0$ 当 $x\to0$，且\[\begin{aligned}\lim_{x\to0}\frac{1-\cos(3x)}{x^2}&=\lim_{x\to0}\frac{2\sin^2(3x/2)}{x^2}\\&=\frac{9}{2}\lim_{t\to0}\left(\frac{\sin t}{t}\right)^2=\frac{9}{2}.\end{aligned}\] 最后一步利用基本极限 $\lim_{t\to0}\frac{\sin t}{t}=1$。
+\calcscore{半角公式化简}{正确提取基本极限及系数}{得 $9/2$}
+\step{5}\textbf{（3）} 先配方 $x^2+4x+5=(x+2)^2+1$。令 $u=x+2$，则 $\dd x=\dd u$，于是\[\int\frac{\dd x}{x^2+4x+5}=\int\frac{\dd u}{1+u^2}=\arctan u+C.\] 代回得 $\arctan(x+2)+C$。分母在实轴恒正，原函数在实轴成立。
+\calcscore{配方并正确换元}{积分为反正切}{代回并写任意积分常数}
+\step{5}\textbf{（4）} 记原积分为 $I$。令 $x=\frac{\pi}{2}-t$，则 $\dd x=-\dd t$，上下限互换，得到\[I=\int_0^{\frac{\pi}{2}}\frac{\cos^3t}{\sin^3t+\cos^3t}\dd t.\] 将两种表示的积分变量统一为 $x$ 后相加，分子恰等于分母，故 $2I=\int_0^{\frac{\pi}{2}}\dd x=\frac{\pi}{2}$，即 $I=\frac{\pi}{4}$。
+\calcscore{互补角换元}{两种表示相加得常数积分}{得 $\pi/4$}
+\step{5}\textbf{（5）} 先作裂项分解：\[\frac1{n(n+1)(n+2)}=\frac{1}{2}\left[\frac1{n(n+1)}-\frac1{(n+1)(n+2)}\right].\] 设前 $N$ 项和为 $S_N$，相邻项消去后 $S_N=\frac{1}{2}\left[\frac{1}{2}-\frac1{(N+1)(N+2)}\right]$。令 $N\to\infty$，得级数和为 $\frac{1}{4}$。
+\calcscore{正确裂项}{求有限部分和并保留尾项}{取极限得 $1/4$}
+}
+\Q{10}{递推数列的精确渐近}{设 $a_1>0$，$a_{n+1}=\frac{a_n}{1+a_n^2}$。证明 $\sqrt{2n}\,a_n\to1$。}{
+\step{5} 先由 $a_1>0$ 和递推式归纳得 $a_n>0$。由于 $1+a_n^2>1$，$0<a_{n+1}<a_n$，故数列单调有下界，由单调有界定理存在极限 $l\ge0$。递推式两边取极限得 $l(1+l^2)=l$，即 $l^3=0$，从而 $l=0$。
+\step{5} 为了消去分母中的非线性项，令 $b_n=1/a_n^2$。直接计算\[\begin{aligned}b_{n+1}-b_n&=\frac{(1+a_n^2)^2-1}{a_n^2}\\&=2+a_n^2\longrightarrow2.\end{aligned}\] 将差分累加，
+\[\frac{b_n}{n}=\frac{b_1}{n}+\frac{n-1}{n}\cdot\frac1{n-1}\sum_{k=1}^{n-1}(2+a_k^2)\to2\text{，}\]
+这里使用收敛数列的算术平均仍收敛于同一极限。由 $a_n>0$，$\sqrt{2n}\,a_n=\sqrt{2/(b_n/n)}\to1$。证毕。
+\proofscore{\scorepart{1}{\criterion{2}{证明正性与单调有界}\criterion{3}{递推取极限得零}}\scorepart{2}{\criterion{2}{倒数平方差分趋于2}\criterion{3}{累加取平均并得到所求渐近}}}
+}
+\Q{10}{非紧区间上的一致连续}{设 $f$ 在 $[0,\infty)$ 连续且 $\lim_{x\to\infty}f(x)$ 存在且有限。证明 $f$ 一致连续，并举例说明逆命题不成立，即使要求 $f$ 有界。}{
+\step{5} 记无穷远极限为 $L$。任给 $\varepsilon>0$，存在 $R>0$ 使 $x\ge R$ 时 $|f(x)-L|<\varepsilon/2$。由连续函数在闭区间 $[0,R+1]$ 上一致连续，存在 $0<\delta<1$，使区间内 $|x-y|<\delta$ 时 $|f(x)-f(y)|<\varepsilon$。对任意 $x,y\ge0$ 且 $|x-y|<\delta$，若 $\min(x,y)<R$，则二者均属于 $[0,R+1]$；若二者均不小于 $R$，则\[|f(x)-f(y)|\le |f(x)-L|+|f(y)-L|<\varepsilon.\] 因 $\delta$ 只依赖 $\varepsilon$，一致连续得证。
+\step{5} 反例取 $f(x)=\sin x$。它有界，且中值定理给出 $|\sin x-\sin y|\le |x-y|$，取 $\delta=\varepsilon$ 即可验证一致连续。取两列 $x_n=2n\pi+\frac{\pi}{2}$、$y_n=2n\pi+3\frac{\pi}{2}$，均趋于 $+\infty$，但 $f(x_n)=1$、$f(y_n)=-1$，故函数在无穷远不存在极限。
+\proofscore{\scorepart{1}{\criterion{2}{选定尾区间与紧区间的统一尺度}\criterion{3}{分情形证明一致连续}}\scorepart{2}{\criterion{2}{验证正弦函数有界且满足利普希茨界}\criterion{3}{构造两列证明无穷远极限不存在}}}
+}
+\Q{10}{泰勒积分余项的定量估计}{证明对 $|x|\le1/2$ 有 $\left|\ln(1+x)-\sum_{k=1}^5(-1)^{k-1}x^k/k\right|\le |x|^6/3$。}{
+\step{5} 利用有限几何和的恒等式，将倒数精确展开为\[\frac1{1+t}=\sum_{j=0}^4(-1)^jt^j-\frac{t^5}{1+t}\quad(|t|\le1/2).\] 从 $0$ 到 $x$ 积分，第一项逐项积分，得到\[\ln(1+x)=\sum_{k=1}^5\frac{(-1)^{k-1}x^k}{k}-\int_0^x\frac{t^5}{1+t}\dd t.\] 该式为精确恒等式，而不是只给出形式展开。
+\step{5} 当 $t$ 位于 $0$ 与 $x$ 之间时，$|t|\le|x|\le1/2$，故 $1+t\ge1/2$。无论 $x$ 为正或为负，取积分绝对值后均有\[\left|\int_0^x\frac{t^5}{1+t}\dd t\right|\le2\int_0^{|x|}s^5\dd s=\frac{|x|^6}{3}.\] 代入上述恒等式即得所证不等式。
+\proofscore{\scorepart{1}{\criterion{2}{写出有限几何和恒等式}\criterion{3}{积分得到精确余项}}\scorepart{2}{\criterion{2}{控制分母且兼顾负自变量}\criterion{3}{积分估计得常数}}}
+}
+\Q{10}{黎曼可积性的达布和判定}{设 $f:[0,1]\to\mathbb{R}$ 有界且仅在有限多个点不连续。由达布和定义证明 $f$ 黎曼可积；并证明若 $f$ 在所有连续点取值为零，则其积分为零。}{
+\step{6} 记不连续点的有限集合为 $E$，设 $|f(x)|\le M$。任给 $\varepsilon>0$，在 $[0,1]$ 内取有限个小闭区间覆盖 $E$，内部端点避开 $E$，合并相交区间，使这些区间的长度之和 $l<\varepsilon/[4(M+1)]$。将其端点加入分割，称这些区间为坏区间；其余闭子区间上 $f$ 连续，且均为紧区间，故一致连续。在每个好区间内加细，使每个小区间 $I_i$ 上的振幅 $\omega_i=\sup_{I_i}f-\inf_{I_i}f<\varepsilon/2$。坏区间的振幅至多 $2M$。于是达布上、下和之差满足\[U(f,P)-L(f,P)=\sum_i\omega_i\Delta x_i\le2Ml+\frac{\varepsilon}{2}(1-l)<\varepsilon.\] 对任意正 $\varepsilon$ 均可如此选取分割，故由达布可积判据，$f$ 黎曼可积。
+\step{4} 若所有连续点上的函数值为零，则在上述每个好区间内 $f$ 恒为零；坏区间上的下确界不小于 $-M$，上确界不大于 $M$。因此 $-Ml\le L(f,P)\le\int_0^1f(x)\dd x\le U(f,P)\le Ml$。由于坏区间总长度可任意小，夹逼得到积分为零。这里允许不连续点的函数值非零，但有限点的修改不会改变积分。
+\proofscore{\scorepart{1}{\criterion{2}{覆盖有限间断点并控制总长度}\criterion{2}{好区间细分控制振幅}\criterion{2}{达布和差小于任意误差}}\scorepart{2}{\criterion{2}{好区间积分为零且坏区间有界}\criterion{2}{上下和夹逼得到零积分}}}
+}
+\Q{10}{正项级数的凝聚判别}{证明：若 $u_n\ge0$ 且单调不增，则 $\sum u_n$ 与 $\sum_{k=0}^\infty 2^ku_{2^k}$ 同敛散。并利用结论证明级数
+\[
+\sum_{n=2}^\infty\frac{1}{n(\ln n)^p}\qquad(p\in\mathbb{R})
+\]
+当且仅当 $p>1$ 时收敛。}{
+\step{5} 记 $B_k=\sum_{n=2^k}^{2^{k+1}-1}u_n$。单调性保证块内每个 $u_n$ 介于 $u_{2^{k+1}}$ 和 $u_{2^k}$ 之间，共有 $2^k$ 项，故\[2^ku_{2^{k+1}}\le B_k\le 2^ku_{2^k}.\] 对 $k=0,\ldots,m$ 求和。若凝聚级数收敛，则块和级数由右侧上界收敛；若原级数收敛，则由左侧下界得 $\sum_{k=1}^\infty2^ku_{2^k}$ 有界收敛（相差因子 $2$ 和一个有限项）。正项级数分块不改变敛散性，故二者同敛散。
+\step{5} 令 $u_n=1/[n(\ln n)^p]$。当 $x>1$ 时，函数 $h(x)=1/[x(\ln x)^p]$ 的对数导数为 $-\frac{1}{x}(1+p/\ln x)$，充分大时为负。因此去掉有限项后可以用凝聚判别。\[2^k u_{2^k}=\frac1{(k\ln2)^p}=(\ln2)^{-p}\frac1{k^p}.\] 常数因子为正，故由 $p$ 级数敛散性，原级数当且仅当 $p>1$ 时收敛。
+\proofscore{\scorepart{1}{\criterion{2}{建立二进分块的双侧估计}\criterion{3}{分别推出两个方向的敛散等价}}\scorepart{2}{\criterion{2}{证明充分大时单调}\criterion{2}{算出凝聚项}\criterion{1}{应用p级数判别得参数范围}}}
+}
+\Q{10}{正常含参积分的参数微分定理}{设 $g$ 及 $g_t$ 在 $[a,b]\times[c,d]$ 连续。证明 $G(t)=\int_a^b g(x,t)\dd x$ 在 $(c,d)$ 可导，且 $G'(t)=\int_a^b g_t(x,t)\dd x$。}{
+\step{5} 固定 $t\in(c,d)$，取 $h\ne0$ 足够小使 $t+h\in[c,d]$。由积分的线性性，\[\frac{G(t+h)-G(t)}h=\int_a^b\frac{g(x,t+h)-g(x,t)}h\dd x.\] 对每个固定 $x$，在参数变量上应用拉格朗日中值定理，差商等于 $g_t(x,t+\theta_x h)$，其中 $0<\theta_x<1$。
+\step{5} $g_t$ 在紧矩形上连续，故一致连续。因为 $|(t+\theta_x h)-t|\le|h|$ 与 $x$ 无关，差商一致趋于 $g_t(x,t)$。具体地，\[\begin{aligned}\left|\frac{G(t+h)-G(t)}h-\int_a^b g_t(x,t)\dd x\right|&\le(b-a)\sup_{x\in[a,b]}\left|\frac{g(x,t+h)-g(x,t)}h-g_t(x,t)\right|\to0.\end{aligned}\] 因而 $G$ 在该内点可导，导数为题设积分。这里无需对中值点 $\theta_x$ 的连续性作假设。
+\proofscore{\scorepart{1}{\criterion{2}{写出积分差商}\criterion{3}{在参数变量上应用中值定理}}\scorepart{2}{\criterion{2}{证明差商关于积分变量一致收敛}\criterion{3}{控制积分差并得导数公式}}}
+}
+\Q{10}{约束极值与最优乘子常数}{证明在 $x^2+y^2+z^2=1$ 上有 $|xy+yz|\le1/\sqrt2$，且常数最优。要求使用拉格朗日乘子法并穷尽临界点。}{
+\step{5} 令 $F(x,y,z)=xy+yz$、$G(x,y,z)=x^2+y^2+z^2-1$。球面闭且有界，$F$ 连续，最大最小值均存在；且 $\nabla G=2(x,y,z)\ne0$，故所有极值点满足\[\begin{cases}y=2\lambda x,\\x+z=2\lambda y,\\y=2\lambda z.\end{cases}\] 若 $\lambda=0$，得到 $y=0,z=-x$，由约束 $x=\pm1/\sqrt2$，此时 $F=0$。若 $\lambda\ne0$，首末式相减得 $x=z$；若 $y=0$ 则首式及约束矛盾，所以 $y\ne0$。将 $x=z=y/(2\lambda)$ 代入第二式，得 $y/\lambda=2\lambda y$，即 $\lambda^2=1/2$。
+\step{5} 由约束，$1=2x^2+y^2=(2+4\lambda^2)x^2=4x^2$，故 $x=z=\pm1/2$ 且 $y=2\lambda x$。分别将三个乘子方程乘以 $x,y,z$ 后相加，左端为 $2F$，右端为 $2\lambda$，所以 $F=\lambda$。全部临界值为 $0,\pm1/\sqrt2$，其中正、负两值都由上述四个点达到。最大值为 $1/\sqrt2$，最小值为 $-1/\sqrt2$；因此绝对值的最佳上界为 $1/\sqrt2$，减小常数便会在取等点处失败。
+\proofscore{\scorepart{1}{\criterion{2}{论证极值存在且约束正则}\criterion{3}{列乘子方程并分情况解出乘子}}\scorepart{2}{\criterion{2}{求所有候选点及临界值}\criterion{3}{比较极值并证明最优}}}
+}
+\Q{10}{格林公式与闭曲线环量的面积关系}{设 $D$ 为有界平面区域，其边界 $\Gamma$ 为分段光滑简单闭曲线，取正向。证明 $|D|=\frac{1}{2}\oint_\Gamma (x\dd y-y\dd x)$，并证明平移坐标原点不改变右端。}{
+\step{5} 在格林公式中取 $P(x,y)=-y/2$、$Q(x,y)=x/2$。两函数在全平面一阶连续可微，题设边界是分段光滑简单闭曲线并取正向，故可应用格林公式。由于 $Q_x=1/2$、$P_y=-1/2$，\[\begin{aligned}\frac{1}{2}\oint_\Gamma(x\dd y-y\dd x)&=\oint_\Gamma P\dd x+Q\dd y\\&=\iint_D(Q_x-P_y)\dd x\dd y=\iint_D1\dd x\dd y=|D|.\end{aligned}\] 正向条件决定了面积取正号。
+\step{5} 若以 $X=x+h,Y=y+k$ 表示平移后的坐标，则 $\dd X=\dd x,\dd Y=\dd y$，面积公式右端的改变量为\[\frac{1}{2}\oint_\Gamma(h\dd y-k\dd x).\] 常数 $h,k$ 可提出积分号。闭曲线起点和终点相同，故 $\oint_\Gamma\dd x=0$、$\oint_\Gamma\dd y=0$（分别为端点坐标之差）。因此改变量为零，公式与坐标原点的选取无关。
+\proofscore{\scorepart{1}{\criterion{2}{选取向量场并核验格林公式条件}\criterion{3}{计算旋度项得到面积}}\scorepart{2}{\criterion{2}{求平移产生的额外积分}\criterion{3}{利用闭曲线端点重合证明其为零}}}
+}
+\Q{15}{积分不等式·积分柯西与等号}{设 $f$ 在 $[0,1]$ 上连续且处处为正，证明\[\left(\int_0^1f(x)\dd x\right)\left(\int_0^1\frac{\dd x}{f(x)}\right)\ge1,\]并确定等号条件。}{
+\step{8} 由于 $f$ 连续且处处为正，在闭区间上有正的最小值，$\sqrt{f(x)}$ 与 $1/\sqrt{f(x)}$ 均连续。积分形式的柯西--施瓦茨不等式给出\[\begin{aligned}1&=\left(\int_0^1\sqrt{f(x)}\,\frac1{\sqrt{f(x)}}\dd x\right)^2\\&\le\left(\int_0^1 f(x)\dd x\right)\left(\int_0^1\frac{\dd x}{f(x)}\right).\end{aligned}\] 这正是待证不等式。
+\step{7} 为严格说明等号条件，令 $g=\sqrt f$、$h=1/\sqrt f$，$c=\frac{\int_0^1g(x)h(x)\dd x}{\int_0^1h(x)^2\dd x}>0$。若上式取等，则展开平方可得\[\int_0^1[g(x)-ch(x)]^2\dd x=0.\] 因被积函数连续且非负，故 $g(x)=ch(x)$ 处处成立，即 $f(x)\equiv c$。反之任一正常数函数的两积分分别为 $c$ 和 $1/c$，乘积为 $1$。故等号充要条件为 $f$ 是正常数函数。
+\proofscore{\scorepart{1}{\criterion{3}{核验正性及根式连续性}\criterion{5}{应用积分柯西不等式得到结论}}\scorepart{2}{\criterion{4}{由平方差积分为零证明函数恒定}\criterion{3}{验证任意正常数函数均取等}}}
+}
+\Q{15}{中值定理·柯西中值与对数平均}{设 $0<a<b$，证明 $a<(b-a)/(\ln b-\ln a)<b$，并证明当 $b\downarrow a$ 时该比值趋于 $a$。}{
+\step{10} 函数 $F(x)=x$ 与 $G(x)=\ln x$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $G'(x)=\frac{1}{x}>0$。由柯西中值定理，存在 $\xi\in(a,b)$，使\[\frac{F(b)-F(a)}{G(b)-G(a)}=\frac{F'(\xi)}{G'(\xi)}=\xi.\] 因 $a<\xi<b$，所要求的两个严格不等式同时成立。
+\step{5} 固定 $a>0$，令 $b\downarrow a$。由上一步\[a<\frac{b-a}{\ln b-\ln a}<b,\] 左右两端都趋于 $a$，故夹逼定理给出极限为 $a$。这里中间值不必另用洛必达法则计算。
+\proofscore{\scorepart{1}{\criterion{4}{核验柯西中值定理条件}\criterion{6}{求出中间点表达并建立严格界}}\scorepart{2}{\criterion{2}{固定左端点并写出夹逼}\criterion{3}{求出极限}}}
+}
+\Q{15}{二重积分与连续核的次序交换}{设 $f$ 在 $[0,1]$ 连续，证明 $\int_0^1\left(\int_{\sqrt{x}}^1 f(y)\dd y\right)\dd x=\int_0^1y^2f(y)\dd y$。}{
+\step{7} 把左端看作连续被积函数 $f(y)$ 在平面区域 $D=\{(x,y):0\le x\le1,\sqrt x\le y\le1\}$ 上的二重积分。由于 $y\ge0$，条件 $\sqrt x\le y$ 等价于 $x\le y^2$。因此按 $y$ 作为外层变量，区域也可表示为 $0\le y\le1,\ 0\le x\le y^2$。它是由 $x=0$、$y=1$ 与 $x=y^2$ 围成的闭有界区域，边界分段光滑。
+\step{8} 因为 $f$ 在 $[0,1]$ 连续，所以 $(x,y)\mapsto f(y)$ 在 $D$ 上连续，能够使用二重积分化为累次积分的定理并交换积分次序。按新的区域表达，\[\begin{aligned}\int_0^1\left(\int_{\sqrt{x}}^1 f(y)\dd y\right)\dd x&=\iint_D f(y)\dd x\dd y\\&=\int_0^1\left(\int_0^{y^2}f(y)\dd x\right)\dd y\\&=\int_0^1y^2f(y)\dd y.\end{aligned}\] 在最后一步内积分的变量是 $x$，所以 $f(y)$ 是常数，内积分等于区间长度 $y^2$ 乘 $f(y)$。恒等式得证。
+\proofscore{\scorepart{1}{\criterion{3}{识别原二重积分区域}\criterion{4}{正确改写横纵截面与积分限}}\scorepart{2}{\criterion{3}{说明连续性与换序合法}\criterion{5}{写出新累次积分并求内积分}}}
+}
+\exam{第二套（基础）}
+\Q{25}{综合计算·第二套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}(1+2x)^{\frac{1}{x}}$}
+\subcalc{3}{$\displaystyle\int\frac{\dd x}{\sqrt{9-x^2}}\quad (|x|<3)$}
+\subcalc{4}{$\displaystyle\int_0^{\frac{\pi}{2}}\frac{\dd x}{2+3\sin^2x}$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^\infty\frac{n}{3^n}$}}{
+\step{5}\textbf{（1）} 写成乘积 $n!/n^n=\prod_{k=1}^n(k/n)$。其中前 $\lfloor n/2\rfloor$ 个因子不超过 $\frac{1}{2}$，其余均不超过 $1$。所以\[0\le\frac{n!}{n^n}\le\left(\frac{1}{2}\right)^{\lfloor n/2\rfloor}\to0.\] 由夹逼定理，原极限为 $0$。
+\calcscore{写出乘积}{用前半数因子构造指数上界}{夹逼得零}
+\step{5}\textbf{（2）} 当 $x$ 充分接近 $0$ 时 $1+2x>0$。令 $y=(1+2x)^{\frac{1}{x}}$，取自然对数得\[\ln y=2\cdot\frac{\ln(1+2x)}{2x}\longrightarrow2.\] 利用指数函数的连续性，得 $y\to \mathrm{e}^2$。
+\calcscore{说明底数为正并取对数}{利用对数基本极限}{得 $\mathrm{e}^2$}
+\step{5}\textbf{（3）} 令 $x=3\sin t$，取 $-\frac{\pi}{2}<t<\frac{\pi}{2}$，此时 $\cos t>0$。有 $\dd x=3\cos t\dd t$，且 $\sqrt{9-x^2}=3\cos t$。因此\[\int\frac{\dd x}{\sqrt{9-x^2}}=\int \dd t=t+C.\] 代回 $t=\arcsin\frac{x}{3}$，得 $\arcsin\frac{x}{3}+C$。
+\calcscore{正弦换元且选择正确区间}{消去根式与微分因子}{代回并写积分常数}
+\step{5}\textbf{（4）} 在 $0\le x<\frac{\pi}{2}$ 令 $t=\tan x$，则 $\sin^2x=t^2/(1+t^2)$，$\dd x=\dd t/(1+t^2)$。先在 $[0,b]$ 换元再令 $b\uparrow\frac{\pi}{2}$，得到\[\begin{aligned}I&=\int_0^\infty\frac{\dd t}{2+5t^2}\\&=\left.\frac1{\sqrt{10}}\arctan\left(\sqrt{\frac{5}{2}}\,t\right)\right|_0^{+\infty}=\frac{\pi}{2\sqrt{10}}.\end{aligned}\]
+\calcscore{正切换元及正确上下限}{求有理函数原函数并取端点极限}{得 $\pi/(2\sqrt{10})$}
+\step{5}\textbf{（5）} 对 $|r|<1$，几何级数 $\sum_{n=0}^\infty r^n=(1-r)^{-1}$ 在收敛区间内部可以逐项求导。乘以 $r$ 得\[\sum_{n=1}^\infty nr^n=\frac{r}{(1-r)^2}.\] 令 $r=\frac{1}{3}$，得 $(\frac{1}{3})/(\frac{2}{3})^2=\frac{3}{4}$。
+\calcscore{正确写几何幂级数}{逐项求导并乘参数}{代入得 $3/4$}
+}
+\Q{10}{上下极限与子列构造}{设有界数列 $(a_n)$ 的上、下极限分别为 $A,B$，且 $a_{n+1}-a_n\to0$。证明任意 $c\in[B,A]$ 均为其子列极限。}{
+\step{4} 记 $M_n=\sup_{k\ge n}a_k$、$m_n=\inf_{k\ge n}a_k$。因数列有界，$M_n$ 单调下降至 $A$、$m_n$ 单调上升至 $B$。对每个 $j$，在下标大于前一次选择及 $j$ 的尾部取一项，使该项与尾部上确界之差小于 $1/j$，便构造出收敛到 $A$ 的子列；同理取接近尾部下确界的项，构造出收敛到 $B$ 的子列。若 $A=B$，由 $m_n\le a_n\le M_n$ 得原数列收敛，结论成立。
+\step{6} 设 $B<c<A$。对任意下标 $N$，必有 $i\ge N$ 使 $a_i<c$（否则 $B\ge c$），也必有 $j>i$ 使 $a_j>c$（否则 $A\le c$）。令 $k$ 为区间 $[i+1,j]$ 中首个满足 $a_k\ge c$ 的下标，则 $a_{k-1}<c\le a_k$，因而\[0\le a_k-c\le a_k-a_{k-1}\le|a_k-a_{k-1}|.\] 依次令下一轮的 $N>k$，得到严格递增的 $k_l$。题设相邻差趋于零，故右端沿 $k_l$ 趋零，由夹逼 $a_{k_l}\to c$。这给出了区间内部每一点的具体穿越子列构造。
+\proofscore{\scorepart{1}{\criterion{2}{由尾部确界构造上下极限子列}\criterion{2}{处理两极限相同的退化情形}}\scorepart{2}{\criterion{2}{构造首次穿越的递增指标}\criterion{4}{以相邻差控制误差并得到子列极限}}}
+}
+\Q{10}{导数不连续与全局 利普希茨 界}{定义 $f(0)=0,\ f(x)=x^2\sin(\frac{1}{x})$（$x\ne0$）。证明 $f$ 在零点可导而 $f'$ 在零点不连续；证明 $f$ 在整个实轴满足某个有限的利普希茨常数。}{
+\step{5} 根据导数定义，\[f'(0)=\lim_{h\to0}\frac{h^2\sin(1/h)-0}{h}=\lim_{h\to0}h\sin\frac{1}{h}=0,\] 最后一步来自 $|h\sin(1/h)|\le|h|$。当 $x\ne0$ 时，乘积及链式法则给出\[f'(x)=2x\sin\frac{1}{x}-\cos\frac{1}{x}.\] 取 $x_n=1/(2n\pi)$，则 $x_n\to0$ 但 $f'(x_n)=-1$；再取 $y_n=1/((2n+1)\pi)$，有 $f'(y_n)=1$。所以 $f'$ 不仅不连续，而且在零点没有极限。
+\step{5} 利用 $|\sin u|\le|u|$，非零 $x$ 满足 $|2x\sin(1/x)|\le2$，且 $|\cos(1/x)|\le1$，因此 $|f'(x)|\le3$；在零点导数为零，同样满足此界。任取 $x<y$，$f$ 在 $[x,y]$ 连续并在 $(x,y)$ 可导，即使区间跨过零点仍满足中值定理条件。故存在 $\xi\in(x,y)$ 使 $f(y)-f(x)=f'(\xi)(y-x)$，于是 $|f(y)-f(x)|\le3|y-x|$。交换两点或两点重合时仍成立，利普希茨常数可取 $3$。
+\proofscore{\scorepart{1}{\criterion{2}{按定义求零点导数}\criterion{3}{求非零点导数并以两列证不连续}}\scorepart{2}{\criterion{2}{得到全实轴导数统一界}\criterion{3}{验证跨零点中值定理并得到利普希茨界}}}
+}
+\Q{10}{原函数的存在与唯一性}{设 $f$ 在区间 $I$ 连续。证明存在原函数；若 $F,G$ 都是 $f$ 的原函数，证明它们相差常数。进一步证明若 $f$ 为偶函数且 $I=(-a,a)$，存在唯一满足 $F(0)=0$ 的奇原函数。}{
+\step{5} 任取 $x_0\in I$，定义 $F(x)=\int_{x_0}^xf(t)\dd t$。连续性保证在 $x_0$ 与 $x$ 之间的闭区间上可积。对内点 $x$，由积分中值定理或微积分基本定理，$F'(x)=f(x)$，故原函数存在。若 $F,G$ 都是原函数，则 $H=F-G$ 满足 $H'(x)=0$。任取 $u<v$ 属于 $I$，由拉格朗日中值定理得 $H(v)-H(u)=H'(\xi)(v-u)=0$，故 $H$ 在区间上为常数。若区间含端点，取相应的连续延拓。
+\step{5} 若 $I=(-a,a)$ 且 $f$ 偶，令 $F(x)=\int_0^x f(t)\dd t$。它满足 $F(0)=0$。在 $F(-x)$ 中令 $t=-u$，利用偶性得到\[F(-x)=\int_0^{-x}f(t)\dd t=-\int_0^x f(-u)\dd u=-\int_0^xf(u)\dd u=-F(x).\] 因而 $F$ 为奇函数。若另有原函数 $G$ 满足 $G(0)=0$，由前一结论 $G-F$ 恒为常数，取 $x=0$ 知常数为零。所以满足零点初值的原函数唯一，且必为奇函数。
+\proofscore{\scorepart{1}{\criterion{2}{以变上限积分构造原函数}\criterion{3}{差函数导数为零推出相差常数}}\scorepart{2}{\criterion{3}{换元证明零初值原函数为奇}\criterion{2}{利用常数差证明唯一性}}}
+}
+\Q{10}{振荡反常积分的条件收敛}{证明对任意 $0<\alpha\le1$，反常积分 $\int_1^\infty x^{-\alpha}\sin x\dd x$ 条件收敛。}{
+\step{5} 先证收敛。设 $u(x)=x^{-\alpha}$，$0<\alpha\le1$，则 $u$ 在 $[1,\infty)$ 单调下降到零；$\int_1^R\sin x\dd x=\cos1-\cos R$ 对 $R$ 一致有界。因此满足狄利克雷判别法的条件，原反常积分收敛。也可分部积分：对 $S>R\ge1$，\[\int_R^S x^{-\alpha}\sin x\dd x=\left.-x^{-\alpha}\cos x\right|_R^S-\alpha\int_R^S x^{-\alpha-1}\cos x\dd x,\] 其绝对值不超过 $2R^{-\alpha}+\alpha\int_R^\infty x^{-\alpha-1}\dd x=3R^{-\alpha}\to0$，由柯西准则同样得到收敛。
+\step{5} 再证不绝对收敛。取 $I_k=[2k\pi+\pi/6,2k\pi+5\pi/6]$（$k\ge1$），这些区间两两不交，其上 $|\sin x|\ge1/2$。由于 $x^{-\alpha}$ 单调递减，\[\int_{I_k}x^{-\alpha}|\sin x|\dd x\ge\frac\pi3\left(2k\pi+\frac{5\pi}{6}\right)^{-\alpha}.\] 右端与 $k^{-\alpha}$ 同阶，因 $0<\alpha\le1$，其级数发散。将不相交区间的非负积分相加，原绝对值积分必发散。故原积分收敛但不绝对收敛，即条件收敛。
+\proofscore{\scorepart{1}{\criterion{2}{证明振荡原积分满足狄利克雷条件}\criterion{3}{证明反常积分收敛}}\scorepart{2}{\criterion{2}{选择互不相交的固定长度区间}\criterion{3}{下界比较证明绝对值积分发散}}}
+}
+\Q{10}{函数项级数逐项求导的条件}{令 $F(x)=\sum_{n=1}^\infty \sin(nx)/n^3$。证明 $F\in C^1(\mathbb{R})$ 且 $F'(x)=\sum_{n=1}^\infty\cos(nx)/n^2$；并证明 $F'$ 在实轴一致连续。}{
+\step{5} 令 $F_N(x)=\sum_{n=1}^N\sin(nx)/n^3$。由 $|\sin(nx)/n^3|\le n^{-3}$ 及 $\sum n^{-3}<\infty$，原函数项级数在实轴一致收敛。每个 $F_N$ 连续可导，且 $F_N'(x)=\sum_{n=1}^N\cos(nx)/n^2$；因 $|\cos(nx)/n^2|\le n^{-2}$，导数级数也一致收敛于连续函数 $G$。任取有限闭区间 $[a,b]$，$F_N(x)-F_N(a)=\int_a^xF_N'(t)\dd t$，一致收敛允许取极限，得 $F(x)-F(a)=\int_a^xG(t)\dd t$。由微积分基本定理 $F'=G$。有限区间任意，故 $F\in C^1(\mathbb R)$，导数即题设级数。
+\step{5} 给定 $\varepsilon>0$，取 $N$ 使 $2\sum_{n>N}n^{-2}<\varepsilon/2$。对前 $N$ 项，由余弦函数的中值定理 $|\cos(nx)-\cos(ny)|\le n|x-y|$，从而\[|G(x)-G(y)|\le |x-y|\sum_{n=1}^N\frac{1}{n}+2\sum_{n>N}\frac1{n^2}.\] 令 $\delta=\varepsilon/(2\sum_{n=1}^N n^{-1})$。只要 $|x-y|<\delta$，不论 $x,y$ 位于实轴何处，两项之和均小于 $\varepsilon$，即 $G$ 一致连续。这里不能由导数级数一致收敛直接断言第二次逐项求导。
+\proofscore{\scorepart{1}{\criterion{2}{核验原级数及导数级数一致收敛}\criterion{3}{用逐项求导定理或积分极限推出导数}}\scorepart{2}{\criterion{2}{分有限项与尾项并估计}\criterion{3}{选择与位置无关的连续模}}}
+}
+\Q{10}{幂级数收敛半径的端点独立性}{证明幂级数 $\sum_{n\ge1}a_nx^n$ 若在 $x=x_0\ne0$ 收敛，则在 $|x|<|x_0|$ 绝对收敛，并在任意 $[-r,r]$（$0<r<|x_0|$）一致收敛。举例证明端点收敛性不能由半径单独决定。}{
+\step{5} 因为 $\sum a_nx_0^n$ 收敛，其通项趋于零，故存在常数 $M>0$ 使 $|a_nx_0^n|\le M$ 对所有 $n$ 成立。固定 $0<r<|x_0|$，当 $|x|\le r$ 时，\[|a_nx^n|=|a_nx_0^n|\left|\frac{x}{x_0}\right|^n\le M\left(\frac r{|x_0|}\right)^n.\] 右端组成公比小于 $1$ 的收敛正项几何级数，因此由魏尔斯特拉斯判别法，原级数在 $[-r,r]$ 上绝对且一致收敛。对任意 $|x|<|x_0|$，可选择 $r$ 使 $|x|\le r<|x_0|$，故该点绝对收敛。
+\step{5} 举两个半径都为 $1$ 的例子：$\sum_{n\ge1}x^n$ 与 $\sum_{n\ge1}x^n/n^2$，由系数根值极限均为 $1$ 知半径相同。前者当 $x=1$ 或 $x=-1$ 时通项分别为 $1$ 或 $(-1)^n$，都不趋于零，故两个端点发散。后者在 $x=\pm1$ 时绝对值级数均为 $\sum1/n^2$，收敛，故两端均绝对收敛。因此仅知道收敛半径，不能决定端点的敛散性，端点必须单独判定。
+\proofscore{\scorepart{1}{\criterion{2}{由收敛通项建立几何级数控制}\criterion{3}{推出紧子区间一致收敛及内部绝对收敛}}\scorepart{2}{\criterion{2}{构造相同收敛半径的两个例子}\criterion{3}{分别判定两个端点}}}
+}
+\Q{10}{隐函数二阶展开}{方程 $\mathrm{e}^{x+y}+xy+z^2=2$ 在 $(0,0,1)$ 附近确定 $z=z(x,y)$。证明局部存在唯一光滑解，且 $z=1-\tfrac{1}{2}(x+y)-\tfrac{3}{8}(x^2+y^2)-\tfrac54xy+o(x^2+y^2)$。}{
+\step{4} 设 $G(x,y,z)=\mathrm{e}^{x+y}+xy+z^2-2$。$G$ 在全空间光滑，$G(0,0,1)=0$ 且 $G_z(0,0,1)=2$，满足隐函数定理的非退化条件。于是存在原点的邻域及 $z=1$ 的邻域，其中方程恰有唯一光滑解。更具体地，在充分小邻域 $2-\mathrm{e}^{x+y}-xy>0$ 且 $z>0$，所以必须取正根 $z=\sqrt{2-\mathrm{e}^{x+y}-xy}$，负根不属于所要求的邻域。
+\step{6} 令 $r=\sqrt{x^2+y^2}$、$u=\mathrm{e}^{x+y}-1+xy$，则 $u=x+y+\tfrac{1}{2}(x+y)^2+xy+o(r^2)$，$u=O(r)$，$u^2=(x+y)^2+o(r^2)$。在 $u=0$ 处将 $\sqrt{1-u}$ 展开到二阶，\[\begin{aligned}z&=1-\frac{u}{2}-\frac{u^2}{8}+o(r^2)\\&=1-\frac{x+y}{2}-\frac{3}{8}(x+y)^2-\frac{xy}{2}+o(r^2)\\&=1-\frac{1}{2}(x+y)-\frac{3}{8}(x^2+y^2)-\frac54xy+o(x^2+y^2).\end{aligned}\] 由于 $|u|\le Cr$，一元展开中的 $o(u^2)$ 也是 $o(r^2)$（$u=0$ 时余项为零）。故这是二元泰勒展开所需的余项阶数，而非仅沿某一条路径的展开。
+\proofscore{\scorepart{1}{\criterion{2}{核验隐函数定理条件}\criterion{2}{确定正根分支}}\scorepart{2}{\criterion{2}{展开指数并控制余项}\criterion{3}{展开根式并合并系数}\criterion{1}{核验二元小量阶数}}}
+}
+\Q{10}{重积分的对称性与奇函数消去}{设有界若尔当可测区域 $D\subset\mathbb{R}^3$ 关于平面 $z=0$ 对称，$f$ 在 $\overline D$ 上连续且 $f(x,y,-z)=-f(x,y,z)$。证明 $\iiint_D f\dd V=0$。再证明若 $f\ge0$ 在上半部，$\iiint_D|f|\dd V=2\iiint_{D\cap\{z\ge0\}}f\dd V$。}{
+\step{5} 记 $I=\iiint_D f(x,y,z)\dd V$。取反射变换 $(x,y,z)=(u,v,-w)$，其雅可比行列式为 $-1$，绝对值为 $1$。由区域的对称性，变换后的区域仍为 $D$；由重积分换元公式及奇性，\[I=\iiint_D f(u,v,-w)\dd u\dd v\dd w=-\iiint_D f(u,v,w)\dd u\dd v\dd w=-I.\] 因而 $2I=0$，即所求积分为零。
+\step{5} 令 $D_+=D\cap\{z\ge0\}$、$D_-=D\cap\{z\le0\}$。两部分的公共平面部分体积为零，所以全区域积分等于两部分积分之和。反射将 $D_-$ 一一映到 $D_+$，而 $|f(u,v,-w)|=|f(u,v,w)|$，故两部分的绝对值积分相等。因此\[\iiint_D|f|\dd V=2\iiint_{D_+}|f|\dd V=2\iiint_{D_+}f\dd V,\] 最后一步使用 $f\ge0$ 在上半部成立。
+\proofscore{\scorepart{1}{\criterion{2}{写出反射换元及绝对雅可比}\criterion{3}{利用区域对称与奇性证明积分为零}}\scorepart{2}{\criterion{2}{分割上、下半域且处理公共边界}\criterion{3}{用偶性与上半域非负性得结论}}}
+}
+\Q{15}{积分不等式·延森切线法}{设连续函数 $f$ 在 $[0,1]$ 为正，证明 $\int_0^1\mathrm{e}^{f(x)}\dd x\ge \exp(\int_0^1f(x)\dd x)$，并求等号条件。}{
+\step{8} 记 $m=\int_0^1f(x)\dd x$。先证明指数函数的切线不等式：$\varphi(u)=\mathrm{e}^u-1-u$ 满足 $\varphi'(u)=\mathrm{e}^u-1$，在 $u=0$ 取得唯一最小值 $0$，故 $\mathrm{e}^u\ge1+u$，等号当且仅当 $u=0$。取 $u=f(x)-m$，乘以 $\mathrm{e}^m>0$，得到\[\mathrm{e}^{f(x)}\ge \mathrm{e}^m[1+f(x)-m].\]
+\step{7} 两边积分：\[\int_0^1\mathrm{e}^{f(x)}\dd x\ge \mathrm{e}^m\left[1+\int_0^1f(x)\dd x-m\right]=\mathrm{e}^m.\] 若等号成立，连续非负函数 $\mathrm{e}^{f(x)}-\mathrm{e}^m[1+f(x)-m]$ 的积分为零，因此处处为零。由切线不等式的严格等号条件，$f(x)=m$ 对所有 $x$ 成立；反之常数函数显然取等。
+\proofscore{\scorepart{1}{\criterion{3}{证明指数切线不等式及严格取等}\criterion{5}{选平均值并建立逐点不等式}}\scorepart{2}{\criterion{3}{积分消去线性项}\criterion{4}{由连续非负差及反向验证刻画等号}}}
+}
+\Q{15}{实数完备性·确界刻画}{设 $E\subset\mathbb{R}$ 非空有上界，证明 $s=\sup E$ 当且仅当 $s$ 为上界且对每个 $\varepsilon>0$ 存在 $x\in E$ 使 $s-\varepsilon<x$。}{
+\step{8} 必要性：若 $s=\sup E$，按上确界定义 $x\le s$ 对所有 $x\in E$ 成立。任取 $\varepsilon>0$，若不存在 $x\in E$ 满足 $x>s-\varepsilon$，则对所有 $x\in E$ 有 $x\le s-\varepsilon$，即 $s-\varepsilon$ 也是上界且小于 $s$，与 $s$ 为最小上界矛盾。
+\step{7} 充分性：设 $s$ 是上界且满足题设逼近性质。任意 $b<s$，取 $\varepsilon=s-b>0$，存在 $x\in E$ 使 $x>s-\varepsilon=b$，所以 $b$ 不是上界。因 $s$ 已是上界，任何比它小的数都不能成为上界，故 $s=\sup E$。
+\proofscore{\scorepart{1}{\criterion{3}{验证上确界是上界}\criterion{5}{反证任意正误差下的逼近性质}}\scorepart{2}{\criterion{4}{对任意更小的候选上界构造反例元素}\criterion{3}{结合上界性质证明最小性}}}
+}
+\Q{15}{函数连续性·区间映射到区间}{设 $a<b$，$f$ 在 $[a,b]$ 连续且 $f([a,b])\subset[a,b]$。证明存在不动点，并举例说明唯一性不必成立。}{
+\step{8} 设 $g(x)=f(x)-x$。由 $f([a,b])\subset[a,b]$，可知 $f(a)\ge a$、$f(b)\le b$，即 $g(a)\ge0$、$g(b)\le0$。函数 $g$ 在整个闭区间连续。若某个端点的 $g$ 值为零，该端点已是不动点。
+\step{7} 否则 $g(a)>0>g(b)$，由零点存在定理，存在 $c\in(a,b)$ 使 $g(c)=0$，亦即 $f(c)=c$。唯一性不必成立：在非退化区间 $[a,b]$ 上取恒等映射 $f(x)=x$，满足全部条件，但每个点都是不动点。
+\proofscore{\scorepart{1}{\criterion{3}{构造连续差函数}\criterion{5}{确定两端符号并处理端点根}}\scorepart{2}{\criterion{4}{应用介值定理得内部不动点}\criterion{3}{构造满足条件的非唯一例子}}}
+}
+\exam{第三套（基础）}
+\Q{25}{综合计算·第三套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}2^{-n}\sum_{k=0}^n2^k$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$}
+\subcalc{3}{$\displaystyle\int\frac{\dd x}{x(x+1)^2}\quad(x>0)$}
+\subcalc{4}{$\displaystyle\int_0^1x\arctan x\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^\infty\frac{1}{(n+1)!}$}}{
+\step{5}\textbf{（1）} 由有限等比数列求和公式，$\sum_{k=0}^n2^k=(2^{n+1}-1)/(2-1)$。因此\[2^{-n}\sum_{k=0}^n2^k=2-2^{-n}\to2.\] 所求极限为 $2$。
+\calcscore{写有限等比和}{乘归一化因子正确化简}{得极限 $2$}
+\step{5}\textbf{（2）} 由正弦函数在原点的泰勒公式，$\sin x=x-x^3/6+o(x^3)$。两边减去 $x$ 并除以 $x^3$（$x\ne0$），得\[\frac{\sin x-x}{x^3}=-\frac{1}{6}+o(1)\to-\frac{1}{6}.\]
+\calcscore{正确三阶泰勒展开}{除以三次幂并控制余项}{得 $-1/6$}
+\step{5}\textbf{（3）} 将被积函数分解为部分分式，比较分子系数得\[\frac1{x(x+1)^2}=\frac{1}{x}-\frac1{x+1}-\frac1{(x+1)^2}.\] 逐项积分，并利用 $x>0$，得\[\int\frac{\dd x}{x(x+1)^2}=\ln x-\ln(x+1)+\frac1{x+1}+C.\]
+\calcscore{正确部分分式}{逐项积分并结合定义域}{写完整原函数及积分常数}
+\step{5}\textbf{（4）} 记原积分为 $I$，取 $u=\arctan x$，$\dd v=x\dd x$，则 $\dd u=\dd x/(1+x^2)$，$v=x^2/2$。分部积分：\[\begin{aligned}I&=\left.\frac{x^2}2\arctan x\right|_0^1-\frac{1}{2}\int_0^1\frac{x^2}{1+x^2}\dd x\\&=\frac\pi8-\frac{1}{2}\int_0^1\left(1-\frac1{1+x^2}\right)\dd x\\&=\frac\pi8-\frac{1}{2}\left(1-\frac\pi4\right)=\frac\pi4-\frac{1}{2}.\end{aligned}\]
+\calcscore{分部积分设置正确}{化简并计算余下有理积分}{得 $\pi/4-1/2$}
+\step{5}\textbf{（5）} 指数函数的麦克劳林展开在实轴绝对收敛，$\mathrm{e}^x=\sum_{k=0}^\infty x^k/k!$。取 $x=1$，再令 $k=n+1$，得\[\sum_{n=1}^\infty\frac1{(n+1)!}=\sum_{k=2}^\infty\frac1{k!}=\mathrm{e}-1-1=\mathrm{e}-2.\]
+\calcscore{指数级数展开}{正确移除首两项}{得 $\mathrm{e}-2$}
+}
+\Q{10}{区间套与闭集交}{设非空闭有界集合 $K_1\supset K_2\supset\cdots$ 位于实轴，且 $\operatorname{diam}K_n\to0$。证明交集恰有一点，并证明若 $x_n\in K_n$，则 $x_n$ 收敛于该点。}{
+\step{5} 任取 $x_n\in K_n$，记 $d_n=\operatorname{diam}K_n=\sup_{u,v\in K_n}|u-v|$。给定 $\varepsilon>0$，选 $N$ 使 $d_N<\varepsilon$。当 $m,n\ge N$ 时，集合的递降性给出 $x_m,x_n\in K_N$，故 $|x_m-x_n|\le d_N<\varepsilon$。这验证了柯西准则；实数完备性保证存在 $x\in\mathbb R$ 使 $x_n\to x$。固定任意 $j$，对所有 $n\ge j$ 有 $x_n\in K_j$。$K_j$ 闭，包含其中任意收敛数列的极限，故 $x\in K_j$。因 $j$ 任意，$x\in\bigcap_{j=1}^\infty K_j$，交集非空。
+\step{5} 若还有 $y\in\bigcap K_j$，则对每个 $j$，$x,y\in K_j$，故 $|x-y|\le d_j$。令 $j\to\infty$，得到 $|x-y|=0$，即交集恰为 $\{x\}$。此外，对任意重新选取的 $z_n\in K_n$，由于公共点 $x\in K_n$，直接有 $|z_n-x|\le d_n\to0$。这就证明收敛结论不依赖于各集合中的具体选点。
+\proofscore{\scorepart{1}{\criterion{2}{由套集直径估计任意选点为柯西列}\criterion{3}{用完备性和闭性证明极限属于交集}}\scorepart{2}{\criterion{2}{用直径证明公共点唯一}\criterion{3}{证明任意选点列趋向该点}}}
+}
+\Q{10}{反复罗尔定理与插值余项}{设 $f\in C^{n+1}[a,b]$，$a\le x_0<\cdots<x_n\le b$，$p$ 为次数至多 $n$ 且满足 $p(x_i)=f(x_i)$ 的多项式。证明对于不同于各节点的 $x\in[a,b]$，存在 $\xi$ 位于 $x,x_0,\ldots,x_n$ 的最小值与最大值之间，使
+\[
+ f(x)-p(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^n(x-x_i).
+\]}{
+\step{5} 固定不等于任一节点的 $x$，令 $\omega(t)=\prod_{i=0}^n(t-x_i)$。由于 $\omega(x)\ne0$，可以取 $K=[f(x)-p(x)]/\omega(x)$，并构造 $g(t)=f(t)-p(t)-K\omega(t)$。对每个节点，$f(x_i)=p(x_i)$ 且 $\omega(x_i)=0$，故 $g(x_i)=0$；$K$ 的选法又使 $g(x)=0$。于是 $g$ 在由这些点的最小、最大值确定的闭区间内有 $n+2$ 个互异零点。$g\in C^{n+1}$，满足反复应用罗尔定理的光滑性条件。
+\step{5} 将 $n+2$ 个零点按升序排列，在每一对相邻零点之间应用罗尔定理，$g'$ 至少有 $n+1$ 个互异内点零点。对这些新零点重复此操作，依次得到 $g''$ 至少有 $n$ 个零点，直至 $g^{(n+1)}(\xi)=0$，其中 $\xi$ 严格位于原来最小、最大点之间。又 $p$ 次数至多 $n$，而 $\omega$ 为首一 $n+1$ 次多项式，故 $p^{(n+1)}=0$、$\omega^{(n+1)}=(n+1)!$。于是 $0=f^{(n+1)}(\xi)-K(n+1)!$。代回 $K$ 即有 $f(x)-p(x)=f^{(n+1)}(\xi)\omega(x)/(n+1)!$，所得余项位置与次数均符合题设。
+\proofscore{\scorepart{1}{\criterion{2}{构造插值误差辅助函数}\criterion{3}{核实互异零点及光滑性}}\scorepart{2}{\criterion{3}{逐次罗尔获得高阶导数零点}\criterion{2}{计算多项式高阶导数并还原余项}}}
+}
+\Q{10}{导数介值性质的直接证明}{设 $f$ 在开区间 $I$ 可导，$a<b$ 属于 $I$，且 $f'(a)<c<f'(b)$。不假设导数连续，证明存在 $\xi\in(a,b)$ 满足 $f'(\xi)=c$，并处理 $f'(a)>c>f'(b)$ 的情形。}{
+\step{5} 为把要求 $f'(\xi)=c$ 转化为驻点问题，令 $g(x)=f(x)-cx$，则 $g'(a)<0,g'(b)>0$。由导数定义，足够小的 $h>0$ 时 $(g(a+h)-g(a))/h<0$，故 $g(a+h)<g(a)$；对 $b$ 取负增量 $-h$，由 $g'(b)>0$ 有 $(g(b-h)-g(b))/(-h)>0$，故 $g(b-h)<g(b)$。函数 $g$ 在 $[a,b]$ 连续，能取得最小值，以上两点说明最小值不可能在端点。
+\step{5} 因此存在内点 $\xi\in(a,b)$ 使 $g$ 取得最小值。由于 $g$ 在该点可导，由费马定理 $g'(\xi)=0$，即 $f'(\xi)=c$。若 $f'(a)>c>f'(b)$，则 $g'(a)>0,g'(b)<0$。此时由导数定义得到 $g(a+h)>g(a)$、$g(b-h)>g(b)$，故最大值不在端点；对内点最大值同样用费马定理即可。整个论证未假设 $f'$ 连续，说明导数仍具有介值性质。
+\proofscore{\scorepart{1}{\criterion{2}{构造差函数并确定端点导数符号}\criterion{3}{由定义排除端点取得最小值}}\scorepart{2}{\criterion{3}{费马定理得所求导数}\criterion{2}{用最大值处理相反符号}}}
+}
+\Q{10}{弧长的弦长下界与等号}{设 $\mathbf r:[a,b]\to\mathbb{R}^2$ 为 $C^1$ 曲线，且 $\mathbf r(b)\ne\mathbf r(a)$。证明弧长 $L\ge\|\mathbf r(b)-\mathbf r(a)\|$，并给出等号条件。}{
+\step{5} 记 $d=\mathbf r(b)-\mathbf r(a)\ne0$，取单位向量 $u=d/\|d\|$。曲线为 $C^1$，弧长公式适用，且逐分量应用微积分基本定理有 $d=\int_a^b\mathbf r'(t)\dd t$。由柯西不等式 $u\cdot\mathbf r'(t)\le\|\mathbf r'(t)\|$，从而\[\begin{aligned}\|d\|&=u\cdot d=\int_a^b u\cdot\mathbf r'(t)\dd t\\&\le\int_a^b\|\mathbf r'(t)\|\dd t=L.\end{aligned}\] 取单位向量的方向与弦一致，是将向量积分变为标量估计的关键。
+\step{5} 定义 $h(t)=\|\mathbf r'(t)\|-u\cdot\mathbf r'(t)$，它连续且非负。若 $L=\|d\|$，则 $\int_a^b h(t)\dd t=0$；若某点 $h>0$，连续性使一个正长度子区间上有正下界，积分必为正，矛盾。故 $h\equiv0$。由向量柯西不等式的等号条件，$\mathbf r'(t)=\lambda(t)u$，其中 $\lambda(t)\ge0$（含零速度）。此时积分得 $\mathbf r(t)=\mathbf r(a)+u\int_a^t\lambda(s)\dd s$，沿同一直线不反向。反过来若速度满足此式，$L=\int\lambda=\|d\|$，所以这正是等号的充要条件。
+\proofscore{\scorepart{1}{\criterion{2}{选弦向单位向量并表示位移积分}\criterion{3}{应用逐点柯西不等式得弧长界}}\scorepart{2}{\criterion{2}{由积分取等推出连续差恒零}\criterion{3}{刻画非负同向速度并验证充分性}}}
+}
+\Q{10}{绝对收敛级数的柯西乘积}{设 $\sum a_n,\sum b_n$（$n\ge0$）绝对收敛，令 $c_n=\sum_{k=0}^na_kb_{n-k}$。证明 $\sum c_n$ 绝对收敛且其和为两原级数之积。}{
+\step{5} 设 $A=\sum_{n\ge0}a_n$、$B=\sum_{n\ge0}b_n$，另记绝对和 $A^*=\sum|a_n|<\infty$、$B^*=\sum|b_n|<\infty$。对每个有限 $N$，有限求和可按 $n=k+j$ 重排，\[\begin{aligned}\sum_{n=0}^N|c_n|&\le\sum_{n=0}^N\sum_{k=0}^n|a_k||b_{n-k}|\\&=\sum_{k+j\le N}|a_k||b_j|\le A^*B^*.\end{aligned}\] 左端是单调有界的非负部分和，故收敛，即柯西乘积绝对收敛。
+\step{5} 记 $A_N=\sum_{k=0}^Na_k$、$B_N=\sum_{j=0}^Nb_j$、$C_N=\sum_{n=0}^Nc_n$。两种有限和的差恰为\[A_NB_N-C_N=\sum_{\substack{0\le k,j\le N\\k+j>N}}a_kb_j.\] 若 $k+j>N$，则至少有 $k>N/2$ 或 $j>N/2$，因此 $|A_NB_N-C_N|\le B^*\sum_{k>N/2}|a_k|+A^*\sum_{j>N/2}|b_j|$。由绝对收敛，两尾和趋零；另一方面 $A_NB_N\to AB$。于是 $C_N\to AB$。整个论证先处理有限和，再取极限，并未未经证明地交换两个无限求和次序。
+\proofscore{\scorepart{1}{\criterion{2}{将有限三角和改写为双指标和}\criterion{3}{绝对值部分和有界得绝对收敛}}\scorepart{2}{\criterion{2}{写出矩形和与三角和的差}\criterion{3}{用两个尾项控制差并取极限}}}
+}
+\Q{10}{傅里叶奇偶性与系数衰减}{设 $f$ 为 $2\pi$ 周期的偶 $C^2$ 函数。证明傅里叶正弦系数均为0，且余弦系数 $|a_n|\le C/n^2$（$n\ge1$）；由此证明其傅里叶级数绝对一致收敛。}{
+\step{5} 由于 $f$ 为偶函数而 $\sin(nx)$ 为奇函数，乘积为奇函数，故 $b_n=0$。按系数定义并分部积分两次，\[\begin{aligned}a_n&=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(nx)\dd x\\&=-\frac1{n\pi}\int_{-\pi}^{\pi}f'(x)\sin(nx)\dd x\\&=-\frac1{n^2\pi}\int_{-\pi}^{\pi}f''(x)\cos(nx)\dd x.\end{aligned}\] 第一次边界项因 $\sin(n\pi)=0$ 消失；第二次边界项因 $f'(\pi)=f'(-\pi)$ 且 $\cos(n\pi)=\cos(-n\pi)$ 抵消。
+\step{5} 取 $C=\pi^{-1}\int_{-\pi}^{\pi}|f''(x)|\dd x$，则 $|a_n|\le C/n^2$。因 $|\cos(nx)|\le1$，有 $|a_n\cos(nx)|\le C/n^2$，右侧正项级数收敛。由优级数判别法（魏尔斯特拉斯判别法），余弦级数绝对且一致收敛，加上有限常数项不改变结论。
+\proofscore{\scorepart{1}{\criterion{2}{用奇偶性消去正弦系数}\criterion{3}{两次分部积分并处理周期边界}}\scorepart{2}{\criterion{2}{确定余弦系数衰减界}\criterion{3}{用优级数判别得到绝对一致收敛}}}
+}
+\Q{10}{多元可微与方向导数的区别}{设 $f(0,0)=0$，其余点
+\[
+ f(x,y)=\frac{x^2y}{x^2+y^2}.
+\]
+证明 $f$ 在原点连续、各方向导数存在，但不在原点可微。}{
+\step{4} 当 $(x,y)\ne(0,0)$ 时，$0\le x^2/(x^2+y^2)\le1$，故 $|f(x,y)-f(0,0)|\le|y|\le\sqrt{x^2+y^2}$，由夹逼得原点连续。取任意单位方向 $v=(a,b)$，$a^2+b^2=1$，沿方向参数 $t\ne0$ 有 $f(ta,tb)=ta^2b/(a^2+b^2)$，所以\[D_vf(0,0)=\lim_{t\to0}\frac{f(ta,tb)-f(0,0)}t=\frac{a^2b}{a^2+b^2}.\] 特别地沿两个坐标轴，偏导数均为零。
+\step{6} 若 $f$ 在原点可微，则全微分必须为 $f_x(0,0)x+f_y(0,0)y=0$，按可微定义应有 $f(x,y)=o(\sqrt{x^2+y^2})$。但取 $x=y=t>0$，得到 $f(t,t)=t/2$，并且\[\frac{|f(t,t)-f(0,0)|}{\sqrt{t^2+t^2}}=\frac1{2\sqrt2}\ne0.\] 当 $t\downarrow0$ 时该商保持为非零常数，与可微定义矛盾。因此所有方向导数的存在及函数连续性仍不足以推出可微；本例的方向导数关于方向也并非线性函数。
+\proofscore{\scorepart{1}{\criterion{2}{用统一估计证明原点连续}\criterion{2}{求任意方向导数}}\scorepart{2}{\criterion{2}{由坐标偏导确定候选全微分}\criterion{4}{沿对角线检验余项不趋零}}}
+}
+\Q{10}{高斯公式与无散场通量守恒}{设 $D$ 为由两个分段光滑曲面 $S_1,S_2$ 围成的有界区域，$\mathbf F$ 在邻域内 $C^1$ 且 $\operatorname{div}\mathbf F=0$。若 $S_1,S_2$ 均取区域外法向，证明两面通量互为相反数。再证明常向量场通过任意封闭曲面的总通量为零。}{
+\step{5} 将区域外法向统一记为 $\mathbf n$，分段光滑边界由 $S_1,S_2$ 组成（公共接缝不贡献曲面积分）。由于 $\mathbf F$ 在包含闭域的邻域为 $C^1$，可以使用高斯公式。若 $\mathbf F=(P,Q,R)$，则 $\operatorname{div}\mathbf F=P_x+Q_y+R_z$，故\[\begin{aligned}\iint_{S_1}\mathbf F\cdot\mathbf n\dd S+\iint_{S_2}\mathbf F\cdot\mathbf n\dd S&=\iint_{\partial D}\mathbf F\cdot\mathbf n\dd S\\&=\iiint_D\operatorname{div}\mathbf F\dd V=0.\end{aligned}\] 移项即得两面外向通量符号相反；若只改变其中一面法向，则相应通量另须变号。
+\step{5} 对常向量场 $\mathbf c=(c_1,c_2,c_3)$，各分量对对应变量的偏导均为零，因此散度恒等于零。任取满足高斯公式条件的分段光滑封闭曲面 $S$，设所围区域为 $\Omega$，则 $\iint_S\mathbf c\cdot\mathbf n\dd S=\iiint_\Omega0\dd V=0$。特别地，分别取三个坐标单位向量作为 $\mathbf c$，可知 $\iint_S\mathbf n\dd S=\mathbf0$，与常向量场选择无关。若整个曲面取内法向，通量整体变号，仍为零。
+\proofscore{\scorepart{1}{\criterion{2}{确定封闭边界的外法向及高斯公式条件}\criterion{3}{用散度为零得到通量关系}}\scorepart{2}{\criterion{2}{验证常向量场散度为零}\criterion{3}{推出闭曲面通量及法向量积分为零}}}
+}
+\Q{15}{积分不等式·单调函数的切比雪夫不等式}{设 $f,g$ 在 $[0,1]$ 连续且同为单调不减，证明\[\int_0^1 f(x)g(x)\dd x\ge\left(\int_0^1 f(x)\dd x\right)\left(\int_0^1 g(x)\dd x\right).\]}{
+\step{4} 由同向单调性，若 $x\ge y$，两个差均非负；若 $x<y$，两个差均非正。因此\[(f(x)-f(y))(g(x)-g(y))\ge0\quad(0\le x,y\le1).\]
+\step{11} 被积函数连续，对单位正方形积分并展开：\[\begin{aligned}0&\le\int_0^1\int_0^1(f(x)-f(y))(g(x)-g(y))\dd x\dd y\\&=2\int_0^1 f(x)g(x)\dd x-2\left(\int_0^1 f(x)\dd x\right)\left(\int_0^1 g(y)\dd y\right).\end{aligned}\] 其中前两个同变量项各乘以区间长度 $1$，两个混合项可分离为积分之积。除以 $2$，即得切比雪夫积分不等式。
+\proofscore{\scorepart{1}{\criterion{4}{由同向单调性证明差乘积非负}}\scorepart{2}{\criterion{6}{在单位正方形积分并正确展开四项}\criterion{5}{分离混合积分并得到不等式}}}
+}
+\Q{15}{对称差分与有界函数导数的定量估计}{设 $f\in C^2(\mathbb R)$，且对一切 $x\in\mathbb R$ 有 $|f(x)|\le M$、$|f''(x)|\le N$，其中 $M,N>0$。证明
+\[
+ |f'(x)|\le\sqrt{2MN}\qquad(x\in\mathbb R).
+\]
+并证明若 $f''\equiv0$ 且 $f$ 有界，则 $f$ 为常数。}{
+\step{8} 固定 $x\in\mathbb R$，任取 $h>0$。在 $x$ 两侧分别应用带积分余项的泰勒公式，得到
+\[
+\begin{aligned}
+ f(x+h)&=f(x)+hf'(x)+\int_0^h(h-t)f''(x+t)\dd t,\\
+ f(x-h)&=f(x)-hf'(x)+\int_0^h(h-t)f''(x-t)\dd t.
+\end{aligned}
+\]
+每个余项的绝对值均不超过 $Nh^2/2$。将两式相减并取绝对值，利用 $|f(x+h)-f(x-h)|\le2M$，便有
+\[
+ 2h|f'(x)|\le2M+Nh^2.
+\]
+这里采用对称差分而非单侧差分，正是为了同时利用两个函数值的界。
+\step{7} 除以 $2h$ 后得到 $|f'(x)|\le M/h+Nh/2$。右端在 $h=\sqrt{2M/N}$ 时取得最小值 $\sqrt{2MN}$（例如由基本不等式，或直接求导），故所证估计对每个 $x$ 都成立。若 $f''\equiv0$，由中值定理 $f'$ 为常数，故 $f(x)=ax+b$；若 $a\ne0$ 则 $f$ 在实轴上无界，矛盾。因此 $a=0$，即 $f$ 为常数。
+\proofscore{\scorepart{1}{\criterion{4}{写出两侧泰勒积分余项}\criterion{4}{利用函数与二阶导数界估计对称差分}}\scorepart{2}{\criterion{4}{优化步长求出常数}\criterion{3}{处理二阶导数恒零及有界条件}}}
+}
+\Q{15}{数项级数·交错级数余项}{令 $S=\sum_{n=1}^\infty(-1)^{n-1}/\sqrt n$。证明该级数条件收敛且 $|S-S_N|\le1/\sqrt{N+1}$。}{
+\step{8} 设 $u_n=1/\sqrt n$，$S_N=\sum_{n=1}^N(-1)^{n-1}u_n$。因 $u_n$ 单调递减且趋于零，$S_{2m+2}-S_{2m}=u_{2m+1}-u_{2m+2}\ge0$，而 $S_{2m+3}-S_{2m+1}=-u_{2m+2}+u_{2m+3}\le0$。偶数部分和不超过奇数部分和，且 $S_{2m+1}-S_{2m}=u_{2m+1}\to0$，故二者由单调有界定理收敛到同一个 $S$。
+\step{7} 任意 $N$，$S$ 位于 $S_N$ 与 $S_{N+1}$ 之间（分奇偶两种情况），所以\[|S-S_N|\le|S_{N+1}-S_N|=\frac1{\sqrt{N+1}}.\] 又绝对值级数为 $\sum_{n=1}^\infty n^{-\frac{1}{2}}$，由 $p$ 级数判据发散，故原级数为条件收敛。
+\proofscore{\scorepart{1}{\criterion{4}{建立奇偶部分和的单调性及夹逼}\criterion{4}{证明两列部分和趋于同一极限}}\scorepart{2}{\criterion{4}{由相邻部分和夹住和得到余项界}\criterion{3}{证明绝对值级数发散}}}
+}
+\exam{第四套（基础）}
+\Q{25}{综合计算·第四套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt n}\sum_{k=1}^n\frac1{\sqrt k}$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\sqrt{1+5x}-\sqrt{1+x}}{x}$}
+\subcalc{3}{$\displaystyle\int\frac{\mathrm{e}^x\dd x}{1+\mathrm{e}^{2x}}$}
+\subcalc{4}{$\displaystyle\int_0^1x^2\sqrt{1-x^2}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n\,2^n}$}}{\step{5}\textbf{（1）} 记 $S_n=\sum_{k=1}^n k^{-1/2}$。函数 $t^{-1/2}$ 在 $[1,\infty)$ 上正且严格递减。比较每个单位区间上的积分与端点值，得到
+\[
+ \int_1^{n+1}\frac{\dd t}{\sqrt t}\le S_n\le 1+\int_1^n\frac{\dd t}{\sqrt t}.
+\]
+两侧积分分别为 $2(\sqrt{n+1}-1)$ 与 $2(\sqrt n-1)$。所以
+\[
+ 2\sqrt{1+\frac{1}{n}}-\frac2{\sqrt n}\le\frac{S_n}{\sqrt n}\le2-\frac1{\sqrt n}.
+\]
+两侧均趋于 $2$，由夹逼定理，所求极限为 $2$。
+\calcscore{建立递减函数积分夹逼}{求积分并归一化}{得极限 $2$}
+\step{5}\textbf{（2）} 当 $x\ne0$ 且充分接近原点时，将分子有理化：\[\begin{aligned}\frac{\sqrt{1+5x}-\sqrt{1+x}}{x}&=\frac{(1+5x)-(1+x)}{x(\sqrt{1+5x}+\sqrt{1+x})}\\&=\frac4{\sqrt{1+5x}+\sqrt{1+x}}\to2.\end{aligned}\]
+\calcscore{正确有理化}{化简至连续表达式}{得极限 $2$}
+\step{5}\textbf{（3）} 令 $u=\mathrm{e}^x$，则 $\dd u=\mathrm{e}^x\dd x$，分母为 $1+u^2$。第一类换元得到\[\int\frac{\mathrm{e}^x\dd x}{1+\mathrm{e}^{2x}}=\int\frac{\dd u}{1+u^2}=\arctan u+C=\arctan(\mathrm{e}^x)+C.\]
+\calcscore{指数换元}{积分为反正切}{正确代回及积分常数}
+\step{5}\textbf{（4）} 令 $x=\sin t$，$0\le t\le\frac{\pi}{2}$，则 $\dd x=\cos t\dd t$，$\sqrt{1-x^2}=\cos t$。于是\[\begin{aligned}I&=\int_0^{\frac{\pi}{2}}\sin^2t\cos^2t\dd t\\&=\frac{1}{8}\int_0^{\frac{\pi}{2}}(1-\cos4t)\dd t=\frac\pi{16}.\end{aligned}\]
+\calcscore{正弦换元}{倍角公式及正确积分}{得 $\pi/16$}
+\step{5}\textbf{（5）} 在 $|x|<1$ 内，对 $1/(1+x)=\sum_{n=0}^\infty(-1)^nx^n$ 从 $0$ 到 $x$ 逐项积分，得\[\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}n x^n.\] 取 $x=\frac{1}{2}$（在收敛半径内部），故原级数和为 $\ln(\frac{3}{2})$。
+\calcscore{几何级数展开}{在收敛区间内逐项积分}{代入得 $\ln(3/2)$}
+}
+\Q{10}{函数极限的归结原则}{设 $g$ 在 $(0,1]$ 连续且 $\lim_{x\to0^+}g(x)$ 不存在（有限极限意义）。证明或者 $g$ 在任意右邻域无界，或者存在两列正数趋零而函数值分别收敛到两个不同实数。}{
+\step{5} 若 $g$ 在每个右邻域无界，第一种情形已经成立。否则存在 $\delta_0>0$ 与 $M>0$，使 $|g(x)|\le M$ 对 $0<x<\delta_0$ 成立。令 $U(\delta)=\sup_{0<x<\delta}g(x)$、$L(\delta)=\inf_{0<x<\delta}g(x)$。当 $\delta$ 减小时，上确界不增、下确界不减，且均在 $[-M,M]$ 中，故各有有限极限 $A,B$ 且 $B\le A$。若 $A=B=c$，由 $L(\delta)\le g(x)\le U(\delta)$（$0<x<\delta$），可使 $|g(x)-c|$ 小于任意给定正数，矛盾于有限极限不存在。故 $A>B$。
+\step{5} 取 $\delta_n=\min\{\delta_0/2,1/n\}$。由上、下确界定义，存在 $x_n,y_n\in(0,\delta_n)$，满足 $U(\delta_n)-1/n<g(x_n)\le U(\delta_n)$，且 $L(\delta_n)\le g(y_n)<L(\delta_n)+1/n$。这两列正数均趋于零，夹逼分别给出 $g(x_n)\to A$、$g(y_n)\to B$。因为 $A\ne B$，第二种情形成立。注意确界不要求在开区间上实际取到，所以使用 $1/n$ 逼近而非直接选择最大、最小值点。
+\proofscore{\scorepart{1}{\criterion{2}{区分局部有界与无界}\criterion{3}{构造上下确界并证明两极限不同}}\scorepart{2}{\criterion{3}{通过确界逼近选取两列}\criterion{2}{验证趋零及不同函数值极限}}}
+}
+\Q{10}{凸函数的切线不等式}{设 $f\in C^2[a,b]$ 且 $f''\ge m>0$。证明对任意 $x,y\in[a,b]$，
+\[
+ f(y)\ge f(x)+f'(x)(y-x)+\tfrac m2(y-x)^2.
+\]
+并推出 $f$ 在区间上至多有一个最小值点。}{
+\step{6} 令 $h(t)=f(t)-mt^2/2$，则 $h''(t)=f''(t)-m\ge0$，所以 $h'$ 单调不减。当 $y\ge x$ 时，$h(y)-h(x)=\int_x^yh'(t)\dd t\ge h'(x)(y-x)$；当 $y<x$ 时，$h(y)-h(x)=-\int_y^xh'(t)\dd t\ge-h'(x)(x-y)$，故同一不等式成立。代入 $h'(x)=f'(x)-mx$ 并整理，\[\begin{aligned} f(y)-f(x)-f'(x)(y-x)&\ge\frac m2(y^2-x^2)-mx(y-x)\\&=\frac m2(y-x)^2.\end{aligned}\] 此式也包含 $y=x$ 的等号情形。
+\step{4} 反设 $x<y$ 都是最小值点，最小值为 $c$。令 $u=(x+y)/2$，它在区间内。将上式分别应用于切点 $u$ 与目标点 $x,y$，相加后除以2。由于 $(x-u)+(y-u)=0$，线性项抵消，得到\[c=\frac{f(x)+f(y)}2\ge f(u)+\frac m8(y-x)^2>f(u).\] 这里严格不等号来自 $m>0$ 与 $x\ne y$。但 $c$ 是区间最小值，不可能大于 $f(u)$，矛盾。连续性和紧性还保证最小值实际取得，因而实际上存在唯一最小值点（非退化区间）。
+\proofscore{\scorepart{1}{\criterion{3}{减二次函数并用导数单调处理两个积分方向}\criterion{3}{整理得到强凸切线不等式}}\scorepart{2}{\criterion{2}{对两个假设极小点的中点应用估计}\criterion{2}{用严格不等式得到矛盾}}}
+}
+\Q{10}{单调函数的达布和误差界}{设 $f$ 在 $[0,1]$ 单调不减。证明 $f$ 黎曼可积，并证明等距分割的左右端点和之差为 $(f(1)-f(0))/n$，从而二者与积分的误差均不超过该量。}{
+\step{5} 取等距分割 $P_n:\ x_k=k/n$（$k=0,1,\ldots,n$）。由于 $f$ 单调不减，在每个闭小区间 $[x_{k-1},x_k]$ 上的下确界为 $f(x_{k-1})$，上确界为 $f(x_k)$。故对应的达布下和、上和为\[L_n=\frac{1}{n}\sum_{k=1}^nf(x_{k-1}),\qquad U_n=\frac{1}{n}\sum_{k=1}^nf(x_k).\] 相减时内部各项两两消去，得到 $U_n-L_n=[f(1)-f(0)]/n$。
+\step{5} 单调函数在闭区间上有界，且上述差随 $n\to\infty$ 趋于零。由达布可积判据，任给 $\varepsilon>0$ 可选分割使上下和之差小于 $\varepsilon$，因此 $f$ 黎曼可积。记积分为 $I$，由 $L_n\le I\le U_n$，\[0\le I-L_n\le\frac{f(1)-f(0)}n,\qquad 0\le U_n-I\le\frac{f(1)-f(0)}n.\] 因 $L_n,U_n$ 正是左右端点黎曼和，故所需误差界成立。
+\proofscore{\scorepart{1}{\criterion{2}{写出等距分割的上下和}\criterion{3}{相减消去内部项}}\scorepart{2}{\criterion{2}{由达布判据证明可积}\criterion{3}{夹逼积分给出两种误差界}}}
+}
+\Q{10}{分部求和与狄利克雷判别}{设 $(b_n)$ 实数列的部分和有界，$(a_n)$ 非负单调递减且趋于零。由分部求和证明 $\sum a_nb_n$ 收敛，并证明 $\sum_{n\ge1}\cos(n\theta)/\sqrt n$（$0<\theta<2\pi$）收敛。}{
+\step{5} 设 $B_0=0$、$B_n=\sum_{k=1}^nb_k$，且 $|B_n|\le M$。对 $q\ge p$，由 $b_n=B_n-B_{n-1}$ 直接移位有限求和，\[\begin{aligned}\sum_{n=p}^qa_nb_n&=\sum_{n=p}^qa_nB_n-\sum_{n=p}^qa_nB_{n-1}\\&=a_qB_q-a_pB_{p-1}+\sum_{n=p}^{q-1}(a_n-a_{n+1})B_n.\end{aligned}\] 因 $a_n$ 单调不增且非负，差式绝对值至多 $M(a_q+a_p+\sum_{n=p}^{q-1}(a_n-a_{n+1}))=2Ma_p$。当 $p\to\infty$ 时此上界趋零，且与 $q$ 无关。由级数的柯西准则，$\sum a_nb_n$ 收敛。
+\step{5} 对于 $0<\theta<2\pi$，$1-\mathrm{e}^{\mathrm{i}\theta}\ne0$。有限几何和\[\sum_{n=1}^N\mathrm{e}^{\mathrm{i} n\theta}=\frac{\mathrm{e}^{\mathrm{i}\theta}(1-\mathrm{e}^{\mathrm iN\theta})}{1-\mathrm{e}^{\mathrm{i}\theta}}\] 的模不超过 $2/|1-\mathrm{e}^{\mathrm{i}\theta}|$，所以其实部 $\sum_{n=1}^N\cos(n\theta)$ 也由同一常数控制。取 $a_n=n^{-1/2}$、$b_n=\cos(n\theta)$，前者非负单调下降且趋零，后者部分和有界。应用刚才证明的判别法，所给级数收敛。固定 $\theta$ 的有界性足够，并未要求在整个参数区间上一致有界。
+\proofscore{\scorepart{1}{\criterion{3}{推导有限分部求和恒等式}\criterion{2}{控制尾项并用柯西准则}}\scorepart{2}{\criterion{2}{几何和证明余弦部分和有界}\criterion{3}{核验权数条件并判定收敛}}}
+}
+\Q{10}{含参反常积分一致收敛的尾项准则}{设 $g(x,t)$ 在 $x\ge0,t\in E$ 有限区间内连续且 $|g(x,t)|\le h(x)$，其中 $h\ge0$ 连续且 $\int_0^\infty h(x)\dd x$ 收敛。证明 $\int_0^\infty g(x,t)\dd x$ 在 $E$ 上一致收敛，并证明若 $g(x,\cdot)$ 连续且 $E$ 为区间，则其和函数连续（假设有限矩形上联合连续）。}{
+\step{5} 给定 $\varepsilon>0$。由非负函数 $h$ 的反常积分收敛，存在 $R>0$ 使 $\int_R^\infty h(x)\dd x<\varepsilon$。对任意 $R_2>R_1\ge R$ 和任意 $t\in E$，由积分不等式及统一控制条件，\[\left|\int_{R_1}^{R_2}g(x,t)\dd x\right|\le\int_{R_1}^{R_2}|g(x,t)|\dd x\le\int_R^\infty h(x)\dd x<\varepsilon.\] 所选 $R$ 不依赖参数 $t$，这正是一致柯西准则，故含参反常积分在 $E$ 一致收敛。
+\step{5} 令 $G_R(t)=\int_0^R g(x,t)\dd x$、$G(t)=\int_0^\infty g(x,t)\dd x$。在任意固定 $t_0\in E$ 的有限相对邻域内，由有限矩形上的联合连续性及紧性，$g(x,t)$ 关于 $t$ 一致连续于 $x\in[0,R]$，故 $G_R$ 连续。上述尾项估计还给出 $\sup_{t\in E}|G(t)-G_R(t)|\le\int_R^\infty h(x)\dd x\to0$。连续函数列的一致极限仍连续，因此 $G$ 在 $E$ 连续；若 $t_0$ 是区间端点，则按相对连续理解。
+\proofscore{\scorepart{1}{\criterion{2}{选取与参数无关的控制函数尾部}\criterion{3}{应用一致柯西准则}}\scorepart{2}{\criterion{2}{验证每个截断积分的连续性}\criterion{3}{利用一致极限传递连续性}}}
+}
+\Q{10}{混合偏导交换定理的条件缺失}{设 $f(0,0)=0$，其余点 $f(x,y)=xy(x^2-y^2)/(x^2+y^2)$。证明原点两个混合二阶偏导存在但不相等，并说明这一反例与连续混合偏导交换定理相容。}{
+\step{5} 按偏导数定义，对固定 $y\ne0$，\[f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}h=\lim_{h\to0}y\frac{h^2-y^2}{h^2+y^2}=-y.\] 当 $y=0$ 时，$f(h,0)=0$，故同一公式成立。于是 $\partial_y f_x(0,0)=\lim_{y\to0}[-y-0]/y=-1$。同理固定 $x\ne0$，$f_y(x,0)=\lim_{h\to0}x(x^2-h^2)/(x^2+h^2)=x$，在 $x=0$ 时亦为零，因此 $\partial_x f_y(0,0)=1$。两混合偏导均存在但不等。
+\step{5} 原点之外分母 $x^2+y^2>0$，函数是光滑有理函数，两混合偏导在那里相等。若两个混合偏导都在原点连续，则沿非原点趋于原点时，共同函数值的极限必须同时等于 $-1$ 和 $1$，矛盾。所以至少一个混合偏导在原点不连续。混合偏导交换定理要求的邻域连续性等充分条件并未满足，仅在一点存在两个混合偏导并不能保证交换次序。
+\proofscore{\scorepart{1}{\criterion{3}{按定义算两轴上的一阶偏导}\criterion{2}{求得两个不等的混合偏导}}\scorepart{2}{\criterion{2}{说明非原点混合偏导相等}\criterion{3}{论证连续性条件不可能同时成立}}}
+}
+\Q{10}{二重积分中的极坐标变换公式}{设 $f:[0,R]\to\mathbb{R}$ 连续。证明 $\iint_{x^2+y^2\le R^2} f(\sqrt{x^2+y^2})\dd x\dd y=2\pi\int_0^R r f(r)\dd r$，并严格说明极坐标在原点退化不影响等式。}{
+\step{5} 若 $R=0$ 等式两端均为零。设 $R>0$，先取 $0<\varepsilon<R$。在环域内部沿正 $x$ 轴切开，使用 $x=r\cos\theta,y=r\sin\theta$，其中 $\varepsilon<r<R,0<\theta<2\pi$。变换一一对应，且雅可比\[\frac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}=r>0.\] 切口和两条圆周面积为零，不改变连续函数的二重积分。因此换元定理给出环域积分为\[\int_\varepsilon^R\int_0^{2\pi}f(r)r\dd\theta\dd r=2\pi\int_\varepsilon^Rrf(r)\dd r.\]
+\step{5} 因 $f$ 在紧区间连续，存在 $M$ 使 $|f(r)|\le M$。圆盘中被删去的半径 $\varepsilon$ 小圆盘积分绝对值至多 $M\pi\varepsilon^2$；右端遗漏部分绝对值至多 $2\pi M\int_0^\varepsilon r\dd r=M\pi\varepsilon^2$。令 $\varepsilon\downarrow0$，两个误差均趋于零，得到\[\iint_{x^2+y^2\le R^2}f(\sqrt{x^2+y^2})\dd x\dd y=2\pi\int_0^Rrf(r)\dd r.\] 这一步是在非退化环域上合法换元后取极限，而不是在原点直接使用雅可比为零的坐标变换。
+\proofscore{\scorepart{1}{\criterion{2}{在切开的环域建立一一换元}\criterion{3}{计算雅可比并得截断积分}}\scorepart{2}{\criterion{2}{分别控制两边遗漏的小圆盘积分}\criterion{3}{令截断半径趋零得到等式}}}
+}
+\Q{10}{斯托克斯公式与旋度通量的曲面无关性}{设两片紧致有向分段光滑曲面 $S_1,S_2$ 具有同一条边界 $\Gamma$ 且诱导的边界方向一致。设 $\mathbf F$ 在两曲面邻域 $C^1$。证明旋度通量 $\iint_{S_i}(\nabla\times\mathbf F)\cdot\mathbf n_i\dd S$ 与 $i$ 无关。}{
+\step{5} 先固定边界 $\Gamma$ 的共同方向。对 $S_1$，由于 $\mathbf F$ 在曲面邻域内一阶连续可微，且曲面的分段光滑性和取向满足斯托克斯公式的条件，有\[\iint_{S_1}(\nabla\times\mathbf F)\cdot\mathbf n_1\dd S=\oint_\Gamma\mathbf F\cdot\dd\mathbf r.\] 右端为沿给定方向的第二型曲线积分。
+\step{5} 对 $S_2$ 同样应用斯托克斯公式，得到\[\iint_{S_2}(\nabla\times\mathbf F)\cdot\mathbf n_2\dd S=\oint_\Gamma\mathbf F\cdot\dd\mathbf r.\] 因两曲面诱导的边界方向一致，右端确为同一个线积分，所以左端相等。这一结论针对旋度场的通量，而不是任意向量场的通量；若将其中一片曲面反向，其法向及诱导边界方向均反向，通量相应改变符号。
+\proofscore{\scorepart{1}{\criterion{2}{核验曲面取向及斯托克斯公式条件}\criterion{3}{将第一片旋度通量化为边界积分}}\scorepart{2}{\criterion{2}{对第二片应用同一公式}\criterion{3}{利用共同边界方向得相等并说明反向影响}}}
+}
+\Q{15}{积分不等式·积分余项与梯形误差}{设 $f\in C^2[0,1]$，$0\le f''\le M$。证明\[0\le\frac{f(0)+f(1)}2-\int_0^1 f(x)\dd x\le\frac M{12}.\]}{
+\step{8} 构造权函数 $w(x)=x(1-x)/2$，则 $w(0)=w(1)=0$，$w'(x)=\frac{1}{2}-x$，$w''(x)=-1$。连续两次分部积分：\[\begin{aligned}\int_0^1w(x)f''(x)\dd x&=-\int_0^1w'(x)f'(x)\dd x\\&=-[w'(x)f(x)]_0^1+\int_0^1w''(x)f(x)\dd x\\&=\frac{f(0)+f(1)}2-\int_0^1f(x)\dd x.\end{aligned}\]
+\step{7} 在 $[0,1]$ 上 $w\ge0$，并且 $0\le f''\le M$，故 $0\le wf''\le Mw$。积分后用\[\int_0^1w(x)\dd x=\frac{1}{2}\left(\frac{1}{2}-\frac{1}{3}\right)=\frac1{12}\] 即得两侧界。当 $f(x)=Mx^2/2$ 时上界达到，仿射函数使下界达到。由于权函数在 $(0,1)$ 内严格为正，且 $f''$ 连续，下界取等当且仅当 $f''\equiv0$，上界取等当且仅当 $f''\equiv M$；这两种情形分别对应仿射函数及二次项系数为 $M/2$ 的多项式。
+\proofscore{\scorepart{1}{\criterion{3}{构造非负权函数并求导}\criterion{5}{两次分部积分得到误差恒等式}}\scorepart{2}{\criterion{4}{积分估计得到常数}\criterion{3}{验证取等并刻画对应函数}}}
+}
+\Q{15}{子列收敛判定原数列收敛}{证明数列 $a_n$ 收敛于 $a$ 当且仅当它的每一个子列都存在进一步的子列收敛于 $a$。}{
+\step{4} 必要性：若原数列 $a_n\to a$，任取严格递增指标 $n_k$，均有 $n_k\to\infty$，故子列 $a_{n_k}\to a$。进一步选取的任意子列同样收敛于 $a$，自然存在满足条件的进一步子列。
+\step{11} 充分性用反证法。若 $a_n$ 不收敛于 $a$，则存在 $\varepsilon_0>0$，对任意 $N$ 都有 $n\ge N$ 使 $|a_n-a|\ge\varepsilon_0$。逐次取 $n_1<n_2<\cdots$ 满足此不等式。此子列任意进一步子列的每一项都离 $a$ 至少 $\varepsilon_0$，不可能收敛于 $a$，与假设矛盾。故原数列收敛于 $a$。
+\proofscore{\scorepart{1}{\criterion{4}{证明任意子列及进一步子列均收敛于指定极限}}\scorepart{2}{\criterion{6}{由不收敛定义构造始终偏离的子列}\criterion{5}{证明其任何进一步子列均不满足条件}}}
+}
+\Q{15}{函数项级数逐项积分与余项控制}{设 $f_n$ 在 $[a,b]$ 连续且 $\sum_{n=1}^\infty f_n(x)$ 一致收敛于 $F(x)$。证明\[\int_a^bF(x)\dd x=\sum_{n=1}^\infty\int_a^bf_n(x)\dd x,\]并证明若 $\sup_{x\in[a,b]}|f_n(x)|\le c_n$ 且 $\sum c_n<\infty$，则积分截断误差不超过 $(b-a)\sum_{n>N}c_n$。}{
+\step{7} 令 $S_N(x)=\sum_{n=1}^N f_n(x)$。因有限和连续且 $S_N\rightrightarrows F$，一致极限 $F$ 连续，故可积。由积分线性性与绝对值估计，\[\begin{aligned}\left|\int_a^bF(x)\dd x-\sum_{n=1}^N\int_a^b f_n(x)\dd x\right|&\le\int_a^b|F(x)-S_N(x)|\dd x\\&\le(b-a)\|F-S_N\|_\infty\to0.\end{aligned}\] 这证明了逐项积分公式。
+\step{8} 若 $|f_n(x)|\le c_n$ 且 $\sum c_n$ 收敛，则对任何 $x$，$|F(x)-S_N(x)|\le\sum_{n>N}c_n$（先对有限尾和估计，再取极限）。因此积分余项绝对值不超过 $(b-a)\sum_{n>N}c_n$，右侧趋零。这也给出截断后积分误差的显式界。
+\proofscore{\scorepart{1}{\criterion{3}{由一致极限连续性保证可积}\criterion{4}{用积分差的范数估计证明逐项积分}}\scorepart{2}{\criterion{4}{以有限尾和取极限得到统一控制}\criterion{4}{积分得到具体截断误差界}}}
+}
+\exam{第五套（强化）}
+\Q{25}{综合计算·第五套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}\sqrt n\prod_{k=1}^n\frac{2k-1}{2k}$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\ln(1+x)-\arctan x+x^2/2}{x^3}$}
+\subcalc{3}{$\displaystyle\int\arctan(2x)\dd x$}
+\subcalc{4}{$\displaystyle\int_0^{\frac{\pi}{2}}\ln(\cos x)\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\arctan\frac1{n^2+n+1}$}}{
+\step{5}\textbf{（1）} 记 $P_n=\prod_{k=1}^n(2k-1)/(2k)$，$I_m=\int_0^{\pi/2}\sin^m x\dd x$。分部积分得到 $I_m=(m-1)I_{m-2}/m$（$m\ge2$），又 $I_0=\pi/2,I_1=1$。于是
+\[
+ I_{2n}=\frac\pi2P_n,\quad
+ I_{2n+1}=\frac1{(2n+1)P_n},\quad
+ I_{2n-1}=\frac1{2nP_n}.
+\]
+由于 $0\le\sin x\le1$，有 $I_{2n+1}\le I_{2n}\le I_{2n-1}$。代入并整理，得到
+\[
+ \frac{2n}{\pi(2n+1)}\le nP_n^2\le\frac1\pi.
+\]
+由夹逼定理，$nP_n^2\to1/\pi$。所有 $P_n>0$，所以所求极限为 $1/\sqrt\pi$。
+\calcscore{沃利斯递推及三个相邻积分的表达式}{由单调性建立乘积平方夹逼}{取正平方根得极限}
+\step{5}\textbf{（2）} 当 $x\to0$，泰勒公式给出 $\ln(1+x)=x-x^2/2+x^3/3+o(x^3)$，$\arctan x=x-x^3/3+o(x^3)$。代入分子，低阶项相消，余下 $2x^3/3+o(x^3)$，除以 $x^3$ 得 $2/3$。
+\calcscore{对数与反正切三阶展开}{相消并保留三阶项}{得 $2/3$}
+\step{5}\textbf{（3）} 取 $u=\arctan(2x)$，$\dd v=\dd x$，则 $\dd u=2\dd x/(1+4x^2)$，$v=x$。分部积分并令 $t=1+4x^2$：\[\begin{aligned}\int\arctan(2x)\dd x&=x\arctan(2x)-\int\frac{2x}{1+4x^2}\dd x\\&=x\arctan(2x)-\frac{1}{4}\ln(1+4x^2)+C.\end{aligned}\]
+\calcscore{分部积分设置正确}{余下积分正确换元}{完整原函数及积分常数}
+\step{5}\textbf{（4）} 记 $I=\int_0^{\frac{\pi}{2}}\ln(\cos x)\dd x$。端点附近 $\cos x\sim\frac{\pi}{2}-x$，对数瑕积分收敛。对称换元给出 $I=\int_0^{\frac{\pi}{2}}\ln(\sin x)\dd x$。故\[\begin{aligned}2I&=\int_0^{\frac{\pi}{2}}\ln(\sin2x)\dd x-\frac\pi2\ln2\\&=\frac{1}{2}\int_0^\pi\ln(\sin t)\dd t-\frac\pi2\ln2\\&=I-\frac\pi2\ln2.\end{aligned}\] 最后一步用 $\sin(\pi-t)=\sin t$，故 $I=-\frac\pi2\ln2$。
+\calcscore{验证瑕积分收敛并作互补换元}{倍角与对称性推出线性恒等式}{解出 $-\pi\ln2/2$}
+\step{5}\textbf{（5）} 令 $\theta_n=\arctan(n+1)-\arctan n$。由于反正切函数严格递增，且两项均在 $(0,\pi/2)$ 中，故 $0<\theta_n<\pi/2$。正切差角公式给出
+\[
+ \tan\theta_n=\frac{(n+1)-n}{1+n(n+1)}=\frac1{n^2+n+1}.
+\]
+由正切函数在该区间的单射性，$\theta_n$ 恰为所求级数的第 $n$ 项（没有附加的 $\pi$）。对前 $N$ 项求和，得到
+\[
+ S_N=\arctan(N+1)-\arctan1\longrightarrow\frac\pi2-\frac\pi4=\frac\pi4.
+\]
+故原级数收敛，和为 $\pi/4$。
+\calcscore{差角公式并验证反正切分支}{有限部分和相消}{得 $\pi/4$}
+}
+\Q{10}{端点集中积分的一阶修正}{设 $f\in C^1[0,1]$，证明
+\[\lim_{n\to\infty}n\left[(n+1)\int_0^1x^nf(x)\dd x-f(1)\right]=-f'(1).\]}{
+\step{5} 记 $r(x)=f(x)-f(1)-f'(1)(x-1)$。由端点单侧可微性，$r(x)/(1-x)\to0$。利用 $\int_0^1x^n\dd x=1/(n+1)$ 及 $\int_0^1x^n(1-x)\dd x=1/[(n+1)(n+2)]$，线性主项的贡献恰为 $-nf'(1)/(n+2)$，趋于 $-f'(1)$。
+\step{5} 任给 $\varepsilon>0$，取 $\delta\in(0,1)$，使 $|r(x)|\le\varepsilon(1-x)$ 当 $1-\delta\le x\le1$。记 $M=\max|r|$，则
+\[n(n+1)\int_0^1 x^n|r(x)|\dd x\le nM(1-\delta)^{n+1}+\frac{n\varepsilon}{n+2}.\]
+首项趋零，第二项不超过 $\varepsilon$。由任意性，余项贡献趋零，所证极限成立。这里不能仅从 $x^n$ 逐点趋零推出带因子的积分极限。
+\proofscore{\scorepart{1}{\criterion{2}{构造线性近似及端点小量}\criterion{3}{计算常数项和线性项的归一化积分}}\scorepart{2}{\criterion{3}{分远端与近端估计余项}\criterion{2}{令误差尺度趋零完成极限}}}
+}
+\Q{10}{二项式权重构造与连续函数的一致多项式逼近}{
+设 $f\in C[0,1]$，令
+\[
+ B_n(x)=\sum_{k=0}^{n} f(k/n)\binom nk x^k(1-x)^{n-k}.
+\]
+证明 $B_n$ 在 $[0,1]$ 上一致收敛于 $f$，并证明 $B_n(0)=f(0),\ B_n(1)=f(1)$。不得直接引用多项式逼近定理。
+}{
+\step{5} 记 $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$。由二项式定理，$p_{n,k}\ge0$ 且 $\sum_k p_{n,k}=1$。利用 $k\binom nk=n\binom{n-1}{k-1}$ 与 $k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$，分别求得一阶矩与二阶阶乘矩为 $nx$ 和 $n(n-1)x^2$（$n=1$ 时后者为零）。故
+\[
+ \sum_{k=0}^{n}(k/n-x)^2p_{n,k}(x)=\frac{x(1-x)}n\le\frac1{4n}.
+\]
+在 $x=0,1$ 处仅相应端点的权重为 $1$，因此端点插值性质成立。
+\step{5} 任给 $\varepsilon>0$，由紧区间上的一致连续性，选 $\delta>0$ 使 $|f(s)-f(x)|<\varepsilon/2$ 当 $|s-x|<\delta$。设 $M=\max|f|$。将误差按 $|k/n-x|<\delta$ 和 $|k/n-x|\ge\delta$ 分成两组。第一组的权重和至多为 $1$，故误差至多 $\varepsilon/2$；第二组由平方矩估计，其权重和至多 $1/(4n\delta^2)$。于是
+\[
+ |B_n(x)-f(x)|\le\frac{\varepsilon}{2}+\frac{M}{2n\delta^2}.
+\]
+选 $n>M/(\varepsilon\delta^2)$，上界小于 $\varepsilon$，且与 $x$ 无关，故一致收敛。证明仅使用二项式恒等式、平方估计和一致连续性。
+\proofscore{\scorepart{1}{\criterion{1}{证明二项式权重归一化}\criterion{3}{计算前两阶矩与方差}\criterion{1}{核实两端插值}}\scorepart{2}{\criterion{2}{按与自变量的距离分组}\criterion{3}{用一致连续及方差控制统一误差}}}
+}
+\Q{10}{积分中值与加权正交零点}{设连续函数 $f$ 在 $[0,1]$ 上不恒为零，且 $\int_0^1f(x)\dd x=\int_0^1xf(x)\dd x=0$。证明 $f$ 至少有两个互异的内点零点。}{
+\step{4} 假设 $f$ 在区间上始终非负，则由连续性及不恒为零，存在一个正长度的子区间使 $f$ 有严格正下界，因此积分严格为正，与第一条件矛盾。始终非正时同理。因此 $f$ 既取正值又取负值；介值定理保证它在某两个异号点之间至少有一个内点零点。
+\step{6} 反设内点零点仅有一个 $c\in(0,1)$。连续性与介值定理保证 $f$ 在 $(0,c)$ 和 $(c,1)$ 各自恒为严格同号；由于它既有正值又有负值，两侧符号相反。函数 $g(x)=(x-c)f(x)$ 因此在两侧同为正或同为负，且不恒为零。由连续性，$\int_0^1g(x)\dd x\ne0$。然而积分线性性及已知两个条件给出\[\int_0^1(x-c)f(x)\dd x=\int_0^1xf(x)\dd x-c\int_0^1f(x)\dd x=0.\] 矛盾。故至少有两个互异内点零点。
+\proofscore{\scorepart{1}{\criterion{2}{由零积分排除恒同号}\criterion{2}{证明至少一个内点零点}}\scorepart{2}{\criterion{3}{反设唯一零点并判定两侧符号}\criterion{3}{构造线性加权积分得到矛盾}}}
+}
+\Q{10}{欧拉积分的贝塔伽马联系、递推与实参数换元}{对 $p,q>0$，定义
+\[
+ B(p,q)=\int_0^1 t^{p-1}(1-t)^{q-1}\dd t,\quad
+ \Gamma(p)=\int_0^\infty x^{p-1}\mathrm{e}^{-x}\dd x.
+\]
+证明两类积分收敛，并证明 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$。再证明递推公式 $\Gamma(p+1)=p\Gamma(p)$，以及
+\[B(p+1,q)=\frac{p}{p+q}B(p,q),\qquad B(p,q+1)=\frac{q}{p+q}B(p,q).\]
+最后证明
+\[
+ \int_0^\infty\frac{x^{p-1}}{(1+x)^{p+q}}\dd x=B(p,q).
+\]}{
+\step{3} 在 $(0,1/2]$ 上，$(1-t)^{q-1}$ 有界，而 $\int_0^{1/2}t^{p-1}\dd t$ 收敛；在 $[1/2,1)$ 上同理用 $(1-t)^{q-1}$ 控制，故 $B(p,q)$ 收敛。伽马积分在零端用 $x^{p-1}$ 作比较；在无穷远端，由 $x^{p-1}\mathrm{e}^{-x/2}$ 有界，可用 $C\mathrm{e}^{-x/2}$ 作比较，因此也收敛。将 $\Gamma(p)\Gamma(q)$ 写作第一象限的非负反常二重积分：
+\[
+ \iint_{x,y>0}x^{p-1}y^{q-1}\mathrm{e}^{-(x+y)}\dd x\dd y.
+\]
+其在矩形 $[\varepsilon,R]^2$ 上的积分为两个截断一元积分之积，趋于有限的 $\Gamma(p)\Gamma(q)$。非负性保证任意紧子域的积分都不超过此值，故可按递增紧子域穷尽第一象限。
+\step{3} 作换元 $s=x+y,\ t=x/(x+y)$，其逆变换为 $x=st,\ y=s(1-t)$，其中 $s>0,\ 0<t<1$；雅可比绝对值为 $s$。先在 $\varepsilon\le s\le R,\ \varepsilon\le t\le1-\varepsilon$ 上用正常积分换元，再令 $\varepsilon\to0^+,R\to\infty$。这些区域及其像均穷尽相应开域；非负积分可取此极限，得到
+\[
+\begin{aligned}
+ \Gamma(p)\Gamma(q)&=\int_0^\infty s^{p+q-1}\mathrm{e}^{-s}\dd s
+ \int_0^1t^{p-1}(1-t)^{q-1}\dd t\\
+ &=\Gamma(p+q)B(p,q).
+\end{aligned}
+\]
+因 $\Gamma(p+q)>0$，可除得所求关系。
+\step{3} 在 $[\varepsilon,R]$ 上分部积分，得到
+\[\int_{\varepsilon}^{R}x^p\mathrm{e}^{-x}\dd x=\bigl[-x^p\mathrm{e}^{-x}\bigr]_{\varepsilon}^{R}+p\int_{\varepsilon}^{R}x^{p-1}\mathrm{e}^{-x}\dd x.\]
+由于 $p>0$，零端的 $x^p\mathrm{e}^{-x}$ 趋于零，无穷远端也趋于零；两侧积分均已证收敛。取端点极限得 $\Gamma(p+1)=p\Gamma(p)$。利用上一问的联系式及此递推，
+\[\begin{aligned}
+ B(p+1,q)&=\frac{\Gamma(p+1)\Gamma(q)}{\Gamma(p+q+1)}=\frac{p}{p+q}B(p,q),\\
+ B(p,q+1)&=\frac{\Gamma(p)\Gamma(q+1)}{\Gamma(p+q+1)}=\frac{q}{p+q}B(p,q).
+\end{aligned}\]
+这也推出 $B(p+1,q)+B(p,q+1)=B(p,q)$，与将被积函数乘以 $t+(1-t)=1$ 的结果一致。例如 $\Gamma(1)=1$，故对正整数 $m,n$，$\Gamma(m)=(m-1)!$ 且 $B(m,n)=(m-1)!(n-1)!/(m+n-1)!$。
+\step{1} 最后令 $x=t/(1-t)$，则 $\dd x=(1-t)^{-2}\dd t$，$x=0,\infty$ 分别对应 $t=0,1$，且
+\[
+ \frac{x^{p-1}}{(1+x)^{p+q}}\dd x=t^{p-1}(1-t)^{q-1}\dd t.
+\]
+在截断区间换元并取端点极限即得末式，同时证明了其收敛性。
+\proofscore{\scorepart{1}{\criterion{1}{证明贝塔积分两端收敛}\criterion{1}{证明伽马积分两端收敛}\criterion{1}{证明乘积的非负反常二重积分表示}}\scorepart{2}{\criterion{2}{构造二维换元并核验雅可比与截断}\criterion{1}{推出贝塔伽马关系}}\scorepart{3}{\criterion{1}{分部积分并处理边界得伽马递推}\criterion{2}{据此推出两个贝塔递推}}\scorepart{4}{\criterion{1}{完成实参数分式换元及收敛说明}}}
+}
+\Q{10}{二阶微分方程的整轴幂级数构造与唯一性}{证明初值问题 $y''=xy,\ y(0)=1,\ y'(0)=0$ 在 $\mathbb R$ 上存在唯一的 $C^2$ 解。要求从幂级数构造解，证明其收敛半径为正无穷，并直接证明在 $C^2$ 函数类中的唯一性（不引用微分方程存在唯一性定理）。}{
+\step{3} 设待构造的解为 $y(x)=\sum_{n=0}^\infty a_nx^n$。初值要求 $a_0=1,a_1=0$；形式比较 $y''=xy$ 两侧的系数，得到 $a_2=0$ 以及
+\[
+ (n+2)(n+1)a_{n+2}=a_{n-1}\quad(n\ge1).
+\]
+因此只有三的倍数次项可能非零。令 $b_0=1$，则
+\[
+ b_k=a_{3k}=\frac{b_{k-1}}{(3k)(3k-1)}\quad(k\ge1),
+\qquad y(x)=\sum_{k=0}^\infty b_k x^{3k}.
+\]
+\step{3} 对每个固定的 $x\ne0$，相邻非零项的绝对值之比为 $|x|^3/[(3k+3)(3k+2)]\to0$。故收敛半径为正无穷；在任一有限闭区间上，幂级数及逐项求导所得级数一致收敛。由递推关系可逆向验证 $y''=xy$，而初值由首两项给出，因而确实构造出全实轴上的解，而非仅形式解。
+\step{4} 若 $y_1,y_2$ 为两个 $C^2$ 解，令 $w=y_1-y_2$，则 $w''=xw$ 且 $w(0)=w'(0)=0$。固定 $R>0$，选择 $h>0$ 使 $Rh^2/2<1$。若 $w(c)=w'(c)=0$，则在 $[-R,R]$ 内距 $c$ 不超过 $h$ 的任一单侧区间上，由两次积分，
+\[
+ w(x)=\int_c^x(x-t)t w(t)\dd t,
+ \qquad |w(x)|\le \frac{Rh^2}{2}\max |w|.
+\]
+这里最大值取在该闭区间上；即使 $x<c$，绝对值积分的上界仍为 $Rh^2\max|w|/2$。取最大值得 $w\equiv0$，故区间末端也有 $w'=0$。从 $c=0$ 向正、负两侧分段，每段长度不超过 $h$，有限次即可覆盖 $[-R,R]$。所以 $w$ 在此区间恒零。因 $R$ 任意，唯一性在全实轴上成立。
+\proofscore{\scorepart{1}{\criterion{2}{从微分方程和初值确定系数递推}\criterion{1}{写出稀疏幂级数}}\scorepart{2}{\criterion{2}{用比值判别证明整轴收敛}\criterion{1}{验证方程与初值}}\scorepart{3}{\criterion{2}{建立零初值差函数的短区间收缩估计}\criterion{2}{有限次延伸到任意紧区间证明唯一性}}}
+}
+\Q{10}{任意阶泰勒展开相同而极值性质不同}{设 $r^2=x^2+y^2$，定义
+\[
+ h(x,y)=\begin{cases}\mathrm{e}^{-1/r^2},&r>0,\\0,&r=0.\end{cases}
+\]
+证明 $h,-h,xh$ 均为 $C^\infty$ 函数，且在原点所有阶偏导数均为零；证明三者在原点分别为严格极小、严格极大和非极值。}{
+\step{5} 先证明任意 $m\ge0$ 均有 $r^{-m}\mathrm{e}^{-1/r^2}\to0$（$r\downarrow0$）。令 $s=1/r^2$，即 $s^{m/2}\mathrm{e}^{-s}\to0$，由指数增长快于任意固定幂得到。对 $r>0$，每次求偏导只会将 $\mathrm{e}^{-1/r^2}$ 乘上关于 $x,y,(x^2+y^2)^{-1}$ 的多项式，或对已有乘子求偏导。因此归纳可知每一阶偏导数在 $0<r<1$ 时均受 $C r^{-m}\mathrm{e}^{-1/r^2}$ 控制，其中 $C,m$ 依赖该阶数。它们均趋于零，且除以 $r$ 后仍趋于零。
+\step{5} 从 $h(0,0)=0$ 开始归纳。若某阶偏导数在原点为零，沿任一坐标轴的差商绝对值受 $C r^{-m-1}\mathrm{e}^{-1/r^2}$ 控制，故下一阶偏导数在原点存在并为零；由前述估计，它在原点连续。于是 $h$ 为 $C^\infty$。$-h$ 与 $xh$ 由乘积求导有相同性质。任意非零点 $h>0$、$-h<0$；而 $xh$ 在 $x>0$ 与 $x<0$ 时分别取正、负值，且两类点任意接近原点。因此三者的任意阶泰勒多项式都相同，却具有不同的极值性质，说明在无解析性假设时，不能仅凭所有阶泰勒系数判断极值。
+\proofscore{\scorepart{1}{\criterion{2}{证明指数小量压倒任意幂}\criterion{3}{归纳非原点高阶导数的统一衰减形式}}\scorepart{2}{\criterion{3}{用差商归纳原点高阶偏导为零且连续}\criterion{2}{判断三种函数的严格极值性质}}}
+}
+\Q{10}{旋转体体积与旋转曲面面积的重心公式}{设 $a<b$，$f,g\in C^1[a,b]$，且 $f(x)>g(x)>0$。令 $D=\{(x,y):a\le x\le b,\ g(x)\le y\le f(x)\}$，将 $D$ 绕 $x$ 轴旋转一周所得立体的体积为 $V$。证明
+\[
+ V=2\pi |D|\bar y,
+\]
+其中 $\bar y=|D|^{-1}\iint_D y\dd x\dd y$ 为均匀薄片的重心纵坐标。若 $\Gamma$ 是 $y=f(x)$ 的图形曲线，证明其旋转曲面（不含端面）的面积 $S=2\pi L\bar y_\Gamma$，其中 $L$ 为曲线长度，$\bar y_\Gamma=L^{-1}\int_\Gamma y\dd s$。}{
+\step{5} 由于 $f>g>0$，在固定 $x$ 处，旋转区域的截面是外半径 $f(x)$、内半径 $g(x)$ 的圆环，面积为 $\pi(f(x)^2-g(x)^2)$。截面面积连续，故由定积分的截面法，
+\[
+\begin{aligned}
+ V&=\pi\int_a^b[f(x)^2-g(x)^2]\dd x\\
+  &=2\pi\int_a^b\int_{g(x)}^{f(x)}y\dd y\dd x
+   =2\pi |D|\bar y.
+\end{aligned}
+\]
+因 $f-g$ 连续且严格为正，$|D|=\int_a^b(f-g)\dd x>0$，重心定义有效。正半平面的条件保证旋转截面没有因两侧重叠而重复计量。
+\step{5} 取旋转曲面的参数方程 $\mathbf r(x,\theta)=(x,f(x)\cos\theta,f(x)\sin\theta)$，其中 $a\le x\le b,\ 0\le\theta\le2\pi$。计算两个切向量的叉积，其模为 $f(x)\sqrt{1+f'(x)^2}$。由于 $f>0$，除了参数接缝 $\theta=0,2\pi$ 外不存在重复覆盖，接缝不影响面积积分。于是
+\[
+ S=2\pi\int_a^b f(x)\sqrt{1+f'(x)^2}\dd x
+   =2\pi\int_\Gamma y\dd s=2\pi L\bar y_\Gamma.
+\]
+此处 $\dd s=\sqrt{1+f'(x)^2}\dd x$，$L>0$。体积公式使用平面薄片的重心，面积公式使用曲线的重心，二者不可混用。
+\proofscore{\scorepart{1}{\criterion{2}{求旋转截面面积}\criterion{3}{用一阶矩表达体积}}\scorepart{2}{\criterion{3}{参数化并求面积元}\criterion{2}{用弧长及重心公式表达面积}}}
+}
+\Q{10}{弧长参数的存在唯一性与第一型曲线积分}{设 $\mathbf r:[a,b]\to\mathbb R^3$ 为正则 $C^1$ 曲线，$a<b$，记 $L=\int_a^b\|\mathbf r'(t)\|\dd t$。证明存在唯一的严格递增 $C^1$ 双射 $\psi:[0,L]\to[a,b]$，使 $\| (\mathbf r\circ\psi)'(s)\|=1$。进一步证明第一型曲线积分在任意正则单调重参数化下不变，并说明反向弧长参数与正向弧长参数的关系。}{
+\step{3} 构造累计弧长函数 $S(t)=\int_a^t\|\mathbf r'(u)\|\dd u$。由正则性与连续性，$S'(t)=\|\mathbf r'(t)\|>0$，所以 $S$ 严格递增，且 $S(a)=0$、$S(b)=L$。由介值定理，$S$ 是 $[a,b]$ 到 $[0,L]$ 的双射；由反函数求导公式，其逆 $\psi$ 为 $C^1$（端点取单侧导数），并有
+\[
+ \psi'(s)=\frac{1}{\|\mathbf r'(\psi(s))\|}.
+\]
+因此 $\|(\mathbf r\circ\psi)'(s)\|=\|\mathbf r'(\psi(s))\|\psi'(s)=1$。
+\step{3} 设 $\eta:[0,L]\to[a,b]$ 为另一满足条件的递增 $C^1$ 双射。由递增性 $\eta'\ge0$，又由单位速度知 $\|\mathbf r'(\eta(s))\|\eta'(s)=1$，故
+\[
+ (S\circ\eta)'(s)=1,\qquad S(\eta(0))=0.
+\]
+积分得 $S(\eta(s))=s$，所以 $\eta=S^{-1}=\psi$。若采用递减弧长参数 $\eta_-$，则同理有 $(S\circ\eta_-)'=-1$，且 $S(\eta_-(0))=L$，因此 $\eta_-(s)=\psi(L-s)$。
+\step{4} 设 $f$ 在曲线上连续，$\phi:[c,d]\to[a,b]$ 为导数不为零的 $C^1$ 单调双射。记 $H(t)=f(\mathbf r(t))\|\mathbf r'(t)\|$。链式法则给出新积分
+\[
+ \int_c^d H(\phi(u))|\phi'(u)|\dd u.
+\]
+当 $\phi$ 递增时，积分换元直接得到 $\int_a^b H(t)\dd t$；当 $\phi$ 递减时，$\phi(c)=b,\phi(d)=a$，且 $|\phi'|=-\phi'$，故新积分为 $-\int_b^a H(t)\dd t=\int_a^b H(t)\dd t$。特别地，以弧长参数计算得到 $\int_0^L f(\mathbf r(\psi(s)))\dd s$。第一型曲线积分与方向无关，反向对应 $s\mapsto L-s$，并不使积分变号。
+\proofscore{\scorepart{1}{\criterion{2}{累计弧长严格递增且可逆}\criterion{1}{验证逆参数单位速度}}\scorepart{2}{\criterion{2}{用链式法则证明唯一性}\criterion{1}{说明反向参数关系}}\scorepart{3}{\criterion{2}{建立换参后的绝对速度积分}\criterion{2}{分别处理递增与递减换参}}}
+}
+\Q{15}{积分不等式·单调权与原函数的最优区间界}{设 $f\in C[0,1]$、$g\in C^1[0,1]$，$g\ge0$ 且 $g'\le0$。令 $F(x)=\int_0^x f(t)\dd t$，$m=\min F,M=\max F$。证明
+\[m g(0)\le\int_0^1f(x)g(x)\dd x\le M g(0).\]
+并证明存在 $\xi\in[0,1]$ 使 $\int_0^1fg\dd x=g(0)\int_0^\xi f\dd x$。}{
+\step{8} 由分部积分与 $F(0)=0$，
+\[\int_0^1fg\dd x=F(1)g(1)+\int_0^1F(x)(-g'(x))\dd x.\]
+由于 $g(1)\ge0,-g'\ge0$，右端是对 $F$ 的非负加权和。其权的总量恰为 $g(1)+\int_0^1(-g')\dd x=g(0)$。将每个 $F$ 值分别替换为下界 $m$ 或上界 $M$，即得不等式。
+\step{7} 若 $g(0)=0$，由非负及单调性 $g\equiv0$，任意 $\xi$ 均可。否则将积分除以 $g(0)$，所得数位于 $[m,M]$。因 $F$ 连续且在紧区间上取得最小最大值，由介值定理，存在 $\xi$ 使 $F(\xi)$ 等于该数。乘回 $g(0)$ 即得结论。不要求 $f$ 同号，单调权的符号控制才是关键。
+\proofscore{\scorepart{1}{\criterion{4}{分部积分得到非负加权和}\criterion{4}{确定权重总量及积分上下界}}\scorepart{2}{\criterion{2}{处理零权退化情形}\criterion{5}{用介值定理证明中值表达}}}
+}
+\Q{15}{椭球曲面的切平面、法线及支撑平面唯一性}{设 $a,b,c>0$，椭球面 $S$ 的方程为 $x^2/a^2+y^2/b^2+z^2/c^2=1$，点 $P=(x_0,y_0,z_0)\in S$。证明其在 $P$ 处的切平面为
+\[\frac{x_0x}{a^2}+\frac{y_0y}{b^2}+\frac{z_0z}{c^2}=1,\]
+写出法线的向量方程，并证明闭椭球完全位于该平面的一侧，且与该平面的公共点只有 $P$。}{
+\step{7} 令 $F(x,y,z)=x^2/a^2+y^2/b^2+z^2/c^2-1$。因 $P\in S$，$P$ 的三个坐标不可能同时为零，故
+\[\nabla F(P)=2\left(\frac{x_0}{a^2},\frac{y_0}{b^2},\frac{z_0}{c^2}\right)\ne\mathbf 0.\]
+由隐函数定理，至少可将其中一个坐标局部表示为其余两个坐标的 $C^1$ 函数。因此 $P$ 是正则曲面点。对任意过 $P$ 的曲面内可微曲线 $\mathbf r(t)$，设 $\mathbf r(0)=P$，对 $F(\mathbf r(t))=0$ 求导得 $\nabla F(P)\cdot\mathbf r'(0)=0$。局部图形的两条参数曲线给出两个线性无关的切向量，故梯度确为切平面的法向量。记 $\mathbf n=(x_0/a^2,y_0/b^2,z_0/c^2)$，切平面满足 $\mathbf n\cdot((x,y,z)-P)=0$。使用 $F(P)=0$，便得题中方程。法线为
+\[\mathbf r(t)=P+t\mathbf n,\qquad t\in\mathbb R.\]
+此向量式亦适用于某个坐标为零的情形。
+\step{8} 设 $X=(x,y,z)$ 在闭椭球内，记 $u=(x/a,y/b,z/c)$、$v=(x_0/a,y_0/b,z_0/c)$，则 $\|u\|\le1$、$\|v\|=1$。由柯西不等式，
+\[\mathbf n\cdot X=u\cdot v\le\|u\|\,\|v\|\le1.\]
+故闭椭球全部位于 $\mathbf n\cdot X\le1$ 的半空间。若等号成立，则 $\|u\|=1$ 且 $u$ 与 $v$ 同向成比例；由于二者均为单位向量，必有 $u=v$，即 $X=P$。反之 $P$ 满足等号，故唯一公共点确为 $P$。切平面不只是局部线性近似，也在整个闭椭球上给出全局支撑关系。
+\proofscore{\scorepart{1}{\criterion{3}{核验梯度非零及隐函数条件}\criterion{4}{推导切平面并写出法线}}\scorepart{2}{\criterion{4}{缩放到单位球并应用柯西不等式}\criterion{4}{证明支撑性质及唯一接触点}}}
+}
+\Q{15}{隐式曲线的二阶切向导数与方程不变性}{设 $F\in C^2$，$F(x_0,y_0)=0$，且 $F_y(x_0,y_0)\ne0$。证明局部隐函数 $y=y(x)$ 满足
+\[y''=-\frac{F_{xx}F_y^2-2F_{xy}F_xF_y+F_{yy}F_x^2}{F_y^3}.\]
+并证明将定义方程改成 $\eta(x,y)F(x,y)=0$（$\eta\in C^2$，在该点非零）不改变上式的值。}{
+\step{7} 隐函数定理保证在该点邻域存在唯一 $C^2$ 函数。缩小邻域使 $F_y\ne0$。由 $F(x,y(x))=0$ 逐次求导，有
+\[F_x+F_yy'=0,\qquad F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_yy''=0.\]
+将 $y'=-F_x/F_y$ 代入第二式，通分整理即得所证公式。这里各偏导均在 $(x,y(x))$ 取值。
+\step{8} 记 $G=\eta F$。由连续性，局部 $\eta\ne0$，故两方程的零点完全相同，且在零点处 $G_y=\eta F_y\ne0$。为直接核对导数，令 $v=(1,y')^{\mathrm T}$，则 $\nabla F\cdot v=0$；在零水平线上，\[
+ \begin{aligned}
+ v^{\mathrm T}D^2Gv&=\eta v^{\mathrm T}D^2Fv
+   +2(\nabla\eta\cdot v)(\nabla F\cdot v)\\
+ &=\eta v^{\mathrm T}D^2Fv.
+ \end{aligned}
+\]。由二阶链式法则，$y''=-v^{\mathrm T}D^2Gv/G_y=-v^{\mathrm T}D^2Fv/F_y$，因子抵消，数值不变。
+\proofscore{\scorepart{1}{\criterion{3}{核验隐函数条件并求一阶导}\criterion{4}{二次求导整理所需公式}}\scorepart{2}{\criterion{3}{核验乘因子后的局部零集与非退化条件}\criterion{5}{证明二阶切向表达的比例抵消}}}
+}
+\exam{第六套（强化）}
+\Q{25}{综合计算·第六套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}\frac{\sum_{k=1}^n k\ln k}{n^2\ln n}$}
+\subcalc{2}{$\displaystyle\lim_{x\to0^+}\frac{1}{x^2}\int_0^x t\sin\frac{1}{t}\,\dd t$}
+\subcalc{3}{$\displaystyle\int\frac{\dd x}{1+\sqrt{1+x}}\quad(x>-1)$}
+\subcalc{4}{$\displaystyle\int_0^1\frac{\arctan x}{(1+x)^2}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\frac{\sin(n\frac{\pi}{3})}{2^n}$}}{
+\step{5}\textbf{（1）} 对 $n\ge2$ 令 $A_n=\sum_{k=1}^n k\ln k$、$B_n=n^2\ln n$。$B_n$ 严格递增且趋于正无穷。由中值定理，$B_{n+1}-B_n=\xi_n(2\ln\xi_n+1)$，其中 $n<\xi_n<n+1$。因此
+\[\frac{A_{n+1}-A_n}{B_{n+1}-B_n}=\frac{(n+1)\ln(n+1)}{\xi_n(2\ln\xi_n+1)}\longrightarrow\frac{1}{2}.\]
+使用差分极限定理（施笃兹定理）即得原极限为 $1/2$。
+\calcscore{设置差分比并验证分母单调无界}{中值定理化简差分比}{应用差分极限定理得 $1/2$}
+\step{5}\textbf{（2）} 将被积函数在 $t=0$ 连续延拓为零。对截断积分令 $u=1/t$，令下端截断点趋于零，得
+\[
+ \int_0^x t\sin\frac{1}{t}\,\dd t=\int_{1/x}^{\infty}\frac{\sin u}{u^3}\,\dd u.
+\]
+该反常积分绝对收敛。记 $a=1/x$，在 $[a,R]$ 上分部积分再令 $R\to\infty$，有
+\[
+ \int_a^\infty\frac{\sin u}{u^3}\,\dd u
+ =\frac{\cos a}{a^3}-3\int_a^\infty\frac{\cos u}{u^4}\,\dd u.
+\]
+因此其绝对值不超过 $a^{-3}+3\int_a^\infty u^{-4}\,\dd u=2a^{-3}=2x^3$。除以 $x^2$ 后绝对值不超过 $2x\to0$，故所求极限为 $0$。
+\calcscore{倒数换元并正确处理反常端点}{分部积分及绝对值尾项估计}{夹逼得零}
+\step{5}\textbf{（3）} 令 $u=\sqrt{1+x}$，则 $u>0$，$x=u^2-1$，$\dd x=2u\dd u$。于是\[\begin{aligned}\int\frac{\dd x}{1+\sqrt{1+x}}&=\int\frac{2u}{1+u}\dd u\\&=2u-2\ln(1+u)+C\\&=2\sqrt{1+x}-2\ln(1+\sqrt{1+x})+C.\end{aligned}\]
+\calcscore{根式换元及微分}{有理式分解并积分}{完整代回及积分常数}
+\step{5}\textbf{（4）} 分部积分取 $u=\arctan x,\dd v=\dd x/(1+x)^2$，得
+\[I=-\frac\pi8+\int_0^1\frac{\dd x}{(1+x)(1+x^2)}.\]
+再分解 $1/[(1+x)(1+x^2)]=1/[2(1+x)]+(1-x)/[2(1+x^2)]$。逐项积分得 $I=-\pi/8+\frac{1}{2}\ln2+\frac{1}{2}\arctan1-\frac{1}{4}\ln2=\frac{1}{4}\ln2$。
+\calcscore{分部积分及边界项}{部分分式及积分计算}{得 $\ln2/4$}
+\step{5}\textbf{（5）} 令 $S=\sum_{n=1}^\infty2^{-n}\sin(n\frac{\pi}{3})$。为避免复数方法，设 $C_0=\sum_{n=1}^\infty2^{-n}\cos(n\frac{\pi}{3})$，两级数均绝对收敛。将三角和角公式用于相邻项，得\[\begin{cases}S=\frac{1}{2}\sin(\frac{\pi}{3})+\frac{1}{2}[S\cos(\frac{\pi}{3})+C_0\sin(\frac{\pi}{3})],\\C_0=\frac{1}{2}\cos(\frac{\pi}{3})+\frac{1}{2}[C_0\cos(\frac{\pi}{3})-S\sin(\frac{\pi}{3})].\end{cases}\] 代入 $\cos(\frac{\pi}{3})=\frac{1}{2}$、$\sin(\frac{\pi}{3})=\sqrt3/2$，消去 $C_0$，得 $S=\sqrt3/3$。
+\calcscore{说明绝对收敛并列出三角级数关系}{正确解联立关系或等价复几何级数}{得 $\sqrt3/3$}
+}
+\Q{10}{带可和误差的准单调数列与总变差}{设实数列 $(u_n)$ 有下界，且存在非负数列 $(\varepsilon_n)$ 满足 $\sum\varepsilon_n<\infty$ 与 $u_{n+1}\le u_n+\varepsilon_n$。证明 $(u_n)$ 收敛，并证明 $\sum_{n=1}^\infty|u_{n+1}-u_n|<\infty$。}{
+\step{5} 令 $r_n=\sum_{k=n}^\infty\varepsilon_k$。因 $r_{n+1}=r_n-\varepsilon_n$，有 $u_{n+1}+r_{n+1}\le u_n+r_n$。新数列 $u_n+r_n$ 单调不增且有下界，故收敛。又 $r_n\to0$，原数列也收敛，记极限为 $l$。
+\step{5} 令 $d_n=u_{n+1}-u_n$，$d_n^+=\max(d_n,0)$，$d_n^-=\max(-d_n,0)$。由 $d_n\le\varepsilon_n$ 得 $\sum d_n^+\le\sum\varepsilon_n<\infty$。另一方面 $\sum_{n=1}^N d_n^-=\sum_{n=1}^N d_n^+-(u_{N+1}-u_1)$，右端有有限极限，故 $\sum d_n^-$ 也收敛。相加即得总变差有限。这一步说明结论不仅是收敛，还控制了全部振荡的绝对累积量。
+\proofscore{\scorepart{1}{\criterion{3}{构造误差尾和并证明修正数列单调}\criterion{2}{用尾和趋零推出收敛}}\scorepart{2}{\criterion{2}{控制正增量总和}\criterion{3}{以增量望远镜证明负增量可和及总变差有限}}}
+}
+\Q{10}{单调函数间断点的跳跃与可数性}{设 $f$ 在 $[a,b]$ 单调不减。证明它在每个内点均存在有限左右极限，且内点不连续必为跳跃间断点；证明内点不连续点至多可数。}{
+\step{5} 任取内点 $x$，令 $L=\sup_{a\le t<x}f(t)$、$R=\inf_{x<t\le b}f(t)$。单调性给出 $f(a)\le L\le f(x)\le R\le f(b)$。任给 $\varepsilon>0$，可取 $t_0<x$ 使 $f(t_0)>L-\varepsilon$；对 $t_0<t<x$，有 $L-\varepsilon<f(t)\le L$，故左极限为 $L$。同理取 $s_0>x$ 使 $f(s_0)<R+\varepsilon$，在 $x<t<s_0$ 上有 $R\le f(t)<R+\varepsilon$，故右极限为 $R$。若 $L=R$，夹逼给出 $f(x)=L=R$，从而连续；若不连续，必 $L<R$，即有正的跳跃。
+\step{5} 对两个不同内点 $x<y$，选 $z\in(x,y)$，则 $f(x+)\le f(z)\le f(y-)$。因此对应于各跳跃点的开区间 $(f(x-),f(x+))$ 两两不交。每个这样的非空开区间都包含有理数；固定有理数的一个枚举 $q_1,q_2,\ldots$，给每个跳跃点分配其跳跃区间内编号最小的 $q_j$。区间两两不交，分配便是单射。不连续点集因而能单射到可数集 $\mathbb Q$，至多可数。该论证不要求跳跃的大小有统一正下界。
+\proofscore{\scorepart{1}{\criterion{3}{用单调性和确界求有限左右极限}\criterion{2}{证明间断必有正跳跃}}\scorepart{2}{\criterion{2}{证明跳跃区间互不相交}\criterion{3}{给出到有理数集的单射}}}
+}
+\Q{10}{一元反函数的可微性与二阶导数}{设 $f\in C^2(I)$，$I$ 为开区间，且 $f'>0$。证明其反函数 $g$ 在像区间二阶连续可微，满足 $g''(f(x))=-f''(x)/(f'(x))^3$。}{
+\step{5} 由 $f'>0$ 与中值定理，$f$ 严格递增。连续性和介值定理保证其像 $J=f(I)$ 为区间；每个内点 $x$ 的左右邻点之像分别在 $f(x)$ 两侧，故 $J$ 为开区间，反函数 $g$ 连续。固定 $y=f(x)$，当非零 $h\to0$ 且 $y+h\in J$ 时，令 $k=g(y+h)-x$。反函数连续给出 $k\to0$，单射性给出 $k\ne0$。由于 $h=f(x+k)-f(x)$，\[g'(y)=\lim_{h\to0}\frac{k}{h}=\lim_{k\to0}\left(\frac{f(x+k)-f(x)}k\right)^{-1}=\frac1{f'(x)}.\] 故 $g'(y)=1/f'(g(y))$；分母处处正且连续，$g'$ 连续。
+\step{5} 因为 $f'$ 可导、$g$ 可导且 $f'(g(y))\ne0$，应用链式法则与倒数求导公式，\[\begin{aligned}g''(y)&=-\frac{f''(g(y))g'(y)}{[f'(g(y))]^2}\\&=-\frac{f''(g(y))}{[f'(g(y))]^3}.\end{aligned}\] 取 $y=f(x)$ 即得 $g''(f(x))=-f''(x)/[f'(x)]^3$。由于 $f''$、$f'$ 和 $g$ 连续，分母不为零，$g''$ 连续。因此反函数确属 $C^2(J)$。这里二阶导数公式中的三次方来自再次乘入一阶反函数导数，不能漏掉该因子。
+\proofscore{\scorepart{1}{\criterion{2}{证明严格单调与连续逆}\criterion{3}{由差商推出逆函数一阶导数}}\scorepart{2}{\criterion{3}{求二阶导数公式}\criterion{2}{核验连续性及代回原自变量}}}
+}
+\Q{10}{周期二阶原函数的可解性、归一化与估计}{设 $f\in C(\mathbb R)$ 为 $T$ 周期函数（$T>0$）。证明存在 $T$ 周期的 $u\in C^2(\mathbb R)$ 满足 $u''=f$ 的充要条件是 $\int_0^T f(x)\dd x=0$。在此条件下，证明附加 $\int_0^T u(x)\dd x=0$ 后解唯一，并证明 $\max_{x\in[0,T]}|u'(x)|\le T\max_{x\in[0,T]}|f(x)|/2$。}{
+\step{2} 若存在周期解 $u$，则对恒等式 $u(x+T)=u(x)$ 求导，得到 $u'(x+T)=u'(x)$。于是
+\[
+ \int_0^T f(x)\dd x=u'(T)-u'(0)=0.
+\]
+\step{4} 反之，设 $\int_0^T f=0$。令 $F(x)=\int_0^x f(t)\dd t$。由于 $f$ 周期且一个周期的积分为零，$F(x+T)=F(x)$。为使下一次积分仍具有周期性，先减去 $F$ 的平均值：
+\[
+ g(x)=F(x)-\frac{1}{T}\int_0^T F(t)\dd t.
+\]
+则 $g'=f$，且 $g$ 为 $T$ 周期函数，$\int_0^T g=0$。同理 $G(x)=\int_0^xg(t)\dd t$ 也是 $T$ 周期函数。取
+\[
+ u(x)=G(x)-\frac{1}{T}\int_0^T G(t)\dd t,
+\]
+即得 $u''=f$、$\int_0^T u=0$ 的周期 $C^2$ 解。若另有满足条件的 $v$，则 $(u-v)''=0$，故 $u-v=ax+b$；周期性迫使 $a=0$，零均值迫使 $b=0$，从而唯一。
+\step{4} 记 $M=\max_{[0,T]}|f|$。由于 $u'$ 连续且 $\int_0^T u'=u(T)-u(0)=0$，介值定理保证存在 $c\in[0,T]$ 使 $u'(c)=0$（恒零时结论显然）。任意 $x\in[0,T]$，可选整数 $k$ 使 $|x-(c+kT)|\le T/2$。由周期性 $u'(c+kT)=0$，故
+\[
+ |u'(x)|=\left|\int_{c+kT}^x f(t)\dd t\right|\le M|x-c-kT|\le \frac{TM}{2}.
+\]
+这里用了全实轴上 $|f|\le M$，以及可从圆周两个方向选择较短的积分区间。取最大值即得所证估计。
+\proofscore{\scorepart{1}{\criterion{2}{积分周期导数证明必要条件}}\scorepart{2}{\criterion{2}{逐次积分并减均值构造周期解}\criterion{2}{归一化及差函数论证唯一性}}\scorepart{3}{\criterion{2}{找到周期导数零点并选最近周期平移}\criterion{2}{积分估计得到统一上界}}}
+}
+\Q{10}{积分不等式·双端边界的导数能量界}{设 $f\in C^1[0,1]$ 且 $f(0)=f(1)=0$。证明对 $0\le x\le1$，
+\[|f(x)|^2\le x(1-x)\int_0^1|f'(t)|^2\dd t,\]
+并推出 $\int_0^1 f^2\dd x\le\frac{1}{6}\int_0^1(f')^2\dd x$。}{
+\step{5} 两个端点条件分别给出 $f(x)=\int_0^x f'(t)\dd t$ 与 $f(x)=-\int_x^1 f'(t)\dd t$。将第一式乘 $1-x$，第二式乘 $x$ 后相加，得
+\[f(x)=(1-x)\int_0^x f'(t)\dd t-x\int_x^1 f'(t)\dd t.\]
+视右端为 $k_x(t)f'(t)$ 的积分，其中 $k_x=1-x$ 在 $[0,x)$，$k_x=-x$ 在 $(x,1]$。
+\step{5} 由积分柯西不等式，$f(x)^2\le\int_0^1k_x^2\dd t\int_0^1(f')^2\dd t$。前一因子为 $x(1-x)^2+(1-x)x^2=x(1-x)$。再关于 $x$ 积分，利用 $\int_0^1x(1-x)\dd x=1/6$，即得第二式。端点处两边均为零；本题只要求该界，不把 $1/6$ 声称为最优常数。
+\proofscore{\scorepart{1}{\criterion{2}{写出两个端点积分表达}\criterion{3}{构造分段加权核}}\scorepart{2}{\criterion{3}{用积分柯西不等式及核范数得到逐点界}\criterion{2}{积分计算常数六分之一}}}
+}
+\Q{10}{级数·拉阿贝型极限判别}{设 $a_n>0$ 且 $\lim n(a_n/a_{n+1}-1)=p$。证明 $p>1$ 收敛、$p<1$ 发散（不讨论 $p=1$）。}{
+\step{5} 设 $b_n=n^{-q}$，其中 $q$ 取在 $p$ 与 $1$ 之间。由一元函数 $(1+t)^q$ 在 $t=0$ 可导，\[n\left(\frac{b_n}{b_{n+1}}-1\right)=n\left[\left(1+\frac{1}{n}\right)^q-1\right]\longrightarrow q.\] 因而可通过两个极限的严格大小关系比较相邻项比值，而不是直接比较 $a_n$ 与 $n^{-p}$ 的大小。
+\step{5} 若 $p>1$，取 $1<q<p$。充分大的 $n$ 有 $a_n/a_{n+1}>b_n/b_{n+1}$，即 $a_{n+1}/b_{n+1}<a_n/b_n$。因此从某个 $N$ 开始，$a_n\le (a_N/b_N)b_n$；因 $\sum b_n$ 收敛，由正项级数比较判别法知 $\sum a_n$ 收敛。若 $p<1$，取 $p<q<1$，比值关系反向，推出 $a_n\ge(a_N/b_N)b_n$。此时 $\sum b_n$ 发散，故原级数发散。两个常数均为正，忽略有限项不影响敛散性。
+\proofscore{\scorepart{1}{\criterion{2}{构造适当指数的比较数列}\criterion{3}{求相邻比的归一化极限}}\scorepart{2}{\criterion{3}{比较比值得到收敛情形}\criterion{2}{反向比较得到发散情形}}}
+}
+\Q{10}{等度连续族的逐点收敛提升及反例}{设 $f_n$ 为 $[0,1]$ 上连续函数，且逐点收敛于 $f$。若对任意 $\varepsilon>0$ 存在 $\delta>0$，使所有 $n$ 及 $|x-y|<\delta$ 的 $x,y\in[0,1]$ 均满足 $|f_n(x)-f_n(y)|<\varepsilon$，证明 $f_n\to f$ 一致收敛。若删去这一条件，即使 $f$ 连续也不一定成立，证明之。}{
+\step{5} 给定 $\varepsilon>0$，取共同的 $\delta$，使 $|f_n(x)-f_n(y)|<\varepsilon/3$ 当 $|x-y|<\delta$。固定 $x,y$ 后令 $n\to\infty$，得 $|f(x)-f(y)|\le\varepsilon/3$。把 $[0,1]$ 等分成长度小于 $\delta$ 的有限小区间，记分点为 $x_0,\ldots,x_m$。逐点收敛使每个分点存在 $N_i$，当 $n\ge N_i$ 时 $|f_n(x_i)-f(x_i)|<\varepsilon/3$。取 $N=\max_i N_i$。
+\step{5} 任给 $x$，选距它小于 $\delta$ 的分点 $x_i$，则 $n\ge N$ 时
+\[
+\begin{aligned}
+ |f_n(x)-f(x)|&\le |f_n(x)-f_n(x_i)|\\
+ &\quad+|f_n(x_i)-f(x_i)|+|f(x_i)-f(x)|<\varepsilon.
+\end{aligned}
+\]
+故一致收敛。反例取 $f_n(x)=4nx(1-nx)$ 当 $0\le x\le1/n$，其余点取零。每个 $f_n$ 连续，且每个固定 $x$ 上趋零，但 $f_n(1/(2n))=1$。在距原点 $1/(2n)$ 的点值与原点值之差恒为 $1$，也直接说明共同连续性条件不满足。
+\proofscore{\scorepart{1}{\criterion{2}{由等度连续性控制极限函数}\criterion{3}{有限网格取统一指标}}\scorepart{2}{\criterion{3}{三项误差估计得到一致收敛}\criterion{2}{构造并验证尖峰反例}}}
+}
+\Q{10}{各向异性路径极限的聚值集合与连续延拓临界指数}{设整数 $m\ge2$，在 $(x,y)\ne(0,0)$ 处定义
+\[
+ F_m(x,y)=\frac{x^m y}{x^{2m}+y^2}.
+\]
+证明沿每条过原点的直线趋近时函数值趋于零；求证其在原点的全部聚值（即沿趋于原点的点列所得的有限极限值）恰为 $[-1/2,1/2]$。再证明 $G_\alpha=(x^2+y^2)^{\alpha/2}F_m(x,y)$ 可在原点连续延拓的充要条件是 $\alpha>0$（$\alpha\in\mathbb R$）。}{
+\step{3} 在直线 $x=0$ 或 $y=0$ 上，函数恒为零。对 $y=kx$、$k\ne0$，当 $x\ne0$ 时有
+\[
+ F_m(x,kx)=\frac{kx^{m-1}}{x^{2m-2}+k^2}\longrightarrow0,
+\]
+因为 $m-1>0$ 且分母趋于 $k^2$。这穷尽所有过原点的直线。
+\step{4} 由 $2|x^my|\le x^{2m}+y^2$，知 $|F_m|\le1/2$，故所有有限聚值均在所给闭区间内。沿曲线 $y=tx^m$（$x\ne0$），
+\[
+ F_m(x,tx^m)=\frac{t}{1+t^2}.
+\]
+函数 $t/(1+t^2)$ 在 $[-1,1]$ 上连续，两端值为 $-1/2,1/2$。介值定理说明区间内每个数都能由某个固定 $t$ 取得；再取 $x=1/n$ 即构造了相应点列。故聚值集合恰为所给区间，二元极限不存在。
+\step{3} 若 $\alpha>0$，则 $|G_\alpha|\le (x^2+y^2)^{\alpha/2}/2\to0$，令原点值为零即得连续延拓。若 $\alpha=0$，上述不同聚值排除连续延拓；若 $\alpha<0$，沿 $y=x^m$ 有 $F_m=1/2$，因而 $G_\alpha=(x^2+x^{2m})^{\alpha/2}/2\to+\infty$。而沿 $y=0$ 始终为零。故负指数也不可能有有限极限，充要条件得证。
+\proofscore{\scorepart{1}{\criterion{3}{证明全部直线方向极限为零}}\scorepart{2}{\criterion{2}{建立聚值范围的统一上界}\criterion{2}{用非线性路径达到每一聚值}}\scorepart{3}{\criterion{1}{证明正指数时连续延拓}\criterion{2}{分别排除零及负指数}}}
+}
+\Q{15}{含参积分的利普希茨连续与零点可导}{设 $F(t)=\int_0^1\sqrt{x^2+t^2}\dd x$。证明 $|F(t)-F(s)|\le|t-s|$，并证明 $F$ 在零点可导且 $F'(0)=0$。}{
+\step{7} 将根式写为平面向量的模，即 $\sqrt{x^2+t^2}=\|(x,t)\|$。由反三角不等式，\[|\sqrt{x^2+t^2}-\sqrt{x^2+s^2}|\le\|(x,t)-(x,s)\|=|t-s|.\] 对 $0\le x\le1$ 积分，利用 $|\int h|\le\int|h|$，即得 $|F(t)-F(s)|\le|t-s|$。特别地，$F$ 在全实轴连续。又 $F(0)=\int_0^1x\dd x=1/2$。
+\step{8} 对非零 $t$，在 $[0,\delta]$（$0<\delta<1$）内，由刚才的根式估计知差商绝对值不超过1，其积分至多 $\delta$。在 $[\delta,1]$ 上作有理化，$\sqrt{x^2+t^2}-x=t^2/(\sqrt{x^2+t^2}+x)\le t^2/(2\delta)$，所以\[\left|\frac{F(t)-F(0)}t\right|\le\delta+\frac{|t|}{2\delta}.\] 任给 $\varepsilon>0$，先选 $0<\delta<\min\{1,\varepsilon/2\}$，再令 $0<|t|<\delta\varepsilon$，右端小于 $\varepsilon$。这直接验证双侧导数极限为零，而没有将可能不连续的被积函数参数导数未经论证地移入积分号。
+\proofscore{\scorepart{1}{\criterion{3}{应用反三角不等式}\criterion{4}{积分得到全局利普希茨估计}}\scorepart{2}{\criterion{3}{控制靠近零端的差商积分}\criterion{3}{在远离零端有理化估计}\criterion{2}{按顺序令参数及截断量趋零}}}
+}
+\Q{15}{柱坐标下斜截圆柱的体积和三维重心}{设 $R>0$，$h>R\sqrt{a^2+b^2}$。均匀立体 $\Omega$ 由
+\[x^2+y^2\le R^2,\qquad 0\le z\le h+ax+by\]
+确定。证明其体积为 $V=\pi R^2h$，且重心坐标为
+\[\left(\frac{aR^2}{4h},\frac{bR^2}{4h},\frac h2+\frac{(a^2+b^2)R^2}{8h}\right).\]
+要求采用柱坐标说明积分限及体积元。}{
+\step{7} 由柯西不等式，$|ax+by|\le R\sqrt{a^2+b^2}<h$，所以顶面高度处处为正，柱坐标的积分限无需分区。取 $x=r\cos\theta$、$y=r\sin\theta$，$z=z$，则 $0\le r\le R$、$0\le\theta\le2\pi$、$0\le z\le H(r,\theta)$，其中
+\[H=h+r(a\cos\theta+b\sin\theta).\]
+换元雅可比绝对值为 $r$，即体积元为 $r\dd r\dd\theta\dd z$；轴和角度接缝是零体积集合。令密度为 $1$（常密度在重心比值中约去），则
+\[\begin{aligned}V&=\int_0^{2\pi}\int_0^R\int_0^H r\dd z\dd r\dd\theta\\&=\int_0^{2\pi}\int_0^R Hr\dd r\dd\theta=\pi R^2h.\end{aligned}\]
+最后一步利用正弦、余弦在完整周期的积分为零。记 $D$ 为底面圆盘，柱坐标给出
+\[\iint_D x^2\dd x\dd y=\iint_D y^2\dd x\dd y=\frac{\pi R^4}{4},\quad\iint_Dxy\dd x\dd y=0.\]
+例如第一式是 $\int_0^R r^3\dd r\int_0^{2\pi}\cos^2\theta\dd\theta$；其余同理由周期对称性得出。
+\step{8} 记 $H(x,y)=h+ax+by$。重心的三个分子分别为一阶矩 $M_x,M_y,M_z$。先沿 $z$ 积分，有
+\[\begin{aligned}M_x&=\iint_D xH(x,y)\dd x\dd y=\frac{a\pi R^4}{4},\\M_y&=\iint_D yH(x,y)\dd x\dd y=\frac{b\pi R^4}{4},\\M_z&=\frac{1}{2}\iint_D H(x,y)^2\dd x\dd y\\&=\frac{h^2\pi R^2}{2}+\frac{(a^2+b^2)\pi R^4}{8}.\end{aligned}\]
+展开最后一个平方时，$2hax$、$2hby$ 与 $2abxy$ 的积分均为零。分别除以体积 $V$ 即得三个重心坐标。特别地 $a=b=0$ 时，重心退化为普通圆柱的 $(0,0,h/2)$，与几何对称性一致。
+\proofscore{\scorepart{1}{\criterion{3}{核验顶面高度及柱坐标积分限}\criterion{4}{使用雅可比与角度对称求体积}}\scorepart{2}{\criterion{4}{计算两个水平一阶矩}\criterion{3}{计算竖直一阶矩}\criterion{1}{除以体积给出重心}}}
+}
+\Q{15}{星形域闭微分形式的径向势函数}{设平面开集 $D$ 关于原点星形（即 $z\in D$ 蕴含 $tz\in D$，$0\le t\le1$），$P,Q\in C^1(D)$ 且 $P_y=Q_x$。证明
+\[U(x,y)=\int_0^1[xP(tx,ty)+yQ(tx,ty)]\dd t\]
+满足 $U_x=P,U_y=Q$，并证明任意分段光滑闭曲线上的 $\oint(P\dd x+Q\dd y)=0$。}{
+\step{7} 对固定 $(x,y)\in D$，径向线段是 $D$ 的紧子集，可在足够小的邻域内对参数 $x,y$ 求导。由链式法则与 $Q_x=P_y$，
+\[\begin{aligned}U_x&=\int_0^1[P+t(xP_x+yQ_x)]\dd t\\&=\int_0^1\frac{\dd}{\dd t}[tP(tx,ty)]\dd t=P(x,y).\end{aligned}\]
+对 $y$ 类似：$U_y=\int_0^1[Q+t(xP_y+yQ_y)]\dd t=Q(x,y)$。
+\step{8} 对任意分段 $C^1$ 参数曲线 $(x(s),y(s))$，由链式法则 $P x'+Q y'=\frac{\dd}{\dd s}U(x(s),y(s))$。逐段积分相邻端点的势函数值相消，整条曲线积分仅为终点与起点的 $U$ 值之差。闭曲线的两个端点相同，故积分为零。证明利用星形假设构造了全域势函数，而非仅在局部引用混合偏导相等。
+\proofscore{\scorepart{1}{\criterion{3}{说明星形域上径向积分合法}\criterion{4}{逐项求导并利用闭形式条件得到势函数梯度}}\scorepart{2}{\criterion{4}{沿参数曲线用链式法则}\criterion{4}{端点相消得路径无关及闭曲线积分为零}}}
+}
+\exam{第七套（强化）}
+\Q{25}{综合计算·第七套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}\frac{[(n+1)(n+2)\cdots(2n)]^{1/n}}{n}$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x^3}$}
+\subcalc{3}{$\displaystyle\int x^2\mathrm{e}^{-x}\dd x$}
+\subcalc{4}{$\displaystyle\int_0^{\pi/2}\frac{x}{1+\sin x}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=0}^\infty\frac{\binom{2n}{n}}{(n+1)4^n}$}}{
+\step{5}\textbf{（1）} 记待求数列为 $b_n>0$。取对数并将 $\ln n$ 分配到每一项，得
+\[\ln b_n=\frac{1}{n}\sum_{k=1}^n\ln(1+k/n)\longrightarrow\int_0^1\ln(1+x)\dd x=2\ln2-1.\]
+被积函数连续，等距右端黎曼和收敛。由指数函数连续性，$b_n\to4/\mathrm{e}$。
+\calcscore{取对数并化为黎曼和}{求对应积分}{取指数得 $4/\mathrm{e}$}
+\step{5}\textbf{（2）} 在零点附近两个根式均为正。分子有理化后，原式为
+\[\frac{\sin x(1-\cos x)}{x^3\cos x\,[\sqrt{1+\tan x}+\sqrt{1+\sin x}]}.\]
+利用 $\sin x/x\to1$、$(1-\cos x)/x^2\to1/2$、$\cos x\to1$，两根式之和趋于2，故极限为 $1/4$。
+\calcscore{正确根式有理化}{三角恒等式及基本极限}{得 $1/4$}
+\step{5}\textbf{（3）} 连续两次使用分部积分，先取 $u=x^2$、$\dd v=\mathrm{e}^{-x}\dd x$，再对余下积分取 $u=x$：\[\begin{aligned}\int x^2\mathrm{e}^{-x}\dd x&=-x^2\mathrm{e}^{-x}+2\int xe^{-x}\dd x\\&=-x^2\mathrm{e}^{-x}+2\left(-xe^{-x}-\mathrm{e}^{-x}\right)+C\\&=-(x^2+2x+2)\mathrm{e}^{-x}+C.\end{aligned}\]
+\calcscore{第一次分部积分}{第二次分部积分}{完整结果及积分常数}
+\step{5}\textbf{（4）} 注意 $v(x)=-\cos x/(1+\sin x)$ 满足 $v'(x)=1/(1+\sin x)$，且在闭区间连续。分部积分得到
+\[\begin{aligned}I&=\left.-\frac{x\cos x}{1+\sin x}\right|_0^{\pi/2}+\int_0^{\pi/2}\frac{\cos x}{1+\sin x}\dd x\\&=\left.\ln(1+\sin x)\right|_0^{\pi/2}=\ln2.\end{aligned}\]
+边界项两端均为零。
+\calcscore{构造并验证原函数}{分部积分与边界消去}{得 $\ln2$}
+\step{5}\textbf{（5）} 由二项式幂级数展开，在 $|t|<1$ 时有
+\[(1-t)^{-1/2}=\sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{4^n}t^n.\]
+任取 $0<r<1$，该幂级数在 $[0,r]$ 上一致收敛，故可逐项积分，得到
+\[\sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{(n+1)4^n}r^{n+1}=\int_0^r\frac{\dd t}{\sqrt{1-t}}=2(1-\sqrt{1-r}).\]
+令 $c_n=\binom{2n}{n}/[(n+1)4^n]>0$。对任意固定 $N$，有限部分和 $\sum_{n=0}^N c_n r^{n+1}$ 不超过右端；令 $r\uparrow1$ 得 $\sum_{n=0}^N c_n\le2$，故原正项级数收敛。再由 $r^{n+1}\le1$ 得 $2(1-\sqrt{1-r})\le\sum_{n=0}^\infty c_n$，令 $r\uparrow1$ 得级数和至少为2。两侧夹逼，所求和恰为 $2$。
+\calcscore{写二项式幂级数并逐项积分}{用正项部分和夹逼严谨处理端点}{得 $2$}
+}
+\Q{10}{算术平均收敛的缓变逆定理}{设实数列 $(a_n)$ 满足 $\frac{1}{n}\sum_{k=1}^n a_k\to L$ 且 $n(a_{n+1}-a_n)\to0$。证明 $a_n\to L$。}{
+\step{5} 记 $S_n=\sum_{k=1}^na_k$。由假设 $S_n/n\to L$，故 $B_n=(S_{2n}-S_n)/n=2S_{2n}/(2n)-S_n/n\to L$。它是从 $n+1$ 到 $2n$ 的块平均。令 $\eta_n=\sup_{j\ge n}j|a_{j+1}-a_j|$；由于原序列趋零，尾部上确界有限且 $\eta_n\to0$。
+\step{5} 对 $n<k\le2n$，逐项累加差分，得 $|a_k-a_n|\le\eta_n\sum_{j=n}^{k-1}1/j\le\eta_n$（至多 $n$ 项，每项不超过 $1/n$）。因此 $|B_n-a_n|\le\eta_n\to0$。结合 $B_n\to L$，三角不等式推出 $a_n\to L$。这说明缓变条件控制了块内振荡，避免仅凭平均收敛就推出原数列收敛。
+\proofscore{\scorepart{1}{\criterion{3}{构造块平均并证明其极限}\criterion{2}{建立差分的统一尾界}}\scorepart{2}{\criterion{3}{用有限差分和控制块内波动}\criterion{2}{推出原数列与块平均有同一极限}}}
+}
+\Q{10}{移动积分平均与一致连续的等价刻画}{设 $f$ 为实轴上的有界连续函数。对 $h>0$ 定义
+\[
+ A_h(x)=\frac{1}{h}\int_x^{x+h}f(t)\dd t.
+\]
+证明 $f$ 一致连续的充要条件为 $A_h\to f$ 在实轴上一致成立（$h\downarrow0$）；并证明每个固定 $h$ 的 $A_h$ 均满足利普希茨条件。}{
+\step{5} 设 $|f|\le M$。记 $F(x)=\int_0^x f(t)\dd t$，则 $|F(x)-F(y)|\le M|x-y|$。由 $A_h(x)=[F(x+h)-F(x)]/h$，
+\[
+ |A_h(x)-A_h(y)|\le\frac{2M}{h}|x-y|.
+\]
+因此每个固定 $h$ 的移动平均均一致连续。若 $f$ 一致连续，给定 $\varepsilon>0$，选 $\delta>0$ 使 $|f(t)-f(x)|<\varepsilon$ 当 $|t-x|<\delta$。于是当 $0<h<\delta$ 时，对任意 $x$ 都有
+\[
+ |A_h(x)-f(x)|\le h^{-1}\int_x^{x+h}|f(t)-f(x)|\dd t\le\varepsilon.
+\]
+\step{5} 反之若一致逼近，选一个固定 $h>0$，使 $\sup_x|A_h(x)-f(x)|<\varepsilon/3$。若 $M=0$ 结论显然；否则取 $\delta=h\varepsilon/(6M)$。任意 $|x-y|<\delta$ 时，由三角不等式
+\[
+ |f(x)-f(y)|\le2\sup_z|A_h(z)-f(z)|+\frac{2M}{h}|x-y|<\varepsilon.
+\]
+所以 $f$ 一致连续。注意这里首先固定平均区间长度，再统一选择两点的距离，不能把逐点逼近代替一致逼近。
+\proofscore{\scorepart{1}{\criterion{2}{建立移动平均的利普希茨界}\criterion{3}{证明一致连续时平均一致逼近}}\scorepart{2}{\criterion{2}{固定一个平均长度控制逼近误差}\criterion{3}{利用三项估计证明一致连续}}}
+}
+\Q{10}{微分中值·割线斜率的驻点}{设 $f\in C^1[0,1]$，$f'(0)=0$ 且 $f(1)=f(0)$。证明存在 $c\in(0,1)$ 使 $f(c)-f(0)=cf'(c)$。}{
+\step{5} 令 $g(0)=0$，$g(x)=[f(x)-f(0)]/x$（$0<x\le1$）。由于 $f'(0)=0$，当 $x\downarrow0$ 时差商趋于零，因此 $g$ 在 $[0,1]$ 连续；它在 $(0,1)$ 可导，且 $g(1)=f(1)-f(0)=0=g(0)$。
+\step{5} 由罗尔定理，存在 $c\in(0,1)$ 使 $g'(c)=0$。计算商的导数，\[g'(c)=\frac{cf'(c)-f(c)+f(0)}{c^2}=0.\] 因 $c\ne0$，乘以 $c^2$ 并移项即得 $f(c)-f(0)=cf'(c)$。此辅助函数正是从 $0$ 到 $x$ 的割线斜率。
+\proofscore{\scorepart{1}{\criterion{3}{构造差商辅助函数并连续延拓}\criterion{2}{验证两端相等及内部可导}}\scorepart{2}{\criterion{3}{应用罗尔定理并求差商导数}\criterion{2}{还原所求割线斜率关系}}}
+}
+\Q{10}{空间隐式曲线的切线法平面与曲率}{设 $F,G$ 在 $P\in\mathbb R^3$ 的邻域内为 $C^2$ 函数，$F(P)=G(P)=0$，且 $\nabla F(P),\nabla G(P)$ 线性无关。证明两曲面在 $P$ 附近的交线为正则曲线，其切向量可取 $\nabla F(P)\times\nabla G(P)$，并写出法平面方程。对交线
+\[
+ x^2+y^2+z^2=1,\qquad z=xy
+\]
+在 $P=(1,0,0)$ 处求切线、法平面及曲率。}{
+\step{5} 梯度线性无关意味着由两梯度作成的 $2\times3$ 矩阵有一个二阶子式非零。适当调整坐标次序，设该子式对应 $x,z$，则隐函数组定理给出 $x=x(y),z=z(y)$ 两个 $C^2$ 函数。局部交线参数化为 $\mathbf r(y)=(x(y),y,z(y))$，其导数的第二分量为1，因此正则。由链式法则，$\nabla F(P)\cdot\mathbf r'=\nabla G(P)\cdot\mathbf r'=0$。两梯度不共线，公共垂直空间为一维，故切向量可取非零向量 $\mathbf v=\nabla F(P)\times\nabla G(P)$。切线为 $\mathbf X=P+\lambda\mathbf v$（$\lambda\in\mathbb R$），法平面为 $\mathbf v\cdot(\mathbf X-P)=0$。
+\step{5} 对指定交线取 $F=x^2+y^2+z^2-1$，$G=z-xy$。在 $P$ 处两梯度为 $(2,0,0)$ 与 $(0,-1,1)$，叉积 $(0,-2,-2)$，可改取 $(0,1,1)$。故切线 $x=1,\ z=y$，法平面 $y+z=0$。在 $P$ 邻域用 $y=t$ 作参数，由 $z=xt$ 得
+\[
+ x(t)=\sqrt{\frac{1-t^2}{1+t^2}},\qquad z(t)=t x(t).
+\]
+这里取正根是因为 $x(0)=1$。由 $x(t)=1-t^2+O(t^4)$ 或直接求导，得到 $\mathbf r'(0)=(0,1,1)$，$\mathbf r''(0)=(-2,0,0)$。曲率公式给出
+\[
+ \kappa(P)=\frac{\|\mathbf r'(0)\times\mathbf r''(0)\|}{\|\mathbf r'(0)\|^3}
+ =\frac{2\sqrt2}{(\sqrt2)^3}=1.
+\]
+所用参数在零点正则，因此曲率公式适用。
+\proofscore{\scorepart{1}{\criterion{2}{由梯度独立建立正则局部参数化}\criterion{3}{推导切向与法平面}}\scorepart{2}{\criterion{2}{求指定点两梯度及切线法平面}\criterion{3}{计算局部参数导数和曲率}}}
+}
+\Q{10}{积分不等式·有界正函数的反柯西最佳常数}{设 $0<m<M$，$f\in C[0,1]$，$m\le f\le M$。证明
+\[\left(\int_0^1 f\dd x\right)\left(\int_0^1\frac{\dd x}{f}\right)\le\frac{(M+m)^2}{4Mm},\]
+并证明右端常数最优。}{
+\step{5} 从 $(M-f)(f-m)\ge0$ 出发，除以 $f>0$，整理为 $f+Mm/f\le M+m$。令 $A=\int_0^1f\dd x$、$B=\int_0^1f^{-1}\dd x$，积分给出 $A+MmB\le M+m$。因 $A,B>0$，由 $(A-MmB)^2\ge0$ 有 $4MmAB\le(A+MmB)^2\le(M+m)^2$，即所证。
+\step{5} 对 $0<\delta<1/2$，取连续函数 $f_\delta$ 在 $[0,1/2-\delta]$ 恒为 $m$，在 $[1/2+\delta,1]$ 恒为 $M$，中间线性连接。两积分的中间段绝对贡献分别不超过 $2\delta M,2\delta/m$，故当 $\delta\downarrow0$ 时 $A\to(m+M)/2$、$B\to(1/m+1/M)/2$。乘积趋于题中的常数，所以任意更小的常数对充分小的 $\delta$ 都失败。这里是最佳上确界，不要求连续函数真的达到它。
+
+若有连续函数实际取等，第一步两个不等式必须同时取等；连续非负函数 $(M-f)(f-m)/f$ 的积分为零，故其处处为零，即 $f(x)\in\{m,M\}$。由连续性与介值定理，$f$ 只能恒为 $m$ 或恒为 $M$，这时 $AB=1$，严格小于 $(M+m)^2/(4Mm)$（因 $m<M$）。所以最佳常数是上确界，连续函数类中没有取等者。
+\proofscore{\scorepart{1}{\criterion{2}{由逐点乘积不等式得积分线性界}\criterion{3}{用平方不等式求乘积上界}}\scorepart{2}{\criterion{3}{构造连续逼近并证明常数不可减小}\criterion{2}{说明最佳上界不被连续函数达到}}}
+}
+\Q{10}{反常积分与数项级数的绝对误差桥接}{
+设 $f\in C^1[1,+\infty)$，且反常积分 $\int_1^\infty |f'(x)|\dd x$ 收敛。证明级数 $\sum_{n=1}^\infty f(n)$ 与反常积分 $\int_1^\infty f(x)\dd x$ 同敛散，并证明二者绝对收敛也等价。不得假设 $f$ 单调。
+}{
+\step{5} 对 $n\ge1$，由微积分基本定理，对 $n\le x\le n+1$ 有
+\[
+ |f(x)-f(n)|\le\int_n^x|f'(t)|\dd t\le\int_n^{n+1}|f'(t)|\dd t.
+\]
+对 $x$ 积分，记 $e_n=f(n)-\int_n^{n+1}f(x)\dd x$，便有 $|e_n|\le\int_n^{n+1}|f'|\dd x$。由假设，$\sum |e_n|$ 收敛，故
+\[
+ \sum_{n=1}^{N}f(n)=\int_1^{N+1}f(x)\dd x+\sum_{n=1}^{N}e_n.
+\]
+两侧部分和的差趋于有限值，所以级数收敛等价于整数截断的积分收敛。若级数收敛，则 $f(N)\to0$；对 $R\in[N,N+1]$，有
+\[
+ \left|\int_N^R f(x)\dd x\right|\le |f(N)|+\int_N^{N+1}|f'(t)|\dd t\to0.
+\]
+因此整数截断的收敛可提升为任意实数截断的收敛。若反常积分已经收敛，其整数截断当然收敛，反向也成立。
+\step{5} 利用 $\bigl||f(n)|-|f(x)|\bigr|\le|f(n)-f(x)|$，同样得到
+\[
+ \left||f(n)|-\int_n^{n+1}|f(x)|\dd x\right|\le\int_n^{n+1}|f'(x)|\dd x.
+\]
+这组误差的绝对值仍构成收敛级数，故 $\sum_{n=1}^N|f(n)|$ 有有限极限当且仅当 $\int_1^{N+1}|f(x)|\dd x$ 有有限极限。绝对值积分随截断上限单调不减，任意实数截断被相邻整数截断夹住，所以其收敛与整数截断收敛等价。综上得到绝对收敛的充要条件。整个论证只使用导数的可积性和有限区间估计，无需 $f$ 单调或定号。
+\proofscore{\scorepart{1}{\criterion{2}{证明单位区间误差绝对可和}\criterion{3}{处理整数截断与实数截断得到同敛散}}\scorepart{2}{\criterion{3}{建立绝对值误差控制}\criterion{2}{用非负积分单调性完成充要条件}}}
+}
+\Q{10}{幂级数的阿贝尔端点连续性}{设 $\sum_{n=0}^\infty a_n$ 收敛到 $S$。证明 $\lim_{r\uparrow1}\sum_{n=0}^\infty a_nr^n=S$（$0\le r<1$）。}{
+\step{5} 令 $s_n=\sum_{k=0}^na_k$，并令 $s_{-1}=0$。因为 $s_n\to S$，部分和有界，通项也有界，所以当 $0\le r<1$ 时 $\sum a_nr^n$ 绝对收敛。利用 $a_n=s_n-s_{n-1}$ 得有限和恒等式\[\sum_{n=0}^Na_nr^n=(1-r)\sum_{n=0}^{N-1}s_nr^n+s_Nr^N.\] 固定 $r<1$，末项趋零，故 $\sum_{n=0}^\infty a_nr^n=(1-r)\sum_{n=0}^\infty s_nr^n$。又 $(1-r)\sum_{n=0}^\infty Sr^n=S$，相减得到误差表达式。
+\step{5} 任给 $\varepsilon>0$，取 $N$ 使 $n\ge N$ 时 $|s_n-S|<\varepsilon/2$。于是\[\left|\sum_{n=0}^\infty a_nr^n-S\right|\le (1-r)\sum_{n=0}^{N-1}|s_n-S|r^n+\frac{\varepsilon}{2}(1-r)\sum_{n=N}^\infty r^n.\] 第二项为 $\varepsilon r^N/2\le\varepsilon/2$；第一项至多 $(1-r)C$，其中 $C=\sum_{n<N}|s_n-S|$ 有限，当 $r\uparrow1$ 时趋零。选 $r$ 足够接近1，总误差小于 $\varepsilon$，这证明了所需的单侧端点极限。论证不要求原级数绝对收敛。
+\proofscore{\scorepart{1}{\criterion{2}{证明内部绝对收敛}\criterion{3}{有限分部求和得到阿贝尔表达}}\scorepart{2}{\criterion{3}{分有限部分与尾部并估计}\criterion{2}{证明端点极限为原级数和}}}
+}
+\Q{10}{傅里叶部分和的最小平方误差}{设 $f$ 在 $[-\pi,\pi]$ 分段连续。证明其 $N$ 阶傅里叶部分和 $S_N$ 在所有次数不超过 $N$ 的三角多项式中使 $\int_{-\pi}^{\pi}(f-T)^2\dd x$ 最小，且唯一。}{
+\step{5} 令 $\mathcal T_N=\operatorname{span}\{1,\cos x,\sin x,\ldots,\cos Nx,\sin Nx\}$。这些基函数在 $[-\pi,\pi]$ 上关于积分内积相互正交。由傅里叶系数定义，对每个基函数 $u$ 都有 $\int_{-\pi}^{\pi}(f(x)-S_N(x))u(x)\dd x=0$。再利用积分线性性，该等式对任意 $u\in\mathcal T_N$ 成立。
+\step{5} 任取 $T\in\mathcal T_N$，有 $S_N-T\in\mathcal T_N$，从而与 $f-S_N$ 正交。展开 $f-T=(f-S_N)+(S_N-T)$ 的平方并积分，\[\begin{aligned}\int_{-\pi}^{\pi}(f-T)^2\dd x&=\int_{-\pi}^{\pi}(f-S_N)^2\dd x\\&\quad+\int_{-\pi}^{\pi}(S_N-T)^2\dd x.\end{aligned}\] 第二项非负，所以 $S_N$ 达到最小值。若另一个 $T$ 也达到最小值，该非负项积分必为零；三角多项式连续，故 $S_N-T$ 处处为零，唯一性得证。
+\proofscore{\scorepart{1}{\criterion{2}{建立三角多项式空间的正交性}\criterion{3}{由系数定义证明误差与空间正交}}\scorepart{2}{\criterion{3}{展开平方误差得勾股恒等式}\criterion{2}{证明最小性及唯一性}}}
+}
+\Q{15}{多元链式法则与旋转不变性}{设 $u\in C^1(\mathbb{R}^2)$ 满足 $yu_x-xu_y=0$。证明存在连续函数 $h:[0,\infty)\to\mathbb{R}$ 使 $u(x,y)=h(x^2+y^2)$；反之若 $h$ 连续且 $u$ 为 $C^1$，证明同一偏微分等式成立。}{
+\step{9} 固定 $r>0$，沿圆周定义 $g_r(\theta)=u(r\cos\theta,r\sin\theta)$。由 $u\in C^1$ 与链式法则，\[g_r'(\theta)=-r\sin\theta\,u_x+r\cos\theta\,u_y=-yu_x+xu_y=0.\] 所有偏导均在对应的圆周点取值。由中值定理，$g_r$ 关于 $\theta$ 为常数，因此 $u$ 在每个以原点为圆心的圆周取同一值。定义 $h(s)=u(\sqrt{s},0)$（$s\ge0$）；平方根和 $u$ 连续，故 $h$ 连续且 $h(0)=u(0,0)$。对任意非零 $(x,y)$ 取 $r=\sqrt{x^2+y^2}$，得到 $u(x,y)=u(r,0)=h(x^2+y^2)$；原点也成立。
+\step{6} 反之，若 $u(x,y)=h(x^2+y^2)$ 且 $u$ 本身属于 $C^1$，那么对任意 $r>0$，$g_r(\theta)=h(r^2)$ 与 $\theta$ 无关。直接对复合函数 $u(r\cos\theta,r\sin\theta)$ 求导得到 $-yu_x+xu_y=0$。由于每个非零点均在某一圆周上，等式在去掉原点的平面成立；在原点 $x=y=0$，等式两侧均为零。注意这里并未对 $h$ 求导，因此题设只要求 $h$ 连续而无需额外假定其在零点可微。
+\proofscore{\scorepart{1}{\criterion{4}{沿圆周求导证明角变量常值}\criterion{5}{构造连续径向函数并处理原点}}\scorepart{2}{\criterion{4}{由圆周常值逆推偏微分关系}\criterion{2}{说明原点成立且无需对径向函数求导}}}
+}
+\Q{15}{三角形重心的线性函数积分公式}{设非退化三角形 $D$ 的三个顶点为 $P_1,P_2,P_3$，$\ell(x,y)$ 为仿射函数。证明 $\iint_D\ell\dd x\dd y=|D|[\ell(P_1)+\ell(P_2)+\ell(P_3)]/3$。}{
+\step{7} 设 $P_i=(x_i,y_i)$，令标准三角形 $E=\{(u,v):u,v\ge0,u+v\le1\}$，取仿射变换 $P=(1-u-v)P_1+uP_2+vP_3$。三个顶点不共线保证线性部分可逆，映射把 $E$ 一一对应地送到 $D$。其雅可比绝对值为 $|\det(P_2-P_1,P_3-P_1)|=2|D|$，并且仿射函数满足 $\ell(P)=(1-u-v)\ell(P_1)+u\ell(P_2)+v\ell(P_3)$。因此只需计算三个重心坐标在标准三角形上的积分。
+\step{8} 逐项计算：\[\begin{aligned}\iint_Eu\dd u\dd v&=\int_0^1u(1-u)\dd u=\frac{1}{6},\\\iint_Ev\dd u\dd v&=\int_0^1\frac{(1-u)^2}{2}\dd u=\frac{1}{6},\\\iint_E(1-u-v)\dd u\dd v&=\frac{1}{2}-\frac{1}{6}-\frac{1}{6}=\frac{1}{6}.\end{aligned}\] 由换元公式，将上述三个值分别乘以对应的 $\ell(P_i)$ 再乘常数雅可比 $2|D|$，即得 $\iint_D\ell\dd x\dd y=|D|\sum_{i=1}^3\ell(P_i)/3$。所以仿射函数在三角形上的平均值等于其在重心处的函数值。
+\proofscore{\scorepart{1}{\criterion{3}{建立可逆仿射换元及面积因子}\criterion{4}{将线性函数写成重心坐标表达}}\scorepart{2}{\criterion{4}{计算标准三角形三个重心权的积分}\criterion{4}{合并得到重心积分公式}}}
+}
+\Q{15}{强凸函数的扰动极小点稳定性}{设 $f\in C^2(\mathbb R^2)$，且存在 $m>0$，使对任意 $x,v\in\mathbb R^2$ 有 $v^{\mathrm T}D^2f(x)v\ge m\|v\|^2$。证明对每个 $p\in\mathbb R^2$，$f(x)-p\cdot x$ 存在唯一全局最小点 $x_p$，且 $\|x_p-x_q\|\le\|p-q\|/m$。}{
+\step{7} 固定 $x$，对 $h(t)=f(tx)$ 使用一元二阶积分余项。因 $h''(t)\ge m\|x\|^2$，有 $f(x)\ge f(0)+\nabla f(0)\cdot x+m\|x\|^2/2$。所以 $f(x)-p\cdot x\to+\infty$ 当 $\|x\|\to\infty$；取充分大的闭圆盘，圆盘外函数值大于原点值，由紧性极小值存在于全平面，必要条件为 $\nabla f(x_p)=p$。
+\step{8} 对任意 $x,y$，令 $w=x-y$，沿线段积分得
+\[(\nabla f(x)-\nabla f(y))\cdot w=\int_0^1w^{\mathrm T}D^2f(y+tw)w\dd t\ge m\|w\|^2.\]
+取两个极小点分别为 $x_p,x_q$，左端为 $(p-q)\cdot(x_p-x_q)$，由柯西不等式不超过 $\|p-q\|\|x_p-x_q\|$。若两点不同，约去正因子即得估计；若相同显然成立。特别 $p=q$ 时距离为零，故极小点唯一。
+\proofscore{\scorepart{1}{\criterion{3}{由二阶余项证明强制增长}\criterion{4}{以紧性证明存在并建立梯度方程}}\scorepart{2}{\criterion{4}{证明梯度强单调估计}\criterion{4}{推出扰动距离上界及唯一性}}}
+}
+\exam{第八套（冲刺）}
+\Q{25}{综合计算·第八套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}n^2\left[(1-1/n^2)^n-1+1/n\right]$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\ln(\cos x)+x^2/2}{x^4}$}
+\subcalc{3}{$\displaystyle\int\frac{x^2}{(1+x^2)^3}\dd x$}
+\subcalc{4}{$\displaystyle\int_0^1\frac{x\ln x}{(1+x^2)^2}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\frac{H_n}{2^n}$，其中 $H_n=\sum_{k=1}^n1/k$}}{
+\step{5}\textbf{（1）} 对 $n>1$，令 $u_n=n\ln(1-1/n^2)$。由 $\ln(1-t)=-t-t^2/2+O(t^3)$，有 $u_n=-1/n+O(n^{-3})$。指数展开给出
+\[(1-1/n^2)^n=\mathrm{e}^{u_n}=1-\frac{1}{n}+\frac1{2n^2}+O(n^{-3}).\]
+代回后乘 $n^2$，余项趋零，所求为 $1/2$。
+\calcscore{对数展开得到指数的正确阶}{指数展开到二阶且控制余项}{得 $1/2$}
+\step{5}\textbf{（2）} 当 $x\to0$，$\cos x=1-x^2/2+x^4/24+o(x^4)$。置 $u=\cos x-1$，由 $\ln(1+u)=u-u^2/2+o(u^2)$ 得
+\[\ln(\cos x)=-\frac{x^2}2+\left(\frac1{24}-\frac{1}{8}\right)x^4+o(x^4).\]
+故极限为 $-1/12$。注意 $u^2$ 的四阶项不能略去。
+\calcscore{余弦四阶展开}{对数复合展开至四阶}{得 $-1/12$}
+\step{5}\textbf{（3）} 取 $x=\tan t$，$-\pi/2<t<\pi/2$，$\dd x=\sec^2t\dd t$。被积式化为 $\sin^2t\cos^2t\dd t=(1-\cos4t)\dd t/8$。积分为 $t/8-\sin4t/32+C$。由 $\sin4t=4x(1-x^2)/(1+x^2)^2$，代回得到
+\[\frac{1}{8}\arctan x-\frac{x(1-x^2)}{8(1+x^2)^2}+C.\]
+\calcscore{正切换元}{化简三角积分并积分}{正确代回及积分常数}
+\step{5}\textbf{（4）} 先令 $u=x^2$，原积分变为 $\frac{1}{4}\int_0^1\ln u/(1+u)^2\dd u$。在 $[\varepsilon,1]$ 分部积分，选择原函数 $u/(1+u)$，使零端的边界项 $u\ln u/(1+u)$ 趋零。于是
+\[I=\frac{1}{4}\left(0-\int_0^1\frac{\dd u}{1+u}\right)=-\frac{1}{4}\ln2.\]
+原瑕积分绝对收敛，因为近零时 $|x\ln x|$ 可积。
+\calcscore{平方换元及瑕积分处理}{选取合适原函数分部积分并取边界极限}{得 $-\ln2/4$}
+\step{5}\textbf{（5）} 对有限 $N$，交换有限求和次序，得到
+\[\sum_{n=1}^N\frac{H_n}{2^n}=\sum_{k=1}^N\frac{1}{k}\sum_{n=k}^N2^{-n}.\]
+内和等于 $2^{1-k}-2^{-N}$，故右端为 $2\sum_{k=1}^N(1/k)2^{-k}-2^{-N}H_N$。因为 $H_N\le N$，末项趋零。由 $\sum_{k\ge1}r^k/k=-\ln(1-r)$（$|r|<1$），取 $r=1/2$ 得所求和 $2\ln2$。
+\calcscore{交换有限求和顺序}{计算内和并控制尾项}{得 $2\ln2$}
+}
+\Q{10}{发散正项级数的缓慢降权构造}{设 $a_n>0$ 且 $\sum a_n=+\infty$。证明存在单调不增的正数列 $(b_n)$，满足 $b_n\to0$、$b_{n+1}/b_n\to1$，且 $\sum a_nb_n=+\infty$。}{
+\step{5} 取 $N_1=1$。由正项级数发散，递归选整数 $N_{k+1}>N_k$，使 $\sum_{n=N_k}^{N_{k+1}-1}a_n\ge k$。定义 $b_n=1/k$ 当 $N_k\le n<N_{k+1}$。因 $N_k$ 严格递增且趋于无穷，各正整数恰落在一个区间；$b_n$ 定义完备，正且单调不增，并趋于零。
+\step{5} 同块内 $b_{n+1}/b_n=1$；跨块时比值为 $k/(k+1)$，随块号趋于无穷而趋于1，故所要求的比值极限成立。另一方面，每块的加权和 $\sum_{n=N_k}^{N_{k+1}-1}a_nb_n\ge k/k=1$。任意前 $K$ 个完整块的和至少为 $K$，且全级数正项，因此发散到正无穷。降权的速度由原级数的块和自适应确定，不能预先任取一个趋零因子。
+\proofscore{\scorepart{1}{\criterion{3}{递归构造分块并定义降权}\criterion{2}{证明权重正且单调趋零}}\scorepart{2}{\criterion{2}{验证相邻权重比趋于一}\criterion{3}{用分块下界证明加权级数发散}}}
+}
+\Q{10}{不可公度周期与连续函数刚性}{设连续函数 $f:\mathbb R\to\mathbb R$ 具有两个正周期 $a,b$，且 $a/b$ 为无理数。证明 $f$ 必为常数。要求从有限个余数的比较出发构造趋于零的非零周期，不直接引用稠密性定理。}{
+\step{5} 因 $a,b$ 为周期，任意整数线性组合 $ka+lb$ 也是周期。对正整数 $N$，考察 $0,a,2a,\ldots,Na$ 除以 $b$ 后在 $[0,b)$ 内的余数。将 $[0,b)$ 等分为 $N$ 个左闭右开区间，则有两个余数落入同一区间。它们之差为 $d_N=ka-lb$，其中 $k$ 为非零整数，且 $|d_N|<b/N$。由于 $a/b$ 无理，$d_N\ne0$；取 $\delta_N=|d_N|$，仍为周期，且 $\delta_N\to0$。
+\step{5} 任取 $x,y\in\mathbb R$。对每个 $N$，选整数 $m_N$，使 $|y-x-m_N\delta_N|\le\delta_N/2$（例如取最近整数）。于是 $x+m_N\delta_N\to y$，但每一点的函数值都等于 $f(x)$。由 $f$ 在 $y$ 的连续性，$f(y)=\lim_N f(x+m_N\delta_N)=f(x)$。任意两点函数值相等，故 $f$ 为常值。这里无理性保证构造的周期非零，连续性保证极限点仍保持同一函数值。若去掉无理性，一般不能推出常值，例如 $a=b=1$ 时可取 $f(x)=\cos(2\pi x)$。
+\proofscore{\scorepart{1}{\criterion{2}{证明整数周期组合仍是周期}\criterion{3}{用抽屉原理构造趋零的非零周期}}\scorepart{2}{\criterion{3}{用整数倍小周期逼近任意点}\criterion{2}{由连续性证明函数恒定}}}
+}
+\Q{10}{两次积分因子与加权罗尔定理}{设 $f\in C^2[a,b]$，$p\in C^1[a,b]$，$q\in C[a,b]$，且 $f$ 在 $[a,b]$ 有三个互异零点。证明存在 $\xi\in(a,b)$，使
+\[f''(\xi)+(p(\xi)+q(\xi))f'(\xi)+(p'(\xi)+p(\xi)q(\xi))f(\xi)=0.\]}{
+\step{5} 记 $P(x)=\int_a^xp(t)\dd t$，$Q(x)=\int_a^xq(t)\dd t$。因 $\mathrm{e}^P>0$，函数 $g=\mathrm{e}^Pf$ 具有原来的三个零点。由罗尔定理，在相邻零点之间各有一点使 $g'=0$。而 $g'=\mathrm{e}^P(f'+pf)$，所以 $h=f'+pf$ 在两个互异的内点为零。
+\step{5} 对 $\mathrm{e}^Qh$ 在上述两个零点之间再应用罗尔定理，得到内点 $\xi$ 满足 $h'(\xi)+q(\xi)h(\xi)=0$。代入 $h'=f''+p'f+pf'$，整理恰为题中表达式。注意两次应用罗尔定理的函数分别为 $C^2$ 与 $C^1$，且零点之间的区间严格位于原区间内，因而不需要更高阶导数。
+\proofscore{\scorepart{1}{\criterion{3}{构造第一积分因子并应用罗尔}\criterion{2}{得到两个加权导数零点}}\scorepart{2}{\criterion{3}{构造第二积分因子并应用罗尔}\criterion{2}{展开导数还原所求等式}}}
+}
+\Q{10}{双利普希茨换元下的黎曼可积性等价}{设 $\phi:[0,1]\to[a,b]$ 连续严格递增且为满射，并存在 $0<c\le C$，使
+\[
+ c|u-v|\le |\phi(u)-\phi(v)|\le C|u-v|.
+\]
+对任意有界函数 $f:[a,b]\to\mathbb R$，证明 $f$ 黎曼可积当且仅当 $f\circ\phi$ 黎曼可积。要求直接用达布和论证。}{
+\step{5} 任取分割 $P:0=t_0<\cdots<t_m=1$，对应分割 $Q$ 的分点为 $s_i=\phi(t_i)$。由于 $\phi$ 连续严格递增且满射，每个小区间 $[t_{i-1},t_i]$ 的像恰为 $[s_{i-1},s_i]$。设 $\omega_i$ 是 $f$ 在后一小区间的振幅，则它也是 $f\circ\phi$ 在前一小区间的振幅。由长度比较，
+\[
+ c(t_i-t_{i-1})\le s_i-s_{i-1}\le C(t_i-t_{i-1}).
+\]
+因 $\omega_i\ge0$，乘以它并求和，得
+\[
+\begin{aligned}
+ c[U(f\circ\phi,P)-L(f\circ\phi,P)]
+ &\le U(f,Q)-L(f,Q)\\
+ &\le C[U(f\circ\phi,P)-L(f\circ\phi,P)].
+\end{aligned}
+\]
+\step{5} 若 $f$ 可积，任给 $\varepsilon>0$，可取 $Q$ 使上下和差小于 $c\varepsilon$。由于 $\phi$ 为双射，分点的逆像构成 $P$，第一不等式给出 $f\circ\phi$ 的上下和差小于 $\varepsilon$。反之若 $f\circ\phi$ 可积，选 $P$ 使其上下和差小于 $\varepsilon/C$，第二不等式推出 $f$ 可积。两边均有界，故达布判据适用。此证明不要求 $\phi$ 可导，也没有把可积性误当作普通积分换元公式。
+\proofscore{\scorepart{1}{\criterion{2}{建立分割一一对应及振幅相同}\criterion{3}{用双边距离界比较达布和差}}\scorepart{2}{\criterion{3}{证明一个方向的可积性}\criterion{2}{用逆分割证明反向可积性}}}
+}
+\Q{10}{积分不等式·奇异权下的最佳能量常数}{设 $f\in C^1[0,1]$ 且 $f(0)=0$。证明
+\[\int_0^1\frac{f(x)^2}{x^{3/2}}\dd x\le16\int_0^1\sqrt{x}\,f'(x)^2\dd x,\]
+并证明 $16$ 是最优常数，确定等号成立的全部情形。}{
+\step{5} 由 $f(0)=0$ 和 $f'$ 有界知 $f(x)=O(x)$，故两积分收敛。记左右去掉常数后的积分为 $I,J$。在 $[\varepsilon,1]$ 分部积分并令 $\varepsilon\downarrow0$（边界项 $f(\varepsilon)^2/\sqrt\varepsilon\to0$），得
+\[I=-2f(1)^2+4\int_0^1\frac{f(x)f'(x)}{\sqrt{x}}\dd x\le4\sqrt{IJ}.\]
+末步将被积函数分解为 $(f/x^{3/4})(x^{1/4}f')$ 后用柯西不等式。若 $I=0$ 结论显然；否则约去 $\sqrt I$ 并平方得 $I\le16J$。 若非零函数取等，则 $I,J>0$，前面的边界项和柯西不等式必须同时取等，因而 $f(1)=0$，且 $x^{1/4}f'(x)=cf(x)/x^{3/4}$（$0<x\le1$），其中 $c=\sqrt{J/I}=1/4$。柯西等号对应的非负平方差的反常积分为零；若它在任一正内点不为零，则连续性保证该点附近的积分严格为正，矛盾。故比例在 $(0,1]$ 上处处成立。由 $(x^{-1/4}f(x))'=0$，得 $f(x)=Kx^{1/4}$。再代入 $f(1)=0$，得 $K=0$，与非零假设矛盾。因此唯一取等函数为 $f\equiv0$；最优常数未被非零函数取到。
+\step{5} 取 $1/4<\beta<1$，$f_\delta(x)=(x+\delta)^\beta-\delta^\beta$，$\delta>0$。它满足原条件；因 $0\le f_\delta(x)\le x^\beta$，$0<f_\delta'(x)\le\beta x^{\beta-1}$（由幂函数凹性），两积分在 $[0,\eta]$ 上均受常数乘 $\int_0^\eta x^{2\beta-3/2}\dd x$ 控制，后者随 $\eta\downarrow0$ 趋零。在 $[\eta,1]$ 上可一致取极限，故 $\delta\downarrow0$ 时 $I\to1/(2\beta-1/2)$、$J\to\beta^2/(2\beta-1/2)$。比值趋于 $1/\beta^2$，再令 $\beta\downarrow1/4$ 得16。任何更小常数均失败。
+\proofscore{\scorepart{1}{\criterion{2}{验证端点收敛并用分部积分与柯西得不等式}\criterion{3}{分析取等比例与边界矛盾得唯一零函数}}\scorepart{2}{\criterion{2}{构造光滑逼近族并控制奇异端点}\criterion{2}{求两积分极限的比值}\criterion{1}{令指数趋临界值证明最优}}}
+}
+\Q{10}{数项级数·条件收敛的重排构造}{设实级数 $\sum a_n$ 条件收敛，证明其正项之和为 $+\infty$、负项之和为 $-\infty$；据此说明可重排使和为任意实数 $L$。}{
+\step{5} 定义 $p_n=\max(a_n,0)$、$q_n=\max(-a_n,0)$，则 $a_n=p_n-q_n$、$|a_n|=p_n+q_n$。记 $P_N=\sum_{n=1}^Np_n,Q_N=\sum_{n=1}^Nq_n$。由条件收敛，$P_N-Q_N$ 趋于有限值，而 $P_N+Q_N\to+\infty$。分别相加与相减得 $P_N=[(P_N+Q_N)+(P_N-Q_N)]/2\to+\infty$，$Q_N=[(P_N+Q_N)-(P_N-Q_N)]/2\to+\infty$。所以原级数正项和为 $+\infty$、负项和为 $-\infty$。
+\step{5} 给定实数 $L$。保持各正项原来的相对顺序，依次取尚未使用的正项，直至部分和首次超过 $L$（若当前已超过，可略去这一轮）；再依次取尚未使用的负项，直至首次低于 $L$。循环进行。两类项各自的和发散，保证每次越界都在有限步内完成；越界后下一轮至少用一个异号项，故两类项均不断被使用，零项可按原序穿插，使每个原项最终都被使用一次。越界时部分和与 $L$ 的距离不超过最后加入项的绝对值，而 $a_n\to0$，所以这些越界部分和趋于 $L$。每一块内部部分和单调且介于两端越界值之间，故全部重排部分和均趋于 $L$，所需重排存在。
+\proofscore{\scorepart{1}{\criterion{2}{分解正负项并表示两类部分和}\criterion{3}{证明两类和分别无界}}\scorepart{2}{\criterion{2}{构造交替越界重排并确保所有项纳入}\criterion{3}{由通项趋零与块内单调证明极限}}}
+}
+\Q{10}{带端点权函数项级数的一致收敛临界指数与尾项最优界}{对 $\alpha>0$，在 $[0,1]$ 上考察函数项级数
+\[\sum_{n=1}^{\infty}x^n(1-x)^\alpha.\]
+证明它逐点收敛，并且一致收敛当且仅当 $\alpha>1$。当 $\alpha>1$ 时，证明前 $N$ 项之后的余项 $R_N$ 满足
+\[\max_{0\le x\le1}|R_N(x)|=\frac{(N+1)^{N+1}(\alpha-1)^{\alpha-1}}{(N+\alpha)^{N+\alpha}}.\]}{
+\step{5} 每项在闭区间上连续。对 $0\le x<1$，等比级数给出和函数 $S(x)=x(1-x)^{\alpha-1}$，而 $x=1$ 时每项为零，故 $S(1)=0$。所以所有点均收敛。若 $0<\alpha<1$，$S(x)$ 在 $x\uparrow1$ 时趋于 $+\infty$；若 $\alpha=1$，左极限为 $1$。两种情形下 $S$ 在 $1$ 处都不连续，而每个部分和连续。由连续函数列的一致极限定理，级数在 $[0,1]$ 上不一致收敛。
+\step{5} 若 $\alpha>1$，记 $\beta=\alpha-1>0$。对 $x<1$，从第 $N+1$ 项开始求等比和，得到
+\[R_N(x)=x^{N+1}(1-x)^\beta.\]
+该式在 $x=1$ 时也为零，与实际余项一致。两端函数值均为零；在 $(0,1)$ 上余项为正，且
+\[\frac{\dd}{\dd x}\ln R_N(x)=\frac{N+1}{x}-\frac{\beta}{1-x}.\]
+导数符号在 $x_N=(N+1)/(N+1+\beta)$ 处由正变负，因此最大值恰为
+\[R_N(x_N)=\left(\frac{N+1}{N+1+\beta}\right)^{N+1}\left(\frac{\beta}{N+1+\beta}\right)^\beta.\]
+代入 $\beta=\alpha-1$ 即得所求等式。第一因子不超过 $1$，第二因子趋于零，故一致余项趋于零。综上，一致收敛的充要条件为 $\alpha>1$，且给出的余项上界在 $x_N$ 处实际取得。
+\proofscore{\scorepart{1}{\criterion{2}{求逐点和且处理端点}\criterion{3}{用和函数间断排除非一致收敛参数}}\scorepart{2}{\criterion{2}{求精确余项并确定唯一最大点}\criterion{2}{求最大值}\criterion{1}{证明最大值趋零}}}
+}
+\Q{10}{驻相端点振荡积分的初等衰减估计}{设 $f\in C^1[0,1]$。证明存在只依赖于 $f$ 的常数 $C$，使对所有 $\lambda\ge1$ 有
+\[\left|\int_0^1 f(x)\sin(\lambda x^2)\dd x\right|\le C\lambda^{-1/2}.\]}{
+\step{5} 令 $r=\lambda^{-1/2}$，$M=\max|f|$，$M_1=\max|f'|$。将积分分成 $[0,r]$ 与 $[r,1]$；第一段绝对值至多 $Mr$。第二段利用 $(\cos(\lambda x^2))'=-2\lambda x\sin(\lambda x^2)$ 作分部积分，得到
+\[\begin{aligned}I_2&=-\left.\frac{f(x)\cos(\lambda x^2)}{2\lambda x}\right|_r^1\\&\quad+\frac1{2\lambda}\int_r^1\left(\frac{f'}x-\frac f{x^2}\right)\cos(\lambda x^2)\dd x.\end{aligned}\]
+\step{5} 取绝对值，边界项至多 $M(1+1/r)/(2\lambda)$。积分项至多 $[M_1\ln(1/r)+M(1/r-1)]/(2\lambda)$。由于 $0<r\le1$ 且 $\ln(1/r)\le1/r$，二者之和不超过 $(M+M_1/2)/(\lambda r)$。合并第一段得 $|I|\le(2M+M_1/2)\lambda^{-1/2}$。选 $r$ 的目的是同时处理原点处相位导数为零和远离原点处的振荡消去。
+\proofscore{\scorepart{1}{\criterion{2}{选取截断尺度并估计近端}\criterion{3}{在远端分部积分}}\scorepart{2}{\criterion{3}{估计边界项与积分项}\criterion{2}{合并得到统一衰减阶}}}
+}
+\Q{15}{齐次函数的欧拉恒等式与海森矩阵退化}{
+设 $f\in C^2(\{(x,y):x>0\})$。证明 $f(tx,ty)=tf(x,y)$ 对任意 $t>0$ 成立的充要条件是 $xf_x+yf_y=f$。在此条件下，证明海森矩阵行列式恒为零，并刻画全部这样的函数。
+}{
+\step{7} 若齐次关系成立，固定 $(x,y)$ 对 $t$ 求导，并取 $t=1$，得 $xf_x+yf_y=f$。反之，设此恒等式成立。固定 $(x,y)$，令 $g(t)=f(tx,ty)/t$（$t>0$）。链式法则给出
+\[
+ g'(t)=\frac{(tx)f_x(tx,ty)+(ty)f_y(tx,ty)-f(tx,ty)}{t^2}=0.
+\]
+所以 $g(t)=g(1)=f(x,y)$，即所求齐次关系。
+\step{8} 分别对欧拉恒等式关于 $x,y$ 求偏导，消去一阶项，得到
+\[
+ \begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}
+ \begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+因为 $x>0$，右乘向量非零，故海森矩阵奇异，行列式恒为零。由齐次关系取 $t=1/x$，得 $f(x,y)=x\varphi(y/x)$，其中 $\varphi(s)=f(1,s)$ 属于 $C^2(\mathbb R)$。反之任意这样的 $\varphi$ 都产生一个二阶连续可微的齐次函数，因为 $f(tx,ty)=tx\varphi(y/x)=tf(x,y)$。故该表达式刻画全部解。
+\proofscore{\scorepart{1}{\criterion{3}{由齐次关系推导欧拉等式}\criterion{4}{沿射线构造常值商证明逆向}}\scorepart{2}{\criterion{4}{对欧拉等式求导证明海森矩阵奇异}\criterion{4}{给出全体函数表示并验证充分性}}}
+}
+\Q{15}{椭球的广义球坐标与径向密度二阶矩}{设 $a,b,c>0$，$E=\{(x,y,z):\rho^2=x^2/a^2+y^2/b^2+z^2/c^2\le1\}$，其中 $\rho\ge0$。若 $f\in C[0,1]$，证明
+\[
+\begin{aligned}
+ \iiint_E f(\rho)\dd V&=4\pi abc\int_0^1 r^2f(r)\dd r,\\
+ \iiint_E z^2f(\rho)\dd V&=\frac{4\pi abc^3}{3}\int_0^1r^4f(r)\dd r.
+\end{aligned}
+\]
+若 $f\ge0$ 且不恒为零，说明此密度下的质心，并求 $f(r)=1-r^2$ 时关于 $xy$ 平面的二阶矩与总质量之比。}{
+\step{7} 作广义球坐标变换
+\[
+ x=ar\sin\theta\cos\varphi,\quad
+ y=br\sin\theta\sin\varphi,\quad
+ z=cr\cos\theta,
+\]
+其中 $0\le r\le1,\ 0\le\theta\le\pi,\ 0\le\varphi\le2\pi$。先用单位球的球坐标，再作对角伸缩，其雅可比绝对值为 $abc\,r^2\sin\theta$（球坐标雅可比为 $r^2\sin\theta$）。在去掉极轴、原点及参数接缝后变换一一对应；这些边界在三维体积积分中无贡献，故正常重积分换元适用。代入 $\rho=r$ 得
+\[
+\begin{aligned}
+ \iiint_E f(\rho)\dd V
+ &=abc\int_0^1r^2 f(r)\dd r
+ \int_0^\pi\sin\theta\dd\theta\int_0^{2\pi}\dd\varphi\\
+ &=4\pi abc\int_0^1 r^2 f(r)\dd r.
+\end{aligned}
+\]
+\step{8} 对二阶矩多乘因子 $z^2=c^2r^2\cos^2\theta$，而 $\int_0^\pi\cos^2\theta\sin\theta\dd\theta=2/3$，所以
+\[
+ \iiint_E z^2 f(\rho)\dd V
+ =\frac{4\pi abc^3}{3}\int_0^1r^4 f(r)\dd r.
+\]
+若密度非负且不恒为零，由连续性在某个正长度的子区间严格为正，因此总质量 $M>0$。椭球及密度关于三个坐标平面对称，各一阶矩均为零，质心是原点。取 $f(r)=1-r^2$，有
+\[
+ \int_0^1 r^2(1-r^2)\dd r=\frac{2}{15},\qquad
+ \int_0^1 r^4(1-r^2)\dd r=\frac{2}{35}.
+\]
+故二阶矩与总质量之比为 $c^2(2/35)/(3\cdot2/15)=c^2/7$。注意此处的二阶矩是对平面的距离平方积分，不是关于该平面内某根轴的转动惯量。
+\proofscore{\scorepart{1}{\criterion{3}{建立广义球坐标及雅可比}\criterion{2}{说明退化集不影响积分}\criterion{2}{求总质量积分公式}}\scorepart{2}{\criterion{3}{推导二阶矩公式}\criterion{2}{用对称性确定质心且质量非零}\criterion{3}{计算指定密度的矩质量比}}}
+}
+\Q{15}{全平面强单调映射的全局反函数}{设 $F\in C^1(\mathbb R^2,\mathbb R^2)$，存在 $c>0$，使任意 $x,y\in\mathbb R^2$ 满足 $(F(x)-F(y))\cdot(x-y)\ge c\|x-y\|^2$。证明 $F$ 是双射，其逆映射属于 $C^1$，且满足 $\|F^{-1}(u)-F^{-1}(v)\|\le\|u-v\|/c$。}{
+\step{7} 柯西不等式推出 $\|F(x)-F(y)\|\ge c\|x-y\|$，故单射，并有 $\|F(x)\|\ge c\|x\|-\|F(0)\|$。取 $y=x+th$，将原不等式除以 $t^2$，令 $t\to0$，得 $(DF(x)h)\cdot h\ge c\|h\|^2$。所以 $DF(x)h=0$ 只能有 $h=0$，矩阵 $DF(x)$ 处处可逆。
+\step{8} 任给 $u\in\mathbb R^2$，函数 $H(x)=\|F(x)-u\|^2$ 随 $\|x\|\to\infty$ 趋于无穷，故在足够大的紧圆盘上取得全局最小值 $x_*$。由一阶必要条件 $DF(x_*)^{\mathrm T}(F(x_*)-u)=0$，可逆性给出 $F(x_*)=u$，故满射。由反函数定理每点存在局部 $C^1$ 逆，单射保证它们与全局逆一致。最后将最初的距离下界用于 $x=F^{-1}(u),y=F^{-1}(v)$，即得全局估计。
+\proofscore{\scorepart{1}{\criterion{3}{由强单调性推出单射及增长下界}\criterion{4}{取方向极限证明导数可逆}}\scorepart{2}{\criterion{4}{构造平方距离全局最小点并证明满射}\criterion{2}{由局部反函数定理得全局逆的光滑性}\criterion{2}{证明逆映射距离界}}}
+}
+\exam{第九套（冲刺）}
+\Q{25}{综合计算·第九套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}n\left(\sum_{k=n+1}^{2n}\frac{1}{k}-\ln2\right)$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-\mathrm{e}}{x}$}
+\subcalc{3}{$\displaystyle\int\frac{\sqrt{x^2-1}}{x^3}\dd x$（$x>1$）}
+\subcalc{4}{$\displaystyle\int_0^1\frac{x-x^4}{-\ln x}\,\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)2^n}$}}{
+\step{5}\textbf{（1）} 用对数的裂项和 $\ln2=\sum_{k=n+1}^{2n}\ln[k/(k-1)]$。对 $1/k$ 作展开，$-\ln(1-1/k)=1/k+1/(2k^2)+O(k^{-3})$，余项对 $k\ge n+1$ 一致。故
+\[n\left(\sum_{k=n+1}^{2n}\frac{1}{k}-\ln2\right)=-\frac1{2n}\sum_{k=n+1}^{2n}\frac1{(k/n)^2}+O(1/n).\]
+右端主项趋于 $-\frac{1}{2}\int_1^2t^{-2}\dd t=-1/4$，故原极限为 $-1/4$。
+\calcscore{对数裂项并展开且控制一致余项}{转换为黎曼和并求积分}{得 $-1/4$}
+\step{5}\textbf{（2）} 在 $x$ 充分接近零时 $1+x>0$。对数展开为 $\ln(1+x)/x=1-x/2+O(x^2)$，故
+\[(1+x)^{1/x}=\mathrm{e}\exp[-x/2+O(x^2)]=\mathrm{e}\,[1-x/2+O(x^2)].\]
+代入差商后取极限得到 $-\mathrm{e}/2$。
+\calcscore{对数展开并正确指数化}{保留一阶差商项}{得 $-\mathrm{e}/2$}
+\step{5}\textbf{（3）} 令 $x=\sec t$，$0<t<\pi/2$。则 $\sqrt{x^2-1}=\tan t$、$\dd x=\sec t\tan t\dd t$，积分化为 $\int\sin^2t\dd t=t/2-\sin2t/4+C$。由 $\cos t=1/x$ 与 $\sin t=\sqrt{x^2-1}/x$，得
+\[\frac{1}{2}\arccos\frac{1}{x}-\frac{\sqrt{x^2-1}}{2x^2}+C.\]
+\calcscore{正割换元及区间选择}{化为正弦平方积分}{完整代回及积分常数}
+\step{5}\textbf{（4）} 注意 $0<x<1$ 时有
+\[
+ \int_1^4 x^t\,\dd t=\left.\frac{x^t}{\ln x}\right|_1^4
+ =\frac{x-x^4}{-\ln x}.
+\]
+函数 $(x,t)\mapsto x^t$ 在闭矩形 $[0,1]\times[1,4]$ 上连续（在 $x=0$ 取零，因为 $0\le x^t\le x$）。因此原被积式在两个端点连续延拓；在 $x=0$ 的值为零，在 $x=1$ 的值为 $3$。利用连续函数二重积分的换序公式，
+\[
+ \begin{aligned}
+ I&=\int_0^1\int_1^4 x^t\,\dd t\,\dd x\\
+  &=\int_1^4\left(\int_0^1 x^t\,\dd x\right)\dd t\\
+  &=\int_1^4\frac{1}{t+1}\,\dd t=\ln\frac{5}{2}.
+ \end{aligned}
+\]
+故所求积分为 $\ln(5/2)$。
+\calcscore{正确建立指数参数积分表示}{验证闭矩形连续性并换序计算}{得到 $\ln(5/2)$}
+\step{5}\textbf{（5）} 令 $r=1/2$，利用 $1/[n(n+1)]=1/n-1/(n+1)$，两列均绝对收敛，故
+\[\begin{aligned}S&=\sum_{n\ge1}\frac{r^n}{n}-\frac{1}{r}\sum_{k\ge2}\frac{r^k}{k}\\&=-\ln(1-r)+\frac{\ln(1-r)+r}{r}\\&=1-\ln2.\end{aligned}\]
+移位时须扣除 $k=1$ 项。
+\calcscore{裂项并正确移位}{利用对数级数求和}{得 $1-\ln2$}
+}
+\Q{10}{振荡无穷乘积的临界幂次及归一化}{令 $p>0$，$P_N=\prod_{n=1}^N[1+(-1)^n/(n+1)^p]$。证明当 $p>1/2$ 时 $P_N$ 有正有限极限；当 $0<p\le1/2$ 时 $P_N\to0$。并证明 $p=1/2$ 时 $\sqrt N P_N$ 有正有限极限。}{
+\step{5} 所有因子为正。令 $u_n=(-1)^n/(n+1)^p$，则 $\sum u_n$ 由交错判据收敛。由对数的泰勒展开，$\ln(1+u)=u-u^2/2+O(|u|^3)$ 当 $u\to0$。若 $p>1/2$，则 $\sum u_n^2$ 和 $\sum|u_n|^3$ 都收敛，故 $\ln P_N$ 收敛到有限值。若 $p\le1/2$，利用 $\ln(1+u)-u\le-u^2/4$ 对充分小的 $|u|$ 成立，平方和发散而线性和收敛，故 $\ln P_N\to-\infty$。
+\step{5} 当 $p=1/2$，三次余项绝对可和，因此 $\ln P_N+\frac{1}{2}\sum_{n=1}^N1/(n+1)$ 收敛到有限值。又 $\sum_{n=1}^N1/(n+1)-\ln N$ 有有限极限：由 $1/(k+1)\le\ln(1+1/k)\le1/k$，调和和减对数单调且有界，指标平移不改变有限性。于是 $\ln P_N+\frac{1}{2}\ln N$ 收敛。指数还原即 $\sqrt N P_N$ 趋向严格为正的有限常数。
+\proofscore{\scorepart{1}{\criterion{2}{验证正因子与线性项收敛}\criterion{3}{用对数展开完成平方项临界分类}}\scorepart{2}{\criterion{2}{证明临界指数时余项可和}\criterion{2}{证明调和和减对数有极限}\criterion{1}{指数还原正有限极限}}}
+}
+\Q{10}{连续函数的移动最大值及单侧导数}{设 $f\in C[0,1]$，令 $M(x)=\max_{0\le t\le x}f(t)$。证明 $M$ 连续且单调不减；若 $f$ 在内点 $x$ 可导，证明
+\[
+ M'_+(x)=\begin{cases}0,&f(x)<M(x),\\\max\{0,f'(x)\},&f(x)=M(x).\end{cases}
+\]}{
+\step{5} 每个最大值由闭区间连续性保证存在。区间随 $x$ 扩大，故 $M$ 不减。给定 $\varepsilon>0$，由 $f$ 的一致连续性取 $\delta$，使距小于 $\delta$ 的函数值差小于 $\varepsilon$。当 $0\le x<y\le1$ 且 $y-x<\delta$ 时，若 $M(y)>M(x)$，其取值点 $t$ 必在 $(x,y]$；因此 $M(y)=f(t)<f(x)+\varepsilon\le M(x)+\varepsilon$。若二者相等亦满足估计。故 $M$ 一致连续。
+\step{5} 若 $f(x)<M(x)$，由连续性在右邻域仍有 $f(t)<M(x)$，所以 $M(x+h)=M(x)$。若 $f(x)=M(x)$，令 $d=f'(x)$。对任意 $\varepsilon>0$，充分小的 $h>0$ 及 $0<s\le h$ 满足 $(d-\varepsilon)s\le f(x+s)-f(x)\le(d+\varepsilon)s$。由于
+\[
+ M(x+h)-M(x)=\max\{0,\max_{0\le s\le h}[f(x+s)-f(x)]\},
+\]
+取 $s=h$ 得下界 $h\max\{0,d-\varepsilon\}$，利用上估计得上界 $h\max\{0,d+\varepsilon\}$。除以 $h$ 并令 $h\downarrow0,\varepsilon\downarrow0$，即得结论。
+\proofscore{\scorepart{1}{\criterion{2}{证明移动最大值存在且单调}\criterion{3}{用原函数一致连续性控制移动最大值}}\scorepart{2}{\criterion{2}{处理未达当前最大值的情形}\criterion{3}{处理达到最大值时的右导数并确定公式}}}
+}
+\Q{10}{局部有界二次函数方程的刚性}{设 $f:\mathbb R\to\mathbb R$ 在 $[-1,1]$ 上有界，且对任意 $x,y$ 有 $f(x+y)+f(x-y)=2f(x)+2f(y)$。证明存在 $c\in\mathbb R$ 使 $f(x)=cx^2$，不预设 $f$ 连续。}{
+\step{5} 取 $x=y=0$ 得 $f(0)=0$，再取 $x=0$ 得 $f(-y)=f(y)$。取 $y=x$ 得 $f(2x)=4f(x)$；以 $x=nt,y=t$ 归纳得 $f(nt)=n^2f(t)$ 对正整数 $n$ 成立。因此在任意有界区间 $[-R,R]$，取整数 $n\ge R$，由 $f(t)=n^2f(t/n)$ 得 $f$ 仍有界。定义 $B(x,y)=[f(x+y)-f(x-y)]/4$，偶性给出对称性；将原方程分别用于 $(x+y,z)$ 与 $(x-y,z)$ 并相减，得 $B(x+z,y)+B(x-z,y)=2B(x,y)$。
+\step{5} 固定 $y$，令 $b(x)=B(x,y)$，则 $b(0)=0$。上述恒等式取 $z=x$ 得 $b(2x)=2b(x)$；再以 $x=(s+t)/2,z=(s-t)/2$ 代入，得到 $b(s)+b(t)=b(s+t)$。因 $f$ 在任意有界区间有界，$b$ 在 $[-1,1]$ 有界。若 $|b|\le M$ 于此区间，则 $|b(h)|=|b(Nh)|/N\le M/N$ 当 $|h|\le1/N$，故 $b$ 在0连续，进而处处连续。由有理数上的可加性及稠密性，$B(x,y)=xB(1,y)$。由对称性 $B(1,y)=yB(1,1)$，所以 $B(x,y)=cxy$，又 $B(x,x)=f(2x)/4=f(x)$，结论得证。
+\proofscore{\scorepart{1}{\criterion{2}{证明偶性、整数伸缩与局部有界性推广}\criterion{3}{构造极化函数并导出其中点恒等式}}\scorepart{2}{\criterion{2}{证明可加性}\criterion{2}{由局部有界推出连续及实线性}\criterion{1}{用对称性还原二次函数}}}
+}
+\Q{10}{积分不等式·指定矩条件下的最小平方范数}{设 $f\in C[0,1]$ 且 $\int_0^1 f(x)\dd x=0$、$\int_0^1xf(x)\dd x=1$。证明 $\int_0^1 f(x)^2\dd x\ge12$；若另要求 $\int_0^1 x^2 f(x)\dd x=0$，证明最佳下界为192，并求唯一取等函数。}{
+\step{5} 置 $p=x-1/2$，则 $\int_0^1p\dd x=0,\ \int_0^1p^2\dd x=1/12$，且 $\int_0^1pf\dd x=1$。展开 $\int_0^1(f-12p)^2\dd x=\int_0^1f^2\dd x-12\ge0$，故第一下界成立，$f=12p$ 满足前两个条件，且唯一取等。
+\step{5} 再置 $q=x^2-x+1/6$，有 $\int_0^1q\dd x=\int_0^1pq\dd x=0,\ \int_0^1q^2\dd x=1/180$。新增条件给 $\int_0^1qf\dd x=-1$。所以
+\[\int_0^1(f-12p+180q)^2\dd x=\int_0^1 f^2\dd x-12-180.\]
+由非负性得下界192。取 $f_*=12p-180q$，它的零阶、一阶及二阶矩分别为 $0,1,0$（$x^2=q+x-1/6$），所以确能取等。平方积分为零当且仅当连续函数恒零，故唯一取等函数即 $f_*$。
+\proofscore{\scorepart{1}{\criterion{2}{构造一次中心化多项式并计算矩}\criterion{3}{平方差给出下界及取等}}\scorepart{2}{\criterion{2}{构造与前者正交的二次多项式}\criterion{2}{展开平方得到新下界}\criterion{1}{核验唯一取等函数满足全部矩条件}}}
+}
+\Q{10}{多元泰勒公式的一致二阶误差估计}{设 $f\in C^2$ 于包含线段 $[p,p+h]$ 的邻域，且沿线段海森的二次型满足 $|v^{\mathrm T}H_f(q)v|\le M\|v\|^2$。证明 $|f(p+h)-f(p)-\nabla f(p)\cdot h|\le M\|h\|^2/2$。}{
+\step{5} 将多元函数限制在线段上，设 $g(t)=f(p+th)$（$0\le t\le1$）。题设 $f\in C^2$ 于包含整条线段的邻域，所以 $g\in C^2[0,1]$。由链式法则，$g'(t)=\nabla f(p+th)\cdot h$，进而 $g''(t)=h^{\mathrm T}H_f(p+th)h$。特别地，$g(0)=f(p)$、$g(1)=f(p+h)$、$g'(0)=\nabla f(p)\cdot h$。
+\step{5} 对 $g$ 在 $0$ 处应用带积分余项的一阶泰勒公式，\[g(1)-g(0)-g'(0)=\int_0^1(1-t)g''(t)\dd t.\] 题设估计对所有沿线段的 $q$ 和向量 $v$ 成立，令 $q=p+th,v=h$，便有 $|g''(t)|\le M\|h\|^2$。于是\[|f(p+h)-f(p)-\nabla f(p)\cdot h|\le M\|h\|^2\int_0^1(1-t)\dd t=\frac M2\|h\|^2.\] 这给出统一的二阶误差界，$h=0$ 时显然也成立。
+\proofscore{\scorepart{1}{\criterion{2}{沿线段构造一元函数并核验光滑性}\criterion{3}{由链式法则求一二阶导}}\scorepart{2}{\criterion{3}{使用泰勒积分余项与海森界}\criterion{2}{计算积分权重并得到二阶估计}}}
+}
+\Q{10}{正项级数加权尾和的收敛等价}{
+设 $a_n\ge0$ 且 $\sum_{n=1}^\infty a_n<\infty$，记 $R_n=\sum_{k=n}^\infty a_k$。对任意实数 $p>0$，证明
+\[
+ \sum_{n=1}^\infty n^{p-1}R_n<\infty
+ \quad\Longleftrightarrow\quad
+ \sum_{n=1}^\infty n^pa_n<\infty.
+\]
+并证明当 $p=1$ 时两级数之和（允许为 $+\infty$）相等。
+}{
+\step{5} 置 $W_k=\sum_{n=1}^k n^{p-1}$。先在有限三角形区域交换求和，有
+\[
+ \sum_{n=1}^{N}n^{p-1}\sum_{k=n}^{N}a_k
+ =\sum_{k=1}^{N}a_k W_k.
+\]
+记两无穷和 $L=\sum_{n\ge1}n^{p-1}R_n$、$U=\sum_{k\ge1}a_k W_k$。由非负性，有限三角和不超过 $L$，所以 $U\le L$。反过来，固定 $m$，对 $N\ge m$ 有 $\sum_{n=1}^m n^{p-1}\sum_{k=n}^Na_k\le U$。令 $N\to\infty$ 再令 $m\to\infty$ 得 $L\le U$。故两者在扩充实数意义下相等，不需要预设加权级数收敛。
+\step{5} 当 $p\ge1$，有 $W_k\le k^p$；取后半段至少 $k/2$ 项，每项至少 $(k/2)^{p-1}$，得 $W_k\ge2^{-p}k^p$。当 $0<p<1$，每项至少 $k^{p-1}$，故 $W_k\ge k^p$；由单调函数积分比较，$W_k\le1+\int_1^k x^{p-1}\dd x\le (1+1/p)k^p$。于是存在仅依赖于 $p$ 的正常数 $c_p,C_p$，使 $c_pk^p\le W_k\le C_pk^p$。乘以 $a_k$ 后使用正项级数比较判别法，即得所需等价。特别 $p=1$ 时 $W_k=k$，代入第一步的等式即得精确恒等式。
+\proofscore{\scorepart{1}{\criterion{2}{有限三角和交换顺序}\criterion{3}{利用非负性双向截断证明扩充实数恒等式}}\scorepart{2}{\criterion{3}{分指数范围建立权和双侧比较}\criterion{2}{得敛散等价及特殊指数精确和}}}
+}
+\Q{10}{反常二重积分绝对收敛与累次积分反例}{在 $D=(0,1]^2$ 上令
+\[
+ f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}.
+\]
+证明 $\iint_D|f(x,y)|\dd x\dd y$ 发散（以去掉原点邻域的截断积分定义）；但两种次序的累次反常积分均存在而不相等，分别求其值。进一步证明沿对称截断域 $[\varepsilon,1]^2$ 的二重积分恒为零，并解释为何不违反正常重积分的换序定理。}{
+\step{4} 在第一象限用极坐标 $x=r\cos\theta,\ y=r\sin\theta$，有 $|f|=|\cos2\theta|/r^2$。取扇形 $0<r\le1,\ 0\le\theta\le\pi/6$，除零测边界外包含于 $D$；在其中 $|\cos2\theta|\ge1/2$。故对 $0<\varepsilon<1$，
+\[
+ \iint_{D\cap\{r\ge\varepsilon\}} |f|\dd x\dd y
+ \ge\frac{\pi}{12}\int_\varepsilon^1\frac{\dd r}{r}
+ =\frac{\pi}{12}\ln\frac1\varepsilon\longrightarrow+\infty.
+\]
+因此反常二重积分不绝对收敛。
+\step{6} 对固定 $x>0$，$\partial_y[y/(x^2+y^2)]=f(x,y)$；对固定 $y>0$，$\partial_x[x/(x^2+y^2)]=-f(x,y)$。所以
+\[
+\begin{aligned}
+ \int_0^1\left(\int_0^1 f(x,y)\dd y\right)\dd x
+ &=\int_0^1\frac{\dd x}{1+x^2}=\frac\pi4,\\
+ \int_0^1\left(\int_0^1 f(x,y)\dd x\right)\dd y
+ &=-\int_0^1\frac{\dd y}{1+y^2}=-\frac\pi4.
+\end{aligned}
+\]
+外层端点按反常积分取极限，内层函数在固定正参数时连续延伸至零端点。另一方面，任意 $\varepsilon\in(0,1)$，函数在 $[\varepsilon,1]^2$ 连续，且 $f(y,x)=-f(x,y)$，交换变量得该域上的积分等于自身的相反数，故恒为零。正常重积分换序定理在每个这样的闭矩形上成立，但全域的原点奇性使绝对收敛失效；两个独立的截断极限并不保证任意联合截断极限存在。因此三个数值并不矛盾。
+\proofscore{\scorepart{1}{\criterion{2}{极坐标化绝对值积分并选择扇形}\criterion{2}{证明对数发散}}\scorepart{2}{\criterion{4}{分别计算两种累次积分}\criterion{2}{由反对称性求对称截断并解释换序条件}}}
+}
+\Q{10}{傅里叶算术平均核的正性与一致逼近}{设 $f$ 为实值连续 $2\pi$ 周期函数，$S_k(f;x)$ 为其第 $k$ 阶傅里叶部分和（$S_0=a_0/2$）。令
+\[\sigma_N(x)=\frac1{N+1}\sum_{k=0}^N S_k(f;x).\]
+证明 $\sigma_N$ 在 $\mathbb R$ 上一致收敛于 $f$。要求导出平均核的有限三角和表达式，说明其非负性、归一化及远离原点的积分估计。}{\step{3} 由傅里叶系数定义及和角公式，
+\[S_k(f;x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-t)D_k(t)\dd t,\quad D_k(t)=1+2\sum_{j=1}^k\cos jt.\]
+周期性保证换元后的积分区间可以移回 $[-\pi,\pi]$。交换有限求和次序，得
+\[K_N(t)=\frac1{N+1}\sum_{k=0}^N D_k(t)=1+2\sum_{j=1}^N\left(1-\frac{j}{N+1}\right)\cos jt.\]
+于是 $\sigma_N(x)=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x-t)K_N(t)\dd t$。
+\step{3} 将有限几何和与其共轭相乘，按指标差分组：
+\[\begin{aligned}K_N(t)&=\frac1{N+1}\left|\sum_{j=0}^N\mathrm{e}^{\mathrm{i} jt}\right|^2\\&=\frac{\sin^2((N+1)t/2)}{(N+1)\sin^2(t/2)}\quad (0<|t|\le\pi).\end{aligned}\]
+在 $t=0$ 取连续延拓值 $N+1$，故 $K_N\ge0$。由三角和表达式及整周期内余弦积分为零，得 $\int_{-\pi}^{\pi}K_N(t)\dd t=2\pi$。固定 $0<\delta<\pi$，在 $\delta\le|t|\le\pi$ 上有 $\sin^2(t/2)\ge\sin^2(\delta/2)>0$，故
+\[\frac1{2\pi}\int_{\delta\le|t|\le\pi}K_N(t)\dd t\le\frac1{(N+1)\sin^2(\delta/2)}.\]
+\step{4} 连续周期函数有界且一致连续，记 $M=\max_{[-\pi,\pi]}|f|$。任给 $\varepsilon>0$，选 $\delta$ 使得 $|f(x-t)-f(x)|<\varepsilon/2$ 对所有 $x\in\mathbb R$ 及 $|t|<\delta$ 成立。利用核的归一化及非负性，将积分分成两段：
+\[\begin{aligned}|\sigma_N(x)-f(x)|&\le\frac1{2\pi}\int_{-\pi}^{\pi}|f(x-t)-f(x)|K_N(t)\dd t\\&\le\frac{\varepsilon}{2}+\frac{2M}{(N+1)\sin^2(\delta/2)}.\end{aligned}\]
+取充分大的 $N$，使第二项小于 $\varepsilon/2$，这一选择与 $x$ 无关，故一致收敛。注意此结论针对算术平均部分和，而非原傅里叶部分和。
+\proofscore{\scorepart{1}{\criterion{2}{导出部分和的卷积表达}\criterion{1}{计算有限平均核}}\scorepart{2}{\criterion{2}{有限几何和得到非负核}\criterion{1}{证明积分归一化}}\scorepart{3}{\criterion{2}{分近端与远端估计核积分}\criterion{2}{以统一连续模和远端衰减推出一致收敛}}}
+}
+\Q{15}{含参对数积分的反演恒等式与严格凹性}{
+对 $t>-1$，定义
+\[
+ F(t)=\int_0^1\frac{\ln(1+tx)}{x}\dd x,
+\]
+其中 $x=0$ 处取连续延拓值。证明 $F$ 二阶连续可微且严格凹，并证明反演恒等式
+\[
+ F(t)+F\!\left(-\frac{t}{1+t}\right)=\frac{1}{2}\ln^2(1+t).
+\]
+要求说明参数微分的合法性，不引用特殊函数恒等式。
+}{
+\step{7} 固定任一包含在 $(-1,+\infty)$ 中的闭参数区间 $[a,b]$。对 $t\in[a,b]$、$x\in[0,1]$，有 $1+tx\ge \min\{1,1+a\}>0$。利用
+\[
+ \frac{\ln(1+tx)}{x}=t\int_0^1\frac{\dd s}{1+tsx}\qquad(x>0),
+\]
+可见被积函数在 $x=0$ 处延拓为 $t$ 后，关于 $(t,x)$ 联合连续。它的一、二阶参数偏导分别为 $(1+tx)^{-1}$ 与 $-x(1+tx)^{-2}$，在此闭矩形上同样连续，且与 $x=0$ 的延拓值相容。因而正常积分的参数微分定理允许连续求导两次：
+\[
+ F'(t)=\int_0^1\frac{\dd x}{1+tx}
+ =\begin{cases}\dfrac{\ln(1+t)}t,&t\ne0,\\1,&t=0,\end{cases}
+ \qquad F''(t)=-\int_0^1\frac{x\dd x}{(1+tx)^2}<0.
+\]
+最后的不等式来自被积函数在 $0<x\le1$ 上严格为正。参数区间可任意选取，故 $F\in C^2(-1,+\infty)$，且由二阶导数判别，$F$ 严格凹。
+\step{8} 令 $w=-t/(1+t)$，则 $w>-1$、$1+w=(1+t)^{-1}$，且 $w'=-(1+t)^{-2}$。对 $t\ne0$，由链式法则及上一式，
+\[
+\begin{aligned}
+ \frac{\dd}{\dd t}[F(t)+F(w)]
+ &=\frac{\ln(1+t)}t
+   +\frac{\ln(1+w)}w\,w'\\
+ &=\frac{\ln(1+t)}t-\frac{\ln(1+t)}{t(1+t)}\\
+ &=\frac{\ln(1+t)}{1+t}.
+\end{aligned}
+\]
+这恰为 $\frac{1}{2}\ln^2(1+t)$ 的导数。因此两边之差在 $(-1,0)$ 和 $(0,+\infty)$ 上分别为常数。又 $F(0)=0$，且 $F,w$ 在零点连续，故两侧常数均为零。$t=0$ 时恒等式亦成立，结论得证。此论证把零参数的可去奇点及负参数的定义域均包括在内。
+\proofscore{\scorepart{1}{\criterion{3}{处理零端延拓及局部参数微分条件}\criterion{4}{计算一二阶导数证明严格凹性}}\scorepart{2}{\criterion{3}{核验反演参数域与链式求导}\criterion{3}{证明导数恒等}\criterion{2}{由零点初值及连续性确定恒等式}}}
+}
+\Q{15}{双约束三次乘积的全局极值与等号分类}{设实数 $x,y,z$ 满足 $x+y+z=0$ 及 $x^2+y^2+z^2=1$。证明
+\[
+ |xyz|\le\frac{1}{3\sqrt6},
+\]
+并求全部取等点。要求利用约束极值理论说明候选点无遗漏。}{
+\step{7} 约束集非空、闭且有界，故连续函数 $F=xyz$ 的最大、最小值均存在。两个约束的梯度为 $(1,1,1)$ 与 $2(x,y,z)$，若线性相关则 $x=y=z$，由和为零得三者全零，与平方和为 $1$ 矛盾。因此每个极值点满足拉格朗日方程
+\[
+ yz=\lambda+2\mu x,\quad xz=\lambda+2\mu y,\quad xy=\lambda+2\mu z.
+\]
+两两相减可得
+\[
+ (x-y)(z+2\mu)=0,\quad (y-z)(x+2\mu)=0,\quad(z-x)(y+2\mu)=0.
+\]
+若三个坐标互异，后三式迫使三者都等于 $-2\mu$，矛盾。故至少有两个坐标相等。
+\step{8} 不妨 $x=y=t$，则 $z=-2t$，$6t^2=1$，即 $t=\pm1/\sqrt6$。此时 $xyz=-2t^3$，其绝对值为 $1/(3\sqrt6)$。其余相等坐标情形只产生坐标排列；正、负两种乘积都由上述可行点实际取到，故分别为最大、最小值。由极值必要条件，所有取等点恰为 $(t,t,-2t)$ 的各个排列，其中 $t=\pm1/\sqrt6$。约束集无非正则点，所以没有漏掉其他可能极值。
+\proofscore{\scorepart{1}{\criterion{3}{验证紧性及两个约束梯度独立}\criterion{4}{列乘子方程并推出至少两坐标相等}}\scorepart{2}{\criterion{4}{求相等坐标及全部候选极值}\criterion{4}{验证上下界达到且取等点无遗漏}}}
+}
+\Q{15}{三角积分核方程的逐次逼近与唯一性}{设 $f\in C[0,1]$，$K(x,t)$ 在 $0\le t\le x\le1$ 连续。证明积分方程
+\[u(x)=f(x)+\int_0^xK(x,t)u(t)\dd t\]
+有唯一连续解。要求只使用一致收敛级数与正常积分的基本性质。}{
+\step{7} 定义 $Tv(x)=\int_0^xK(x,t)v(t)\dd t$。由紧性及一致连续性，$T$ 将连续函数映为连续函数；设 $M=\max|K|$，$B=\max|f|$。归纳得 $|T^nf(x)|\le B M^n x^n/n!$：若对 $n$ 成立，则 $|T^{n+1}f(x)|\le M\int_0^x BM^nt^n/n!\dd t$，即下一级估计。故 $u=\sum_{n=0}^\infty T^nf$ 由优级数判别一致收敛，是连续函数。
+\step{8} 对任意连续 $v$ 有 $\|Tv\|_\infty\le M\|v\|_\infty$，故可将 $T$ 与一致收敛的和交换，得到 $Tu=\sum_{n=1}^\infty T^nf=u-f$，证得存在。若 $u_1,u_2$ 都是解，差 $w=Tw=T^nw$，用同一归纳估计得 $\|w\|_\infty\le\|w\|_\infty M^n/n!$。令 $n\to\infty$ 即 $w\equiv0$。阶乘分母使证明不需要假设 $M<1$。
+\proofscore{\scorepart{1}{\criterion{3}{构造连续函数积分算子}\criterion{4}{归纳阶乘界并证明级数一致收敛}}\scorepart{2}{\criterion{4}{合法交换算子与级数验证存在}\criterion{4}{对解的差迭代估计证明唯一性}}}
+}
+\exam{第十套（冲刺）}
+\Q{25}{综合计算·第十套五类计算}{计算下列各式（每小题5分，须写出主要步骤）：
+\subcalc{1}{$\displaystyle\lim_{n\to\infty}n^2\left[\prod_{k=n+1}^{2n}(1-1/k^2)-1+\frac1{2n}\right]$}
+\subcalc{2}{$\displaystyle\lim_{x\to0}\frac{\int_0^x\ln(1+t^2)\dd t-x^3/3}{x^5}$}
+\subcalc{3}{$\displaystyle\int\frac{\dd x}{2+\sin x+\cos x}$（$-\pi<x<\pi$）}
+\subcalc{4}{$\displaystyle\int_0^{\pi/2}\frac{\sin x+\cos x}{1+\sin2x}\dd x$}
+\subcalc{5}{$\displaystyle\sum_{n=1}^{\infty}\frac1{n^4}$}}{
+\step{5}\textbf{（1）} 将因子拆成 $(k-1)(k+1)/k^2$，两个乘积分别消去相邻因子：$\prod_{k=n+1}^{2n}(k-1)/k=n/(2n)$，$\prod_{k=n+1}^{2n}(k+1)/k=(2n+1)/(n+1)$。故乘积为 $1-1/[2(n+1)]$。代回即 $n^2[1/(2n)-1/(2(n+1))]=n/[2(n+1)]\to1/2$。
+\calcscore{拆分连乘因子并相消}{正确整理归一化表达式}{得 $1/2$}
+\step{5}\textbf{（2）} 由泰勒公式 $\ln(1+t^2)=t^2-t^4/2+O(t^6)$。在从0到 $x$ 的区间内，余项绝对值受 $C|t|^6$ 控制，故积分余项为 $O(|x|^7)$（对负 $x$ 也成立）。于是分子为 $-x^5/10+O(|x|^7)$，除以 $x^5$ 得 $-1/10$。
+\calcscore{对数展开至四次项}{逐项积分并控制双侧余项}{得 $-1/10$}
+\step{5}\textbf{（3）} 令 $t=\tan(x/2)$，有 $\sin x=2t/(1+t^2)$、$\cos x=(1-t^2)/(1+t^2)$、$\dd x=2\dd t/(1+t^2)$。代入得
+\[\int\frac{2\dd t}{t^2+2t+3}=\sqrt2\arctan\frac{t+1}{\sqrt2}+C.\]
+因此原函数为 $\sqrt2\arctan[(1+\tan(x/2))/\sqrt2]+C$。给定区间内代换连续且分母始终正。
+\calcscore{半角正切换元}{配方并积分}{完整代回及积分常数}
+\step{5}\textbf{（4）} 分母恰为 $(\sin x+\cos x)^2$，且分子在此区间严格为正，故被积式化为 $1/(\sin x+\cos x)$。令 $t=x-\pi/4$，得
+\[I=\frac1{\sqrt2}\int_{-\pi/4}^{\pi/4}\sec t\dd t=\frac1{\sqrt2}\left.\ln(\sec t+\tan t)\right|_{-\pi/4}^{\pi/4}.\]
+两端分别为 $\sqrt2+1$ 与 $\sqrt2-1$，互为倒数，故 $I=\sqrt2\ln(1+\sqrt2)$。
+\calcscore{分母平方化简并平移角度}{求正割积分并代上下限}{得 $\sqrt2\ln(1+\sqrt2)$}
+\step{5}\textbf{（5）} 取 $f(x)=x^2$（$-\pi\le x\le\pi$）并作 $2\pi$ 周期延拓。它连续且分段光滑；由傅里叶级数收敛定理，级数收敛到 $f$。偶性给 $b_n=0$，积分得 $a_0=2\pi^2/3$，对 $n\ge1$ 两次分部积分得到
+\[
+ a_n=\frac2\pi\int_0^\pi x^2\cos(nx)\dd x
+ =\frac{4(-1)^n}{n^2}.
+\]
+因 $\sum n^{-2}$ 收敛，该余弦级数绝对一致收敛。对其有限部分和的平方积分，利用三角函数正交性，再由一致收敛取极限（即帕塞瓦尔恒等式），得
+\[
+ \frac1\pi\int_{-\pi}^{\pi}x^4\dd x
+ =\frac{a_0^2}{2}+\sum_{n=1}^{\infty}a_n^2
+ =\frac{2\pi^4}9+16\sum_{n=1}^{\infty}\frac1{n^4}.
+\]
+左端为 $2\pi^4/5$，所以所求级数和为 $\pi^4/90$。
+\calcscore{计算正确傅里叶系数}{正确应用帕塞瓦尔恒等式及积分}{得 $\pi^4/90$}
+}
+\Q{10}{加权平方差分收敛的临界指数}{设 $p\in\mathbb R$。证明：若 $p>1$ 且 $\sum_{n\ge1}n^p|a_{n+1}-a_n|^2<\infty$，则实数列 $(a_n)$ 必收敛。若 $p\le1$，证明即使 $(a_n)$ 有界也不能推出收敛（构造反例）。}{
+\step{5} 若 $p>1$，对任意 $m>n$ 使用有限和柯西不等式，有
+\[|a_m-a_n|\le\left(\sum_{k=n}^{m-1}k^p|a_{k+1}-a_k|^2\right)^{1/2}\left(\sum_{k=n}^{m-1}k^{-p}\right)^{1/2}.\]
+两个级数均收敛，尾部乘积趋零且与 $m$ 无关，故由柯西准则得收敛。
+\step{5} 若 $p\le1$，取 $a_n=\sin(\ln\ln(n+2))$。由中值定理，$|a_{n+1}-a_n|\le1/[(n+2)\ln(n+2)]$，所以加权平方项受 $1/[n(\ln n)^2]$（$n\ge2$）控制，级数收敛。但取 $n_k=\lfloor\exp(\exp(2k\pi+\pi/2))\rfloor$ 与 $m_k=\lfloor\exp(\exp(2k\pi+3\pi/2))\rfloor$，整数取整造成的双重对数误差趋零（由中值定理），故对应子列分别趋于 $1,-1$。数列有界却不收敛。
+\proofscore{\scorepart{1}{\criterion{3}{加权柯西不等式控制任意尾差}\criterion{2}{验证收敛指数并用柯西准则}}\scorepart{2}{\criterion{3}{构造有界振荡反例并证明加权能量有限}\criterion{2}{构造不同聚值子列证明不收敛}}}
+}
+\Q{10}{收敛反常积分与一致连续的零极限及反例}{设 $f:[0,+\infty)\to\mathbb R$ 一致连续，且反常积分 $\int_0^{+\infty} f(x)\dd x$ 收敛（不要求绝对收敛）。证明 $f(x)\to0$（$x\to+\infty$）。并构造连续非负函数说明普通连续不足以推出结论。}{
+\step{5} 反设 $f$ 不趋于零，则存在 $\varepsilon>0$ 与 $x_n\to+\infty$，使 $|f(x_n)|\ge2\varepsilon$。由一致连续性，存在 $\delta>0$，对任意 $t\in[x_n,x_n+\delta]$ 均有 $|f(t)-f(x_n)|<\varepsilon$（可将原连续模的半径减半）。所以该小区间内 $f$ 与 $f(x_n)$ 同号且 $|f(t)|>\varepsilon$，从而
+\[
+ \left|\int_{x_n}^{x_n+\delta} f(t)\dd t\right|\ge\varepsilon\delta.
+\]
+但反常积分收敛的柯西准则要求两个端点同时足够大时，上式任意小，矛盾。整个论证没有对绝对积分作任何收敛假设。
+\step{5} 取 $\delta_n=2^{-n-2}$（$n\ge1$），在 $[n-\delta_n,n+\delta_n]$ 上令 $f(x)=1-|x-n|/\delta_n$，其余点为零。各支撑区间互不相交，且任意有界区间只遇到有限个，故函数连续、非负。每个三角形面积为 $\delta_n$，总面积 $\sum\delta_n<\infty$；由非负性，截断积分单调且有界，反常积分收敛。然而 $f(n)=1$，而 $f(n+\delta_n)=0$，两点距离趋零。故 $f$ 不趋于零，也不一致连续。这说明普通连续条件确实不够。
+\proofscore{\scorepart{1}{\criterion{3}{用一致连续性构造固定宽度同号区间}\criterion{2}{与反常积分柯西准则矛盾}}\scorepart{2}{\criterion{3}{构造不交三角尖峰并核验连续可积}\criterion{2}{证明非零峰值排除零极限}}}
+}
+\Q{10}{右上导数控制下的全局增量比较}{设 $f\in C[a,b]$，对每个 $x\in[a,b)$ 都有 $\limsup_{h\downarrow0}[f(x+h)-f(x)]/h\le M$。证明任意 $a\le s<t\le b$ 满足 $f(t)-f(s)\le M(t-s)$。}{
+\step{5} 任取 $\varepsilon>0$，令 $g(x)=f(x)-(M+\varepsilon)x$。右上差商至多 $-\varepsilon$，故每个 $x<t$ 都存在 $\delta_x>0$，使 $g(x+h)<g(x)$ 当 $0<h<\delta_x$ 且 $x+h\le t$。若存在 $s<t$ 使 $g(t)>g(s)$，则连续函数 $g$ 在 $[s,t]$ 上取得最小值；因为 $g(t)>g(s)$，一个最小值点 $x_*$ 必满足 $x_*<t$。
+\step{5} 在 $x_*$ 右侧取足够小的 $h>0$，由上述严格下降性质 $g(x_*+h)<g(x_*)$，与最小值矛盾。故任意 $s<t$ 都有 $g(t)\le g(s)$，即 $f(t)-f(s)\le(M+\varepsilon)(t-s)$。最后令 $\varepsilon\downarrow0$。此证明只用右侧差商的上极限，不预设通常导数存在。
+\proofscore{\scorepart{1}{\criterion{3}{减线性函数得到严格右下降性质}\criterion{2}{选择闭区间极小点排除右端}}\scorepart{2}{\criterion{3}{在极小点右侧推出矛盾}\criterion{2}{令扰动趋零还原全局增量界}}}
+}
+\Q{10}{有理分母权函数的达布积分与临界指数}{对 $\alpha\in\mathbb R$，在 $[0,1]$ 上定义
+\[
+ f_\alpha(x)=\begin{cases}q^{-\alpha},&x=p/q\text{ 为既约分数，}q\ge1,\\0,&x\text{ 为无理数。}\end{cases}
+\]
+证明它黎曼可积当且仅当 $\alpha>0$，且此时积分为零，并确定其连续点集合。}{
+\step{5} 若 $\alpha>0$，则 $0\le f_\alpha\le1$。任取 $\varepsilon>0$，选整数 $Q$ 使 $Q^{-\alpha}<\varepsilon/2$。分母不超过 $Q$ 的既约有理数在 $[0,1]$ 内只有有限个；用总长小于 $\varepsilon/2$ 的有限个相对开区间覆盖这些点，并把区间端点加入分割（覆盖可合并，端点 $0,1$ 用相对邻域处理）。覆盖内小区间上界至多 $1$，其余闭小区间不包含这些点，上界至多 $Q^{-\alpha}$。故上和小于 $\varepsilon$。每个正长度小区间含无理数，下和恒为零，达布判据推出可积且积分为零。
+\step{5} 在任一无理点 $x_0$，前述有限个低分母点均不等于 $x_0$，故可选邻域避开它们。邻域内函数值小于 $\varepsilon$，证明连续。在有理点 $p/q$，沿趋近该点的无理数列函数值恒为零，而点值为 $q^{-\alpha}>0$，故间断。若 $\alpha=0$，所有有理点值为 $1$、无理点值为零，每个小区间振幅为 $1$，不可能可积，也处处不连续。若 $\alpha<0$，沿既约分数 $1/n$ 函数值为 $n^{-\alpha}\to+\infty$，函数无界，不能黎曼可积；且任意非退化邻域含分母任意大的既约有理数（低分母点有限、有理数稠密），故处处不连续。
+\proofscore{\scorepart{1}{\criterion{3}{覆盖有限低分母点并控制达布上和}\criterion{2}{利用无理数稠密证明零积分}}\scorepart{2}{\criterion{2}{刻画正指数时连续点}\criterion{3}{处理零与负指数的不连续和不可积性}}}
+}
+\Q{10}{积分不等式·二阶边值能量的最佳常数}{设 $f\in C^2[0,1]$，$f(0)=f(1)=0$。证明
+\[\left|\int_0^1 f(x)\dd x\right|^2\le\frac1{120}\int_0^1 f''(x)^2\dd x,\]
+并证明常数最优，给出全部取等函数。}{
+\step{5} 设 $k(x)=x(1-x)$，则 $k(0)=k(1)=0,k''=-2$。两次分部积分，边界项分别因 $k$ 与 $f$ 在端点为零而消失，得 $\int_0^1kf''\dd x=-2\int_0^1f\dd x$。由柯西不等式与 $\int_0^1k^2\dd x=1/3-1/2+1/5=1/30$，得到
+\[\left(\int_0^1f\dd x\right)^2\le\tfrac{1}{4}\cdot\tfrac1{30}\int_0^1(f'')^2\dd x.\]
+\step{5} 等号成立当且仅当 $f''=ck$（含 $c=0$）。积分两次并由 $f(0)=f(1)=0$ 确定积分常数，得 $f(x)=c(x^3/6-x^4/12-x/12)$。任取 $c\ne0$，该函数满足原条件且积分平方和导数平方积分均非零，并恰好取等；因此常数 $1/120$ 不可减小，所列函数为全部取等情形。
+\proofscore{\scorepart{1}{\criterion{2}{两次分部积分建立权函数恒等式}\criterion{3}{柯西不等式并计算常数}}\scorepart{2}{\criterion{3}{由等号比例积分求全部边值函数}\criterion{2}{验证非零取等及常数最优}}}
+}
+\Q{10}{凸函数列的局部一致收敛与导函数逼近}{设 $f_n\in C[0,1]\cap C^1(0,1)$，每个 $f_n$ 均为凸函数，且在 $[0,1]$ 上逐点收敛于函数 $f$，其中 $f\in C^1(0,1)$。证明：
+\par （1）在 $(0,1)$ 的每个闭子区间上，$f_n$ 与 $f_n'$ 分别一致收敛于 $f$ 与 $f'$；
+\par （2）若不要求 $f$ 在端点连续，给出反例说明 $f_n$ 在 $[0,1]$ 上未必一致收敛。}{
+\step{4} 取 $0<a_0<a<b<b_0<1$。由凸函数割线斜率的单调性，对 $a\le x<y\le b$ 有
+\[
+ \frac{f_n(a)-f_n(a_0)}{a-a_0}
+ \le\frac{f_n(y)-f_n(x)}{y-x}
+ \le\frac{f_n(b_0)-f_n(b)}{b_0-b}.
+\]
+四个固定点处的函数值分别收敛，故左右两列斜率有共同的有限界；存在与 $n$ 无关的 $L\ge0$，使 $|f_n(y)-f_n(x)|\le L|y-x|$。逐点取极限也得 $|f(y)-f(x)|\le L|y-x|$。任给 $\varepsilon>0$，取有限网格使任一点与某网格点的距离小于 $\varepsilon/[3(L+1)]$。逐点收敛保证从某个共同指标起所有网格点误差小于 $\varepsilon/3$。利用两条利普希茨界，任一点误差小于 $\varepsilon$，故 $f_n\to f$ 在 $[a,b]$ 上一致成立。
+\step{4} 在 $[a,b]$ 外再选一个包含它的闭区间 $[c,d]\subset(0,1)$，并取 $h>0$ 小于 $\min(a-c,d-b)$。凸性与可微性给出
+\[
+ \frac{f_n(x)-f_n(x-h)}{h}\le f_n'(x)
+ \le\frac{f_n(x+h)-f_n(x)}{h},\quad x\in[a,b].
+\]
+设 $\eta_n=\max_{[c,d]}|f_n-f|$，已知 $\eta_n\to0$。因 $f'$ 在 $[c,d]$ 上一致连续，可先固定充分小的 $h$，使两个关于 $f$ 的差商与 $f'(x)$ 的误差均不超过 $\varepsilon/2$（由中值定理）。对于这个 $h$，两端关于 $f_n$ 的差商与对应的 $f$ 差商之差均不超过 $2\eta_n/h$。令 $n$ 足够大，使此量小于 $\varepsilon/2$，夹逼即得 $|f_n'(x)-f'(x)|<\varepsilon$，且对整个 $[a,b]$ 成立。
+\step{2} 取 $f_n(x)=x^n$（$n\ge1$），它在 $[0,1]$ 上连续且凸，在 $(0,1)$ 上可微；逐点极限为 $f(x)=0$（$0\le x<1$），$f(1)=1$。该极限在内部属于 $C^1$，但在右端点不连续。若一致收敛，则连续函数的一致极限必连续，矛盾。也可取 $x_n=2^{-1/n}\in(0,1)$，有 $|f_n(x_n)-f(x_n)|=1/2$，直接否定一致收敛。
+\proofscore{\scorepart{1}{\criterion{2}{用凸性构造统一割线斜率界}\criterion{2}{有限网格与逐点收敛推出内部一致收敛}}\scorepart{2}{\criterion{2}{构造左右差商夹逼}\criterion{2}{先固定差商步长再取统一函数误差}}\scorepart{3}{\criterion{1}{构造连续凸函数列与端点不连续极限}\criterion{1}{严格否定闭区间一致收敛}}}
+}
+\Q{10}{稀疏参数下的阿贝尔逆向收敛判据}{设实数列 $(a_n)_{n\ge1}$ 满足 $na_n\to0$，$F(r)=\sum_{n=1}^\infty a_nr^n$（$0<r<1$）。设递增正整数列 $(N_j)$ 满足 $N_j\to\infty$ 且 $N_{j+1}/N_j\le C$，并有 $F(\mathrm{e}^{-1/N_j})\to S$。证明 $\sum a_n$ 收敛且和为 $S$。}{
+\step{5} 因 $na_n\to0$，对每个 $r<1$ 幂级数绝对收敛。记 $S_N=\sum_{n=1}^Na_n$，比较
+\[S_N-F(\mathrm{e}^{-1/N})=\sum_{n\le N}a_n(1-\mathrm{e}^{-n/N})-\sum_{n>N}a_n\mathrm{e}^{-n/N}.\]
+任给 $\varepsilon>0$，选 $K$ 使 $n|a_n|\le\varepsilon$ 当 $n\ge K$。首和有限的前 $K-1$ 项趋零；其余由 $1-\mathrm{e}^{-t}\le t$ 控制，绝对值总和至多 $\varepsilon$。尾和绝对值不超过 $(\varepsilon/N)\sum_{n>N}\mathrm{e}^{-n/N}\le\varepsilon$，最后可用单调指数函数的积分比较。故差趋零，特别 $S_{N_j}\to S$。
+\step{5} 对任意充分大的 $N$，选 $N_j\le N<N_{j+1}$。则 $|S_N-S_{N_j}|\le\sup_{n>N_j}n|a_n|\sum_{n=N_j+1}^N1/n\le\sup_{n>N_j}n|a_n|\ln C\to0$。结合子列极限，任意部分和均趋于 $S$。这里有界的相邻指标比值正用于将稀疏子列推广到全序列，不能任意删去。
+\proofscore{\scorepart{1}{\criterion{2}{证明幂级数内部绝对收敛并比较部分和}\criterion{3}{估计有限段与指数尾段差值趋零}}\scorepart{2}{\criterion{3}{利用相邻指标比控制中间部分和差}\criterion{2}{从子列极限推出全序列收敛}}}
+}
+\Q{10}{隐式驻点消元与局部极小的降维判据}{
+设 $f\in C^2$ 于 $(0,0)$ 的邻域，$f_x(0,0)=f_y(0,0)=0$，且 $f_{yy}(0,0)>0$。证明存在局部 $C^1$ 函数 $y=\phi(x)$，满足 $\phi(0)=0$、$f_y(x,\phi(x))=0$。令 $g(x)=f(x,\phi(x))$，证明 $f$ 在原点取得严格局部极小值当且仅当 $g$ 在零点取得严格局部极小值，并求 $g''(0)$。
+}{
+\step{5} 将隐函数定理应用于 $F=f_y$，因为 $F(0,0)=0$ 且 $F_y(0,0)=f_{yy}(0,0)>0$，存在唯一的局部 $C^1$ 分支 $\phi$，并且
+\[
+ \phi'(x)=-\frac{f_{yx}(x,\phi(x))}{f_{yy}(x,\phi(x))}.
+\]
+缩小邻域，可使其中 $f_{yy}\ge c>0$，并使 $(x,\phi(x))$ 与邻近 $(x,y)$ 之间的竖直线段包含在邻域内。沿 $y$ 方向用带积分余项的泰勒公式（一次项因驻点条件为零），得
+\[
+ f(x,y)-g(x)=(y-\phi(x))^2\int_0^1(1-t)
+ f_{yy}(x,\phi(x)+t(y-\phi(x)))\dd t
+ \ge\frac c2(y-\phi(x))^2.
+\]
+\step{5} 若 $g$ 有严格局部极小，则 $x\ne0$ 时 $f(x,y)\ge g(x)>g(0)=f(0,0)$；若 $x=0,y\ne0$，由上述平方下界仍严格大于 $f(0,0)$。反之，若 $f$ 有严格局部极小，则沿连续曲线 $(x,\phi(x))$ 取 $x\ne0$ 即得 $g(x)>g(0)$。又链式法则和驻点条件给 $g'=f_x(x,\phi(x))$，右端为 $C^1$，所以 $g$ 二阶可微，且
+\[
+ g''(0)=f_{xx}(0,0)-\frac{f_{xy}(0,0)^2}{f_{yy}(0,0)}.
+\]
+注意只要求 $\phi\in C^1$，并不需要擅自假定它具有二阶导数。
+\proofscore{\scorepart{1}{\criterion{2}{用隐函数定理构造驻点分支}\criterion{3}{在正二阶偏导邻域建立平方下界}}\scorepart{2}{\criterion{3}{证明严格局部极小的双向等价}\criterion{2}{链式求导计算降维二阶导数}}}
+}
+\Q{15}{三类投影图形的曲面积分转换与分片定向通量}{设 $D\subset\mathbb R^2$ 是有界分片光滑区域，$f$ 在 $\overline D$ 的邻域内为 $C^1$ 函数，$S$ 是曲面 $z=f(x,y)$ 取向上侧。向量场 $\mathbf F=(P,Q,R)$ 在 $S$ 上连续。证明
+\[\iint_S\mathbf F\cdot\mathbf n\dd S=\iint_D(-Pf_x-Qf_y+R)\dd x\dd y,\]
+右端的场分量均在曲面上取值，并说明改取下侧时的变化。写出图形曲面 $x=g(y,z)$ 取法向量 $x$ 分量为正，以及 $y=h(z,x)$ 取法向量 $y$ 分量为正时的对应公式。最后设 $L>0$，圆柱侧面 $x^2+y^2=1$、$0\le z\le L$ 取外侧，证明场 $\mathbf F=(x,0,0)$ 的通量为 $\pi L$，要求按 $yz$ 平面的投影分片计算。}{
+\step{7} 取正则图形参数化 $\mathbf r(x,y)=(x,y,f(x,y))$，两个切向量及其叉积为
+\[\begin{aligned}\mathbf r_x&=(1,0,f_x),\qquad \mathbf r_y=(0,1,f_y),\\\mathbf r_x\times\mathbf r_y&=(-f_x,-f_y,1).\end{aligned}\]
+叉积第三分量为正，故与所选向上侧一致。令 $w=\sqrt{1+f_x^2+f_y^2}$，则 $w>0$，面积元及单位法向量分别为
+\[\dd S=w\dd x\dd y,\qquad \mathbf n=\frac{(-f_x,-f_y,1)}{w}.\]
+第一类曲面积分对方向无要求；第二类曲面积分是以单位法向量的方向余弦为权的第一类曲面积分。具体地，若 $\mathbf n=(n_x,n_y,n_z)$，则
+\[\iint_S(P\dd y\dd z+Q\dd z\dd x+R\dd x\dd y)=\iint_S(Pn_x+Qn_y+Rn_z)\dd S.\]
+代入面积元和法向量，$w$ 约去即得题中平面二重积分公式。所有被积函数在紧曲面上连续，投影区域有界且分片光滑，积分存在。若改取下侧，$\mathbf n$ 改为 $-\mathbf n$，通量整体变号，而 $\dd S$ 不变。
+对 $x=g(y,z)$，用参数 $(y,z)$，切向量叉积为 $(1,-g_y,-g_z)$；对 $y=h(z,x)$，用参数 $(z,x)$，叉积为 $(-h_x,1,-h_z)$。它们分别具有正的 $x$、$y$ 分量。因此，记相应投影区域为 $D_{yz},D_{zx}$，有
+\[\begin{aligned}
+ I_x&=\iint_{D_{yz}}(P-Qg_y-Rg_z)\dd y\dd z,\\
+ I_y&=\iint_{D_{zx}}(-Ph_x+Q-Rh_z)\dd z\dd x.
+\end{aligned}\]
+反向时各自变号。这里参数次序决定叉积方向，不能忽略定向而直接使用面积元。
+\step{8} 圆柱侧面不是 $yz$ 平面上的单值图形。将其按 $x>0$ 和 $x<0$ 分为两片，在 $-1<y<1$、$0\le z\le L$ 上分别写为
+\[x=g_+(y,z)=\sqrt{1-y^2},\qquad x=g_-(y,z)=-\sqrt{1-y^2}.\]
+外法向量是 $(x,y,0)$，所以正半片取 $x$ 分量为正的方向，负半片则须取 $x$ 分量为负的方向。因 $Q=R=0$，两片的外向通量分别为
+\[\begin{aligned}
+ I_+&=\int_0^L\int_{-1}^1g_+(y,z)\dd y\dd z,\\
+ I_-&=-\int_0^L\int_{-1}^1g_-(y,z)\dd y\dd z.
+\end{aligned}\]
+严格而言，先在 $|y|\le 1-\varepsilon$ 的截断图形上使用公式。剩余侧带的面积趋于零（用圆柱参数 $x=\cos\theta,y=\sin\theta$ 可见对应角度区间长度趋于零），且场与单位法向量的内积有界，因此遗漏通量趋于零。令 $\varepsilon\to0^+$ 得上述积分；两条接缝不贡献曲面积分。令 $y=\sin t$，则
+\[\int_{-1}^1\sqrt{1-y^2}\dd y=\int_{-\pi/2}^{\pi/2}\cos^2t\dd t=\frac\pi2.\]
+故 $I_+=I_-=\pi L/2$，相加即 $I=\pi L$。若把负半片也当成正 $x$ 方向，将产生错误的相消结果。
+\proofscore{\scorepart{1}{\criterion{3}{求正向参数叉积、面积元及法向量}\criterion{2}{推导向上投影公式和反向符号}\criterion{2}{写出另两方向公式}}\scorepart{2}{\criterion{3}{正确分片及外法向符号}\criterion{2}{处理投影接缝和截断极限}\criterion{3}{计算两片通量并求和}}}
+}
+\Q{15}{圆环域闭微分形式的环流障碍与势函数分解}{设 $0<a<b$，$D=\{(x,y):a<\sqrt{x^2+y^2}<b\}$，$P,Q\in C^1(D)$ 且 $P_y=Q_x$。证明存在唯一的实数 $c$，使得
+\[
+ P\dd x+Q\dd y=\dd F+c\frac{-y\dd x+x\dd y}{x^2+y^2},\qquad F\in C^2(D).
+\]
+并说明 $c$ 如何由任意一个逆时针同心圆上的积分确定，以及 $F$ 的唯一性。}{
+\step{7} 令 $x=r\cos\theta,y=r\sin\theta$，$a<r<b,\theta\in\mathbb R$。将原微分形式写为 $A(r,\theta)\dd r+B(r,\theta)\dd\theta$，其中
+\[
+\begin{aligned}
+ A&=P(r\cos\theta,r\sin\theta)\cos\theta+Q(r\cos\theta,r\sin\theta)\sin\theta,\\
+ B&=-rP(r\cos\theta,r\sin\theta)\sin\theta+rQ(r\cos\theta,r\sin\theta)\cos\theta.
+\end{aligned}
+\]
+两函数均为 $C^1$ 且关于 $\theta$ 以 $2\pi$ 为周期。由链式法则，$B_r-A_\theta=r(Q_x-P_y)=0$。记 $I(r)=\int_0^{2\pi}B(r,\theta)\dd\theta$，则
+\[
+ I'(r)=\int_0^{2\pi}A_\theta(r,\theta)\dd\theta=A(r,2\pi)-A(r,0)=0.
+\]
+故 $I(r)$ 与半径无关，且就是逆时针半径为 $r$ 的圆周上的原形式积分。角形式 $(-y\dd x+x\dd y)/(x^2+y^2)$ 在极坐标中为 $\dd\theta$；若分解存在，沿此闭曲线积分必得 $I(r)=2\pi c$，故 $c=I(r)/(2\pi)$ 唯一。
+\step{8} 取任意 $r_0\in(a,b)$，在极坐标覆盖域定义
+\[
+ G(r,\theta)=\int_{r_0}^r A(s,0)\dd s+\int_0^\theta[B(r,t)-c]\dd t.
+\]
+由 $B_r=A_\theta$，得 $G_r=A(r,0)+A(r,\theta)-A(r,0)=A(r,\theta)$，且 $G_\theta=B-c$。由于 $I(r)=2\pi c$，有
+\[
+ G(r,\theta+2\pi)-G(r,\theta)=I(r)-2\pi c=0.
+\]
+因此 $G$ 的值不依赖极角的选取，在圆环域上定义了单值函数 $F(x,y)=G(r,\theta)$。每一点附近都可选光滑极角分支，且 $G$ 的两个一阶偏导为 $C^1$，故 $F\in C^2(D)$。局部链式法则给出题中分解。若 $F_1,F_2$ 都满足分解，由 $c$ 唯一知 $\dd(F_1-F_2)=0$。圆环域道路连通，沿任意分段光滑连接路径积分可知二者相差常数。特别地，原形式存在全局势函数当且仅当 $I(r)=0$。
+\proofscore{\scorepart{1}{\criterion{3}{正确写出极坐标形式并证明交叉偏导恒等式}\criterion{2}{证明圆周积分与半径无关}\criterion{2}{由闭路积分确定唯一系数}}\scorepart{2}{\criterion{3}{构造极坐标原函数并核验两个偏导}\criterion{3}{证明周期性及单值光滑下降}\criterion{2}{证明势函数相差常数及零环流判据}}}
+}
+\Q{15}{二次驻点的指数积分渐近}{设 $f\in C^2[0,1]$，$f(0)=f'(0)=0$、$f''(0)=a>0$，且 $f(x)>0$ 当 $0<x\le1$。证明
+\[\lim_{n\to\infty}\sqrt n\int_0^1\mathrm{e}^{-nf(x)}\dd x=\sqrt{\frac{\pi}{2a}}.\]}{
+\step{7} 泰勒公式给出 $f(x)/x^2\to a/2$。任取 $0<\varepsilon<a/2$，选 $\delta>0$ 使 $\alpha_-x^2\le f(x)\le\alpha_+x^2$ 当 $0\le x\le\delta$，其中 $\alpha_\pm=a/2\pm\varepsilon$。在 $[\delta,1]$ 上，连续正函数有正最小值 $m$，故该段乘 $\sqrt n$ 的积分至多 $\sqrt n\mathrm{e}^{-nm}\to0$。
+\step{8} 对第一段用 $t=\sqrt n x$，得到两侧界 $\int_0^{\delta\sqrt n}\mathrm{e}^{-\alpha_+t^2}\dd t$ 与 $\int_0^{\delta\sqrt n}\mathrm{e}^{-\alpha_-t^2}\dd t$。当 $n\to\infty$，两界分别趋于 $\sqrt\pi/(2\sqrt{\alpha_+})$ 与 $\sqrt\pi/(2\sqrt{\alpha_-})$。这里高斯积分可由平方后转极坐标计算（非负积分先在有界区域计算，再利用内外圆盘夹逼取极限）：\[
+ \begin{aligned}
+ \int_{\mathbb R^2}\mathrm{e}^{-\alpha(x^2+y^2)}\dd x\dd y
+ &=2\pi\int_0^\infty r\mathrm{e}^{-\alpha r^2}\dd r\\
+ &=\frac{\pi}{\alpha}.
+ \end{aligned}
+\]。最后令 $\varepsilon\downarrow0$，夹逼得到所证极限。
+\proofscore{\scorepart{1}{\criterion{3}{泰勒展开建立二次型夹逼}\criterion{4}{用正最小值控制远离驻点积分}}\scorepart{2}{\criterion{4}{近端换元并求两个高斯积分极限}\criterion{4}{令误差趋零得精确极限}}}
+}

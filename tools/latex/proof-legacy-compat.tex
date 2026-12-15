@@ -1,0 +1,29 @@
+% The restored original source is never changed: only its display macros.
+\providecommand{\sourcevolume}{calculus}
+\newcommand{\sourcesection}{unassigned}
+\newcommand{\proofkey}[1]{\sourcevolume:\sourcesection:#1}
+\newcommand{\sourcepages}[1]{}
+\newcommand{\variant}[1]{\par\smallskip\noindent\textbf{变式\if\relax\detokenize{#1}\relax\else~#1\fi}\enspace\ignorespaces}
+\newcommand{\checknote}{\par\smallskip\noindent\textcolor{proofmuted}{\textbf{勘误}}\enspace\ignorespaces}
+\newcommand{\prooflabel}[1]{第~#1~题}
+\newcommand{\SourceChapter}[2]{\ProofTopicChapter{#2}}
+\newcommand{\SourceSolutionsDivider}{%
+ \clearpage\section*{本章证明与解析}%
+ \phantomsection\addcontentsline{toc}{section}{本章证明与解析}}
+\newenvironment{ProofSection}[3]{\renewcommand{\sourcesection}{#1}\section{#2}}{\par}
+\newenvironment{SolutionSection}[4]{\renewcommand{\sourcesection}{#1}\subsection*{#3}}{\par}
+\newenvironment{ProofChapterItems}[2]{\renewcommand{\sourcesection}{#1}}{\par}
+\newcommand{\ProofProblem}[3]{%
+ \par\Needspace{8\baselineskip}\addvspace{.85em}%
+ \noindent\hypertarget{orig:q:\proofkey{#1}}{}%
+ {\sffamily\bfseries\color{proofblue}\prooflabel{#1}}\hfill
+ {\sffamily\footnotesize\hyperlink{orig:a:\proofkey{#1}}{查看证明}}\par
+ \begin{ProofStatement}\ProofFormatSubsteps{#3}\end{ProofStatement}%
+}
+\newcommand{\ProofSolution}[2]{%
+ \par\Needspace{8\baselineskip}\addvspace{.8em}%
+ \noindent\hypertarget{orig:a:\proofkey{#1}}{}%
+ {\sffamily\bfseries\color{proofblue}\prooflabel{#1}}\hfill
+ {\sffamily\footnotesize\hyperlink{orig:q:\proofkey{#1}}{返回题目}}\par
+ \ProofAnswerLabel #2\ProofExampleEnd
+}

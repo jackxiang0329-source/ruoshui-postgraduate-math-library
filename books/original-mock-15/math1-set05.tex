@@ -1,0 +1,224 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学一第五套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学一 · 第五套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学一\enspace·\enspace 第五套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设实数列 $a_n$ 满足 $\sum_{n=1}^{\infty}a_n=2$、$\sum_{n=1}^{\infty}a_n^2=3$。约定 $S_0=0,S_n=\sum_{k=1}^n a_k$。则 $\sum_{n=1}^{\infty}a_nS_{n-1}$ 等于}
+\choice{$2$}{$-1/2$}{$1/2$}{$3/2$}
+\medskip
+\question{2}{曲面 $z=x^2+y^2$ 与平面 $x+2y+z=5$ 的交线在点 $(1,1,2)$ 处的切向量可取为}
+\choice{$(4,-3,-2)$}{$(4,-3,2)$}{$(1,2,1)$}{$(2,2,-1)$}
+\medskip
+\question{3}{设 $f$ 在零点邻域可导，$f(0)=f^{\prime}(0)=0$，且 $f(x)+f(-x)=2x^2$。下列结论必成立的是}
+\choice{$f^{\prime\prime}(0)=2$}{$f(x)=x^2$}{$f^{\prime}(x)=2x$}{$f^{\prime}(x)-f^{\prime}(-x)=4x$}
+\medskip
+\question{4}{设 $f$ 在 $[0,1]$ 上连续，$\int_0^1 f(x)\dd x=0$，且 $\int_0^1 xf(x)\dd x>0$。下列结论必成立的是}
+\choice{存在 $0<u<v<1$ 使 $f(u)<0<f(v)$}{$f$ 严格递增}{$f(1)>0$}{$f$ 在 $(0,1)$ 恰有一个零点}
+\medskip
+\question{5}{设 $A$ 为实方阵，满足 $A^2-3A+2I=0$。下列结论必成立的是}
+\choice{$A$ 不可逆}{$A^{-1}=3I-A$}{$A=I$}{$A^{-1}=(3I-A)/2$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $A$ 为三阶实矩阵，且 $A$ 与 $2A$ 相似。下列结论必成立的是}
+\choice{$A=0$}{$\operatorname{rank} A=1$}{$A$ 可相似对角化}{$A$ 的特征多项式为 $\lambda^3$}
+\medskip
+\question{7}{设 $A,B$ 为任意二阶实对称正定矩阵。则下列关系必成立的是}
+\choice{$\det(A+B)=\det A+\det B$}{$\det(A+B)>\det A+\det B$}{$\det(A+B)<\det A+\det B$}{$\det(A+B)=\det A\det B$}
+\medskip
+\question{8}{独立随机变量 $X,Y$ 均取 $0,1,2,3$，对应概率依次为 $1/10,2/10,3/10,4/10$。则 $X+Y$ 为3的整数倍的概率为}
+\choice{$37/100$}{$1/3$}{$31/100$}{$1/2$}
+\medskip
+\question{9}{设 $X,Y$ 独立，$X$ 服从参数为1的指数分布，$Y$ 在 $(0,1)$ 上均匀分布。则 $P(X>Y\mid X+Y>1)$ 等于}
+\choice{$1/2$}{$1-e^{-1}$}{$2/(\sqrt e+1)$}{$e^{-1/2}$}
+\medskip
+\question{10}{随机向量 $(X,Y)$ 的联合密度在单位正方形内部为 $1+(2x-1)(2y-1)$，其余处为0。则 $\operatorname{Cov}(X,Y)=$}
+\choice{$0$}{$1/12$}{$1/36$}{$-1/36$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{当 $x\to+\infty$ 时，曲线 $y=\sqrt{x^2+4x+5}$ 的斜渐近线方程为\ansline。}
+\bigskip
+\question{12}{令 $\Omega=\{(x,y,z):0<x,y,z<1,\ xyz\ge e^{-1}\}$，则 $\displaystyle\iiint_{\Omega}\frac{\dd V}{xyz}=$\ansline。}
+\bigskip
+\question{13}{设 $f(x,y,z)=e^{xy}+yz$。求在 $(1,0,2)$ 处沿 $(2,-1,2)$ 方向的方向导数：\ansline。}
+\bigskip
+\question{14}{设 $F(x)=\int_0^x|t^2-x|\dd t$（$x\ge0$）。则 $F'(1)=$\ansline。}
+\bigskip
+\question{15}{对向量组 $u=(1,1,0)^T,\ v=(1,0,1)^T,\ w=(0,1,1)^T$ 按此顺序进行施密特正交化，不作单位化，且保留第一向量 $u$，则得到的第三个向量为\ansline。}
+\bigskip
+\question{16}{设 $X_1,X_2,X_3$ 独立同分布，密度为 $2x$（$0<x<1$），其余处为0。记 $M$ 为三者的中位数，则 $EM=$\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f\in C^2(\mathbb R)$，且对任意实数 $x$ 有 $f(x+1)-f(x)=2x+1$。\begin{enumerate}\item 证明 $1$ 是 $f^{\prime\prime}$ 的一个周期（不要求为最小正周期），并求 $\int_x^{x+1}f^{\prime\prime}(t)\dd t$。\item 若 $\lim_{x\to+\infty}f^{\prime\prime}(x)$ 存在且有限，求所有满足条件的 $f$。\item 若把第二问的极限条件换成 $f^{\prime\prime}(x)>0$，第二问的结论是否仍成立？给出证明或反例。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $f(x)=x(\pi-x)$（$0\le x\le\pi$）。
+\begin{enumerate}
+\item 将 $f$ 在 $[0,\pi]$ 上展开为余弦级数，求全部傅里叶系数。
+\item 写出该级数在实轴上的和函数与周期性，说明端点处的取值。
+\item 分别取 $x=0,\pi/2$，求 $\sum_{k=1}^{\infty}1/k^2$ 和 $\sum_{k=1}^{\infty}(-1)^{k-1}/k^2$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）对实参数 $a$，设 $F(x,y)=\ln(1+x^2+y^2)-a\ln[1+(x-y)^2]$，定义域为 $\mathbb R^2$。\begin{enumerate}\item 求全部驻点（以 $a$ 分类）。\item 按 $a$ 分类讨论 $F$ 是否存在有限常数下界；若存在，求最佳下界，并判断等号能否成立及全部取等点。\item 判定原点何时为严格局部极小点、何时不是极值点。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设立体 $\Omega$ 为两圆柱体 $x^2+y^2\le1$ 与 $x^2+z^2\le1$ 的交集。\begin{enumerate}\item 求 $\Omega$ 的体积。\item 求 $\Omega$ 的边界总面积，并说明为何两个柱面片的面积可以直接相加。\item 计算 $\displaystyle\iiint_\Omega(y^2+z^2)\dd V$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）令 $D=\operatorname{diag}(1,1,3)$，$d\in\mathbb R$。研究满足
+\[
+X+X^T=2D,\qquad X^TX=XX^T,\qquad \det X=d
+\]
+的三阶实矩阵 $X$。
+\begin{enumerate}
+\item 证明 $X$ 必具有形式 $\begin{pmatrix}1&-t&0\\t&1&0\\0&0&3\end{pmatrix}$，其中 $t\in\mathbb R$。
+\item 求存在解的全部 $d$，并写出每种情形的全部矩阵 $X$。
+\item 当有解时，在 $x^Tx=1$ 的条件下，求 $(Xx)^T(Xx)$ 的最大、最小值及全部取等向量（按 $d$ 分类）。
+\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设随机变量 $(X,Y)$ 的联合概率密度为
+\[f(x,y)=\begin{cases}cx,&0<x<y<1,\\0,&\text{其他}.\end{cases}\]
+\begin{enumerate}\item 求常数 $c$ 及 $X,Y$ 的边缘概率密度。\item 对 $0<y<1$，求 $X$ 关于 $Y=y$ 的条件概率密度，并求 $P(X<y/2\mid Y=y)$。\item 设 $W=Y-X$，求 $W$ 的分布函数、概率密度及数学期望。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &C&B&D&A&D&D&B&A&C&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$y=x+2$&$1/6$&$-1$&$1$&$(-2/3,2/3,2/3)^T$&$24/35$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}C。对每个 $n$，$S_n^2-S_{n-1}^2=2a_nS_{n-1}+a_n^2$。先作有限求和，得 $\sum_{n=1}^N a_nS_{n-1}=\tfrac12(S_N^2-\sum_{n=1}^N a_n^2)$。两个右端量均有有限极限，故原级数收敛且和为 $(4-3)/2=1/2$。不需要交换无穷求和次序，也不需要假定 $\sum |a_n|$ 收敛。}
+\medskip
+\answer{2}{\textbf{答案：}B。该点满足两曲面方程；两法向量分别为 $(2,2,-1)$ 与 $(1,2,1)$，不平行。交线切向量与两法向量均垂直，取叉积 $(4,-3,2)$，其与二法向量内积分别为 $8-6-2=0$ 与 $4-6+2=0$。其余三个向量至少不满足一个正交条件。}
+\medskip
+\answer{3}{\textbf{答案：}D。对恒等式求导得 $f^{\prime}(x)-f^{\prime}(-x)=4x$。取 $f(x)=x^2+x|x|$，它可导，零点导数为0，满足题设，但 $f^{\prime}(x)=2x+2|x|$，故二阶导数在原点不存在，且 B、C 不恒成立。}
+\medskip
+\answer{4}{\textbf{答案：}A。设不存在这样的 $u,v$。由积分为0及第二条件，$f$ 必同时取正、负值，且在内部也有正、负值。令 $G(x)=\int_0^x f(t)\dd t$，则 $G(0)=G(1)=0$。若某个 $0<x<1$ 有 $G(x)<0$，由连续性必存在 $0<u<x$ 使 $f(u)<0$。由反设，对于每个 $x<v<1$ 均有 $f(v)\le0$，于是 $G(1)=G(x)+\int_x^1 f(t)\dd t<0$，矛盾。故 $G(x)\ge0$ 在整个区间成立。分部积分得
+\[
+\int_0^1 xf(x)\dd x=[xG(x)]_0^1-\int_0^1G(x)\dd x\le0,
+\]
+与条件矛盾。取 $f(x)=(x-1/2)x(1-x)$，满足条件但端点为0且不严格递增。另取 $f(x)=\sin(4\pi x+\pi)=-\sin4\pi x$，积分为0而一阶矩为 $1/(4\pi)>0$，有多个内部零点。}
+\medskip
+\answer{5}{\textbf{答案：}D。由题设 $A(3I-A)=2I$，可知 $A$ 可逆，逆矩阵为 $(3I-A)/2$。取 $A=2I$ 可排除后两个错误的矩阵等式；不可逆的说法与前述结论矛盾。}
+\medskip
+\answer{6}{\textbf{答案：}D。记 $p(\lambda)=\det(\lambda I-A)=\lambda^3+b\lambda^2+c\lambda+d$。相似性给出 $p(\lambda)=\det(\lambda I-2A)=8p(\lambda/2)$。比较系数，得 $b=2b,c=4c,d=8d$，故 $b=c=d=0$。零矩阵排除 B；取 $A$ 仅在 $(1,2)$ 位置为1，其余为0，则由可逆对角矩阵 $P=\operatorname{diag}(1,2,1)$ 得 $P^{-1}AP=2A$，但 $A\ne0$ 且只有特征值0，若可对角化必为零矩阵，排除 A、C。}
+\medskip
+\answer{7}{\textbf{答案：}B。记 $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$、$B=\begin{pmatrix}d&e\\e&f\end{pmatrix}$。正定性给出 $a,c,d,f>0$、$|b|<\sqrt{ac},|e|<\sqrt{df}$。展开得 $\det(A+B)-\det A-\det B=af+cd-2be$。由于 $af+cd\ge2\sqrt{acdf}>2|be|$，差严格为正。取 $A=B=I_2$ 可排除 D。}
+\medskip
+\answer{8}{\textbf{答案：}A。按除以3的余数分类，余数 $0,1,2$ 的概率分别为 $1/2,1/5,3/10$。和为3的整数倍当且仅当余数对为 $(0,0),(1,2),(2,1)$。由独立性，概率为 $1/4+2(1/5)(3/10)=37/100$。}
+\medskip
+\answer{9}{\textbf{答案：}C。分母为 $\int_0^1 e^{-(1-y)}\dd y=1-e^{-1}$。分子中 $X>\max(y,1-y)$，两约束在 $y=1/2$ 交换，故概率为 $\int_0^{1/2}e^{-(1-y)}\dd y+\int_{1/2}^1 e^{-y}\dd y=2(e^{-1/2}-e^{-1})$。相除得 $2/(\sqrt e+1)$。}
+\medskip
+\answer{10}{\textbf{答案：}C。密度非负且积分为1；因 $\int_0^1(2t-1)\dd t=0$，两个边缘均为均匀分布。故 $EX=EY=1/2$，而 $E(XY)=1/4+[\int_0^1 t(2t-1)\dd t]^2=1/4+1/36$，相减得 $1/36$。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$y=x+2$。设斜渐近线为 $y=kx+b$。当 $x\to+\infty$ 时，$k=\lim y/x=1$。又\[b=\lim_{x\to+\infty}(\sqrt{x^2+4x+5}-x)=\lim_{x\to+\infty}\frac{4x+5}{\sqrt{x^2+4x+5}+x}=2.\]故所求直线为 $y=x+2$。}
+\medskip
+\answer{12}{\textbf{答案：}$1/6$。在三次累次积分中分别令\[u=-\ln x,\qquad v=-\ln y,\qquad w=-\ln z.\]于是 $\dd x\dd y\dd z/(xyz)$ 化为 $\dd u\dd v\dd w$（反向积分限已调整）。区域变为 $u,v,w>0,u+v+w\le1$，故结果为\[\int_0^1\int_0^{1-u}(1-u-v)\dd v\dd u=1/6.\]边界不影响积分。}
+\medskip
+\answer{13}{\textbf{答案：}$-1$。该点的梯度为 $(0,3,0)$，所给向量的单位方向向量为 $(2,-1,2)/3$，故方向导数为 $(0,3,0)\cdot(2,-1,2)/3=-1$。}
+\medskip
+\answer{14}{\textbf{答案：}$1$。当 $0\le x\le1$ 时，$F=x^2-x^3/3$；当 $x>1$ 时，在 $t=\sqrt{x}$ 处分段，得到 $F=x^3/3-x^2+4x^{3/2}/3$。两段函数在1处连续，左右导数均为1，故 $F'(1)=1$。}
+\medskip
+\answer{15}{\textbf{答案：}$(-2/3,2/3,2/3)^T$。第一向量为 $u$，第二向量为\[v_2=v-\frac{u^Tv}{u^Tu}u=(1/2,-1/2,1)^T.\]由于 $w^Tu=1,w^Tv_2=1/2,v_2^Tv_2=3/2$，第三向量为\[w_3=w-\frac12u-\frac13v_2=(-2/3,2/3,2/3)^T.\]两次内积均为零，且 $w_3\ne0$，符合正交化要求。}
+\medskip
+\answer{16}{\textbf{答案：}$24/35$。在 $0<t<1$ 上，$F(t)=t^2$。中位数不超过 $t$ 当且仅当至少两项不超过 $t$，故 $F_M(t)=3t^4(1-t^2)+t^6=3t^4-2t^6$，密度为 $12t^3(1-t^2)$。所以 $EM=12(1/5-1/7)=24/35$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）对给定等式求导两次，得到 $f^{\prime}(x+1)-f^{\prime}(x)=2$、$f^{\prime\prime}(x+1)=f^{\prime\prime}(x)$，故 $1$ 是 $f^{\prime\prime}$ 的一个周期，且由微积分基本定理，所求积分恒为2。（3分）\par （2）设该极限为 $L$。固定任意 $x$，当正整数 $n\to\infty$ 时 $f^{\prime\prime}(x)=f^{\prime\prime}(x+n)\to L$，故 $f^{\prime\prime}\equiv L$。由第一问知 $L=2$，两次积分得 $f(x)=x^2+bx+c$。代入差分方程得 $2x+1+b=2x+1$，故 $b=0$。全部解为 $f(x)=x^2+c$，$c\in\mathbb R$；反向代入满足全部条件。（5分）\par （3）不成立。取 $f(x)=x^2+\sin(2\pi x)/(4\pi^2)$，周期项在差分中抵消，且 $f^{\prime\prime}=2-\sin(2\pi x)\ge1>0$，但函数不为 $x^2+c$。这说明严格凸性不足以替代二阶导数的极限条件。（2分）}
+\bigskip
+\answer{18}{（1）作偶延拓再作 $2\pi$ 周期延拓。按余弦级数 $a_0/2+\sum_{n=1}^{\infty}a_n\cos nx$ 的系数公式，
+\[
+a_0=\frac2\pi\int_0^\pi x(\pi-x)\dd x=\frac{\pi^2}{3}.
+\]
+对 $n\ge1$，两次分部积分得
+\begin{align*}
+a_n&=\frac2\pi\int_0^\pi x(\pi-x)\cos nx\dd x\\
+&=-\frac{2}{n^2}\bigl(1+(-1)^n\bigr).
+\end{align*}
+所以奇数项系数为零，$a_{2k}=-1/k^2$。（5分）
+\par （2）延拓函数在 $[-\pi,\pi]$ 上为 $F(x)=|x|(\pi-|x|)$，再按 $2\pi$ 周期延拓。它连续且分段光滑，满足狄利克雷条件，故级数在每点均收敛于 $F(x)$，特别在 $x=0,\pm\pi$ 时和为零。因此
+\[
+F(x)=\frac{\pi^2}{6}-\sum_{k=1}^{\infty}\frac{\cos(2kx)}{k^2}.
+\]
+（3分）
+\par （3）取 $x=0$ 得 $\sum_{k=1}^{\infty}1/k^2=\pi^2/6$。取 $x=\pi/2$，由 $F(\pi/2)=\pi^2/4$ 及 $\cos(k\pi)=(-1)^k$，得
+\[
+\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k^2}=\frac{\pi^2}{12}.
+\]
+（4分）}
+\bigskip
+\clearpage
+\answer{19}{（1）取正交坐标 $u=(x+y)/\sqrt2,v=(x-y)/\sqrt2$，则 $F=\ln(1+u^2+v^2)-a\ln(1+2v^2)$。有 $F_u=2u/(1+u^2+v^2)$，驻点须 $u=0$。此时记 $g(v)=\ln(1+v^2)-a\ln(1+2v^2)$，\[g^{\prime}(v)=\frac{2v[1-2a+2(1-a)v^2]}{(1+v^2)(1+2v^2)}.\]原点恒为驻点。非零驻点存在当且仅当 $1/2<a<1$，为 $u=0,v=\pm\sqrt{(2a-1)/(2(1-a))}$，对应 $x=v/\sqrt2,y=-v/\sqrt2$。（4分）\par （2）固定 $v$ 时 $F\ge g(v)$，等号仅在 $u=0$ 成立。$g$ 为偶函数。若 $a\le1/2$，则 $g^{\prime}(v)>0$（$v>0$），唯一最小值为0，在原点取得。若 $1/2<a<1$，则在 $v>0$ 上先减后增，唯一正最小点为 $v_0=\sqrt{(2a-1)/(2(1-a))}$；故最小值为\[g(v_0)=\ln\frac{1}{2(1-a)}-a\ln\frac{a}{1-a},\]恰在第一问的两非零驻点取得。若 $a=1$，则 $g(v)=\ln[(1+v^2)/(1+2v^2)]>-\ln2$，且当 $|v|\to\infty$ 趋于 $-\ln2$，故最佳下界为 $-\ln2$，但等号不能成立。若 $a>1$，令 $|v|\to\infty$，有 $g(v)=2(1-a)\ln|v|-a\ln2+o(1)\to-\infty$，故无下界。（6分）\par （3）当 $a\le1/2$ 时，由第二问原点是唯一全局极小点，因而为严格局部极小点。当 $a>1/2$ 时，$g$ 在零点右邻域严格递减，沿 $u=0$ 有负值；沿 $v=0$、$u\ne0$ 有 $F=\ln(1+u^2)>0$。任意邻域有两种符号的增量，故原点不是极值点。（2分）}
+\bigskip
+\answer{20}{（1）固定 $-1\le x\le1$，令 $h=\sqrt{1-x^2}$，截面为 $-h\le y,z\le h$ 的正方形，面积 $4h^2$，故 $V=4\int_{-1}^1(1-x^2)\dd x=16/3$。（3分）\par （2）边界由两个柱面片组成：$S_1:x^2+y^2=1,\ |z|\le\sqrt{1-x^2}$；$S_2:x^2+z^2=1,\ |y|\le\sqrt{1-x^2}$。任一点若两不等式均严格则为内部点；若至少一个等式成立则为边界点。参数化 $S_1$：$x=\cos\theta,y=\sin\theta$、$-|\sin\theta|\le z\le|\sin\theta|$、$0\le\theta\le2\pi$，面积元为 $\dd\theta\dd z$，故 $|S_1|=2\int_0^{2\pi}|\sin\theta|\dd\theta=8$。交换 $y,z$ 得 $|S_2|=8$。交集在 $S_1$ 参数域中为上下端点曲线，无二维面积，故边界总面积为16。（6分）\par （3）截面内对称性给出\[\int_{-h}^h\int_{-h}^h(y^2+z^2)\dd y\dd z=\frac{8h^4}{3}.\]于是三重积分为 $\frac83\int_{-1}^1(1-x^2)^2\dd x=128/45$。（3分）}
+\bigskip
+\clearpage
+\answer{21}{（1）由第一式写 $X=D+K$，其中 $K^T=-K$。展开第二式，得
+\[
+X^TX-XX^T=2(DK-KD)=0.
+\]
+设 $K=(k_{ij})$，则 $(DK-KD)_{ij}=(D_{ii}-D_{jj})k_{ij}$。由于 $D_{11}=D_{22}=1,D_{33}=3$，必有 $k_{13}=k_{23}=k_{31}=k_{32}=0$。反对称性还给出对角元均为零，故 $K_{21}=-K_{12}=t$，即得所述形式。反之任意实数 $t$ 产生的矩阵均满足前两式。（4分）
+\par （2）由该形式，$\det X=3(1+t^2)$。所以存在解当且仅当 $d\ge3$。若 $d=3$，唯一解为 $X=D$；若 $d>3$，分别取 $t=\sqrt{d/3-1}$ 与 $t=-\sqrt{d/3-1}$，得到恰好两个不同的矩阵。$d<3$ 时无解。上述枚举穷尽第一问的所有形式。（3分）
+\par （3）直接计算得 $X^TX=\operatorname{diag}(1+t^2,1+t^2,9)=\operatorname{diag}(d/3,d/3,9)$。设 $x=(x_1,x_2,x_3)^T$，则
+\[
+(Xx)^T(Xx)=d/3+(9-d/3)x_3^2.
+\]
+在单位球面上 $x_3^2$ 可遍取 $[0,1]$。若 $3\le d<27$，最大值9在且仅在 $x=\pm e_3$ 取得；最小值 $d/3$ 在且仅在 $x_3=0$ 的单位向量取得。若 $d=27$，恒为9，全部单位向量同时达到最大、最小值。若 $d>27$，最大值 $d/3$ 在且仅在 $x_3=0$ 的单位向量取得；最小值9在且仅在 $x=\pm e_3$ 取得。这里 $e_3=(0,0,1)^T$。（5分）}
+\bigskip
+\answer{22}{（1）由归一化条件 $c\int_0^1\int_0^y x\dd x\dd y=c/6=1$，得 $c=6$。边缘密度为
+\[f_X(x)=6x(1-x)\quad(0<x<1),\qquad f_Y(y)=3y^2\quad(0<y<1),\]
+其余处均为零。（4分）
+\par （2）当 $0<y<1$ 时，条件密度为
+\[f_{X\mid Y}(x\mid y)=\begin{cases}2x/y^2,&0<x<y,\\0,&\text{其他}.\end{cases}\]
+因而 $P(X<y/2\mid Y=y)=\int_0^{y/2}2x/y^2\dd x=1/4$。（3分）
+\par （3）由联合密度可知 $0<W<1$ 几乎必然成立。对 $0<w<1$，
+\begin{align*}P(W>w)&=\int_0^{1-w}\int_{x+w}^1 6x\dd y\dd x\\&=\int_0^{1-w}6x(1-w-x)\dd x=(1-w)^3.\end{align*}
+故
+\[F_W(w)=\begin{cases}0,&w\le0,\\1-(1-w)^3,&0<w<1,\\1,&w\ge1.\end{cases}\]
+求导得 $f_W(w)=3(1-w)^2$（$0<w<1$），其余处为零。于是
+\[E(W)=\int_0^1 3w(1-w)^2\dd w=\frac14.\]
+（5分）}
+\bigskip
+\end{document}

@@ -1,0 +1,689 @@
+% >>> SOURCE chapters/高等数学/109-精选试题函数极限连续原PDF125页.tex
+% 《2023汤家凤接力题典1800数学二》精选试题，原PDF物理125页，题1—16。
+\section{精选试题·函数、极限与连续（物理125页）}
+\problem{精选试题函数极限连续1}{125}
+设 $f(x)=\sqrt{x+|x|}$，求 $f[f(x)]$。
+\end{tcolorbox}
+\begin{solution}
+因 $f(x)\ge0$，有 $f(f(x))=\sqrt{2f(x)}$，故 $\boxed{f[f(x)]=\sqrt{2\sqrt{x+|x|}}}$，定义域为全体实数。
+\end{solution}
+
+\problem{精选试题函数极限连续2}{125}
+设 $a>0,b>0$，求 $\displaystyle\lim_{x\to0}\left(\frac{a^x+b^x}{2}\right)^{3/x}$。
+\end{tcolorbox}
+\begin{solution}
+取对数并用 $a^x=1+x\ln a+o(x)$、$b^x=1+x\ln b+o(x)$，得对数极限为 $\frac32(\ln a+\ln b)$。故答案 $\boxed{(ab)^{3/2}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续3}{125}
+若 $x\to0$ 时，$(1-ax^2)^{1/4}-1$ 与 $x\sin x$ 是等价无穷小，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+任取固定实数 \(a\)，在 \(x=0\) 附近 \(1-ax^2>0\)，且
+\((1-ax^2)^{1/4}-1=-ax^2/4+O(x^4)\)。另一方面，\(x\sin x=x^2+O(x^4)\)。
+所以两者之比趋于 \(-a/4\)，包括 \(a=0\) 时的情形。
+它们等价当且仅当 \(-a/4=1\)，即 \(\boxed{a=-4}\)。
+\end{solution}
+
+\problem{精选试题函数极限连续4}{125}
+当 $x\to0$，$3x-4\sin x+\sin x\cos x$ 与 $x^n$ 为同阶无穷小，求 $n$。
+\end{tcolorbox}
+\begin{solution}
+利用 $\sin x=x-x^3/6+x^5/120+O(x^7)$、$\sin x\cos x=\frac12\sin2x=x-\frac23x^3+\frac2{15}x^5+O(x^7)$，一、三次项抵消，首项为 $\frac1{10}x^5$。所以 $\boxed{n=5}$。
+亦可对 \(F(x)=3x-4\sin x+\sin x\cos x\) 求导，得
+\(F'(x)=3-4\cos x+\cos 2x=2(1-\cos x)^2\)。
+由 \(F(0)=0\) 积分，使用 \(2(1-\cos t)^2=t^4/2+O(t^6)\)，亦得 \(F(x)=x^5/10+O(x^7)\)。
+\end{solution}
+
+\problem{精选试题函数极限连续5}{125}
+当 $x\to(1/2)^+$，$\pi-3\arccos x\sim a(x-\frac12)^b$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$\arccos\frac12=\pi/3$，且 $(\arccos x)'|_{x=1/2}=-2/\sqrt3$，故
+$\pi-3\arccos x=2\sqrt3(x-\frac12)+o(x-\frac12)$。答案 $\boxed{a=2\sqrt3,\ b=1}$。
+\end{solution}
+
+\problem{精选试题函数极限连续6}{125}
+当 $x\to0$，$\ln\cos(ax)\sim-2x^b$（$a>0$），求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$\ln\cos(ax)=-a^2x^2/2+O(x^4)$，比较系数与阶数，得 $\boxed{a=2,\ b=2}$。
+确定 \(b\) 时，可先在右侧比较。因首项系数非零，\(x^{2-b}\) 有有限非零极限只能是 \(b=2\)，
+此时两侧均有定义。再比较二次项系数得 \(a^2=4\)，由 \(a>0\) 取 \(a=2\)。
+\end{solution}
+
+\problem{精选试题函数极限连续7}{125}
+若 $\displaystyle\lim_{x\to\infty}\left(\frac{x+a}{x-a}\right)^x=9$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+取对数：$x[\ln(1+a/x)-\ln(1-a/x)]\to2a$。故 $e^{2a}=9$，$\boxed{a=\ln3}$。
+对固定 \(a\)，当 \(x>|a|\) 时底数为正，且 \(x-a\ne0\)，因此上述对数在求极限时有定义。
+\end{solution}
+
+\problem{精选试题函数极限连续8}{125}
+若 $\displaystyle\lim_{x\to0}\frac{a\tan x+b(1-\cos x)}{\ln(1-2x)+c(1-e^{-x^2})}=2$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+分子 $=ax+O(x^2)$，分母 $=-2x+O(x^2)$，故极限 $-a/2=2$，$\boxed{a=-4}$。
+对任意固定的 \(c\)，分母除以 \(x\) 趋于 \(-2\)，故在足够小的去心邻域不为零。
+得到 \(a=-4\) 后，不论固定的 \(b,c\) 取何值，所给极限均为 \(2\)。
+\end{solution}
+
+\problem{精选试题函数极限连续9}{125}
+求 $\displaystyle\lim_{x\to0^+}(\cot x)^{2\sin x}$。
+\end{tcolorbox}
+\begin{solution}
+取对数得 $2\sin x\ln(\cot x)\sim2x\ln(1/x)\to0$，所以原极限为 $\boxed1$。
+
+对充分小的 \(x>0\)，\(\cot x>0\)。由 \(x\cot x\to1\)，
+\(\ln(\cot x)=\ln(1/x)+\ln(x\cot x)\)，第二项趋零。
+第一项乘上 \(\sin x\) 后也趋零，因为 \(x\ln(1/x)\to0\)
+且 \(\sin x/x\to1\)。
+\end{solution}
+
+\problem{精选试题函数极限连续10}{125}
+设 $f(x)=a^x$（$a>0,a\ne1$），求 $\displaystyle\lim_{n\to\infty}\frac{\ln[f(1)f(2)\cdots f(n)]}{n^2}$。
+\end{tcolorbox}
+\begin{solution}
+$\ln\prod_{k=1}^nf(k)=\sum_{k=1}^nk\ln a=\frac{n(n+1)}2\ln a$。除以 $n^2$ 后趋于 $\boxed{\frac12\ln a}$。
+\end{solution}
+
+\problem{精选试题函数极限连续11}{125}
+设 $a>0$，若
+$\displaystyle\lim_{x\to0}\frac1{x-\sin x}\int_0^x\frac{t^2}{\sqrt{a+t}}dt
+=\lim_{x\to\pi/6}\left[\sin\left(\frac\pi6-x\right)\tan3x\right]$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+当 \(|x|<a/2\) 时，对积分区间中的 \(t\)，由均值定理有
+\(1/\sqrt{a+t}=1/\sqrt a+O(|t|)\)，其中常数可取成只依赖 \(a\)。
+故有向积分为 \(x^3/(3\sqrt a)+O(|x|^4)\)。
+再用 \(x-\sin x=x^3/6+O(x^5)\)，得左边极限 \(2/\sqrt a\)。右边令 $h=\pi/6-x$，有 $\sin h\tan(\pi/2-3h)=\sin h\cot3h\to1/3$。因此 $2/\sqrt a=1/3$，得 $\boxed{a=36}$。
+\end{solution}
+
+\problem{精选试题函数极限连续12}{125}
+计算 $\displaystyle\lim_{x\to0}\int_0^x\frac{e^{-(tx)^2}-1}{x^5}\,dt$。
+\end{tcolorbox}
+\begin{solution}
+在积分区间 $0\le|t|\le|x|$ 一致有 $e^{-t^2x^2}-1=-t^2x^2+O(t^4x^4)$。于是
+$\frac1{x^5}\int_0^x(-t^2x^2)\,dt=-\frac13$，余项为 $O(x^4)$，故 $\boxed{-1/3}$。
+也可用 \(t=xu\)，对正负两侧都得到
+\[
+\int_0^1\frac{e^{-x^4u^2}-1}{x^4}\,\mathrm du .
+\]
+由 \(1-e^{-v}\le v\)（\(v\ge0\)），被积函数绝对值不超过 \(u^2\)，可直接复核极限为 \(-1/3\)。
+\end{solution}
+
+\problem{精选试题函数极限连续13}{125}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{\ln(1+k/n)}{n+k/n}$。
+\end{tcolorbox}
+\begin{solution}
+每项写为 $\frac1n\frac{\ln(1+k/n)}{1+k/n^2}$。因分母校正一致趋于1，这是 $\ln(1+t)$ 在 $[0,1]$ 上的黎曼和，极限
+$\int_0^1\ln(1+t)dt=\boxed{2\ln2-1}$。
+具体地，\(0\le k/n^2\le1/n\)、\(0\le\ln(1+k/n)\le\ln2\)，
+故原和与 \(\frac1n\sum_{k=1}^n\ln(1+k/n)\) 的差的绝对值不超过 \(\ln2/n\)。
+\end{solution}
+
+\problem{精选试题函数极限连续14}{125}
+计算 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{nx^{n-1}}{1+x}\,dx$。
+\end{tcolorbox}
+\begin{solution}
+在 $[0,1]$ 上，
+$0\le(1+x)^{-1}-\tfrac12=(1-x)/[2(1+x)]\le(1-x)/2$。
+因 $\int_0^1 nx^{n-1}\,dx=1$，故原积分与 $\tfrac12$ 的差介于
+$0$ 和 $\tfrac12\int_0^1 nx^{n-1}(1-x)\,dx=1/[2(n+1)]$ 之间。
+令 $n\to\infty$ 即得 $\boxed{\tfrac12}$。
+\end{solution}
+
+\problem{精选试题函数极限连续15}{125}
+设 $f(x)=\displaystyle\lim_{n\to\infty}\frac{(n-1)x}{nx^2+1}$，求其间断点。
+\end{tcolorbox}
+\begin{solution}
+当 $x\ne0$，分子分母同除以 $n$，极限为 $1/x$；而 $x=0$ 时每项为0，$f(0)=0$。所以 $f(x)=1/x$（$x\ne0$），$f(0)=0$，唯一间断点为 $\boxed{x=0}$。
+
+在 \(0\) 的左侧，\(1/x\to-\infty\)，在右侧 \(1/x\to+\infty\)。
+因此这个间断点属于第二类中的无穷间断点。
+\end{solution}
+
+\problem{精选试题函数极限连续16}{125}
+设 $f(x)=\frac{\int_0^{\sin^2x}\ln(1+t)\,dt}{e^{2x^2}-2e^{x^2}+1}$（$x\ne0$），令 $f(0)=A$ 使其连续，求 $A$。
+\end{tcolorbox}
+\begin{solution}
+由 $\ln(1+t)=t+O(t^2)$，
+$\int_0^{\sin^2x}\ln(1+t)dt=\frac12\sin^4x+O(x^6)\sim x^4/2$。
+分母 $(e^{x^2}-1)^2\sim x^4$，故 $\boxed{A=1/2}$。
+当 \(x\ne0\)，\(e^{x^2}>1\)，分母严格为正。
+分子余项来自 \(\int_0^{\sin^2 x}O(t^2)\,\mathrm dt=O(\sin^6 x)\)，
+因此上述展开在原点两侧均成立。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/109-精选试题函数极限连续原PDF125页.tex
+
+
+% >>> SOURCE chapters/高等数学/110-精选试题函数极限连续原PDF126页.tex
+% 《2023汤家凤1800数学二》精选试题函数极限连续第17—30题，源PDF物理126页。
+\section{精选试题·函数、极限与连续（物理126页）}
+\problem{精选试题函数极限连续17}{126}
+下列为奇函数的是（\quad）。
+（A）$f(x)=\begin{cases}x,&|x|>1\\1,&0\le x\le1\\-1,&-1<x<0\end{cases}$；
+（B）$\varphi(x)=\begin{cases}x,&|x|\ge1\\1,&0\le x<1\\-1,&-1<x<0\end{cases}$；
+（C）$g(x)=\begin{cases}e^x,&x\ge0\\-e^{-x},&x<0\end{cases}$；
+（D）$h(x)=\begin{cases}e^x,&x>0\\0,&x=0\\-e^{-x},&x<0.\end{cases}$
+\end{tcolorbox}
+\begin{solution}
+奇函数必须满足 $h(0)=0$ 且 $h(-x)=-h(x)$。选项（A）（B）（C）在原点值为1，均不可能是奇函数；（D）对 $x>0$ 有 $h(-x)=-e^x=-h(x)$，且原点为零。故选 $\boxed{\mathrm D}$。
+（A）还遗漏了 \(x=-1\)，定义域本身也不关于原点对称。
+（D）的定义域为全体实数，对负数的等式由正数情形换号即得。
+\end{solution}
+
+\problem{精选试题函数极限连续18}{126}
+当 $x\to0$ 时，$e^x-(ax^2+bx+1)$ 是 $x^2$ 的高阶无穷小，求选项：（A）$a=1/2,b=1$；（B）$a=1,b=1$；（C）$a=-1/2,b=1$；（D）$a=-1,b=1$。
+\end{tcolorbox}
+\begin{solution}
+由 $e^x=1+x+\frac12x^2+O(x^3)$，差为 $(1-b)x+(\frac12-a)x^2+O(x^3)$。要为 $o(x^2)$，需同时消去一、二次项，得 $\boxed{a=1/2,b=1}$，选 A。
+\end{solution}
+
+\problem{精选试题函数极限连续19}{126}
+设 $\alpha=\int_0^{5x}\frac{\sin t}{t}\,dt$、$\beta=\int_0^{\sin x}(1+t)^{1/t}\,dt$。当 $x\to0$ 时，$\alpha$ 是 $\beta$ 的（A）低阶；（B）高阶；（C）等价；（D）同阶但非等价无穷小。
+\end{tcolorbox}
+\begin{solution}
+由于 $\sin t/t\to1$、$(1+t)^{1/t}\to e$，有 $\alpha\sim5x$、$\beta\sim ex$，故 $\alpha/\beta\to5/e\ne1$。选 $\boxed{\mathrm D}$。
+两被积函数在零点分别按 \(1,e\) 连续延拓。
+若连续函数 \(g\) 在零点的值为 \(L\)，则
+\(\big|\int_0^u(g(t)-L)\,\mathrm dt\big|\le |u|\sup_{|t|\le |u|}|g(t)-L|=o(|u|)\)。
+取 \(u=5x,\sin x\) 即得上述双侧等价。
+\end{solution}
+
+\problem{精选试题函数极限连续20}{126}
+当 $x\to0$，$x-\sin x$ 是 $x^2$ 的（A）低阶；（B）高阶；（C）等价；（D）同阶但非等价无穷小。
+\end{tcolorbox}
+\begin{solution}
+$x-\sin x=\frac16x^3+O(x^5)=o(x^2)$，因此为高阶无穷小，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{精选试题函数极限连续21}{126}
+设 $y=f(x)$ 由 $\cos(xy)+\ln y-x=1$ 确定，求
+$\displaystyle\lim_{n\to\infty}n[f(2/n)-1]$。
+（A）$2$；（B）$1$；（C）$-1$；（D）$-2$。
+\end{tcolorbox}
+\begin{solution}
+令 $F(x,y)=\cos(xy)+\ln y-x-1$。由 $F(0,y)=0$ 得 $y=1$；
+$F_y(0,1)=1\ne0$，故 $(0,1)$ 附近存在唯一光滑隐函数，
+且 $f'(0)=-F_x(0,1)/F_y(0,1)=1$。
+因此 $f(h)=1+h+o(h)$，取 $h=2/n$ 得所求极限为 $\boxed{2}$，选（A）。
+由原方程，任一 \(y>0\) 的解都满足 \(\ln y=1+x-\cos(xy)\)，所以 \(e^x\le y\le e^{2+x}\)。
+对足够小的 \(|x|\)，所有解因此落在某个有界正区间内。
+再由 \(1-\cos(xy)\le(xy)^2/2\) 得 \(\ln y\to0\)，故任一解在 \(x\to0\) 时都趋于 \(1\)，
+终将落入隐函数定理给出的唯一解支。
+\end{solution}
+
+\problem{精选试题函数极限连续22}{126}
+设 $f(x)=e^{x^2}$，$f[\varphi(x)]=1-x$，且 $\varphi(x)\ge0$，求 $\varphi(x)$。
+\end{tcolorbox}
+\begin{solution}
+$e^{(\varphi(x))^2}=1-x$，取对数得 $\varphi(x)^2=\ln(1-x)$。由 $\varphi(x)\ge0$，所以 $\boxed{\varphi(x)=\sqrt{\ln(1-x)}}$，实数定义域为 $x\le0$。
+且对每个 \(x\le0\)，代回原式得到 \(e^{\ln(1-x)}=1-x\)，故端点 \(x=0\) 也包含在定义域内。
+\end{solution}
+
+\problem{精选试题函数极限连续23}{126}
+设 $f(x)=2\ln x$，$f[\varphi(x)]=\ln(1-\ln x)$，求 $\varphi(x)$ 及其定义域。
+\end{tcolorbox}
+\begin{solution}
+$2\ln\varphi(x)=\ln(1-\ln x)$，故 $\boxed{\varphi(x)=\sqrt{1-\ln x}}$。要求 $x>0$ 且 $\varphi(x)>0$，即 $1-\ln x>0$，所以定义域 $\boxed{0<x<e}$。
+\end{solution}
+
+\problem{精选试题函数极限连续24}{126}
+设 $f(x)=\begin{cases}x^2,&x\le1\\x-4,&x>1\end{cases}$，$g(x)=\begin{cases}x,&x\le1\\x+4,&x>1\end{cases}$，讨论 $x=1$ 处 $f[g(x)]$ 的连续性。
+\end{tcolorbox}
+\begin{solution}
+若 $x\le1$，则 $g(x)=x\le1$，故 $f(g(x))=x^2$。若 $x>1$，则 $g(x)=x+4>1$，故 $f(g(x))=x$。左右极限均为1且函数值也是1，因此 $\boxed{x=1\text{ 是连续点}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续25}{126}
+设 $f$ 连续可导，$f(0)=0,f'(0)\ne0$，$F(x)=\int_0^x(x^2-t^2)f(t)dt$。若 $x\to0$ 时 $F'(x)$ 与 $x^k$ 同阶，求 $k$。
+\end{tcolorbox}
+\begin{solution}
+用莱布尼茨法则 $F'(x)=2x\int_0^xf(t)dt$。由 $f(t)=f'(0)t+o(t)$，$\int_0^xf(t)dt=\frac12f'(0)x^2+o(x^2)$，所以 $F'(x)=f'(0)x^3+o(x^3)$。因 $f'(0)\ne0$，$\boxed{k=3}$。
+上限项为 \((x^2-x^2)f(x)=0\)。积分余项可写成
+\(\int_0^x t\varepsilon(t)\,\mathrm dt\)，其中 \(\varepsilon(t)\to0\)。
+其绝对值不超过 \(\frac{x^2}{2}\sup_{0<|t|\le|x|}|\varepsilon(t)|=o(x^2)\)。
+\end{solution}
+
+\problem{精选试题函数极限连续26}{126}
+求 $\displaystyle\lim_{x\to1}\frac{\sqrt{3-x}-\sqrt{1+x}}{x^2+2x-3}$。
+\end{tcolorbox}
+\begin{solution}
+将分子有理化，并在 $x\ne1$ 时约去 $x-1$：
+\[
+\frac{\sqrt{3-x}-\sqrt{1+x}}{x^2+2x-3}
+=-\frac{2}{(x+3)(\sqrt{3-x}+\sqrt{1+x})}.
+\]
+令 $x\to1$，得 $\boxed{-1/(4\sqrt2)}$。
+\end{solution}
+
+\problem{精选试题函数极限连续27}{126}
+求 $\displaystyle\lim_{x\to1}\left(\frac1{x-1}-\frac2{x^2-1}\right)$。
+\end{tcolorbox}
+\begin{solution}
+通分得
+$\frac1{x-1}-\frac2{(x-1)(x+1)}=\frac{x-1}{(x-1)(x+1)}=\frac1{x+1}$，故极限 $\boxed{1/2}$。
+\end{solution}
+
+\problem{精选试题函数极限连续28}{126}
+求 $\displaystyle\lim_{x\to0}\frac{4\sin x-x^2\cos x}{\cos2x\,\ln(1-2x)}$。
+\end{tcolorbox}
+\begin{solution}
+分子 $4x+O(x^2)$，分母 $\cos2x=1+O(x^2)$、$\ln(1-2x)=-2x+O(x^2)$，故极限 $\boxed{-2}$。
+\end{solution}
+
+\problem{精选试题函数极限连续29}{126}
+求 $\displaystyle\lim_{x\to1}\frac{\ln\cos(x-1)}{1-\sin^2(\pi x/2)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=x-1$。分子 $\ln\cos h\sim-h^2/2$，分母
+$1-\sin^2(\pi(1+h)/2)=\sin^2(\pi h/2)\sim\pi^2h^2/4$，故极限 $\boxed{-2/\pi^2}$。
+\end{solution}
+
+\problem{精选试题函数极限连续30}{126}
+求 $\displaystyle\lim_{x\to0}\frac{e^{x^3}-1-x^3}{\sin^6(2x)}$。
+\end{tcolorbox}
+\begin{solution}
+由 $e^u=1+u+u^2/2+o(u^2)$，分子为
+$x^6/2+o(x^6)$；而 $\sin(2x)\sim2x$，分母与 $64x^6$ 等价。
+故原极限为 $\boxed{1/128}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/110-精选试题函数极限连续原PDF126页.tex
+
+
+% >>> SOURCE chapters/高等数学/111-精选试题极限计算原PDF127页.tex
+% 2023汤家凤1800数学二精选试题原PDF127页，31—42、44—49。题43印刷单侧越域另行核对。
+\section{精选试题·极限计算（物理127页）}
+\problem{精选试题函数极限连续31}{127}
+求 $\displaystyle\lim_{x\to0}\frac{\sin x-e^x+1}{1-\sqrt{1-x^2}}$。
+\end{tcolorbox}
+\begin{solution}
+分子为 $-\frac12x^2+O(x^3)$，分母为 $\frac12x^2+O(x^4)$，故 $\boxed{-1}$。
+\end{solution}
+
+\problem{精选试题函数极限连续32}{127}
+求 $\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{\arctan^2x[2x+\ln(1-2x)]}$。
+\end{tcolorbox}
+\begin{solution}
+$\cos x-e^{-x^2/2}=(-1/12)x^4+O(x^6)$，$\arctan^2x\sim x^2$，$2x+\ln(1-2x)=-2x^2+O(x^3)$，故极限 $\boxed{1/24}$。
+\end{solution}
+
+\problem{精选试题函数极限连续33}{127}
+求 $\displaystyle\lim_{x\to0}\frac{\ln(1+x)\ln(1-x)-\ln(1-x^2)}{x^4}$。
+\end{tcolorbox}
+\begin{solution}
+Taylor 展开得到 $\ln(1+x)\ln(1-x)=-x^2-\frac5{12}x^4+O(x^6)$，$\ln(1-x^2)=-x^2-\frac12x^4+O(x^6)$，故差为 $\frac1{12}x^4+O(x^6)$，极限 $\boxed{1/12}$。
+令 \(S=\ln(1+x)+\ln(1-x)=\ln(1-x^2)\)，
+\(D=\ln(1+x)-\ln(1-x)\)。则原分子为 \((S^2-D^2)/4-S\)。
+代入 \(S=-x^2-x^4/2+O(x^6)\)、\(D=2x+2x^3/3+O(x^5)\) 亦得 \(x^4/12+O(x^6)\)。
+\end{solution}
+
+\problem{精选试题函数极限连续34}{127}
+求 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x^2}+\sqrt{1-x^2}-2}{\sqrt{1+x^4}-1}$。
+\end{tcolorbox}
+\begin{solution}
+分子由平方根展开得 $-\frac14x^4+O(x^8)$；分母为 $\frac12x^4+O(x^8)$。故 $\boxed{-1/2}$。
+
+也可完全避免泰勒展开。令 \(S=\sqrt{1+x^2}+\sqrt{1-x^2}\)。
+当 \(0<|x|<1\) 时，
+\[
+S-2=-\frac{2x^4}{(S+2)(1+\sqrt{1-x^4})},
+\qquad
+\sqrt{1+x^4}-1=\frac{x^4}{1+\sqrt{1+x^4}} .
+\]
+两式相除再令 \(x\to0\)，所得常数仍为 \(-1/2\)。
+\end{solution}
+
+\problem{精选试题函数极限连续35}{127}
+设 $a,b>0$，求 $\displaystyle\lim_{x\to0}\left(\frac{a^{x+1}+b^{x+1}}{a+b}\right)^{1/x}$。
+\end{tcolorbox}
+\begin{solution}
+对数为 $\frac1x\ln\frac{ae^{x\ln a}+be^{x\ln b}}{a+b}$，趋于 $(a\ln a+b\ln b)/(a+b)$。因此极限为 $\boxed{\exp[\frac{a\ln a+b\ln b}{a+b}]}$。
+\end{solution}
+
+\problem{精选试题函数极限连续36}{127}
+求 $\displaystyle\lim_{x\to0}(\sin3x+e^{2x})^{1/\ln(1-x)}$。
+\end{tcolorbox}
+\begin{solution}
+取对数，$\ln(\sin3x+e^{2x})=5x+O(x^2)$、$\ln(1-x)=-x+O(x^2)$，比值趋 $-5$，故 $\boxed{e^{-5}}$。
+由于 \(\sin3x+e^{2x}\) 在零点连续且取值 \(1\)，底数在邻域内为正；
+同时 \(\ln(1-x)\) 在充分小的去心邻域有定义且非零。
+\end{solution}
+
+\problem{精选试题函数极限连续37}{127}
+求 $\displaystyle\lim_{x\to0}(\cos x)^{1/\ln(1+x^2)}$。
+\end{tcolorbox}
+\begin{solution}
+对数为 $\ln\cos x/\ln(1+x^2)\to-1/2$，所以极限 $\boxed{e^{-1/2}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续38}{127}
+求 $\displaystyle\lim_{x\to0}(\cos2x)^{1/[x-\ln(1+x)]}$。
+\end{tcolorbox}
+\begin{solution}
+对数极限
+$\frac{\ln\cos2x}{x-\ln(1+x)}
+\sim\frac{-2x^2}{x^2/2}=-4$，故 $\boxed{e^{-4}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续39}{127}
+求 $\displaystyle\lim_{x\to-\infty}
+\frac{\sqrt{4x^2+2x+3}+\sqrt{x^2-2x}+x+1}{\sqrt{x^2+x+2}-x}$。
+\end{tcolorbox}
+\begin{solution}
+因 $x<0$，$\sqrt{4x^2+2x+3}/(-x)\to2$、$\sqrt{x^2-2x}/(-x)\to1$，$x/(-x)=-1$，分子除以 $-x$ 趋2；分母除以 $-x$ 趋2。故 $\boxed1$。
+\end{solution}
+
+\problem{精选试题函数极限连续40}{127}
+求 $\displaystyle\lim_{x\to\pi/2}(\pi-2x)\tan x$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=\pi/2-x$，则 $(\pi-2x)\tan x=2h\cot h\to\boxed2$。
+\end{solution}
+
+\problem{精选试题函数极限连续41}{127}
+求 $\displaystyle\lim_{x\to1}\frac{x-x^x}{1-x+\ln x}$。
+\end{tcolorbox}
+\begin{solution}
+写 $x=1+h$。$\ln(x^x)=x\ln x=h+\frac12h^2+O(h^3)$，故 $x^x=1+h+h^2+O(h^3)$，分子 $=-h^2+O(h^3)$；分母 $=-\frac12h^2+O(h^3)$。因此极限 $\boxed2$。
+也可以先将分子写成 \(-x\big(e^{(x-1)\ln x}-1\big)\)。
+由于 \((x-1)\ln x\sim(x-1)^2\)，这同样给出分子的一阶非零项为 \(-(x-1)^2\)。
+\end{solution}
+
+\problem{精选试题函数极限连续42}{127}
+求 $\displaystyle\lim_{x\to0}\frac{1-\sqrt{1-x^2}}{e^{x^2}-\cos x}$。
+\end{tcolorbox}
+\begin{solution}
+分子 $\sim x^2/2$，分母 $(1+x^2+\cdots)-(1-x^2/2+\cdots)\sim3x^2/2$。故 $\boxed{1/3}$。
+\end{solution}
+
+\problem{精选试题函数极限连续43}{127}
+求
+\[
+\lim_{x\to-1^-}\frac{\sqrt\pi-\sqrt{\arccos x}}{\sqrt{1+x}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+原印为 $x\to-1^-$。在实数范围内，$\arccos x$ 要求 $x\in[-1,1]$，而分母要求 $x>-1$，所以原式没有定义域内的点从左趋于 $-1$，所写的左极限不存在。
+
+若将方向更正为 $x\to-1^+$，置 $u=\pi-\arccos x\to0^+$，则 $1+x=1-\cos u$，从而
+\[
+\frac{\sqrt\pi-\sqrt{\arccos x}}{\sqrt{1+x}}
+=\frac{u}{(\sqrt\pi+\sqrt{\pi-u})\sqrt{1-\cos u}}
+\longrightarrow \boxed{\frac1{\sqrt{2\pi}}}.
+\]
+右侧的结果也可由 \(1-\cos u=2\sin^2(u/2)\) 得到，因 \(u\downarrow0\)，
+\(\sqrt{1-\cos u}/u\to1/\sqrt2\)。
+\end{solution}
+
+\problem{精选试题函数极限连续44}{127}
+求 $\displaystyle\lim_{x\to0}\frac{(3+x)^x-3^x}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+$(3+x)^x=3^x\exp[x\ln(1+x/3)]$。因为 $x\ln(1+x/3)=x^2/3+O(x^3)$、$3^x\to1$，故极限 $\boxed{1/3}$。
+\end{solution}
+
+\problem{精选试题函数极限连续45}{127}
+求 $\displaystyle\lim_{x\to0}
+\frac{(1+3x^4)^{1/5}-\sqrt{1-2x}}{(1+x)^{1/3}-\sqrt{1+x}}$。
+\end{tcolorbox}
+\begin{solution}
+分子主项 $x+O(x^2)$（第一项对一次项无贡献，第二项为 $1-x+O(x^2)$）；分母主项 $(1/3-1/2)x=-x/6$，故极限 $\boxed{-6}$。
+\end{solution}
+
+\problem{精选试题函数极限连续46}{127}
+求 $\displaystyle\lim_{n\to\infty}\left(\sin\frac{x}{2n}+\cos\frac{x}{n}\right)^n$。
+\end{tcolorbox}
+\begin{solution}
+底数 $=1+x/(2n)+O(n^{-2})$，故 $n$ 倍对数趋于 $x/2$，答案 $\boxed{e^{x/2}}$。
+这里对每个固定实数 \(x\) 求极限。底数趋于 \(1\)，因而对充分大的 \(n\) 为正。
+包括 \(x=0\) 时，此时每一项都等于 \(1\)。
+\end{solution}
+
+\problem{精选试题函数极限连续47}{127}
+求 $\displaystyle\lim_{x\to0^+}\frac{\int_0^{\tan x}\sqrt{\sin t}\,dt}{\int_0^{\sin x}\sqrt{\tan t}\,dt}$。
+\end{tcolorbox}
+\begin{solution}
+当 $u\to0^+$，两类被积函数都与 $\sqrt t$ 等价，积分各自与 $\frac23u^{3/2}$ 等价。故比值与 $(\tan x/\sin x)^{3/2}\to1$ 等价，答案 $\boxed1$。
+例如分子中 \(\sqrt{\sin t}=\sqrt t(1+\varepsilon(t))\)，且 \(\varepsilon(t)\to0\)。
+在 \(0\le t\le u\) 上将误差用 \(\sup_{0<t\le u}|\varepsilon(t)|\) 控制，
+积分误差是 \(o(u^{3/2})\)。分母同理。
+\end{solution}
+
+\problem{精选试题函数极限连续48}{127}
+求 $\displaystyle\lim_{x\to0}\frac{\left(\int_0^x\frac{\sin t}{t}dt\right)^2}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+由于 $\sin t/t\to1$，其从0到 $x$ 的积分与 $x$ 等价，因此平方之比极限为 $\boxed1$。
+\end{solution}
+
+\problem{精选试题函数极限连续49}{127}
+求 $\displaystyle\lim_{x\to0}\frac1{x^2}\int_0^x\frac{\ln(1+xt)}t\,dt$。
+\end{tcolorbox}
+\begin{solution}
+把 $\ln(1+xt)/(xt)\to1$ 在 $0\le|t|\le|x|$ 的区间上统一展开，被积函数为 $x+O(x^2|t|)$。积分得 $x^2+O(x^4)$，除以 $x^2$ 极限 $\boxed1$。
+也可统一取 \(t=xu\)。归一化后的积分为
+\(\int_0^1\ln(1+x^2u)/(x^2u)\,\mathrm du\)，其中 \(u=0\) 处按 \(1\) 延拓。
+被积函数在 \([0,1]\) 上一致趋于 \(1\)，所以积分趋于 \(1\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/111-精选试题极限计算原PDF127页.tex
+
+
+% >>> SOURCE chapters/高等数学/112-精选试题函数极限连续原PDF128页.tex
+% 2023汤家凤1800数学二精选试题原PDF物理128页，题50—66但第58题原条件仅连续可导不足以推出f''(0)存在，隔离。
+\section{精选试题·极限、连续性与积分参数（原PDF物理128页）}
+\problem{精选试题函数极限连续50}{128}
+设 $f$ 连续，$f(0)=0,f'(0)=2$，求
+$\displaystyle\lim_{x\to0}\frac{\int_0^x t f(x-t)\,dt}{\sin x-x\cos x}$。
+\end{tcolorbox}
+\begin{solution}
+由 $f(u)=2u+o(u)$，分子主项 $\int_0^x2t(x-t)dt=x^3/3$；分母 $\sin x-x\cos x=x^3/3+O(x^5)$。故极限 $\boxed1$。
+严格地，记 \(f(u)=2u+u\varepsilon(u)\)，其中 \(\varepsilon(u)\to0\)。
+作 \(t=xv\) 后，分子等于
+\[
+x^3\int_0^1v(1-v)\bigl[2+\varepsilon(x(1-v))\bigr]\,\mathrm dv .
+\]
+由一致趋零，余项为 \(o(|x|^3)\)，包括 \(x<0\) 时有向积分的符号。
+\end{solution}
+
+\problem{精选试题函数极限连续51}{128}
+设 $F(x)=\int_0^x t\sin(x^2-t^2)\,dt$，求 $\displaystyle\lim_{x\to0}F(x)/x^4$。
+\end{tcolorbox}
+\begin{solution}
+作代换 $u=x^2-t^2$，由 $du=-2t\,dt$，
+\[
+F(x)=\frac12\int_0^{x^2}\sin u\,du=\frac{1-\cos x^2}{2}.
+\]
+这个定向积分换元对 $x<0$ 也成立。由
+$1-\cos u=2\sin^2(u/2)\sim u^2/2$，得所求极限 $\boxed{1/4}$。
+\end{solution}
+
+\problem{精选试题函数极限连续52}{128}
+设 $f'(x)$ 连续，$f(0)=0,f'(0)\ne0$。求
+$\displaystyle\lim_{x\to0}\frac{\int_0^{x^2}f(t)\,dt}{x^2\int_0^xf(t)\,dt}$。
+\end{tcolorbox}
+\begin{solution}
+$f(t)=f'(0)t+o(t)$，因此分子 $\sim\frac12f'(0)x^4$、分母 $x^2\cdot\frac12f'(0)x^2\sim\frac12f'(0)x^4$。极限 $\boxed1$。
+记 \(g(u)=\int_0^u f(t)\,\mathrm dt\)。
+采用 \(t=uv\) 可得 \(g(u)/u^2=\int_0^1v[f(uv)/(uv)]\,\mathrm dv\to f'(0)/2\)，
+其中 \(v=0\) 处连续延拓。由于极限非零，原分母在足够小的去心邻域不为零。
+\end{solution}
+
+\problem{精选试题函数极限连续53}{128}
+求 $\displaystyle\lim_{n\to\infty}\left(\frac1{4n+1}+\frac1{4n+2}+\cdots+\frac1{4n+n}\right)$。
+\end{tcolorbox}
+\begin{solution}
+改写为 $\frac1n\sum_{k=1}^n(4+k/n)^{-1}$，由黎曼和得
+$\int_0^1\frac{dt}{4+t}=\boxed{\ln(5/4)}$。
+\end{solution}
+
+\problem{精选试题函数极限连续54}{128}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{\sqrt{n^2+4k^2}}$。
+\end{tcolorbox}
+\begin{solution}
+原和为 $\frac1n\sum_{k=1}^n[1+4(k/n)^2]^{-1/2}$，极限等于
+$\int_0^1(1+4t^2)^{-1/2}dt=\boxed{\frac12\ln(2+\sqrt5)}$。
+\end{solution}
+
+\problem{精选试题函数极限连续55}{128}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n-1}\frac1{k+\sqrt{n^2-k^2}}$。
+\end{tcolorbox}
+\begin{solution}
+写为黎曼和得到 $I=\int_0^1dt/[t+\sqrt{1-t^2}]$。令 $t=\sin\theta$，有
+$I=\int_0^{\pi/2}\frac{\cos\theta}{\sin\theta+\cos\theta}d\theta$。与 $\theta\mapsto\pi/2-\theta$ 后的积分相加为 $\pi/2$，故 $\boxed{I=\pi/4}$。
+令 \(h(t)=1/(t+\sqrt{1-t^2})\)。它在闭区间 \([0,1]\) 上连续，
+原和为 \(\frac1n\sum_{k=1}^{n-1}h(k/n)\)，与完整右端点黎曼和恰差 \(1/n\)。
+\end{solution}
+
+\problem{精选试题函数极限连续56}{128}
+设 $x_n=\displaystyle\sum_{k=1}^n\frac{3^{k/n}}{n+1/k}$，求 $\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+\begin{solution}
+令 $S_n=n^{-1}\sum_{k=1}^n3^{k/n}$。逐项比较，有
+\[
+0\le S_n-x_n
+=\frac1n\sum_{k=1}^n3^{k/n}\frac{1/(nk)}{1+1/(nk)}
+\le \frac3n.
+\]
+而 $S_n$ 是连续函数 $3^t$ 在 $[0,1]$ 上的黎曼和，故
+$\displaystyle\lim_{n\to\infty}x_n=\int_0^13^t\,dt=\boxed{2/\ln3}$。
+\end{solution}
+
+\problem{精选试题函数极限连续57}{128}
+设 $f$ 在 $0$ 的某邻域有连续导数，且 $\displaystyle\lim_{x\to0}[\sin x/x^2+f(x)/x]=2$。求 $f(0),f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+把表达式写成 $(\sin x/x+f(x))/x$。分子须趋0，故 $\boxed{f(0)=-1}$。再用
+$\sin x/x=1+O(x^2)$、$f(x)=-1+f'(0)x+o(x)$，极限为 $f'(0)$，所以 $\boxed{f'(0)=2}$。
+\end{solution}
+
+\problem{精选试题函数极限连续58}{128}
+设 $f$ 连续可导，且
+$\displaystyle\lim_{x\to0}\frac{\cos x-1}{e^{f(x)}-1}=1$。求 $f''(0)$。
+\end{tcolorbox}
+\begin{solution}
+由题设和连续性可知 $e^{f(0)}=1$，故 $f(0)=0$。
+利用 $e^u-1\sim u$ 与 $\cos x-1\sim-x^2/2$，得到
+$f(x)=-x^2/2+o(x^2)$，所以 $f'(0)=0$。
+如果另有 $f''(0)$ 存在，由二阶佩亚诺公式可得 $\boxed{f''(0)=-1}$。
+
+原条件只保证一阶连续可导，不能推出 $f''(0)$ 存在。取
+$f(x)=-x^2/2+x^3\sin(1/x)$（$x\ne0$），$f(0)=0$。
+它满足所给极限且 $f'$ 在 $0$ 连续，但
+$[f'(x)-f'(0)]/x=-1+3x\sin(1/x)-\cos(1/x)$ 无极限。
+具体地，取 \(x_n=(2\pi n)^{-1}\) 与 \(z_n=((2n+1)\pi)^{-1}\)，
+导数差商在这两列点分别等于 \(-2\) 与 \(0\)，因此二阶导数确实不存在。
+反例的 \(f(x)/x^2\to-1/2\)，所以近零的非零点有 \(e^{f(x)}-1\ne0\)，原比式有效。
+\end{solution}
+
+\problem{精选试题函数极限连续59}{128}
+设 $\displaystyle\lim_{x\to0}\frac{\ln[1+f(x)/\sin2x]}{3^x-1}=5$，求 $\lim_{x\to0}f(x)/x^2$。
+\end{tcolorbox}
+\begin{solution}
+$3^x-1\sim x\ln3$，故
+$\ln[1+f(x)/\sin2x]\sim5x\ln3$。因此 $f(x)/\sin2x\sim5x\ln3$，乘以 $\sin2x\sim2x$，得 $\boxed{\lim f(x)/x^2=10\ln3}$。
+由分母趋于 \(0\) 及比值趋于 \(5\) 得对数本身趋于 \(0\)。
+设其值为 \(v(x)\)，则 \(f(x)/\sin2x=e^{v(x)}-1\)，可用指数函数在零点的导数得到所需的等价式。
+\end{solution}
+
+\problem{精选试题函数极限连续60}{128}
+设 $f$ 在 $x_0$ 可导且 $f(x_0)\ne0$。证明
+$\displaystyle\lim_{n\to\infty}\left[\frac{f(x_0+1/n)}{f(x_0)}\right]^n=e^{f'(x_0)/f(x_0)}$。
+\end{tcolorbox}
+\begin{solution}
+由可导性，
+$f(x_0+1/n)/f(x_0)=1+\frac{f'(x_0)}{nf(x_0)}+o(1/n)$。
+当 $n$ 足够大时底数为正，取对数再乘 $n$，极限为 $f'(x_0)/f(x_0)$。指数连续性给出结论。
+\end{solution}
+
+\problem{精选试题函数极限连续61}{128}
+设 $f(x)=\displaystyle\lim_{t\to\infty}x\left(1+\frac1t\right)^{2tx}$，求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+由经典极限 $\left(1+\frac1t\right)^t\to e$，得 $f(x)=xe^{2x}$。直接求导
+$\boxed{f'(x)=(1+2x)e^{2x}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续62}{128}
+设
+$f(x)=\begin{cases}\dfrac{\sin ax}{\sqrt{1-\cos x}},&x<0,\\[2mm]\dfrac1x[\ln x-\ln(x+x^2)],&x>0.\end{cases}$
+若 $\lim_{x\to0}f(x)$ 存在，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+当 $x\to0^-$，$\sqrt{1-\cos x}\sim|x|/\sqrt2=-x/\sqrt2$，故左极限为 $-a\sqrt2$；右式为 $-\ln(1+x)/x$，右极限 $-1$。令两侧相等得 $\boxed{a=1/\sqrt2}$。
+双侧计算只需去心邻域。左侧也可写成
+\(\sqrt{1-\cos x}=\sqrt2\,|\sin(x/2)|\)，由此直接确定符号并得到 \(-a\sqrt2\)，包括 \(a=0\)。
+\end{solution}
+
+\problem{精选试题函数极限连续63}{128}
+设 $f(x)=\dfrac{1+2x-e^{1/x}}{1-x+e^{1/x}}$，讨论 $\lim_{x\to0}f(x)$。
+\end{tcolorbox}
+\begin{solution}
+$x\to0^+$ 时 $e^{1/x}\to+\infty$，极限为 $-1$；$x\to0^-$ 时 $e^{1/x}\to0$，极限为1。左右极限不同，所以 $\boxed{\lim_{x\to0}f(x)\text{ 不存在}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续64}{128}
+设 $f(x)=\displaystyle\lim_{t\to x}\left(\frac{x-1}{t-1}\right)^{1/(x-t)}$，求 $f$ 的连续区间及间断点。
+\end{tcolorbox}
+\begin{solution}
+固定 \(x\ne1\)。当 \(t\) 足够接近 \(x\) 且 \(t\ne x\)，
+\(x-1\) 与 \(t-1\) 同号，底数为正。因此
+\[
+\ln\left(\frac{x-1}{t-1}\right)^{1/(x-t)}
+=\frac{\ln|x-1|-\ln|t-1|}{x-t}
+\longrightarrow\frac1{x-1}.
+\]
+所以 \(f(x)=e^{1/(x-1)}\) 在 \((-\infty,1)\) 与 \((1,\infty)\) 上连续。
+在 \(x=1\)，若实数幂按严格正底数定义，原式不能给 \(f(1)\) 赋值。
+若包含 \(0^q=0\)（\(q>0\)），固定 \(x=1\) 后，只有 \(t<1\)
+时实数幂有定义，按该定义域取极限得到 \(f(1)=0\)。
+两种约定下，函数在 \(1\) 的左极限都是 \(0\)，右极限都是 \(+\infty\)，
+故 \(x=1\) 是第二类间断点。
+\end{solution}
+
+\problem{精选试题函数极限连续65}{128}
+求 $y=\dfrac{x}{\ln|1-x|}$ 的间断点并分类。
+\end{tcolorbox}
+\begin{solution}
+定义域排除 $x=0,1,2$。在 $x=0$ 时 $\ln(1-x)\sim-x$，故极限为 $-1$，可去；在 $x=1$ 时 $\ln|1-x|\to-\infty$，函数极限0，也是可去；在 $x=2$ 时分母趋0，左侧趋 $-\infty$、右侧趋 $+\infty$，为无穷间断点（第二类）。故 $\boxed{0,1\text{ 可去；}2\text{ 第二类}}$。
+\end{solution}
+
+\problem{精选试题函数极限连续66}{128}
+设 $f$ 在 $(0,1)$ 上有定义，且 $e^xf(x)$ 与 $e^{-f(x)}$ 在 $(0,1)$ 内均单调增加。证明 $f$ 在 $(0,1)$ 内连续。
+\end{tcolorbox}
+\begin{solution}
+由 $e^{-f(x)}$ 单调增加，知 $f$ 单调减少。
+若 $0<x<y<1$，另由 $e^xf(x)\le e^yf(y)$ 可得
+\[
+0\le f(x)-f(y)\le (1-e^{x-y})f(x)\le (y-x)|f(x)|.
+\]
+最后一步也可先对中间上界取绝对值，再用 $1-e^{-h}\le h$。
+在任一内部闭区间 $[a,b]\subset(0,1)$ 上，单调性保证
+$|f(x)|\le\max(|f(a)|,|f(b)|)$，故 $f$ 在该区间上满足 Lipschitz 条件。
+于是 $f$ 在 $(0,1)$ 内连续。
+实际上上述链式不等式还推出 \(f(x)\ge0\)：固定任意 \(x<1\)，再任取 \(y>x\)，
+由 \(0\le(1-e^{x-y})f(x)\) 且系数为正即得。
+因此对上界使用 \(1-e^{x-y}\le y-x\) 时，方向保持不变。
+
+还可取统一常数：当 \(x<1/2\) 时，
+\(e^xf(x)\le e^{1/2}f(1/2)\)，所以 \(f(x)\le e^{1/2}f(1/2)\)；
+当 \(x\ge1/2\) 时，由非增性有 \(f(x)\le f(1/2)\)。
+因此对整个开区间均有
+\(\lvert f(x)-f(y)\rvert\le e^{1/2}f(1/2)|x-y|\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/112-精选试题函数极限连续原PDF128页.tex
+
+\section{精选试题：函数极限与连续（原书物理第129页末题）}
+% 由后卷33移回本章，源PDF第129页
+\problem{精选试题函数极限连续67}{129}
+设 $f(x)=\begin{cases}a,&x<-1,\\-x,&x\ge-1,\end{cases}$、$g(x)=\begin{cases}x,&x<1,\\b,&x\ge1.\end{cases}$，若 $F=f+g$ 在 $\mathbb R$ 连续，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+在 $x=-1$，左极限 $a-1$，右值为 $1-1=0$，故 $a=1$。在 $x=1$，左极限 $-1+1=0$，右值为 $-1+b$，故 $b=1$。其他点自动连续，所以 $\boxed{a=b=1}$。
+\end{solution}

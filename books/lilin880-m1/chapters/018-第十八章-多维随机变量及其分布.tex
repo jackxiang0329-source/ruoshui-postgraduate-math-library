@@ -1,0 +1,559 @@
+% 原书章节重排：第十八章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/概率统计/03-多维随机变量基础90-92.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第90-92页，多维随机变量基础题。二维表的取值和概率均按原图核对。
+\section{第十八章：多维随机变量及其分布——基础}
+
+\problem{第十八章·基础选择(1)}{90}
+二维随机变量 \((X,Y)\) 的分布函数为 \(F(x,y)\)。求 \(P(X>x_0,Y>y_0)\) 的表达式。记 \(u=F(x_0,y_0)\)、\(v=F(x_0,+\infty)\)、\(w=F(+\infty,y_0)\)。
+
+A. \(1+u-v-w\)；B. \(u-1+v+w\)；C. \(1-v-w\)；D. \(1-u\)。
+\end{tcolorbox}
+\begin{solution}
+容斥得
+\[
+\boxed{1-F(x_0,+\infty)-F(+\infty,y_0)+F(x_0,y_0)}.
+\]
+其中 \(F(x_0,+\infty)=P(X\le x_0)\)，选 A。
+\end{solution}
+
+
+\problem{第十八章·基础选择(2)}{90}
+独立的 \(X\sim N(0,1),Y\sim N(1,1)\)。四个选项中哪一事件概率为 \(1/2\)：A.\(X+Y\le1\)；B.\(X+Y\le0\)；C.\(X-Y\le1\)；D.\(X-Y\le0\)。
+\end{tcolorbox}
+\begin{solution}
+\(X+Y\sim N(1,2)\)，\(X-Y\sim N(-1,2)\)。
+二者的分布函数都严格递增，且恰在各自均值处取 \(1/2\)。
+因此 \(\boxed{P(X+Y\le1)=1/2}\)，只有 A 成立。
+\end{solution}
+
+
+\problem{第十八章·基础填空(1)}{90}
+联合分布为 \(P(X=0,Y=0)=1/4,\ P(X=1,Y=0)=a,\ P(X=0,Y=1)=b,\ P(X=1,Y=1)=1/4\)。若事件 \(X=0\) 与 \(X+Y=1\) 相互独立，求 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+总概率得 \(a+b=1/2\)。事件 \(X=0\) 的概率为 \(1/4+b\)，事件 \(X+Y=1\) 的概率为 \(a+b=1/2\)，交集概率为 \(b\)。独立性给 \(b=(1/4+b)/2\)，解得 \(\boxed{a=b=1/4}\)。
+\end{solution}
+
+
+\problem{第十八章·基础填空(2)}{90}
+\(X,Y\) 相互独立且均服从参数 \(\lambda>0\) 的指数分布，\(Z=\min(X,Y)\)。求 \(F_Z(z)\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(z\ge0\)，\(P(Z>z)=P(X>z)P(Y>z)=e^{-2\lambda z}\)。因此
+\[F_Z(z)=\begin{cases}0,&z<0,\\1-e^{-2\lambda z},&z\ge0.\end{cases}\]
+\end{solution}
+
+
+\problem{第十八章·基础填空(3)}{90}
+\(X,Y\) 均服从 \(U(0,4)\)（未假定相互独立），已知 \(P(\max(X,Y)\le3)=9/16\)。求 \(P(\min(X,Y)>3)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(A=\{X>3\},B=\{Y>3\}\)，边缘均匀性给 \(P(A)=P(B)=1/4\)。
+\[
+9/16=P(A^cB^c)=1-P(A)-P(B)+P(AB)=1/2+P(AB).
+\]
+所以 \(\boxed{P(\min(X,Y)>3)=P(AB)=1/16}\)。没有擅自添加独立性。
+\end{solution}
+
+
+\problem{第十八章·基础填空(4)}{90}
+\(X\sim\operatorname{Exp}(1)\)，\(Y\) 服从参数 \(0.6\) 的 \(0\text{--}1\) 分布，二者独立。求 \(P(X+Y\ge1.6)\)。
+\end{tcolorbox}
+\begin{solution}
+按 \(Y=0,1\) 分类：
+\[
+P=0.4P(X\ge1.6)+0.6P(X\ge0.6)
+=\boxed{0.4e^{-1.6}+0.6e^{-0.6}}.
+\]
+这里 \(Y\sim\operatorname{Bernoulli}(0.6)\)，并非区间均匀分布。
+\end{solution}
+
+
+\problem{第十八章·基础解答(1)(I)}{90--91}
+联合分布：\(P(X=0,Y=-1)=3/16,P(1,-1)=9/16,P(0,1)=1/16,P(1,1)=3/16\)。求 \(2X+Y,\max(X,Y),\min(X,Y)\) 的分布律。
+\end{tcolorbox}
+\begin{solution}
+逐个代入四个原子并合并相同数值：
+\[
+\begin{array}{c|ccc}
+2X+Y&-1&1&3\\\hline P&3/16&10/16&3/16\\
+\max(X,Y)&0&1&\\\hline P&3/16&13/16&\\
+\min(X,Y)&-1&0&1\\\hline P&12/16&1/16&3/16
+\end{array}
+\]
+三组各自概率之和均为1。
+\end{solution}
+
+
+\problem{第十八章·基础解答(1)(II)}{90--91}
+沿用上一问的联合分布律，求 \(P(\min(X,Y)\ge0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(X\) 的两种取值均非负，故 \(\{\min(X,Y)\ge0\}=\{Y=1\}\)（几乎必然）。
+从联合分布律求和，得到 \(P(Y=1)=1/16+3/16=\boxed{1/4}\)。
+\end{solution}
+
+\problem{第十八章·基础解答(1)(III)}{90--91}
+沿用同一联合分布律，判断 \(X,Y\) 是否相互独立，并说明理由。
+\end{tcolorbox}
+\begin{solution}
+按 \(X=0,1\) 的顺序，其边缘概率为 \((1/4,3/4)\)；
+按 \(Y=-1,1\) 的顺序，其边缘概率为 \((3/4,1/4)\)。
+将二者相乘得到四个原子的概率矩阵
+\[
+\begin{pmatrix}3/4\\1/4\end{pmatrix}
+\begin{pmatrix}1/4&3/4\end{pmatrix}
+=\begin{pmatrix}3/16&9/16\\1/16&3/16\end{pmatrix},
+\]
+与题给矩阵逐项相等，其他联合原子的概率均为零。因此 \(\boxed{X,Y\text{ 相互独立}}\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(2)(I)}{91}
+联合密度 \(f(x,y)=1\ (0<x<1,-x<y<x)\)，其他为0。求边缘密度。
+\end{tcolorbox}
+\begin{solution}
+固定 \(x\in(0,1)\) 时，联合密度在 \(-x<y<x\) 上为1，故
+\[
+f_X(x)=\int_{-x}^{x}1\,\mathrm dy=2x .
+\]
+固定 \(y\) 时，\(-x<y<x\) 等价于 \(x>|y|\)，再与 \(0<x<1\) 合并，得
+\[
+f_Y(y)=\int_{|y|}^{1}1\,\mathrm dx=1-|y|,\qquad |y|<1 .
+\]
+在各自给定区间之外，两边缘密度取0，且各自积分为1。
+\end{solution}
+
+
+\problem{第十八章·基础解答(2)(II)}{91}
+沿用 \(f(x,y)=1\ (0<x<1,-x<y<x)\)，求 \(f_{X\mid Y}(x\mid y),f_{Y\mid X}(y\mid x)\)。
+\end{tcolorbox}
+\begin{solution}
+定义条件密度为联合密度除以对应边缘密度：
+\[
+\boxed{f_{X\mid Y}(x\mid y)=\frac1{1-|y|}\quad (|y|<x<1,\ |y|<1)},
+\]
+\[
+\boxed{f_{Y\mid X}(y\mid x)=\frac1{2x}\quad (-x<y<x,\ 0<x<1)}.
+\]
+在相应边缘密度为正的条件值上，支持区间外的条件密度取零。
+边缘密度为零的条件值无需由密度比定义；若选取整个实轴上定义的条件分布版本，可在这些条件值上任取一个概率密度。
+\end{solution}
+
+
+\problem{第十八章·基础解答(2)(III)}{91}
+沿用 \(f(x,y)=1\ (0<x<1,-x<y<x)\)，求 \(P(X>1/2\mid Y>0)\)。
+\end{tcolorbox}
+\begin{solution}
+区域 \(Y>0\) 的概率为 \(\int_0^1x\,dx=1/2\)，而 \(X>1/2,Y>0\) 的概率为 \(\int_{1/2}^1x\,dx=3/8\)。
+所以 \(\boxed{P(X>1/2\mid Y>0)=3/4}\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(3)(I)}{91}
+\(f(x,y)=ke^{-(4x+3y)}\ (x>0,y>0)\)，其他为0。求 \(k\) 并判断 \(X,Y\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+归一化为 \(k(\int_0^\infty e^{-4x}dx)(\int_0^\infty e^{-3y}dy)=k/12=1\)，得 \(\boxed{k=12}\)。
+联合密度分解成 \((4e^{-4x})(3e^{-3y})\)，故 \(\boxed{X,Y\text{ 独立}}\)，分别服从 \(\operatorname{Exp}(4),\operatorname{Exp}(3)\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(3)(II)}{91}
+沿用 \(f(x,y)=12e^{-4x-3y}\ (x,y>0)\)，求 \(Z=X+Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(z>0\)，卷积
+\[
+f_Z(z)=\int_0^z(4e^{-4x})(3e^{-3(z-x)})dx
+=12(e^{-3z}-e^{-4z}).
+\]
+故 \(\boxed{f_Z(z)=12(e^{-3z}-e^{-4z})\ (z>0),\quad0\ (z\le0)}\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(4)}{91}
+独立的 \(X\sim\operatorname{Exp}(\lambda_1),Y\sim\operatorname{Exp}(\lambda_2)\)，令 \(Z=1\) 若 \(X\le Y\)，否则为0。求 \(Z\) 的分布律和分布函数。
+\end{tcolorbox}
+\begin{solution}
+\(P(Z=1)=\int_0^\infty\lambda_1e^{-\lambda_1x}P(Y\ge x)dx
+=\lambda_1/(\lambda_1+\lambda_2)\)，\(P(Z=0)=\lambda_2/(\lambda_1+\lambda_2)\)。
+故
+\[
+\boxed{F_Z(z)=0\ (z<0),\ \frac{\lambda_2}{\lambda_1+\lambda_2}\ (0\le z<1),\ 1\ (z\ge1)}.
+\]
+\end{solution}
+
+
+\problem{第十八章·基础解答(5)(I)}{91}
+\(f(x,y)=xe^{-y}\ (0<x<y<\infty)\)，其余为0。求边缘密度并判断独立性。
+\end{tcolorbox}
+\begin{solution}
+\(f_X(x)=\int_x^\infty xe^{-y}dy=xe^{-x}\ (x>0)\)；
+\(f_Y(y)=\int_0^y xe^{-y}dx=y^2e^{-y}/2\ (y>0)\)。
+联合支持集是三角形而边缘支持集的笛卡儿积是整个正象限，故 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(5)(II)}{91}
+沿用 \(f(x,y)=xe^{-y}\ (0<x<y)\)，求联合分布函数 \(F(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x\le0\) 或 \(y\le0\) 时 \(F=0\)。其余令 \(m=\min(x,y)\)，有
+\[
+F(x,y)=\int_0^{m}t\int_t^ye^{-s}ds\,dt
+=\boxed{1-(m+1)e^{-m}-\tfrac12m^2e^{-y}}.
+\]
+按 \(x\ge y\) 时令 \(m=y\) 可检验退化为 \(F_Y(y)\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(5)(III)}{91}
+沿用 \(f(x,y)=xe^{-y}\ (0<x<y)\)，求 \(Z=X+Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+作变量变换 \((x,y)\mapsto(x,z=x+y)\)，逆变换 \(y=z-x\)，雅可比绝对值为1。联合支撑 \(0<x<y\) 变为 \(0<x<z/2\)，要求 \(z>0\)。
+故对 \(z>0\)，
+\[
+f_Z(z)=\int_0^{z/2}xe^{-(z-x)}\,\mathrm dx
+=e^{-z}[(x-1)e^x]_{0}^{z/2}
+=\boxed{e^{-z}+(z/2-1)e^{-z/2}}.
+\]
+对 \(z\le0\) 密度取零。
+\end{solution}
+
+
+\problem{第十八章·基础解答(6)}{91}
+独立同分布 \(X,Y\) 的密度均为 \(f(x)=2/x^2\ (x>2)\)，其他为0。求 \(Z=X/Y\) 的分布函数与密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(z>0\)，用独立性对 \(Y\) 积分。因 \(F_X(zy)\) 在 \(zy\le2\) 为零，
+\[
+F_Z(z)=\int_{\max(2,2/z)}^\infty
+\left(1-\frac2{zy}\right)\frac2{y^2}\,dy .
+\]
+分别代入两种下限得
+\[
+F_Z(z)=\begin{cases}
+0,&z\le0,\\
+z/2,&0<z\le1,\\
+1-1/(2z),&z>1.
+\end{cases}
+\qquad
+f_Z(z)=\begin{cases}
+1/2,&0<z<1,\\
+1/(2z^2),&z>1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+分布函数在 \(0,1\) 均连续，两点无原子。
+\end{solution}
+
+
+\problem{第十八章·基础解答(7)(I)}{91}
+独立 \(X\sim U(0,1)\)，\(Y\sim\operatorname{Exp}(1/2)\)。求 \((X,Y)\) 的联合密度。
+\end{tcolorbox}
+\begin{solution}
+由独立性，\(\boxed{f_{X,Y}(x,y)=\tfrac12e^{-y/2}\ (0<x<1,y>0)}\)，其他为0。
+\end{solution}
+
+
+\problem{第十八章·基础解答(7)(II)}{91}
+沿用上一题，考虑关于 \(k\) 的方程 \(k^2+2Xk+Y=0\)。求方程有实根的概率。
+\end{tcolorbox}
+\begin{solution}
+实根条件为 \(X^2\ge Y\)。故
+\[
+P=\int_0^1P(Y\le x^2)dx=\int_0^1(1-e^{-x^2/2})dx
+=\boxed{1-\sqrt{2\pi}\,[\Phi(1)-1/2]}.
+\]
+\end{solution}
+
+
+\problem{第十八章·基础解答(8)}{91}
+独立 \(X\sim\operatorname{Exp}(1/2),Y\sim\operatorname{Exp}(1/3)\)，求 \(Z=X+Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(z>0\)，两个相加变量都须为正，故卷积的积分范围为 \(0<x<z\)。
+\[
+f_Z(z)=\frac16 e^{-z/3}\int_0^ze^{-x/6}\,\mathrm dx
+=\boxed{e^{-z/3}-e^{-z/2}}.
+\]
+当 \(z\le0\) 时无这样的积分区间，取密度为0。正半轴积分为 \(3-2=1\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(9)}{91}
+\((X,Y)\) 在 \(0\le x\le2,0\le y\le1\) 上均匀分布，求 \(Z=XY\) 的分布函数和密度。
+\end{tcolorbox}
+\begin{solution}
+联合密度为1/2。对 \(0<z<2\)，
+\[
+F_Z(z)=\frac12\left(\int_0^z1dx+\int_z^2\frac z xdx\right)
+=\boxed{\frac z2(1+\ln(2/z))}.
+\]
+故 \(\boxed{f_Z(z)=\frac12\ln(2/z)\ (0<z<2)}\)，其他为0；\(F_Z=0\ (z\le0),1\ (z\ge2)\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(10)}{91}
+独立 \(X\sim N(0,\sigma^2),Y\sim U[-a,a]\ (a>0)\)，求 \(Z=X+Y\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+卷积
+\[
+f_Z(z)=\frac1{2a}\int_{-a}^a\frac1{\sigma}\phi((z-y)/\sigma)\,dy
+=\boxed{\frac{\Phi((z+a)/\sigma)-\Phi((z-a)/\sigma)}{2a}}.
+\]
+此式全实轴非负且积分为1。
+\end{solution}
+
+
+\problem{第十八章·基础解答(11)(I)}{92}
+独立 \(X\sim\operatorname{Bernoulli}(0.6)\)，\(Y\sim\operatorname{Exp}(1)\)，\(Z=X-Y\)。求 \(P(Z\le-1/2\mid X=0)\)。
+\end{tcolorbox}
+\begin{solution}
+给定 \(X=0\)，\(Z=-Y\)，故
+\(\boxed{P(Z\le-1/2\mid X=0)=P(Y\ge1/2)=e^{-1/2}}\)。
+\end{solution}
+
+
+\problem{第十八章·基础解答(11)(II)}{92}
+沿用 \(X\sim\operatorname{Bernoulli}(0.6),Y\sim\operatorname{Exp}(1)\) 独立，\(Z=X-Y\)。求 \(F_Z(z)\)。
+\end{tcolorbox}
+\begin{solution}
+按 \(X\) 分类，对 \(z<0\) 有 \(F_Z=0.4e^z+0.6e^{z-1}\)；对 \(0\le z<1\) 有 \(F_Z=0.4+0.6e^{z-1}\)；对 \(z\ge1\) 为1。故
+\[
+\boxed{F_Z(z)=\begin{cases}0.4e^z+0.6e^{z-1},&z<0,\\0.4+0.6e^{z-1},&0\le z<1,\\1,&z\ge1.\end{cases}}
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/03-多维随机变量基础90-92.tex
+
+% >>> SOURCE chapters/概率统计/04-多维随机变量综合92-93.tex
+% !TeX encoding = UTF-8
+% 李林880 数学一 PDF92--93，二维概率的区域角度、独立性和边缘密度。
+\section{第十八章：多维随机变量及其分布——综合与拓展}
+
+\problem{第十八章·综合选择(1)}{92}
+\(X,Y\) 独立同分布，\(P(X=k)=p(1-p)^{k-1}\ (k=1,2,\ldots;\ 0<p<1)\)。求 \(P(X=Y)\)。
+
+A. \(p/(1-p)\)；B. \((1-p)/(2-p)\)；C. \(2p/(1-p)\)；D. \(p/(2-p)\)。
+\end{tcolorbox}
+\begin{solution}
+独立性给
+\[
+P(X=Y)=\sum_{k\ge1}p^2(1-p)^{2k-2}
+=\frac{p^2}{1-(1-p)^2}=\boxed{\frac p{2-p}}.
+\]
+选 D。
+\end{solution}
+
+
+\problem{第十八章·综合选择(2)}{92}
+二维随机变量 \((X_1,X_2)\) 的密度为 \(f_1\)，令 \(Y_1=2X_1,Y_2=3X_2\)。求 \(f_2(y_1,y_2)\)。
+\[
+\begin{aligned}
+\text{A. }& f_1(2y_1,3y_2),&\text{B. }& f_1(y_1/2,y_2/3),\\
+\text{C. }& \tfrac12 f_1(2y_1,3y_2),&\text{D. }&\tfrac16 f_1(y_1/2,y_2/3).
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+逆变换 \(x_1=y_1/2,x_2=y_2/3\)，Jacobian 的绝对值 \(1/6\)，故
+\(\boxed{f_2(y_1,y_2)=\frac16f_1(y_1/2,y_2/3)}\)，选 D。
+\end{solution}
+
+
+\problem{第十八章·综合选择(3)}{92}
+\(X,Y\) 独立且各服从 \(N(0,1)\)，在 \(P(X-Y\ge0)=1/4\)、\(P(X+Y\ge0)=1/4\)、\(P(\min(X,Y)\ge0)=1/4\)、\(P(\max(X,Y)\ge0)=1/4\) 中选正确式。
+\end{tcolorbox}
+\begin{solution}
+独立性给 \(P(\min(X,Y)\ge0)=P(X\ge0)P(Y\ge0)=\boxed{1/4}\)，选 C。前两个正态线性组合是对称连续分布，概率各为1/2；最后一个为3/4。
+\end{solution}
+
+
+\problem{第十八章·综合填空（原印无编号）}{92}
+独立的 \(X\sim B(4,1/2)\)、\(Y\sim\operatorname{Poisson}(1)\)，求 \(P(1<\max(X,Y)\le3)\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(M=\max(X,Y)\)。由独立性，
+\[
+P(1<M\le3)=P(X\le3)P(Y\le3)-P(X\le1)P(Y\le1).
+\]
+二项分布给 \(P(X\le3)=15/16\)、\(P(X\le1)=5/16\)。
+泊松分布给
+\[
+P(Y\le3)=e^{-1}\left(1+1+\tfrac12+\tfrac16\right)=\tfrac8{3e},
+\qquad P(Y\le1)=\tfrac2e.
+\]
+故 \(P(1<M\le3)=\dfrac{15}{16}\cdot\dfrac8{3e}
+-\dfrac5{16}\cdot\dfrac2e=\boxed{\dfrac{15}{8e}}\)。
+\end{solution}
+
+
+\problem{第十八章·综合解答(1)}{92}
+在 \([0,1]\) 上独立均匀取两点 \(X,Y\)，求两点距离 \(D=|X-Y|\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对于 \(0\le d\le1\)，单位正方形内 \(|X-Y|\le d\) 的面积为 \(1-(1-d)^2=2d-d^2\)。因此
+\(F_D(d)=0\ (d<0),2d-d^2\ (0\le d\le1),1\ (d>1)\)，
+\(\boxed{f_D(d)=2(1-d)\ (0<d<1)}\)，其他为0。
+\end{solution}
+
+
+\problem{第十八章·综合解答(2)}{92}
+\((X,Y)\) 在矩形 \(0\le X\le2,0\le Y\le1\) 上均匀分布。令 \(U=1_{\{X>Y\}},V=1_{\{X>2Y\}}\)。求 \((U,V)\) 联合分布，并判断独立性。
+\end{tcolorbox}
+\begin{solution}
+联合密度在矩形上为 \(1/2\)。固定 \(0\le y\le1\)，落在 \(x>y\) 与 \(x>2y\) 中的水平截线长度分别是 \(2-y\) 与 \(2-2y\)，故
+\[
+P(U=1)=\tfrac12\int_0^1(2-y)\,\mathrm dy=3/4,\qquad
+P(V=1)=\tfrac12\int_0^1(2-2y)\,\mathrm dy=1/2.
+\]
+由于 \(y\ge0\)，\(V=1\) 蕴含 \(U=1\)。于是
+\[
+\begin{array}{c|cc}
+&V=0&V=1\\ \hline
+U=0&1/4&0\\
+U=1&1/4&1/2
+\end{array}
+\]
+其中 \(P(U=1,V=1)=1/2\ne(3/4)(1/2)\)，所以 \(U,V\) 不独立。
+\end{solution}
+
+
+\problem{第十八章·综合解答(3)(I)}{92}
+独立 \(X,Y\sim U[a,b]\ (a<b)\)，设 \(Z_1=\max(X,Y),Z_2=\min(X,Y)\)。求两者边缘密度。
+\end{tcolorbox}
+\begin{solution}
+独立性给
+\(F_{Z_1}(z)=((z-a)/(b-a))^2\)，\(F_{Z_2}(z)=1-((b-z)/(b-a))^2\)（\(a\le z\le b\)），所以
+\[
+\boxed{f_{Z_1}(z)=2(z-a)/(b-a)^2,\quad f_{Z_2}(z)=2(b-z)/(b-a)^2}
+\]
+在 \(a<z<b\)，其余为0。
+\end{solution}
+
+
+\problem{第十八章·综合解答(3)(II)}{92}
+沿用独立 \(U[a,b]\) 的 \(X,Y\) 与 \(Z_1=\max,Z_2=\min\)。求 \((Z_1,Z_2)\) 联合密度。
+\end{tcolorbox}
+\begin{solution}
+由于原联合分布有密度，对角线 \(X=Y\) 的概率为零。在 \(X>Y\) 与 \(X<Y\) 的两块上，\((Z_1,Z_2)\) 分别由保持坐标和交换坐标得到，两个变换的雅可比绝对值均为1。两块都映到 \(a<z_2<z_1<b\)。
+原联合密度在 \((a,b)^2\) 上为 \(1/(b-a)^2\)，所以目标三角形内的两份贡献相加，
+\[
+\boxed{f_{Z_1,Z_2}(z_1,z_2)=2/(b-a)^2\quad(a<z_2<z_1<b)},
+\]
+其余取0。目标三角形的面积为 \((b-a)^2/2\)，密度积分为1。
+\end{solution}
+
+
+\problem{第十八章·综合解答(4)(I)}{92--93}
+\((X,Y)\) 在上半单位圆盘 \(y\ge0,x^2+y^2\le1\) 上均匀。令 \(U=0\) 若 \(X<0\)，\(U=1\) 若 \(0\le X<Y\)，否则 \(U=2\)；令 \(V=0\) 若 \(X\ge\sqrt3Y\)，否则为1。求联合分布。
+\end{tcolorbox}
+\begin{solution}
+均匀圆盘的极角 \(\theta\) 在 \([0,\pi]\) 上均匀。
+\(U=2\) 对应 \(0\le\theta\le\pi/4\)，\(U=1\) 对应 \(\pi/4<\theta\le\pi/2\)，\(U=0\) 对应 \(\pi/2<\theta\le\pi\)；\(V=0\) 对应 \(0\le\theta\le\pi/6\)。
+因此
+\[
+\boxed{P(U=2,V=0)=1/6,\quad P(2,1)=1/12,\quad P(1,1)=1/4,\quad P(0,1)=1/2},
+\]
+其余原子概率均为0。
+\end{solution}
+
+
+\problem{第十八章·综合解答(4)(II)}{92--93}
+沿用上一小题半圆盘上的 \(U,V\)，求 \(P(UV\ne0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(UV\ne0\) 要求 \(V=1\) 且 \(U=1\) 或2，故
+\[
+\boxed{P(UV\ne0)=P(U=1,V=1)+P(U=2,V=1)=1/4+1/12=1/3}.
+\]
+\end{solution}
+
+
+\problem{第十八章·综合解答(5)(I)}{93}
+联合密度 \(f_{X,Y}(x,y)=\frac14(1+xy)\ (|x|<1,|y|<1)\)，其他为0。求 \(f_X,f_Y\) 并判断独立性。
+\end{tcolorbox}
+\begin{solution}
+积分奇函数项消失，故 \(\boxed{f_X(x)=1/2\ (|x|<1),\ f_Y(y)=1/2\ (|y|<1)}\)，域外为0。
+边缘乘积为1/4，而联合密度为 \((1+xy)/4\)，在正测度集合上不相等，所以 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+
+\problem{第十八章·综合解答(5)(II)}{93}
+沿用 \(f_{X,Y}(x,y)=\frac14(1+xy)\ (|x|,|y|<1)\)，记 \(Z_1=X^2,Z_2=Y^2\)。求两个边缘分布函数及联合分布函数。
+\end{tcolorbox}
+\begin{solution}
+令
+\[
+r(u)=\begin{cases}0,&u\le0,\\\sqrt u,&0<u<1,\\1,&u\ge1.\end{cases}
+\]
+在原支撑 \((-1,1)^2\) 上，\(X^2\le u\) 等价于 \(|X|\le r(u)\)，可忽略零概率边界。因此由边缘均匀性，\(F_{Z_1}(u)=r(u)\)，同理 \(F_{Z_2}(v)=r(v)\)。
+联合分布的积分区域为关于两轴对称的矩形 \( [-r(u),r(u)]\times[-r(v),r(v)]\)。对密度 \((1+xy)/4\) 积分，项 \(xy/4\) 的积分因奇对称为零，常数项给 \(r(u)r(v)\)。所以对所有实数 \(u,v\)，
+\(\boxed{F_{Z_1,Z_2}(u,v)=r(u)r(v)}\)，从而 \(Z_1,Z_2\) 独立。
+\end{solution}
+
+
+\problem{第十八章·综合解答(6)(I)}{93}
+随机变量 \(X\) 的密度 \(f(x)=k/(e^x+e^{-x})\)（全实轴），对 \(X\) 独立观察两次得 \(X_1,X_2\)。求 \(k\) 和 \(P(X_1<0,X_2<1)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=e^x\)，得 \(\int_{\mathbb R}dx/(e^x+e^{-x})=\int_0^\infty dt/(1+t^2)=\pi/2\)。故 \(\boxed{k=2/\pi}\)。
+分布函数 \(F(x)=2\arctan(e^x)/\pi\)，于是 \(F(0)=1/2\)，
+\[
+\boxed{P(X_1<0,X_2<1)=\frac12F(1)=\frac{\arctan e}{\pi}}.
+\]
+\end{solution}
+
+
+\problem{第十八章·综合解答(6)(II)}{93}
+沿用两次独立观察 \(X_1,X_2\)，令 \(Y_i=1\) 若 \(X_i\le1\)，否则0。求 \((Y_1,Y_2)\) 联合分布律。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=P(X\le1)=\frac2\pi\arctan e\)。两个 \(Y_i\) 是独立的 \(\operatorname{Bernoulli}(r)\)，因此
+\[
+\boxed{P(Y_1=i,Y_2=j)=r^{i+j}(1-r)^{2-i-j},\quad i,j\in\{0,1\}}.
+\]
+四项之和为1。
+\end{solution}
+
+
+\problem{第十八章·拓展解答(1)}{93}
+独立 \(X\sim U(0,1)\)，\(Y\) 的分布函数为 \(F_Y(y)\)。令 \(Z=Y\) 当 \(X\le1/2\)，否则 \(Z=X\)。求 \(F_Z\)。
+\end{tcolorbox}
+\begin{solution}
+按 \(X\le1/2\) 与 \(X>1/2\) 分解，利用独立性：
+\[
+F_Z(z)=\frac12F_Y(z)+P(1/2<X\le z).
+\]
+故 \(\boxed{F_Z(z)=\frac12F_Y(z)+h(z)}\)，其中
+\(h(z)=0\ (z\le1/2),\ z-1/2\ (1/2<z<1),\ 1/2\ (z\ge1)\)。
+\end{solution}
+
+
+\problem{第十八章·拓展解答(2)(I)}{93}
+二维联合密度 \(f(x,y)=\lambda^2e^{-\lambda x}\ (0<y<x,\lambda>0)\)，域外为0。证明 \(Y\sim\operatorname{Exp}(\lambda)\)。
+\end{tcolorbox}
+\begin{solution}
+边缘积分
+\[
+f_Y(y)=\int_{x=y}^\infty\lambda^2e^{-\lambda x}dx
+=\boxed{\lambda e^{-\lambda y}\quad(y>0)},
+\]
+其余为0，故 \(Y\) 服从指数分布，且密度归一。
+\end{solution}
+
+
+\problem{第十八章·拓展解答(2)(II)}{93}
+沿用 \(f(x,y)=\lambda^2e^{-\lambda x}\ (0<y<x)\)，判断 \(X,Y\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+边缘 \(f_X(x)=\int_0^x\lambda^2e^{-\lambda x}dy=\lambda^2xe^{-\lambda x}\)（\(x>0\)），而 \(f_Y(y)=\lambda e^{-\lambda y}\)（\(y>0\)）。
+在 \(0<x<y\) 区域联合密度为0，但边缘密度乘积严格为正，因此 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/04-多维随机变量综合92-93.tex

@@ -1,0 +1,1097 @@
+% 原书章节合稿：历史分段与解析原文按既有引用顺序内嵌，标记仅用于来源核验。
+% 旧分卷各自的 section 标题降为 subsection，避免目录结构把录入批次误当原书章节。
+\section{基础篇·线性代数·第4章　线性方程组}
+\begingroup
+\let\section\subsection
+% BEGIN MERGED: parts/059-线性代数-线性方程组-1-16.tex
+% 来源：2021汤家凤1800题数一，原PDF物理80—83页，线性方程组；题干初录，解析后置。
+\section{线性代数：线性方程组（1—16）}
+\problem{线性方程组1}{80}
+设
+$A=\begin{pmatrix}1&2&3\\0&4&a\\1&a&9\end{pmatrix}$（$a<0$），
+且 $AX=0$ 有非零解，求 $A^*X=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组2}{80}
+设 $A$ 是 $n$ 阶矩阵，$A$ 的各行元素之和为 $0$，
+且 $r(A)=n-1$，求方程组 $AX=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组3}{80}
+设 $A$ 是 $n$ 阶矩阵，且 $|A|=0,\ A_{ki}\ne0$，
+其中 $A_{ki}$ 是元素 $a_{ki}$ 的代数余子式。
+求 $AX=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组4}{80}
+设 $\eta_1,\ldots,\eta_s$ 是非齐次线性方程组 $AX=b$ 的一组解，
+求 $k_1\eta_1+\cdots+k_s\eta_s$ 也是 $AX=b$ 的解的充分必要条件。
+\end{tcolorbox}
+
+\problem{线性方程组5}{80}
+设 $B\ne O$ 为三阶矩阵，且矩阵 $B$ 的每个列向量均为方程组
+\[
+\begin{cases}
+x_1+2x_2-2x_3=0,\\
+3x_1-x_2+kx_3=0,\\
+3x_1+x_2-x_3=0
+\end{cases}
+\]
+的解，求 $k$ 与 $|B|$。
+\end{tcolorbox}
+
+\problem{线性方程组6}{80}
+设 $\alpha_1,\alpha_2,\alpha_3$ 是四元非齐次线性方程组
+$AX=b$ 的三个解向量，$r(A)=3$，且
+$\alpha_1+\alpha_2=\begin{pmatrix}1\\-1\\3\\2\end{pmatrix}$，
+$\alpha_2+\alpha_3=\begin{pmatrix}-2\\4\\2\\-8\end{pmatrix}$。
+求方程组 $AX=b$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组7}{80}
+设方程组
+$\begin{pmatrix}1&2&1\\2&3&a+2\\1&a&-2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=\begin{pmatrix}1\\3\\0\end{pmatrix}$
+无解，求 $a$。
+\end{tcolorbox}
+
+\problem{线性方程组8}{80}
+设方程组
+\[
+\begin{cases}
+x_1+x_2=-a_1,\\
+x_2+x_3=a_2,\\
+x_3+x_4=-a_3,\\
+x_4+x_1=a_4
+\end{cases}
+\]
+有解，求 $a_1,a_2,a_3,a_4$ 所满足的条件。
+\end{tcolorbox}
+
+\problem{线性方程组9}{80}
+设 $A$ 是 $m\times n$ 阶矩阵，下列命题正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 若 $AX=0$ 只有零解，则方程组 $AX=b$ 有唯一解
+\item 若 $AX=0$ 有非零解，则方程组 $AX=b$ 有无穷多个解
+\item 若方程组 $AX=b$ 无解，则方程组 $AX=0$ 一定有非零解
+\item 若方程组 $AX=b$ 有无穷多个解，则方程组 $AX=0$ 一定有非零解
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{线性方程组10}{80--81}
+设 $A$ 是 $m\times n$ 阶矩阵，下列命题正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 若 $m<n$，则方程组 $AX=b$ 一定有无穷多个解
+\item 若 $m>n$，则方程组 $AX=b$ 一定有唯一解
+\item 若 $r(A)=n$，则方程组 $AX=b$ 一定有唯一解
+\item 若 $r(A)=m$，则方程组 $AX=b$ 一定有解
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{线性方程组11}{81}
+设 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 为四维非零列向量，
+令 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$。
+$AX=0$ 的通解为 $X=k(0,-1,3,0)^{\mathsf T}$，
+则 $A^*X=0$ 的基础解系为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\alpha_1,\alpha_3$
+\item $\alpha_2,\alpha_3,\alpha_4$
+\item $\alpha_1,\alpha_2,\alpha_4$
+\item $\alpha_3,\alpha_4$
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{线性方程组12}{81}
+设向量组 $\alpha_1,\alpha_2,\alpha_3$ 为方程组
+$AX=0$ 的一个基础解系，下列向量组中也为 $AX=0$ 的基础解系的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3-\alpha_1$
+\item $\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_1+2\alpha_2+\alpha_3$
+\item $\alpha_1+2\alpha_2,2\alpha_2+3\alpha_3,3\alpha_3+\alpha_1$
+\item $\alpha_1+\alpha_2+\alpha_3,2\alpha_1-3\alpha_2+22\alpha_3,3\alpha_1+5\alpha_2-5\alpha_3$
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{线性方程组13}{81}
+设 $\alpha_1,\alpha_2$ 为齐次线性方程组 $AX=0$
+的基础解系，$\beta_1,\beta_2$ 为非齐次线性方程组 $AX=b$
+的两个不同解，则方程组 $AX=b$ 的通解为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $k_1\alpha_1+k_2(\alpha_1-\alpha_2)+\frac{\beta_1-\beta_2}{2}$
+\item $k_1\alpha_1+k_2(\beta_1-\beta_2)+\frac{\beta_1+\beta_2}{2}$
+\item $k_1\alpha_1+k_2(\beta_1+\beta_2)+\frac{\beta_1-\beta_2}{2}$
+\item $k_1\alpha_1+k_2(\alpha_1+\alpha_2)+\frac{\beta_1+\beta_2}{2}$
+\end{enumerate}
+\end{tcolorbox}
+
+\problem{线性方程组14}{81}
+求齐次线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+4x_4-3x_5=0,\\
+2x_1+x_2+3x_3+5x_4-5x_5=0,\\
+x_1-x_2+3x_3-2x_4-x_5=0,\\
+3x_1+x_2+5x_3+6x_4-7x_5=0
+\end{cases}
+\]
+的通解。
+\end{tcolorbox}
+
+\problem{线性方程组15}{81}
+参数 $a$ 取何值时，线性方程组
+\[
+\begin{cases}
+ax_1+(a+3)x_2+x_3=-2,\\
+x_1+ax_2+x_3=a,\\
+x_1+x_2+ax_3=a^2
+\end{cases}
+\]
+有无穷多个解？并求其通解。
+\end{tcolorbox}
+
+\problem{线性方程组16}{81}
+设
+$\eta_1=\begin{pmatrix}1\\-1\\0\\2\end{pmatrix}$，
+$\eta_2=\begin{pmatrix}2\\1\\-1\\4\end{pmatrix}$，
+$\eta_3=\begin{pmatrix}4\\5\\-3\\11\end{pmatrix}$
+为线性方程组
+\[
+\begin{cases}
+a_1x_1+2x_2+a_3x_3+a_4x_4=d_1,\\
+4x_1+b_2x_2+3x_3+b_4x_4=d_2,\\
+3x_1+c_2x_2+5x_3+c_4x_4=d_3
+\end{cases}
+\]
+的三个解，求其通解。
+\end{tcolorbox}
+% END MERGED: parts/059-线性代数-线性方程组-1-16.tex
+% BEGIN MERGED: parts/060-线性代数-线性方程组-17-29.tex
+% 来源：2021汤家凤1800题数一，原PDF物理80—83页，线性方程组；题干初录，解析后置。
+\section{线性代数：线性方程组（17—29）}
+\problem{线性方程组17}{82}
+设
+$\alpha_1=\begin{pmatrix}1\\-1\\2\\4\end{pmatrix}$，
+$\alpha_2=\begin{pmatrix}0\\3\\1\\2\end{pmatrix}$，
+$\alpha_3=\begin{pmatrix}3\\0\\7\\14\end{pmatrix}$，
+$\alpha_4=\begin{pmatrix}1\\-2\\2\\0\end{pmatrix}$，
+$\alpha_5=\begin{pmatrix}2\\1\\5\\10\end{pmatrix}$。
+求极大线性无关组，并把其余向量用极大线性无关组线性表示。
+\end{tcolorbox}
+
+\problem{线性方程组18}{82}
+设 $\alpha_1,\alpha_2,\alpha_3$ 为四维列向量组，
+$\alpha_1,\alpha_2$ 线性无关，
+$\alpha_3=3\alpha_1+2\alpha_2$，
+$A=(\alpha_1,\alpha_2,\alpha_3)$。
+求 $AX=0$ 的一个基础解系。
+\end{tcolorbox}
+
+\problem{线性方程组19（1）}{82}
+设 $A$ 为 $3\times4$ 阶矩阵且 $r(A)=1$。
+向量
+$(1,-2,1,2)^{\mathsf T}$，
+$(1,0,5,2)^{\mathsf T}$，
+$(-1,2,0,1)^{\mathsf T}$，
+$(2,-4,3,a+1)^{\mathsf T}$
+皆为 $AX=0$ 的解。求常数 $a$。
+\end{tcolorbox}
+
+\problem{线性方程组19（2）}{82}
+在第19题条件下，求方程组 $AX=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组20}{82}
+设 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5)$，
+其中 $\alpha_1,\alpha_3,\alpha_5$ 线性无关，且
+$\alpha_2=3\alpha_1-\alpha_3-\alpha_5$，
+$\alpha_4=2\alpha_1+\alpha_3+6\alpha_5$。
+求 $AX=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组21}{82}
+四元非齐次线性方程组 $AX=b$ 有三个解向量
+$\alpha_1,\alpha_2,\alpha_3$，且 $r(A)=3$。
+设
+$\alpha_1+\alpha_2=\begin{pmatrix}2\\-6\\4\\-2\end{pmatrix}$，
+$\alpha_2+\alpha_3=\begin{pmatrix}3\\-2\\1\\4\end{pmatrix}$。
+求 $AX=b$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组22}{82}
+设 $A_{n\times n}=(\alpha_1,\ldots,\alpha_n)$，
+$B_{n\times n}=(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\ldots,\alpha_n+\alpha_1)$。
+当 $r(A)=n$ 时，方程组 $BX=0$ 是否有非零解？
+\end{tcolorbox}
+
+\problem{线性方程组23（1）}{82}
+设
+$\alpha_1=(1,0,2,3)^{\mathsf T}$，
+$\alpha_2=(1,1,3,5)^{\mathsf T}$，
+$\alpha_3=(1,-1,a+2,1)^{\mathsf T}$，
+$\alpha_4=(1,2,4,a+8)^{\mathsf T}$，
+$\beta=(1,1,b+3,5)^{\mathsf T}$。
+$a,b$ 为何值时，$\beta$ 不能表示为
+$\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的线性组合？
+\end{tcolorbox}
+
+\problem{线性方程组23（2）}{82}
+在第23题条件下，$a,b$ 为何值时，
+$\beta$ 可唯一表示为 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的线性组合？
+\end{tcolorbox}
+
+\problem{线性方程组24（1）}{82}
+设 $n$ 阶矩阵 $A=(\alpha_1,\ldots,\alpha_n)$ 的前 $n-1$ 个列向量线性相关，
+后 $n-1$ 个列向量线性无关，且
+$\alpha_1+2\alpha_2+\cdots+(n-1)\alpha_{n-1}=0$，
+$b=\alpha_1+\cdots+\alpha_n$。
+证明：方程组 $AX=b$ 有无穷多个解。
+\end{tcolorbox}
+
+\problem{线性方程组24（2）}{82}
+在第24题条件下，求方程组 $AX=b$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组25}{82}
+设
+$A=\begin{pmatrix}1&2&1&2\\0&1&t&t\\1&t&0&1\end{pmatrix}$，
+且 $AX=0$ 的基础解系含有两个线性无关的解向量。
+求 $AX=0$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组26}{82}
+就 $a,b$ 的不同取值，讨论方程组
+\[
+\begin{cases}
+x_1+x_2-x_3=1,\\
+2x_1+(a+2)x_2-(b+2)x_3=3,\\
+-3ax_2+(a+2b)x_3=-3
+\end{cases}
+\]
+解的情况。
+\end{tcolorbox}
+
+\problem{线性方程组27（1）}{83}
+设
+\[
+A=\begin{pmatrix}
+1&1&1&1\\
+a_1&a_2&a_3&a_4\\
+a_1^2&a_2^2&a_3^2&a_4^2\\
+a_1^3&a_2^3&a_3^3&a_4^3
+\end{pmatrix},\quad
+b=\begin{pmatrix}a_1^3\\a_2^3\\a_3^3\\a_4^3\end{pmatrix},\quad
+X=\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}.
+\]
+若 $a_i\ne a_j$（$i\ne j$），求 $A^{\mathsf T}X=b$ 的解。
+\end{tcolorbox}
+
+\problem{线性方程组27（2）}{83}
+在第27题条件下，若
+$a_1=a_3=a\ne0,\ a_2=a_4=-a$，求 $A^{\mathsf T}X=b$ 的通解。
+\end{tcolorbox}
+
+\problem{线性方程组28}{83}
+设向量组 $\alpha_1,\ldots,\alpha_s$ 为齐次线性方程组
+$AX=0$ 的一个基础解系，且 $A\beta\ne0$。
+证明：齐次线性方程组 $BY=0$ 只有零解，其中
+$B=(\beta,\beta+\alpha_1,\ldots,\beta+\alpha_s)$。
+\end{tcolorbox}
+
+\problem{线性方程组29}{83}
+设
+$A=\begin{pmatrix}1&-1&2\\1&0&-1\\3&-2&3\end{pmatrix}$，
+$B=\begin{pmatrix}2&b+2\\a&-3\\5&-1\end{pmatrix}$，
+已知 $AX=B$ 有解，求 $X$。
+\end{tcolorbox}
+% END MERGED: parts/060-线性代数-线性方程组-17-29.tex
+\endgroup
+% BEGIN MERGED: solutions/基础篇-线性代数-第04章-线性方程组1至16独立解析.tex
+% 2021《汤家凤接力题典1800·数学一》基础篇线性代数第4章线性方程组1—16
+% 原始PDF物理80—81页，印刷72—73页；已录原题parts/059，本文件补16框独立解析。
+% 矩阵行列式、秩与参数退化情形由SymPy独立复算；不是出版社答案。
+\begin{solution}\textbf{线性方程组1.}
+由 \(AX=0\) 有非零解，可知 \(\det A=0\)。
+对给定矩阵
+\[
+A=\begin{pmatrix}1&2&3\\0&4&a\\1&a&9\end{pmatrix}
+\]
+展开得
+\(\det A=-(a-6)(a+4)\)。
+因题给 \(a<0\)，只能 \(a=-4\)。
+此时 \(r(A)=2\)，且
+\[
+A^*=\begin{pmatrix}20&-30&-20\\-4&6&4\\-4&6&4\end{pmatrix}.
+\]
+因此 \(A^*X=0\) 等价于
+\(2x_1-3x_2-2x_3=0\)，
+两自由变量分别取 \(x_2=2,x_3=0\)
+与 \(x_2=0,x_3=1\)，得到
+\[
+\boxed{X=s(3,2,0)^{\mathsf T}
++t(1,0,1)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组2.}
+\(A\) 的各行元素之和为0，故
+\(A\boldsymbol1=0\)，其中
+\(\boldsymbol1=(1,\ldots,1)^{\mathsf T}\ne0\)。
+因为 \(r(A)=n-1\)，零空间维数为1。
+所以这个非零解已经张成全部零空间：
+\[
+\boxed{X=k(1,\ldots,1)^{\mathsf T}},\quad k\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组3.}
+记 \(A^*=\operatorname{adj}(A)\)。
+题给 \(\det A=0\) 且代数余子式 \(A_{ki}\ne0\)，
+故 \(A\) 至少有一个非零的 \(n-1\) 阶子式，
+从而 \(r(A)=n-1\)，零空间是一维。
+由
+\(AA^*=(\det A)E=O\)，
+伴随矩阵任一列都在 \(\ker A\) 中。
+其中第 \(k\) 列是
+\[
+v=(A_{k1},A_{k2},\ldots,A_{kn})^{\mathsf T},
+\]
+它因 \(A_{ki}\ne0\) 而非零，因此构成基础解系。
+通解
+\[
+\boxed{X=cv,\quad c\in\mathbb R}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组4.}
+因每个 \(\eta_i\) 都满足 \(A\eta_i=b\)，
+线性性给出
+\[
+A\left(\sum_{i=1}^s k_i\eta_i\right)
+=\sum_{i=1}^sk_iA\eta_i
+=\left(\sum_{i=1}^sk_i\right)b.
+\]
+原题为非齐次方程，\(b\ne O\)，
+故上式等于 \(b\) 当且仅当
+\[
+\boxed{k_1+\cdots+k_s=1}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组5.}
+记三元方程组的系数矩阵
+\[
+M=\begin{pmatrix}1&2&-2\\3&-1&k\\3&1&-1\end{pmatrix}.
+\]
+\(B\ne O\) 且每列满足 \(Mv=0\)，
+说明 \(\ker M\ne\{0\}\)，故 \(\det M=0\)。
+展开得
+\[
+\det M=5(k-1),
+\]
+所以 \(\boxed{k=1}\)。
+代入 \(k=1\) 后，左上角二阶子式为 \(-7\ne0\)，
+而三阶行列式为0，故 \(r(M)=2\)。此时 \((0,1,1)^{\mathsf T}\)
+是非零零解，取它作为 \(B\) 第一列、其余列取零，
+即可实现题设。零空间是一维，
+\(B\) 的三列全在同一一维空间中，
+故 \(r(B)\le1\)，于是
+\[
+\boxed{|B|=0}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组6.}
+设题给两向量之和分别为
+\[
+u=\alpha_1+\alpha_2=(1,-1,3,2)^{\mathsf T},\quad
+v=\alpha_2+\alpha_3=(-2,4,2,-8)^{\mathsf T}.
+\]
+由于 \(A\alpha_i=b\)，有 \(Au=2b\)，
+因此 \(u/2\) 是一个非齐次特解；
+并且
+\[
+A(v-u)=A(\alpha_3-\alpha_1)=O.
+\]
+因 \(v-u=(-3,5,-1,-10)^{\mathsf T}\ne0\)，
+它是一个非零齐次解。
+四元方程组 \(r(A)=3\)，零空间维数为1，
+所以通解为
+\[
+\boxed{X=\frac12(1,-1,3,2)^{\mathsf T}
++t(-3,5,-1,-10)^{\mathsf T}},\quad t\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组7.}
+原系数矩阵为
+\[
+M=\begin{pmatrix}1&2&1\\2&3&a+2\\1&a&-2\end{pmatrix},
+\quad b=(1,3,0)^{\mathsf T}.
+\]
+\(\det M=-(a-3)(a+1)\)，
+故仅当 \(a=-1\) 或 \(a=3\) 时可能无解。
+分别检查增广矩阵秩：
+\[
+\begin{array}{c|cc}
+a&r(M)&r(M,b)\\\hline
+-1&2&3\\
+3&2&2
+\end{array}
+\]
+上述两种情形可同样由行消元得到：
+第二行减去第一行的两倍，第三行减去第一行，得到
+\(-x_2+ax_3=1\) 与 \((a-2)x_2-3x_3=-1\)。
+两式消去 \(x_2\) 后得
+\[
+(a-3)(a+1)x_3=a-3.
+\]
+故 \(a=-1\) 时矛盾，\(a=3\) 时该式恒成立，前两行仍有两个主元。
+所以只有 \(a=-1\) 时不相容，
+\[
+\boxed{a=-1}.
+\]
+不能只解 \(\det M=0\)，还必须比较增广秩。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组8.}
+把四个等式
+\[
+x_1+x_2=-a_1,\quad x_2+x_3=a_2,\quad
+x_3+x_4=-a_3,\quad x_4+x_1=a_4
+\]
+按第1减第2加第3减第4相加，左侧恒为零，
+故必要条件为
+\[
+-a_1-a_2-a_3-a_4=0.
+\]
+反之若该式成立，可任取 \(x_1=t\)，
+依次由前三式解出 \(x_2,x_3,x_4\)，
+最后一式由该条件自动成立。
+因此充要条件为
+\[
+\boxed{a_1+a_2+a_3+a_4=0}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组9.}
+若 \(AX=b\) 有无穷多个解，取两个不同解 \(x^{(1)},x^{(2)}\)，
+则 \(x^{(1)}-x^{(2)}\) 是 \(AX=0\) 的非零解，故 \(\boxed{\text{选 D}}\)。
+取 \(A=(1,0)^{\mathsf T}\)、\(b=(0,1)^{\mathsf T}\)，
+齐次方程只有零解而非齐次方程无解，同时否定 A、C。
+取一阶零矩阵 \(A=0\)、\(b=1\)，
+齐次方程有非零解而非齐次方程无解，否定 B。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组10.}
+\(A\) 为 \(m\times n\) 矩阵。
+若 \(r(A)=m\)，则 \(A\) 的列空间维数为 \(m\)，
+必等于整个 \(\mathbb R^m\)；
+所以任意 \(b\in\mathbb R^m\) 都有 \(AX=b\) 的解。
+因此
+\[
+\boxed{\text{选D}}.
+\]
+取 \(A=(0\ \ 0)\)、\(b=1\)，有 \(m<n\) 却不相容，排除 A。
+取 \(A=(1,0)^{\mathsf T}\)、\(b=(0,1)^{\mathsf T}\)，
+此时 \(m>n\) 且 \(r(A)=n\)，但仍无解，排除 B、C。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组11.}
+\(A\) 是四阶矩阵，且
+\(\ker A=\operatorname{span}\{(0,-1,3,0)^{\mathsf T}\}\)，
+因此 \(r(A)=3\)，并且
+\[
+-\alpha_2+3\alpha_3=O,
+\quad\text{即}\quad \alpha_2=3\alpha_3.
+\]
+另一方面，零空间只有这一个独立关系，
+故 \(\alpha_1,\alpha_3,\alpha_4\) 线性无关；
+将 \(\alpha_3\) 换成 \(3\alpha_3=\alpha_2\)，
+\(\alpha_1,\alpha_2,\alpha_4\) 也线性无关。
+由于 \(\det A=0\)，有 \(A^*A=O\)，
+因此 \(\operatorname{im}A\subseteq\ker A^*\)；
+\(r(A^*)=1\)，使 \(\ker A^*\) 为三维，
+与 \(\operatorname{im}A\) 的三维相同，故二者相等。
+所以所求基础解系为
+\[
+\boxed{\alpha_1,\alpha_2,\alpha_4,\quad\text{选C}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组12.}
+设 \(\alpha_1,\alpha_2,\alpha_3\) 是齐次方程
+\(AX=0\) 的基础解系，则它们线性无关，
+并张成三维零空间。各选项的新向量都是旧基础解的
+线性组合，所以新组仍为基础解系，当且仅当
+三个系数列构成的矩阵可逆。
+
+依原题每一项的向量书写顺序，将新向量的系数
+\emph{逐列}排列为
+\[
+T_A=\begin{pmatrix}1&0&-1\\1&1&0\\0&1&1\end{pmatrix},
+\qquad
+T_B=\begin{pmatrix}1&0&1\\1&1&2\\0&1&1\end{pmatrix},
+\]
+\[
+T_C=\begin{pmatrix}1&0&1\\2&2&0\\0&3&3\end{pmatrix},
+\qquad
+T_D=\begin{pmatrix}1&2&3\\1&-3&5\\1&22&-5\end{pmatrix}.
+\]
+其中选项B的第三列恰为前两列之和，故行列式为0；
+其余三项直接展开得
+\[
+\det T_A=0,\qquad
+\det T_C=1(2\cdot3-0\cdot3)
+          +1(2\cdot3-2\cdot0)=12,\qquad
+\det T_D=-95+20+75=0.
+\]
+因此仅选项C的系数矩阵可逆，三个新向量
+既在原零空间中又线性无关，故确实为基础解系：
+\[
+\boxed{\text{选C}}.
+\]
+\emph{勘误：}旧解析误将 \(\det T_C\) 写成 \(-7\)；
+正确值为 \(12\)，虽然选择题结论C未变，但计算必须纠正。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组13.}
+由于 \(A\beta_1=A\beta_2=b\)，
+\(\eta=(\beta_1+\beta_2)/2\) 是一个非齐次特解，
+而 \(\beta_1-\beta_2\in\ker A\)。
+\(\alpha_1,\alpha_1+\alpha_2\) 构成 \(\ker A\) 的一组基，
+所以
+\[
+\boxed{X=k_1\alpha_1+k_2(\alpha_1+\alpha_2)+\eta,\quad\text{选 D}}.
+\]
+A、C 项令 \(k_1=k_2=0\) 时得到齐次解，因 \(b\ne O\) 而失效。
+B 项需要 \(\alpha_1,\beta_1-\beta_2\) 线性无关；
+例如取 \(\beta_1=\beta_2+\alpha_1\) 就只有一个齐次方向，
+即使 \(\beta_1\ne\beta_2\) 也不能保证写出通解。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组14.}
+原齐次方程系数矩阵
+\[
+A=\begin{pmatrix}
+1&1&1&4&-3\\
+2&1&3&5&-5\\
+1&-1&3&-2&-1\\
+3&1&5&6&-7
+\end{pmatrix}
+\]
+记原来的四行为 \(R_1,\ldots,R_4\)。
+有 \(R_3=2R_2-3R_1\)、\(R_4=2R_2-R_1\)，
+且前两行在前两列的子式为 \(-1\)，故秩为2。
+由前两行消元得
+\[
+x_1=-2x_3-x_4+2x_5,\qquad
+x_2=x_3-3x_4+x_5.
+\]
+依次令自由变量 \((x_3,x_4,x_5)\) 取三个单位向量，得到
+\[
+u_1=(-2,1,1,0,0)^{\mathsf T},\
+u_2=(-1,-3,0,1,0)^{\mathsf T},\
+u_3=(2,1,0,0,1)^{\mathsf T}.
+\]
+它们最后三维组成单位矩阵，因而线性无关；
+既有3个无关零解，构成基础解系。
+所以
+\[
+\boxed{X=c_1u_1+c_2u_2+c_3u_3},
+\quad c_1,c_2,c_3\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组15.}
+记原系数矩阵为
+\[
+A(a)=\begin{pmatrix}a&a+3&1\\1&a&1\\1&1&a\end{pmatrix},
+\quad b(a)=(-2,a,a^2)^{\mathsf T}.
+\]
+计算行列式
+\[
+\det A(a)=(a-2)(a-1)(a+2).
+\]
+要有无穷多解，必须系数矩阵奇异且
+\(r(A)=r(A,b)<3\)。
+分别代入三个候选参数：
+\[
+\begin{array}{c|cc}
+a&r(A)&r(A,b)\\\hline
+-2&2&2\\
+1&2&2\\
+2&2&3
+\end{array}
+\]
+因此仅 \(a=-2\) 或 \(a=1\)。
+当 \(a=-2\) 时，第三式减去第二式得 \(x_2-x_3=2\)，
+再由第二式得 \(x_1=x_3+2\)；两式代回也满足第一式。
+当 \(a=1\) 时，第一式减去第二式得 \(x_2=-1\)，
+第二式随即给出 \(x_1+x_3=2\)，第三式与第二式相同。
+当 \(a=2\) 时，第一式左侧等于第二式的三倍减去第三式的左侧，
+相应右侧应为 \(3\cdot2-4=2\)，与第一式右侧 \(-2\) 矛盾。
+由此得到：
+\[
+\boxed{
+\begin{cases}
+a=-2:\ X=(t+2,t+2,t)^{\mathsf T},\\
+a=1:\ X=(2-t,-1,t)^{\mathsf T},
+\end{cases}\qquad t\in\mathbb R.}
+\]
+\(a=2\) 虽然行列式为零，却无解，不能计为无穷多解。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组16.}
+记三个已知非齐次解为
+\[
+\eta_1=(1,-1,0,2)^{\mathsf T},\
+\eta_2=(2,1,-1,4)^{\mathsf T},\
+\eta_3=(4,5,-3,11)^{\mathsf T}.
+\]
+它们两两之差
+\[
+u=\eta_2-\eta_1=(1,2,-1,2)^{\mathsf T},\quad
+v=\eta_3-\eta_1=(3,6,-3,9)^{\mathsf T}
+\]
+是齐次方程的两个线性无关解
+（因 \(3u\ne v\)）。
+故 \(\operatorname{nullity}(A)\ge2\)，
+\(r(A)\le2\)。
+而题给第二、第三个方程的系数行
+分别以 \(4,3\) 为首元、以 \(3,5\) 为第三元；
+它们对应的二阶子式
+\(4\cdot5-3\cdot3=11\ne0\)，
+因此 \(r(A)\ge2\)。
+综上 \(r(A)=2\)，零空间恰为
+\(\operatorname{span}\{u,v\}\)。
+以 \(\eta_1\) 为特解，通解为
+\[
+\boxed{X=(1,-1,0,2)^{\mathsf T}
++s(1,2,-1,2)^{\mathsf T}
++t(3,6,-3,9)^{\mathsf T}},
+\quad s,t\in\mathbb R.
+\]
+\end{solution}
+% END MERGED: solutions/基础篇-线性代数-第04章-线性方程组1至16独立解析.tex
+% BEGIN MERGED: solutions/基础篇-线性代数-第04章-线性方程组17至29含原书分问独立解析.tex
+% 2021汤家凤《接力题典1800·数学一》基础篇线代第4章线性方程组17—29
+% 原PDF物理82—83页（印刷74—75页），原题框存于parts/060。
+% 原19、23、24、27四题各拆两小问，合计17个已有框；原创独立中文解析。
+\begin{solution}\textbf{线性方程组17.}
+由原题五个四维列向量，直接逐坐标计算得
+\[
+\alpha_3=3\alpha_1+\alpha_2,\qquad
+\alpha_5=2\alpha_1+\alpha_2.
+\]
+所以五列张成的空间与
+\(\alpha_1,\alpha_2,\alpha_4\) 张成的空间相同，
+其秩至多为3。为证明这三列确实线性无关，
+取它们的第1、2、3行组成的三阶子式：
+\[
+\begin{vmatrix}
+1&0&1\\
+-1&3&-2\\
+2&1&2
+\end{vmatrix}
+=1\begin{vmatrix}3&-2\\1&2\end{vmatrix}
+ +1\begin{vmatrix}-1&3\\2&1\end{vmatrix}
+=8-7=1\ne0.
+\]
+故 \(\alpha_1,\alpha_2,\alpha_4\) 线性无关，
+且其余两列都在它们的张成空间中；
+所以 \(r(M)=3\)，并得到
+\[
+\boxed{\text{极大线性无关组 }\{\alpha_1,\alpha_2,\alpha_4\}},
+\qquad
+\boxed{\alpha_3=3\alpha_1+\alpha_2,\quad
+\alpha_5=2\alpha_1+\alpha_2}.
+\]
+这既验证了“无关”，又验证了“极大”，
+无需仅凭未展示的消元结果作结论。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组18.}
+已知 \(\alpha_1,\alpha_2\) 线性无关，
+且 \(\alpha_3=3\alpha_1+2\alpha_2\)。
+对 \(A=(\alpha_1,\alpha_2,\alpha_3)\)，
+方程 \(AX=O\) 等价于
+\[
+(x_1+3x_3)\alpha_1+(x_2+2x_3)\alpha_2=O.
+\]
+旧两向量无关，故
+\[
+x_1=-3x_3,\quad x_2=-2x_3.
+\]
+只含一个自由变量，基础解系为
+\[
+\boxed{\{(-3,-2,1)^{\mathsf T}\}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组19（1）.}
+题设 \(A\) 为 \(3\times4\) 且 \(r(A)=1\)，
+所以齐次解空间的维数
+\(4-r(A)=3\)。
+题给四个零解按列组成 \(4\times4\) 矩阵 \(M(a)\)，
+将第四列减去第一列的三倍与第三列之和，
+所得第四列为 \((0,0,0,a-6)^{\mathsf T}\)。
+该位置的余子式是前三列、前三行构成的三阶行列式，
+按第一行展开得 \(-10+2+10=2\)，故
+\[
+\det M(a)=2(a-6).
+\]
+若这四个零解线性无关，则零空间维数至少4，
+与已知维数3矛盾。
+所以 \(\det M(a)=0\)，必要有 \(a=6\)。
+代入后前三个向量确实线性无关，
+第四个等于第一个的3倍加第三个，
+故条件可实现。因此
+\[
+\boxed{a=6}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组19（2）.}
+由（1）知 \(a=6\)。取题设的前三个解向量
+\[
+u=(1,-2,1,2)^{\mathsf T},\qquad
+v=(1,0,5,2)^{\mathsf T},\qquad
+w=(-1,2,0,1)^{\mathsf T}.
+\]
+因为它们均满足 \(AX=O\)，只需检验线性无关性。
+取前三个分量组成的三阶子式：
+\[
+\det\begin{pmatrix}
+1&1&-1\\
+-2&0&2\\
+1&5&0
+\end{pmatrix}=2\ne0,
+\]
+所以 \(u,v,w\) 线性无关。
+又 \(A\) 有4列而 \(r(A)=1\)，
+由秩—零度定理
+\(\dim\ker A=4-1=3\)。
+故这三个解恰构成零空间的一组基，通解为
+\[
+\boxed{X=c_1u+c_2v+c_3w},\qquad
+c_1,c_2,c_3\in\mathbb R.
+\]
+特别地，题中的第四个解在 \(a=6\) 时等于
+\(3u+w=(2,-4,3,7)^{\mathsf T}\)，
+不会增添独立的零空间方向。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组20.}
+题设 \(\alpha_1,\alpha_3,\alpha_5\) 线性无关，
+\[
+\alpha_2=3\alpha_1-\alpha_3-\alpha_5,\quad
+\alpha_4=2\alpha_1+\alpha_3+6\alpha_5.
+\]
+将 \(AX=\sum_{i=1}^5x_i\alpha_i=O\)
+按三独立向量的系数整理，得到
+\[
+x_1+3x_2+2x_4=0,\quad
+-x_2+x_3+x_4=0,\quad
+-x_2+6x_4+x_5=0.
+\]
+令 \(x_2=s,x_4=t\)，可得
+\[
+x_1=-3s-2t,\quad
+x_3=s-t,\quad x_5=s-6t.
+\]
+故通解为
+\[
+\boxed{
+X=s(-3,1,1,0,1)^{\mathsf T}
++t(-2,0,-1,1,-6)^{\mathsf T}},
+\quad s,t\in\mathbb R.
+\]
+两向量显然线性无关，且因 \(r(A)=3\)
+恰构成全部二维零空间。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组21.}
+记题给
+\[
+u=\alpha_1+\alpha_2=(2,-6,4,-2)^{\mathsf T},\quad
+v=\alpha_2+\alpha_3=(3,-2,1,4)^{\mathsf T}.
+\]
+由于三个 \(\alpha_i\) 都是 \(AX=b\) 的解，
+故 \(A(u/2)=b\)，而
+\(A(v-u)=A(\alpha_3-\alpha_1)=O\)。
+并且
+\(v-u=(1,4,-3,6)^{\mathsf T}\ne O\)。
+由四个未知量、\(r(A)=3\)，零空间为一维，
+所以
+\[
+\boxed{X=(1,-3,2,-1)^{\mathsf T}
++t(1,4,-3,6)^{\mathsf T}},\quad t\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组22.}
+若 \(BX=0\)，对 \(X=(x_1,\ldots,x_n)^{\mathsf T}\)，
+将 \(\sum_{i=1}^n x_i(\alpha_i+\alpha_{i+1})=O\) 中
+\(\alpha_i\) 的系数写出，得 \(x_{i-1}+x_i=0\)（下标循环）。
+这里用到了 \(r(A)=n\)，所以原列向量线性无关。
+由递推 \(x_i=(-1)^{i-1}x_1\)，
+首个等式成为 \([1+(-1)^{n-1}]x_1=0\)。
+因此奇数 \(n\) 时仅有零解，偶数 \(n\) 时通解为
+\[
+\boxed{X=c(1,-1,1,-1,\ldots,1,-1)^{\mathsf T},\quad c\in\mathbb R}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组23（1）.}
+将 \(\alpha_1,\ldots,\alpha_4\) 按列组成
+\(M(a)\)。把第2、3、4列各减去第1列，再沿第一行展开：
+\[
+\det M(a)
+=\begin{vmatrix}
+1&-1&2\\1&a&2\\2&-2&a+5
+\end{vmatrix}
+=\begin{vmatrix}
+1&-1&2\\0&a+1&0\\0&0&a+1
+\end{vmatrix}=(a+1)^2.
+\]
+若 \(a\ne-1\)，则 \(M(a)\) 可逆，
+任意 \(\beta\) 都可表示，故不能表示只可能
+\(a=-1\)。
+这时 \(r(M(-1))=2\)。
+由其左零空间的两个独立向量
+\[
+(-2,-1,1,0)^{\mathsf T},\quad
+(-3,-2,0,1)^{\mathsf T},
+\]
+与
+\(\beta=(1,1,b+3,5)^{\mathsf T}\) 作内积，
+分别得到 \(b\) 与0。
+于是增广矩阵的秩在 \(b\ne0\) 时升至3，
+而 \(b=0\) 时保持2。
+所以
+\[
+\boxed{\beta\text{ 不能表示}\iff a=-1,\ b\ne0}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组23（2）.}
+按题意，\(\beta\) 由四列唯一表示，
+当且仅当四阶系数矩阵可逆；
+因为若矩阵奇异，则有非零零空间，
+一旦相容就会有不止一组系数。
+由（1）
+\[
+\det M(a)=(a+1)^2,
+\]
+因此
+\[
+\boxed{\beta\text{ 可唯一表示}\iff a\ne-1,\quad
+b\in\mathbb R\text{ 任意}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组24（1）.}
+题设
+\[
+\alpha_1+2\alpha_2+\cdots+(n-1)\alpha_{n-1}=O.
+\]
+因此存在非零零解
+\(v=(1,2,\ldots,n-1,0)^{\mathsf T}\)。
+另一方面
+\[
+b=\alpha_1+\cdots+\alpha_n
+=A\boldsymbol1,
+\quad\boldsymbol1=(1,\ldots,1)^{\mathsf T},
+\]
+所以非齐次方程相容，
+\(\boldsymbol1\) 是一个特解。
+于是任意 \(t\in\mathbb R\)
+\[
+X=\boldsymbol1+tv
+\]
+也满足 \(AX=b\)；
+不同 \(t\) 给出不同解，故有无穷多解。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组24（2）.}
+因后 \(n-1\) 个向量
+\(\alpha_2,\ldots,\alpha_n\) 线性无关，
+故 \(r(A)\ge n-1\)；
+而前 \(n-1\) 个向量存在题设非零关系，
+所以 \(r(A)\le n-1\)。
+因此 \(r(A)=n-1\)，
+零空间恰为 \(v=(1,2,\ldots,n-1,0)^{\mathsf T}\)
+张成的一维空间。
+以 \(\boldsymbol1\) 为特解，通解为
+\[
+\boxed{X=(1,\ldots,1)^{\mathsf T}
++t(1,2,\ldots,n-1,0)^{\mathsf T}},\quad t\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组25.}
+原矩阵
+\[
+A(t)=\begin{pmatrix}1&2&1&2\\0&1&t&t\\1&t&0&1\end{pmatrix}
+\]
+有4个未知量。
+其零空间基础解系包含两个独立向量，
+说明 \(\operatorname{nullity}(A)=2\)，
+所以 \(r(A)=2\)。
+取前三列构成的三阶子式，其行列式为
+\(-\!(t-1)^2\)，因此 \(t=1\) 是必要条件。
+代入 \(t=1\) 后，第三行等于第一行减第二行，
+且左上角二阶子式为 \(1\)，故 \(r(A)=2\)。
+令 \(x_3=s,\ x_4=t_0\)，由前两行得
+\(x_2=-s-t_0,\ x_1=s\)，所以
+\[
+\boxed{X=s(1,-1,1,0)^{\mathsf T}
++t_0(0,-1,0,1)^{\mathsf T}},
+\quad s,t_0\in\mathbb R.
+\]
+这里 \(t_0\) 仅为自由参数，避免与题给矩阵参数 \(t=1\) 混淆。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组26.}
+将首式 \(x_1+x_2-x_3=1\) 的两倍从第二式中减去，
+得到
+\[
+a x_2-bx_3=1.
+\]
+第三式是
+\(-3ax_2+(a+2b)x_3=-3\)。
+这个二元系数矩阵的行列式为
+\[
+\Delta=
+\begin{vmatrix}a&-b\\-3a&a+2b\end{vmatrix}
+=a(a-b).
+\]
+将 \(ax_2-bx_3=1\) 的三倍加到第三个方程上，
+得 \((a-b)x_3=0\)。若 \(a\ne0\) 且 \(a\ne b\)，
+便依次解出 \(x_2=1/a,x_3=0,x_1=1-1/a\)，
+故唯一解为
+\[
+\boxed{(x_1,x_2,x_3)=(1-1/a,\,1/a,\,0)}.
+\]
+若 \(a=0\)，第二、第三简化式
+\(-bx_3=1,\ 2bx_3=-3\) 矛盾
+（包括 \(b=0\)），故无解。
+若 \(a=b\ne0\)，两个简化式成比例且相容，
+由 \(x_2-x_3=1/a\) 有无穷多解：
+\[
+\boxed{(x_1,x_2,x_3)=(1-1/a,\,1/a+t,\,t)},
+\quad t\in\mathbb R.
+\]
+三种情形穷尽所有实参数 \(a,b\)。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组27（1）.}
+将未知量
+\(X=(x_1,x_2,x_3,x_4)^{\mathsf T}\)
+看成三次以下多项式
+\[
+p(z)=x_1+x_2z+x_3z^2+x_4z^3
+\]
+的系数向量。
+矩阵方程 \(A^{\mathsf T}X=b\)
+等价于
+\[
+p(a_i)=a_i^3\qquad(i=1,2,3,4).
+\]
+若 \(a_i\) 互不相同，
+次数不超过3的多项式
+\(p(z)-z^3\) 有四个互异根，只能恒为零。
+所以
+\[
+\boxed{p(z)=z^3,\qquad X=(0,0,0,1)^{\mathsf T}}.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组27（2）.}
+现在 \(a_1=a_3=a\ne0\)，
+\(a_2=a_4=-a\)。
+仍以 \(p(z)=x_1+x_2z+x_3z^2+x_4z^3\)
+表示未知系数。
+方程仅要求
+\(p(a)=a^3,\ p(-a)=-a^3\) 两个独立条件。
+因而 \(p(z)-z^3\) 同时以 \(a,-a\) 为根，
+必可写为
+\[
+p(z)-z^3=(z^2-a^2)(s+tz).
+\]
+比较系数：
+\[
+x_1=-a^2s,\quad x_2=-a^2t,\quad
+x_3=s,\quad x_4=1+t.
+\]
+故通解为
+\[
+\boxed{X=(-a^2s,-a^2t,s,1+t)^{\mathsf T}},
+\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+\begin{solution}\textbf{线性方程组28.}
+\(\alpha_1,\ldots,\alpha_s\) 是
+\(AX=0\) 的基础解系，且 \(A\beta\ne O\)。
+若
+\[
+c_0\beta+\sum_{i=1}^s c_i(\beta+\alpha_i)=O,
+\]
+则
+\[
+\left(c_0+\sum_{i=1}^s c_i\right)\beta
++\sum_{i=1}^s c_i\alpha_i=O.
+\]
+两边左乘 \(A\)，因 \(A\alpha_i=O\)，得到
+\[
+\left(c_0+\sum_{i=1}^s c_i\right)A\beta=O.
+\]
+因 \(A\beta\ne O\)，
+\(c_0+\sum_i c_i=0\)。
+回代则
+\(\sum_i c_i\alpha_i=O\)，
+旧基础解系线性无关，所以全部 \(c_i=0\)，
+进而 \(c_0=0\)。
+故 \(B\) 的所有列线性无关，
+即 \(BY=0\) 只有零解。证毕。
+\end{solution}
+
+\begin{solution}\textbf{线性方程组29.}
+题给
+\[
+A=\begin{pmatrix}1&-1&2\\1&0&-1\\3&-2&3\end{pmatrix},
+\quad
+B=\begin{pmatrix}2&b+2\\a&-3\\5&-1\end{pmatrix}.
+\]
+第三行等于前两行的线性组合 \(2R_1+R_2\)，
+而前两行在前两列的二阶子式为 \(1\)。
+因此 \(r(A)=2\)，且左零空间由
+\(w=(-2,-1,1)^{\mathsf T}\) 张成。
+要有 \(AX=B\)，
+每个 \(B\) 的列必须与 \(w\) 正交。
+两列条件分别为
+\[
+w^{\mathsf T}(2,a,5)^{\mathsf T}=1-a=0,\qquad
+w^{\mathsf T}(b+2,-3,-1)^{\mathsf T}=-2b-2=0.
+\]
+故 \(a=1,b=-1\)。
+此时逐列解 \(Ax=B_j\)，得到
+\[
+X=\begin{pmatrix}
+1+s&-3+t\\
+-1+3s&-4+3t\\
+s&t
+\end{pmatrix},\qquad s,t\in\mathbb R.
+\]
+即
+\[
+\boxed{a=1,\ b=-1,\quad
+X=\begin{pmatrix}
+1+s&-3+t\\-1+3s&-4+3t\\s&t
+\end{pmatrix}}.
+\]
+代回 \(AX=B\) 可逐列验算。
+\end{solution}
+% END MERGED: solutions/基础篇-线性代数-第04章-线性方程组17至29含原书分问独立解析.tex

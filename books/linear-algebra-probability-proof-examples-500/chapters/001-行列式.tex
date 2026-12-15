@@ -1,0 +1,245 @@
+% BEGIN ORIGINAL SOURCE: 001-行列式-题面.tex
+\begin{ProofSection}{1.1.1}{行列式的定义与性质}{3--5}
+\ProofProblem{1}{3}{设 \(n\) 级排列 \(i_1i_2\cdots i_n\) 的逆序数 \(N(i_1i_2\cdots i_n)=k\)。证明
+\[
+N(i_ni_{n-1}\cdots i_1)=\frac{n(n-1)}2-k.
+\]}
+
+\ProofProblem{2}{3}{设 \(n\) 阶行列式 \(D=\det(a_{ij})\) 的零元素个数大于 \(n^2-n\)。证明 \(D=0\)。}
+
+\ProofProblem{3}{3}{用行列式定义证明
+\[
+\begin{vmatrix}
+a_{11}&a_{12}&a_{13}&a_{14}&a_{15}\\
+a_{21}&a_{22}&a_{23}&a_{24}&a_{25}\\
+a_{31}&a_{32}&0&0&0\\
+a_{41}&a_{42}&0&0&0\\
+a_{51}&a_{52}&0&0&0
+\end{vmatrix}=0.
+\]}
+
+\ProofProblem{4}{3}{证明
+\[
+\begin{vmatrix}
+by+az&bz+ax&bx+ay\\
+bx+ay&by+az&bz+ax\\
+bz+ax&bx+ay&by+az
+\end{vmatrix}
+=(a^3+b^3)\begin{vmatrix}x&y&z\\z&x&y\\y&z&x\end{vmatrix}.
+\]}
+
+\ProofProblem{5}{3--4}{设 \(a_{ij}(t)\)（\(1\le i,j\le3\)）均可微，记
+\(R_i(t)=(a_{i1}(t),a_{i2}(t),a_{i3}(t))\)，并以
+\(\det(R_1,R_2,R_3)\) 表示由这三个行向量组成的行列式。证明
+\[
+\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}\det(R_1,R_2,R_3)
+ &=\det(R_1',R_2,R_3)+\det(R_1,R_2',R_3)\\
+ &\quad+\det(R_1,R_2,R_3').
+\end{aligned}
+\]}
+
+\ProofProblem{6}{4}{已知 \(204,527,255\) 都是 \(17\) 的倍数。用行列式的性质证明
+\(\begin{vmatrix}2&0&4\\5&2&7\\2&5&5\end{vmatrix}\) 的值是 \(17\) 的倍数。}
+
+\ProofProblem{7}{4}{证明五阶行列式
+\[
+D=\begin{vmatrix}
+0&a&b&c&d\\-a&0&e&f&g\\-b&-e&0&h&i\\-c&-f&-h&0&j\\-d&-g&-i&-j&0
+\end{vmatrix}
+\]
+等于零。}
+
+\ProofProblem{8}{4}{证明行列式
+\[
+\begin{vmatrix}
+a^2&(a+1)^2&(a+2)^2&(a+3)^2\\
+b^2&(b+1)^2&(b+2)^2&(b+3)^2\\
+c^2&(c+1)^2&(c+2)^2&(c+3)^2\\
+d^2&(d+1)^2&(d+2)^2&(d+3)^2
+\end{vmatrix}=0.
+\]}
+
+\ProofProblem{9}{4}{证明对角元全为 \(a\)、非对角元全为 \(b\) 的 \(n\) 阶行列式满足
+\[
+D_n=\bigl[a+(n-1)b\bigr](a-b)^{n-1}.
+\]}
+
+\ProofProblem{10}{5}{设 \(a,b,c\) 为方程 \(x^3+px+q=0\) 按重数计的三个根。证明
+\[
+\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}=0.
+\]}
+\end{ProofSection}
+
+\begin{ProofSection}{1.1.2}{行列式按行（列）展开}{5--8}
+\ProofProblem{1}{5}{证明 \(n\ge2\) 时
+\[
+D_n=\begin{vmatrix}
+x&y&0&\cdots&0&0\\
+0&x&y&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x&y\\
+y&0&0&\cdots&0&x
+\end{vmatrix}=x^n+(-1)^{n+1}y^n.
+\]
+其中 \(n=2\) 时矩阵是 \(\begin{pmatrix}x&y\\y&x\end{pmatrix}\)。}
+
+\ProofProblem{2}{5}{设 \(D\) 是末列各元素均为 \(2\) 的 \(n\) 阶行列式，\(A_{ij}\) 是第 \(i\) 行第 \(j\) 列元素的代数余子式。证明
+\[
+A_{1j}+A_{2j}+\cdots+A_{nj}=
+\begin{cases}D/2,&j=n,\\0,&j\ne n.\end{cases}
+\]}
+
+\ProofProblem{3}{5--6}{设 \(A=(a_{ij})\) 为 \(n\) 阶矩阵，\(A_{ij}\) 为元素 \(a_{ij}\) 在原行列式中的代数余子式。证明
+\[
+\det(a_{ij}+x)=\det(a_{ij})+x\sum_{i=1}^n\sum_{j=1}^n A_{ij}.
+\]}
+
+\ProofProblem{4}{6}{设 \(D\) 是 \(2n\) 阶行列式，主对角线元素均为 \(a\)，副对角线元素均为 \(b\)，其余元素为零。证明 \(D=(a^2-b^2)^n\)。}
+
+\ProofProblem{5}{6}{设 \(A\) 为 \(m\) 阶方阵，\(C\) 为 \(n\) 阶方阵，\(B\) 是 \(n\times m\) 矩阵。证明
+\[
+\begin{vmatrix}A&0\\ B&C\end{vmatrix}=\det A\,\det C.
+\]}
+
+\ProofProblem{6}{6}{设 \(D_n\) 为 \(n\) 阶三对角行列式，主对角线元素均为 \(2\)，紧邻主对角线的两条斜线元素均为 \(1\)，其余为零。证明 \(D_n=n+1\)。}
+
+\ProofProblem{7}{7}{证明
+\[
+\begin{aligned}
+D_n&=\begin{vmatrix}
+x&-1&0&\cdots&0&0\\
+0&x&-1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x&-1\\
+a_n&a_{n-1}&a_{n-2}&\cdots&a_2&a_1
+\end{vmatrix}\\
+&=a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n.
+\end{aligned}
+\]}
+
+\ProofProblem{8}{7}{证明 \(n\ge2\) 时，范德蒙德（Vandermonde）行列式满足
+\[
+V_n(x_1,\ldots,x_n)=
+\begin{vmatrix}
+1&1&\cdots&1\\
+x_1&x_2&\cdots&x_n\\
+x_1^2&x_2^2&\cdots&x_n^2\\
+\vdots&\vdots&&\vdots\\
+x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}
+\end{vmatrix}
+=\prod_{1\le j<i\le n}(x_i-x_j).
+\]}
+
+\ProofProblem{9}{7--8}{设 \(D_n\) 为 \(n\) 阶三对角行列式，主对角线元素均为 \(2\cos\theta\)，紧邻主对角线的两条斜线元素均为 \(1\)，其余为零。证明
+\[
+D_n=\frac{\sin((n+1)\theta)}{\sin\theta}.
+\]
+上式取 \(\sin\theta\ne0\)，并求 \(\theta\in\pi\mathbb Z\) 时的值。}
+
+\ProofProblem{10}{8}{设 \(a_1,\ldots,a_n\) 均不为零。证明
+\[
+\begin{vmatrix}
+1+a_1&1&\cdots&1\\
+1&1+a_2&\cdots&1\\
+\vdots&\vdots&\ddots&\vdots\\
+1&1&\cdots&1+a_n
+\end{vmatrix}
+=a_1a_2\cdots a_n\left(1+\frac1{a_1}+\frac1{a_2}+\cdots+\frac1{a_n}\right).
+\]}
+\end{ProofSection}
+% END ORIGINAL SOURCE: 001-行列式-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{第一章 行列式}
+\fi
+% BEGIN ORIGINAL SOURCE: 002-行列式-解析.tex
+\begin{SolutionSection}{1.1.1}{2.1.1}{行列式的定义与性质}{33--40}
+\ProofSolution{1}{倒写排列改变了任意两个不同元素的先后次序。原来形成逆序的 \(k\) 对在倒写后变为顺序，其余各对则变为逆序。因元素对共有 \(\binom n2\) 个，所求为 \(\binom n2-k\)。}
+
+\ProofSolution{2}{按定义，行列式的每个乘积都取 \(n\) 个位置互异的元素。非零元素少于 \(n\) 个，故每个乘积至少有一个零因子，行列式为零。}
+
+\ProofSolution{3}{按定义展开时，第三、四、五行取到的三个元素须来自不同列。其中至多两个来自第一、二列，因此每个乘积至少包含一个零因子。}
+
+\ProofSolution{4}{令 \(M\) 为右端行列式的矩阵，行向量依次为 \(R_1,R_2,R_3\)。左端矩阵的三行依次为 \(aR_2+bR_3,\ bR_1+aR_3,\ aR_1+bR_2\)，因此左端等于
+\[
+\det\!\begin{pmatrix}0&a&b\\b&0&a\\a&b&0\end{pmatrix}\det M
+=(a^3+b^3)\det M.
+\]
+\par 原书第 34--35 页另用列的多线性。记右端三列为 \(U=(x,z,y)^{\mathsf T}\)、\(V=(y,x,z)^{\mathsf T}\)、\(W=(z,y,x)^{\mathsf T}\)，左端三列为 \(bV+aW,\ bW+aU,\ bU+aV\)。展开所得八项中，混合选择的六项都含重复列。全取 \(a\) 或全取 \(b\) 的两项分别对应两个三循环，均为偶置换，贡献 \((a^3+b^3)\det(U,V,W)\)。}
+
+\ProofSolution{5}{按排列展开 \(\det(R_1,R_2,R_3)\)。将每项的三个因子逐一求导并相加，再按被求导因子所在的行重新归组。来自同一行的所有项恰好构成该行替换为其导数、其余两行照旧的行列式。}
+
+\ProofSolution{6}{记三列为 \(C_1,C_2,C_3\)。作列替换 \(C_3\gets C_3+100C_1+10C_2\)，行列式不变，第三列变成 \((204,527,255)^{\mathsf T}\)。从该列提取因子 \(17\)，余下行列式为整数。沿第一行直接展开也可求得原值为 \(34\)。}
+
+\ProofSolution{7}{记矩阵为 \(A\)。由 \(A^{\mathsf T}=-A\) 及阶数为 \(5\)，有
+\(D=\det A^{\mathsf T}=\det(-A)=(-1)^5D=-D\)，故 \(D=0\)。
+\par 第 37 页的推广对任意奇数阶实或复反对称矩阵都成立。同样由 \(\det A^{\mathsf T}=\det(-A)\) 得到 \(\det A=0\)。}
+
+\ProofSolution{8}{设 \(C_1,\ldots,C_4\) 为四列。恒等式
+\[
+(t+3)^2-3(t+2)^2+3(t+1)^2-t^2=0
+\]
+对 \(t=a,b,c,d\) 都成立。因此 \(C_4-3C_3+3C_2-C_1=0\)，行列式为零。
+\par 第 38 页的两次列差也可直接得到零行列式。先按 \(j=4,3,2\) 作 \(C_j\gets C_j-C_{j-1}\)，再按 \(j=4,3\) 作同一操作。此时第 3、4 列都等于全 \(2\) 列，行列式为零。从右向左是为了在每一轮使用尚未修改的前一列。}
+
+\ProofSolution{9}{把第 \(2,\ldots,n\) 列都加到第一列，第一列各元成为 \(a+(n-1)b\)。再对第 \(2,\ldots,n\) 行分别减去第一行，新矩阵是上三角矩阵，其余对角元均为 \(a-b\)。取对角元之积即得结论。
+\par 第 39 页提出首列公因子 \(a+(n-1)b\) 时使用的是多线性，不需要该因子非零。当它为零，合并后的第一列就是零列。}
+
+\ProofSolution{10}{由韦达定理 \(a+b+c=0\)。每一行的和都是零，故三列之和为零，行列式亦为零。
+\par 韦达关系来自 \(x^3+px+q=(x-a)(x-b)(x-c)\) 的二次项系数。即使存在重根，仍按重数写出三个因式。}
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.1.2}{2.1.2}{行列式按行（列）展开}{40--58}
+\ProofSolution{1}{沿第一列展开，只有首元 \(x\) 和末元 \(y\) 可能贡献。删去首行与首列，得到主对角元全为 \(x\) 的上三角矩阵；删去末行与首列，得到主对角元全为 \(y\) 的下三角矩阵。两项分别为 \(x\cdot x^{n-1}\) 和 \((-1)^{n+1}y\cdot y^{n-1}\)。这里用到上、下三角行列式均等于主对角元之积。
+\par 原书第 40--41 页的三角行列式评注可沿边界展开证明。上三角行列式沿第一列递归展开，下三角情形对其转置作同样处理。此证明不要求对角元非零。}
+
+\ProofSolution{2}{将第 \(j\) 列换成全 \(1\)，沿该列展开所得恰为 \(\sum_{i=1}^n A_{ij}\)，因为删除该列后余子式不变。若 \(j=n\)，这是把末列除以 \(2\)；若 \(j\ne n\)，新矩阵有两列成比例，行列式为零。
+\par 第 41 页的评注可写成 \(\sum_i a_{i\ell}A_{ij}=\delta_{\ell j}\det A\)。将第 \(j\) 列换成第 \(\ell\) 列后沿新列展开，即得该式。沿行的对应式由转置得到。}
+
+\ProofSolution{3}{设第 \(j\) 列为 \(C_j\)，\(\mathbf 1=(1,\ldots,1)^{\mathsf T}\)。对 \(\det(C_1+x\mathbf 1,\ldots,C_n+x\mathbf 1)\) 按列使用多线性。含两个或更多 \(\mathbf 1\) 的项为零；不含时给出 \(\det A\)。只在第 \(j\) 列取 \(x\mathbf 1\) 的项沿第 \(j\) 列展开为 \(x\sum_i A_{ij}\)，求和即得。
+\par 原书第 42--44 页另用增边法。令 \(\mathbf1\) 为全 \(1\) 列，考察
+\[
+B=\begin{pmatrix}1&x\mathbf1^{\mathsf T}\\-\mathbf1&A\end{pmatrix}.
+\]
+将第一行分别加到其余各行，然后沿第一列展开，得 \(\det B=\det(A+x\mathbf1\mathbf1^{\mathsf T})\)。直接沿 \(B\) 的首行展开时，第一项是 \(\det A\)。第 \(j+1\) 项的余子式首列为 \(-\mathbf1\)，把它移到第 \(j\) 列需 \(j-1\) 次换列，再提出因子 \(-1\)。这些符号与代数余子式因子 \((-1)^{j+2}\) 相乘为 \(1\)。最后沿第 \(j\) 列展开，得到该项 \(x\sum_i A_{ij}\)。}
+
+\ProofSolution{4}{行与列同时按 \(1,2n,2,2n-1,\ldots,n,n+1\) 的次序排列。两次置换的符号相乘为 \(1\)，行列式不变。新矩阵有 \(n\) 个对角块 \(\begin{pmatrix}a&b\\b&a\end{pmatrix}\)，故行列式为 \((a^2-b^2)^n\)。
+\par 原书第 46--47 页的拉普拉斯展开法。取第 \(n,n+1\) 行，只有选同编号的两列才可能得到非零二阶子式，其值为 \(a^2-b^2\)。相应的代数符号是 \((-1)^{2(n+n+1)}=1\)，删去这两行两列后的余子式为 \(D_{2n-2}\)。故 \(D_{2n}=(a^2-b^2)D_{2n-2}\)，以 \(D_0=1\) 起推即可。即使 \(a^2=b^2\)，这个递推仍成立。}
+
+\ProofSolution{5}{由零块知，按排列展开时，一切可能非零的项的前 \(m\) 行都从前 \(m\) 列取元素，余下 \(n\) 行从最后 \(n\) 列取元素。这样的排列由两个块内排列组成，且逆序数等于两个逆序数之和。分组求和后即为 \(\det A\,\det C\)。
+\par 原书第 48–49 页还给出三种块位置。若 \(E\) 为 \(m\times n\) 矩阵，由转置得
+\(\det\begin{pmatrix}A&E\\0&C\end{pmatrix}=\det A\det C\)。
+再交换宽度分别为 \(m,n\) 的列块，需 \(mn\) 次相邻列交换，故
+\[
+\det\begin{pmatrix}0&A\\ C&B\end{pmatrix}
+=\det\begin{pmatrix}E&A\\ C&0\end{pmatrix}
+=(-1)^{mn}\det A\det C.
+\]
+\par 第 47--48 页也可沿前 \(m\) 行用拉普拉斯定理。任何含后 \(n\) 列的子式都有零列，前 \(m\) 列对应的子式为 \(\det A\)，符号为 \((-1)^{2(1+\cdots+m)}=1\)，余子式为 \(\det C\)。这里只需断言该项可能非零。}
+
+\ProofSolution{6}{取 \(D_0=1,\ D_1=2\)。沿第一行展开，第一个余子式为 \(D_{n-1}\)，第二个余子式的第一列只有首元 \(1\) 可能非零，沿此列展开得 \(D_{n-2}\)。所以 \(D_n=2D_{n-1}-D_{n-2}\)。相邻差恒为 \(D_1-D_0=1\)，故 \(D_n=n+1\)。}
+
+\ProofSolution{7}{沿末行展开。删去末行和第 \(j\) 列后，子矩阵前 \(j-1\) 行给出对角元为 \(x\) 的上三角块，后 \(n-j\) 行给出对角元为 \(-1\) 的下三角块，两块间的非对角部分为零。余子式值为 \(x^{j-1}(-1)^{n-j}\)（空块行列式取 \(1\)），乘上代数符号 \((-1)^{n+j}\) 后为 \(x^{j-1}\)。第 \(j\) 列的贡献为 \(a_{n+1-j}x^{j-1}\)。
+\par 原书第 50 页的另一证法。沿首列展开，首元 \(x\) 的余子式为以 \(a_1,\ldots,a_{n-1}\) 为参数的 \(D_{n-1}\)，末元 \(a_n\) 的余子式为对角元均为 \(-1\) 的下三角行列式。代数符号相乘后末元贡献为 \(a_n\)，所以 \(D_n=xD_{n-1}+a_n\)。从 \(D_1=a_1\) 递推即得。}
+
+\ProofSolution{8}{先令 \(x_1,\ldots,x_{n-1}\) 两两不同。将 \(V_n\) 看成 \(x_n\) 的多项式，次数至多为 \(n-1\)，当 \(x_n=x_j\)（\(j<n\)）时两列相同。沿末列展开，\(x_n^{n-1}\) 的系数为 \(V_{n-1}\)。所以
+\(V_n=V_{n-1}\prod_{j=1}^{n-1}(x_n-x_j)\)。
+由 \(V_1=1\) 归纳，并由连续性推广到有重值的情形。
+\par 原书第 53 页的行变换法。自下而上对第 \(i\) 行作 \(R_i\gets R_i-x_1R_{i-1}\)（\(i=n,\ldots,2\)），使首列在首元之外全为 0。沿首列展开，每个剩余列 \(j\) 提出因子 \(x_j-x_1\) 后，余式为 \(V_{n-1}(x_2,\ldots,x_n)\)。这个因式分解不要求各 \(x_j\) 相异。
+\par 第 54 页的等差节点例子取 \(x_i=a-(i-1)\)（\(1\le i\le n+1\)），其值为 \((-1)^{n(n+1)/2}\prod_{j=1}^n j!\)。
+\par 等差节点例中，对每个 \(i=2,\ldots,n+1\)，固定 \(i\) 的差积 \(\prod_{j<i}(x_i-x_j)=(-1)^{i-1}(i-1)!\)。逐组相乘得到上述符号与阶乘积。}
+
+\ProofSolution{9}{\checknote 原式右端要求 \(\sin\theta\ne0\)，其余角度按连续延拓取值。
+\par 与第 6 题同理，\(D_0=1,\ D_1=2\cos\theta\)，且 \(D_n=2\cos\theta\,D_{n-1}-D_{n-2}\)。当 \(\sin\theta\ne0\) 时，\(S_n=\sin((n+1)\theta)/\sin\theta\) 满足同一递推与初值，故 \(D_n=S_n\)。当 \(\theta=k\pi\) 时，令 \(c=(-1)^k\)，代入递推可得 \(D_n=(n+1)c^n\)，等于连续延拓值。
+\par 原印第 54 页只列 \(D_1\) 为归纳起点。递推还需 \(D_0=1\)（空行列式约定）或直接核验 \(D_2=4\cos^2\theta-1\)。}
+
+\ProofSolution{10}{第 \(j\) 列写成 \(a_j e_j+\mathbf 1\)。应用列多线性，取两列或更多 \(\mathbf1\) 的项均为零。各列都取 \(a_j e_j\) 的项为 \(\prod_i a_i\)；只有第 \(j\) 列取 \(\mathbf1\) 的项为 \(\prod_{i\ne j}a_i\)，因为 \(\mathbf1\) 的第 \(j\) 个分量为 \(1\)，其余分量产生重复标准基列。求和得所证的式子。
+\par 原书第 56–57 页的增边法。设 \(D=\operatorname{diag}(a_1,\ldots,a_n)\)，考察
+\(\det\begin{pmatrix}1&\mathbf1^{\mathsf T}\\-\mathbf1&D\end{pmatrix}\)。
+将第一行加到下面每行后，沿第一列展开得到原行列式。也可从第一行减去第 \(j+1\) 行的 \(1/a_j\) 倍（\(1\le j\le n\)）。第一行变为 \((1+\sum_j1/a_j,0,\ldots,0)\)，展开即得公式。
+\par 第 56--57 页还可按原印的列操作收尾。把增边矩阵第 \(j+1\) 列的 \(a_j\) 提出（\(a_j\ne0\)），右下块成为单位矩阵，首行相应元素为 \(1/a_j\)。再把后 \(n\) 列加到首列，使首列在第一项以外全为零，得到乘积公式。
+\par 第 57 页拆项法中的 \(n+1\) 项只是可能非零。多项式形式 \(\prod_i a_i+\sum_j\prod_{i\ne j}a_i\) 对任意 \(a_i\) 成立。恰有一个 \(a_j=0\) 时行列式等于其余各项之积，有两个及以上零值时行列式为零。}
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 002-行列式-解析.tex

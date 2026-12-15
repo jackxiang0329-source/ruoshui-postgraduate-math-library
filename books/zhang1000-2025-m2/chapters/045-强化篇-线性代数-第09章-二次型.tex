@@ -1,0 +1,1158 @@
+% 强化线代同章题框依原 PDF 物理页序归并，保留原题和已有解析。
+\section{强化线性代数第9章：二次型}
+
+\subsection{原书 PDF 物理第104页}
+% 原归档标题：强化篇线性代数 第9章：二次型1—11
+% 与源PDF物理104、105页核对，原题可编辑TeX；答案与全书编译后置。
+\problem{强化线代第9章1}{104}
+已知三元二次型表示为
+\[
+f(x)=x^{\mathrm T}\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}x,
+\]
+则 $f$ 的规范形为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y_1^2-y_2^2+y_3^2$
+\item $y_1^2+y_2^2+y_3^2$
+\item $-y_1^2-y_2^2-y_3^2$
+\item $y_1^2-y_2^2-y_3^2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+二次型 \(x^{\mathsf T}Mx\) 只取 \(M\) 的对称部分：
+\[
+H=\frac12(M+M^{\mathsf T})
+=\begin{pmatrix}1&1/2&0\\1/2&1&1/2\\0&1/2&1\end{pmatrix}.
+\]
+其顺序主子式为 \(1,3/4,1/2\)，均严格正，
+由 Sylvester 判据 \(H\) 正定。
+所以规范形为 \(\boxed{y_1^2+y_2^2+y_3^2}\)，选 \(\boxed{\mathrm B}\)。
+原给矩阵不是对称的，不能直接用其上三角元素判二次型惯性。
+\end{solution}
+
+
+
+\problem{强化线代第9章2}{104}
+二次型
+\[
+f(x_1,x_2,x_3)=4x_1^2+ax_2^2+ax_3^2+4x_2x_3,\qquad a>2
+\]
+的规范形为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y_1^2+y_2^2+y_3^2$
+\item $y_1^2+y_2^2-y_3^2$
+\item $y_1^2-y_2^2-y_3^2$
+\item $-y_1^2-y_2^2-y_3^2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原二次型的实对称矩阵是
+\[
+H=\begin{pmatrix}4&0&0\\0&a&2\\0&2&a\end{pmatrix}.
+\]
+其特征值为 \(4,a+2,a-2\)，
+题设 \(a>2\) 使三个特征值均正。
+故为正定二次型，合同规范形
+\(\boxed{y_1^2+y_2^2+y_3^2}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章3}{104}
+二次型
+\[
+f(x_1,x_2,x_3)=\sum_{1\le i,j\le3}|i-j|\,x_i x_j
+\]
+的规范形为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+实对称矩阵为
+\[
+H=\begin{pmatrix}0&1&2\\1&0&1\\2&1&0\end{pmatrix}.
+\]
+直接计算其特征值为
+\(-2,1-\sqrt3,1+\sqrt3\)。
+其中 \((1,0,-1)^{\mathsf T}\) 对应 \(-2\)。
+在其正交补的一组标准正交基
+\(\bigl((1,0,1)^{\mathsf T}/\sqrt2,(0,1,0)^{\mathsf T}\bigr)\) 下，
+矩阵为 \(\begin{pmatrix}2&\sqrt2\\\sqrt2&0\end{pmatrix}\)，
+其特征方程为 \(\lambda^2-2\lambda-2=0\)。
+因此正惯性指数1、负惯性指数2、秩3。
+由惯性定理，所求合同规范形为
+\[
+\boxed{y_1^2-y_2^2-y_3^2}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章4}{104}
+设 $A$ 为三阶实对称方阵，$r(E-A)=1$，且 $A^2+2A=3E$，
+则二次型 $f(x_1,x_2,x_3)=x^{\mathrm T}Ax$ 的规范形为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $z_1^2+z_2^2+z_3^2$
+\item $z_1^2+z_2^2-z_3^2$
+\item $z_1^2-z_2^2-z_3^2$
+\item $-z_1^2-z_2^2-z_3^2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由
+\(A^2+2A=3I\)，每个实特征值只能是1或 \(-3\)。
+因 \(A\) 实对称，可正交对角化；
+而 \(r(I-A)=1\)，说明 \(I-A\) 仅有一个非零特征值，
+即 \(A\) 的特征值1的重数为2，\(-3\) 的重数为1。
+故惯性指数正2负1，规范形
+\[
+\boxed{z_1^2+z_2^2-z_3^2},
+\]
+选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章5}{104}
+二次型
+\[
+f(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3
+\]
+的规范形为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $z_1^2+z_2^2-z_3^2$
+\item $z_1^2-z_2^2-z_3^2$
+\item $z_1^2+z_2^2+z_3^2$
+\item $-z_1^2-z_2^2-z_3^2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+二次型的实对称矩阵为
+\[
+H=\frac12\begin{pmatrix}0&1&1\\1&0&-3\\1&-3&0\end{pmatrix}.
+\]
+交叉项的系数等于相应非对角元的两倍。
+计算得 \(\det H=-3/4\)，\(\operatorname{tr}H=0\)。
+实对称性保证三个特征值全为实数；行列式为负说明它们均非零且负特征值个数为奇数。
+若三个特征值均负，则迹也为负，故只能有一个负特征值和两个正特征值。
+由惯性定理，规范形为
+\[
+\boxed{y_1^2+y_2^2-y_3^2},
+\]
+选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章6}{104}
+设 $a_1,a_2,a_3$ 为一组不全为零的实数，
+则二次型
+\[
+f(x_1,x_2,x_3)=\sum_{i=1}^3\sum_{j=1}^3a_i a_jx_i x_j
+\]
+的规范形为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原式本身就是一个线性形式的平方：
+\[
+f(x)=\left(\sum_{i=1}^3a_ix_i\right)^2.
+\]
+因 \((a_1,a_2,a_3)\ne0\)，
+该线性形式非零，可扩充为三维空间的一组坐标。
+所以二次型秩1、半正定，
+规范形为
+\[
+\boxed{y_1^2+0y_2^2+0y_3^2}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章7}{104}
+二次型
+\[
+f(x_1,x_2,x_3,x_4)
+=(x_1+x_2)^2+(x_2+x_3)^2+(x_3+x_4)^2+(x_4+x_1)^2
+\]
+的秩为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+平方和为零当且仅当四个线性形式同时为零：
+\[
+x_1+x_2=x_2+x_3=x_3+x_4=x_4+x_1=0.
+\]
+解得零空间为
+\(\operatorname{span}\{(1,-1,1,-1)^{\mathsf T}\}\)，
+维数1。
+二次型矩阵是这四个线性形式的系数矩阵的
+\(M^{\mathsf T}M\)，实数域下二者零空间相同，
+故二次型秩为
+\[
+\boxed{4-1=3}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章8}{104}
+已知二次型
+\[
+f(x_1,x_2,x_3)=(1-a)x_1^2+(1-a)x_2^2+2x_3^2
++2(1+a)x_1x_2
+\]
+的秩为 $2$，则 $f(x_1,x_2,x_3)=0$
+的通解为 $\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+二次型矩阵为
+\[
+H=\begin{pmatrix}1-a&1+a&0\\1+a&1-a&0\\0&0&2\end{pmatrix}.
+\]
+其特征值为 \(2,-2a,2\)。
+因此秩为2当且仅当 \(a=0\)。
+此时
+\(f=(x_1+x_2)^2+2x_3^2\)，
+平方和为零的充要条件是
+\(x_1+x_2=0,x_3=0\)。
+所以
+\[
+\boxed{a=0,\quad x=t(1,-1,0)^{\mathsf T},\ t\in\mathbb R}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章9}{104}
+设三阶实对称矩阵 $A$ 的各行元素之和均为 $2$，
+其主对角线元素之和为 $5$，$r(A)=2$，
+则二次型 $f(x_1,x_2,x_3)=x^{\mathrm T}Ax$
+在 $x_1^2+x_2^2+x_3^2=1$ 上的最大值为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\dfrac15$\item $\dfrac12$\item $2$\item $3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(e=(1,1,1)^{\mathsf T}\)。
+每行和为2意味着 \(Ae=2e\)，
+故2是特征值。
+题给 \(\operatorname{tr}A=5\)、\(r(A)=2\)，
+零特征值恰为一重，
+其余两个特征值和为5，
+所以谱为 \(\{0,2,3\}\)。
+实对称矩阵的单位球面二次型最大值等于最大特征值，
+故 \(\boxed{\max_{\|x\|=1}x^{\mathsf T}Ax=3}\)，
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章10}{104}
+设
+\[
+A=\begin{pmatrix}1&1&1\\1&a+2&1\\1&1&a\end{pmatrix}.
+\]
+若二次型 $f(x_1,x_2,x_3)=x^{\mathrm T}Ax$
+的规范形为 $z_1^2+z_2^2$，求 $a$ 的值
+与将其化为规范形的可逆线性变换。
+\end{tcolorbox}
+
+\begin{solution}
+矩阵
+\(A=\begin{pmatrix}1&1&1\\1&a+2&1\\1&1&a\end{pmatrix}\)
+的行列式为
+\(\det A=(a-1)(a+1)\)。
+规范形 \(z_1^2+z_2^2\) 要求秩2且半正定，
+故 \(a=\pm1\)；
+当 \(a=-1\)，\(A_{33}=-1<0\)，不是半正定，排除。
+故 \(a=1\)，并且
+\[
+f=(x_1+x_2+x_3)^2+2x_2^2.
+\]
+取新坐标
+\(z_1=x_1+x_2+x_3,z_2=\sqrt2x_2,z_3=x_3\)，
+则
+\[
+\boxed{x=Pz,\quad
+P=\begin{pmatrix}1&-1/\sqrt2&-1\\0&1/\sqrt2&0\\0&0&1\end{pmatrix}},
+\quad \det P=1/\sqrt2\ne0,
+\]
+且 \(f=z_1^2+z_2^2\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章11}{104--105}
+设 $\alpha,\beta$ 为 $n$ 维列向量，
+$P=[\alpha,\beta]$，$Q=[\alpha+\beta,2\alpha]$。
+若矩阵 $A$ 使得
+\[
+P^{\mathrm T}AP=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\]
+则 $Q^{\mathrm T}AQ=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{pmatrix}1&4\\4&2\end{pmatrix}$
+\item $\begin{pmatrix}4&2\\2&1\end{pmatrix}$
+\item $\begin{pmatrix}1&2\\2&4\end{pmatrix}$
+\item $\begin{pmatrix}-2&1\\-1&4\end{pmatrix}$
+\end{enumerate}
+\emph{注：本题四个选项原印于物理第105页。}
+\end{tcolorbox}
+
+\begin{solution}
+有
+\(Q=PT\)，其中
+\(T=\begin{pmatrix}1&2\\1&0\end{pmatrix}\)。
+因此不要求 \(A\) 本身对称，仍有
+\[
+Q^{\mathsf T}AQ
+=T^{\mathsf T}(P^{\mathsf T}AP)T
+=T^{\mathsf T}\begin{pmatrix}1&0\\0&0\end{pmatrix}T
+=\boxed{\begin{pmatrix}1&2\\2&4\end{pmatrix}}.
+\]
+故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第105页}
+% 原归档标题：强化篇线性代数 第9章：二次型12—20
+% 与源PDF物理105、106页核对，原题可编辑TeX；答案与全书编译后置。
+\problem{强化线代第9章12}{105}
+已知
+\[
+A=\begin{pmatrix}3&2&1\\2&2&1\\1&1&1\end{pmatrix},
+\qquad
+\Lambda=\begin{pmatrix}2&0&0\\0&3&0\\0&0&1\end{pmatrix}.
+\]
+求可逆矩阵 $C$，使得 $C^{\mathrm T}AC=\Lambda$。
+\end{tcolorbox}
+
+\begin{solution}
+二次型的平方和分解为
+\[
+x^{\mathsf T}Ax
+=(x_1+x_2+x_3)^2+(x_1+x_2)^2+x_1^2.
+\]
+要求合同于 \(\Lambda=\operatorname{diag}(2,3,1)\)，
+令
+\[
+x_1=\sqrt2y_1,\quad
+x_1+x_2=\sqrt3y_2,\quad
+x_1+x_2+x_3=y_3.
+\]
+反解得到
+\[
+\boxed{C=\begin{pmatrix}
+\sqrt2&0&0\\-\sqrt2&\sqrt3&0\\0&-\sqrt3&1
+\end{pmatrix}}.
+\]
+其行列式 \(\sqrt6\ne0\)，
+代入原平方和正好给
+\(\boxed{C^{\mathsf T}AC=\operatorname{diag}(2,3,1)}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章13（1）}{105}
+已知二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+ax_2^2+bx_3^2
++4x_1x_2+4x_1x_3+2cx_2x_3
+\]
+经正交变换 $x=Qy$ 可化为标准形
+$-y_1^2-y_2^2+5y_3^2$。
+求常数 $a,b,c$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+题给标准形特征值为 \(-1,-1,5\)，
+所以 \(A+I\) 是秩1半正定矩阵，
+唯一非零特征值6。
+原矩阵
+\(A=\begin{pmatrix}1&2&2\\2&a&c\\2&c&b\end{pmatrix}\)，
+故
+\(A+I=\begin{pmatrix}2&2&2\\2&a+1&c\\2&c&b+1\end{pmatrix}\)。
+秩1与首行非零推出每行均与首行成比例；
+由首列2得比例均为1，
+所以 \(a+1=b+1=c=2\)。
+因此
+\[
+\boxed{a=1,\quad b=1,\quad c=2}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章13（2）}{105}
+已知二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+ax_2^2+bx_3^2
++4x_1x_2+4x_1x_3+2cx_2x_3
+\]
+经正交变换 $x=Qy$ 可化为标准形
+$-y_1^2-y_2^2+5y_3^2$。
+求所用正交变换。
+\end{tcolorbox}
+
+\begin{solution}
+由上题
+\[
+A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}=2J-I.
+\]
+取正交单位基
+\[
+u_1=(1,-1,0)^{\mathsf T}/\sqrt2,\quad
+u_2=(1,1,-2)^{\mathsf T}/\sqrt6,\quad
+u_3=(1,1,1)^{\mathsf T}/\sqrt3.
+\]
+前两者坐标和为零，所以对应特征值 \(-1\)；
+第三个对应特征值5。
+故
+\[
+\boxed{Q=(u_1,u_2,u_3)},\qquad
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(-1,-1,5)}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章14}{105}
+二次型
+\[
+f(x_1,x_2,x_3)=(x_1+3x_2+ax_3)(x_1+5x_2+bx_3)
+\]
+的正惯性指数 $p$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 与 $a$ 有关，与 $b$ 无关
+\item 与 $a$ 无关，与 $b$ 有关
+\item 与 $a,b$ 均有关
+\item 与 $a,b$ 均无关
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(L_1=x_1+3x_2+ax_3\)、
+\(L_2=x_1+5x_2+bx_3\)。
+两线性形式在任意 \(a,b\) 下都独立：
+若成比例，因 \(x_1\) 系数都为1，比例必须为1，
+但 \(x_2\) 系数3与5不同，矛盾。
+取 \(u=L_1,v=L_2\) 并补第三独立坐标，
+则
+\[
+f=uv=\frac14(u+v)^2-\frac14(u-v)^2.
+\]
+所以惯性指数正1负1零1，正惯性指数
+\(\boxed{p=1}\) 与 \(a,b\) 均无关，选 \(\boxed{\mathrm D}\)。
+
+可直接选 \(y_1=(L_1+L_2)/2,\ y_2=(L_1-L_2)/2,\ y_3=x_3\)。
+其变换矩阵左上二阶块是 \(\begin{pmatrix}1&4\\0&-1\end{pmatrix}\)，
+末行是 \((0,0,1)\)，故变换行列式恒等于 \(-1\)。
+原式恰为 \(y_1^2-y_2^2\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章15（1）}{105}
+设三维列向量 $\alpha=(1,1,1)^{\mathrm T}$，
+矩阵 $A=\alpha\alpha^{\mathrm T}$。
+求 $A$ 的特征值与全部特征向量。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(e=(1,1,1)^{\mathsf T}\)，
+\(A=ee^{\mathsf T}\)。
+则 \(Ae=e(e^{\mathsf T}e)=3e\)，
+且对任意 \(x\) 满足 \(x_1+x_2+x_3=0\) 有 \(Ax=0\)。
+所以全部特征值与对应非零特征向量为
+\[
+\boxed{\lambda=3:\ t(1,1,1)^{\mathsf T},\ t\ne0},
+\quad
+\boxed{\lambda=0:\ x_1+x_2+x_3=0,\ x\ne0}.
+\]
+零特征值的代数与几何重数均为2。
+\end{solution}
+
+
+
+\problem{强化线代第9章15（2）}{105}
+设 $\alpha=(1,1,1)^{\mathrm T}$，
+$A=\alpha\alpha^{\mathrm T}$。
+求方程组 $(A+kE)x=O$（$k$ 为常数）的解。
+\end{tcolorbox}
+
+\begin{solution}
+矩阵 \(A+kI\) 在
+\(\operatorname{span}\{e\}\) 方向的特征值为 \(k+3\)，
+在 \(e^\perp\) 上的特征值为 \(k\)（二重）。
+故
+\[
+\boxed{\ker(A+kI)=
+\begin{cases}
+\{0\},&k\ne0,-3,\\
+\{x:x_1+x_2+x_3=0\},&k=0,\\
+\operatorname{span}\{(1,1,1)^{\mathsf T}\},&k=-3.
+\end{cases}}
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章15（3）}{105}
+设 $\alpha=(1,1,1)^{\mathrm T}$，
+$A=\alpha\alpha^{\mathrm T}$。
+求一个正交变换 $x=Qy$，
+将二次型 $f=x^{\mathrm T}Ax$ 化为标准形。
+\end{tcolorbox}
+
+\begin{solution}
+沿用第（1）问的谱，取
+\[
+Q=\left(
+\frac{(1,1,1)^{\mathsf T}}{\sqrt3},
+\frac{(1,-1,0)^{\mathsf T}}{\sqrt2},
+\frac{(1,1,-2)^{\mathsf T}}{\sqrt6}
+\right).
+\]
+三列是两两正交单位向量，且满足
+\(AQ=Q\,\operatorname{diag}(3,0,0)\)，
+所以
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(3,0,0)},\qquad
+\boxed{f=3y_1^2}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章16}{105}
+若可逆线性变换 $x=Py$ 可将二次型
+\[
+f(x_1,x_2)=x_1^2+2x_2^2+2x_1x_2
+\]
+化为规范形 $y_1^2+y_2^2$，
+同时将二次型
+\[
+g(x_1,x_2)=-x_1^2+2x_2^2+2x_1x_2
+\]
+化为标准形 $k_1y_1^2+k_2y_2^2$，
+求可逆矩阵 $P$ 及 $k_1,k_2$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(F=\begin{pmatrix}1&1\\1&2\end{pmatrix}\)、
+\(G=\begin{pmatrix}-1&1\\1&2\end{pmatrix}\)，以及 \(D=\operatorname{diag}(k_1,k_2)\)。
+所给两种变换要求 \(P^{\mathsf T}FP=I\) 和 \(P^{\mathsf T}GP=D\)。
+两式相减得
+\[
+D-\lambda I=P^{\mathsf T}(G-\lambda F)P.
+\]
+因 \(P\) 可逆，取行列式知 \(k_1,k_2\) 必为
+\[
+\det(G-\lambda F)=(-1-\lambda)(2-2\lambda)-(1-\lambda)^2
+=(\lambda+3)(\lambda-1)
+\]
+的两个根，故 \(\{k_1,k_2\}=\{-3,1\}\)。
+
+取 \(v_1=(-2,1)^{\mathsf T}\)、\(v_2=(0,1)^{\mathsf T}\)。
+直接相乘得到
+\[
+Gv_1=-3Fv_1,\qquad Gv_2=Fv_2,\qquad
+v_1^{\mathsf T}Fv_2=0,\qquad v_i^{\mathsf T}Fv_i=2\ (i=1,2).
+\]
+令 \(P_0=\tfrac1{\sqrt2}(v_1,v_2)\)，则
+\[
+\boxed{P_0=\frac1{\sqrt2}\begin{pmatrix}-2&0\\1&1\end{pmatrix}},
+\qquad P_0^{\mathsf T}FP_0=I,\qquad
+P_0^{\mathsf T}GP_0=\operatorname{diag}(-3,1).
+\]
+任一可行的 \(P\) 还满足 \(GP=FPD\)，所以其两列分别取自
+\(\ker(G+3F)=\operatorname{span}\{v_1\}\) 与
+\(\ker(G-F)=\operatorname{span}\{v_2\}\)，顺序与 \(D\) 一致。
+\(P^{\mathsf T}FP=I\) 固定了各列的长度。
+因此全部可行 \(P\) 由 \(P_0\) 对各列独立变号、并可交换两列得到。
+\end{solution}
+
+
+
+\problem{强化线代第9章17}{105}
+设
+\[
+A=\begin{pmatrix}
+0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0
+\end{pmatrix},\quad
+B=\begin{pmatrix}
+0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0
+\end{pmatrix},
+\]
+则矩阵 $A$ 与 $B$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 等价、相似但不合同
+\item 等价、合同但不相似
+\item 等价，但不相似、不合同
+\item 等价、相似且合同
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题给两矩阵 \(A,B\) 都是四阶实对称置换矩阵，
+分别将坐标1与4、2与3交换，及1与2、3与4交换。
+二者都满足 \(X^2=I\)，迹均为0，
+故各有两个特征值1及两个特征值 \(-1\)。
+按实谱定理，二者均正交相似于
+\(\operatorname{diag}(1,1,-1,-1)\)，
+因此相似、合同，并且都可逆，故也等价。
+所以选 \(\boxed{\mathrm D}\)。
+
+也可直接取 \(P=(e_1,e_4,e_2,e_3)\)，其中 \(e_j\) 为标准基向量。
+原矩阵 \(A\) 将这组基的第一、二向量互换，并将第三、四向量互换。
+所以 \(AP=PB\)，且 \(P\) 正交，于是
+\(B=P^{-1}AP=P^{\mathsf T}AP\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章18（1）}{105}
+已知实矩阵
+\[
+A=\begin{pmatrix}2&2\\2&a\end{pmatrix},\qquad
+B=\begin{pmatrix}4&b\\3&1\end{pmatrix},
+\]
+$a$ 为正整数。
+若存在可逆矩阵 $C$，使得 $C^{\mathrm T}AC=B$，
+求 $a,b$ 的值。
+\end{tcolorbox}
+
+\begin{solution}
+因 \(A=A^{\mathsf T}\)，任何 \(C^{\mathsf T}AC\) 都对称，
+故由 \(B_{12}=B_{21}\) 得 \(b=3\)。
+于是 \(\det B=-5<0\)。而
+\(\det B=(\det C)^2\det A\)，所以 \(2a-4=\det A<0\)。
+由 \(a\) 为正整数，得到 \(\boxed{a=1,\ b=3}\)。
+此时两实对称矩阵的行列式均为负，因而各有一正一负特征值，
+由惯性定理二者确实合同。下一问给出具体的 \(C\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章18（2）}{105}
+已知实矩阵
+\[
+A=\begin{pmatrix}2&2\\2&a\end{pmatrix},\quad
+B=\begin{pmatrix}4&b\\3&1\end{pmatrix},
+\]
+$a$ 为正整数。
+若存在可逆矩阵 $C$，使得 $C^{\mathrm T}AC=B$，
+求矩阵 $C$。
+\end{tcolorbox}
+
+\begin{solution}
+代入第（1）问，
+\[
+A=\begin{pmatrix}2&2\\2&1\end{pmatrix},\quad
+B=\begin{pmatrix}4&3\\3&1\end{pmatrix}.
+\]
+两二次型可配方：
+\[
+x^{\mathsf T}Ax=2(x_1+x_2)^2-x_2^2,\quad
+y^{\mathsf T}By=4(y_1+\tfrac34y_2)^2-\tfrac54y_2^2.
+\]
+令
+\(x_1+x_2=\sqrt2(y_1+3y_2/4)\)、
+\(x_2=\sqrt5\,y_2/2\)，
+得
+\[
+\boxed{C=
+\begin{pmatrix}
+\sqrt2&3\sqrt2/4-\sqrt5/2\\
+0&\sqrt5/2
+\end{pmatrix}}.
+\]
+其行列式 \(\sqrt{10}/2\ne0\)，
+且配方保证 \(\boxed{C^{\mathsf T}AC=B}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章19}{105}
+设二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+x_2^2+2x_3^2-2x_1x_2
+\]
+的矩阵为 $A$，则与 $A^2$ 既相似又合同的矩阵是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{pmatrix}2&0&0\\0&2&0\\0&0&0\end{pmatrix}$
+\item $\begin{pmatrix}4&0&0\\0&4&0\\0&0&0\end{pmatrix}$
+\item $\begin{pmatrix}4&0&0\\0&0&0\\0&0&0\end{pmatrix}$
+\item $\begin{pmatrix}3&0&0\\0&3&0\\0&0&2\end{pmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+二次型的对称矩阵为
+\[
+A=\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&2\end{pmatrix}.
+\]
+它的特征值为 \(0,2,2\)，因此
+\(A^2\) 的谱是 \(0,4,4\)，
+且 \(A^2\) 实对称半正定、秩2。
+故 \(A^2\) 正交相似于
+\(\operatorname{diag}(4,4,0)\)，
+该矩阵还与 \(A^2\) 合同。
+所以选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章20}{105--106}
+已知二次型
+$f(x_1,x_2,x_3)=x^{\mathrm T}Ax$
+经正交变换 $x=Qy$ 化为
+\[
+g(y_1,y_2,y_3)=y_1^2+2y_2^2+ay_3^2,\qquad a\ne0,
+\]
+且
+\[
+Q^{-1}A^*Q=
+\begin{pmatrix}1&0&0\\0&\frac12&0\\0&0&\frac1a\end{pmatrix},
+\]
+其中 $A^*$ 是 $A$ 的伴随矩阵。
+则对任意 $x\ne0$，有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f(x_1,x_2,x_3)>0$
+\item $f(x_1,x_2,x_3)\ge0$
+\item $f(x_1,x_2,x_3)<0$
+\item $f(x_1,x_2,x_3)\le0$
+\end{enumerate}
+\emph{注：题干及选择题跨PDF物理105—106页。}
+\end{tcolorbox}
+\begin{solution}
+令 \(M=Q^{-1}AQ\)、\(D=\operatorname{diag}(1,2,a)\)。
+题给 \(Q^{-1}A^*Q=D^{-1}\)，故由 \(AA^*=(\det A)I\) 得
+\(MD^{-1}=(\det A)I\)，即 \(M=(\det A)D\)。
+又题给 \(y^{\mathrm T}My=y^{\mathrm T}Dy\)，取 \(y=(1,0,0)^{\mathrm T}\) 得
+\(\det A=1\)。于是 \(M=D\)，从 \(1=\det D=2a\) 得 \(a=1/2\)。
+三个系数均为正，故对任意 $x\ne0$ 有 $f(x)>0$。
+这也推出 $f(x)\ge0$。原印 A、B 两项均真，C、D 两项均假。
+若题意为选出最强不等式，则应选 A；按题面判断命题真假，
+正确项为 \(\boxed{\mathrm A,\mathrm B}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第106页}
+% 原归档标题：强化篇线性代数 第9章：二次型21—28
+% 与源PDF物理106、107页核对，原题可编辑TeX；答案与全书编译后置。
+\problem{强化线代第9章21}{106}
+下列二次型中，是正定二次型的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f_1=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_4)^2+(x_4-x_1)^2$
+\item $f_2=(x_1+x_2)^2+(x_2+x_3)^2+(x_3+x_4)^2+(x_4+x_1)^2$
+\item $f_3=(x_1-x_2)^2+(x_2+x_3)^2+(x_3-x_4)^2+(x_4+x_1)^2$
+\item $f_4=(x_1-x_2)^2+(x_2+x_3)^2+(x_3+x_4)^2+(x_4+x_1)^2$
+\end{enumerate}
+其中 $f_i$ 均为变量 $x_1,x_2,x_3,x_4$ 的二次型。
+\end{tcolorbox}
+
+\begin{solution}
+四个候选二次型都是四个线性形式的平方和。
+它们正定当且仅当四式同时为零只有零解。
+(A)取非零向量 \((1,1,1,1)\) 得零；
+(B)取 \((1,-1,1,-1)\) 得零；
+(C)取 \((1,1,-1,-1)\) 得零。
+(D)的四式为
+\(x_1-x_2,\ x_2+x_3,\ x_3+x_4,\ x_4+x_1\)。
+若都为零，则
+\(x_2=x_1,x_3=-x_1,x_4=x_1\)，
+最后 \(2x_1=0\)，故全部坐标为零。
+所以唯一正定的是 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章22}{106}
+设 $A$ 为 $n$ 阶矩阵，则以下不是
+“$A^{\mathrm T}A$ 正定”的充要条件的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 为初等矩阵的乘积
+\item $A$ 为可逆矩阵
+\item $A$ 的行向量组线性无关
+\item $A$ 与 $n$ 阶单位矩阵 $E$ 相似
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+对于实 \(n\times n\) 矩阵，
+\[
+x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2.
+\]
+因此 \(A^{\mathsf T}A\) 正定当且仅当 \(\ker A=\{0\}\)，
+对方阵等价于 \(A\) 可逆，
+也等价于行向量组线性无关或是初等矩阵的乘积。
+但 \(A\) 与单位矩阵 \(I\) 相似
+当且仅当 \(A=I\)，条件过强；
+例如 \(A=2I\) 使 \(A^{\mathsf T}A=4I\) 正定，
+却不与 \(I\) 相似。
+所以不是充要条件的是 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章23（1）}{106}
+设 $\alpha,\beta,\gamma$ 为三维列向量，二次型
+\[
+f(x_1,x_2,x_3)=x^{\mathrm T}
+(\alpha\alpha^{\mathrm T}+\beta\beta^{\mathrm T}
++\gamma\gamma^{\mathrm T})x.
+\]
+若 $\alpha,\beta,\gamma$ 线性无关，证明 $f$ 为正定二次型。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(M=(\alpha,\beta,\gamma)\)。
+二次型可以写成
+\[
+f(x)=x^{\mathsf T}MM^{\mathsf T}x
+=\|M^{\mathsf T}x\|^2
+=(\alpha^{\mathsf T}x)^2+
+(\beta^{\mathsf T}x)^2+
+(\gamma^{\mathsf T}x)^2.
+\]
+若三向量线性无关，则方阵 \(M\) 可逆，
+故对任意 \(x\ne0\) 都有 \(M^{\mathsf T}x\ne0\)，
+从而 \(f(x)>0\)。
+故 \(\boxed{f\text{ 为正定二次型}}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章23（2）}{106}
+设 $\alpha,\beta,\gamma$ 为三维列向量，
+$f=x^{\mathrm T}(\alpha\alpha^{\mathrm T}+
+\beta\beta^{\mathrm T}+\gamma\gamma^{\mathrm T})x$。
+若
+\[
+\alpha=\begin{pmatrix}1\\-1\\0\end{pmatrix},\
+\beta=\begin{pmatrix}1\\1\\-2\end{pmatrix},\
+\gamma=\begin{pmatrix}1\\0\\a\end{pmatrix},
+\]
+求 $f(x_1,x_2,x_3)=0$ 的解，并求二次型的规范形。
+\end{tcolorbox}
+
+\begin{solution}
+三个向量的列矩阵为
+\[
+M=\begin{pmatrix}1&1&1\\-1&1&0\\0&-2&a\end{pmatrix},
+\qquad \det M=2(a+1).
+\]
+由于 \(f=\|M^{\mathsf T}x\|^2\)，
+当 \(a\ne-1\) 时 \(M\) 可逆，\(f(x)=0\) 仅有 \(x=0\)，
+且规范形为 \(\boxed{y_1^2+y_2^2+y_3^2}\)。
+当 \(a=-1\) 时 \(M\) 的秩为2，
+\(M^{\mathsf T}(1,1,1)^{\mathsf T}=0\)，
+故全部零解为
+\[
+\boxed{x=t(1,1,1)^{\mathsf T},\quad t\in\mathbb R},
+\]
+规范形为 \(\boxed{y_1^2+y_2^2+0y_3^2}\)。
+这里“规范形”指可逆线性代换下的惯性规范形。
+\end{solution}
+
+
+
+\problem{强化线代第9章24}{106}
+二次型
+\[
+f(x_1,x_2,x_3)=\sum_{i=1}^3 x_i^2
++\sum_{1\le i<j\le3}2ax_ix_j
+\]
+正定的充要条件为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a>0$
+\item $0<a<1$
+\item $-1<a<1$
+\item $-\dfrac12<a<1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题给对称矩阵可以写作
+\[
+A=(1-a)I+aJ.
+\]
+它在 \((1,1,1)^{\mathsf T}\) 方向的特征值为
+\(1+2a\)，在该向量正交补的二维平面上均为 \(1-a\)。
+正定当且仅当
+\[
+1+2a>0,\qquad 1-a>0,
+\]
+即
+\[
+\boxed{-\frac12<a<1},
+\]
+选 \(\boxed{\mathrm D}\)。
+
+当 \(a=-1/2\) 时，沿 \((1,1,1)^{\mathsf T}\) 取到零；
+当 \(a=1\) 时，沿任一非零且坐标和为零的向量取到零。
+两端点均半正定但非正定。若 \(a<-1/2\)，前一方向取负值；
+若 \(a>1\)，后一方向取负值。
+\end{solution}
+
+
+
+\problem{强化线代第9章25}{106}
+设二次型
+\[
+\begin{aligned}
+f(x_1,x_2,x_3)
+={}&(x_1+2x_2+x_3)^2\\
+&+[-x_1+(a-4)x_2+2x_3]^2\\
+&+(2x_1+x_2+ax_3)^2
+\end{aligned}
+\]
+正定，则参数 $a$ 的取值范围是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a=2$
+\item $a=-7$
+\item $a>0$
+\item $a$ 为任意实数
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+三个平方项对应的系数矩阵为
+\[
+M=\begin{pmatrix}1&2&1\\-1&a-4&2\\2&1&a\end{pmatrix},
+\qquad f(x)=\|Mx\|^2.
+\]
+二次型正定当且仅当 \(M\) 可逆。
+直接展开
+\[
+\det M=a^2-4a+13=(a-2)^2+9>0
+\]
+对全部实数 \(a\) 成立。
+所以 \(\boxed{a\in\mathbb R\text{ 任意}}\)，
+选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章26（1）}{106}
+设实矩阵
+\[
+A=\begin{pmatrix}4&2\\a&-3\end{pmatrix},\qquad
+B=\begin{pmatrix}2&2\\2&b\end{pmatrix},
+\]
+其中 $b$ 为正整数。
+若存在可逆矩阵 $P$，使得
+$P^{\mathrm T}AP=B$，求 $a,b$ 的值与矩阵 $P$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(P^{\mathsf T}AP=B=B^{\mathsf T}\) 得
+\(P^{\mathsf T}(A-A^{\mathsf T})P=O\)。
+用 \(P\) 的可逆性消去两侧因子，故 \(A\) 对称，即 \(a=2\)。
+此时 \(\det A=-16\)，所以
+\(\det B=(\det P)^2\det A<0\)。
+因 \(\det B=2b-4\) 且 \(b\) 为正整数，只能 \(b=1\)。
+
+为构造 \(P\)，对两边配方：
+\[
+x^{\mathsf T}Ax=4(x_1+x_2/2)^2-4x_2^2,\qquad
+y^{\mathsf T}By=2(y_1+y_2)^2-y_2^2.
+\]
+令 \(x_2=y_2/2\)、\(x_1+x_2/2=(y_1+y_2)/\sqrt2\)，
+则对所有 \(y\) 都有 \(x^{\mathsf T}Ax=y^{\mathsf T}By\)。
+写成 \(x=Py\) 即
+\[
+\boxed{P=\begin{pmatrix}
+1/\sqrt2&1/\sqrt2-1/4\\0&1/2
+\end{pmatrix}},\qquad \det P=\frac1{2\sqrt2}\ne0.
+\]
+两侧对应的矩阵都对称，二次型恒等即给出 \(P^{\mathsf T}AP=B\)。
+故 \(\boxed{a=2,\ b=1}\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章26（2）}{106}
+设
+$A=\begin{pmatrix}4&2\\a&-3\end{pmatrix}$，
+$B=\begin{pmatrix}2&2\\2&b\end{pmatrix}$，
+$b$ 为正整数，且存在可逆矩阵 $P$ 使 $P^{\mathrm T}AP=B$。
+对于上问的 $a,b$，问是否存在正交矩阵 $Q$，使得
+$Q^{\mathrm T}AQ=B$？
+若存在，求出 $Q$；若不存在，说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+承第（1）问，
+\[
+A=\begin{pmatrix}4&2\\2&-3\end{pmatrix},\quad
+B=\begin{pmatrix}2&2\\2&1\end{pmatrix}.
+\]
+如果存在正交 \(Q\) 满足 \(Q^{\mathsf T}AQ=B\)，
+因 \(Q^{-1}=Q^{\mathsf T}\)，它们就相似，
+必须具有相同的迹。
+但
+\(\operatorname{tr}A=1\ne3=\operatorname{tr}B\)，
+矛盾。
+故 \(\boxed{\text{不存在这样的正交矩阵 }Q}\)。
+一般合同并不保证正交合同。
+\end{solution}
+
+
+
+\problem{强化线代第9章27（1）}{106}
+设二次型
+\[
+f(x,y,z)=y^2+2xz.
+\]
+用正交变换 $x=Qy$ 将其化为标准形，并写出 $Q$。
+\emph{注：此处原题“$x=Qy$”中 $x,y$ 表示三维坐标列向量。}
+\end{tcolorbox}
+
+\begin{solution}
+原二次型矩阵
+\[
+A=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},
+\quad f=y^2+2xz.
+\]
+取正交单位特征向量
+\[
+u_1=(1,0,1)^{\mathsf T}/\sqrt2,\quad
+u_2=(0,1,0)^{\mathsf T},\quad
+u_3=(1,0,-1)^{\mathsf T}/\sqrt2.
+\]
+令 \(\boxed{Q=(u_1,u_2,u_3)}\)，
+则 \(Q^{\mathsf T}Q=I\)，且
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(1,1,-1)},
+\qquad
+\boxed{f=z_1^2+z_2^2-z_3^2}.
+\]
+\end{solution}
+
+
+
+\problem{强化线代第9章27（2）}{106}
+求函数
+\[
+g(x,y,z)=\frac{y^2+2xz}{x^2+y^2+z^2},
+\qquad x^2+y^2+z^2\ne0,
+\]
+的最大值，并求出一个最大值点。
+\end{tcolorbox}
+
+\begin{solution}
+利用 \(2xz=x^2+z^2-(x-z)^2\)，对任意非零 \((x,y,z)\) 有
+\[
+g(x,y,z)=1-\frac{(x-z)^2}{x^2+y^2+z^2}\le1.
+\]
+分母严格为正，所以恰在 \(x=z\) 时取等号。
+故 \(\boxed{g_{\max}=1}\)，最大值点可取 \(\boxed{(1,0,1)}\)。
+全部最大值点为 \((t,s,t)\)，其中 \((t,s)\ne(0,0)\)。
+\end{solution}
+
+
+
+\problem{强化线代第9章28（1）}{106--107}
+设二次型
+\[
+f(x_1,x_2,x_3)=x^{\mathrm T}Ax
+=\begin{pmatrix}x_1&x_2&x_3\end{pmatrix}
+\begin{pmatrix}
+a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}
+\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix},
+\]
+且 $\sum_{i=1}^3a_{ii}=2$、$AB=O$，其中
+\[
+B=\begin{pmatrix}1&-1&0\\1&1&2\\1&0&1\end{pmatrix}.
+\]
+用正交变换化该二次型为标准形，并求所作正交变换。
+\emph{本题矩阵 $B$ 和两个小问跨PDF物理106—107页。}
+\end{tcolorbox}
+
+\begin{solution}
+原题所称二次型矩阵 \(A\) 是实对称矩阵。
+对
+\[
+B=\begin{pmatrix}1&-1&0\\1&1&2\\1&0&1\end{pmatrix}
+\]
+有 \(r(B)=2\)，
+\(\ker B^{\mathsf T}=\operatorname{span}\{v\}\)，
+\(v=(-1,-1,2)^{\mathsf T}\)。
+由 \(AB=0\)、\(A=A^{\mathsf T}\)，
+\(A\) 的列空间包含于 \(\ker B^{\mathsf T}\)，
+于是 \(A=vw^{\mathsf T}\) 对某个 \(w\in\mathbb R^3\) 成立。
+由 \(A\) 对称，\(vw^{\mathsf T}=wv^{\mathsf T}\)，两边右乘 \(v\) 得
+\(w=(w^{\mathsf T}v/\|v\|^2)v\)，故 \(A=c\,vv^{\mathsf T}\)。
+迹为2给 \(c\|v\|^2=2\)，
+因 \(\|v\|^2=6\)，\(c=1/3\)。
+取
+\[
+\boxed{Q=\left(
+\frac{(-1,-1,2)^{\mathsf T}}{\sqrt6},
+\frac{(1,-1,0)^{\mathsf T}}{\sqrt2},
+\frac{(1,1,1)^{\mathsf T}}{\sqrt3}
+\right)}.
+\]
+三列正交单位，并有
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(2,0,0)}.
+\]
+因此在新坐标 \(x=Qy\) 下，标准形为 \(\boxed{f=2y_1^2}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第107页}
+
+\problem{强化线代第9章28（2）}{107}
+设二次型
+\[
+f(x_1,x_2,x_3)=x^{\mathrm T}Ax,
+\quad \operatorname{tr}(A)=2,\quad AB=O,
+\quad B=\begin{pmatrix}1&-1&0\\1&1&2\\1&0&1\end{pmatrix},
+\]
+其中 $A$ 为该二次型的矩阵。
+求该二次型。
+\end{tcolorbox}
+
+\begin{solution}
+由第（1）问的对称性、列空间及迹条件，
+唯一矩阵为
+\[
+A=\frac13\begin{pmatrix}
+1&1&-2\\1&1&-2\\-2&-2&4
+\end{pmatrix}
+=\frac13vv^{\mathsf T},\qquad v=(-1,-1,2)^{\mathsf T}.
+\]
+故二次型为
+\[
+\boxed{f(x_1,x_2,x_3)=\frac13(x_1+x_2-2x_3)^2}.
+\]
+它半正定、秩1、正惯性指数1，与第（1）问的标准形
+\(2y_1^2\) 相符。
+
+上述结论使用二次型矩阵取实对称代表的约定。若允许 \(A\) 是任意表示
+\(f=x^{\mathsf T}Ax\) 的系数矩阵，则 \(AB=0\) 只将每一行限制为 \(v^{\mathsf T}\) 的倍数，
+即 \(A=wv^{\mathsf T}\)，迹条件只给 \(v^{\mathsf T}w=2\)。
+例如 \(w=(0,0,1)^{\mathsf T}\) 给出 \(f=x_3(-x_1-x_2+2x_3)\)，
+在 \(x=(3,0,1)^{\mathsf T}\) 处为负。因此若解除对称约定，所求二次型及其标准形均无法唯一确定。
+
+进一步，在任意系数矩阵的读法下，
+\(f(x)=(w^{\mathsf T}x)(v^{\mathsf T}x)\)。
+若 \(w\) 与 \(v\) 成比例，迹条件迫使 \(w=v/3\)，得到原来的半正定规范形。
+否则两个线性式独立，分别以其和的一半、差的一半作为前两个新坐标，
+再补第三独立坐标，得到规范形 \(y_1^2-y_2^2\)。
+因此这个读法下实际可能出现两种不同的惯性。
+\end{solution}
+

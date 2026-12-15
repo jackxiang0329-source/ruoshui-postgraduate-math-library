@@ -1,0 +1,479 @@
+% >>> SOURCE chapters/高等数学/124-精选试题多元极值与重积分起点物理140页.tex
+% 源：原PDF物理140页（印刷132页）；精选多元微分29—33，重积分1—11。
+\section{精选试题·重积分（物理140页）}
+
+
+
+
+
+
+
+
+
+
+\problem{精选试题重积分1}{140}
+求
+$\displaystyle \lim_{r\to0^+}\frac1{\pi r^2}\iint_{x^2+y^2\le r^2}e^{x^2-2y^2}\cos(2x+y)\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+被积函数在原点连续且值为 $1$。所求表达式为半径 $r$ 圆盘上的函数平均值，由连续性，
+\[
+\boxed{\lim_{r\to0^+}\frac1{\pi r^2}\iint_Dh(x,y)\,dx\,dy=h(0,0)=1}.
+\]
+取 \(h(x,y)=e^{x^2-2y^2}\cos(2x+y)\)，则平均值与 \(1\) 之差的绝对值
+由 \(\sup_{x^2+y^2\le r^2}|h(x,y)-1|\) 控制，后者由连续性趋于零。
+\end{solution}
+
+\problem{精选试题重积分2}{140}
+设 $f(x,y)$ 为连续函数，且
+\[
+f(x,y)=y^2+x\iint_{u^2+v^2\le a^2} f(u,v)\,du\,dv.
+\]
+求 $f(x,y)$。原印中 $x$ 与积分号直接相连。
+\end{tcolorbox}
+\begin{solution}
+按原印相邻记号的乘法含义，令
+$C=\iint_{u^2+v^2\le a^2}f(u,v)\,du\,dv$，则 $f(x,y)=y^2+xC$。
+圆盘关于 $u=0$ 对称，故 $\iint u\,du\,dv=0$；又由极坐标
+$\iint v^2\,du\,dv=\pi a^4/4$，所以 $C=\pi a^4/4$。
+由此得唯一的连续解
+\[
+\boxed{f(x,y)=y^2+\frac{\pi a^4}{4}x}.
+\]
+将其在圆盘上积分仍得 $C$，满足原式。
+\end{solution}
+
+\problem{精选试题重积分3}{140}
+设 $D:x^2+y^2\le R^2$，求
+$\displaystyle\iint_D\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)\,dx\,dy$（$ab\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+对半径 $R$ 的圆盘，
+$\iint_Dx^2\,dA=\iint_Dy^2\,dA=\pi R^4/4$，这是由极坐标和角对称性直接得到的。因此
+\[
+\boxed{\iint_D\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)\,dA=
+\frac{\pi R^4}4\left(\frac1{a^2}+\frac1{b^2}\right)}.
+\]
+\end{solution}
+
+\problem{精选试题重积分4}{140}
+交换积分次序：
+$\displaystyle\int_0^1dx\int_{x^2}^{2-x}f(x,y)\,dy$。
+\end{tcolorbox}
+\begin{solution}
+区域满足 $0\le x\le1,\ x^2\le y\le2-x$。固定 $y$ 时，$0\le y\le1$ 有 $0\le x\le\sqrt y$，而 $1\le y\le2$ 有 $0\le x\le2-y$。故
+\[
+\boxed{\int_0^1dy\int_0^{\sqrt y}f(x,y)\,dx
++\int_1^2dy\int_0^{2-y}f(x,y)\,dx}.
+\]
+\end{solution}
+
+\problem{精选试题重积分5}{140}
+交换积分次序：
+\[
+\int_0^2dx\int_0^{x^2/2}f(x,y)\,dy
++\int_2^{2\sqrt2}dx\int_0^{\sqrt{8-x^2}}f(x,y)\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+曲线 $y=x^2/2$ 和 $y=\sqrt{8-x^2}$ 在 $(2,2)$ 相接。固定 $y\in[0,2]$，区域的左端为 $x=\sqrt{2y}$，右端为 $x=\sqrt{8-y^2}$，所以
+\[
+\boxed{\int_0^2dy\int_{\sqrt{2y}}^{\sqrt{8-y^2}}f(x,y)\,dx}.
+\]
+
+对固定 \(0\le y\le2\)，原第一块给出
+\(\sqrt{2y}\le x\le2\)，第二块给出
+\(2\le x\le\sqrt{8-y^2}\)。由于 \(\sqrt{2y}\le2\le\sqrt{8-y^2}\)，
+两段恰在 \(x=2\) 相接。两块都没有 \(y>2\) 的点，
+故合并的水平截线已经覆盖整个原区域。
+\end{solution}
+
+\problem{精选试题重积分6}{140}
+交换积分次序：
+\[
+\int_0^{1/4}dy\int_y^{\sqrt y}f(x,y)\,dx
++\int_{1/4}^{1/2}dy\int_y^{1/2}f(x,y)\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+两块区域的并集由 $0\le x\le1/2$、$x^2\le y\le x$ 刻画（第一、二块在 $y=1/4$ 处相接）。因此
+\[
+\boxed{\int_0^{1/2}dx\int_{x^2}^x f(x,y)\,dy}.
+\]
+固定 \(x\in[0,1/2]\)，\(y\le x\) 来自两段的左端条件；
+\(x\le\sqrt y\) 等价于 \(y\ge x^2\)。在第二段 \(y\ge1/4\) 时，该下界自动满足。
+因此两段的并集恰是所列范围。
+\end{solution}
+
+\problem{精选试题重积分7}{140}
+计算
+$\displaystyle\int_0^1dy\int_0^{y^2}y\cos(1-x)^2\,dx$。
+\end{tcolorbox}
+\begin{solution}
+换序后 $0\le x\le1$、$\sqrt{x}\le y\le1$，
+先对 $y$ 积分得因子 $(1-x)/2$。按原印，平方标在 $(1-x)$ 后，
+通常读作 $\cos((1-x)^2)$，此时令 $u=(1-x)^2$ 得
+\[
+I=\frac12\int_0^1(1-x)\cos((1-x)^2)\,dx
+=\frac14\int_0^1\cos u\,du=\boxed{\frac{\sin1}{4}}.
+\]
+若将平方作用在余弦值上，令 $u=1-x$，所得积分为
+$\tfrac12\int_0^1 u\cos^2u\,du
+=\boxed{(1+2\sin2+\cos2)/16}$，
+其中用 $\cos^2u=(1+\cos2u)/2$ 后分部积分。
+\end{solution}
+
+\problem{精选试题重积分8}{140}
+设 $f(x)=\begin{cases}x,&0\le x\le1,\\0,&\text{其他},\end{cases}$，$D=\mathbb R^2$，求
+$\displaystyle\iint_D f(y)f(x+y)\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+置 $u=y,v=x+y$，雅可比绝对值为 $1$。仅在 $0\le u,v\le1$ 时被积函数非零，故
+\[
+\iint_D f(y)f(x+y)\,dx\,dy
+=\int_0^1du\int_0^1uv\,dv
+=\boxed{\frac14}.
+\]
+\end{solution}
+
+\problem{精选试题重积分9}{140}
+累次积分
+$\displaystyle\int_0^{\pi/2}d\theta\int_0^{\cos\theta}
+f(r\cos\theta,r\sin\theta)\,r\,dr$
+应写成哪一种直角坐标形式？
+（A）$\int_0^1dy\int_0^{\sqrt{y-y^2}}f(x,y)\,dx$；
+（B）$\int_0^1dy\int_0^{\sqrt{1-y^2}}f(x,y)\,dx$；
+（C）$\int_0^1dx\int_0^1f(x,y)\,dy$；
+（D）$\int_0^1dx\int_0^{\sqrt{x-x^2}}f(x,y)\,dy$。
+\end{tcolorbox}
+\begin{solution}
+极坐标区域为 $0\le\theta\le\pi/2,\ 0\le r\le\cos\theta$，即
+$x\ge0,y\ge0,x^2+y^2\le x$。固定 $x\in[0,1]$，$0\le y\le\sqrt{x-x^2}$，故
+\[
+\boxed{\int_0^1dx\int_0^{\sqrt{x-x^2}}f(x,y)\,dy},
+\]
+对应原书选项 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{精选试题重积分10}{140}
+计算
+$\displaystyle\int_1^3dx\int_{x-1}^2 e^{y^2}\,dy$。
+\end{tcolorbox}
+\begin{solution}
+区域交换为 $0\le y\le2,\ 1\le x\le y+1$，于是
+\[
+\int_0^2dy\int_1^{y+1}e^{y^2}\,dx
+=\int_0^2ye^{y^2}\,dy
+=\boxed{\frac{e^4-1}{2}}.
+\]
+\end{solution}
+
+\problem{精选试题重积分11}{140}
+将
+$\displaystyle\iint_Df(x,y)\,dx\,dy$
+化成极坐标形式，其中 $D$ 是由 $x^2+y^2=-8x$ 围成的平面区域。
+\end{tcolorbox}
+\begin{solution}
+在极坐标下圆为 $r=-8\cos\theta$。为使 $r\ge0$，取 $\pi/2\le\theta\le3\pi/2$，$0\le r\le-8\cos\theta$。故
+\[
+\boxed{\int_{\pi/2}^{3\pi/2}d\theta
+\int_0^{-8\cos\theta}f(r\cos\theta,r\sin\theta)\,r\,dr}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/124-精选试题多元极值与重积分起点物理140页.tex
+
+\section{精选试题：重积分（原书物理第141页末题）}
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分12}{141}
+已知 $f(x)$ 可导，且满足
+\[
+f(t)=\int_0^t dx\int_0^x\frac{f(y)}{t-y}\,dy+1,
+\]
+求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $x=ts,y=tu$。当 $t\ne0$ 时，两个定向积分化为
+\[
+t\int_0^1 ds\int_0^s\frac{f(tu)}{1-u}\,du.
+\]
+虽然右上角有奇性，$f$ 在所用闭区间上有界，且
+$\int_0^1\!du\int_u^1(1-u)^{-1}\,ds=1$，故绝对可积，可换序。
+换序后原式变成
+\[
+f(t)=1+t\int_0^1 f(tu)\,du=1+\int_0^t f(v)\,dv.
+\]
+这对正负 $t$ 均成立，并由连续性得 $f(0)=1$。因此
+$f'=f$，唯一解为 $\boxed{f(t)=e^t}$，代回积分式成立。
+
+需先按 \(s<1\) 的截断定义外层积分；在 \(s=1\) 处，
+内层积分本身可能发散，该单个端点无须赋予有限的内层积分值。
+令 \(M=\sup_{0\le u\le1}|f(tu)|\)，则对 \(s<1\)，
+内层绝对值至多为 \(-M\ln(1-s)\)，而
+\(\int_0^1-\ln(1-s)\,\mathrm ds=1\)。
+故外层反常积分绝对收敛，且换序给出的结果确是该截断极限。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分13}{141}
+求极限
+$\displaystyle\lim_{x\to2}\frac{\int_2^xdt\int_t^x e^{-u^2}\,du}{(x-2)^2}$。
+\end{tcolorbox}
+\begin{solution}
+当 $x>2$，分子是三角域 $2\le t\le u\le x$ 上 $e^{-u^2}$ 的积分，面积 $(x-2)^2/2$。由积分中值定理或连续性，分子等于 $e^{-4}(x-2)^2/2+o((x-2)^2)$。当 $x<2$ 两次反向积分带来的符号相消，仍得同一展开。故极限为
+\[
+\boxed{\frac{e^{-4}}2}.
+\]
+也可令 \(h=x-2,\ t=2+hs,\ u=2+hv\)，则原比值化为
+\(\int_0^1\mathrm ds\int_s^1 e^{-(2+hv)^2}\,\mathrm dv\)。
+这个公式对正负 \(h\ne0\) 都成立，在固定三角形上一致取极限即得结果。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分14}{141}
+设 $f$ 在 $[0,1]$ 上连续且 $\int_0^1f(x)\,dx=a$，求
+$\displaystyle\int_0^1dx\int_x^1 f(x)f(y)\,dy$。
+\end{tcolorbox}
+\begin{solution}
+函数 $f(x)f(y)$ 对 $x,y$ 对称；单位正方形被直线 $y=x$ 分为两块等面积互换区域，故
+\[
+2\int_0^1dx\int_x^1 f(x)f(y)\,dy
+=\int_0^1f(x)\,dx\int_0^1f(y)\,dy=a^2.
+\]
+原积分等于 $\boxed{a^2/2}$。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分15}{141}
+计算 $\displaystyle\iint_Dxy\,dx\,dy$，其中
+$D=\{(x,y):y\ge0,\ x^2+y^2\le1,\ x^2+y^2\le2x\}$。
+\end{tcolorbox}
+\begin{solution}
+取极坐标，则 $0\le\theta\le\pi/2$，$0\le r\le\min(1,2\cos\theta)$，分界角为 $\pi/3$。因为 $xy\,dA=r^3\cos\theta\sin\theta\,dr\,d\theta$，
+\[
+I=\frac14\int_0^{\pi/3}\cos\theta\sin\theta\,d\theta+
+4\int_{\pi/3}^{\pi/2}\cos^5\theta\sin\theta\,d\theta
+=\frac3{32}+\frac1{96}=\boxed{\frac5{48}}.
+\]
+
+独立验算时，固定 \(x\in[0,1]\)，有
+\(0\le y^2\le\min(2x-x^2,1-x^2)\)，分界在 \(x=1/2\)。
+因此
+\[
+I=\frac12\int_0^{1/2}x(2x-x^2)\,\mathrm dx
++\frac12\int_{1/2}^1 x(1-x^2)\,\mathrm dx
+=\frac{13}{384}+\frac{27}{384}=\frac5{48}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分16}{141}
+设
+$f(x,y)=\begin{cases}x^2y,&1\le x\le2,\ 0\le y\le x,\\0,&\text{其他},\end{cases}$
+求 $\displaystyle\iint_Df(x,y)\,dx\,dy$，其中 $D=\{(x,y):x^2+y^2\ge2x\}$。
+\end{tcolorbox}
+\begin{solution}
+在 $1\le x\le2$ 上，落在圆 $(x-1)^2+y^2\ge1$ 外且 $0\le y\le x$ 的点满足
+$\sqrt{2x-x^2}\le y\le x$，因此
+\[
+\begin{aligned}
+I&=\int_1^2x^2\,dx\int_{\sqrt{2x-x^2}}^x y\,dy
+=\frac12\int_1^2x^2\bigl[x^2-(2x-x^2)\bigr]dx\\
+&=\int_1^2(x^4-x^3)\,dx
+=\boxed{\frac{49}{20}}.
+\end{aligned}
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分17}{141}
+设 $D=\{(x,y):|x|\le1,\ |y|\le1\}$，求 $\displaystyle\iint_D|y-x|\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+利用关于 $y=x$ 的对称性，
+\[
+I=2\int_{-1}^1dx\int_x^1(y-x)\,dy
+=\int_{-1}^1(1-x)^2dx
+=\boxed{\frac83}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分18}{141}
+计算
+$\displaystyle\iint_D\sqrt{|y-x^2|}\,dx\,dy$，其中
+$D=\{(x,y):-1\le x\le1,\ 0\le y\le2\}$。
+\end{tcolorbox}
+\begin{solution}
+对固定 $x$ 在 $y=x^2$ 处分段：
+\[
+\int_0^2\sqrt{|y-x^2|}\,dy
+=\frac23\bigl[|x|^3+(2-x^2)^{3/2}\bigr].
+\]
+故由偶性
+\[
+I=\frac43\int_0^1[x^3+(2-x^2)^{3/2}]\,dx.
+\]
+令 $x=\sqrt2\sin\theta$，则
+$\int_0^1(2-x^2)^{3/2}dx=4\int_0^{\pi/4}\cos^4\theta\,d\theta
+=1+3\pi/8$。所以
+\[
+\boxed{I=\frac53+\frac\pi2}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分19}{141}
+计算
+$\displaystyle\iint_D|x^2+y^2-4|\,dx\,dy$，其中 $D:x^2+y^2\le9$。
+\end{tcolorbox}
+\begin{solution}
+极坐标下在 $r=2$ 分段：
+\[
+I=2\pi\left[\int_0^2(4-r^2)r\,dr+\int_2^3(r^2-4)r\,dr\right]
+=2\pi\left(4+\frac{25}{4}\right)
+=\boxed{\frac{41\pi}{2}}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分20}{141}
+计算
+$\displaystyle\iint_D(4-x^2-y^2)\,dx\,dy$，其中 $D$ 由圆 $x^2+y^2=2y$ 围成。
+\end{tcolorbox}
+\begin{solution}
+平移 $u=x,v=y-1$，则圆盘变为 $u^2+v^2\le1$，被积函数为
+$4-u^2-(v+1)^2=3-u^2-v^2-2v$。
+最后一项在中心对称圆盘上积分为零，
+\[
+I=3\pi-\int_0^{2\pi}d\theta\int_0^1r^3dr
+=3\pi-\frac\pi2=\boxed{\frac{5\pi}{2}}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分21}{141}
+设 $D$ 为 $x\ge0,\ y\ge x$ 与
+$x^2+(y-b)^2\le b^2,\quad x^2+(y-a)^2\ge a^2\ (0<a<b)$ 所围区域，求
+$\displaystyle\iint_Dxy\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+极坐标条件为
+$\pi/4\le\theta\le\pi/2$，$2a\sin\theta\le r\le2b\sin\theta$。
+因此
+\[
+\begin{aligned}
+I&=\int_{\pi/4}^{\pi/2}\cos\theta\sin\theta
+\int_{2a\sin\theta}^{2b\sin\theta}r^3\,dr\,d\theta\\
+&=4(b^4-a^4)\int_{\pi/4}^{\pi/2}\sin^5\theta\cos\theta\,d\theta
+=\boxed{\frac7{12}(b^4-a^4)}.
+\end{aligned}
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分22}{141}
+设 $D=\{(x,y):x^2+y^2\le x\}$，求
+$\displaystyle\iint_D\sqrt x\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+区域在直角坐标下为
+$0\le x\le1,\ -\sqrt{x-x^2}\le y\le\sqrt{x-x^2}$。从而
+\[
+I=2\int_0^1\sqrt x\,\sqrt{x-x^2}\,dx
+=2\int_0^1x\sqrt{1-x}\,dx
+=\boxed{\frac8{15}}.
+\]
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分23}{141}
+计算
+$\displaystyle\iint_D(x+y)\,dx\,dy$，其中
+$D:x^2+y^2\le x+y$。
+\end{tcolorbox}
+\begin{solution}
+配方为 $(x-\frac12)^2+(y-\frac12)^2\le\frac12$，圆心 $(1/2,1/2)$、面积 $\pi/2$。线性函数 $x+y$ 在圆盘上的平均值等于圆心函数值 $1$，故
+$\boxed{I=\pi/2}$。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分24}{141}
+设
+\[
+f(x,y)=\begin{cases}
+x^2,&|x|+|y|\le1,\\
+\dfrac1{\sqrt{x^2+y^2}},&1\le |x|+|y|\le2,
+\end{cases}
+\quad D=\{(x,y):|x|+|y|\le2\},
+\]
+求 $\displaystyle\iint_Df(x,y)\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+原印两个分段在 $|x|+|y|=1$ 上重叠。
+在这条面积为零的边界上择取任一分段值，二重积分相同。
+内菱形部分由对称性为
+\[
+4\int_0^1 x^2(1-x)\,dx=1/3.
+\]
+令 $h(\theta)=|\cos\theta|+|\sin\theta|$。外菱形的径向范围为
+$1/h(\theta)\le r\le2/h(\theta)$，被积函数为 $1/r$，故该部分为
+\[
+4\int_0^{\pi/2}\frac{d\theta}{\cos\theta+\sin\theta}
+=4\sqrt2\ln(1+\sqrt2).
+\]
+所求为 $\boxed{1/3+4\sqrt2\ln(1+\sqrt2)}$。
+按严格定义，原印在重叠边界没有给出单值函数。
+例如 \((0,1)\) 按两条公式分别得到 \(0,1\)。
+需要先指定该线上的值；对任一种分段选择，积分值均如上。
+
+令 \(u=\theta-\pi/4\)，则第一象限的角向积分为
+\[
+\int_0^{\pi/2}\frac{\mathrm d\theta}{\cos\theta+\sin\theta}
+=\frac1{\sqrt2}[\ln(\sec u+\tan u)]_{-\pi/4}^{\pi/4}
+=\sqrt2\ln(1+\sqrt2).
+\]
+此外，外菱形的径向下界至少为 \(1/\sqrt2\)，所以其被积函数
+在这块区域没有原点奇性。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分25}{141}
+计算
+$\displaystyle I=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}
+\min\{x,y\}e^{-(x^2+y^2)}\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+由 $\min(x,y)=(x+y-|x-y|)/2$，奇性使 $x+y$ 项在全平面上的积分为零。正交旋转 $u=(x-y)/\sqrt2$、$v=(x+y)/\sqrt2$ 保持雅可比为 $1$，于是
+\[
+I=-\frac1{\sqrt2}\int_{\mathbb R}|u|e^{-u^2}du\int_{\mathbb R}e^{-v^2}dv
+=-\boxed{\sqrt{\frac\pi2}}.
+\]
+换序和旋转均以绝对可积为前提。这里
+\(\lvert\min(x,y)\rvert\le |x|+|y|\)，乘上高斯权后，两项都可分离成有限的一维积分，因此这些操作合法。
+\end{solution}
+
+% 由后卷37移回本章，源PDF第141页
+\problem{精选试题重积分26}{141}
+设 $f$ 连续、$f(0)=0$ 且 $f'(0)\ne0$，求
+\[
+\lim_{t\to0^+}
+\frac{\iint_{x^2+y^2\le t^2} f(\sqrt{x^2+y^2})\,dx\,dy}
+{\int_0^t y f(t-y)\,dy}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 $f(s)=f'(0)s+o(s)$，
+\[
+\iint_{r\le t}f(r)\,dA
+=2\pi\int_0^t r[f'(0)r+o(r)]dr
+=\frac{2\pi f'(0)}3t^3+o(t^3),
+\]
+且
+$\int_0^t yf(t-y)dy=f'(0)\int_0^t y(t-y)dy+o(t^3)
+=\frac{f'(0)}6t^3+o(t^3)$。
+分母主项非零，因此极限为 $\boxed{4\pi}$。
+写 \(f(s)=f'(0)s+s\varepsilon(s)\)，其中 \(\varepsilon(s)\to0\)。
+两处余项分别由 \(2\pi t^3\sup_{0<s\le t}|\varepsilon(s)|/3\) 和
+\(t^3\sup_{0<s\le t}|\varepsilon(s)|/6\) 控制。
+\end{solution}

@@ -1,0 +1,2109 @@
+% 第二章 一元函数微分学及其应用：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/高等数学/12-微分学基础选择原书17至19页.tex
+% !TeX encoding = UTF-8
+% 真实2025数学二原书PDF物理17--19页，微分学基础选择1--21；逐项源图核对。
+\section{第二章：一元函数微分学及其应用——基础选择题}
+
+\problem{第二章·基础选择（1）}{17}
+设 $\varphi(x)$ 有界，
+$f(x)=\begin{cases}\dfrac{1-\cos x}{\sqrt{x}},&x>0,\\x^2\varphi(x),&x\le0.\end{cases}$
+判断 $f$ 在零点的性质。选项：A.可导；B.连续但不可导；C.极限存在但不连续；D.极限不存在。
+\end{tcolorbox}
+\begin{solution}
+$f(0)=0$。当 $h>0$ 时 $\frac{f(h)-f(0)}h=\frac{1-\cos h}{h^{3/2}}\sim\frac12\sqrt h\to0$；当 $h<0$ 时导数商为 $h\varphi(h)\to0$。故 $f'(0)=0$，选 $\boxed{\mathrm A}$。
+
+仅凭 \(\varphi\) 有界，也能排除 \(f''(0)\) 为有限实数。
+对 \(x>0\)，逐项求导得
+\[
+f'(x)=\frac{x\sin x-\tfrac12(1-\cos x)}{x^{3/2}}
+=\frac34\sqrt x+O(x^{5/2}).
+\]
+因 \(f'(0)=0\)，故右侧的二阶差商 \(f'(x)/x\) 趋于 \(+\infty\)。
+这与左侧 \(\varphi\) 是否可导无关。
+\end{solution}
+
+\problem{第二章·基础选择（2）}{17}
+设 $f'(x)$ 存在，$a,b$ 为任意实数，求
+$\displaystyle\lim_{\Delta x\to0}\frac{f(x+a\Delta x)-f(x-b\Delta x)}{\Delta x}$。
+A.$(a+b)f'(x)$；B.$(a-b)f'(x)$；C.$af'(x)$；D.$bf'(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=\Delta x$。由 $f$ 在 $x$ 处可导，存在 $r(t)=o(t)$，
+可取 $r(0)=0$，使 $f(x+t)-f(x)=t f'(x)+r(t)$。于是
+\[
+\frac{f(x+ah)-f(x-bh)}{h}=(a+b)f'(x)+\frac{r(ah)-r(-bh)}{h}.
+\]
+对任一固定 $c\ne0$，有 $r(ch)/h=c\,r(ch)/(ch)\to0$；
+$c=0$ 时该项恒为零。故极限为 $\boxed{(a+b)f'(x)}$，选 A。
+\end{solution}
+
+\problem{第二章·基础选择（3）}{17}
+设 $f(x)=\dfrac{\sqrt x}{\sqrt{1+x}+1}$，判断 $x=0$ 处性质。
+A.连续且可导；B.右连续但右导数不存在；C.右连续且右导数存在；D.右极限存在且右导数存在。
+\end{tcolorbox}
+\begin{solution}
+定义域 $x\ge0$，且 $f(0)=0$，$\lim_{x\downarrow0}f(x)=0$，故右连续。右导数商 $\frac{f(h)}h=\frac1{\sqrt h(\sqrt{1+h}+1)}\to+\infty$，不是有限实数，故右导数不存在，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·基础选择（4）}{17}
+函数 $f(x)=(x^2+3x+2)|x^3-x|$ 的不可导点个数为多少？
+A.1；B.2；C.3；D.4。
+\end{tcolorbox}
+\begin{solution}
+记 $P(x)=x^2+3x+2$、$Q(x)=x^3-x$。在 $Q(x)\ne0$ 处，
+$|Q|$ 局部为 $Q$ 或 $-Q$，因此 $f=P|Q|$ 可导。
+在 $Q$ 的任一单根 $r\in\{-1,0,1\}$ 处，差商为
+\[
+\frac{f(r+h)-f(r)}h
+=P(r+h)\frac{|h|}{h}\left|\frac{Q(r+h)}h\right|.
+\]
+左右极限分别为 $-P(r)|Q'(r)|$ 和 $P(r)|Q'(r)|$，
+相等当且仅当 $P(r)=0$。三根中只有 $r=-1$ 满足，
+所以不可导点为 $0,1$，选 $\boxed{\mathrm B}$。
+
+在可导的拼接点 \(r=-1\)，令 \(h=x+1\)。
+因 \(P(-1+h)=h(1+h)\)，且 \(Q(-1+h)=2h+O(h^2)\)，
+左右分段分别为多项式，在 \(h\ne0\) 时求导可得
+\(f'(-1+h)=4|h|+O(h^2)\)。
+故 \(f'\) 连续接到 \(f'(-1)=0\)，
+而 \(f'(-1+h)/h\) 的左右极限依次为 \(-4,4\)，所以这里没有二阶导数。
+\end{solution}
+
+\problem{第二章·基础选择（5）}{17}
+下列函数中，在 $x=0$ 处不可导的是哪一个？
+A.$f(x)=|x|\sin|x|$；B.$f(x)=|x|\sin\sqrt{|x|}$；
+C.$f(x)=\cos|x|$；D.$f(x)=\cos\sqrt{|x|}$。
+\end{tcolorbox}
+\begin{solution}
+A 为 $O(x^2)$，B 为 $O(|x|^{3/2})$，且两者在0处函数值均为0，导数为0；C 等于 $\cos x$ 可导。D 在0附近 $f(x)-f(0)=-|x|/2+O(x^2)$，其左右导数分别为 $1/2$ 和 $-1/2$，故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第二章·基础选择（6）}{17}
+设 $f$ 可导且 $f'(x_0)=\frac12$。当 $\Delta x\to0$，$f$ 在 $x_0$ 处的微分 $dy$ 是 $\Delta x$ 的什么无穷小？
+A.等价；B.同阶；C.低阶；D.高阶。
+\end{tcolorbox}
+\begin{solution}
+$dy=f'(x_0)\Delta x=\frac12\Delta x$，两者之比恒为 $1/2$，同阶但不等价，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·基础选择（7）}{17}
+设 $f(-x)=-f(x)$，在 $(0,\infty)$ 上 $f'(x)>0$、$f''(x)>0$。
+在 $(-\infty,0)$ 上必有？
+A.$f'<0,f''<0$；B.$f'<0,f''>0$；
+C.$f'>0,f''<0$；D.$f'>0,f''>0$。
+\end{tcolorbox}
+\begin{solution}
+对 $x<0$，由 $f(x)=-f(-x)$ 且 $-x>0$，可在负半轴求导两次，
+得到 $f'(x)=f'(-x)>0$、$f''(x)=-f''(-x)<0$，
+选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·基础选择（8）}{17}
+设 $f$ 在 $[-1,1]$ 上二阶可导，$f''(x)>0$ 且 $\int_{-1}^{1}f(x)\,dx=2$。以下何者必真？
+A.$f(0)\le0$；B.$f(0)>0$；C.$f(0)\le1$；D.$f(0)>1$。
+\end{tcolorbox}
+\begin{solution}
+由 $f''>0$ 和中值定理，$f'$ 严格递增。
+对 $0<x\le1$，在 $[-x,0]$、$[0,x]$ 分别使用中值定理，
+存在 $\eta\in(-x,0)$、$\xi\in(0,x)$ 使
+\[
+f(x)-f(0)=xf'(\xi)>xf'(\eta)=f(0)-f(-x).
+\]
+所以 $f(x)+f(-x)>2f(0)$。
+两端积分得 $2=\int_0^1[f(x)+f(-x)]dx>2f(0)$，故 $f(0)<1$。
+对任意 $c>0$，函数 $f(x)=1-c/3+cx^2$ 均满足题设；
+取 $c=1$ 或 $c=6$，可使 $f(0)$ 为正或为负。
+因此 A、B 均无必然性，D 错，选 $\boxed{\mathrm C}$。
+
+上面的二次函数族还给出了 \(f(0)\) 的全部可能值。
+任给 \(u<1\)，取 \(c=3(1-u)>0\)，则
+\(f(x)=u+cx^2\) 满足 \(f''=2c>0\) 且 \(\int_{-1}^1 f(x)\,\mathrm dx=2\)，
+因而 \(f(0)=u\)。所以精确值域是 \((-\infty,1)\)，上界 \(1\) 不取到。
+\end{solution}
+
+\problem{第二章·基础选择（9）}{17--18}
+$f$ 在0的某邻域连续，$f(0)=0$，
+$\displaystyle\lim_{x\to0}\frac{f(x)}{1-\cos x}=2$。
+在 $x=0$ 处，选项为 A.不可导；B.可导且$f'(0)\ne0$；C.有极小值；D.有极大值。
+\end{tcolorbox}
+\begin{solution}
+$1-\cos x\sim x^2/2$，得 $f(x)=x^2+o(x^2)$。故 $f'(0)=0$，且充分小的非零 $x$ 上 $f(x)>f(0)=0$，是严格极小值点，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·基础选择（10）}{18}
+曲线 $y=(x-1)^2(x-3)^2$ 的拐点个数为？
+A.0；B.1；C.2；D.3。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x-2$，则 $y=(u^2-1)^2$，且 $du/dx=1$。
+两次求导得 $y'=4u(u^2-1)$、$y''=12u^2-4$。
+后者在 $|u|>1/\sqrt3$ 为正，在 $|u|<1/\sqrt3$ 为负，
+故恰在 $x=2\pm1/\sqrt3$ 改变凹凸性，对应纵坐标均为 $4/9$。
+共有 $\boxed2$ 个拐点，选 C。
+\end{solution}
+
+\problem{第二章·基础选择（11）}{18}
+设 $f'(x_0)=f''(x_0)=0$、$f'''(x_0)>0$，以下必真者是：
+A.$x_0$ 为极值点；B.$f(x_0)$ 为极大值；C.$f(x_0)$ 为极小值；D.$(x_0,f(x_0))$ 为拐点。
+\end{tcolorbox}
+\begin{solution}
+由 $f'''(x_0)>0$ 和 $f''(x_0)=0$，
+$f''(x_0+h)=f'''(x_0)h+o(|h|)$。故在 $x_0$ 的充分小邻域，
+$f''$ 左负右正，曲线凹凸性改变，$(x_0,f(x_0))$ 为拐点。
+由于 $f'(x_0)=0$，$f'$ 在左侧严格递减至 $0$，在右侧由 $0$ 严格递增，
+故两侧均有 $f'(x)>0$。于是 $f$ 在 $x_0$ 左右都严格递增，
+$x_0$ 不是极值点。选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第二章·基础选择（12）}{18}
+设 $f$ 有一阶连续导数，$F(x)=f(x)(1+|\sin x|)$，判断 $f(0)=0$ 是 $F$ 在零点可导的：
+A.必要非充分；B.充分非必要；C.充分必要；D.既不充分又不必要条件。
+\end{tcolorbox}
+\begin{solution}
+因 $F(0)=f(0)$，在 $h\ne0$ 处把差商写成
+\[
+\frac{F(h)-F(0)}h=\frac{f(h)-f(0)}h+f(h)\frac{|\sin h|}{h}.
+\]
+第一项趋于 $f'(0)$，第二项的左右极限分别为 $-f(0)$、$f(0)$。
+因此 $F'_-(0)=f'(0)-f(0)$、$F'_+(0)=f'(0)+f(0)$。
+若 $F$ 在零点可导，这两个有限数必相等，故 $f(0)=0$；
+反过来若 $f(0)=0$，二者都等于 $f'(0)$，故 $F$ 在零点可导。
+选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·基础选择（13）}{18}
+设 $f$ 具有任意阶导数且 $f'(x)=f^2(x)$，求 $f^{(n)}(x)$（$n>3$）。
+A.$n!f^{n+1}(x)$；B.$nf^{n+1}(x)$；C.$f^{2n}(x)$；D.$n!f^{2n}(x)$。
+\end{tcolorbox}
+\begin{solution}
+数学归纳：$f'=1!f^2$；若 $f^{(n)}=n!f^{n+1}$，求导为 $n!(n+1)f^n f'=(n+1)!f^{n+2}$。故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第二章·基础选择（14）}{18}
+设 $y=\ln(1-2x)$，求 $y^{(10)}$。原书选项：
+A.$-9!/(1-2x)^{10}$；B.$9!/(1-2x)^{10}$；
+C.$-9!\,2^{10}/(1-2x)^{10}$；D.$10!\,2^9/(1-2x)^{10}$。
+\end{tcolorbox}
+\begin{solution}
+定义域为 $x<1/2$。一阶导数为 $-2/(1-2x)$，
+每次求导将 $(1-2x)^{-n}$ 变为 $2n(1-2x)^{-n-1}$。
+故归纳得 $y^{(n)}=-(n-1)!\,2^n/(1-2x)^n$。
+代入 $n=10$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·基础选择（15）}{18}
+若 $\delta>0$，$f$ 在 $(-\delta,\delta)$ 有定义且 $|f(x)|\le x^2$，零点属于？
+A.间断点；B.连续但不可导点；
+C.可导且$f'(0)=0$；D.可导且$f'(0)\ne0$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=0$ 得 $f(0)=0$；对 $x\ne0$，$|\frac{f(x)-f(0)}x|\le|x|\to0$。故 $f'(0)=0$，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·基础选择（16）}{18}
+设 $f$ 在 $x_0$ 邻域连续，$f'(x_0)>0$，则存在 $\delta>0$，使：
+A.每个 $x\in(x_0-\delta,x_0)$ 有 $f(x)>f(x_0)$；
+B.每个 $x\in(x_0,x_0+\delta)$ 有 $f(x)>f(x_0)$；
+C.$f$ 在 $(x_0-\delta,x_0)$ 单调减少；
+D.$f$ 在 $(x_0,x_0+\delta)$ 单调增加。
+\end{tcolorbox}
+\begin{solution}
+由导数定义，充分靠近 $x_0$ 时差商为正，故右侧函数值严格大于
+$f(x_0)$，左侧严格小于 $f(x_0)$。B 真、A 假。
+取 $f(x)=x$ 即否定 C。为否定 D，可取 $x_0=0$、$f(0)=0$，
+$f(x)=x+2x^2\sin(1/x)$（$x\ne0$）。由于
+$f(h)/h=1+2h\sin(1/h)\to1$，有 $f'(0)=1$。
+但 $x\ne0$ 时
+$f'(x)=1+4x\sin(1/x)-2\cos(1/x)$，
+所以在 $x_n=(2n\pi)^{-1}\to0^+$ 处有 $f'(x_n)=-1$。
+若 $f$ 在某右邻域单调不减，区间内每个可导点的差商极限必非负，
+这与任意右邻域内都有这样的 $x_n$ 矛盾。选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·基础选择（17）}{18}
+设 $y=x^3+ax^2+bx+c$ 在 $x=-2$ 取极值，且与直线 $y=-3x+3$ 相切于 $(1,0)$，求 $(a,b,c)$。
+A.$(1,-8,6)$；B.$(-1,-8,-6)$；C.$(1,8,-6)$；D.$(-1,8,-6)$。
+\end{tcolorbox}
+\begin{solution}
+切点条件 $f(1)=0,f'(1)=-3$，极值条件 $f'(-2)=0$。解
+$1+a+b+c=0,\ 3+2a+b=-3,\ 12-4a+b=0$
+得 $\boxed{a=1,b=-8,c=6}$，选 A。且 $f''(-2)=-10\ne0$，确为极值。
+\end{solution}
+
+\problem{第二章·基础选择（18）}{18--19}
+设 $f'(x)=\dfrac{(x^2-1)(x+3)}{\sqrt{1+x^2}}$，比较 $x=-3,-1,1$ 处极值：
+A.$1,-3$ 极大，$-1$ 极小；B.$-1$ 极大，$1,-3$ 极小；
+C.三处均极小；D. 三处均极大。
+\end{tcolorbox}
+\begin{solution}
+分母恒正，导数符号按 $(-\infty,-3),(-3,-1),(-1,1),(1,\infty)$ 依次为 $-,+,-,+$。因此 $-3,1$ 极小，$-1$ 极大，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·基础选择（19）}{19}
+曲线 $y=\dfrac{1+e^{-x^2}}{1-e^{-x^2}}$ 的渐近线条数为？
+A.0；B.1；C.2；D.3。
+\end{tcolorbox}
+\begin{solution}
+分母只在 $x=0$ 为零，且 $1-e^{-x^2}\sim x^2>0$，
+所以 $x\to0$ 时 $y\sim 2/x^2\to+\infty$，有铅直渐近线 $x=0$。
+其余有限点连续。由于 $x\to\pm\infty$ 时 $e^{-x^2}\to0$，
+两端唯一的直线渐近线均为 $y=1$。共 $\boxed2$ 条，选 C。
+\end{solution}
+
+\problem{第二章·基础选择（20）}{19}
+设 $f$ 连续，且 $\displaystyle\lim_{x\to+\infty}e^x[1+x+f(x)]$ 存在，求曲线 $y=f(x)$ 的斜渐近线。
+A.$y=x$；B.$y=-x$；C.$y=x+1$；D.$y=-x-1$。
+\end{tcolorbox}
+\begin{solution}
+乘积有有限极限，故存在 $M>0$，使充分大的 $x$ 满足
+$|e^x[1+x+f(x)]|\le M$。因此
+\[
+|f(x)-(-x-1)|\le Me^{-x}\to0\qquad(x\to+\infty).
+\]
+所以右端的斜渐近线为 $\boxed{y=-x-1}$，选 D。
+题设只约束正无穷远处，负无穷远处的渐近线需由 $f$ 的左端行为另行判断。
+\end{solution}
+
+\problem{第二章·基础选择（21）}{19}
+曲线 $y=\sqrt{x^2-a^2}$ 的渐近线条数为：
+A.0；B.1；C.2；D.3。
+\end{tcolorbox}
+\begin{solution}
+定义域为 $|x|\ge|a|$，函数在每个有限端点都有有限极限 $0$，
+故无铅直渐近线。对充分大的 $|x|$，
+$\sqrt{x^2-a^2}-|x|=-a^2/(\sqrt{x^2-a^2}+|x|)\to0$。
+因此正、负无穷远唯一的直线渐近线分别为 $y=x$、$y=-x$。
+$a=0$ 时两条半支恰好落在这两条直线上。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/12-微分学基础选择原书17至19页.tex
+
+% 源跨章补遗：chapters/高等数学/36-2025原书微积分微分方程遗漏题精选复核.tex；原书第二章
+% >>> SOURCE chapters/高等数学/36-2025原书微积分微分方程遗漏题精选复核.tex
+% 2025李林880题数学二扫描原书：物理页19,33-36,41,44,46,48,52。
+% 原跨章合订标题：高等数学原书遗漏题：微分、积分、二重积分与常微分方程
+
+\problem{第二章·基础填空（5）}{19}
+设函数 $f(x)$ 在 $\mathbb R$ 上连续，其二阶导数 $f''(x)$ 的图像如原书图2-1所示：在 $x_1<0$ 处与 $x$ 轴相切但不变号；在 $x=0$ 两侧符号由正变负；在 $x_2>0$ 处由负变正。求曲线 $y=f(x)$ 的拐点个数。
+\end{tcolorbox}
+\begin{solution}
+拐点判断应当考察 $f$ 的凹凸性是否改变，而不能只统计 $f''=0$ 的次数。原图中 $x_1$ 是 $f''$ 的切触零点，两侧均为正，凹凸性不变，\textbf{不是拐点}。$x=0$ 左侧 $f''>0$、右侧 $f''<0$，又 $f$ 在0处连续，因而 $(0,f(0))$ 是拐点，即使 $f''(0)$ 不存在也无妨。$x_2$ 的两侧 $f''$ 从负变正，也是拐点。故有 $\boxed{2}$ 个拐点。
+\end{solution}
+
+
+% >>> SOURCE chapters/高等数学/13-微分学基础填空原书19页.tex
+% !TeX encoding = UTF-8
+% 2025李林数学二原书物理19页，基础填空1-4及6-13。
+\section{第二章：一元函数微分学及其应用——基础填空题}
+
+\problem{第二章·基础填空（1）}{19}
+设
+$f(x)=\begin{cases}\arctan(1/x),&x>0,\\ax+b,&x\le0.\end{cases}$
+若 $f$ 在 $x=0$ 可导，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+可导必连续，故 $b=f(0)=\lim_{x\downarrow0}\arctan(1/x)=\pi/2$。
+当 $x>0$，$\arctan(1/x)=\pi/2-\arctan x$，因而
+右差商为 $-\arctan x/x\to-1$；当 $x<0$，左差商恒为 $a$。
+两侧差商有相同的有限极限当且仅当 $a=-1$，
+这也验证所求参数确实使 $f$ 可导。答案为 $\boxed{a=-1,\quad b=\pi/2}$。
+
+取这组参数后，在 \(x<0\) 有 \(f'=-1\)，在 \(x>0\) 有 \(f'=-(1+x^2)^{-1}\)。
+从差商得 \(f''(0)=0\)。左侧 \(f''=0\)，右侧 \(f''=2x/(1+x^2)^2\)，
+都趋于零，故 \(f''\) 在零点连续。
+不过 \(f''(x)/x\) 的左右极限分别为 \(0,2\)，三阶导数不存在。
+\end{solution}
+
+\problem{第二章·基础填空（2）}{19}
+设 $f$ 在零点可导且 $f'(0)=2,f(0)=0$，计算
+$\displaystyle\lim_{x\to0}\frac{f(1-\cos x)}{\ln(1+x^2)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=1-\cos x\sim x^2/2$，由 $f(0)=0,f'(0)=2$ 得 $f(t)=2t+o(t)\sim x^2$；分母 $\ln(1+x^2)\sim x^2$，故 $\boxed1$。
+\end{solution}
+
+\problem{第二章·基础填空（3）}{19}
+$y=f(x)$ 由方程
+$\displaystyle x=\int_1^{y-x}\sin^2\!\left(\frac{\pi t}{4}\right)dt$
+确定，求 $\displaystyle\lim_{n\to\infty}n\left[f\left(\frac1n\right)-1\right]$。
+\end{tcolorbox}
+\begin{solution}
+设 $G(u)=\int_1^u\sin^2(\pi t/4)\,dt$。
+被积函数非负，且只在离散点 $4k$ 处为零，
+因此 $G$ 严格递增，$G(u)=0$ 只有解 $u=1$。于是 $f(0)=1$。
+又 $G'(1)=1/2\ne0$，由反函数定理，$G$ 在 $1$ 附近有可导的反函数。
+由 $G(f(x)-x)=x$ 得 $f(x)=x+G^{-1}(x)$（$x$ 充分接近 $0$），
+故 $f'(0)=1+1/G'(1)=3$。原极限是沿 $x=1/n$ 的差商，因而等于 $\boxed3$。
+
+记 \(H=G^{-1}\)。由 \(G''(1)=(\pi/4)\sin(\pi/2)=\pi/4\)，
+对 \(G(H(x))=x\) 求两次导数得
+\[
+f''(0)=H''(0)=-\frac{G''(1)}{G'(1)^3}=-2\pi.
+\]
+所以 \(f(x)=1+3x-\pi x^2+o(x^2)\)，
+从而 \(n[f(1/n)-1]=3-\pi/n+o(1/n)\)。
+\end{solution}
+
+\problem{第二章·基础填空（4）}{19}
+设 $f$ 具有连续导数，且
+$\displaystyle\lim_{x\to0}\left[\frac{\sin x}{x^2}+\frac{f(x)}x\right]=2$，
+求 $f$ 在零点的一阶麦克劳林展开。
+\end{tcolorbox}
+\begin{solution}
+将表达式写成 $\frac{\sin x/x+f(x)}x$。极限有限，得 $f(0)=-1$；再用 $\sin x/x=1+O(x^2)$ 与 $f(x)=-1+f'(0)x+o(x)$，得 $f'(0)=2$。所以 $\boxed{f(x)=-1+2x+o(x)}$。
+\end{solution}
+
+\problem{第二章·基础填空（6）}{19}
+设 $f'(0)$ 存在、$f(0)=0$，且
+$\displaystyle\lim_{x\to0}\left[1+\frac{1-\cos f(x)}{\sin x}\right]^{1/x}=e$，
+求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+令 $a=f'(0)$，则 $f(x)=ax+o(x)$，所以
+$f(x)^2=a^2x^2+o(x^2)$。由 $1-\cos t=t^2/2+O(t^4)$
+及 $\sin x=x+O(x^3)$，设
+$u(x)=(1-\cos f(x))/\sin x$，有 $u(x)=a^2x/2+o(x)$。
+故 $1+u(x)$ 在零点附近为正，原式的对数满足
+\[
+\frac{\ln(1+u(x))}{x}=\frac{u(x)+O(u(x)^2)}{x}\longrightarrow\frac{a^2}{2}.
+\]
+原极限为 $e$，所以 $a^2/2=1$。两种符号均可取
+$f(x)=ax$ 实现，故 $\boxed{f'(0)=\pm\sqrt2}$。
+\end{solution}
+
+\problem{第二章·基础填空（7）}{19}
+当 $x\to0$ 时，$x-\sin x\cos x$ 与 $a x^b$ 是等价无穷小，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$\sin x\cos x=\frac12\sin2x=x-\frac23x^3+O(x^5)$，所以
+$x-\sin x\cos x=\frac23x^3+O(x^5)$。
+先取 $x\to0^+$。若 $a=0$，则 $ax^b$ 无法与非零首项等价；
+若 $a\ne0$，比值
+$\frac{x-\sin x\cos x}{a x^b}=\frac1a x^{3-b}(\frac23+O(x^2))$
+趋于 $1$，当且仅当 $b=3$、$a=2/3$。这组参数下，展开式也给出左侧比值趋于 $1$。
+故 $\boxed{a=\frac23,\ b=3}$。
+\end{solution}
+
+\problem{第二章·基础填空（8）}{19}
+当 $x\to0$ 时，$e^x+\ln(1-x)-1$ 与 $x^n$ 为同阶无穷小，求 $n$。
+\end{tcolorbox}
+\begin{solution}
+$e^x=1+x+x^2/2+x^3/6+O(x^4)$，
+$\ln(1-x)=-x-x^2/2-x^3/3+O(x^4)$，
+故和为 $-x^3/6+O(x^4)$，$\boxed{n=3}$。
+\end{solution}
+
+\problem{第二章·基础填空（9）}{19}
+求曲线 $y=e^{-x^2}$ 的上凸区间。
+\end{tcolorbox}
+\begin{solution}
+$y''=(4x^2-2)e^{-x^2}$。
+按通常“上凸”指 $y''<0$（图像向下弯曲），即 $4x^2-2<0$。
+故上凸区间为 $\boxed{(-1/\sqrt2,\,1/\sqrt2)}$。
+若使用相反的凸性命名约定，应以明确的 $y''<0$ 为准。
+\end{solution}
+
+\problem{第二章·基础填空（10）}{19}
+设 $f(x)=n^2e^{x/n}-(1+n)x$，在 $x=x_n$ 处有水平切线，求
+$\displaystyle\lim_{n\to\infty}e^{x_n}$。
+\end{tcolorbox}
+\begin{solution}
+对固定的正整数 \(n\)，
+\[
+f'(x)=n e^{x/n}-(n+1),\qquad f''(x)=e^{x/n}>0.
+\]
+因此水平切线的位置唯一，且
+\(e^{x_n/n}=1+1/n\)，即 \(x_n=n\ln(1+1/n)\)。
+原题所求指数是 \(x_n\)，所以
+\[
+e^{x_n}=(1+1/n)^n\longrightarrow\boxed e.
+\]
+也可由 \(\ln(1+1/n)=1/n+O(n^{-2})\) 得 \(x_n\to1\)，
+再用指数函数的连续性核对极限。
+\end{solution}
+
+\problem{第二章·基础填空（11）}{19}
+设连续函数 $y=f(x)$ 在 $(1,0)$ 处满足
+$\Delta y=\Delta x+o(\Delta x)$，求
+$\displaystyle\lim_{x\to0}\frac{\int_1^{e^x} f(t)\,dt}{x^2+\ln(1+x^3)}$。
+\end{tcolorbox}
+\begin{solution}
+题设表示 $f(1)=0,f'(1)=1$，故 $f(1+u)=u+o(u)$。
+记 $h=e^x-1=x+O(x^2)$、$r(u)=f(1+u)-u$。
+给定 $\varepsilon>0$，当 $|h|$ 充分小时，从 $0$ 到 $h$
+的区间内有 $|r(u)|\le\varepsilon|u|$，
+故 $\left|\int_0^h r(u)\,du\right|\le\varepsilon h^2/2$，这一估计同时适用于 $h<0$。
+分子等于 $h^2/2+o(h^2)\sim x^2/2$。
+分母 $x^2+\ln(1+x^3)=x^2+O(x^3)\sim x^2$。
+极限 $\boxed{\frac12}$。
+\end{solution}
+
+\problem{第二章·基础填空（12）}{19}
+设 $f(x)=x(2x-1)(3x-2)\cdots(100x-99)$，求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+由于除首因子 $x$ 以外的乘积在0处连续，导数等于
+$\prod_{k=2}^{100}(1-k)=(-1)^{99}99!$，即 $\boxed{-99!}$。
+\end{solution}
+
+\problem{第二章·基础填空（13）}{19}
+设 $\displaystyle\frac d{dx}\bigl[f(x^3)\bigr]=\frac1x$，求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=f(x^3)$。题设给出 $g'(x)=1/x$（$x\ne0$）。
+因 $f(t)=g(\sqrt[3]{t})$，而实立方根在每个 $t\ne0$ 处可导，
+由链式法则可直接推出 $f$ 在这些点可导，且
+\[
+f'(t)=\frac1{\sqrt[3]{t}}\cdot\frac1{3(\sqrt[3]{t})^2}
+=\boxed{\frac1{3t}}\qquad(t\ne0).
+\]
+由中值定理，$f(t)-\frac13\ln|t|$ 在每个半轴分别为常数。
+因此 $t\to0^\pm$ 时 $f(t)\to-\infty$；即使补定义 $f(0)$ 为实数，
+也无法使 $f$ 在零点连续或可导。
+\end{solution}
+
+
+% 续：原书物理第20页基础填空(14)--(18)，与19页同一题型编号。
+\problem{第二章·基础填空（14）}{20}
+设 $f(x)=x^2\sin x$，求 $f^{(10)}(x)$。
+\end{tcolorbox}
+\begin{solution}
+由莱布尼茨公式，因 $D^k(x^2)=0$（$k>2$），
+\[
+D^{10}(x^2\sin x)
+=x^2D^{10}\sin x+20xD^9\sin x+90D^8\sin x.
+\]
+故 $\boxed{f^{(10)}(x)=(90-x^2)\sin x+20x\cos x}$。
+\end{solution}
+
+\problem{第二章·基础填空（15）}{20}
+设 $f$ 可导，且
+$\displaystyle\lim_{x\to0}\frac{f(1)-f(1-x)}{2x}=-1$，
+求 $y=f(x)$ 在 $(1,f(1))$ 处切线的斜率。
+\end{tcolorbox}
+\begin{solution}
+由导数定义，
+$\lim_{x\to0}[f(1)-f(1-x)]/x=f'(1)$，
+故 $f'(1)/2=-1$，斜率为 $\boxed{-2}$。
+\end{solution}
+
+\problem{第二章·基础填空（16）}{20}
+设 $f(x)=\cos|x|+x^2|x|$，求在 $x=0$ 处存在的最高阶导数的阶数。
+\end{tcolorbox}
+\begin{solution}
+$\cos|x|=\cos x$ 光滑，$x^2|x|=|x|^3$。
+令 $g(x)=|x|^3$，则差商给出 $g'(0)=0$，
+在 $x\ne0$ 时有 $g'(x)=3x|x|$。
+由 $g'(h)/h=3|h|\to0$ 得 $g''(0)=0$，故在全实轴上
+$g''(x)=6|x|$。该函数在 $0$ 的左右导数分别为 $-6,6$，
+因此 $g'''(0)$ 不存在。加上光滑的 $\cos x$ 后，
+$f'(0)=0$、$f''(0)=-1$，而 $f'''(0)$ 仍不存在，最高阶数为 $\boxed2$。
+\end{solution}
+
+\problem{第二章·基础填空（17）}{20}
+设曲线 $x=a\cos^3t,\ y=a\sin^3t$（$a>0$），求 $t=\pi/4$ 处的曲率。
+\end{tcolorbox}
+\begin{solution}
+用参数曲线曲率公式
+$\kappa=\frac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}$。
+令 $s=\sin t$、$c=\cos t$。则
+\[
+\begin{aligned}
+x'&=-3ac^2s,& y'&=3as^2c,\\
+x''&=6acs^2-3ac^3,& y''&=6asc^2-3as^3.
+\end{aligned}
+\]
+在 $t=\pi/4$ 处，有 $x'=-q$、$y'=q$、$x''=y''=q$，
+其中 $q=3a/(2\sqrt2)>0$，因此参数速度非零。
+代入得 $\kappa=2q^2/(2q^2)^{3/2}=1/(\sqrt2 q)$，
+即 $\boxed{\kappa=2/(3a)}$。
+\end{solution}
+
+\problem{第二章·基础填空（18）}{20}
+求曲线 $y=2(x-1)^2$ 的最小曲率半径。
+\end{tcolorbox}
+\begin{solution}
+$y'=4(x-1)$、$y''=4$，
+曲率 $\kappa(x)=4/[1+16(x-1)^2]^{3/2}$，
+在 $x=1$ 最大，值为4；曲率半径 $\rho=1/\kappa$，
+最小值 $\boxed{\rho_{\min}=1/4}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/13-微分学基础填空原书19页.tex
+
+% >>> SOURCE chapters/高等数学/15-微分学基础解答原书20至21页.tex
+% !TeX encoding = UTF-8
+% 原书2025数学二物理20-21页微分学基础解答，逐题数学核验，保留源题号。暂缺需核图及跨页题。
+\section{第二章：微分学基础解答——导数、微分、应用与证明}
+
+\problem{第二章·基础解答（2Ⅰ）}{20}
+求函数 $y=(1+x^2)^{\sin x}$ 的导数。
+\end{tcolorbox}
+\begin{solution}
+定义域 $\mathbb R$，取对数 $\ln y=\sin x\,\ln(1+x^2)$，故
+\[
+\boxed{y'=(1+x^2)^{\sin x}\left[\cos x\ln(1+x^2)+\frac{2x\sin x}{1+x^2}\right]}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（2Ⅱ）}{20}
+求 $y=\ln\dfrac1{\sqrt{x+\sqrt{x^2+1}}}$ 的导数。
+\end{tcolorbox}
+\begin{solution}
+由于 $\sqrt{x^2+1}>|x|$，对数真数在全实轴上为正。
+\[
+y'=-\frac12\frac{1+x/\sqrt{x^2+1}}{x+\sqrt{x^2+1}}
+=\boxed{-\frac1{2\sqrt{x^2+1}}}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（3Ⅰ）}{20}
+已知 $y=\varphi(\arctan(1/x))$，其中 $\varphi$ 可导，求微分 $dy$。
+\end{tcolorbox}
+\begin{solution}
+对 $x\ne0$，链式法则得
+$\frac d{dx}\arctan(1/x)=-1/(1+x^2)$，
+故
+$\boxed{dy=-\frac{\varphi'(\arctan(1/x))}{1+x^2}\,dx}$。
+\end{solution}
+
+\problem{第二章·基础解答（3Ⅱ）}{20}
+隐函数 $y=y(x)$ 由 $e^{x+y}-y\sin x=0$ 确定，求 $dy$。
+\end{tcolorbox}
+\begin{solution}
+对两端求导：
+$e^{x+y}(1+y')-y'\sin x-y\cos x=0$。
+若 $e^{x+y}-\sin x\ne0$（隐函数正则性条件），则
+$\boxed{dy=\frac{y\cos x-e^{x+y}}{e^{x+y}-\sin x}\,dx}$。
+若分母为零，联立原式可得 $y=1$，且 $e^{x+1}=\sin x>0$。
+若仍有有限导数，求导等式还要求 $\cos x=\sin x$，故
+$\sin x=1/\sqrt2$ 及 $x=-1-\tfrac12\ln2$。
+此时 $-\pi<x<0$，与 $\sin x>0$ 矛盾。因此分母为零的曲线点处
+不存在以 $x$ 为自变量的有限导数。
+
+将原式化为 \(y e^{-y}=e^x/\sin x\)（\(\sin x\ne0\)）。
+当 \(\sin x=0\) 时，原式无解。
+当 \(\sin x<0\) 时，\(y<0\)，而 \(y e^{-y}\) 在负半轴上从 \(-\infty\)
+严格递增到 \(0\)，故恰有一个根。
+当 \(\sin x>0\) 时，\(y>0\)，函数 \(y e^{-y}\) 从 \(0\) 增至 \(1/e\)
+再严格减至 \(0\)。因此右端小于 \(1/e\) 时有两个根，等于 \(1/e\) 时仅有 \(y=1\)，
+大于 \(1/e\) 时无根。在 \(y=1\) 的曲线点，
+原隐式方程对 \(x\) 的偏导 \(e^{x+1}-\cos x\ne0\)（见上面的矛盾证明），
+故仍可局部求 \(x=x(y)\)，在那里 \(\mathrm dx/\mathrm dy=0\)，切线铅直。
+\end{solution}
+
+\problem{第二章·基础解答（3Ⅲ）}{20}
+参数方程 $x=2t,\ y=5t^2+1$ 确定 $y=y(x)$，求 $dy$。
+\end{tcolorbox}
+\begin{solution}
+$dx/dt=2$、$dy/dt=10t$，故 $dy/dx=5t$，
+$\boxed{dy=5t\,dx=10t\,dt}$。
+\end{solution}
+
+\problem{第二章·基础解答（5）}{20}
+参数方程 $x=t-\sin t,\ y=1-\cos t$ 确定曲线，求 $\frac{dy}{dx}$、$\frac{d^2y}{dx^2}$。
+\end{tcolorbox}
+\begin{solution}
+当 $t\notin2\pi\mathbb Z$，有
+$x'=1-\cos t$、$y'=\sin t$，
+\[
+\frac{dy}{dx}=\frac{\sin t}{1-\cos t}=\cot\frac t2,
+\qquad
+\frac{d^2y}{dx^2}
+=\frac{\frac d{dt}\cot(t/2)}{1-\cos t}
+=-\frac1{4\sin^4(t/2)}.
+\]
+故分别为 $\boxed{\cot(t/2)}$ 和 $\boxed{-1/(4\sin^4(t/2))}$。
+当 $t=2k\pi$ 时，记 $h=t-2k\pi$，则
+$x-2k\pi=h-\sin h\sim h^3/6$、$y=1-\cos h\sim h^2/2$。
+割线斜率因此等价于 $3/h$，左右分别趋于 $-\infty,+\infty$。
+这些尖点有铅直切线，但 $y$ 对 $x$ 没有有限的一阶或二阶导数。
+\end{solution}
+
+\problem{第二章·基础解答（6）}{20}
+求心形线 $r=1-\cos\theta$ 在 $\theta=\pi/2$ 处的切线方程。
+\end{tcolorbox}
+\begin{solution}
+极坐标参数 $x=r\cos\theta,\ y=r\sin\theta$。
+在 $\theta=\pi/2$ 处 $r=1,r'=\sin\theta=1$，
+点为 $(0,1)$，且
+$dx/d\theta=r'\cos\theta-r\sin\theta=-1$，
+$dy/d\theta=r'\sin\theta+r\cos\theta=1$。
+切线斜率 $-1$，故 $\boxed{x+y=1}$。
+\end{solution}
+
+\problem{第二章·基础解答（8）}{20}
+设 $f$ 在 $(0,\infty)$ 满足 $f(xy)=f(x)+f(y)$，且 $f'(1)=1$。
+证明 $f$ 在 $(0,\infty)$ 可导并求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $x=y=1$ 得 $f(1)=0$。固定 $x>0$，令 $y=1+h$：
+\[
+\frac{f(x+xh)-f(x)}{xh}
+=\frac{f(1+h)}{xh}\to\frac{f'(1)}x=\frac1x.
+\]
+因 $x>0$ 固定，$xh$ 遍历零点的一个邻域内的增量，所以导数确为 $f'(x)=1/x$。
+对 $f(x)-\ln x$ 使用中值定理，它在 $(0,\infty)$ 为常数，由 $f(1)=0$ 得
+$\boxed{f(x)=\ln x}$。这也满足 $f(xy)=f(x)+f(y)$ 和 $f'(1)=1$。
+\end{solution}
+
+\problem{第二章·基础解答（9）}{21}
+设
+$f(x)=\begin{cases}e^{-1/x^2},&x\ne0,\\0,&x=0,\end{cases}$
+求 $f^{(n)}(0)$（$n\in\mathbb N^+$）。
+\end{tcolorbox}
+\begin{solution}
+从 $P_0(u)=1$ 开始，对 $x\ne0$ 求导可归纳得到
+$f^{(n)}(x)=P_n(1/x)e^{-1/x^2}$，其中
+$P_{n+1}(u)=-u^2P_n'(u)+2u^3P_n(u)$。
+若 $f^{(n)}(0)=0$，则计算下一阶导数的差商为
+$x^{-1}P_n(1/x)e^{-1/x^2}$。令 $s=x^{-2}\to+\infty$，
+指数 $e^{-s}$ 乘以任意固定幂 $s^\alpha$ 都趋于零，
+故这一差商趋于 $0$。由 $f(0)=0$ 开始归纳，得到
+\[
+\boxed{f^{(n)}(0)=0\ (n=1,2,\ldots)}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（10）}{21}
+气体以 $100\ \mathrm{cm}^3/\mathrm{s}$ 匀速注入球状气球，气体压力不变。
+求球半径为 $10\ \mathrm{cm}$ 时半径增长的速率。
+\end{tcolorbox}
+\begin{solution}
+$V=\frac43\pi r^3$，故 $dV/dt=4\pi r^2\,dr/dt$。
+取 $dV/dt=100$、$r=10$，得到
+$\boxed{dr/dt=\frac1{4\pi}\ \mathrm{cm/s}}$。
+\end{solution}
+
+\problem{第二章·基础解答（11）}{21}
+点 $P$ 沿抛物线 $9y=4x^2$ 运动，已知横坐标变化率 $dx/dt=30\ \mathrm{cm/s}$。
+当 $P=(3,4)$ 时，求从原点到 $P$ 的距离 $S$ 的变化率（坐标单位 $\mathrm{cm}$）。
+\end{tcolorbox}
+\begin{solution}
+由 $y=\frac49x^2$ 得 $dy/dt=\frac89x\,dx/dt$。
+在 $x=3$ 时 $dy/dt=80$；又 $S=\sqrt{x^2+y^2}=5$，
+\[
+\frac{dS}{dt}=\frac{x\,dx/dt+y\,dy/dt}{S}
+=\frac{3\cdot30+4\cdot80}{5}=\boxed{82\ \mathrm{cm/s}}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（12）}{21}
+设 $f$ 二阶可导，$f(0)=0,f'(0)=1,f''(0)=2$，
+求 $\displaystyle\lim_{x\to0}\frac{f(x)-x}{x^2}$。
+\end{tcolorbox}
+\begin{solution}
+Peano 型 Taylor 公式
+$f(x)=0+x+\frac{2}{2}x^2+o(x^2)=x+x^2+o(x^2)$，
+故极限 $\boxed1$。
+\end{solution}
+
+\problem{第二章·基础解答（13）}{21}
+证明 $f(x)=\begin{cases}1+x^2,&0\le x\le1,\\1-x^2,&-1\le x<0\end{cases}$
+满足拉格朗日中值定理，并求相应的 $\xi$。
+\end{tcolorbox}
+\begin{solution}
+两分段在零点函数值均为1且左右导数均为0，
+因此 $f$ 在 $[-1,1]$ 连续、在 $(-1,1)$ 可导。
+端点 $f(-1)=0,\ f(1)=2$，割线斜率为1。
+导数为 $f'(x)=2x$（$x>0$）、$-2x$（$x<0$），$f'(0)=0$。
+方程 $f'(\xi)=1$ 给
+$\boxed{\xi=\pm\frac12}$，两点均成立。
+\end{solution}
+
+\problem{第二章·基础解答（14Ⅰ）}{21}
+设 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，$0<a<b$，
+且 $f(a)=f(b)=0$。
+证明存在 $\xi\in(a,b)$ 满足 $2f(\xi)+\xi f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=x^2 f(x)$，则 $g(a)=g(b)=0$，
+由 Rolle 定理存在 $\xi\in(a,b)$ 使
+$g'(\xi)=2\xi f(\xi)+\xi^2 f'(\xi)=0$。
+因 $\xi>0$，除以 $\xi$ 即得所证。
+\end{solution}
+
+\problem{第二章·基础解答（14Ⅱ）}{21}
+沿用上一问条件，证明存在 $\eta\in(a,b)$ 满足
+$2\eta f(\eta)-f'(\eta)=0$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=f(x)e^{-x^2}$，端点仍为0。
+Rolle 定理给 $g'(\eta)=e^{-\eta^2}[f'(\eta)-2\eta f(\eta)]=0$，
+故 $2\eta f(\eta)-f'(\eta)=0$。
+\end{solution}
+
+\problem{第二章·基础解答（15）}{21}
+设 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，$0<a<b$、$f(a)=0$。
+证明存在 $\xi\in(a,b)$ 满足
+$a f(\xi)+(\xi-b)f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=(b-x)^a f(x)$。由于 $a>0$，
+$g$ 在闭区间连续、开区间可导，
+且 $g(a)=0=g(b)$。由 Rolle 定理，
+\[
+0=g'(\xi)=(b-\xi)^{a-1}[(b-\xi)f'(\xi)-a f(\xi)].
+\]
+因为 $b-\xi>0$，故 $\boxed{a f(\xi)+(\xi-b)f'(\xi)=0}$。
+\end{solution}
+
+\problem{第二章·基础解答（16）}{21}
+设 $f$ 在 $[0,\infty)$ 连续、在 $(0,\infty)$ 可导，
+$f(0)=0$、$\lim_{x\to+\infty}f(x)=0$。
+证明存在 $\xi>0$ 使 $f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+若 $f\equiv0$ 则任取 $\xi>0$。
+否则存在 $x_0>0$，$f(x_0)\ne0$。
+由 $f(0)=0$ 和远端极限为0，可取 $R>x_0$，使
+$|f(R)|<|f(x_0)|$。连续函数 $|f|$ 在 $[0,R]$ 上取得最大值，
+因两端的值都小于 $|f(x_0)|$，其最大点 $\xi$ 在 $(0,R)$。
+又 $|f(\xi)|\ge|f(x_0)|>0$，所以由连续性，$f$ 在 $\xi$ 附近保持同号。
+若符号为正，$\xi$ 是 $f$ 的局部极大点；若为负，则是局部极小点。
+两种情形均由 Fermat 定理得 $f'(\xi)=0$。
+\end{solution}
+
+\problem{第二章·基础解答（17）}{21}
+设 $f$ 在 $[0,\infty)$ 连续、在 $(0,\infty)$ 可导，
+且 $0\le f(x)\le \frac{x}{1+x^2}$。
+证明存在 $\xi>0$ 使
+$f'(\xi)=\frac{1-\xi^2}{(1+\xi^2)^2}$。
+\end{tcolorbox}
+\begin{solution}
+设 $g(x)=\frac{x}{1+x^2}$、
+$h(x)=f(x)-g(x)\le0$。由夹逼 $f(0)=0$，
+故 $h(0)=0$；因 $0\le f\le g\to0$，
+$\lim_{x\to\infty}h(x)=0$。
+若 $h\equiv0$，任取 $\xi>0$；
+否则取 $x_0>0$ 使 $h(x_0)<0$。由 $h(x)\to0$，
+可选 $R>x_0$ 使 $h(R)>h(x_0)$；又 $h(0)=0>h(x_0)$。
+故 $h$ 在 $[0,R]$ 上的最小值只能在某个内点 $\xi$ 取得，
+从而 Fermat 定理给 $h'(\xi)=0$。
+故 $f'(\xi)=g'(\xi)=\boxed{(1-\xi^2)/(1+\xi^2)^2}$。
+\end{solution}
+
+\problem{第二章·基础解答（18）}{21}
+设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，
+$f''(x)\le0$、$f(0)=0$。
+证明对任意 $x_0\in[0,1]$，
+$f(x_0)\le 2f(x_0/2)$。
+\end{tcolorbox}
+\begin{solution}
+$x_0=0$ 时等式成立。设 $0<x_0\le1$，记 $m=x_0/2$。
+在 $[0,m]$ 和 $[m,x_0]$ 上分别应用中值定理，
+得 $\xi\in(0,m)$、$\eta\in(m,x_0)$ 满足
+$f(m)-f(0)=m f'(\xi)$、$f(x_0)-f(m)=m f'(\eta)$。
+由 $f''\le0$，$f'$ 单调不增，故 $f'(\xi)\ge f'(\eta)$。
+于是 $f(x_0)-f(m)\le f(m)-f(0)=f(m)$，即 $f(x_0)\le2f(x_0/2)$。
+
+当 \(x_0>0\) 时，取等当且仅当 \(f\) 在 \([0,x_0]\) 上是仿射函数。
+事实上，取等时两段割线斜率相同，记为 \(s\)。
+由前述两个中值点及 \(f'\) 单调不增，有 \(f'(m)=s\)。
+中值定理说明整段图像在 \(m\) 处切线下方。
+又由 \(f'\) 单调不增，任意从 \(0\) 到内部点的割线斜率
+不小于从该内部点到 \(x_0\) 的割线斜率，故图像在端点弦的上方。
+切线与端点弦此时重合，图像只能处处落在这条直线上。反向显然。
+\end{solution}
+
+\problem{第二章·基础解答（19）}{21}
+设 $f$ 在 $[0,1]$ 可导、$f(0)=0,f(1)=1$，
+且 $f(x)$ 不恒等于 $x$。证明存在 $\xi\in(0,1)$ 使 $f'(\xi)>1$。
+\end{tcolorbox}
+\begin{solution}
+反设全区间内 $f'(x)\le1$，
+令 $g(x)=f(x)-x$，则 $g'(x)\le0$。
+由中值定理 $g$ 在 $[0,1]$ 单调不增，
+且 $g(0)=g(1)=0$，所以 $g\equiv0$，
+即 $f(x)\equiv x$，与条件矛盾。故至少某 $\xi$ 有 $f'(\xi)>1$。
+\end{solution}
+
+\problem{第二章·基础解答（20Ⅰ）}{21}
+设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，
+$f(0)=0,f(1)=1$。
+证明存在 $x_0\in(0,1)$ 使 $f(x_0)=2(1-x_0)$。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=f(x)-2(1-x)$，则
+$h(0)=-2<0$，$h(1)=1>0$。
+由连续性和介值定理存在 $x_0\in(0,1)$ 使 $h(x_0)=0$。
+\end{solution}
+
+\problem{第二章·基础解答（20Ⅱ）}{21}
+沿用上一问条件和 $x_0$，证明存在相异的
+$\xi,\eta\in(0,1)$ 满足
+$f'(\xi)[1+f'(\eta)]=2$。
+\end{tcolorbox}
+\begin{solution}
+在互不重叠的 $(0,x_0)$、$(x_0,1)$ 上分别用 Lagrange 中值定理，得到
+\[
+f'(\xi)=\frac{f(x_0)-f(0)}{x_0}=\frac{2(1-x_0)}{x_0},\quad
+f'(\eta)=\frac{f(1)-f(x_0)}{1-x_0}=\frac{2x_0-1}{1-x_0}.
+\]
+两点在不同区间，故 $\xi\ne\eta$。又
+$1+f'(\eta)=x_0/(1-x_0)$，其中 $0<x_0<1$，
+故 $f'(\xi)[1+f'(\eta)]=2$。
+\end{solution}
+
+\problem{第二章·基础解答（21）}{21}
+设 $f$ 在 $[0,1]$ 二阶可导，$|f''(x)|\le1$，
+且 $f$ 在 $(0,1)$ 内取得最小值。
+证明 $|f'(0)|+|f'(1)|\le1$。
+\end{tcolorbox}
+\begin{solution}
+设最小点 $c\in(0,1)$，则 $f'(c)=0$。
+由中值定理作用于 $f'$，
+$|f'(0)|=|f'(0)-f'(c)|\le c$，
+$|f'(1)|=|f'(1)-f'(c)|\le1-c$。
+相加即得 $\boxed{|f'(0)|+|f'(1)|\le1}$。
+
+若总和为 \(1\)，则两项分别达到 \(c,1-c\)。
+对 \(x\in[0,c]\)，由 \(|f'(u)-f'(v)|\le|u-v|\)，
+以及 \(|f'(0)-f'(c)|=c\)，三角不等式必须处处取等。
+于是 \(f'\) 在 \([0,c]\) 上是连接两个端点值的仿射函数。
+同理 \(f'\) 在 \([c,1]\) 上也为仿射函数。
+两段斜率的绝对值均是 \(1\)。因 \(c\) 为内点最小点，
+左段应有 \(f'(x)<0\)，右段应有 \(f'(x)>0\)，故两段斜率均为 \(1\)。
+因此 \(f'(x)=x-c\)，即
+\(f(x)=f(c)+(x-c)^2/2\)。这族函数均使原不等式取等。
+\end{solution}
+
+\problem{第二章·基础解答（22）}{21}
+设 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，
+$f(a)=f(b)$ 且不恒为常数。
+证明存在 $\xi,\eta\in(a,b)$ 使
+$f'(\xi)f'(\eta)<0$。
+\end{tcolorbox}
+\begin{solution}
+因 $f$ 不恒定，可取 $x_0\in(a,b)$ 使 $f(x_0)\ne f(a)$。
+在 $[a,x_0]$ 与 $[x_0,b]$ 分别应用中值定理，
+得 $f'(\xi)=[f(x_0)-f(a)]/(x_0-a)$ 和
+$f'(\eta)=[f(b)-f(x_0)]/(b-x_0)$。
+分子互为相反数且非零，故两导数异号，
+$\boxed{f'(\xi)f'(\eta)<0}$。
+\end{solution}
+
+
+% 补录：原书PDF物理第20--22页此前未恢复的微分学基础解答小问。
+
+\problem{第二章·基础解答（1）Ⅰ}{20}
+求 $y=\dfrac1{\sqrt[3]{x\sqrt[3]{x}}}$ 的导数。
+\end{tcolorbox}
+\begin{solution}
+因 $x\sqrt[3]x=|x|^{4/3}$，原函数为 $y=|x|^{-4/9}$，定义域为 $x\ne0$。故
+\[
+\boxed{y'=-\frac49\operatorname{sgn}(x)|x|^{-13/9}\quad(x\ne0)}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（1）Ⅱ}{20}
+求 $y=x^{a^a}+a^{x^a}+a^{a^x}$ 的导数（$a>0$）。
+\end{tcolorbox}
+\begin{solution}
+在任意 $a>0$ 都适用的实数幂定义区间 $x>0$ 内，逐项求导：
+\[
+\boxed{y'=a^a x^{a^a-1}
++a^{x^a}\,a x^{a-1}\ln a
++a^{a^x+x}(\ln a)^2}.
+\]
+$a=1$ 时后两项为零，公式仍成立。
+\end{solution}
+
+\problem{第二章·基础解答（1）Ⅲ}{20}
+求 $y=2^{|\sin x|}$ 的导数，并说明不可导点。
+\end{tcolorbox}
+\begin{solution}
+当 $\sin x\ne0$ 时，
+\[
+\boxed{y'=(\ln2)\,2^{|\sin x|}\operatorname{sgn}(\sin x)\cos x}.
+\]
+当 $x=k\pi$ 时，$\sin(k\pi+h)=(-1)^k\sin h$，故
+$|\sin(k\pi+h)|=|h|+O(|h|^3)$。
+于是 $2^{|\sin(k\pi+h)|}-1=(\ln2)|h|+O(h^2)$，
+两侧差商分别趋于 $-\ln2$ 与 $\ln2$，故 $x=k\pi$ 时不可导。
+其余点可导。
+\end{solution}
+
+\problem{第二章·基础解答（1）Ⅳ}{20}
+求 $y=\ln|\tan x+\sec x|$ 的导数。
+\end{tcolorbox}
+\begin{solution}
+定义域为 $\cos x\ne0$：此时
+$(\sec x+\tan x)(\sec x-\tan x)=1$，故对数内的绝对值非零。
+在该定义域内，
+\[
+y'=\frac{\sec^2x+\sec x\tan x}{\tan x+\sec x}
+=\boxed{\sec x}.
+\]
+\end{solution}
+
+\problem{第二章·基础解答（4）}{20}
+隐函数 $y=y(x)$ 由
+$\sqrt{x^2+y^2}=e^{\arctan(y/x)}$ 确定，求 $\dfrac{d^2y}{dx^2}$。
+\end{tcolorbox}
+\begin{solution}
+取对数并求导：
+\[
+\frac{x+yy'}{x^2+y^2}
+=\frac{xy'-y}{x^2+y^2},
+\quad y'=\frac{x+y}{x-y}.
+\]
+再求导，
+\[
+y''=\frac{2(xy'-y)}{(x-y)^2}
+=\boxed{\frac{2(x^2+y^2)}{(x-y)^3}}.
+\]
+原式要求 $x\ne0$。设
+$H(x,y)=\tfrac12\ln(x^2+y^2)-\arctan(y/x)$，
+则 $H_y=(y-x)/(x^2+y^2)$、$H_x=(x+y)/(x^2+y^2)$。
+在 $x\ne y$ 时 $H_y\ne0$，隐函数定理保证上述求导合法；
+在 $x=y$ 时 $H_y=0$ 而 $H_x\ne0$，隐函数定理可将 $x$ 局部写成 $y$ 的函数，
+且 $dx/dy=-H_y/H_x=0$，所以切线铅直。
+若存在以 $x$ 为自变量的有限导数，链式等式 $H_x+H_y y'=0$ 与 $H_x\ne0$ 矛盾。
+\end{solution}
+
+\problem{第二章·基础解答（7）Ⅰ}{20}
+设
+$f(x)=\begin{cases}x^k\sin\dfrac1x,&x\ne0,\\0,&x=0.\end{cases}$
+问 $k$ 为何值时 $f$ 在 $0$ 处不可导？
+\end{tcolorbox}
+\begin{solution}
+原题未限定 $k$。凡 $x^k$ 在零点两侧按实数幂有定义的指数
+（例如整数，或写成既约分数后分母为奇数的有理数），
+均有 $|x^k|=|x|^k$。
+右差商为 $x^{k-1}\sin(1/x)$。若 $k\le1$，沿 $x_n=(2n\pi)^{-1}$ 恒为零，
+沿 $y_n=(2n\pi+\pi/2)^{-1}$ 则恒为 $1$ 或趋于正无穷，故右导数不存在。
+若 $k>1$，双侧差商的绝对值不超过 $|x|^{k-1}\to0$，故导数存在且为零。
+因此在这些双侧有定义的指数中，零点不可导当且仅当
+$\boxed{k\le1}$。一般实指数在正半轴总有定义，相同阈值判定右导数是否存在。
+\end{solution}
+
+\problem{第二章·基础解答（7）Ⅱ}{20}
+沿用上题，问 $k$ 为何值时 $f$ 在 $0$ 处可导但导函数在 $0$ 处不连续？
+\end{tcolorbox}
+\begin{solution}
+可导要求 $k>1$，此时 $f'(0)=0$。对 $x>0$，
+\[
+f'(x)=kx^{k-1}\sin(1/x)-x^{k-2}\cos(1/x).
+\]
+沿 $x_n=(2n\pi)^{-1}$ 有 $f'(x_n)=-x_n^{k-2}$，故 $1<k\le2$ 时导函数不右连续。
+对允许的双侧实幂，在负半轴写 $x^k=\sigma |x|^k$，
+其中 $\sigma\in\{-1,1\}$ 由指数确定。
+因此在任一半轴上 $|\frac{d}{dx}x^k|=|k||x|^{k-1}$，
+由乘积和链式法则得
+$|f'(x)|\le |k||x|^{k-1}+|x|^{k-2}$。
+若 $k>2$，右端趋于 $0$，故导函数两侧均连续接到 $f'(0)=0$。
+故在双侧有定义的指数中，所求为 $\boxed{1<k\le2}$；
+若限定 $k$ 为整数，则只有 $k=2$。
+\end{solution}
+
+\problem{第二章·基础解答（7）Ⅲ}{20}
+沿用上题，问 $k$ 为何值时导函数在 $0$ 处连续？
+\end{tcolorbox}
+\begin{solution}
+由前两问，凡双侧有定义的指数，$k>2$ 时导函数在零点两侧均趋于
+$f'(0)=0$；$1<k\le2$ 时右侧已无法趋于 $f'(0)$；
+$k\le1$ 时 $f'(0)$ 不存在。因此答案为 $\boxed{k>2}$；
+若限定 $k$ 为整数，即 $k\ge3$。
+\end{solution}
+
+\problem{第二章·基础解答（23）Ⅰ}{21--22}
+设 $f$ 在 $[0,1]$ 上二阶可导，且
+$f(0)=f(1)=2\displaystyle\int_{1/2}^{1}f(x)\,dx$。
+证明至少存在 $\xi\in(0,1)$ 使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+记公共值为 $C$。若 $f$ 在 $[1/2,1]$ 上恒为常数，任取内点 $c$ 即有 $f(c)=C$。
+否则 $C$ 严格介于 $f$ 在该区间的最小值和最大值之间：
+连续性保证函数在某个正长度子区间严格高于最小值，
+也在某个正长度子区间严格低于最大值。由介值定理，
+在两个取极值的点之间存在 $c\in(1/2,1)$ 使 $f(c)=C$。
+于是 $f(0)=f(c)=f(1)=C$。分别在 $[0,c]$、$[c,1]$ 用 Rolle 定理，得 $u\in(0,c)$、$v\in(c,1)$ 使 $f'(u)=f'(v)=0$。再对 $f'$ 在 $[u,v]$ 用 Rolle 定理，存在 $\boxed{\xi\in(u,v)\subset(0,1),\ f''(\xi)=0}$。
+\end{solution}
+
+\problem{第二章·基础解答（23）Ⅱ}{21--22}
+沿用上题条件，证明对任意 $\lambda\in\mathbb R$，至少存在 $\eta\in(0,1)$ 使 $f''(\eta)-\lambda f'(\eta)=0$。
+\end{tcolorbox}
+\begin{solution}
+沿用上一问得到的两个不同点 $u<v$，满足 $f'(u)=f'(v)=0$。令 $G(x)=e^{-\lambda x}f'(x)$，则 $G(u)=G(v)=0$。由 Rolle 定理，存在 $\eta\in(u,v)$ 使
+\[
+0=G'(\eta)=e^{-\lambda\eta}\bigl(f''(\eta)-\lambda f'(\eta)\bigr).
+\]
+指数因子非零，结论成立。
+\end{solution}
+
+\problem{第二章·基础解答（24）}{22}
+设 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，$0<a<b$。证明存在 $\xi,\eta\in(a,b)$ 使 $2\eta f'(\xi)=(a+b)f'(\eta)$。
+\end{tcolorbox}
+\begin{solution}
+对 $f(x)$ 与 $x^2$ 在 $[a,b]$ 用 Cauchy 中值定理，得某 $\eta\in(a,b)$ 满足
+\[
+\frac{f(b)-f(a)}{b^2-a^2}=\frac{f'(\eta)}{2\eta}.
+\]
+再对 $f$ 用 Lagrange 中值定理，得某 $\xi\in(a,b)$ 满足
+$\frac{f(b)-f(a)}{b-a}=f'(\xi)$。
+比较两式即得
+\[
+\boxed{2\eta f'(\xi)=(a+b)f'(\eta)}.
+\]
+此外，若 $f(a)=f(b)$，等式仍成立。
+\end{solution}
+
+\problem{第二章·基础解答（25）}{22}
+设 $a,b$ 为正数。证明存在 $\xi\in(a,b)$，使
+$\displaystyle\frac{ae^b-be^a}{a-b}=e^\xi(1-\xi)$。
+\end{tcolorbox}
+\begin{solution}
+要使原商有定义且 $(a,b)$ 非空，应取 $0<a<b$。
+对 $F(t)=e^t/t$、$G(t)=1/t$ 在 $[a,b]$ 上应用 Cauchy 中值定理，得某 $\xi\in(a,b)$ 满足
+\[
+\frac{ae^b-be^a}{a-b}
+=\frac{F(b)-F(a)}{G(b)-G(a)}
+=\frac{F'(\xi)}{G'(\xi)}
+=e^\xi(1-\xi).
+\]
+若 $b<a$，同理可得 $\xi\in(b,a)$。若 $a=b$，原商无定义。
+\end{solution}
+
+\problem{第二章·基础解答（26）Ⅰ}{22}
+证明当 $0<x<\pi$ 时，$\sin\dfrac x2>\dfrac x\pi$。
+\end{tcolorbox}
+\begin{solution}
+$\sin t$ 在 $[0,\pi/2]$ 上严格凹，图像严格位于端点弦 $y=2t/\pi$ 上方。取 $t=x/2$，得 $\boxed{\sin(x/2)>x/\pi}$。
+\end{solution}
+
+\problem{第二章·基础解答（26）Ⅱ}{22}
+证明当 $e<a<b$ 时，$a^b>b^a$。
+\end{tcolorbox}
+\begin{solution}
+取对数，等价于 $\ln a/a>\ln b/b$。而 $\psi(x)=\ln x/x$ 满足 $\psi'(x)=(1-\ln x)/x^2<0$（$x>e$），故不等式成立。
+\end{solution}
+
+\problem{第二章·基础解答（26）Ⅲ}{22}
+证明对 $x>0$，$(x^2-1)\ln x\ge(x-1)^2$。
+\end{tcolorbox}
+\begin{solution}
+差为
+\[
+(x-1)\bigl((x+1)\ln x-(x-1)\bigr).
+\]
+函数 $\psi(x)=\ln x-\frac{x-1}{x+1}$ 满足
+\[
+\psi'(x)=\frac1x-\frac2{(x+1)^2}
+=\frac{x^2+1}{x(x+1)^2}>0,\qquad \psi(1)=0.
+\]
+所以 $\psi(x)$ 与 $x-1$ 同号，亦即
+$(x+1)\ln x-(x-1)$ 与 $x-1$ 同号，乘积非负，且等号仅在 $x=1$ 时成立。
+\end{solution}
+
+\problem{第二章·基础解答（26）Ⅳ}{22}
+若 $\lim_{x\to0}f(x)/x=1$ 且 $f''(x)>0$，证明 $f(x)\ge x$。
+\end{tcolorbox}
+\begin{solution}
+在包含 $0$ 的二阶可导区间上，$f(x)=x\,[f(x)/x]\to0$，
+由连续性得 $f(0)=0$，再由差商得 $f'(0)=1$。
+由 $f''>0$，$f'$ 严格递增。
+当 $x>0$ 时，中值定理给 $f(x)=x f'(\xi)$，$0<\xi<x$，
+故 $f'(\xi)>1$，从而 $f(x)>x$。
+当 $x<0$ 时同样得到 $f(x)=x f'(\xi)$，$x<\xi<0$，
+故 $f'(\xi)<1$，乘以负数 $x$ 仍有 $f(x)>x$。
+所以 $\boxed{f(x)\ge x}$，等号仅在 $x=0$ 处成立。
+\end{solution}
+
+\problem{第二章·基础解答（27）}{22}
+求 $y=(x-1)e^{\frac\pi2+\arctan x}$ 的单调区间、极值，并求渐近线。
+\end{tcolorbox}
+\begin{solution}
+\[
+y'=e^{\frac\pi2+\arctan x}\frac{x(x+1)}{1+x^2}.
+\]
+故递增区间为 $(-\infty,-1)$、$(0,\infty)$，递减区间为 $(-1,0)$；$x=-1$ 处极大值 $-2e^{\pi/4}$，$x=0$ 处极小值 $-e^{\pi/2}$。
+用 $\arctan(1/x)=x^{-1}+O(x^{-3})$。当 $x<0$ 时，
+$\pi/2+\arctan x=-\arctan(1/x)$；当 $x>0$ 时，
+$\pi/2+\arctan x=\pi-\arctan(1/x)$。
+两端共有因子
+\[
+(x-1)e^{-\arctan(1/x)}
+=(x-1)(1-x^{-1}+O(x^{-2}))=x-2+O(|x|^{-1}).
+\]
+故左端 $y=x-2+o(1)$，右端 $y=e^\pi(x-2)+o(1)$。
+函数定义在全实轴且连续，故无铅直渐近线。
+渐近线为 $\boxed{y=x-2,\ y=e^\pi(x-2)}$。
+\end{solution}
+
+\problem{第二章·基础解答（28）}{22}
+设 $f(x)=\begin{cases}x^{2x},&x>0,\\x+2,&x\le0,\end{cases}$，求 $f$ 的单调区间与极值。
+\end{tcolorbox}
+\begin{solution}
+在 $(-\infty,0]$ 上，$f=x+2$ 严格递增。对 $x>0$，
+\[
+f'(x)=2x^{2x}(\ln x+1).
+\]
+所以 $f$ 在 $(0,e^{-1}]$ 上严格递减，在 $[e^{-1},+\infty)$ 上严格递增。
+因 $x^{2x}\to1$（$x\to0^+$）而 $f(0)=2$，可将递减区间写作 $[0,e^{-1}]$。$x=0$ 为严格局部极大点，极大值为 $2$；$x=e^{-1}$ 为严格局部极小点，极小值为 $\boxed{e^{-2/e}}$。
+函数在两端分别趋于负无穷和正无穷，无全局最大值或最小值。
+\end{solution}
+
+\problem{第二章·基础解答（29）}{22}
+参数方程 $x=t\ln t,\ y=\dfrac{\ln t}{t}\ (t\ge1)$ 确定 $y=y(x)$，求单调区间、凹凸区间、极值和拐点。
+\end{tcolorbox}
+\begin{solution}
+因 $x'(t)=1+\ln t>0$，
+\[
+\frac{dy}{dx}=\frac{1-\ln t}{t^2(1+\ln t)},\qquad
+\frac{d^2y}{dx^2}=\frac{2((\ln t)^2-2)}{t^3(1+\ln t)^3}.
+\]
+把参数区间换成 $x$ 区间，函数在 $[0,e]$ 严格递增，
+在 $[e,+\infty)$ 严格递减；最大值为 $y(e)=1/e$。
+又 $y(0)=0$，而 $t>1$ 时 $\ln t/t>0$，所以定义域端点
+$x=0$ 取得最小值 $0$。
+令 $x_*=\sqrt2 e^{\sqrt2}$。按 $y''<0$ 为上凸，
+$(0,x_*)$ 上凸，$(x_*,+\infty)$ 下凸；唯一拐点为
+$\boxed{(\sqrt2e^{\sqrt2},\sqrt2e^{-\sqrt2})}$。
+\end{solution}
+
+\problem{第二章·基础解答（30）}{22}
+求对数曲线 $y=\ln x$ 上曲率半径最小的点及该点曲率半径。
+\end{tcolorbox}
+\begin{solution}
+\[
+\rho(x)=\frac{(1+y'^2)^{3/2}}{|y''|}
+=\frac{(x^2+1)^{3/2}}x,\quad x>0.
+\]
+对数求导得 $\rho'/\rho=(2x^2-1)/(x(x^2+1))$，故最小值在 $x=1/\sqrt2$ 处取得。对应点为 $(1/\sqrt2,-\frac12\ln2)$，且
+$\boxed{\rho_{\min}=3\sqrt3/2}$。
+\end{solution}
+
+\problem{第二章·基础解答（31）}{22}
+证明方程 $2^x-x^2-1=0$ 有且仅有三个不同实根。
+\end{tcolorbox}
+\begin{solution}
+令 $F(x)=2^x-x^2-1$。有 $F(0)=F(1)=0$，且 $F(4)=-1<0<F(5)=6$，故 $(4,5)$ 内另有一根。
+若 $F$ 至少有四个不同实根，在相邻根之间依次应用 Rolle 定理，
+可得 $F'$ 至少有三个不同零点，再对 $F'$ 应用 Rolle 定理，得 $F''$ 至少有两个不同零点。
+然而 $F''(x)=(\ln2)^2 2^x-2$ 严格递增，至多有一个零点。
+矛盾，故恰有三个不同实根。
+\end{solution}
+
+\problem{第二章·基础解答（32）}{22}
+证明方程
+$\displaystyle\ln x=\frac xe-\int_0^\pi\sqrt{1-\cos2t}\,dt$
+在 $(0,\infty)$ 内有且仅有两个不同实根。
+\end{tcolorbox}
+\begin{solution}
+因 $0\le t\le\pi$ 时 $\sin t\ge0$，
+\[
+\int_0^\pi\sqrt{1-\cos2t}\,dt
+=\sqrt2\int_0^\pi\sin t\,dt=2\sqrt2.
+\]
+令 $H(x)=\ln x-x/e+2\sqrt2$。则 $H'=1/x-1/e$，在 $(0,e)$ 严格递增、在 $(e,\infty)$ 严格递减；$H(e)=2\sqrt2>0$，而两端极限均为 $-\infty$。故恰有两个零点。
+\end{solution}
+
+\problem{第二章·基础解答（33）}{22}
+讨论曲线 $y=4\ln x+k$ 与 $y=4x+\ln^4x$ 的交点个数。
+\end{tcolorbox}
+\begin{solution}
+令 $t=\ln x$，交点方程等价于
+$k=\Phi(t):=4e^t+t^4-4t$。
+$\Phi'(t)=4(e^t+t^3-1)$，$\Phi''(t)=4(e^t+3t^2)>0$，
+且 $\Phi'(0)=0$。所以 $\Phi$ 在 $t<0$ 严格递减、在 $t>0$
+严格递增，唯一全局最小值为 $\Phi(0)=4$。
+由于 $t^4-4t\to+\infty$（$t\to\pm\infty$），$\Phi$ 在两端均趋于
+$+\infty$。故 $k<4$ 时无交点，$k=4$ 时恰有交点 $(1,4)$，
+$k>4$ 时恰有两个交点。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/15-微分学基础解答原书20至21页.tex
+
+% >>> SOURCE chapters/高等数学/16-微分学综合选择原书22至24页.tex
+% 原书数学二物理PDF第22--24页：第二章微分学综合选择题1--14。
+\section{第二章：一元函数微分学及其应用——综合选择题}
+
+\problem{第二章·综合选择（1）}{22}
+设 $f(x)$ 在 $(1-\delta,1+\delta)$ 内可导，$f'(x)$ 严格单调减少，且 $f(1)=f'(1)=1$。判断 $f(x)$ 与 $x$ 在 $1$ 两侧的大小关系。
+\par A. 两侧均 $f(x)<x$；B. 两侧均 $f(x)>x$；
+C. 左侧 $f(x)<x$，右侧 $f(x)>x$；D. 左侧 $f(x)>x$，右侧 $f(x)<x$。
+\end{tcolorbox}
+\begin{solution}
+若 $x<1$，由 Lagrange 中值定理，$f(x)-1=f'(\xi)(x-1)$，其中 $\xi<1$，故 $f'(\xi)>1$，从而 $f(x)<x$。若 $x>1$，则 $f'(\xi)<1$，仍有 $f(x)-1<x-1$。故两侧均 $f(x)<x$，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第二章·综合选择（2）}{22--23}
+设 $f(x)$ 在 $[0,+\infty)$ 上二阶可导，$f(0)=0$、$f''(x)<0$。当 $0<a<x<b$ 时，以下何者成立？
+\par A. $af(x)>xf(a)$；B. $bf(x)>xf(b)$；
+C. $xf(x)>bf(b)$；D. $xf(x)>af(a)$。
+\end{tcolorbox}
+\begin{solution}
+因 $f''<0$，$f'$ 严格递减。对任意 $0<u<v$，在 $[0,u]$ 和 $[u,v]$ 上分别用中值定理，得到
+\[
+\frac{f(u)}{u}>\frac{f(v)-f(u)}{v-u},
+\]
+即 $v f(u)>u f(v)$。取 $(u,v)=(x,b)$ 得 B，取 $(u,v)=(a,x)$ 排除 A。
+取 $f(t)=\ln(1+t)$，则 $tf(t)$ 在正半轴严格递增，可否定 C；
+取 $f(t)=-t^2$，则 $tf(t)$ 严格递减，可否定 D。
+因此选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·综合选择（3）}{23}
+设 $f(x)$ 在 $[a,b]$ 上可导，$f(x)$ 在 $x=a$ 处取得最小值，在 $x=b$ 处取得最大值。判断端点单侧导数符号。
+\par A. $f'_+(a)<0$ 且 $f'_-(b)<0$；
+B. $f'_+(a)>0$ 且 $f'_-(b)<0$；
+C. $f'_+(a)\ge0$ 且 $f'_-(b)\ge0$；
+D. $f'_+(a)<0$ 且 $f'_-(b)>0$。
+\end{tcolorbox}
+\begin{solution}
+左端点右侧的差商
+$\frac{f(a+h)-f(a)}h\ge0$（$h>0$），故 $f'_+(a)\ge0$；
+而 $\frac{f(b)-f(b-h)}h\ge0$，故 $f'_-(b)\ge0$。
+选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·综合选择（4）}{23}
+设 $f$ 在 $[0,1]$ 上有二阶导数，$f(0)=f(1)$，且 $f''(x)\ne0$（$0<x<1$）。以下何者正确？
+\par A. 至少一点 $\xi\in(0,1)$ 满足 $f(\xi)=0$；
+B. 在 $(0,1)$ 内，$f'(x)\ne0$；
+C. 恰有一点 $\xi\in(0,1)$ 满足 $f'(\xi)=0$；
+D. 至少有相异两点 $\xi_1,\xi_2\in(0,1)$ 满足 $f'(\xi_1)=f'(\xi_2)=0$。
+\end{tcolorbox}
+\begin{solution}
+由 Rolle 定理，存在 $\xi\in(0,1)$ 使 $f'(\xi)=0$。
+若 $f'$ 有两个不同零点，再对 $f'$ 使用 Rolle 定理，就会得到
+$f''$ 的内点零点，与题设矛盾。因此 $f'$ 的零点唯一，B、D 均错。
+取 $f(x)=1+(x-\tfrac12)^2$ 可否定 A。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·综合选择（5）}{23}
+设 $f(x)$ 在 $x=0$ 的某邻域有定义，$F(x)=f(x)|\sin x|$。$F$ 在 $0$ 处可导的充分必要条件是什么？
+\par A. $\lim_{x\to0}f(x)$ 存在；B. $\lim_{x\to0}f(x)=f(0)$；
+C. $f$ 在 $0$ 处可导；D. 两个单侧极限均存在且互为相反数。
+\end{tcolorbox}
+\begin{solution}
+$F(0)=0$，且
+\[
+\frac{F(x)-F(0)}x
+=f(x)\frac{|\sin x|}{x}.
+\]
+因子 $|\sin x|/x$ 在 $x\to0^+$ 时趋于 $1$，在 $x\to0^-$ 时趋于 $-1$。
+若差商有极限 $L$，分别除以这个在两侧均不趋于零的因子，
+可知 $f(0^+)=L$、$f(0^-)=-L$（此处记号表示单侧极限）。
+反过来，若这两个极限互为相反数，乘回相应因子后，差商的左右极限相等。
+A、B、C 都不足以推出可导，例如 $f(x)\equiv1$ 时 $F(x)=|\sin x|$，
+在零点的左右导数为 $-1,1$。A、B、C 也各非必要：
+取 $f(x)=\operatorname{sgn}(x)$，$f$ 在零点无双侧极限，
+而 $F$ 在零点附近等于 $\sin x$。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第二章·综合选择（6）}{23}
+设 $f$ 在 $\mathbb R$ 上为连续奇函数，
+$F(x)=\displaystyle\int_0^{|x|}f(t)\,dt$。判断 $F$ 的奇偶性与可导性。
+\par A. 不可导的奇函数；B. 可导的偶函数；
+C. 不可导的偶函数；D. 可导的奇函数。
+\end{tcolorbox}
+\begin{solution}
+因积分上限为 $|x|$，$F(-x)=F(x)$，故 $F$ 为偶函数。
+当 $x>0$，$F'(x)=f(x)$；当 $x<0$，
+$F'(x)=-f(-x)=f(x)$。又 $f(0)=0$ 且连续，
+$|F(h)/h|\le\max_{0\le t\le |h|}|f(t)|\to0$，故 $F'(0)=0$。
+因此 $F$ 可导且为偶函数，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·综合选择（7）}{23}
+设 $y=f(x)$ 在 $x_0$ 邻域内有四阶连续导数，$f'(x_0)=f''(x_0)=f'''(x_0)=0$，且 $f^{(4)}(x_0)<0$。判断 $x_0$ 的极值性质。
+\par A. 取极小值；B. 取极大值；C. 曲线在该处有拐点；D. 在某邻域内单调减少。
+\end{tcolorbox}
+\begin{solution}
+Taylor 展开：
+\[
+f(x_0+h)-f(x_0)
+=\frac{f^{(4)}(x_0)}{4!}h^4+o(h^4)<0
+\]
+对充分小的 $h\ne0$ 成立。因此 $x_0$ 是严格极大值点，
+不可能同时为极小值点，且 $f$ 不会在含 $x_0$ 的邻域单调减少。
+另外 $f''(x_0+h)=\tfrac12 f^{(4)}(x_0)h^2+o(h^2)$，
+两侧均为负，故不是拐点。选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{第二章·综合选择（8）}{23}
+设 $f$ 在 $x_0$ 邻域连续，且
+$\displaystyle\lim_{x\to x_0}\frac{f(x)-f(x_0)}{(x-x_0)^n}=1$。判断 $n$ 为奇数或偶数时的极值性质。
+\par A. 奇数时取极大值；B. 奇数时取极小值；
+C. 偶数时取极小值；D. 偶数时取极大值。
+\end{tcolorbox}
+\begin{solution}
+当 $n$ 为偶数，分母在两侧均正，故充分靠近 $x_0$ 时 $f(x)>f(x_0)$，$x_0$ 为严格极小值点；$n$ 为奇数时两侧差值异号，不是极值点。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{第二章·综合选择（9）}{23}
+设 $f(x)$ 在 $\mathbb R$ 上可导，下列命题何者正确？
+\begin{enumerate}[label=(\Alph*)]
+\item 若 $f(x)\to-\infty$（$x\to-\infty$），则 $f'(x)\to-\infty$。
+\item 若 $f'(x)\to-\infty$（$x\to-\infty$），则 $f(x)\to-\infty$。
+\item 若 $f(x)\to+\infty$（$x\to+\infty$），则 $f'(x)\to+\infty$。
+\item 若 $f'(x)\to+\infty$（$x\to+\infty$），则 $f(x)\to+\infty$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+取 $f(x)=x$，可同时否定 A 和 C。取 $f(x)=x^2$，可否定 B。
+对 D，取 $X$ 使 $x>X$ 时 $f'(x)>1$。对每个 $x>X$ 应用中值定理得
+$f(x)-f(X)>x-X$，故 $f(x)\to+\infty$。因此选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{第二章·综合选择（10）}{23}
+设 $k>0$，方程
+$\ln x-\dfrac xe+k=0$ 在 $(0,+\infty)$ 内不同实根的个数为多少？
+\par A. $0$；B. $1$；C. $2$；D. $3$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=\ln x-x/e$。则 $g'(x)=1/x-1/e$，故 $g$ 在 $x=e$ 处取得唯一最大值 $g(e)=0$，且两端均趋于 $-\infty$。水平线 $g(x)=-k<0$ 与图像恰有两个交点。答案 $\boxed2$，选 C。
+\end{solution}
+
+\problem{第二章·综合选择（11）}{24}
+设 $x\ne0$，方程 $kx+\dfrac1{x^2}=1$ 有且只有一个实根，求 $k$ 的条件。
+\par A. $|k|>2\sqrt3/9$；B. $|k|<2\sqrt3/9$；
+C. $k=2\sqrt3/9$；D. $k=-2\sqrt3/9$。
+\end{tcolorbox}
+\begin{solution}
+乘以 $x^2$ 得 $P(x)=kx^3-x^2+1=0$。
+$k=0$ 时有两个根 $\pm1$，不合题意。
+$k\ne0$ 时
+$P'(x)=x(3kx-2)$，两个驻点为 $0$ 与 $2/(3k)$，其中一个驻点函数值为 $1$，另一个为
+$1-\dfrac4{27k^2}$。
+由 $P_{-k}(-x)=P_k(x)$，只需计数 $k>0$。
+此时 $P$ 在 $(-\infty,0)$ 严格递增，由 $-\infty$ 升至 $1$，
+所以恒有且仅有一个负根。它在 $(0,2/(3k))$ 严格递减，
+在 $(2/(3k),+\infty)$ 严格递增至 $+\infty$。
+因此正根数取决于极小值：为正时零个，为零时一个，为负时两个。
+而 $P(0)=1$，故乘以 $x^2$ 未引入零根。恰有一个实根当且仅当
+$1-4/(27k^2)>0$，于是
+$\boxed{|k|>\dfrac{2\sqrt3}{9}}$，选 A。
+
+在临界情形 \(k=\pm2\sqrt3/9\)，多项式恰可分解为
+\[
+P(x)=k\left(x-\frac2{3k}\right)^2\left(x+\frac1{3k}\right).
+\]
+双重根 \(2/(3k)\) 和单根 \(-1/(3k)\) 都非零且互异，
+所以此时原方程有两个不同的实根。
+\end{solution}
+
+\problem{第二章·综合选择（12）}{24}
+设 $f$ 在 $[0,+\infty)$ 上二阶可导，$f(0)=0$、$f'(0)<0$，且 $f''(x)\ge M>0$。方程 $f(x)=0$ 在 $(0,+\infty)$ 内有几个不同实根？
+\par A. $3$；B. $2$；C. $1$；D. $0$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(0)<0$，充分小的正 $x$ 有 $f(x)<0$。
+令 $h(x)=f(x)-f'(0)x-Mx^2/2$。因 $h''\ge0$、$h'(0)=0$，中值定理给 $h'\ge0$、$h\ge0$。于是
+$f(x)\ge f'(0)x+\frac M2x^2\to+\infty$，故至少有一个正根。
+若有两个不同正根 $0<r_1<r_2$，则分别在 $[0,r_1]$、$[r_1,r_2]$
+使用 Rolle 定理，得到两个不同的 $f'$ 零点。
+而 $f''\ge M>0$ 保证 $f'$ 严格递增，故矛盾。因此恰有 $\boxed1$ 个，选 C。
+\end{solution}
+
+\problem{第二章·综合选择（13）}{24}
+设 $f$ 在 $[0,1]$ 可导，$f'(x)\ge M>0$，且 $f(1/2)\ge0$。在哪个区间上必有 $f(x)\ge M/4$？
+\par A. $[0,1/4]$；B. $[1/4,1/2]$；C. $[1/2,3/4]$；D. $[3/4,1]$。
+\end{tcolorbox}
+\begin{solution}
+当 $x\ge3/4$，由中值定理
+$f(x)-f(1/2)\ge M(x-1/2)\ge M/4$。
+又 $f(1/2)\ge0$，故在
+$\boxed{[3/4,1]}$ 上结论成立。取 $f(x)=M(x-\tfrac12)$，
+则所有 $x<3/4$ 都有 $f(x)<M/4$，故 A、B、C 不能保证。选 D。
+\end{solution}
+
+\problem{第二章·综合选择（14）}{24}
+设 $f_1,f_2$ 有二阶连续导数，$f_1''(x)>0,f_2''(x)>0$。两曲线在 $(x_0,y_0)$ 处有公共切线 $y=g(x)$，且该点处 $y=f_1(x)$ 的曲率半径小于 $y=f_2(x)$ 的曲率半径。比较三曲线在 $x_0$ 邻域的大小。
+\par A. $g(x)\ge f_2(x)\ge f_1(x)$；B. $g(x)\ge f_1(x)\ge f_2(x)$；
+C. $f_1(x)\ge f_2(x)\ge g(x)$；D. $f_1(x)\ge g(x)\ge f_2(x)$。
+\end{tcolorbox}
+\begin{solution}
+公共切线意味着 $f_1(x_0)=f_2(x_0)=g(x_0)$、$f_1'(x_0)=f_2'(x_0)=g'(x_0)$。
+曲率半径 $\rho=(1+y'^2)^{3/2}/y''$；两曲线在该点斜率相同，$\rho_1<\rho_2$ 且二阶导数为正，故 $f_1''(x_0)>f_2''(x_0)>0$。
+差 $f_1-f_2$ 与 $f_2-g$ 在 $x_0$ 的函数值及一阶导数都为零，
+而两者二阶导数分别是 $f_1''(x_0)-f_2''(x_0)>0$ 与 $f_2''(x_0)>0$。
+Taylor 展开给出在充分小的去心邻域内 $f_1(x)>f_2(x)>g(x)$；
+在 $x_0$ 处三者相等。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/16-微分学综合选择原书22至24页.tex
+
+% >>> SOURCE chapters/高等数学/17-微分学综合填空原书24至25页.tex
+% 原书数学二物理PDF第24--25页：第二章微分学综合填空1--8。
+\section{第二章：一元函数微分学及其应用——综合填空题}
+
+\problem{第二章·综合填空（1）}{24}
+设
+\[
+f(x)=\prod_{j=1}^{100}
+\left[\tan\left(\frac\pi4x^j\right)-j\right],
+\]
+求 $f'(1)$。
+\end{tcolorbox}
+\begin{solution}
+设 $g_j(x)=\tan(\pi x^j/4)-j$。由于因子只有有限个，
+且 $x=1$ 时各正切的自变量均为 $\pi/4$，存在公共邻域使每个因子都可导。
+又 $g_j(1)=1-j$，故只有 $g_1(1)=0$。乘积求导时仅保留
+对 $g_1$ 求导的项，其中 $g_1'(1)=(\pi/4)\sec^2(\pi/4)=\pi/2$。
+由乘积求导，
+\[
+f'(1)=\frac\pi2\prod_{j=2}^{100}(1-j)
+=\boxed{-\frac\pi2\,99!}.
+\]
+\end{solution}
+
+\problem{第二章·综合填空（2）}{24}
+设 $f(x)=3x^2+kx^{-3}$（$x>0$）。若对任意 $x>0$ 都有 $f(x)\ge20$，求 $k$ 的最小值。
+\end{tcolorbox}
+\begin{solution}
+当 $k<0$ 时，$f(x)\to-\infty$（$x\to0^+$）；
+当 $k=0$ 时，$f(x)\to0$，两者都不能满足题设。故 $k>0$。
+此时 $f'(x)=3x^{-4}(2x^5-k)$，从负变正的唯一驻点满足
+$6x-3kx^{-4}=0$，即 $k=2x^5$。
+故驻点是全局最小点，且 $f_{\min}=3x^2+2x^2=5x^2=5(k/2)^{2/5}$。
+要求 $5(k/2)^{2/5}\ge20$，得
+$\boxed{k_{\min}=64}$。
+
+也可直接把原条件等价变换为
+\(k\ge x^3(20-3x^2)\) 对每个 \(x>0\) 成立。
+右侧的导数为 \(15x^2(4-x^2)\)，所以只在 \(x=2\) 取得最大值 \(64\)。
+这给出同一阈值，并说明取最小参数时仅在 \(x=2\) 处取等。
+\end{solution}
+
+\problem{第二章·综合填空（3）}{24}
+函数
+\[
+y=e^{-x}\left(1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}\right)
+\quad(n\text{ 为正奇数})
+\]
+的极大值为多少？
+\end{tcolorbox}
+\begin{solution}
+令 $S_n(x)=\sum_{j=0}^n x^j/j!$，则
+\[
+y'=e^{-x}(S_n'-S_n)=-\frac{x^n}{n!}e^{-x}.
+\]
+因 $n$ 为正奇数，$y'$ 在负半轴为正，在正半轴为负。因此 $x=0$ 是唯一极大值点，极大值为 $\boxed{y(0)=1}$。
+\end{solution}
+
+\problem{第二章·综合填空（4）}{24}
+已知 $f$ 在 $\mathbb R$ 上可导，且
+\[
+\lim_{x\to\infty}f'(x)=e,\qquad
+\lim_{x\to\infty}\left(\frac{x+k}{x-k}\right)^x
+=\lim_{x\to\infty}[f(x)-f(x-1)],
+\]
+求 $k$。
+\end{tcolorbox}
+\begin{solution}
+对任意固定的 $k$，当 $|x|>|k|$ 时，分子和分母同号，
+原式底数为正，可以取对数。由 $\ln(1+u)=u+O(u^2)$，
+\[
+x\ln\frac{x+k}{x-k}
+=x\left[\ln(1+k/x)-\ln(1-k/x)\right]\to2k,
+\]
+故左极限为 $e^{2k}$。
+由 Lagrange 中值定理，
+$f(x)-f(x-1)=f'(\xi_x)$，其中 $\xi_x\in(x-1,x)$，所以右极限为 $e$。
+同一对数展开在负无穷远处也成立，而 $\xi_x\in(x-1,x)$ 随 $x$
+趋向相同的无穷远端。因此无论按正无穷远还是两端共同极限理解原印记号，
+均得 $e^{2k}=e$，即 $\boxed{k=1/2}$。
+\end{solution}
+
+\problem{第二章·综合填空（5）}{24}
+设 $f$ 在 $\mathbb R$ 上连续，且 $f'(x)$ 的图形如原书图2-2，其中 $x=0$ 与 $x=x_5$ 为 $f'(x)$ 的铅直渐近线。求 $y=f(x)$ 极值点的个数和拐点的个数。
+\end{tcolorbox}
+\begin{solution}
+按图2-2读取 $f'$ 的符号：在 $x_1,x_3,x_4$ 处发生符号改变，在 $x=0$ 处由正变负；$x_6$ 处虽有 $f'(x_6)=0$，但不改变符号。因此 $f$ 有四个极值点（$x_1,0,x_3,x_4$）。
+拐点对应 $f'$ 单调性改变：图中 $x_2$ 处由减转增，$x_5$ 两侧由增转减，$x_6$ 处由减转增，共三个。
+答案为 $\boxed{4,\ 3}$。连续性保证可将 $f'$ 的分段单调结论延至
+接缝处的函数值。$x=0$ 两侧的 $f'$ 均递增，凹凸性不变。
+$x_5$ 两侧的 $f'$ 均为正，所以没有极值，而 $f'$ 由递增变为递减，
+图像由下凸变为上凸，故 $x_5$ 是拐点。
+\end{solution}
+
+\problem{第二章·综合填空（6）}{24}
+设 $f$ 在 $x=x_0$ 处可导且 $f(x_0)\ne0$，求
+\[
+\lim_{x\to\infty}
+\left[\frac{f(x_0+1/x)}{f(x_0)}\right]^x.
+\]
+\end{tcolorbox}
+\begin{solution}
+由可导性，
+\[
+\frac{f(x_0+1/x)}{f(x_0)}
+=1+\frac{f'(x_0)}{f(x_0)}\frac1x+o(1/x).
+\]
+记括号内的底数为 $1+u(x)$，其中 $u(x)=O(1/|x|)$，故充分大的
+$|x|$ 使底数为正。两端均有
+$x\ln(1+u(x))=xu(x)+O(|x|u(x)^2)\to f'(x_0)/f(x_0)$。
+取指数得 $\boxed{\exp(f'(x_0)/f(x_0))}$。
+\end{solution}
+
+\problem{第二章·综合填空（7）}{24--25}
+设 $y=f(x)$ 在 $x=x_0$ 处有三阶连续导数，
+$f'(x_0)=1,\ f''(x_0)=2,\ f'''(x_0)=3$，且有反函数 $x=g(y)$。令 $y_0=f(x_0)$，求 $g'''(y_0)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(x_0)=1$ 与连续性，$f'$ 在 $x_0$ 附近保持正值；
+反函数定理保证这一局部反函数具有三阶连续导数。
+写 $u=g(y)$，由 $f(g(y))=y$ 得
+\[
+g'(y)=\frac1{f'(u)},\qquad
+g''(y)=-\frac{f''(u)}{[f'(u)]^3}.
+\]
+再用链式法则求导，
+\[
+g'''(y)=\frac{3[f''(u)]^2-f'(u)f'''(u)}{[f'(u)]^5}.
+\]
+代入 $u=x_0$，得到 $\boxed{g'''(y_0)=9}$。
+
+令 \(t=y-y_0\)、\(h=g(y)-x_0\)。由原函数的 Taylor 展开，
+\(t=h+h^2+h^3/2+o(h^3)\)。
+写 \(h=t+A t^2+B t^3+o(t^3)\) 并代入，
+比较二次、三次项可得 \(A=-1\)、\(B=3/2\)。
+于是 \(g'''(y_0)=6B=9\)，与直接求导结果一致。
+\end{solution}
+
+\problem{第二章·综合填空（8）}{25}
+参数方程
+$x=t^2+1,\ y=4t-t^2\ (t\ge0)$ 确定 $y=f(x)$，求
+\[
+\lim_{n\to\infty}n\left[f\left(\frac{2n+1}{n}\right)-3\right].
+\]
+\end{tcolorbox}
+\begin{solution}
+由 $x=2+1/n$ 得 $t=\sqrt{1+1/n}\to1$，且 $f(2)=3$。
+参数导数
+\[
+f'(x)=\frac{dy/dt}{dx/dt}
+=\frac{4-2t}{2t}=\frac2t-1,
+\]
+故 $f'(2)=1$。于是原极限为
+$\lim_{n\to\infty}\frac{f(2+1/n)-f(2)}{1/n}
+=\boxed1$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/17-微分学综合填空原书24至25页.tex
+
+% >>> SOURCE chapters/高等数学/18-微分学综合解答与拓展原书25至27页.tex
+% 原书数学二物理PDF第25--27页：微分学综合解答1--26及拓展1--3。
+\section{第二章：一元函数微分学及其应用——综合解答与拓展}
+
+\problem{第二章·综合解答（1）}{25}
+设
+$f(x)=\begin{cases}ax^2+b\sin x+c,&x\le0,\\\ln(1+x),&x>0.\end{cases}$
+问 $a,b,c$ 为何值时，$f$ 在 $x=0$ 处一阶导数连续，但二阶导数不存在？
+\end{tcolorbox}
+\begin{solution}
+可导必连续，故 $c=0$。这时右导数为 $1$、左导数为 $b$，
+所以要求 $b=1$，且此时 $f'(0)=1$。两侧的 $f'(x)$
+分别为 $2ax+\cos x$（$x<0$）及 $1/(1+x)$（$x>0$），
+均趋于 $1$，一阶导数确实连续。
+计算 $[f'(x)-1]/x$，左极限为 $2a$，右极限为 $-1$。
+故二阶导数不存在当且仅当 $2a\ne-1$，
+答案为 $\boxed{b=1,\ c=0,\ a\ne-\frac12}$。
+
+若 \(a=-1/2\)，两边二阶差商相同，且左侧二阶导数
+\(-1-\sin x\) 与右侧二阶导数 \(-1/(1+x)^2\) 都趋于 \(-1\)。
+所以此时 \(f''\) 在零点连续，但 \(f''\) 的左右差商极限分别为 \(-1,2\)，
+三阶导数不存在。
+\end{solution}
+
+\problem{第二章·综合解答（2）}{25}
+设 $z=f[\varphi(x)+y^2]$，其中 $x,y$ 满足 $y+e^y=x$，$f,\varphi$ 均有二阶导数，求 $dz/dx$、$d^2z/dx^2$。
+\end{tcolorbox}
+\begin{solution}
+设 $G(y)=y+e^y$。它在实轴上严格递增，
+且在两端分别趋于 $-\infty$ 和 $+\infty$，故每个 $x$ 对应唯一 $y$。
+由 $G'(y)=1+e^y>0$，反函数可求两阶导数，得
+\[
+y'=\frac1{1+e^y},\qquad y''=-\frac{e^y}{(1+e^y)^3}.
+\]
+设 $u=\varphi(x)+y^2$。于是
+\[
+\begin{aligned}
+u'&=\varphi'(x)+\frac{2y}{1+e^y},\\
+u''&=\varphi''(x)+\frac{2}{(1+e^y)^2}-\frac{2ye^y}{(1+e^y)^3}.
+\end{aligned}
+\]
+所以 $\boxed{z'=f'(u)u'}$，$\boxed{z''=f''(u)(u')^2+f'(u)u''}$。
+\end{solution}
+
+\problem{第二章·综合解答（3）}{25}
+已知 $f$ 是周期为 $5$ 的连续函数，且在 $x=1$ 的某邻域
+$f(1+\sin x)-3f(1-\sin x)=8x+\alpha(x)$，
+其中 $\alpha(x)=o(x)$（$x\to0$），且 $f$ 在 $x=1$ 可导。求曲线在 $(6,f(6))$ 处的切线方程。
+\end{tcolorbox}
+\begin{solution}
+若按原印字面只要求等式在自变量 $x=1$ 附近成立，切线不唯一。
+例如任取常数 $C$，设
+$f_C(t)=C+1-\cos(2\pi(t-1)/5)$，其最小正周期为 $5$，
+且 $f_C(6)=C$、$f'_C(6)=0$。令 $\alpha(x)$ 在 $x=1$ 的邻域内等于
+$f_C(1+\sin x)-3f_C(1-\sin x)-8x$，在 $x=0$ 的一个不相交邻域内恒为 $0$。
+这样满足原印的两处局部条件，得到的切线 $y=C$ 随 $C$ 改变。
+\par 若原意是等式对充分小的 $x$ 成立（于是 $1\pm\sin x$ 落在
+$1$ 的邻域），则可按下列步骤得到确定的切线。
+令 $x\to0$，由连续性得 $-2f(1)=0$。令 $m=f'(1)$，则
+$f(1+\sin x)=m\sin x+o(x)$，
+$f(1-\sin x)=-m\sin x+o(x)$。
+代入并除以 $x$ 得 $4m=8$，故 $f'(1)=2$。由周期性，$f(6)=0$、$f'(6)=2$，切线为 $\boxed{y=2(x-6)}$。
+\end{solution}
+
+\problem{第二章·综合解答（4）}{25}
+设 $f(x)=nx(1-x)^n$（$n$ 为正整数），求 $f$ 在 $[0,1]$ 上的最大值 $M(n)$ 及其极限。
+\end{tcolorbox}
+\begin{solution}
+$f'(x)=n(1-x)^{n-1}[1-(n+1)x]$，唯一内部极大点为 $x=1/(n+1)$，端点函数值均为零。故
+\[
+\boxed{M(n)=\left(\frac n{n+1}\right)^{n+1}},\qquad
+\boxed{\lim_{n\to\infty}M(n)=e^{-1}}.
+\]
+\end{solution}
+
+\problem{第二章·综合解答（5）Ⅰ}{25}
+设 $f(x)=|x|^p\sin(1/x)$（$x\ne0$），$f(0)=0$。当 $p$ 为何值时 $f$ 在 $0$ 处连续？
+\end{tcolorbox}
+\begin{solution}
+若 $p>0$，则 $|f(x)|\le |x|^p\to0=f(0)$。
+若 $p\le0$，取 $x_n=(\pi/2+2n\pi)^{-1}\to0^+$，
+有 $f(x_n)=x_n^p$。当 $p=0$ 时此值恒为 $1$，
+当 $p<0$ 时趋于 $+\infty$。所以连续的充要条件为 $\boxed{p>0}$。
+\end{solution}
+
+\problem{第二章·综合解答（5）Ⅱ}{25}
+沿用上题，当 $p$ 为何值时 $f$ 在 $0$ 处可导？
+\end{tcolorbox}
+\begin{solution}
+差商为 $|x|^p\sin(1/x)/x$。当 $p>1$ 时，其绝对值不超过
+$|x|^{p-1}$，故 $f'(0)=0$。当 $p\le1$ 时，分别取
+$x_n=(\pi/2+2n\pi)^{-1}$ 和 $u_n=(2n\pi)^{-1}$，
+差商在前一列为 $x_n^{p-1}$，在后一列恒为零。
+前者恒为 $1$（$p=1$）或趋于无穷（$p<1$），所以不可导。
+充要条件为 $\boxed{p>1}$。
+\end{solution}
+
+\problem{第二章·综合解答（5）Ⅲ}{25}
+沿用上题，当 $p$ 为何值时 $f'(x)$ 在 $0$ 处连续？
+\end{tcolorbox}
+\begin{solution}
+先由上一问知 $p>1$ 才有 $f'(0)=0$。对 $x\ne0$，
+\[
+f'(x)=p\,\operatorname{sgn}(x)|x|^{p-1}\sin(1/x)
+-|x|^{p-2}\cos(1/x).
+\]
+若 $p>2$，两项均趋零。若 $1<p\le2$，取
+$x_n=(2n\pi)^{-1}$，则 $f'(x_n)=-x_n^{p-2}$。
+该值恒为 $-1$（$p=2$）或趋于 $-\infty$（$1<p<2$），
+均不能趋于 $f'(0)=0$。所以充要条件是 $\boxed{p>2}$。
+\end{solution}
+
+\problem{第二章·综合解答（6）Ⅰ}{25}
+设 $f$ 在 $[0,1]$ 上二阶可导，且
+$\lim_{x\to0^+}f(x)/x=\lim_{x\to1^-}f(x)/(x-1)=1$。证明至少存在 $\xi\in(0,1)$ 使 $f(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+连续性给 $f(0)=f(1)=0$。充分靠近 $0$ 的正侧，$f(x)/x>0$，故 $f(x)>0$；充分靠近 $1$ 的左侧，$f(x)/(x-1)>0$，故 $f(x)<0$。由介值定理，存在 $\boxed{\xi\in(0,1)}$ 使 $f(\xi)=0$。
+\end{solution}
+
+\problem{第二章·综合解答（6）Ⅱ}{25}
+沿用上题条件，证明至少存在 $\eta\in(0,1)$ 使 $f''(\eta)=f(\eta)$。
+\end{tcolorbox}
+\begin{solution}
+令 $h=f''-f$。由题设 $f(0)=f(1)=0$，且 $f'_+(0)=f'_-(1)=1$。设
+$U=e^x(f'-f)$、$V=e^{-x}(f'+f)$。
+则 $U(1)-U(0)=e-1>0$，$V(1)-V(0)=e^{-1}-1<0$。
+由中值定理，存在 $x_1,x_2\in(0,1)$ 使 $U'(x_1)>0$、$V'(x_2)<0$。因 $U'=e^xh$，得 $h(x_1)>0$，从而 $V'(x_1)=e^{-x_1}h(x_1)>0$；同时 $V'(x_2)<0$。
+而 $V'$ 是函数 $V$ 的导数，具有 Darboux 介值性，故存在 $\boxed{\eta\in(0,1)}$ 使 $V'(\eta)=0$，即 $h(\eta)=0$。
+\end{solution}
+
+\problem{第二章·综合解答（7）}{25}
+设 $f,g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $f(a)=g(b)=0$。证明存在 $\xi\in(a,b)$ 使
+$f'(\xi)\int_\xi^b g(t)\,dt+g'(\xi)\int_a^\xi f(t)\,dt=0$。
+\end{tcolorbox}
+\begin{solution}
+令
+\[
+H(x)=f(x)\int_x^b g(t)\,dt+g(x)\int_a^x f(t)\,dt.
+\]
+端点条件给 $H(a)=H(b)=0$。求导时交叉项抵消：
+\[
+H'(x)=f'(x)\int_x^b g(t)\,dt+g'(x)\int_a^x f(t)\,dt.
+\]
+Rolle 定理给某 $\boxed{\xi\in(a,b)}$ 使 $H'(\xi)=0$。
+\end{solution}
+
+\problem{第二章·综合解答（8）}{25}
+在 $x=0$ 的右邻域，用 $e+ax+bx^2$ 近似 $f(x)=(1+x)^{1/x}$，使误差为比 $x^2$ 高阶的无穷小，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+\[
+\ln f(x)=\frac{\ln(1+x)}x=1-\frac x2+\frac{x^2}3+O(x^3).
+\]
+故
+\[
+f(x)=e\exp\left(-\frac x2+\frac{x^2}3+O(x^3)\right)
+=e\left(1-\frac x2+\frac{11}{24}x^2+O(x^3)\right).
+\]
+二次项系数来自指数展开的 $1/3+(-1/2)^2/2=11/24$。
+若误差为 $o(x^2)$，逐次除以 $x$、$x^2$ 并取右极限，迫使
+$\boxed{a=-e/2,\ b=11e/24}$。取此二值后，余项为 $O(x^3)=o(x^2)$。
+\end{solution}
+
+\problem{第二章·综合解答（9）Ⅰ}{25}
+设 $f$ 在 $[a,b]$ 上可导。证明：若 $f'_+(a)f'_-(b)<0$，则存在 $\xi\in(a,b)$ 使 $f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+若 $f'_+(a)>0$、$f'_-(b)<0$，则靠近两端的内部函数值分别严格大于相应端点值，故连续函数在闭区间上的最大值必在内部取得，Fermat 定理给 $f'(\xi)=0$。若端点导数符号相反且次序相反，同理内部取得最小值。
+\end{solution}
+
+\problem{第二章·综合解答（9）Ⅱ}{25}
+沿用上题，证明对严格介于 $f'_+(a)$ 与 $f'_-(b)$ 之间的每个实数 $\mu$，存在 $\xi\in(a,b)$ 使 $f'(\xi)=\mu$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=f(x)-\mu x$。因 $\mu$ 严格介于两个端点单侧导数，$g'_+(a)$ 与 $g'_-(b)$ 异号。由上一问，存在 $\xi\in(a,b)$ 使 $g'(\xi)=0$，即 $\boxed{f'(\xi)=\mu}$。
+\end{solution}
+
+\problem{第二章·综合解答（10）}{25}
+设 $f$ 在 $[a,b]$ 上有二阶导数，$f(a)=f(b)=0$，且 $f'_+(a)f'_-(b)>0$。证明在 $(a,b)$ 内存在两点 $\xi,\eta$，使 $f(\xi)=0,\ f''(\eta)=0$。
+\end{tcolorbox}
+\begin{solution}
+若两端导数均正，则靠近 $a$ 时 $f>0$，靠近 $b$ 时 $f<0$；若均负，符号相反。介值定理给内部零点 $\xi$。于是 $f(a)=f(\xi)=f(b)=0$。分别在 $[a,\xi]$、$[\xi,b]$ 用 Rolle 定理，得两个不同点 $u<v$ 使 $f'(u)=f'(v)=0$；再对 $f'$ 在 $[u,v]$ 用 Rolle 定理，得 $\eta\in(u,v)$ 使 $f''(\eta)=0$。
+
+上述证明允许 \(\xi=\eta\)。若把题意读成两点必须相异，这一加强要求一般不成立。
+例如 \(f(x)=x(x-\tfrac12)(x-1)\) 在 \([0,1]\) 满足题设，
+且 \(f'_+(0)=f'_-(1)=1/2>0\)。
+其唯一内部零点为 \(1/2\)，而 \(f''(x)=6x-3\) 也只在 \(1/2\) 为零。
+\end{solution}
+
+\problem{第二章·综合解答（11）}{26}
+设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，且对任意 $x_1<x_2$，
+$f((x_1+x_2)/2)\ge[f(x_1)+f(x_2)]/2$。证明存在 $\xi_1<\xi_2$ 使 $f'(\xi_1)\ge f'(\xi_2)$。
+\end{tcolorbox}
+\begin{solution}
+任取 $0<u<v<1$，记 $m=(u+v)/2$。由题给中点不等式，
+$f(m)-f(u)\ge f(v)-f(m)$。
+在 $[u,m]$、$[m,v]$ 分别应用中值定理，存在
+$\xi_1\in(u,m)$、$\xi_2\in(m,v)$，使
+\[
+f'(\xi_1)=\frac{f(m)-f(u)}{m-u}\ge
+\frac{f(v)-f(m)}{v-m}=f'(\xi_2).
+\]
+两区间的长度相等，且 $\xi_1<\xi_2$，即得结论。
+
+更一般地，先迭代中点不等式，在每个二进有理数 \(\lambda\in[0,1]\) 处得到
+\[
+f((1-\lambda)u+\lambda v)\ge (1-\lambda)f(u)+\lambda f(v).
+\]
+归纳时偶分子沿用前层，奇分子对应相邻两点的中点。
+由连续性，上式对所有 \(\lambda\in[0,1]\) 成立。
+对任意 \(0<u<v<1\)，分别让插值点趋向 \(u\) 与 \(v\)，
+即得 \(f'(u)\ge[f(v)-f(u)]/(v-u)\ge f'(v)\)。
+因此题目所要求的导数次序实际上对任意有序内点都成立。
+\end{solution}
+
+\problem{第二章·综合解答（12）}{26}
+设 $f$ 在 $[0,+\infty)$ 上二阶可导，$f(0)=0$、$f'_+(0)<0$，且 $f''(x)\ge M>0$（$x>0$）。证明 $f(x)=0$ 在 $(0,+\infty)$ 内有且仅有一个实根。
+\end{tcolorbox}
+\begin{solution}
+由 $f'_+(0)<0$，充分小的正 $x$ 有 $f(x)<0$。令 $h(x)=f(x)-f'_+(0)x-Mx^2/2$。由 $h''\ge0$、$h'_+(0)=0$ 和中值定理得 $h(x)\ge h(0)=0$。于是
+$f(x)\ge f'_+(0)x+\frac M2x^2\to+\infty$，故至少有一正根。
+若有两个不同正根，加上 $0$ 即有三个零点。Rolle 定理将给出两个不同的 $f'$ 零点，与 $f'$ 严格递增矛盾。
+\end{solution}
+
+\problem{第二章·综合解答（13）Ⅰ}{26}
+设 $f$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，$f(x)\ne0$（原印未注明此条件的适用范围），且 $\lim_{x\to0^-}f(x+1)/x$ 存在。证明存在 $\xi\in(0,1)$ 使
+$\dfrac{1-e}{e\int_0^1f(t)\,dt}=-\dfrac1{e^\xi f(\xi)}$。
+\end{tcolorbox}
+\begin{solution}
+有限极限迫使 $f(1)=0$，所以非零条件若包含端点 $1$，就会矛盾。
+以下按 $f(x)\ne0$ 对 $0<x<1$ 成立证明。由连续性和介值定理，
+$f$ 在 $(0,1)$ 上保持同一严格符号，两端由连续性至多取零，
+因此 $\int_0^1 f(t)\,dt\ne0$。令
+$F(x)=\int_0^x f(t)\,dt$、$G(x)=1-e^{-x}$。
+由 Cauchy 中值定理，存在 $\xi\in(0,1)$ 使
+\[
+\frac{\int_0^1f(t)\,dt}{1-e^{-1}}
+=\frac{F'(\xi)}{G'(\xi)}=e^\xi f(\xi).
+\]
+因为 $f(\xi)\ne0$，可取倒数并整理得到原式。
+\end{solution}
+
+\problem{第二章·综合解答（13）Ⅱ}{26}
+沿用上一问，证明存在 $\eta\in(0,1)$ 使
+$e\int_0^1f(t)\,dt=(e-1)e^\xi(\xi-1)f'(\eta)$。
+\end{tcolorbox}
+\begin{solution}
+上一问给
+$e\int_0^1f(t)\,dt=(e-1)e^\xi f(\xi)$。
+又 $f(1)=0$，在 $[\xi,1]$ 用 Lagrange 中值定理，存在 $\eta\in(\xi,1)$ 使
+$f(\xi)=(\xi-1)f'(\eta)$。代入即得。
+\end{solution}
+
+\problem{第二章·综合解答（14）Ⅰ}{26}
+设 $f$ 在 $[0,1]$ 上有二阶导数，$|f(x)|\le a$、$|f''(x)|\le b$，$c\in(0,1)$。写出 $f(x)$ 在 $x=c$ 处带 Lagrange 余项的一阶 Taylor 公式。
+\end{tcolorbox}
+\begin{solution}
+对 $x\in[0,1]$ 且 $x\ne c$，存在严格介于 $c,x$ 之间的 $\theta$，使
+\[
+\boxed{f(x)=f(c)+f'(c)(x-c)+\frac12f''(\theta)(x-c)^2}.
+\]
+$x=c$ 时各增量项为零，等式直接成立。
+\end{solution}
+
+\problem{第二章·综合解答（14）Ⅱ}{26}
+沿用上一问条件，证明 $|f'(c)|\le2a+\dfrac b2$。
+\end{tcolorbox}
+\begin{solution}
+分别在 $x=0,1$ 使用 Taylor 公式并相减：
+\[
+f(1)-f(0)=f'(c)+\frac12f''(\theta_1)(1-c)^2-\frac12f''(\theta_0)c^2.
+\]
+故
+\[
+|f'(c)|\le2a+\frac b2[(1-c)^2+c^2]\le2a+\frac b2.
+\]
+\end{solution}
+
+\problem{第二章·综合解答（15）Ⅰ}{26}
+设 $f(x)=\displaystyle\int_0^x\frac{dt}{1+t^2}+\int_0^{1/x}\frac{dt}{1+t^2}$（$x>0$），证明 $f(x)=\pi/2$。
+\end{tcolorbox}
+\begin{solution}
+$f(x)=\arctan x+\arctan(1/x)$，对 $x>0$ 两角互余，故 $\boxed{f(x)=\pi/2}$。
+\end{solution}
+
+\problem{第二章·综合解答（15）Ⅱ}{26}
+证明当 $x\ge1$ 时，
+$\arctan x-\frac12\arccos\frac{2x}{1+x^2}=\frac\pi4$。
+\end{tcolorbox}
+\begin{solution}
+令 $\theta=\arctan x\in[\pi/4,\pi/2)$，则
+$\frac{2x}{1+x^2}=\sin2\theta=\cos(2\theta-\pi/2)$，
+且 $2\theta-\pi/2\in[0,\pi/2)$。
+故反余弦值为 $2\theta-\pi/2$，代入得 $\boxed{\pi/4}$。
+\end{solution}
+
+\problem{第二章·综合解答（16）}{26}
+设 $f$ 有二阶连续导数，且
+$(x-1)f''(x)=1-e^{1-x}+2(x-1)f'(x)$。
+证明若 $x=x_0$ 是 $f$ 的极值点，则 $f$ 在 $x_0$ 处取得极小值。
+\end{tcolorbox}
+\begin{solution}
+极值点满足 $f'(x_0)=0$。若 $x_0\ne1$，
+令 $h=x_0-1$。由于
+$f''(x_0)=(1-e^{-h})/h=\int_0^1 e^{-th}\,dt>0$，
+可同时覆盖 $x_0$ 位于 $1$ 两侧的情形。
+若 $x_0=1$，将原式在 $x\ne1$ 时除以 $x-1$，令 $x\to1$，由 $f',f''$ 连续得 $f''(1)=1+2f'(1)=1>0$。故均有 $f''(x_0)>0$，为严格极小值点。
+
+定义 \(A(x)=\int_0^1 e^{-t(x-1)}\,\mathrm dt>0\)，包括 \(x=1\) 处的连续值 \(1\)。
+原关系除以 \(x-1\) 后，在 \(1\) 处由连续性补齐，得到 \(f''-2f'=A\)。
+故 \((e^{-2x}f')'=e^{-2x}A(x)>0\)。
+这说明 \(f'\) 至多有一个零点；若零点存在，\(f'\) 在它之前为负、之后为正。
+\end{solution}
+
+\problem{第二章·综合解答（17）}{26}
+求椭圆 $x^2-xy+y^2=3$ 上纵坐标最大和最小的点。
+\end{tcolorbox}
+\begin{solution}
+视为关于 $x$ 的二次方程，判别式
+$\Delta=y^2-4(y^2-3)=12-3y^2\ge0$，
+故 $|y|\le2$。端点 $y=\pm2$ 时 $x=y/2$，故最高点 $\boxed{(1,2)}$，最低点 $\boxed{(-1,-2)}$。
+\end{solution}
+
+\problem{第二章·综合解答（18）Ⅰ}{26}
+曲线 $y=1/\sqrt{x}$ 的一条切线与两坐标轴围成三角形 $D$。设切点横坐标为 $a>0$，求切线方程和三角形面积。
+\end{tcolorbox}
+\begin{solution}
+切点 $(a,a^{-1/2})$，斜率 $-1/(2a^{3/2})$。切线为
+$\boxed{y=(3a-x)/(2a^{3/2})}$。
+两轴截距为 $3/(2\sqrt a)$、$3a$，所以
+$\boxed{S_D=9\sqrt a/4}$。
+\end{solution}
+
+\problem{第二章·综合解答（18）Ⅱ}{26}
+沿用上一问，当切点沿曲线趋于无穷远时，三角形面积如何变化？
+\end{tcolorbox}
+\begin{solution}
+切点为 $(a,a^{-1/2})$，它到原点的距离平方为 $a^2+a^{-1}$。
+其趋于无穷远有两个端向：
+\[
+a\to+\infty:\quad S_D(a)=\tfrac94\sqrt a\to+\infty,\qquad
+a\to0^+:\quad S_D(a)\to0.
+\]
+若沿曲线向右远离，则面积增大；若沿曲线向上远离，则面积减小。
+只给出到原点的距离趋于无穷，面积没有唯一的极限。
+\end{solution}
+
+\problem{第二章·综合解答（19）}{26}
+设 $f(x)=\arctan x$，求 $f^{(n)}(0)$。
+\end{tcolorbox}
+\begin{solution}
+\[
+\arctan x=\sum_{j=0}^\infty\frac{(-1)^j x^{2j+1}}{2j+1}\quad(|x|<1).
+\]
+故偶数阶导数为零；若 $n=2j+1$，则
+$\boxed{f^{(n)}(0)=(-1)^j(2j)!}$。
+\end{solution}
+
+\problem{第二章·综合解答（20）Ⅰ}{26}
+设 $f(x)=a_1\sin x+a_2\sin2x+\cdots+a_n\sin nx$，求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+逐项求导并令 $x=0$，得
+$\boxed{f'(0)=a_1+2a_2+\cdots+na_n}$。
+\end{solution}
+
+\problem{第二章·综合解答（20）Ⅱ}{26}
+沿用上一问，若 $|f(x)|\le|\sin x|$，证明 $|a_1+2a_2+\cdots+na_n|\le1$。
+\end{tcolorbox}
+\begin{solution}
+由导数定义，
+\[
+|f'(0)|=\lim_{x\to0}|f(x)/x|
+\le\lim_{x\to0}|\sin x|/|x|=1.
+\]
+所以所证不等式成立。
+\end{solution}
+
+\problem{第二章·综合解答（21）}{26}
+已知 $f(x)$ 可导，证明曲线 $y=f(x)$（$f(x)>0$）与曲线 $y=f(x)\sin x$ 在交点处相切。
+\end{tcolorbox}
+\begin{solution}
+交点满足 $f(x)=f(x)\sin x$。因 $f(x)>0$，故 $\sin x=1$、$\cos x=0$。两曲线导数分别为 $f'(x)$ 与 $f'(x)\sin x+f(x)\cos x$，在交点处相同，故切线相同。
+\end{solution}
+
+\problem{第二章·综合解答（22）}{26}
+确定 $k$，使方程 $x^3+2x^2+x=k$ 有三个不同实根。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=x^3+2x^2+x$，则 $g'(x)=(3x+1)(x+1)$。
+因此 $g$ 在 $(-\infty,-1)$、$(-1,-1/3)$、$(-1/3,\infty)$
+依次严格增、减、增，三个开区间的值域依次为
+$(-\infty,0)$、$(-4/27,0)$、$(-4/27,\infty)$。
+当 $-4/27<k<0$ 时每个开区间各有一个根；在两个边界值处，
+恰有一个驻点根及另一个根；超出闭区间时仅有一个根。
+所以所求为 $\boxed{-4/27<k<0}$。
+\end{solution}
+
+\problem{第二章·综合解答（23）}{26--27}
+设 $R=R(x)$ 是抛物线 $y=\sqrt x$（$x\ge1$）上一点的曲率半径，$s=s(x)$ 是从 $A(1,1)$ 到该点的弧长。计算
+$3R\dfrac{d^2R}{ds^2}-(\dfrac{dR}{ds})^2$。
+\end{tcolorbox}
+\begin{solution}
+\[
+R=\frac{(1+y'^2)^{3/2}}{|y''|}
+=\frac{(4x+1)^{3/2}}2,\quad
+\frac{ds}{dx}=\frac{\sqrt{4x+1}}{2\sqrt x}.
+\]
+因 $ds/dx>0$，可以用弧长作局部参数。由 $dR/dx=3\sqrt{4x+1}$，
+\[
+\frac{dR}{ds}=\frac{dR/dx}{ds/dx}=6\sqrt x,\qquad
+\frac{d^2R}{ds^2}=\frac{d(6\sqrt x)/dx}{ds/dx}
+=\frac6{\sqrt{4x+1}}.
+\]
+代入得 $9(4x+1)-36x=\boxed9$。
+当 $x=1$（$s=0$）时按定义域取右导数，同一公式成立。
+\end{solution}
+
+\problem{第二章·综合解答（24）}{27}
+设 $f$ 有二阶连续导数，$f(0)=f'(0)=0$、$f''(0)>0$。$u=u(x)$ 是曲线在 $(x,f(x))$ 处切线在 $x$ 轴上的截距，求 $\lim_{x\to0}x/u(x)$。
+\end{tcolorbox}
+\begin{solution}
+记 $c=f''(0)>0$，则 $f(x)=cx^2/2+o(x^2)$、$f'(x)=cx+o(x)$。
+因此在充分小的去心邻域内 $f'(x)\ne0$，切线与 $x$ 轴交于唯一一点，
+其横坐标 $u=x-f(x)/f'(x)=x/2+o(x)$。
+所以 $u/x\to1/2$，取倒数得 $\boxed{\lim x/u=2}$。
+\end{solution}
+
+\problem{第二章·综合解答（25）}{27}
+设 $f$ 在 $x_0$ 的某邻域有定义。证明：$f$ 在 $x_0$ 可导的充分必要条件是存在在 $x_0$ 连续的函数 $g$，使
+$f(x)-f(x_0)=(x-x_0)g(x)$。
+\end{tcolorbox}
+\begin{solution}
+若 $f$ 可导，令 $x\ne x_0$ 时 $g(x)=[f(x)-f(x_0)]/(x-x_0)$，并令 $g(x_0)=f'(x_0)$，则 $g$ 在 $x_0$ 连续。反之，上式给差商等于 $g(x)$，由连续性趋于 $g(x_0)$，故 $f'(x_0)=g(x_0)$ 存在。
+\end{solution}
+
+\problem{第二章·综合解答（26）}{27}
+证明方程 $\displaystyle\sum_{k=0}^{2n+1}\frac{x^k}{k!}=0$（$n\in\mathbb N^+$）有且仅有一个实根。
+\end{tcolorbox}
+\begin{solution}
+令 $P(x)=\sum_{k=0}^{2n+1}x^k/k!$，则
+$P'(x)=\sum_{k=0}^{2n}x^k/k!$。
+$x\ge0$ 时显然为正；$x<0$ 时，由 $e^x$ 的 $2n$ 次 Taylor 公式，余项 $e^\theta x^{2n+1}/(2n+1)!<0$，故 $P'(x)>e^x>0$。所以 $P$ 严格递增。又 $P$ 是奇数次首项系数为正的多项式，两端分别趋于 $-\infty,+\infty$，恰有一个实根。
+\end{solution}
+
+\problem{第二章·拓展解答（1）}{27}
+已知 $f$ 在 $[0,+\infty)$ 上有二阶连续导数，$f(0)=f'(0)=0$、$f''(x)>0$。$F(x)$ 是曲线在 $(x,f(x))$ 处切线在 $x$ 轴上的截距（$x>0$），求 $\lim_{x\to0^+}[F(x)+F'(x)]$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(0)=0$、$f''>0$ 和中值定理，对 $x>0$ 有 $f'(x)>0$，
+所以切线有唯一的横轴截距 $F=x-f/f'$。用商法则得
+$F'=ff''/(f')^2$。记 $c=f''(0)>0$，Taylor 展开得
+$f=cx^2/2+o(x^2)$、$f'=cx+o(x)$、$f''\to c$。
+所以 $F\to0$、$F'\to1/2$，极限为 $\boxed{1/2}$。
+\end{solution}
+
+\problem{第二章·拓展解答（2）Ⅰ}{27}
+设 $f$ 在 $[a,b]$ 上有二阶连续导数，$f(a)=f(b)=0$，$M=\max_{[a,b]}|f''|$。证明
+$\max|f(x)|\le M(b-a)^2/8$。
+\end{tcolorbox}
+\begin{solution}
+固定 $x\in(a,b)$，令 $C=f(x)/[(x-a)(x-b)]$，$h(t)=f(t)-C(t-a)(t-b)$。则 $h(a)=h(x)=h(b)=0$。两次 Rolle 定理给某 $\xi$ 使 $h''(\xi)=0$，故 $f(x)=\frac12f''(\xi)(x-a)(x-b)$。于是
+$|f(x)|\le\frac M2(x-a)(b-x)\le\boxed{M(b-a)^2/8}$。
+
+令 \(Q(x)=M(x-a)(b-x)/2\)。因 \(Q''=-M\)，
+\(f-Q\) 为凸函数、\(f+Q\) 为凹函数，且两者在端点均为零。
+由弦线比较，\(-Q\le f\le Q\)。
+若 \(M>0\) 且全区间上界取等，取等点必须是中点，
+并在该点有 \(f-Q=0\) 或 \(f+Q=0\)。
+凸函数在两端及内点均为零时必处处为零：
+它在区间上不大于零，若某点严格小于零，连接该点和另一端点的弦
+将在所给内点处给出严格负的上界。对凹函数取相反数同理。
+所以取等恰对应 \(f=\pm Q\)，常数 \(1/8\) 最佳。
+\end{solution}
+
+\problem{第二章·拓展解答（2）Ⅱ}{27}
+沿用上一问，证明 $\max_{[a,b]}|f'(x)|\le M(b-a)/2$。
+\end{tcolorbox}
+\begin{solution}
+由端点值相等，$\int_a^b f'(t)\,dt=0$。故
+\[
+f'(x)=\frac1{b-a}\int_a^b[f'(x)-f'(t)]\,dt.
+\]
+由 $|f''|\le M$，$|f'(x)-f'(t)|\le M|x-t|$，从而
+\[
+|f'(x)|\le\frac M{b-a}\int_a^b|x-t|dt
+=\frac M{2(b-a)}[(x-a)^2+(b-x)^2]
+\le\boxed{\frac M2(b-a)}.
+\]
+
+当 \(M>0\) 时，最后一步取等只可能在 \(x=a\) 或 \(x=b\)。
+若取等，例如在 \(a\)，积分估计的两次取等要求
+\(f'(a)-f'(t)\) 同号，且其绝对值等于 \(M(t-a)\)。
+这些条件由连续性对全区间成立，故 \(f'(t)=f'(a)\pm M(t-a)\)。
+结合 \(\int_a^b f'=0\)，可得 \(f(x)=\pm M(x-a)(b-x)/2\)；
+在 \(b\) 的论证相同。这两个抛物线确实取等，故常数 \(1/2\) 最佳。
+\end{solution}
+
+\problem{第二章·拓展解答（3）}{27}
+设 $f$ 在 $[a,b]$ 上有连续导数，$f'(x)>0$，且 $f(f(x))$ 有定义。证明存在 $\xi\in(a,b)$ 使
+$f(f(b))-f(f(a))=[f'(\xi)]^2(b-a)$。
+\end{tcolorbox}
+\begin{solution}
+按原题通常的定义域理解，$f$ 在 $[a,b]$ 上取值仍落在其定义域 $[a,b]$，故 $[f(a),f(b)]\subset[a,b]$。因 $f'>0$，$f$ 严格递增。先在 $[a,b]$ 用 Lagrange 中值定理，得 $f(b)-f(a)=f'(\xi_1)(b-a)$。再在 $[f(a),f(b)]$ 用中值定理，得
+$f(f(b))-f(f(a))=f'(\xi_2)[f(b)-f(a)]$。
+故左端为 $f'(\xi_1)f'(\xi_2)(b-a)$。因 $f'$ 连续且正，几何平均值 $\sqrt{f'(\xi_1)f'(\xi_2)}$ 介于两者之间；由介值定理存在 $\xi$ 使 $f'(\xi)$ 等于该几何平均，得所证。
+\par 若允许 $f$ 的定义域更大，而仅假定复合函数有定义，
+则须另加 $f([a,b])\subseteq[a,b]$ 之类的条件。取 $[a,b]=[0,1]$，
+在全实轴定义 $f(x)=x+2+[\max(x-1,0)]^2$。
+此时 $f'(x)=1$（$0\le x\le1$），但
+$f(f(1))-f(f(0))=f(3)-f(2)=9-5=4$，
+而对任意 $\xi\in(0,1)$，$[f'(\xi)]^2(b-a)=1$。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/18-微分学综合解答与拓展原书25至27页.tex

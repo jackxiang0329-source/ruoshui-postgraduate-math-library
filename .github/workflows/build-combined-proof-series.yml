@@ -1,0 +1,110 @@
+name: Build combined original and expansion proof books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/calculus-proof-examples-500/chapters/**'
+      - 'books/calculus-proof-examples-500/main.tex'
+      - 'books/linear-algebra-probability-proof-examples-500/chapters/**'
+      - 'books/linear-algebra-probability-proof-examples-500/main.tex'
+      - 'books/gaoshu-zhengming-1000/main.tex'
+      - 'books/gaoshu-zhengming-1000/original-chapters.tex'
+      - 'books/gaoshu-zhengming-1000/chapters/**'
+      - 'books/gaoshu-zhengming-1000/extension-topics.tex'
+      - 'books/gaoshu-zhengming-1000/appendix.*'
+      - 'books/gaoshu-zhengming-1000/classification.csv'
+      - 'books/xiandai-gaitong-zhengming-1000/main.tex'
+      - 'books/xiandai-gaitong-zhengming-1000/original-chapters.tex'
+      - 'books/xiandai-gaitong-zhengming-1000/chapters/**'
+      - 'books/xiandai-gaitong-zhengming-1000/extension-topics.tex'
+      - 'books/xiandai-gaitong-zhengming-1000/appendix.*'
+      - 'books/xiandai-gaitong-zhengming-1000/classification.csv'
+      - 'tools/latex/elegantbook.cls'
+      - 'tools/latex/proof-legacy-compat.tex'
+      - 'tools/latex/proof-reader-style.tex'
+      - 'tools/latex/proof-reader-smoke.tex'
+      - 'tools/build_proof_reader_expansions.py'
+      - 'tools/build_proof_books.py'
+      - 'tools/check_proof_books.py'
+      - '.github/workflows/build-combined-proof-series.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proof-combined-main
+  cancel-in-progress: false
+
+jobs:
+  check-and-typeset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate reader topics from immutable proof source files
+        run: python3 tools/build_proof_reader_expansions.py
+
+      - name: Audit original chapter pairs, unchanged extension and exam appendix
+        run: |
+          set -euo pipefail
+          python3 tools/check_proof_books.py
+
+      - name: Install XeLaTeX and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended \
+            fonts-noto-cjk fonts-noto-core poppler-utils
+
+      - name: XeLaTeX font, internal hyperlink and heading smoke test
+        run: |
+          xelatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname=proof-reader-smoke -output-directory=/tmp tools/latex/proof-reader-smoke.tex > /tmp/proof-reader-smoke.log
+          xelatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname=proof-reader-smoke -output-directory=/tmp tools/latex/proof-reader-smoke.tex >> /tmp/proof-reader-smoke.log
+          pdftotext /tmp/proof-reader-smoke.pdf - | grep -q '积分不等式'
+
+      - name: Compile the two combined editions, two passes each
+        run: |
+          set -euo pipefail
+          for book in gaoshu-zhengming-1000 xiandai-gaitong-zhengming-1000; do
+            (
+              cd "books/$book"
+              work="$RUNNER_TEMP/proof-$book"
+              mkdir -p "$work"
+              xelatex -interaction=nonstopmode -halt-on-error -file-line-error \
+                -jobname="combined" -output-directory="$work" main.tex \
+                > "$work/combined-pass1.log"
+              xelatex -interaction=nonstopmode -halt-on-error -file-line-error \
+                -jobname="combined" -output-directory="$work" main.tex \
+                > "$work/combined-pass2.log"
+              test -s "$work/combined.pdf"
+              pdftotext "$work/combined.pdf" "$work/combined-extracted.txt"
+              grep -q '原书习题及解析' "$work/combined-extracted.txt"
+              grep -q '扩展证明题' "$work/combined-extracted.txt"
+              grep -q '历年真题' "$work/combined-extracted.txt"
+              pdfinfo "$work/combined.pdf" | grep '^Pages:'
+            )
+          done
+
+      - name: Commit reader PDFs and generated thematic chapter sources
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$RUNNER_TEMP/proof-gaoshu-zhengming-1000/combined.pdf" "books/gaoshu-zhengming-1000/高等数学证明题-合订版.pdf"
+          cp "$RUNNER_TEMP/proof-xiandai-gaitong-zhengming-1000/combined.pdf" "books/xiandai-gaitong-zhengming-1000/线性代数与概率统计证明题-合订版.pdf"
+          git add -- \
+            books/gaoshu-zhengming-1000/extension-topics.tex \
+            books/xiandai-gaitong-zhengming-1000/extension-topics.tex \
+            "books/gaoshu-zhengming-1000/高等数学证明题-合订版.pdf" \
+            "books/xiandai-gaitong-zhengming-1000/线性代数与概率统计证明题-合订版.pdf"
+          if ! git diff --cached --quiet; then
+            git commit -m "Compile both combined original-plus-extension proof books [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,623 @@
+% >>> SOURCE chapters/高等数学/20-强化篇微分学概念物理58至60页-仅题目.tex
+% 2025张宇1000题数学二：强化篇一元函数微分学概念，原PDF物理58—60页。
+% 原书1—22题，含6(1)(2),10(1)(2),11(1)(2)共25份原生TeX题干，新增解析0。
+\section{强化篇第3章 一元函数微分学的概念}
+\problem{强化高数第3章·1}{58}
+下列函数中，在 $x=0$ 处不可导的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(x)=|x|\tan|x|$
+\item $f(x)=|x|\tan\sqrt{|x|}$
+\item $f(x)=\sqrt{\cos|x|}$
+\item $f(x)=\cos\sqrt{|x|}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+分别在零点作等价展开。
+(A) \(|x|\tan|x|\sim x^2\)，差商趋0；
+(B) \(|x|\tan\sqrt{|x|}\sim|x|^{3/2}\)，差商亦趋0；
+(C) \(\sqrt{\cos|x|}=\sqrt{\cos x}=1-\frac14x^2+O(x^4)\)，在零点可导；
+(D) \(\cos\sqrt{|x|}=1-\frac12|x|+O(x^2)\)，
+其右导数为 \(-1/2\)、左导数为 \(1/2\)，不相等。
+故不可导者为 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·2}{58}
+设函数 $f(x)$ 在 $x=0$ 处三阶可导，则下列命题中：
+\begin{enumerate}[label=\textcircled{\arabic*},itemsep=0pt]
+\item 若 $\lim_{x\to0}\dfrac{f(x)}{x^2}=1$，则 $\lim_{x\to0}\dfrac{f'(x)}x=2$；
+\item 若 $\lim_{x\to0}\dfrac{f'(x)}x=2$，则 $\lim_{x\to0}\dfrac{f(x)}{x^2}=1$；
+\item 若 $\lim_{x\to0}\dfrac{f(x)}{x^3}=1$，则 $\lim_{x\to0}\dfrac{f'(x)}{x^2}=3$；
+\item 若 $\lim_{x\to0}\dfrac{f'(x)}{x^2}=3$，则 $\lim_{x\to0}\dfrac{f(x)}{x^3}=1$。
+\end{enumerate}
+所有不正确命题的序号是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item ①②
+\item ①③
+\item ②④
+\item ③④
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+因 \(f\) 在零点三阶可导，三阶 Taylor--Peano 展开适用。
+① 若 \(f(x)/x^2\to1\)，则 \(f(0)=f'(0)=0,\ f''(0)=2\)，
+由 \(f'(x)=f''(0)x+o(x)\) 得 \(f'(x)/x\to2\)，正确。
+② 取 \(f(x)=1+x^2\)，有 \(f'(x)/x=2\)，但 \(f(x)/x^2\) 发散，错误。
+③ 若 \(f(x)/x^3\to1\)，则
+\(f(0)=f'(0)=f''(0)=0,\ f'''(0)=6\)；
+由 \(f'(x)=3x^2+o(x^2)\)，结论 \(f'(x)/x^2\to3\) 正确。
+④ 取 \(f(x)=1+x^3\)，有 \(f'(x)/x^2=3\)，但 \(f(x)/x^3\) 不趋1，错误。
+故不正确的是 \(\boxed{\text{②④}}\)，选 \(\boxed{\mathrm C}\)。
+
+若在②、④中另加 \(f(0)=0\)，两个逆命题都成立。
+具体地，令 \(m=2\) 或 \(3\)，如果 \(f'(x)/x^{m-1}\to m\)，
+对 \(f(x)\) 和 \(x^m\) 在端点 \(0,x\) 间用柯西中值定理，
+可得 \(f(x)/x^m=f'(\xi)/(m\xi^{m-1})\to1\)。
+而①、③中对 \(f'\) 是另行使用其佩亚诺展开，不能把 \(f\) 的小量余项直接求导。
+\end{solution}
+
+
+\problem{强化高数第3章·3}{58}
+设 $f(x)>0,\ f'(x)>0$，则
+$\displaystyle\lim_{n\to\infty}n\ln\frac{f(a+1/n)}{f(a)}=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $\infty$
+\item $\ln f'(a)$
+\item $\dfrac{f'(a)}{f(a)}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f(a)>0\) 且 \(f\) 可导，\(\ln f\) 在 \(a\) 可导。
+令 \(h=1/n\to0^+\)，则
+\[
+n\ln\frac{f(a+1/n)}{f(a)}
+=\frac{\ln f(a+h)-\ln f(a)}{h}
+\longrightarrow\frac{f'(a)}{f(a)}.
+\]
+故 \(\boxed{f'(a)/f(a)}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·4}{58}
+设函数
+$f(x)=\begin{cases}
+x(1-|x|),&x\text{ 为有理数},\\
+x(1+|x|),&x\text{ 为无理数},
+\end{cases}$
+则 $f(x)$ 在 $x=0$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 不连续
+\item 连续但不可导
+\item 可导且 $f'(0)=0$
+\item 可导且 $f'(0)=1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+两种分支可统一写作
+\(f(x)=x+\varepsilon(x)x|x|\)，其中 \(|\varepsilon(x)|=1\)。
+于是 \(f(0)=0\)，且
+\[
+\frac{f(x)-f(0)}x=1+\varepsilon(x)|x|
+\longrightarrow1.
+\]
+故 \(f\) 在零点可导，
+\(\boxed{f'(0)=1}\)，选 \(\boxed{\mathrm D}\)。
+此处稠密的有理/无理分支并不妨碍差商极限，因为误差一致受 \(|x|\) 控制。
+\end{solution}
+
+
+\problem{强化高数第3章·5}{58}
+设函数
+$f(x)=\begin{cases}
+\dfrac1{x^n(1-e^{1/x})},&x\ne0,\\
+0,&x=0,
+\end{cases}\quad n\text{ 是整数}$。
+若 $f(x)$ 在 $x=0$ 处可导，则必须且只需满足（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $n<-2$
+\item $n<-1$
+\item $n>0$
+\item $n>1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+零点差商等于 \(1/[x^{n+1}(1-e^{1/x})]\)。
+对 \(x>0\)，令 \(t=1/x\to+\infty\)，差商为 \(t^{n+1}/(1-e^t)\to0\)，
+因为 \(e^t\) 的增长快于 \(t\) 的任何固定幂。
+对 \(x<0\)，因 \(1-e^{1/x}\to1\)，差商等价于 \(x^{-(n+1)}\)。
+若 \(n<-1\)，该差商趋零；若 \(n=-1\)，趋于 \(1\)；若 \(n>-1\)，绝对值趋于无穷。
+所以左右差商有同一有限极限的充要条件是 \(\boxed{n<-1}\)，选 B，此时 \(f'(0)=0\)。
+\end{solution}
+
+
+\problem{强化高数第3章·6(1)}{58}
+已知 $f(x)$ 为 $(-\infty,+\infty)$ 上的连续可导函数，
+$g(x)=f(x|x|)$。求证：$g(x)$ 为 $(-\infty,+\infty)$ 上的可导函数。
+\end{tcolorbox}
+
+\begin{solution}
+内层 \(h(x)=x|x|\) 在全实数可导：
+当 \(x\ne0\) 时 \(h'(x)=2|x|\)；
+在 \(x=0\) 时
+\[
+h'(0)=\lim_{x\to0}\frac{x|x|}{x}
+=\lim_{x\to0}|x|=0.
+\]
+故 \(h'\) 在全实数存在。题给 \(f\) 在全实数可导，
+由链式法则 \(g=f\circ h\) 在全实数可导。
+\end{solution}
+
+
+\problem{强化高数第3章·6(2)}{58}
+在第6题条件下，计算 $g'(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(g(x)=f(x|x|)\) 和第（1）问，
+\[
+\boxed{g'(x)=2|x|\,f'(x|x|)},\qquad x\in\mathbb R.
+\]
+此式在 \(x=0\) 也成立，右端为0；直接从导数定义也有
+\(g'(0)=0\)。
+\end{solution}
+
+
+\problem{强化高数第3章·7}{58}
+设 $g(0)=g'(0)=0$，
+$f(x)=\begin{cases}g(x)\sin\dfrac1x,&x\ne0,\\0,&x=0,\end{cases}$
+求 $f'(0)$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(g(0)=g'(0)=0\)，
+\[
+\lim_{x\to0}\frac{g(x)}x=g'(0)=0.
+\]
+而 \(|\sin(1/x)|\le1\)，所以
+\[
+\left|\frac{f(x)-f(0)}x\right|
+=\left|\frac{g(x)}x\sin\frac1x\right|
+\le\left|\frac{g(x)}x\right|\to0.
+\]
+故 \(\boxed{f'(0)=0}\)。
+不需要 \(\sin(1/x)\) 本身有极限。
+\end{solution}
+
+
+\problem{强化高数第3章·8}{58}
+确定 $a,b$ 的值，使函数
+$f(x)=\begin{cases}
+\sin ax,&x\le0,\\
+\ln(1+x)+b,&x>0
+\end{cases}$
+在 $(-\infty,+\infty)$ 内可导。
+\end{tcolorbox}
+
+\begin{solution}
+左分支在 \(0\) 的函数值为 \(\sin0=0\)，
+右极限为 \(\ln1+b=b\)，连续要求 \(b=0\)。
+左导数是 \(a\cos(a\cdot0)=a\)，
+右导数是 \(1/(1+0)=1\)。
+因此全实数可导的必要且充分条件为
+\[
+\boxed{a=1,\qquad b=0}.
+\]
+两分支在各自内部均光滑，无其他需检查的连接点。
+\end{solution}
+
+
+\problem{强化高数第3章·9}{59}
+设函数 $f(x)$ 在 $x=a$ 的某个邻域内可导且 $f(a)=0$。
+若其绝对值函数 $|f(x)|$ 在 $x=a$ 处也可导，
+求 $f'(a)$ 的值，并说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+假设 \(f(a)=0\) 且 \(f\) 在 \(a\) 可导。
+若 \(f'(a)=c\ne0\)，则
+\[
+f(a+h)=ch+o(h).
+\]
+所以
+\[
+\frac{|f(a+h)|-|f(a)|}{h}
+=\frac{|ch+o(h)|}{h}
+\]
+在 \(h\to0^+\) 与 \(h\to0^-\) 时分别趋 \(|c|\)、\(-|c|\)，
+不可能相等。
+故题给 \(|f|\) 在 \(a\) 也可导，必有
+\(\boxed{f'(a)=0}\)。
+反过来 \(f'(a)=0\) 时上述绝对值差商受 \(|f(a+h)|/|h|\to0\) 控制，确可导。
+\end{solution}
+
+
+\problem{强化高数第3章·10(1)}{59}
+设
+$f(x)=\begin{cases}
+\dfrac{g(x)-e^{-x}}{x},&x\ne0,\\a,&x=0,
+\end{cases}$
+其中 $g(x)$ 二阶连续可导，$g(0)=1,\ g'(0)=-1$。
+$a$ 为何值时 $f(x)$ 在 $(-\infty,+\infty)$ 上连续？
+\end{tcolorbox}
+
+\begin{solution}
+令 \(h(x)=g(x)-e^{-x}\)。由
+\(g(0)=1,\ g'(0)=-1\) 得 \(h(0)=h'(0)=0\)。
+又 \(g\in C^2\)，故
+\[
+h(x)=\frac12h''(0)x^2+o(x^2)
+=\frac{g''(0)-1}{2}x^2+o(x^2).
+\]
+当 \(x\ne0\) 时 \(f(x)=h(x)/x\to0\)。
+因此 \(f\) 在零点连续的充要条件是
+\(\boxed{a=0}\)；其余各点自动连续。
+\end{solution}
+
+
+\problem{强化高数第3章·10(2)}{59}
+在第10题条件下，当 $f(x)$ 为连续函数时，
+$f(x)$ 是否可导？若可导，求 $f'(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+沿用第（1）问的 \(h(x)=g(x)-e^{-x}\)。在 \(a=0\) 时，\(f(0)=0\)，
+由 \(h(x)=[g''(0)-1]x^2/2+o(x^2)\) 得
+\[
+f'(0)=\lim_{x\to0}\frac{h(x)}{x^2}=\frac{g''(0)-1}2 .
+\]
+其余各点用商法则，故
+\[
+\boxed{ f'(x)=
+\begin{cases}
+\dfrac{x[g'(x)+e^{-x}]-g(x)+e^{-x}}{x^2}, &x\ne0,\\[2mm]
+\dfrac{g''(0)-1}{2}, &x=0 .
+\end{cases}}
+\]
+此外，对 \(x\ne0\) 有 \(h'(x)=[g''(0)-1]x+o(x)\)。
+因此 \([xh'(x)-h(x)]/x^2\to[g''(0)-1]/2\)，导函数在零点也连续。
+\end{solution}
+
+
+\problem{强化高数第3章·11(1)}{59}
+设 $f(x)$ 有二阶连续导函数，且 $f(0)=0$，令
+$g(x)=\begin{cases}\dfrac{f(x)}x,&x\ne0,\\f'(0),&x=0.\end{cases}$
+求 $g'(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\ne0\)，商法则给
+\[
+\boxed{g'(x)=\frac{xf'(x)-f(x)}{x^2}}.
+\]
+因 \(f(0)=0\)，二阶 Taylor 展开
+\[
+f(x)=f'(0)x+\frac12f''(0)x^2+o(x^2).
+\]
+所以
+\[
+g'(0)=\lim_{x\to0}
+\frac{f(x)/x-f'(0)}x
+=\boxed{\frac12f''(0)}.
+\]
+两式构成 \(g'\) 在全定义域的分段表达。
+\end{solution}
+
+
+\problem{强化高数第3章·11(2)}{59}
+在第11题条件下，讨论 $g'(x)$ 在点 $x=0$ 处的连续性。
+\end{tcolorbox}
+
+\begin{solution}
+由 $f(0)=0$ 和微积分基本定理，对任意 $x\ne0$，
+$f(x)/x=\int_0^1 f'(sx)\,\mathrm ds$；换元保留了 $x<0$ 时积分的方向。
+当 $x=0$ 时右边等于 $f'(0)=g(0)$，故这个表示式在整个零点邻域成立。
+由于 $f''$ 连续，$s f''(sx)$ 在 $[0,1]\times[-\delta,\delta]$ 上连续（$\delta>0$ 充分小），
+可以对积分号下的参数 $x$ 求导。于是
+\[
+g'(x)=\int_0^1 s f''(sx)\,\mathrm ds .
+\]
+给定 $\varepsilon>0$，当 $|x|$ 足够小时，对所有 $0\le s\le1$，
+$|f''(sx)-f''(0)|<\varepsilon$，故
+$|g'(x)-f''(0)/2|\le\varepsilon/2$。
+这就证明了 $g'$ 在零点连续。
+\end{solution}
+
+
+\problem{强化高数第3章·12}{59}
+设
+$f(x)=\begin{cases}
+x\arctan\dfrac1{\sqrt x},&x>0,\\
+\dfrac\pi2\left(e^{\sin x}-1\right),&x\le0.
+\end{cases}$
+讨论 $f(x)$ 在点 $x=0$ 处的连续性和可导性；
+若可导，讨论其导函数 $f'(x)$ 在 $x=0$ 处的连续性。
+\end{tcolorbox}
+
+\begin{solution}
+左支在零点为
+\(f(0)=\frac\pi2(e^{\sin0}-1)=0\)，
+右支 \(x\arctan(1/\sqrt x)\to0\)，故连续。
+右导数在零点：
+\[
+\lim_{x\to0^+}\frac{f(x)}x
+=\lim_{x\to0^+}\arctan\frac1{\sqrt x}=\frac\pi2.
+\]
+左导数：
+\[
+\lim_{x\to0^-}\frac{\frac\pi2(e^{\sin x}-1)}x=\frac\pi2.
+\]
+因此 \(\boxed{f'(0)=\pi/2}\)。
+对于 \(x>0\)，
+\[
+f'(x)=\arctan\frac1{\sqrt x}
+-\frac{\sqrt x}{2(1+x)}\longrightarrow\frac\pi2;
+\]
+对于 \(x<0\)，
+\(f'(x)=\frac\pi2e^{\sin x}\cos x\to\frac\pi2\)。
+故 \(\boxed{f'\text{ 在零点连续}}\)。
+
+还能确定连接点的二阶行为。利用
+\(\arctan(1/\sqrt x)=\pi/2-\arctan\sqrt x\)（\(x>0\)），得
+\[
+f'(x)-\pi/2=-\tfrac32\sqrt x+O(x^{3/2})\qquad(x\downarrow0).
+\]
+故 \([f'(x)-f'(0)]/x\) 的右极限为 \(-\infty\)。
+左侧光滑分支在 \(0\) 的二阶导数为 \(\pi/2\)。
+所以本题的连续导数不能进一步在 \(0\) 求出有限的二阶导数。
+\end{solution}
+
+
+\problem{强化高数第3章·13}{59}
+设 $f(x)$ 在 $x=a$ 处可导，则 $|f(x)|$ 在 $x=a$
+处不可导的充分必要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f(a)=0,f'(a)=0$
+\item $f(a)=0,f'(a)\ne0$
+\item $f(a)\ne0,f'(a)=0$
+\item $f(a)\ne0,f'(a)\ne0$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(f(a)\ne0\)，则 \(f\) 在 \(a\) 连续，附近不变号，
+故 \(|f|\) 在 \(a\) 可导。
+若 \(f(a)=0\) 且 \(f'(a)=0\)，则
+\[
+\left|\frac{|f(a+h)|-|f(a)|}{h}\right|
+=\frac{|f(a+h)|}{|h|}\to0,
+\]
+也可导。
+若 \(f(a)=0\) 且 \(f'(a)\ne0\)，绝对值差商的左右极限
+分别为 \(|f'(a)|\) 与 \(-|f'(a)|\)，故不可导。
+所以必要充分条件是
+\(\boxed{f(a)=0,\ f'(a)\ne0}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·14}{59}
+设
+$f(x)=\begin{cases}
+(1+x)^x-1,&x\ne0,\\0,&x=0,
+\end{cases}$
+则 $f(x)$ 在 $x=0$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 连续，但 $f'(0)$ 不存在
+\item $f'(0)$ 存在，但 $f'(x)$ 在 $x=0$ 处不连续
+\item $f'(x)$ 在 $x=0$ 处连续，但 $f''(0)$ 不存在
+\item $f''(0)$ 存在
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(x=0\) 的邻域内，两支可以统一写为
+\(f(x)=e^{u(x)}-1\)，其中 \(u(x)=x\ln(1+x)\)。
+该表达式在整个邻域内二阶可导，且
+\[
+u'(x)=\ln(1+x)+\frac{x}{1+x},\qquad
+u''(x)=\frac1{1+x}+\frac1{(1+x)^2}.
+\]
+因此 \(u(0)=u'(0)=0\)、\(u''(0)=2\)，从而
+\(f''(0)=e^{u(0)}([u'(0)]^2+u''(0))=2\)。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·15}{59}
+已知 $(1,0)$ 在曲线 $y=f(x)$ 上，且曲线在该点与
+$y=\ln(2x^2-1)$ 有公共的切线，则
+$\displaystyle\lim_{n\to\infty}n\left[f\!\left(\frac{n+1}{n}\right)-
+f\!\left(\frac{n+2}{n}\right)\right]
+=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+两条曲线在 $(1,0)$ 有公共切线，所以 $f(1)=0$，且
+\[
+f'(1)=\left.\frac{4x}{2x^2-1}\right|_{x=1}=4 .
+\]
+令 $h_n=1/n$。由点 $1$ 处的可导性，
+\[
+\frac{f(1+h_n)-f(1+2h_n)}{h_n}
+=\frac{f(1+h_n)-f(1)}{h_n}
+-2\frac{f(1+2h_n)-f(1)}{2h_n}\longrightarrow4-2\cdot4.
+\]
+因此极限为 $\boxed{-4}$。两个差商都以点 $1$ 为基点。
+\end{solution}
+
+
+\problem{强化高数第3章·16}{59}
+设 $f(x)$ 在点 $x=a$ 处可导，且 $f(a)\ne0$，计算
+$\displaystyle I=\lim_{x\to\infty}
+\left[\frac{f(a+\frac1x)}{f(a)}\right]^x$。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\to+\infty\)，令 \(h=1/x\to0^+\)。
+因为 \(f(a)\ne0\) 且 \(f\) 在 \(a\) 可导，
+\[
+\frac{f(a+h)}{f(a)}
+=1+\frac{f'(a)}{f(a)}h+o(h),
+\]
+底数对充分小的 \(h\) 为正。
+取对数后
+\[
+x\ln\frac{f(a+1/x)}{f(a)}
+\longrightarrow\frac{f'(a)}{f(a)}.
+\]
+所以
+\(\boxed{I=\exp(f'(a)/f(a))}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·17}{59}
+设 $f(x)$ 在 $x=a$ 的某邻域内有定义，
+在 $x=a$ 的某去心邻域内可导，下述论断正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 若 $\lim_{x\to a}f'(x)=A$，则 $f'(a)=A$
+\item 若 $f'(a)=A$，则 $\lim_{x\to a}f'(x)=A$
+\item 若 $\lim_{x\to a}f'(x)=\infty$，则 $f'(a)$ 不存在
+\item 若 $f'(a)$ 不存在，则 $\lim_{x\to a}f'(x)=\infty$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+\begin{itemize}
+\item (A) 取 \(f(x)=x-a\)（\(x\ne a\)），另令 \(f(a)=1\)。
+去心邻域内 \(f'=1\)，但 \(f\) 在 \(a\) 不连续。
+\item (B) 取 \(f(x)=(x-a)^2\sin[1/(x-a)]\)（\(x\ne a\)），
+另令 \(f(a)=0\)。差商趋零，故 \(f'(a)=0\)，但去心导数为
+\(2(x-a)\sin[1/(x-a)]-\cos[1/(x-a)]\)，没有极限。
+\item (C) 若 \(f'(a)\) 存在，则 \(f\) 在 \(a\) 连续。对 \(a,x\) 为端点的闭区间
+应用中值定理，有 \((f(x)-f(a))/(x-a)=f'(\xi_x)\)，且 \(\xi_x\to a\)。
+题设导数趋于无穷意味着右式的绝对值趋于无穷，与左式趋于有限的 \(f'(a)\) 矛盾。
+\item (D) 取 \(f(x)=|x-a|\)，则 \(f'(a)\) 不存在，
+但去心导数在两侧分别为 \(-1\) 和 \(1\)，绝对值恒为 \(1\)。
+\end{itemize}
+故选 \(\boxed{\mathrm C}\)。
+
+补充区分命题 (A) 的缺失条件：若 \(f'(x)\to A\in\mathbb R\)，
+则穿孔邻域的导数有界。对同侧两点用中值定理，
+可知两侧各自有有限的函数极限，但不能推出两极限相等。
+若两极限恰与 \(f(a)\) 相等，则可在以 \(a\) 为端点的区间使用中值定理，
+得到 \(f'(a)=A\)。例如阶跃函数在穿孔邻域内导数恒为零，
+而它连同一连续补值也没有。
+\end{solution}
+
+
+\problem{强化高数第3章·18}{59}
+设 $f(x)=\dfrac{\ln|x|}{2x^2-\ln|x|}$，
+则 $f'(-1)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(u(x)=\ln|x|\)、\(v(x)=2x^2-\ln|x|\)。
+在 \(x=-1\) 有 \(u(-1)=0\)、\(v(-1)=2\)；
+又 \(u'(x)=1/x\)，所以 \(u'(-1)=-1\)。
+直接使用商法则
+\[
+f'(-1)=\frac{u'(-1)v(-1)-u(-1)v'(-1)}{v(-1)^2}
+=\frac{-1\cdot2}{4}
+=\boxed{-\frac12}.
+\]
+\end{solution}
+
+
+\problem{强化高数第3章·19}{59}
+设 $\displaystyle\lim_{x\to a}\frac{f(x)-b}{x-a}=A$，
+则 $\displaystyle\lim_{x\to a}\frac{\cos f(x)-\cos b}{x-a}
+=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(u(x)=f(x)-b\)。题设给出 \(u(x)\to0\) 和 \(u(x)/(x-a)\to A\)。
+定义在 \(u=0\) 连续的差商
+\[
+H(u)=\begin{cases}
+\dfrac{\cos(b+u)-\cos b}{u},&u\ne0,\\[1mm]
+-\sin b,&u=0 .
+\end{cases}
+\]
+对 \(x\ne a\)，即使 \(u(x)=0\)，也有
+\[
+\frac{\cos f(x)-\cos b}{x-a}
+=H(u(x))\,\frac{u(x)}{x-a}.
+\]
+两因子分别趋于 \(-\sin b\) 和 \(A\)，故原极限为 \(\boxed{-A\sin b}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·20}{59}
+已知函数 $f(x)$ 在 $x=1$ 处可导，且
+$\displaystyle\lim_{x\to0}\frac{f(\cos x)-3f(1+\sin^2x)}{x^2}=2$，
+求 $f'(1)$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(c=f(1)\)、\(d=f'(1)\)。由 \(f\) 在 \(1\) 处可导，可写
+\(f(1+t)=c+dt+t\varepsilon(t)\)，其中 \(\varepsilon(t)\to0\)。
+取 \(t_1=\cos x-1=-x^2/2+O(x^4)\)、\(t_2=\sin^2x=x^2+O(x^4)\)，
+两者均为 \(O(x^2)\)，故 \(t_j\varepsilon(t_j)=o(x^2)\)。
+由此得到
+\[
+f(\cos x)-3f(1+\sin^2x)=-2c-\frac72 d x^2+o(x^2).
+\]
+题给比值有有限极限，故分子趋于零，迫使 \(c=0\)。
+此时比值极限为 \(-7d/2=2\)，所以 \(\boxed{f'(1)=-4/7}\)。
+\end{solution}
+
+
+\problem{强化高数第3章·21}{60}
+设 $f(x)$ 是非负连续函数，且
+$\displaystyle\lim_{x\to a}\frac{f^2(x)-a}{x^2-a^2}=1$
+（$a>0$），求 $f'(a)$。
+\end{tcolorbox}
+
+\begin{solution}
+令 $R(x)=(f(x)^2-a)/(x^2-a^2)$，则 $R(x)\to1$。
+从 $f(x)^2-a=R(x)(x^2-a^2)\to0$ 与连续性，得 $f(a)^2=a$。
+因为 $f\ge0$ 且 $a>0$，所以 $f(a)=\sqrt a$。
+取 $x$ 充分接近 $a$ 且 $x\ne a$，此时 $x+a\ne0$，
+并且 $f(x)+\sqrt a\ge\sqrt a>0$。于是
+\[
+\frac{f(x)-f(a)}{x-a}
+=R(x)\frac{x+a}{f(x)+\sqrt a}
+\longrightarrow \frac{2a}{2\sqrt a}=\sqrt a .
+\]
+故 $f'(a)$ 存在且 $\boxed{f'(a)=\sqrt a}$。
+\end{solution}
+
+
+\problem{强化高数第3章·22}{60}
+已知 $a_n=1-e^{1/n}-\sin\frac1{n^2}$，
+可导函数 $y=f(x)-\sin x$ 在 $x=0$ 处取得极值。
+计算 $\displaystyle\lim_{n\to\infty}n\left[f\!\left(\frac1n\right)-f(a_n)\right]$。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(h(x)=f(x)-\sin x\)。
+题给 \(h\) 在零点可导且有极值，因此由 Fermat 定理
+\(h'(0)=0\)，即 \(\boxed{f'(0)=1}\)。
+另外
+\[
+a_n=1-e^{1/n}-\sin(1/n^2)
+=-\frac1n+O(n^{-2}),
+\]
+所以 \(1/n-a_n=2/n+O(n^{-2})\)，两点都趋零。
+因 \(f\) 在零点可导，
+\[
+f(\tfrac1n)-f(a_n)
+=f'(0)\left(\tfrac1n-a_n\right)+o(\tfrac1n)
+=\frac2n+o(\tfrac1n).
+\]
+故
+\(\boxed{\lim_{n\to\infty}n[f(1/n)-f(a_n)]=2}\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/20-强化篇微分学概念物理58至60页-仅题目.tex

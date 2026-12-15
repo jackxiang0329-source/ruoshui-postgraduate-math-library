@@ -1,0 +1,305 @@
+% 按原书同章来源物理页归并主卷与历史补遗，原题/既有解答保持不变。
+\section{基础高等数学第1章：基础高数第1章-函数极限与连续}
+
+\subsection{原书 PDF 物理第14页}
+% >>> SOURCE chapters/高等数学/01-函数极限与连续.tex
+% 原分段标题：函数极限与连续
+\problem{1}{14}
+设 $f(x)$ 满足 $2f(x)+f(1-x)=x^2$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 \(x\) 变为 \(1-x\)，同时有
+\[
+2f(x)+f(1-x)=x^2,\qquad f(x)+2f(1-x)=(1-x)^2.
+\]
+用第一式的两倍减去第二式，得到
+\(3f(x)=2x^2-(1-x)^2=x^2+2x-1\)。
+反过来，将 \(\boxed{f(x)=(x^2+2x-1)/3}\) 代回左端，得
+\[
+2f(x)+f(1-x)=\frac{2(x^2+2x-1)+(x^2-4x+2)}3=x^2.
+\]
+故该解存在且唯一。
+\end{solution}
+
+
+\problem{2}{14}
+求函数 $y=\dfrac12(e^x-e^{-x})$ 的反函数。
+\end{tcolorbox}
+\begin{solution}
+函数 \(f(x)=(e^x-e^{-x})/2\) 的导数为 \((e^x+e^{-x})/2>0\)，
+且在 \(x\to\pm\infty\) 时分别趋向 \(\pm\infty\)，因此在 \(\mathbb R\) 上有反函数。
+令 \(u=e^x>0\)，则 \(2y=u-u^{-1}\)，即 \(u^2-2yu-1=0\)。
+两根为 \(y\pm\sqrt{1+y^2}\)，由于 \(\sqrt{1+y^2}>|y|\)，只有加号对应正根。
+因此
+\[
+\boxed{f^{-1}(y)=\ln\bigl(y+\sqrt{1+y^2}\bigr),\qquad y\in\mathbb R.}
+\]
+\end{solution}
+
+
+\problem{3}{14}
+设 $f(x)=2x+\sqrt{x^2+2x+1}$，$g(x)=\begin{cases}x+2,&x\ge0,\\x-1,&x<0.\end{cases}$ 求 $g[f(x)]$。
+\end{tcolorbox}
+\begin{solution}
+$\sqrt{x^2+2x+1}=|x+1|$。当 $x<-1$ 时，$f(x)=x-1<0$，
+故 $g(f(x))=x-2$。当 $x\ge-1$ 时，$f(x)=3x+1$；
+它在 $-1\le x<-1/3$ 为负，在 $x\ge-1/3$ 非负。因此
+\[
+\boxed{g(f(x))=\begin{cases}
+x-2,&x<-1,\\
+3x,&-1\le x<-1/3,\\
+3x+3,&x\ge-1/3 .
+\end{cases}}
+\]
+特别地，$f(-1)=-2$，所以 $g(f(-1))=-3$；
+$f(-1/3)=0$，按 $g$ 的非负支取 $g(0)=2$。
+\end{solution}
+
+
+\problem{4}{14}
+设 $2f(x)+f(1-x)=x^2$，则 $f(x)$ 在 $(-\infty,+\infty)$ 上是（\quad）。\par (A) 单调函数\quad(B) 奇函数\quad(C) 周期函数\quad(D) 无界函数。
+\end{tcolorbox}
+\begin{solution}
+由第 1 题，$f(x)=((x+1)^2-2)/3$。
+其导数为 $2(x+1)/3$，在 $-1$ 左侧为负、右侧为正，因而全域不单调；
+又 $f(0)=-1/3\ne0$，因此不是奇函数。
+若 $f$ 有正周期 $T$，则由连续性在 $[0,T]$ 上有界，
+周期性会使它在整个实轴上有界。但 $|x|\to\infty$ 时 $f(x)\to+\infty$。
+故只选 $\boxed{\mathrm D}$。
+\end{solution}
+
+
+\problem{5}{14}
+设 $f(x)=x\sqrt{x^2}$，$x\in\mathbb R$。(1) 判断奇偶性；(2) 计算 $\displaystyle\int_{-1}^{1}\bigl(x\sqrt{x^2}+2\bigr)\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+$f(x)=x|x|$，所以 $f(-x)=-f(x)$，它是奇函数。奇函数在对称区间的积分为零，因此\[\int_{-1}^{1}(x|x|+2)\,\mathrm dx=0+2(1-(-1))=\boxed4.\]
+\end{solution}
+
+
+\problem{6}{14}
+设 $f(x)=\dfrac{2^x-1}{2^x+1}$，$x\in\mathbb R$。(1) 判断奇偶性；(2) 计算 $\displaystyle\int_{-1}^{1}\dfrac{1}{2^x+1}\,\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+$f(-x)=\frac{2^{-x}-1}{2^{-x}+1}=\frac{1-2^x}{1+2^x}=-f(x)$，所以 $f$ 为奇函数。令 $h(x)=1/(2^x+1)$，则 $h(-x)=1-h(x)$，从而\[2\int_{-1}^1h(x)\,\mathrm dx=\int_{-1}^1\bigl(h(x)+h(-x)\bigr)\,\mathrm dx=2.\]故积分为 $\boxed1$。
+\end{solution}
+
+
+\problem{7}{14}
+某项目用于研发和宣传的总成本为 $a$ 万元，分别投入 $x$ 万元、$y$ 万元，收益为 $R=2x^{1/3}y^{1/2}$ 万元。收益最大时，研发成本 $x$ 为多少？（假定 $a>0$，$x,y\ge0$。）
+\end{tcolorbox}
+\begin{solution}
+在 \(x+y=a>0\) 下写为 \(R(x)=2x^{1/3}(a-x)^{1/2}\)，
+定义于 \([0,a]\)，且在两个端点取零。
+对于 \(0<x<a\)，其对数的导数为
+\[
+\frac{\mathrm d}{\mathrm dx}\ln\frac{R(x)}2
+=\frac{1}{3x}-\frac{1}{2(a-x)}
+=\frac{2a-5x}{6x(a-x)}.
+\]
+该导数在 \(x=2a/5\) 左正右负，故最大收益对应的研发成本为
+\(\boxed{2a/5}\) 万元。
+
+还可直接求全局最大值。令 \(p=5x/2\)、\(q=5y/3\)，则
+\((2/5)p+(3/5)q=x+y=a\)，且
+\[
+R^{6/5}=2^{6/5}(2/5)^{2/5}(3/5)^{3/5}p^{2/5}q^{3/5}.
+\]
+由加权算术几何平均不等式，\(p^{2/5}q^{3/5}\le a\)，等号恰在
+\(p=q=a\) 成立。故最优分配唯一，研发费用为 \(2a/5\)，宣传费用为 \(3a/5\)。
+\end{solution}
+
+
+\problem{8}{14}
+设 $f(x)=\arcsin(\sin x)$。(1) 证明 $f$ 以 $2\pi$ 为周期；(2) 求 $f(x)$ 在 $[-\pi/2,3\pi/2)$ 上的多项式（分段）表达式，并据此作图。
+\end{tcolorbox}
+\begin{solution}
+正弦函数以 $2\pi$ 为周期，因此 $f(x+2\pi)=f(x)$。由反正弦函数主值区间 $[-\pi/2,\pi/2]$，\[\boxed{f(x)=\begin{cases}x,&-\frac\pi2\le x\le\frac\pi2,\\\pi-x,&\frac\pi2<x<\frac{3\pi}2.\end{cases}}\]图像为两段折线，右端点为空心点。
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.7cm]
+\draw[->] (-0.8,0)--(1.85,0) node[right] {$x/\pi$};
+\draw[->] (0,-0.9)--(0,0.95) node[above] {$f(x)/\pi$};
+\draw[thick] (-0.5,-0.5)--(0.5,0.5)--(1.5,-0.5);
+\fill (-0.5,-0.5) circle (1.6pt) node[below] {$-1/2$};
+\fill (0.5,0.5) circle (1.6pt) node[above] {$1/2$};
+\draw[fill=white] (1.5,-0.5) circle (1.6pt) node[below] {$3/2$};
+\end{tikzpicture}
+\end{center}
+
+第二段使用的是 \(\sin x=\sin(\pi-x)\)，其中 \(\pi-x\in(-\pi/2,\pi/2)\)；
+两段在 \(x=\pi/2\) 接成同一点。若作全实轴上的周期图像，
+因 \(3\pi/2=-\pi/2+2\pi\)，延拓值为 \(f(3\pi/2)=-\pi/2\)。
+进一步，\(f(x)=\pi/2\) 当且仅当 \(x=\pi/2+2k\pi\)（\(k\in\mathbb Z\)），
+所以任何正周期都须是 \(2\pi\) 的正整数倍，最小正周期恰为 \(2\pi\)。
+\end{solution}
+
+
+\problem{9}{14}
+已知 $\displaystyle\lim_{x\to0}\frac{f(x)}{x}$ 存在，且 $f(x)=\ln(1+x)+2x\cdot\displaystyle\lim_{t\to0}\frac{f(t)}{\sin t}$。求 $\displaystyle\lim_{x\to0}\frac{f(x)}x$。
+\end{tcolorbox}
+\begin{solution}
+记 $L=\lim_{x\to0}f(x)/x$。因 $\sin t/t\to1$，得 $\lim_{t\to0}f(t)/\sin t=L$。把方程除以 $x$ 并取极限：$L=1+2L$，所以 $\boxed{L=-1}$。此时 $f(x)=\ln(1+x)-2x$ 与假设一致。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第15页}
+% 原分段标题：基础篇函数极限与连续补遗
+% 《2025张宇1000题 数二》原版PDF物理第15、18、19、21—23页，原印页4、7、8、10—12。
+% 本章仅录原文件缺漏题号与完整小问；第5章第5题据原PDF图形作可编辑定性TikZ重绘，答案/数学终审后置。
+\problem{基础高数第1章·10}{15}
+当 $x\to-1$ 时，函数
+\[
+f(x)=\frac{|x|^{x}-1}{x(x+1)\ln|x|}
+\]
+的极限为 $\underline{\qquad}$。
+\end{tcolorbox}
+
+\begin{solution}
+令 $h=x+1$，则在 $h=0$ 附近有 $x=-1+h$、$|x|=1-h$。
+所以 $u=x\ln|x|=(-1+h)\ln(1-h)=h+O(h^2)$。
+由 $e^u-1=u+O(u^2)$ 得
+\[
+f(-1+h)=\frac1h\,\frac{e^u-1}{u}
+=\frac1h+O(1).
+\]
+故左极限为 $-\infty$，右极限为 $+\infty$，双侧极限不存在。
+\end{solution}
+
+
+
+\problem{11}{15}
+设 $f(x)=2x+\sqrt{x^2+2x+1}$，$g(x)=\begin{cases}x+2,&x\ge0,\\x-1,&x<0.\end{cases}$ 求 $\displaystyle\lim_{x\to-1/3}g[f(x)]$，选项 (A)$-1$，(B)$2$，(C)$-1$ 或 $2$，(D)不存在。
+\end{tcolorbox}
+\begin{solution}
+在 $x=-1/3$ 附近 $f(x)=3x+1$。左侧 $f(x)<0$，$g[f(x)]=3x\to-1$；右侧 $f(x)>0$，$g[f(x)]=3x+3\to2$。左右极限不同，双侧极限不存在。\textbf{答：(D)。}
+\end{solution}
+
+
+\problem{12}{15}
+函数 $\displaystyle f(x)=\frac{x(e^x-1)}{(x-1)^2|x-2|}$ 有界的区间为（\quad）。(A)$(-1,0)$；(B)$(0,1)$；(C)$(1,2)$；(D)$(2,3)$。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\to0\) 时，分子 \(x(e^x-1)=O(x^2)\)，分母趋于 \(2\)。
+此外 \(f\) 在 \(-1\) 处有定义且连续，故可将 \(f|_{(-1,0)}\) 连续延拓到紧区间
+\([-1,0]\)，从而在 \((-1,0)\) 有界。
+当 \(x\to1\) 时，
+\[
+f(x)\sim \frac{e-1}{(x-1)^2};
+\qquad
+x\to2\text{ 时，}\quad f(x)\sim\frac{2(e^2-1)}{|x-2|}.
+\]
+因此 \((0,1)\)、\((1,2)\) 和 \((2,3)\) 上均无界，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{13}{15}
+求 $\displaystyle\lim_{x\to0}\left(\frac1x-\frac1{\sin x}\right)$。
+\end{tcolorbox}
+\begin{solution}
+化为 $\dfrac{\sin x-x}{x\sin x}$。因 $\sin x-x=-x^3/6+O(x^5)$ 且 $x\sin x\sim x^2$，该式趋于 $\boxed0$。
+
+也可用有向积分估计。由
+\(\sin x-x=\int_0^x(\cos t-1)\,\mathrm dt\)
+及 \(1-\cos t=2\sin^2(t/2)\le t^2/2\)，得
+\(\lvert\sin x-x\rvert\le |x|^3/6\)。
+由于 \(\sin x/x\to1\)，在充分小的去心邻域内 \(|\sin x|\ge|x|/2\)，
+故差的绝对值至多为 \(|x|/3\)，覆盖正负两个方向。
+\end{solution}
+
+
+\problem{14}{15}
+求 $\displaystyle\lim_{x\to0}\left[\frac1x-\frac1{\ln(x+\sqrt{1+x^2})}\right]$。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=\ln(x+\sqrt{1+x^2})$。由于 $\sqrt{1+x^2}>|x|$，
+$h$ 在实轴有定义，且 $h(0)=0$、$h'(x)=(1+x^2)^{-1/2}$。
+故
+\[
+h(x)-x=\int_0^x[(1+t^2)^{-1/2}-1]\,dt=O(x^3)
+\quad(x\to0).
+\]
+最后一步来自 $(1+t^2)^{-1/2}-1=O(t^2)$。
+又 $h(x)/x\to1$，所以 $(h(x)-x)/(xh(x))=O(x)\to\boxed0$。
+\end{solution}
+
+
+\problem{15}{15}
+求 $\displaystyle\lim_{x\to1}\left(\frac{x}{x-1}-\frac1{\ln x}\right)$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x-1$，则 $x/(x-1)=1/t+1$。由 $\ln(1+t)=t-\frac12t^2+O(t^3)$ 得 $1/\ln(1+t)=1/t+1/2+O(t)$。原极限为 $\boxed{1/2}$。
+
+也可将原式写为
+\[
+\frac{x\ln x-x+1}{(x-1)^2}\,\frac{x-1}{\ln x}.
+\]
+第一因子是 \(0/0\) 型，分母的导数在 \(x=1\) 的去心邻域不为零。
+由洛必达法则及 \(\ln x/(x-1)\to1\)，它趋于 \(1/2\)；第二因子趋于 \(1\)。
+\end{solution}
+
+
+\problem{16}{15}
+求 $\displaystyle\lim_{x\to0}\frac{(1+x)^x-1}{1-\cos x}$（$x>-1$）。
+\end{tcolorbox}
+\begin{solution}
+$x\ln(1+x)=x^2+O(x^3)$，故 $(1+x)^x-1=\exp(x\ln(1+x))-1=x^2+O(x^3)$。又 $1-\cos x\sim x^2/2$，原极限为 $\boxed2$。
+\end{solution}
+
+
+\problem{17}{15}
+设 $f(x)$ 在 $x=0$ 的某邻域内有定义，且 $\displaystyle\lim_{x\to0}\frac{x-f(x)}{\sin x}=1$。以下何者必成立？(A)$f(0)=0$；(B)$\lim_{x\to0}f(x)=f(0)$；(C)$\lim_{x\to0}f(x)/x=1$；(D)当 $x\to0$ 时，$f(x)$ 是 $x$ 的高阶无穷小。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne0\) 时，
+\[
+\frac{f(x)}x=1-\frac{x-f(x)}{\sin x}\frac{\sin x}{x}
+\longrightarrow 1-1=0.
+\]
+故 \(f(x)=o(x)\)，选 \(\boxed{\mathrm D}\)，同时排除 C。
+取 \(f(x)=0\)（\(x\ne0\)）、\(f(0)=1\)，仍满足题给极限，
+但 \(f(0)\ne0\)，且 \(\lim_{x\to0}f(x)=0\ne f(0)\)，从而排除 A、B。
+\end{solution}
+
+
+\problem{18}{15}
+设 $f(x)=e^x$ 在 $x=0$ 处的二次泰勒多项式为 $a+bx+cx^2$。则 $(a,b,c)$ 为（\quad）。
+\par (A) $(1,-1,1)$\quad (B) $(1,1,\frac12)$\quad
+(C) $(-1,1,1)$\quad (D) $(-1,1,\frac12)$。
+\end{tcolorbox}
+\begin{solution}
+$e^x=1+x+\frac{x^2}{2}+O(x^3)$，所以 $\boxed{a=1,\ b=1,\ c=1/2}$。\textbf{答：原题(B)。}
+\end{solution}
+
+
+\problem{19}{15}
+求 $f(x)=\dfrac{\tan x}{1+x^2}$ 在 $x=0$ 处的三次泰勒多项式。
+\end{tcolorbox}
+\begin{solution}
+$\tan x=x+\frac{x^3}{3}+O(x^5)$，$\frac1{1+x^2}=1-x^2+O(x^4)$，相乘得\[f(x)=x-\frac23 x^3+O(x^5).\]因此 $\boxed{P_3(x)=x-\frac23x^3}$。
+\end{solution}
+
+
+\problem{20}{15}
+函数 $\displaystyle f(x)=\frac{|x|^x-1}{x(x+1)\ln|x|}$
+的可去间断点有（\quad）个。
+\par (A) $0$\quad (B) $1$\quad (C) $2$\quad (D) $3$。
+\end{tcolorbox}
+\begin{solution}
+定义域为 $\mathbb R\setminus\{-1,0,1\}$，函数在定义域内连续。
+令 $u=x\ln|x|$，在定义域内有
+\[
+f(x)=\frac1{x+1}\frac{e^u-1}{u}.
+\]
+当 $x\to0$ 或 $x\to1$ 时，$u\to0$，且 $(e^u-1)/u\to1$。
+所以 $\lim_{x\to0}f(x)=1$，$\lim_{x\to1}f(x)=1/2$，两点均可去。
+当 $x\to-1$ 时也有 $u\to0$，但 $1/(x+1)$ 的左、右极限分别为 $-\infty$ 与 $+\infty$，该点不可去。
+故共有 $\boxed{2}$ 个可去间断点，选 $\boxed{\mathrm C}$。
+
+当 \(x\to0\) 时，\(|x\ln|x||=|x|\,|\ln|x||\to0\)，这里同时覆盖从负侧和正侧趋近。
+把 \(E(u)=(e^u-1)/u\) 在 \(u=0\) 补为 \(E(0)=1\)，则 \(E\) 连续，
+在原点附近始终为正。因此它与 \(1/(x+1)\) 相乘不会改变 \(x=-1\)
+两侧发散的符号，也不会妨碍在 \(0,1\) 处分别补成 \(1,1/2\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/01-函数极限与连续.tex
+

@@ -1,0 +1,531 @@
+% 原书章节重排：第十章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/线性代数/01-行列式基础选择填空与解答.tex
+% !TeX encoding = UTF-8
+% 《李林880题·数学一》第十章：原PDF第60–61页/原书53–54页。
+% 逐项辨认伴随矩阵 *、普通余子式 M 与代数余子式 A。
+\section{第十章：行列式基础选择、填空与解答}
+
+\problem{第十章·基础选择(1)}{60}
+设
+\(D=\begin{vmatrix}3&0&4&0\\2&2&2&2\\0&-7&0&0\\5&3&-2&2\end{vmatrix}\)。
+求第4行元素的余子式之和 \(M_{41}+M_{42}+M_{43}+M_{44}\)（不含代数符号）。
+（A）\(-28\)，（B）\(28\)，（C）\(14\)，（D）\(-14\)。
+\end{tcolorbox}
+\begin{solution}
+删去第4行，再分别删去第 \(j\) 列。对所得三阶行列式沿剩余的原第3行展开。\(j=2\) 时这一行全为零。其余三项分别为
+\[
+M_{41}=-7\begin{vmatrix}4&0\\2&2\end{vmatrix}=-56,\quad
+M_{43}=7\begin{vmatrix}3&0\\2&2\end{vmatrix}=42,\quad
+M_{44}=7\begin{vmatrix}3&4\\2&2\end{vmatrix}=-14.
+\]
+这里使用各个三阶行列式内部的展开符号，题目求和时各 \(M_{4j}\) 直接相加。故答案为 \(\boxed{-28}\)，选 \(\mathrm A\)。
+\end{solution}
+
+
+\problem{第十章·基础选择(2)}{60}
+四维列向量 \(\alpha_1,\alpha_2,\alpha_3,\beta_1,\beta_2\) 满足
+\(|\alpha_1,\alpha_2,\alpha_3,\beta_1|=a\)，
+\(|\alpha_1,\alpha_2,\beta_2,\alpha_3|=b\)。
+求 \(|\alpha_3,\alpha_2,\alpha_1,\beta_1+\beta_2|\)。
+（A）\(a+b\)，（B）\(a-b\)，（C）\(b-a\)，（D）\(-(a+b)\)。
+\end{tcolorbox}
+\begin{solution}
+第一列与第三列互换一次，使 \(|\alpha_3,\alpha_2,\alpha_1,\beta_j|=-|\alpha_1,\alpha_2,\alpha_3,\beta_j|\)。
+又 \(|\alpha_1,\alpha_2,\alpha_3,\beta_2|=-b\)（末两列互换），所以
+\[
+\boxed{|\alpha_3,\alpha_2,\alpha_1,\beta_1+\beta_2|=-(a-b)=b-a}.
+\]
+选 \(\mathrm C\)。
+\end{solution}
+
+
+\problem{第十章·基础选择(3)}{60}
+设 \(\beta_1,\beta_2,\alpha_1,\alpha_2,\alpha_3\) 为四维列向量，且
+\(A=(\beta_1,\alpha_1,\alpha_2,\alpha_3)\) 满足 \(|A|=1\)，
+\(B=(\beta_2,\alpha_1,3\alpha_2,\alpha_3)\) 满足 \(|B|=3\)。
+求 \(|A+B|\)。
+（A）\(15\)，（B）\(16\)，（C）\(31\)，（D）\(32\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(A+B=(\beta_1+\beta_2,2\alpha_1,4\alpha_2,2\alpha_3)\)，
+\[
+|A+B|=16\bigl(|\beta_1,\alpha_1,\alpha_2,\alpha_3|
++|\beta_2,\alpha_1,\alpha_2,\alpha_3|\bigr).
+\]
+第二个行列式是 \(|B|/3=1\)，故 \(\boxed{|A+B|=16(1+1)=32}\)，选 \(\mathrm D\)。
+\end{solution}
+
+
+\problem{第十章·基础选择(4)}{60}
+设 \(A=(a_{ij})\) 为三阶矩阵，满足 \(A^{\mathsf T}=kA^*\;(k>0)\)，其中 \(A^*\) 为伴随矩阵，且
+\(a_{11}=a_{12}=a_{13}=c>0\)。求 \(c\)。
+（A）\(\sqrt3/(3k)\)，（B）\(\sqrt3k^2/3\)，（C）\(\sqrt3k^2\)，（D）\(\sqrt3/k^2\)。
+\end{tcolorbox}
+\begin{solution}
+将 \(A^{\mathsf T}=kA^*\) 右乘 \(A\)，得 \(A^{\mathsf T}A=k|A|E\)。若 \(|A|=0\)，则 \(A^{\mathsf T}A=O\)，其对角元是实矩阵 \(A\) 各列的平方范数；于是 \(A=O\)，与 \(a_{11}=c>0\) 矛盾。
+取行列式得 \(|A|^2=k^3|A|^3\)，消去非零的 \(|A|^2\) 得 \(|A|=k^{-3}\)。将原等式左乘 \(A\)，得到 \(AA^{\mathsf T}=k|A|E=k^{-2}E\)，其 \((1,1)\) 元等于 \(3c^2\)。由 \(k,c>0\)，有 \(\boxed{c=\sqrt3/(3k)}\)，选 \(\mathrm A\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(1)}{60}
+求
+\(\displaystyle D=\begin{vmatrix}
+k&0&-1&1\\0&k&1&-1\\-1&1&k&0\\1&-1&0&k
+\end{vmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+把矩阵写成分块形式
+\(\begin{pmatrix}kE_2&C\\C&kE_2\end{pmatrix}\)，其中
+\(C=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\)。
+对 \(Cv=\mu v\)，列向量 \((v,v)^{\mathsf T}\) 和 \((v,-v)^{\mathsf T}\)（按上下块拼接）在这个四阶矩阵下分别乘以 \(k+\mu\) 和 \(k-\mu\)。
+取线性无关的 \(v=(1,1)^{\mathsf T}\)、\(v=(1,-1)^{\mathsf T}\)，对应 \(\mu=0,-2\)，即得到一组四维特征向量基。
+行列式为四个特征值的乘积，故对任意 \(k\) 都有 \(\boxed{D=k^2(k^2-4)}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(2)}{60}
+求实数 \(\lambda\)，使
+\[
+\begin{vmatrix}
+\lambda-a&-1&-1\\-1&\lambda-a&1\\-1&1&\lambda-a
+\end{vmatrix}=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\lambda-a\)。沿首行展开，行列式为 \(t(t^2-1)+(-t+1)-(t-1)=t^3-3t+2=(t+2)(t-1)^2\)。
+故 \(\boxed{\lambda=a-2\text{ 或 }\lambda=a+1}\)，后一个根的重数为 \(2\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(3)}{60}
+计算
+\(\displaystyle D_4=\begin{vmatrix}
+1&0&0&1\\0&2&0&1\\0&0&3&1\\1&1&1&4
+\end{vmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+依次从第四行减去第一行、第二行的 \(1/2\) 倍和第三行的 \(1/3\) 倍，行列式保持不变。所得上三角矩阵末行前三项均为零，末项为 \(4-1-1/2-1/3=13/6\)。因此 \(D_4=1\cdot2\cdot3\cdot(13/6)=\boxed{13}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(4)}{60}
+计算
+\(\displaystyle
+D_4=\begin{vmatrix}
+0&1&2&0\\1&0&0&2\\0&3&4&0\\3&0&0&4
+\end{vmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+交换第 \(2,3\) 行，再把列按 \((2,3,1,4)\) 排列。
+列置换是三轮换，符号为正。所得矩阵分为两个对角块，
+因此原行列式等于
+\[
+-\begin{vmatrix}1&2\\3&4\end{vmatrix}
+ \begin{vmatrix}1&2\\3&4\end{vmatrix}=\boxed{-4}.
+\]
+\end{solution}
+
+
+\problem{第十章·基础填空(5)}{61}
+计算
+\[
+D_4=\begin{vmatrix}
+a&-1&0&0\\0&a&-1&0\\0&0&a&-1\\4&3&2&a+1
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿第四行展开。依次删去第 \(1,2,3,4\) 列后，前三行形成的三阶余子式为 \(-1,a,-a^2,a^3\)，对应的展开符号依次为 \(-,+,-,+\)。因此
+\[
+D_4=4+3a+2a^2+(a+1)a^3=\boxed{a^4+a^3+2a^2+3a+4}.
+\]
+\end{solution}
+
+
+\problem{第十章·基础填空(6)}{61}
+令
+\[
+f(x)=\begin{vmatrix}
+x&-2x&1&2\\1&x&1&-1\\3&2&3x&1\\1&1&1&x
+\end{vmatrix},
+\]
+求多项式 \(f(x)\) 的 \(x^3\) 系数。
+\end{tcolorbox}
+\begin{solution}
+\(x\) 只出现在主对角线与 \((1,2)\) 元。第 \(3,4\) 行各只有一个含 \(x\) 的元素 \(3x,x\)，第 \(2\) 行只有 \((2,2)\) 元 \(x\)。若展开中的某一项同时取第 \(1,2\) 行的含 \(x\) 元素，则第 \(1\) 行只能用第 \(1\) 列；要达到三次，其余两行至少一行也用对角元，此时最后一行也只能用剩余的对角元，所得项为四次。若有一行在前两行中取常数，要达三次就必须同时取 \(3x,x\)。选定第 \(3,4\) 列后，第一行可用的两项 \(x,-2x\) 均含 \(x\)，此时只能由第 \(2\) 行取常数 \(1\)。唯一的三次项因此来自交换前两列的置换，等于 \(-(-2x)\cdot1\cdot3x\cdot x=6x^3\)，所求为 \(\boxed{6}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(7)}{61}
+设 \(A\) 为 \(n\) 阶实方阵，\(AA^{\mathsf T}=E,\ |A|<0\)，求 \(|A+E|\)。
+\end{tcolorbox}
+\begin{solution}
+取行列式得 \(|A|^2=1\)，因 \(|A|<0\) 而有 \(|A|=-1\)。由 \(A(E+A^{\mathsf T})=A+E\) 可知
+\[
+|A+E|=|A|\,|E+A^{\mathsf T}|=-|(E+A)^{\mathsf T}|=-|A+E|.
+\]
+于是 \(\boxed{|A+E|=0}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(8)}{61}
+设 \(A\) 为 \(n\) 阶方阵，满足 \(A^2=A,\ A\ne E\)，求 \(|A|\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(A\) 可逆，则 \(A^2=A\) 两边左乘 \(A^{-1}\) 得 \(A=E\)，矛盾。
+因此 \(A\) 不可逆，\(\boxed{|A|=0}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(9)}{61}
+设 \(A,B\) 为 \(n\) 阶可逆方阵，
+\(|A|=|B|=|A^{-1}+B|=2\)，求 \(|A+B^{-1}|\)。
+\end{tcolorbox}
+\begin{solution}
+对同一个矩阵 \(A(A^{-1}+B)=(A+B^{-1})B=E+AB\) 取行列式，得到
+\(|A|\,|A^{-1}+B|=|A+B^{-1}|\,|B|\)。
+代入 \(|A|=|B|=2\) 以及 \(|A^{-1}+B|=2\)，得 \(\boxed{|A+B^{-1}|=2}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(10)}{61}
+设 \(|A|=2,|B|=-2\)，\(A,B\) 均为 \(n\) 阶可逆方阵，\(A^*,B^*\) 为其伴随矩阵。求
+\(\left|A^{-1}B^*-A^*B^{-1}\right|\)。
+\end{tcolorbox}
+\begin{solution}
+利用 \(A^*=|A|A^{-1}=2A^{-1}\)，
+\(B^*=|B|B^{-1}=-2B^{-1}\)，得到
+\[
+A^{-1}B^*-A^*B^{-1}=-4A^{-1}B^{-1}.
+\]
+所以
+\[
+\boxed{\left|A^{-1}B^*-A^*B^{-1}\right|
+=\frac{(-4)^n}{|A||B|}
+=-\frac{(-4)^n}{4}}.
+\]
+\end{solution}
+
+
+\problem{第十章·基础填空(11)}{61}
+三阶矩阵 \(A=(\alpha_1,\alpha_2,\alpha_3)\) 与
+\(B=(3\alpha_1-\alpha_2,\ 3\alpha_2-2\alpha_1,\ 2\alpha_3-\alpha_1-2\alpha_2)\)
+满足 \(|B|=14\)。求 \(|A|\)。
+\end{tcolorbox}
+\begin{solution}
+以 \(A\) 的三列为基准，
+\(B=AT\)，其中
+\(T=\begin{pmatrix}3&-2&-1\\-1&3&-2\\0&0&2\end{pmatrix}\)，
+\(|T|=2(9-2)=14\)。
+因此 \(|B|=|A||T|\)，故 \(\boxed{|A|=1}\)。
+\end{solution}
+
+
+\problem{第十章·基础填空(12)}{61}
+设 \(A\) 是 \(n\) 阶方阵，\(|A|=1\)，且每列元素之和均为 \(k\ne0\)。
+求第1行的代数余子式之和 \(A_{11}+A_{12}+\cdots+A_{1n}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(\mathbf e=(1,\ldots,1)^{\mathsf T}\)，每列和等于 \(k\) 等价于
+\(\mathbf e^{\mathsf T}A=k\mathbf e^{\mathsf T}\)。
+因 \(|A|=1\)，等式两边右乘 \(A^{-1}\)，整理得
+\(\mathbf e^{\mathsf T}A^{-1}=\mathbf e^{\mathsf T}/k\)。
+又 \(A^{-1}=\operatorname{adj}(A)\)，其第1列的第 \(j\) 项为 \(A_{1j}\)，故
+\(\boxed{\sum_{j=1}^nA_{1j}=1/k}\)。
+\end{solution}
+
+
+\problem{第十章·基础解答(1)}{61}
+计算 \(n\) 阶行列式 \(D_n\)，其主对角元均为 \(b\)，其余元素均为 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(\mathbf e=(1,\ldots,1)^{\mathsf T}\)，则矩阵为 \((b-a)E+a\mathbf e\mathbf e^{\mathsf T}\)。
+它在直线 \(\operatorname{span}{\mathbf e}\) 上乘以 \(b+(n-1)a\)，在 \(\mathbf e^{\mathsf T}v=0\) 的 \(n-1\) 维空间上乘以 \(b-a\)。每个向量可按这两个空间作唯一分解，因而
+\(\boxed{D_n=(b-a)^{n-1}[b+(n-1)a]}\)。
+\(n=1\) 时第二个空间维数为零，相应的空乘积为 \(1\)，行列式直接等于 \(b\)。
+\end{solution}
+
+
+\problem{第十章·基础解答(2)}{61}
+设 \(D_n\) 为 \(n\) 阶上 Hessenberg 行列式：主对角元前 \(n-1\) 个均为 \(x\)，上副对角线均为 \(-1\)，末行是
+\((a_n,a_{n-1},\ldots,a_2,x+a_1)\)，其余为零。证明
+\[
+D_n=x^n+\sum_{i=1}^{n}a_i x^{n-i}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿末行展开。删去末行与第 \(j\) 列后，前 \(j-1\) 行、列构成对角元为 \(x\) 的上三角块；后 \(n-j\) 行、列构成对角元为 \(-1\) 的下三角块。左下角块为零，故余子式为 \(x^{j-1}(-1)^{n-j}\)，乘展开符号 \((-1)^{n+j}\) 后为 \(x^{j-1}\)。两端的零阶块按行列式为 \(1\) 处理。于是
+\[
+D_n=(x+a_1)x^{n-1}+\sum_{j=1}^{n-1}a_{n-j+1}x^{j-1}
+=x^n+\sum_{i=1}^na_i x^{n-i}.
+\]
+\end{solution}
+
+
+\problem{第十章·基础解答(3)}{61}
+计算 \(n\) 阶三对角行列式 \(D_n\)，主对角元全为 \(2\)，上、下副对角元全为 \(-1\)，其余为零。
+\end{tcolorbox}
+\begin{solution}
+取 \(D_0=1,D_1=2\)。在 \(n\ge2\) 时沿首行展开，首项为 \(2D_{n-1}\)。删去第1行第2列后，新矩阵首列只有首项 \(-1\) 非零，其余子式为 \(D_{n-2}\)，因此第二项为 \(-D_{n-2}\)。于是 \(D_n=2D_{n-1}-D_{n-2}\)，从而
+\(D_n-D_{n-1}=D_{n-1}-D_{n-2}=D_1-D_0=1\)。
+逐项相加得 \(\boxed{D_n=n+1}\)。
+\end{solution}
+
+
+\problem{第十章·基础解答(4)}{61}
+设
+\[
+D_n=
+\begin{vmatrix}
+a_1&b_1&0&\cdots&0\\
+0&a_2&b_2&\cdots&0\\
+\vdots&&\ddots&\ddots&\vdots\\
+0&0&\cdots&a_{n-1}&b_{n-1}\\
+b_n&0&\cdots&0&a_n
+\end{vmatrix}
++
+\begin{vmatrix}
+a_1&0&\cdots&0&b_n\\
+b_1&a_2&\cdots&0&0\\
+0&b_2&\ddots&0&0\\
+\vdots&&\ddots&a_{n-1}&0\\
+0&\cdots&0&b_{n-1}&a_n
+\end{vmatrix}.
+\]
+其中 \(a_i,b_i\ne0\)，求 \(D_n\)。
+\end{tcolorbox}
+\begin{solution}
+两矩阵互为转置，行列式相等。对第一矩阵按置换展开，若第 \(i\) 行选择循环上副对角位置的 \(b_i\)，则它已占用第 \(i+1\) 列（下标按模 \(n\) 计算），迫使第 \(i+1\) 行也选 \(b_{i+1}\)。沿整个循环推下去，每一行都必须选 \(b_j\)。因此非零项只有以下两项：全选主对角元，得到 \(\prod_{j=1}^n a_j\)；全选 \(b_j\)，对应 \(n\) 轮换，符号为 \((-1)^{n-1}\)。故原式为
+\[
+\boxed{D_n=2\left(\prod_{j=1}^na_j+(-1)^{n-1}\prod_{j=1}^nb_j\right)}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/01-行列式基础选择填空与解答.tex
+
+% >>> SOURCE chapters/线性代数/02-行列式综合与秩一扰动.tex
+% !TeX encoding = UTF-8
+% 第十章综合题，原PDF物理第62页（印刷55页）。
+% 原书物理第62页综合选择(3)的伴随矩阵上标*已按300dpi页图核实并恢复。
+\section{第十章：行列式综合选择、填空及结构行列式}
+
+\problem{第十章·综合选择(1)}{62}
+三阶可逆矩阵 \(A^{-1}\) 的特征值为 \(3,2,1\)。
+求行列式 \(|A|\) 中主对角元的代数余子式之和 \(A_{11}+A_{22}+A_{33}\)。
+原书选项为（A）\(1/6\)，（B）\(1/3\)，（C）\(1/2\)，（D）\(1\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(|A^{-1}|=3\cdot2\cdot1=6\)，可得 \(|A|=1/6\)。
+又 \(\operatorname{adj}(A)=|A|A^{-1}\)，故主对角线代数余子式之和等于
+\[
+\operatorname{tr}(\operatorname{adj}A)=|A|\operatorname{tr}(A^{-1})
+=\frac16(3+2+1)=\boxed1.
+\]
+选 \(\mathrm D\)。
+\end{solution}
+
+
+\problem{第十章·综合选择(2)}{62}
+设
+\(A=\begin{pmatrix}0&0&0&1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}\)。
+求所有代数余子式 \(A_{ij}\) 的和 \(\sum_{i=1}^4\sum_{j=1}^4A_{ij}\)。
+（A）\(4\)，（B）\(-4\)，（C）\(1\)，（D）\(-1\)。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 是四轮换对应的置换矩阵，\(|A|=-1\)，且 \(A^{-1}=A^{\mathsf T}\)。
+由 \(\operatorname{adj}A=|A|A^{-1}=-A^{\mathsf T}\)，矩阵 \(\operatorname{adj}A\) 恰有4个 \(-1\)，其余均为零。
+所有代数余子式之和就是伴随矩阵所有元素之和，故 \(\boxed{-4}\)，选 \(\mathrm B\)。
+\end{solution}
+
+
+
+\problem{第十章·综合选择(3)}{62}
+设 \(A\) 为三阶方阵，\(A^*\) 是 \(A\) 的伴随矩阵，且 \(|A|=\frac12\)。求
+\[
+\bigl|(2A)^{-1}-2A^*\bigr|.
+\]
+原书选项：A.\(\frac12\)；B.\(-\frac12\)；C.\(-\frac14\)；D.\(\frac14\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(|A|=\frac12\ne0\)，\(A\) 可逆，且 \(A^*=|A|A^{-1}=\frac12A^{-1}\)。因此
+\[
+(2A)^{-1}-2A^*=\frac12A^{-1}-A^{-1}=-\frac12A^{-1}.
+\]
+注意这里的行列式是\emph{三阶}，故
+\[
+\boxed{\bigl|(2A)^{-1}-2A^*\bigr|
+=(-\tfrac12)^3|A^{-1}|=-\tfrac18\cdot2=-\tfrac14}.
+\]
+选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{第十章·综合填空(1)}{62}
+设 \(A,B\) 都是 \(n\) 阶可逆矩阵，\(|A|=6,|B|=1\)，\(A^*\) 为 \(A\) 的伴随矩阵。
+若 \(C=\begin{pmatrix}A&3A^*\\{(B/2)^{-1}}&O\end{pmatrix}\)，求 \(|C|\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=(B/2)^{-1}\)。交换前后两个列块后得到
+\(\begin{pmatrix}3A^*&A\\O&L\end{pmatrix}\)。原先在左块的每一列均越过右块的 \(n\) 列，共有 \(n^2\) 次相邻交换，且 \(n^2\) 与 \(n\) 同奇偶，故
+\(|C|=(-1)^n|3A^*|\,|L|\)。
+又 \(|A^*|=|A|^{n-1}=6^{n-1}\)，\(|L|=2^n/|B|=2^n\)。于是
+\(\boxed{|C|=(-1)^n3^n6^{n-1}2^n=(-1)^n6^{2n-1}}\)。
+\end{solution}
+
+
+\problem{第十章·综合填空(2)}{62}
+设 \(A\) 为 \(m\times n\) 矩阵、\(B\) 为 \(n\times m\) 矩阵，\(m>n\)。求 \(|AB|\)。
+\end{tcolorbox}
+\begin{solution}
+矩阵 \(AB\) 为 \(m\times m\)，但其秩
+\(\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\le n<m\)。
+故奇异，\(\boxed{|AB|=0}\)。
+\end{solution}
+
+
+\problem{第十章·综合填空(3)}{62}
+设三阶方阵 \(A,B\) 满足 \(A^2B-A-B=E\)，其中
+\(A=\begin{pmatrix}1&0&1\\0&2&0\\-2&0&1\end{pmatrix}\)，求 \(|B|\)。
+\end{tcolorbox}
+\begin{solution}
+整理得 \((A^2-E)B=A+E\)。左端可写成 \((A+E)(A-E)B\)。沿第二行展开计算
+\(|A+E|=3(2\cdot 2+2)=18\ne0\)，所以左乘 \((A+E)^{-1}\) 得 \((A-E)B=E\)。
+同样沿第二行展开，\(|A-E|=1\cdot[0-1\cdot(-2)]=2\)，故 \(\boxed{|B|=1/2}\)。
+\end{solution}
+
+
+\problem{第十章·综合填空(4)}{62}
+设三阶方阵 \(A\) 满足
+\(|A-E|=|A+2E|=|2A+3E|=0\)。
+求 \(|2A^*-3E|\)，\(A^*\) 是伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+三个不同的特征值分别为 \(1,-2,-3/2\)，所以 \(A\) 可逆，\(|A|=3\)。
+\(A^*=|A|A^{-1}\) 的特征值分别为
+\(3,-3/2,-2\)。
+故 \(2A^*-3E\) 的特征值分别为
+\(3,-6,-7\)，从而
+\(\boxed{|2A^*-3E|=3\cdot(-6)\cdot(-7)=126}\)。
+\end{solution}
+
+
+\problem{第十章·综合填空(5)}{62}
+设 \(A\) 为三阶方阵，\(\alpha_1,\alpha_2,\alpha_3\) 线性无关，且
+\(A\alpha_1=\alpha_1+\alpha_2,\quad
+A\alpha_2=\alpha_2+\alpha_3,\quad
+A\alpha_3=\alpha_3+\alpha_1\)。
+求 \(|A|\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(P=(\alpha_1,\alpha_2,\alpha_3)\)。题设线性无关性保证 \(P\) 可逆。依次将三个等式写成矩阵的三列，得到
+\[
+AP=PT,\qquad T=\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}.
+\]
+因而 \(P^{-1}AP=T\)，取行列式得 \(|A|=|T|=1+1=\boxed{2}\)。
+\end{solution}
+
+
+\problem{第十章·综合解答(1)}{62}
+计算 \(n\) 阶行列式
+\[
+D_n=\det\begin{pmatrix}
+b-a_1^2&-a_1a_2&\cdots&-a_1a_n\\
+-a_2a_1&b-a_2^2&\cdots&-a_2a_n\\
+\vdots&\vdots&\ddots&\vdots\\
+-a_na_1&-a_na_2&\cdots&b-a_n^2
+\end{pmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 \(\mathbf a=(a_1,\ldots,a_n)^{\mathsf T}\)。第 \(i\) 列写成 \(b e_i-a_i\mathbf a\)，其中 \(e_i\) 是第 \(i\) 个坐标单位向量。按列的多线性展开：凡有两列取 \(\mathbf a\) 的倍数，该项为零；没有这样的列时贡献为 \(b^n\)；只有第 \(i\) 列取 \(-a_i\mathbf a\) 时，其余列均为对应的 \(be_j\)，行列式沿第 \(i\) 列展开只剩第 \(i\) 行，贡献 \(-b^{n-1}a_i^2\)。
+因此 \(\boxed{D_n=b^{n-1}(b-\sum_{i=1}^na_i^2)}\)。该展开也适用于 \(b=0\)。\(n=1\) 时由原式得 \(D_1=b-a_1^2\)。
+\end{solution}
+
+
+\problem{第十章·综合解答(2)}{62}
+设 \(b_1,\ldots,b_n\ne0\)，计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+a+b_1&a&\cdots&a\\
+a&a+b_2&\cdots&a\\
+\vdots&\vdots&\ddots&\vdots\\
+a&a&\cdots&a+b_n
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 \(\mathbf e=(1,\ldots,1)^{\mathsf T}\)，其第 \(i\) 列为 \(b_i e_i+a\mathbf e\)，其中 \(e_i\) 是第 \(i\) 个坐标单位向量。按列展开时，取至少两列 \(a\mathbf e\) 的项因列线性相关而为零；全取 \(b_ie_i\) 时贡献 \(\prod_{i=1}^n b_i\)；只在第 \(i\) 列取 \(a\mathbf e\) 时，沿该列展开得 \(a\prod_{j\ne i}b_j\)。将这些项相加，并用 \(b_i\ne0\) 提出公共因子，得
+\[
+\boxed{D_n=\left(\prod_{i=1}^n b_i\right)
+\left(1+a\sum_{i=1}^n\frac1{b_i}\right)}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/02-行列式综合与秩一扰动.tex
+
+% >>> SOURCE chapters/线性代数/03-行列式后续递推与拓展.tex
+% !TeX encoding = UTF-8
+% 李林880题 数学一 PDF物理63页，原印刷56页：第十章尾题。
+\section{第十章：行列式综合解答尾题与拓展}
+
+\problem{第十章·综合解答(3)}{63}
+计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+a_0&-1&0&\cdots&0\\
+a_1&x&-1&\cdots&0\\
+a_2&0&x&\ddots&0\\
+\vdots&\vdots&\vdots&\ddots&-1\\
+a_{n-1}&0&0&\cdots&x
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿第一列展开。删除第 \(i+1\) 行与第 \(1\) 列后，得到分块三角矩阵，
+两个对角块分别有 \(i\) 个 \(-1\) 与 \(n-1-i\) 个 \(x\)。
+余子式为 \((-1)^i x^{n-1-i}\)，与代数符号 \((-1)^{i+2}\) 相乘得 \(x^{n-1-i}\)。所以
+\[
+\boxed{D_n=\sum_{i=0}^{n-1}a_i x^{n-1-i}}.
+\]
+该推导不需要 \(x\ne0\)，对任意 \(x\) 成立。
+\end{solution}
+
+\problem{第十章·综合解答(4)}{63}
+求主对角线均为 \(a\)、上副对角线均为 \(b\)、下副对角线均为 \(c\) 的 \(n\) 阶三对角行列式 \(D_n\)，其中 \(a^2-4bc\ge0\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(D_0=1,D_1=a\)。沿首行展开，首项为 \(aD_{n-1}\)；删除首行与第2列后，首列只有首项 \(c\) 可能非零，所以次项为 \(-bcD_{n-2}\)。因此 \(D_n=aD_{n-1}-bcD_{n-2}\)。
+设 \(\lambda_\pm=(a\pm\sqrt{a^2-4bc})/2\)。若两根不同，\(\lambda_\pm^2=a\lambda_\pm-bc\) 保证
+\[
+\boxed{D_n=\frac{\lambda_+^{n+1}-\lambda_-^{n+1}}{\lambda_+-\lambda_-}}
+\]
+满足递推式，且 \(D_0=1,D_1=\lambda_++\lambda_-=a\)，故由递推唯一性即得该式。
+若两根相同，令 \(\lambda=a/2\)，则 \(a=2\lambda,bc=\lambda^2\)。题设递推和两个初值可直接检验 \(\boxed{D_n=(n+1)\lambda^n}\)；当 \(\lambda=0\) 时，递推直接给出 \(D_n=0\)（\(n\ge1\)）。
+\end{solution}
+
+\problem{第十章·拓展解答(1)}{63}
+设三阶非零实矩阵 \(A\) 满足 \(A^{\mathsf T}=A^*\)，其中 \(A^*\) 为伴随矩阵，且 \(|E+A|=|E-A|=0\)。求 \(|A^2-A-3E|\)。
+\end{tcolorbox}
+\begin{solution}
+将 \(A^{\mathsf T}=A^*\) 左乘 \(A\)，得 \(AA^{\mathsf T}=|A|E\)。若 \(|A|=0\)，则其对角元即 \(A\) 各行的平方范数全为零，与 \(A\ne O\) 矛盾。对等式取行列式得 \(|A|^2=|A|^3\)，故 \(|A|=1\)。
+由 \(|E+A|=|E-A|=0\) 可知 \(-1,1\) 均为特征值，第三个特征值（连重数计）由三者乘积 \(1\) 确定为 \(-1\)。在复数域对 \(A\) 取上三角表示，\(A^2-A-3E\) 的对角元由 \(p(t)=t^2-t-3\) 逐项作用得到，因此
+\(\boxed{|A^2-A-3E|=p(1)p(-1)^2=(-3)(-1)^2=-3}\)。
+\end{solution}
+
+\problem{第十章·拓展解答(2)(I)}{63}
+设三阶非零实矩阵 \(A\) 满足 \(A^{\mathsf T}=kA^*\)（\(k\ne0\)）。证明 \(A\) 可逆。
+\end{tcolorbox}
+\begin{solution}
+将题设等式左乘 \(A\)，得 \(AA^{\mathsf T}=k|A|E\)。若 \(|A|=0\)，则 \(AA^{\mathsf T}=O\)，其每个对角元都是 \(A\) 对应行的实数平方和，所以 \(A=O\)，与题意矛盾。故 \(\boxed{A\text{ 可逆}}\)。
+\end{solution}
+
+\problem{第十章·拓展解答(2)(II)}{63}
+沿用上题条件，求 \(|A^{-1}|+|(A^*)^{-1}|\)。
+\end{tcolorbox}
+\begin{solution}
+由（I）可知 \(|A|\ne0\)。用 \(A^*=|A|A^{-1}\)，得到三阶矩阵的行列式 \(|A^*|=|A|^2\)。再对 \(A^{\mathsf T}=kA^*\) 取行列式，得到 \(|A|=k^3|A|^2\)，因此 \(|A|=k^{-3}\)。所求为
+\[
+|A^{-1}|+|(A^*)^{-1}|=|A|^{-1}+|A|^{-2}=\boxed{k^3+k^6}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/03-行列式后续递推与拓展.tex

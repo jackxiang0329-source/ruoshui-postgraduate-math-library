@@ -1,0 +1,461 @@
+% 保留最新 main 新增的两章，原文合并无丢失。
+% >>> SOURCE chapters/高等数学/19-强化篇数列极限物理56至57页-仅题目.tex
+% 原书：2025张宇1000题·数学二；PDF物理56—57页，印刷47—48页；强化篇数列极限1—15题、19独立小问，解析后置。
+\section{强化篇第2章 数列极限}
+\problem{强化高数第2章·1}{56}
+已知数列 $\{x_n\}$，其中 $-\frac\pi2\le x_n\le\frac\pi2$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 当 $\lim_{n\to\infty}e^{\cos x_n}$ 存在时，$\lim_{n\to\infty}\cos x_n$ 存在，且 $\lim_{n\to\infty}x_n$ 不一定存在
+\item 当 $\lim_{n\to\infty}e^{\cos x_n}$ 存在时，$\lim_{n\to\infty}\cos x_n$ 存在，且 $\lim_{n\to\infty}x_n$ 存在
+\item 当 $\lim_{n\to\infty}e^{\cos x_n}$ 存在时，$\lim_{n\to\infty}e^{x_n}$ 存在，且 $\lim_{n\to\infty}x_n$ 不一定存在
+\item 当 $\lim_{n\to\infty}e^{\cos x_n}$ 存在时，$\lim_{n\to\infty}e^{x_n}$ 存在，且 $\lim_{n\to\infty}x_n$ 存在
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(e^{\cos x_n}\to c\)，其取值区间 \([1,e]\) 保证 \(c\ge1\)，
+可取对数得 \(\cos x_n\to\ln c\)。
+取 \(x_n=(-1)^n\pi/3\)，则 \(e^{\cos x_n}\equiv e^{1/2}\)，
+但 \(x_n\) 的奇偶子列分别为 \(-\pi/3,\pi/3\)。
+相应地，\(e^{x_n}\) 的奇偶子列也有两个不同的极限。
+所以 B、C、D 中所断言的必然收敛均有反例，只有 \(\boxed{\mathrm A}\) 正确。
+\end{solution}
+
+
+\problem{强化高数第2章·2}{56}
+求 $\displaystyle\lim_{n\to\infty}\frac{n^2}{2n+1}\sin\frac1n$。
+\end{tcolorbox}
+
+\begin{solution}
+把原式拆为
+\[
+\frac{n^2}{2n+1}\sin\frac1n
+=\frac{n}{2n+1}\cdot
+\frac{\sin(1/n)}{1/n}.
+\]
+两因子极限分别为 \(1/2\) 与 \(1\)，故
+\(\boxed{\lim_{n\to\infty}\frac{n^2}{2n+1}\sin\frac1n=\frac12}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·3}{56}
+设 $x_1>0$，$x_{n+1}=\arctan x_n$，求
+$\displaystyle\lim_{n\to\infty}\left(\frac1{x_n^2}-\frac1{x_{n+1}^2}\right)$。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(u>0\)，有 \(0<\arctan u<u\)，
+故由 \(x_1>0\) 得 \(x_n\downarrow L\ge0\)；
+递推极限满足 \(L=\arctan L\)，只可能 \(L=0\)。
+在零点有
+\(\arctan u=u-\frac{u^3}3+O(u^5)\)，
+所以
+\[
+\frac1{(\arctan u)^2}
+=\frac1{u^2}+\frac23+O(u^2).
+\]
+令 \(u=x_n\to0\)，得
+\[
+\boxed{\lim_{n\to\infty}
+\left(\frac1{x_n^2}-\frac1{x_{n+1}^2}\right)=-\frac23}.
+\]
+
+这个差分还确定了 \(x_n\) 的主阶。记 \(u_n=x_n^{-2}\)，
+则 \(u_{n+1}-u_n\to2/3\)，由望远镜求和及 Cesàro 平均，
+\[
+\frac{u_n}{n}=\frac{u_1}{n}
++\frac1n\sum_{j=1}^{n-1}(u_{j+1}-u_j)\longrightarrow\frac23.
+\]
+因为 \(x_n>0\)，也就得到 \(\sqrt n\,x_n\to\sqrt{3/2}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·4}{56}
+设常数 $a>0,\ a\ne1$，求
+$\displaystyle\lim_{n\to\infty}n^2\left(a^{1/(n+1)}-a^{1/n}\right)$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(c=\ln a\)，对指数函数在 \(c/(n+1)\) 与 \(c/n\) 之间使用中值定理。
+存在介于它们之间的 \(\xi_n\) 使得
+\[
+n^2\left(e^{c/(n+1)}-e^{c/n}\right)
+=n^2e^{\xi_n}\left(\frac{c}{n+1}-\frac{c}{n}\right)
+=-c\,e^{\xi_n}\frac{n}{n+1}.
+\]
+因为 \(\xi_n\to0\)，两个因子 \(e^{\xi_n}\) 与 \(n/(n+1)\) 均趋于 \(1\)，
+所求极限为 \(\boxed{-\ln a}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·5}{56}
+设 $0\le x_1\le\sqrt c$，
+$x_{n+1}=\dfrac{c(1+x_n)}{c+x_n}$，
+$n\in\mathbb Z^+$，$c>1$。
+证明数列 $\{x_n\}$ 收敛，并求其值。
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(T(x)=c(1+x)/(c+x)\)，其中 \(c>1\)。
+在区间 \([0,\sqrt c]\) 内，
+\[
+T'(x)=\frac{c(c-1)}{(c+x)^2}>0,\qquad
+T(x)-x=\frac{c-x^2}{c+x}\ge0.
+\]
+且 \(T(\sqrt c)=\sqrt c\)。
+因此若 \(x_1\in[0,\sqrt c]\)，归纳得
+\(0\le x_n\le x_{n+1}\le\sqrt c\)。
+数列单调有界，极限 \(L\) 满足
+\(L=c(1+L)/(c+L)\)，即 \(L^2=c\)；
+由非负性，故
+\(\boxed{\lim_{n\to\infty}x_n=\sqrt c}\)。
+
+还能写出精确的收敛误差。令 \(r=\sqrt c\)，则
+\[
+\frac{r-T(x)}{r+T(x)}=\frac{r-1}{r+1}\frac{r-x}{r+x}.
+\]
+因 \(x_n\in[0,r]\)，这些分母均非零。因此
+\[
+\frac{r-x_n}{r+x_n}
+=\left(\frac{r-1}{r+1}\right)^{n-1}\frac{r-x_1}{r+x_1}.
+\]
+比率 \((r-1)/(r+1)\) 属于 \((0,1)\)；
+公式也包含 \(x_1=0\) 及恒定序列 \(x_1=r\)。
+\end{solution}
+
+
+\problem{强化高数第2章·6(1)}{56}
+当 $0<x<\dfrac\pi2$ 时，证明 $\sin x>\dfrac2\pi x$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \([0,\pi/2]\) 上，函数 \(\sin x\) 严格凹：
+\((\sin x)''=-\sin x<0\)（区间内部）。
+因此图像在端点 \((0,0)\)、\((\pi/2,1)\) 的弦的严格上方。
+弦的方程是 \(y=2x/\pi\)，所以
+\[
+\boxed{\sin x>\frac{2x}{\pi}},\qquad0<x<\pi/2.
+\]
+\end{solution}
+
+
+\problem{强化高数第2章·6(2)}{56}
+设数列 $\{x_n\},\{y_n\}$ 满足
+$x_{n+1}=\sin x_n,\ y_{n+1}=y_n^2$（$n=1,2,3,\ldots$），
+$x_1=y_1=\dfrac12$。
+证明当 $n\to\infty$ 时，$y_n$ 是比 $x_n$ 高阶的无穷小量。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(0<u\le1/2\) 有 \(0<\sin u<u\)，故 \(x_n\) 递减且恒正。
+其极限 \(L\in[0,1/2]\) 满足 \(L=\sin L\)，只能是 \(0\)。
+由第（1）问，\(x_{n+1}>(2/\pi)x_n\)，故
+\(x_n\ge\frac12(2/\pi)^{n-1}\)。
+另一方面 \(y_n=2^{-2^{n-1}}\)。
+于是
+\[
+0<\frac{y_n}{x_n}\le 2(\pi/2)^{n-1}2^{-2^{n-1}}\longrightarrow0,
+\]
+因为右端的对数趋于 \(-\infty\)。
+故 \(\boxed{y_n=o(x_n)}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·7(1)}{56}
+设数列 $\{x_n\}$ 满足
+$0<x_n<\dfrac\pi2$，
+$\cos x_{n+1}-x_{n+1}=\cos x_n$，$n=1,2,\ldots$。
+证明 $\displaystyle\lim_{n\to\infty}x_n$ 存在，并求其值。
+\end{tcolorbox}
+
+\begin{solution}
+令 $h(t)=\cos t-t$。它在 $[0,\pi/2]$ 上连续且严格递减，
+端点值分别为 $1$、$-\pi/2$。若 $0<x_n<\pi/2$，
+则 $0<\cos x_n<1$，故方程 $h(x_{n+1})=\cos x_n$
+在 $(0,\pi/2)$ 上有唯一解。
+又 $\cos x_n=h(x_n)+x_n>h(x_n)$，
+所以 $0<x_{n+1}<x_n$。由单调有界，$x_n\to L\ge0$。
+递推两边取极限得 $\cos L-L=\cos L$，所以 $\boxed{L=0}$。
+\end{solution}
+
+
+\problem{强化高数第2章·7(2)}{56}
+在第7题条件下，计算
+$\displaystyle\lim_{n\to\infty}\frac{x_{n+1}}{x_n^2}$。
+\end{tcolorbox}
+
+\begin{solution}
+由递推及第（1）问，\(x_{n+1}=\cos x_{n+1}-\cos x_n\)，
+且 \(0<x_{n+1}<x_n\to0\)。因此
+\[
+0<x_{n+1}\le1-\cos x_n=O(x_n^2),\qquad \frac{x_{n+1}}{x_n}\longrightarrow0.
+\]
+将等式写成 \(x_{n+1}=(1-\cos x_n)-(1-\cos x_{n+1})\)，两边除以 \(x_n^2\)，即
+\[
+\frac{x_{n+1}}{x_n^2}
+=\frac{1-\cos x_n}{x_n^2}
+-\frac{1-\cos x_{n+1}}{x_{n+1}^2}\left(\frac{x_{n+1}}{x_n}\right)^2
+\longrightarrow\boxed{\frac12}.
+\]
+\end{solution}
+
+
+\problem{强化高数第2章·8(1)}{56}
+已知数列 $\{x_n\}$ 满足
+$0<x_1<\dfrac\pi4$，
+$x_{n+1}+\tan x_n=2x_n$（$n=1,2,\ldots$）。
+证明 $\displaystyle\lim_{n\to\infty}x_n$ 存在，并求其值。
+\end{tcolorbox}
+
+\begin{solution}
+在 \((0,\pi/4)\)，由 \(\tan x>x\) 知
+\(x_{n+1}=2x_n-\tan x_n<x_n\)。
+同时 \(\tan x<2x\) 在该区间成立：
+令 \(h(x)=2x-\tan x\)，
+\(h'(x)=2-\sec^2x>0\) 当 \(0<x<\pi/4\)，
+且 \(h(0)=0\)，故 \(h>0\)。
+归纳得到
+\(0<x_{n+1}<x_n<\pi/4\)，极限 \(L\ge0\)。
+连续取极限
+\(L=2L-\tan L\)，故 \(\tan L=L\)，
+只有 \(L=0\)。
+所以 \(\boxed{x_n\to0}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·8(2)}{56}
+在第8题条件下，求极限
+$\displaystyle\lim_{n\to\infty}\left(\frac1{x_n^2}-\frac1{x_nx_{n+1}}\right)$。
+\end{tcolorbox}
+
+\begin{solution}
+直接把表达式整理为
+\[
+\frac1{x_n^2}-\frac1{x_nx_{n+1}}
+=\frac{x_{n+1}-x_n}{x_n^2x_{n+1}}
+=\frac{x_n-\tan x_n}{x_n^2(2x_n-\tan x_n)}.
+\]
+由 \(x_n\to0\) 及
+\(\tan x=x+x^3/3+O(x^5)\)，
+分子为 \(-x_n^3/3+O(x_n^5)\)，
+分母为 \(x_n^3(1+O(x_n^2))\)。
+故极限为
+\[
+\boxed{-\frac13}.
+\]
+\end{solution}
+
+
+\problem{强化高数第2章·9}{56}
+设
+$a_n=\displaystyle\int_0^1 x^n\sqrt{1-x^2}\,\mathrm dx$，
+$b_n=\displaystyle\int_0^{\pi/2}\sin^n t\,\mathrm dt$，
+则 $\displaystyle\lim_{n\to\infty}
+\left[\frac{(n+1)a_n}{b_n}\right]^n=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $e$
+\item $e^{-1}$
+\item $+\infty$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(x=\sin t\)，得到
+\[
+a_n=\int_0^{\pi/2}\sin^nt\cos^2t\,\mathrm dt=b_n-b_{n+2}.
+\]
+对 \(b_{n+2}\) 的一项 \(\sin t\) 作分部积分，边界项
+\(-\sin^{n+1}t\cos t\big|_0^{\pi/2}=0\)，所以
+\[
+b_{n+2}=(n+1)\int_0^{\pi/2}\sin^nt\cos^2t\,\mathrm dt=(n+1)a_n.
+\]
+因此 \(a_n/b_n=1/(n+2)\)，且
+\[
+\left[\frac{(n+1)a_n}{b_n}\right]^n
+=\left(1-\frac1{n+2}\right)^n\longrightarrow\boxed{e^{-1}},
+\]
+因为取对数后 \(n\ln(1-1/(n+2))\to-1\)。选 C。
+\end{solution}
+
+
+\problem{强化高数第2章·10}{56}
+设 $x_1<0$，$x_{n+1}=e^{x_n}-1$，
+求 $\displaystyle\lim_{n\to\infty}
+\left(\frac1{x_n}-\frac1{x_{n+1}}\right)$。
+\end{tcolorbox}
+
+\begin{solution}
+对于 \(x<0\)，有 \(x<e^x-1<0\)。
+因此递推 \(x_{n+1}=e^{x_n}-1\) 给
+\(x_n\uparrow L\le0\)，而 \(L=e^L-1\) 的非正解只有0。
+所以 \(x_n\to0^-\)。
+又
+\[
+\frac1{x_n}-\frac1{x_{n+1}}
+=\frac{x_{n+1}-x_n}{x_nx_{n+1}}
+=\frac{e^{x_n}-1-x_n}{x_n(e^{x_n}-1)}.
+\]
+利用
+\(e^x-1-x=x^2/2+O(x^3)\)、
+\(x(e^x-1)=x^2+O(x^3)\)，
+极限为 \(\boxed{\frac12}\)。
+
+令 \(u_n=-1/x_n>0\)。上述差分正是 \(u_{n+1}-u_n\)，
+故 \(u_{n+1}-u_n\to1/2\)。
+把从 \(1\) 到 \(n-1\) 的差分求和并除以 \(n\)，
+其平均趋于 \(1/2\)，故 \(u_n/n\to1/2\)，等价地 \(n x_n\to-2\)。
+\end{solution}
+
+
+\problem{强化高数第2章·11}{56}
+已知 $a_n=\displaystyle\int_0^1 t^n|\ln t|\,\mathrm dt$，
+$n=1,2,\ldots$，计算
+$\displaystyle\lim_{n\to\infty}(n^2a_n)^n$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(0<t<1\) 上，\(|\ln t|=-\ln t\)。分部积分时边界项
+\(t^{n+1}\ln t\) 在 \(t=0^+\) 和 \(t=1\) 均趋于 \(0\)，于是
+\[
+a_n=\frac{1}{n+1}\int_0^1t^n\,\mathrm dt=\frac{1}{(n+1)^2}.
+\]
+因此 \((n^2a_n)^n=(1+1/n)^{-2n}\longrightarrow \boxed{e^{-2}}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·12}{57}
+设数列 $\{a_n\}$ 的通项
+$a_n=\displaystyle\int_0^{+\infty}\frac{\mathrm dx}{(1+x^2)^n}$，
+$n=2,3,\ldots$。
+计算 $\displaystyle\lim_{n\to\infty}
+\left(\frac{a_{n+1}}{a_n}\right)^{\ln(1+e^{2n})}$。
+\end{tcolorbox}
+
+\begin{solution}
+对 $x\ge1$，$(1+x^2)^{-n}\le x^{-2n}$，故 $n\ge2$ 时积分有限。
+在截断积分中令 $x=\tan t$，再取上限趋于无穷，得
+$a_n=I_{2n-2}$，其中 $I_m=\int_0^{\pi/2}\cos^m t\,\mathrm dt$。
+对 $I_m$ 用 $\cos^m t=\cos^{m-1}t\cos t$ 分部积分。
+当 $m\ge2$ 时，两端的 $\cos^{m-1}t\sin t$ 均为零，
+故 $I_m=(m-1)(I_{m-2}-I_m)$。
+所以 $a_{n+1}/a_n=(2n-1)/(2n)>0$。利用
+\[
+\ln(1+e^{2n})=2n+O(e^{-2n}),\qquad
+\ln\left(1-\frac1{2n}\right)=-\frac1{2n}+O(n^{-2}),
+\]
+得幂式的对数趋于 $-1$，取指数即得 $\boxed{e^{-1}}$。
+\end{solution}
+
+
+\problem{强化高数第2章·13(1)}{57}
+设 $a_n=\displaystyle\int_0^1(1-x^2)^{n/2}\,\mathrm dx$，
+$n=1,2,\ldots$。证明 $a_{n+1}<a_n<a_{n-1}$。
+\end{tcolorbox}
+
+\begin{solution}
+本题原先将 \(a_n\) 定义在 \(n\ge1\)，
+因此题式 \(a_{n+1}<a_n<a_{n-1}\) 在严格原定义下应取
+\(\boxed{n\ge2}\)（或另行补定义 \(a_0\)）。
+当 \(0<x<1\)，有 \(0<1-x^2<1\)，
+从而
+\[
+(1-x^2)^{(n+1)/2}<
+(1-x^2)^{n/2}<
+(1-x^2)^{(n-1)/2}.
+\]
+在 \((0,1)\) 积分，内部严格不等式在正测度集合成立，
+故 \(\boxed{a_{n+1}<a_n<a_{n-1}}\)。
+即使补定义 \(a_0=\int_0^1 1\,dx\)，对 \(n=1\) 也成立。
+\end{solution}
+
+
+\problem{强化高数第2章·13(2)}{57}
+在第13题条件下，计算
+$\displaystyle\lim_{n\to\infty}n\,a_n^2$。
+\end{tcolorbox}
+
+\begin{solution}
+令 \(x=\sin t\)，得 \(a_n=I_{n+1}\)，其中
+\(I_m=\int_0^{\pi/2}\cos^m t\,\mathrm dt\)。
+由分部积分得 \(m I_m=(m-1)I_{m-2}\)（\(m\ge2\)），因此
+\[
+(m+1)I_m I_{m+1}=m I_{m-1} I_m=I_0 I_1=\frac{\pi}{2}
+\quad(m\ge0),
+\]
+中间等式用于 \(m\ge1\)，最后一步由递推反复降阶。
+所以 \(a_n a_{n+1}=\pi/[2(n+2)]\)，\(a_{n-1}a_n=\pi/[2(n+1)]\)。
+按第（1）问的严格单调性，对 \(n\ge2\)，
+\[
+\frac{\pi n}{2(n+2)}<n a_n^2<\frac{\pi n}{2(n+1)}.
+\]
+两端都趋于 \(\pi/2\)，故 \(\boxed{\lim_{n\to\infty}n a_n^2=\pi/2}\)。
+
+也可用高斯缩放复核常数。令 \(s=\sqrt n\,x\)，则
+\[
+\sqrt n\,a_n=\int_0^{\sqrt n}\left(1-\frac{s^2}{n}\right)^{n/2}\,\mathrm ds.
+\]
+将被积函数在 \(s>\sqrt n\) 处补为 \(0\)。对每个固定 \(s\ge0\)，
+它趋于 \(e^{-s^2/2}\)，且由 \(\ln(1-u)\le-u\) 可知它处处被该可积函数控制。
+支配收敛定理给出 \(\sqrt n\,a_n\to\int_0^\infty e^{-s^2/2}\,\mathrm ds=\sqrt{\pi/2}\)，
+平方后得到相同极限。
+\end{solution}
+
+
+\problem{强化高数第2章·14}{57}
+设数列 $\{a_n\},\{b_n\}$ 满足
+\[
+a_0=\frac12,\qquad a_{n+1}=a_n^2,\quad n=0,1,2,\ldots;
+\]
+\[
+b_n=\tan b_{n+1},\qquad 0<-b_n<\frac\pi4,\quad n=0,1,2,\ldots.
+\]
+计算 $\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}$。
+\end{tcolorbox}
+
+\begin{solution}
+由递推 \(a_n=2^{-2^n}\)。令 \(c_n=-b_n\in(0,\pi/4)\)，则
+\(c_n=\tan c_{n+1}\)，所以 \(c_{n+1}=\arctan c_n\)。
+因 \(0<c_n<\pi/4<1\)，有
+\[
+c_{n+1}=\int_0^{c_n}\frac{\mathrm dt}{1+t^2}\ge\frac{c_n}{2}.
+\]
+归纳得到 \(c_n\ge 2^{-n}c_0>0\)，从而
+\[
+0\le \left|\frac{a_n}{b_n}\right|
+\le\frac{2^{n-2^n}}{c_0}\longrightarrow0.
+\]
+故 \(\boxed{\lim_{n\to\infty}a_n/b_n=0}\)。
+\end{solution}
+
+
+\problem{强化高数第2章·15}{57}
+已知 $f(x)$ 可导，且 $|f'(x)|\le\dfrac1e$，
+方程 $f(x)=x$ 有唯一解 $x=0$，又
+$x_{n+1}=f(x_n)$，$n=1,2,\ldots$。
+证明：当 $n\to\infty$ 时，$x_n$ 是 $e^{-n/2}$ 的高阶无穷小。
+\end{tcolorbox}
+
+\begin{solution}
+因 \(f(0)=0\)（原题称方程 \(f(x)=x\) 的唯一解为0），
+并且 \(|f'(x)|\le e^{-1}\)，对任意实数 \(x\)
+由中值定理有
+\[
+|f(x)|=|f(x)-f(0)|\le e^{-1}|x|.
+\]
+故由 \(x_{n+1}=f(x_n)\) 递推
+\[
+|x_n|\le e^{-(n-1)}|x_1|.
+\]
+因此
+\[
+0\le\frac{|x_n|}{e^{-n/2}}
+\le |x_1|e^{1-n/2}\to0.
+\]
+故 \(\boxed{x_n=o(e^{-n/2})}\)。
+这里不需要 \(f\) 单调，也不需要先单独证明迭代序列的极限。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/19-强化篇数列极限物理56至57页-仅题目.tex

@@ -1,0 +1,186 @@
+% 原书目录：提高篇 / 概率统计 / 第7章
+\section{提高篇·概率统计·第7章：参数估计（续录与历史补录）}
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页171
+\subsection{提高篇概率统计：参数估计之区间长度（原PDF物理171页）}
+
+\problem{概率·提高篇·第七章·填空(1)}{171}
+总体 \(X\sim N(\mu,\sigma^2)\)，\(\sigma^2\) 已知、\(\mu\) 未知，抽取容量16的简单随机样本。若 \(\mu\) 的置信度为0.95的双侧置信区间最小长度为0.588，求 \(\sigma^2\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(s=\sigma/\sqrt{16}\)，则 \(Z=(\overline X-\mu)/s\sim N(0,1)\)。
+在由枢轴量 \(Z\) 的固定区间反演得到的置信区间中，给定长度时，
+由标准正态密度的对称性和随 \(|z|\) 递减的性质，居中的枢轴区间覆盖概率最大。
+故达到0.95覆盖率的最短区间由 \(-z_{0.975}\le Z\le z_{0.975}\) 给出。
+区间长为 \(2z_{0.975}s=0.588\)，因此
+\[
+\boxed{\sigma^2=\left(\frac{1.176}{z_{0.975}}\right)^2\approx0.36}.
+\]
+其中 \(z_{0.975}=\Phi^{-1}(0.975)\approx1.959964\)。
+若固定长度 $2d>0$ 的枢轴区间中心为 $c$，覆盖率为 $G(c)=\Phi(c+d)-\Phi(c-d)$。由对称性 $G(-c)=G(c)$；当 $c>0$，$|c+d|>|c-d|$，故 $G'(c)=\varphi(c+d)-\varphi(c-d)<0$，证实居中区间最优。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/208-提高篇概率-参数估计区间长度物理171页.tex
+% >>> SOURCE chapters/概率统计/209-提高篇概率-参数估计选择物理172页.tex
+% !TeX encoding = UTF-8
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页172
+\subsection{提高篇概率统计：参数估计选择题（原PDF物理172页）}
+
+\problem{概率·提高篇·第七章·选择(1)}{172}
+从正态总体 \(X\sim N(0,\sigma^2)\) 中抽取容量 \(n\) 的简单随机样本，以下哪个是参数 \(\sigma^2\) 的无偏估计量？
+\[
+\text{(A) }\frac1n\sum_{i=1}^nX_i^2,\quad
+\text{(B) }\frac1{n-1}\sum_{i=1}^nX_i^2,\quad
+\text{(C) }\frac1n\sum_{i=1}^nX_i,\quad
+\text{(D) }\frac1{n-1}\sum_{i=1}^nX_i.
+\]
+\end{tcolorbox}
+\begin{solution}
+因总体均值已知为0，\(E(X_i^2)=\sigma^2\)，故
+\(\displaystyle E(\frac1n\sum X_i^2)=\sigma^2\)，选 \(\boxed{\text{A}}\)。
+(B)期望为 \(n\sigma^2/(n-1)\)，(C)(D)期望均为0（\(n>1\)）。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/209-提高篇概率-参数估计选择物理172页.tex
+% >>> SOURCE chapters/概率统计/210-提高篇概率-参数估计解答1至7物理172页.tex
+% !TeX encoding = UTF-8
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页172
+\subsection{提高篇概率统计：矩估计、极大似然估计与无偏性（原PDF物理172页）}
+
+\problem{概率·提高篇·第七章·解答(1)}{172}
+总体 \(X\) 在 \(0,1,2,3\) 上的概率依次为 \(\theta^2,\,2\theta(1-\theta),\,\theta^2,\,1-2\theta\)，其中 \(0<\theta<1/2\)。样本观测值为 \(3,1,3,0,3,1,2,3\)。求 \(\theta\) 的矩估计与极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+期望 \(E(X)=2\theta(1-\theta)+2\theta^2+3(1-2\theta)=3-4\theta\)；观测均值为 \(16/8=2\)，因此一阶矩估计为 \(\boxed{\widehat\theta_{\mathrm M}=1/4}\)。
+观测中 \(0,1,2,3\) 各出现 \(1,2,1,4\) 次，故
+\[
+L(\theta)=4\,\theta^6(1-\theta)^2(1-2\theta)^4,\quad
+\ell'(\theta)=\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}.
+\]
+方程 \(\ell'=0\) 化为 \(12\theta^2-14\theta+3=0\)，两根为 \((7\pm\sqrt{13})/12\)，仅较小根在 \((0,1/2)\)。并且
+\(\ell''=-6/\theta^2-2/(1-\theta)^2-16/(1-2\theta)^2<0\)，故 \(\boxed{\widehat\theta_{\mathrm{MLE}}=(7-\sqrt{13})/12}\) 唯一最大。
+概率总和 $\theta^2+2\theta(1-\theta)+\theta^2+1-2\theta=1$。两端的似然趋于0，而区间内对数似然严格凹，因此得到的驻点必是参数空间内的唯一全局最大点。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(2)}{172}
+分布函数为
+\(F(x;\theta)=0\ (x<1),\ \theta\ (1\le x<2),\ 2\theta\ (2\le x<3),\ 1\ (x\ge3)\)，其中 \(0<\theta<1/2\)。样本为 \(1,1,3,2,1,2,3,3\)，求 \(\theta\) 的矩估计与极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+概率 \(P(X=1)=P(X=2)=\theta,\ P(X=3)=1-2\theta\)，故 \(E(X)=3-3\theta\)。样本均值 \(16/8=2\)，得 \(\boxed{\widehat\theta_{\mathrm M}=1/3}\)。
+样本中1有3次，2有2次，3有3次，故 \(L(\theta)=\theta^5(1-2\theta)^3\)。
+在 \(0<\theta<1/2\) 内，得分函数为
+\[
+\ell'(\theta)=\frac5\theta-\frac6{1-2\theta}
+=\frac{5-16\theta}{\theta(1-2\theta)}.
+\]
+分母恒正，分子在 \(5/16\) 处由正变负，且似然在参数区间两端均趋于零。
+所以 \(\boxed{\widehat\theta_{\mathrm{MLE}}=5/16}\) 是唯一全局极大值点。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(3)}{172}
+总体 \(X\sim U[0,\theta]\)（\(\theta>0\)），求 \(\theta\) 的极大似然估计量，并判断其是否为无偏估计量。
+\end{tcolorbox}
+\begin{solution}
+取闭区间版均匀密度。对样本观测 \(x_i\ge0\)，记 \(M=\max_i x_i\)，
+似然为 \(L(\theta)=\theta^{-n}\mathbf1_{\{\theta\ge M\}}\)。
+当 \(M>0\) 时，在 \([M,\infty)\) 上似然严格递减，故唯一最大值点为 \(M\)。
+由 \(P(M\le t)=(t/\theta)^n\)（\(0<t<\theta\)），积分得 \(E(M)=n\theta/(n+1)\ne\theta\)。所以 \(\boxed{\widehat\theta_{\mathrm{MLE}}=\max_iX_i,\ \text{有偏}}\)。其无偏修正为 \((n+1)M/n\)。
+对 $0<t<\theta$ 的最大值密度为 $nt^{n-1}/\theta^n$；积分 $\int_0^\theta nt^n/\theta^n\,dt=n\theta/(n+1)$，偏差为 $-\theta/(n+1)$。若观测全部为零，参数空间 $\theta>0$ 内似然不取最大值，但该事件在任意允许参数下概率为零。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(4)}{172}
+总体密度 \(f(x;\theta)=\theta ax^{a-1}e^{-\theta x^a}\)（\(x>0\)），其他为0，其中 \(\theta>0\) 未知、\(a>0\) 已知。求 \(\theta\) 的极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+对样本 \(x_i>0\)，有
+\(L(\theta)=\theta^na^n\prod x_i^{a-1}\exp(-\theta\sum x_i^a)\)，
+\(\ell'(\theta)=n/\theta-\sum x_i^a\)，
+\(\ell''(\theta)=-n/\theta^2<0\)，故
+\(\boxed{\widehat\theta_{\mathrm{MLE}}=n/\sum_{i=1}^nX_i^a}\)。
+由于 \(\sum_i x_i^a>0\)，驻点落在正参数空间内。似然在
+\(\theta\downarrow0\) 与 \(\theta\uparrow\infty\) 两端都趋于零，
+因此该驻点给出唯一的全局最大值。
+
+作为检验，令 \(Y_i=X_i^a\)，则 \(P(Y_i>y)=e^{-\theta y}\)（\(y>0\)），
+故 \(S=\sum_iY_i\sim\operatorname{Gamma}(n,\text{速率 }\theta)\)。
+当 \(n>1\) 时，代入 Gamma 密度积分得 \(E(1/S)=\theta/(n-1)\)，
+从而 \(\widehat\theta_{\mathrm{MLE}}\) 的期望为 \(n\theta/(n-1)\)。
+相应的无偏修正为 \((n-1)/S\)。\(n=1\) 时 \(E(1/S)\) 发散。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(5)}{172}
+总体 \(X\sim U(\theta_1,\theta_2)\)，\(\theta_1<\theta_2\)，求 \(\theta_1,\theta_2\) 的矩估计与极大似然估计。
+\end{tcolorbox}
+\begin{solution}
+总体均值为 \((\theta_1+\theta_2)/2\)，方差为 \((\theta_2-\theta_1)^2/12\)。
+记 \(v_n=n^{-1}\sum_i(X_i-\overline X)^2\)。
+令样本一阶矩和样本中心二阶矩分别等于对应总体量。当 \(v_n>0\) 时，解得
+\[
+\widehat\theta_{1,\mathrm M}=\overline X-\sqrt{3v_n},\qquad
+\widehat\theta_{2,\mathrm M}=\overline X+\sqrt{3v_n}.
+\]
+若 \(v_n=0\)，矩方程只能给出相等端点，参数空间内无解。
+
+记 \(m=X_{(1)},M=X_{(n)}\)。若取含端点的密度版本，
+似然在 \(\theta_1\le m\le M\le\theta_2\) 时为 \((\theta_2-\theta_1)^{-n}\)，其余为0。
+当 \(m<M\) 时，唯一最短区间为 \([m,M]\)，故估计为
+\(\boxed{(\widehat\theta_{1,\mathrm{MLE}},\widehat\theta_{2,\mathrm{MLE}})=(m,M)}\)。
+若严格使用开区间的指示函数，则必须有 \(\theta_1<m\le M<\theta_2\) 才有正似然；
+当 \(m<M\) 时似然上确界为 \((M-m)^{-n}\)，只能从外侧逼近，不能取到。
+当 \(m=M\) 时，正长度区间可以任意缩短，似然无界。连续总体下，\(n\ge2\) 时 \(m<M\) 几乎必然。
+
+设 \(d=\theta_2-\theta_1\)，样本容量 \(n\ge2\)。对 \(0\le t\le1\)，
+\[
+P\bigl((m-\theta_1)/d>t\bigr)=(1-t)^n,\quad
+P\bigl((M-\theta_1)/d\le t\bigr)=t^n.
+\]
+故 \(Em=\theta_1+d/(n+1)\)、\(EM=\theta_2-d/(n+1)\)，
+并有 \(E(M-m)=(n-1)d/(n+1)\)。
+因此两端点估计的无偏修正分别为
+\(\boxed{m-(M-m)/(n-1),\quad M+(M-m)/(n-1)}\)。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(6)}{172}
+\(X_1,X_2,X_3\) 是 \(U(0,\theta)\) 独立样本。证明 \(\widehat\theta_1=\frac43\max_iX_i\) 与 \(\widehat\theta_2=4\min_iX_i\) 均无偏，并比较其有效性。
+\end{tcolorbox}
+\begin{solution}
+三阶样本最大值 \(M\) 满足 \(E(M)=3\theta/4\)，最小值 \(m\) 满足 \(E(m)=\theta/4\)，故两估计量期望均为 \(\theta\)。
+对 \(n=3\) 均匀顺序统计量，\(D(M)=D(m)=3\theta^2/80\)，于是
+\[
+D(\widehat\theta_1)=\frac{16}{9}\frac{3\theta^2}{80}=\boxed{\frac{\theta^2}{15}},\qquad
+D(\widehat\theta_2)=16\frac{3\theta^2}{80}=\boxed{\frac{3\theta^2}{5}}.
+\]
+因 \(\theta^2/15<3\theta^2/5\)，第一估计量更有效。
+
+具体地，\(P(M/\theta\le u)=u^3\)、
+\(P(m/\theta\le u)=1-(1-u)^3\)（\(0\le u\le1\)）。
+于是 \(m/\theta\) 与 \(1-M/\theta\) 同分布。
+由 \(M/\theta\) 的密度 \(3u^2\)，得
+\(E(M/\theta)=3/4\)、\(E[(M/\theta)^2]=3/5\)，
+方差为 \(3/5-(3/4)^2=3/80\)，从而两项方差之比为 \(1/9\)。
+\end{solution}
+
+\problem{概率·提高篇·第七章·解答(7)}{172}
+相互独立的正态总体 \(X,Y\) 都服从 \(N(\mu,\sigma^2)\)，样本容量分别为 \(m,n\)。证明
+\[
+S^2=\frac{\sum_{i=1}^m(X_i-\overline X)^2+\sum_{j=1}^n(Y_j-\overline Y)^2}{m+n-2}
+\]
+是 \(\sigma^2\) 的无偏估计量（\(m,n\ge2\)）。
+\end{tcolorbox}
+\begin{solution}
+用恒等式 \(\sum_{i=1}^{m}(X_i-\overline X)^2
+=\sum_{i=1}^{m}(X_i-\mu)^2-m(\overline X-\mu)^2\)。
+由于样本独立同方差，\(D(\overline X)=\sigma^2/m\)，故左侧期望为
+\(m\sigma^2-m(\sigma^2/m)=(m-1)\sigma^2\)。
+同理，第二组残差平方和期望为 \((n-1)\sigma^2\)。于是
+\[
+E(S^2)=\frac{(m-1)\sigma^2+(n-1)\sigma^2}{m+n-2}
+=\boxed{\sigma^2}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/210-提高篇概率-参数估计解答1至7物理172页.tex
+% >>> SOURCE chapters/概率统计/211-提高篇概率-假设检验填空选择物理172至173页.tex
+% !TeX encoding = UTF-8

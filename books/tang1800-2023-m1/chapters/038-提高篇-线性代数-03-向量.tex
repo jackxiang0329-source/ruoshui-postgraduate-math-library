@@ -1,0 +1,180 @@
+% 原书目录：提高篇 / 线性代数 / 第3章
+\section{提高篇·线性代数·第3章：向量（续录与历史补录）}
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页149
+\subsection{提高篇线性代数第三章：向量填空与选择（物理149--151页）}
+
+\problem{线代·第三章·填空(1)}{149}
+设四个四维列向量
+\[
+\alpha_1=(1,1,2,2)^{\mathsf T},\quad
+\alpha_2=(0,2,1,5)^{\mathsf T},\quad
+\alpha_3=(2,0,3,-1)^{\mathsf T},\quad
+\alpha_4=(1,3,3,7)^{\mathsf T}.
+\]
+求一个极大线性无关组，并用该组表示其余向量。
+\end{tcolorbox}
+\begin{solution}
+将四个列向量排成矩阵，精确行化简得
+\[
+(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\sim
+\begin{pmatrix}1&0&2&1\\0&1&-1&1\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+主元列为第1、2列，故 \(\boxed{\alpha_1,\alpha_2}\) 是一个极大线性无关组，且
+\(\boxed{\alpha_3=2\alpha_1-\alpha_2,\quad\alpha_4=\alpha_1+\alpha_2}\)。
+注意极大无关组并不唯一。
+
+也可以直接验证：$\alpha_1,\alpha_2$ 由第一坐标即可判知无关，而把 $2\alpha_1-\alpha_2$、$\alpha_1+\alpha_2$ 逐坐标计算，分别得到 $(2,0,3,-1)^{\mathsf T}$ 和 $(1,3,3,7)^{\mathsf T}$。
+\end{solution}
+
+\problem{线代·第三章·选择(1)}{149--150}
+若 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 线性相关，但 \(\alpha_4\) 不能由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表示，则（　）。\par
+(A) \(\alpha_1,\alpha_2,\alpha_3\) 线性无关；(B) \(\alpha_1,\alpha_2,\alpha_3\) 线性相关；(C) \(\alpha_1,\alpha_2,\alpha_4\) 线性无关；(D) \(\alpha_1,\alpha_2,\alpha_4\) 线性相关。
+\end{tcolorbox}
+\begin{solution}
+若前三个向量线性无关，再加入不在其张成空间内的 $\alpha_4$，四者也线性无关，
+与题设矛盾。因此前三个向量必线性相关，选 $\boxed{\mathrm B}$。
+取 $(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=(e_1,e_2,e_1,e_3)$ 时
+$\alpha_1,\alpha_2,\alpha_4$ 无关；
+取 $(e_1,e_1,e_2,e_3)$ 时相同三项相关。两例均满足前提，所以（C）、（D）都不必然。
+\end{solution}
+
+\problem{线代·第三章·选择(2)}{150}
+设 \(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\) 经初等行变换化为 \(B=(\beta_1,\beta_2,\beta_3,\beta_4)\)。已知 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，而 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 线性相关，则（　）。\par
+(A) \(\beta_4\) 不能由前三列表示；(B) 能表示但不唯一；(C) 能表示且唯一；(D) 无法确定。
+\end{tcolorbox}
+\begin{solution}
+行初等变换相当于左乘可逆矩阵，保持各列间的全部线性关系。前三列线性无关，四列相关，故 \(\alpha_4\) 可由前三列唯一线性表示；同样的系数关系传递到 \(\beta_4\)。故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{线代·第三章·选择(3)}{150}
+设 \(A=(\alpha_1,\ldots,\alpha_m)\)，各 \(\alpha_i\) 为 \(n\) 维列向量。若任意不全为零的 \(k_1,\ldots,k_m\) 都使 \(\sum_{i=1}^m k_i\alpha_i\ne0\)，则（　）。\par
+(A) \(m>n\)；(B) \(m=n\)；(C) 存在 \(m\) 阶可逆矩阵 \(P\)，使 \(AP=\binom{E_m}{O}\)；(D) 若 \(AB=O\)，则 \(B=O\)。
+\end{tcolorbox}
+\begin{solution}
+题设正是 \(A\) 的列向量线性无关，即 \(\ker A=\{0\}\)、\(r(A)=m\le n\)。对任意列数相容的 \(B\)，\(AB=O\) 表示 \(B\) 每列都在 \(\ker A\)，故 \(B=O\)。选 \(\boxed{\mathrm D}\)。(C) 仅允许右乘可逆矩阵，不改变 \(A\) 的列空间；一般不能将任意 \(m\) 维子空间变为前 \(m\) 个坐标轴张成的空间。
+
+例如取 $n=2,m=1$、$A=(0,1)^{\mathsf T}$，则 (B) 不成立，也无任何非零标量 $P$ 使 $AP=(1,0)^{\mathsf T}$，排除 (C)。
+\end{solution}
+
+\problem{线代·第三章·选择(4)}{150}
+下列命题正确的是（　）。\par
+(A) \(\alpha_1,\ldots,\alpha_n\) 无关且 \(A\ne O\)，则 \(A\alpha_1,\ldots,A\alpha_n\) 无关；(B) 若 \(\alpha_1,\ldots,\alpha_n\) 相关，则其中任一向量均可由其余向量表示；(C) 若 \(\alpha_1,\ldots,\alpha_n\) 无关，则 \(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\ldots,\alpha_n+\alpha_1\) 必无关；(D) 若 \(\alpha_1,\ldots,\alpha_n\) 为 \(n\) 个 \(n\) 维无关向量，且 \(A\alpha_1,\ldots,A\alpha_n\) 无关，则 \(A\) 可逆。
+\end{tcolorbox}
+\begin{solution}
+设 \(S=(\alpha_1,\ldots,\alpha_n)\) 可逆。若 \(AS=(A\alpha_1,\ldots,A\alpha_n)\) 列无关，则 \(AS\) 可逆，进而 \(A=(AS)S^{-1}\) 可逆，故选 \(\boxed{\mathrm D}\)。(A) 可取非零奇异阵；(B) 例如 \((e_1,e_1,e_2)\) 中的 \(e_2\) 不能由另两个表示；(C) 当 \(n=2\) 时两个和向量相同，故并非总无关。
+\end{solution}
+
+\problem{线代·第三章·选择(5)}{150}
+向量组 \(\alpha_1,\ldots,\alpha_m\) 线性无关的充分必要条件是（　）。\par
+(A) 任意两个向量不成比例；(B) 是两两正交的非零向量组；(C) 设 \(A=(\alpha_1,\ldots,\alpha_m)\)，\(AX=0\) 只有零解；(D) 向量个数小于向量维数。
+\end{tcolorbox}
+\begin{solution}
+线性无关的定义即 \(\sum_i x_i\alpha_i=0\) 只能有 \(x_i=0\)，等价于 \(AX=0\) 只有零解，故选 \(\boxed{\mathrm C}\)。(B) 仅为充分条件；(A) 对三向量以上不充分；(D) 也不充分。
+
+(A) 可用 $e_1,e_2,e_1+e_2$ 反驳；(B) 的逆命题可用 $e_1,e_1+e_2$ 反驳；(D) 的必要性可用二维标准基反驳，充分性可用三维的 $e_1,2e_1$ 反驳。
+\end{solution}
+
+\problem{线代·第三章·选择(6)}{150}
+设 \(A\) 是 \(m\times n\) 矩阵且 \(m>n\)，下列命题正确的是（　）。\par
+(A) \(A\) 的行向量组一定无关；(B) \(AX=b\) 一定有无穷多解；(C) \(A^{\mathsf T}A\) 一定可逆；(D) \(A^{\mathsf T}A\) 可逆的充分必要条件是 \(r(A)=n\)。
+\end{tcolorbox}
+\begin{solution}
+对实矩阵有 \(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|_2^2\)，故 \(\ker(A^{\mathsf T}A)=\ker A\)。因此 \(A^{\mathsf T}A\) 可逆当且仅当 \(\ker A=\{0\}\)，即 \(r(A)=n\)。选 \(\boxed{\mathrm D}\)。当 \(m>n\) 时行向量必相关；\(AX=b\) 可能无解，且满列秩时解若存在也是唯一。
+\end{solution}
+
+\problem{线代·第三章·选择(7)}{150}
+设 \(A,B\) 是满足 \(AB=O\) 的任意两个非零矩阵，则必有（　）。\par
+(A) \(A\) 的列向量组线性相关，\(B\) 的行向量组线性相关；(B) \(A\) 的列向量组相关，\(B\) 的列向量组相关；(C) \(A\) 的行向量组相关，\(B\) 的行向量组相关；(D) \(A\) 的行向量组相关，\(B\) 的列向量组相关。
+\end{tcolorbox}
+\begin{solution}
+设 \(A\) 为 \(m\times n\)、\(B\) 为 \(n\times s\)。由 \(AB=O\) 且 \(B\ne O\)，存在非零 \(v\in\operatorname{Im}B\subseteq\ker A\)，所以 \(r(A)<n\)，其 \(n\) 个列向量相关。又 \(A\ne O\)，故 \(r(A)\ge1\)，由 \(r(A)+r(B)\le n\) 得 \(r(B)<n\)，即 \(B\) 的 \(n\) 个行向量相关。选 \(\boxed{\mathrm A}\)。
+
+取 $A=(1,0)$、$B=(0,1)^{\mathsf T}$，则 $AB=0$ 且二者非零。$A$ 的唯一行与 $B$ 的唯一列都分别线性无关，因而 (B)、(C)、(D) 都可由此排除。
+\end{solution}
+
+\problem{线代·第三章·选择(8)}{150--151}
+设 \(\alpha_1,\ldots,\alpha_m\) 与 \(\beta_1,\ldots,\beta_s\) 为两个 \(n\) 维向量组，且二者的秩均为 \(r\)。则（　）。\par
+(A) 两组必等价；(B) 合并后向量组的秩必为 \(r\)；(C) 若 \(\alpha\) 组可由 \(\beta\) 组线性表示，则两组等价；(D) 两组构成的矩阵必等价。
+\end{tcolorbox}
+\begin{solution}
+设两组向量所张成的空间为 \(U,V\)，两者维数同为 \(r\)。
+若第一组可由第二组表示，则 \(U\subseteq V\)，于是 \(U=V\)，即两组等价，(C) 成立。
+取两个一维向量组 \((e_1)\)、\((e_2)\)（\(e_1,e_2\) 线性无关），可知 (A)、(B) 一般不成立。
+原印没有要求两组向量个数相同，按矩阵等价须同型的定义，(D) 不必成立。
+例如 \((e_1)\) 与 \((e_1,e_1)\) 所成矩阵的列数不同。
+故选 \(\boxed{\mathrm C}\)。若另设 \(m=s\)，同型矩阵同秩，(D) 也成立。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/184-提高篇向量-填空选择物理149至151页.tex
+% >>> SOURCE chapters/线性代数/185-提高篇向量-解答1至7物理151页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页151
+\subsection{提高篇线性代数第三章：向量解答1--7（物理151页）}
+
+\problem{线代·第三章·解答(1)}{151}
+设向量组(I)为 \(\alpha_1,\alpha_2,\alpha_3\)，(II)为 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\)，(III)为 \(\alpha_1,\alpha_2,\alpha_3,\alpha_5\)。已知(I)、(II)的秩均为3，而(III)的秩为4。证明 \(\alpha_1,\alpha_2,\alpha_3,\alpha_5-\alpha_4\) 的秩为4。
+\end{tcolorbox}
+\begin{solution}
+由(I)的秩为3及(II)的秩为3，知 \(\alpha_4\in U=\operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}\)。而(III)的秩为4，故 \(\alpha_5\notin U\)。若 \(\alpha_5-\alpha_4\in U\)，加上 \(\alpha_4\in U\) 将推出 \(\alpha_5\in U\)，矛盾。因此第四个向量不在前三者张成的三维空间内，秩为4。
+\end{solution}
+
+\problem{线代·第三章·解答(2)}{151}
+设 \(\alpha_1,\ldots,\alpha_n\) 为 \(n\) 个 \(n\) 维线性无关向量，\(A\) 为 \(n\) 阶矩阵。证明 \(A\alpha_1,\ldots,A\alpha_n\) 线性无关当且仅当 \(A\) 可逆。
+\end{tcolorbox}
+\begin{solution}
+记 \(S=(\alpha_1,\ldots,\alpha_n)\)，则 \(S\) 可逆，而变换后的列矩阵为 \(AS\)。\(A\alpha_1,\ldots,A\alpha_n\) 无关 \(\iff AS\) 可逆 \(\iff \det A\det S\ne0\iff\det A\ne0\)，即 \(A\) 可逆。
+\end{solution}
+
+\problem{线代·第三章·解答(3)}{151}
+设 \(\alpha_1,\ldots,\alpha_n\) 为 \(n\) 个 \(n\) 维列向量。证明它们线性无关当且仅当 Gram 行列式 \(\det(\alpha_i^{\mathsf T}\alpha_j)_{1\le i,j\le n}\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(S=(\alpha_1,\ldots,\alpha_n)\)，Gram 矩阵为 \(G=S^{\mathsf T}S\)。故
+\(\det G=\det(S^{\mathsf T})\det S=(\det S)^2\)。
+因此 \(\det G\ne0\iff\det S\ne0\iff\alpha_1,\ldots,\alpha_n\) 线性无关。
+\end{solution}
+
+\problem{线代·第三章·解答(4)}{151}
+设 \(\alpha_1,\ldots,\alpha_t\) 是 \(AX=0\) 的一个基础解系，\(\beta\) 不是 \(AX=0\) 的解。证明 \(\beta,\beta+\alpha_1,\ldots,\beta+\alpha_t\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+若 \(c_0\beta+\sum_{i=1}^t c_i(\beta+\alpha_i)=0\)，左乘 \(A\) 得 \((c_0+\sum_i c_i)A\beta=0\)。因 \(A\beta\ne0\)，故 \(c_0+\sum_i c_i=0\)。代回得到 \(\sum_i c_i\alpha_i=0\)。基础解系线性无关，故所有 \(c_i=0\)，继而 \(c_0=0\)。
+\end{solution}
+
+\problem{线代·第三章·解答(5)}{151}
+设 \(\alpha_1,\ldots,\alpha_n\) 为 \(n\) 个 \(n\) 维向量。证明它们线性无关当且仅当任一 \(n\) 维向量都可由它们线性表示。
+\end{tcolorbox}
+\begin{solution}
+设 \(S=(\alpha_1,\ldots,\alpha_n)\)。若列向量无关，则 \(S\) 可逆，任意 \(b\) 都有唯一系数 \(x=S^{-1}b\)，故 \(b=Sx\)。反之若每个 \(b\) 都可表示，线性映射 \(x\mapsto Sx\) 满射，故 \(r(S)=n\)，列向量线性无关。
+\end{solution}
+
+\problem{线代·第三章·解答(6)}{151}
+设 \(A\) 为 \(n\) 阶矩阵，若 \(A^{k-1}\alpha\ne0\)，而 \(A^k\alpha=0\)，证明 \(\alpha,A\alpha,\ldots,A^{k-1}\alpha\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+设 \(\sum_{j=0}^{k-1}c_jA^j\alpha=0\)。若系数不全为零，令 \(j_0\) 为最小的非零系数下标。两边左乘 \(A^{k-1-j_0}\)，下标 \(j>j_0\) 的项均含 \(A^k\alpha=0\)，只余 \(c_{j_0}A^{k-1}\alpha=0\)，与 \(c_{j_0}\ne0\)、\(A^{k-1}\alpha\ne0\) 矛盾。故所有系数均零。
+\end{solution}
+
+\problem{线代·第三章·解答(7)(1)}{151}
+设 \(\alpha_1,\alpha_2,\beta_1,\beta_2\) 是三维列向量，且 \(\alpha_1,\alpha_2\) 与 \(\beta_1,\beta_2\) 各自线性无关。证明存在非零向量可同时由这两组向量线性表示。
+\end{tcolorbox}
+\begin{solution}
+令 \(U=\operatorname{span}\{\alpha_1,\alpha_2\}\)、\(V=\operatorname{span}\{\beta_1,\beta_2\}\)。两者均为 \(\mathbb R^3\) 的二维子空间。由维数公式
+\(\dim(U\cap V)=\dim U+\dim V-\dim(U+V)\ge2+2-3=1\)，故交集中存在非零向量，正是所求。
+\end{solution}
+
+\problem{线代·第三章·解答(7)(2)}{151}
+设 \(\alpha_1=(1,1,0)^{\mathsf T}\)，\(\alpha_2=(1,0,1)^{\mathsf T}\)，\(\beta_1=(2,-1,3)^{\mathsf T}\)，\(\beta_2=(1,-1,1)^{\mathsf T}\)。求所有可由两组向量同时线性表示的向量。
+\end{tcolorbox}
+\begin{solution}
+直接计算
+\(\beta_1=-\alpha_1+3\alpha_2\)，故 \(\beta_1\) 属于两组张成空间的交。又 \(\beta_2\notin\operatorname{span}\{\alpha_1,\alpha_2\}\)：该平面中的向量满足 \(x=y+z\)，而 \(\beta_2\) 不满足。两平面不同，其交为一维，故全部公共向量为
+\(\boxed{t(2,-1,3)^{\mathsf T},\ t\in\mathbb R}\)；若要求非零则 \(t\ne0\)。
+
+还可设交向量为 $s\beta_1+t\beta_2$。因 $\beta_1$ 满足 $x-y-z=0$，$\beta_2$ 的 $x-y-z=1$，代入 $\alpha$ 组张成平面的方程直接得 $t=0$，证明确无其他方向。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/185-提高篇向量-解答1至7物理151页.tex
+% >>> SOURCE chapters/线性代数/186-提高篇线性方程组-填空1至2物理151页.tex
+% !TeX encoding = UTF-8

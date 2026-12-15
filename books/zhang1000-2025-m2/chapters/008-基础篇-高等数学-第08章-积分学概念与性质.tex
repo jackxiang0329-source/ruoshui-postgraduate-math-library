@@ -1,0 +1,339 @@
+\section{基础篇第8章：一元函数积分学的概念与性质（原印全卷1—14）}
+% 源PDF物理24—25页（原印13—14页）。原题选项A—D，题3原印速度定性图用可编辑TikZ绘制。
+% 本章仅补真实缺口，公式及选项完整；原始证明和参考答案暂不新增，出版级QA后置。
+
+\problem{基础高数第8章·1}{24}
+设函数 $f(x)$ 在区间 $[0,1]$ 上连续，则 $\displaystyle\int_0^1f(x)\,\mathrm dx=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\lim_{n\to\infty}\frac1{3n}\sum_{k=1}^n f\!\left(\frac{3k-1}{3n}\right)$；
+\item $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n f\!\left(\frac{3k-1}{3n}\right)$；
+\item $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^{3n} f\!\left(\frac{k-1}{3n}\right)$；
+\item $\displaystyle\lim_{n\to\infty}\frac3n\sum_{k=1}^{3n} f\!\left(\frac{k}{3n}\right)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+将 \([0,1]\) 等分为 \(n\) 个长度 \(1/n\) 的区间。
+对每个 \(k=1,\dots,n\)，样点 \((3k-1)/(3n)\) 位于第 \(k\) 个区间内。
+(B) 正是这些样点构成的 Riemann 和的极限，故选 \(\boxed{\mathrm B}\)。
+检验其余三项，只需令 \(f\equiv1\)。此时原积分为 \(1\)，
+(A)、(C)、(D) 的极限依次为 \(1/3,3,9\)。
+\end{solution}
+
+\problem{基础高数第8章·2}{24}
+计算
+\[
+\lim_{n\to\infty}\frac1n\sum_{i=1}^n
+\bigl[\ln(3n-2i)-\ln(n+2i)\bigr]=\underline{\qquad}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对 $n\ge1$，两组对数的自变量均为正。将第一组按相反顺序排列，
+令 $j=n-i$，得到
+\[
+\frac1n\left[\sum_{j=0}^{n-1}\ln(n+2j)-\sum_{j=1}^{n}\ln(n+2j)\right]
+=-\frac{\ln 3}{n}.
+\]
+两组的中间项逐项抵消，故极限为 $\boxed0$。
+也可视为 $\ln(3-2t)-\ln(1+2t)$ 在 $[0,1]$ 上的黎曼和；
+两项积分经 $t\mapsto1-t$ 相等，得到同一结论。
+\end{solution}
+
+\problem{基础高数第8章·3}{24}
+甲、乙两人赛跑，图中实线和虚线分别为甲和乙的速度曲线（单位：$\mathrm{m/s}$），三块阴影部分面积依次为15、20、10，且当 $t=0$ 时，甲在乙前面 $10\,\mathrm m$ 处。则在 $[0,t_3]$ 上，甲、乙相遇的次数为（\quad）。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1.4cm,y=.65cm]
+\draw[->] (-.2,0)--(4.7,0) node[right] {$t(\mathrm s)$};
+\draw[->] (0,-.1)--(0,4.2) node[above] {$v(\mathrm{m/s})$};
+\fill[gray!25] (0,2) .. controls (.4,2.06) and (.8,2.28) .. (1.2,2.6)
+ .. controls (.8,2.9) and (.4,3.03) .. (0,3.05) -- cycle;
+\fill[gray!25] (1.2,2.6) .. controls (1.8,3.08) and (2.53,3.55) .. (3.2,2.75)
+ .. controls (2.53,1.9) and (1.8,2.15) .. (1.2,2.6) -- cycle;
+\fill[gray!25] (3.2,2.75) .. controls (3.46,2.42) and (3.73,2.11) .. (4,2.05)
+ -- (4,3.1) .. controls (3.73,3.22) and (3.46,3.08) .. (3.2,2.75) -- cycle;
+\draw[thick] (0,2) .. controls (.4,2.06) and (.8,2.28) .. (1.2,2.6)
+ .. controls (1.8,3.08) and (2.53,3.55) .. (3.2,2.75)
+ .. controls (3.46,2.42) and (3.73,2.11) .. (4,2.05);
+\draw[thick,dashed] (0,3.05) .. controls (.4,3.03) and (.8,2.9) .. (1.2,2.6)
+ .. controls (1.8,2.15) and (2.53,1.9) .. (3.2,2.75)
+ .. controls (3.46,3.08) and (3.73,3.22) .. (4,3.1);
+\draw[densely dashed] (1.2,0)--(1.2,2.6) (3.2,0)--(3.2,2.75) (4,0)--(4,3.1);
+\foreach \pos/\name in {1.2/t_1,3.2/t_2,4/t_3}{\node[below] at (\pos,0) {$\name$};}
+\node at (.42,3.55) {$15$};
+\node at (2.3,3.85) {$20$};
+\node at (3.76,3.7) {$10$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\par (A) 1\qquad (B) 2\qquad (C) 3\qquad (D) 4。
+\par\textit{图中交点顺序、实虚线相对高低及面积标签依据原书物理第24页定性重绘。}
+\end{tcolorbox}
+\begin{solution}
+令 $D(t)$ 为甲的位置减去乙的位置。由题设 $D(0)=10$，且
+\[
+D(t)-D(s)=\int_s^t[v_{\text{甲}}(u)-v_{\text{乙}}(u)]\,\mathrm du .
+\]
+原图上实线在三个开区间分别位于虚线下、上、下方，
+所以 $D$ 依次严格递减、严格递增、严格递减。
+三个带符号的面积依次为 $-15,20,-10$，故
+$D(t_1)=-5$、$D(t_2)=15$、$D(t_3)=5$。
+由连续性和严格单调性，前两个区间各有唯一的零点，
+最后一区间上 $D(t)\ge D(t_3)>0$。
+因此相遇 $\boxed2$ 次，选 B。
+\end{solution}
+
+\problem{基础高数第8章·4}{24}
+设
+\[
+M=\int_{-1/2}^{1/2}\left(1+\frac{x}{1+x^2}\right)\mathrm dx,\quad
+N=\int_0^1\frac{(1+x)\ln^2(1+x)}{x^2}\,\mathrm dx,\quad
+K=\int_0^1\frac{e^x}{1+x}\,\mathrm dx,
+\]
+则（\quad）。
+\par (A) $M>N>K$\qquad (B) $N>K>M$\qquad
+(C) $K>M>N$\qquad (D) $K>N>M$。
+\end{tcolorbox}
+\begin{solution}
+\(x/(1+x^2)\) 为奇函数，故 \(M=1\)。
+设 \(H(x)=x/\sqrt{1+x}-\ln(1+x)\)，则 \(H(0)=0\)，且
+\[
+H'(x)=\frac{1+x/2-\sqrt{1+x}}{(1+x)^{3/2}}
+=\frac{(\sqrt{1+x}-1)^2}{2(1+x)^{3/2}}>0\qquad(x>0).
+\]
+于是 \(0<\ln(1+x)<x/\sqrt{1+x}\)。\(N\) 的被积函数在 \(0\) 处可连续补为 \(1\)，
+在 \(0<x\le1\) 时严格小于 \(1\)，故 \(N<1\)。
+又 \(e^x>1+x\)（\(x>0\)），故 \(K>1\)。
+所以 \(\boxed{K>M>N}\)，选 C。
+\end{solution}
+
+\problem{基础高数第8章·5}{24}
+设 $f(x)$ 是 $(0,+\infty)$ 内的正值连续函数，且 $f'(x)<0$，
+\[
+g(x)=\int_1^x f(t)\,\mathrm dt.
+\]
+则 $g\!\left(\frac12\right)$ 和 $g\!\left(\frac32\right)$ 的可能取值是（\quad）。
+\par (A) $(-2,1)$\qquad (B) $(-2,3)$\qquad
+(C) $(2,-1)$\qquad (D) $(2,-3)$。
+\end{tcolorbox}
+\begin{solution}
+因 $f>0$，有
+$g(1/2)=-\int_{1/2}^1f(t)dt<0$、
+$g(3/2)=\int_1^{3/2}f(t)dt>0$。
+又 $f$ 严格递减，相同长度的两个区间满足
+\[
+|g(1/2)|=\int_{1/2}^1 f(t)\,dt>
+\int_1^{3/2} f(t)\,dt=g(3/2).
+\]
+故只能是 $\boxed{(-2,1)}$，选 $\boxed{\mathrm A}$。
+该数对确实可实现，例如取 $f(t)=c\,4^{-t}$ 并选定 $c>0$ 使第二积分为1，则前一积分正好为2。
+\end{solution}
+
+\problem{基础高数第8章·6}{24}
+设
+\[
+f(x)=\begin{cases}x\ln x,&x>0,\\x^2+x,&x\le0,\end{cases}
+\]
+若 $\displaystyle\int_a^b f(x)\,\mathrm dx$（$a<b$）取得最小值，则 $(a,b)=$（\quad）。
+\par (A) $(-1,1)$\qquad (B) $(-1,2)$\qquad (C) $(0,1)$\qquad (D) $(1,2)$。
+\end{tcolorbox}
+\begin{solution}
+记 \(J=[a,b]\)、\(I=[-1,1]\)。\(f\) 在 \(I\) 内除 \(0\) 外严格为负，在 \(I\) 外严格为正。
+分离两个区间的共同部分，可得
+\[
+\int_Jf-\int_If=\int_{J\setminus I}f-\int_{I\setminus J}f\ge0 .
+\]
+若 \((a,b)\ne(-1,1)\)，两个差集至少有一个包含非退化区间，对应项严格为正。
+故唯一的全局最小值在 \(\boxed{(a,b)=(-1,1)}\) 处取得，选 A。
+\end{solution}
+
+\problem{基础高数第8章·7}{24--25}
+设函数 $g(x)$ 在 $\left[0,\frac\pi2\right]$ 上连续，若在 $\left(0,\frac\pi2\right)$ 内 $g'(x)\ge0$，则对任意的 $x\in\left(0,\frac\pi2\right)$ 有（\quad）。原书选项（C）、（D）续于物理第25页。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_x^{\pi/2}g(t)\,\mathrm dt\ge\int_x^{\pi/2}g(\sin t)\,\mathrm dt$；
+\item $\displaystyle\int_x^1g(t)\,\mathrm dt\le\int_x^1g(\sin t)\,\mathrm dt$；
+\item $\displaystyle\int_x^1g(t)\,\mathrm dt\ge\int_x^1g(\sin t)\,\mathrm dt$；
+\item $\displaystyle\int_x^{\pi/2}g(t)\,\mathrm dt\le\int_x^{\pi/2}g(\sin t)\,\mathrm dt$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在 \(0<t<\pi/2\) 有 \(\sin t<t\)，而 \(g'\ge0\)
+保证 \(g\) 单调不减。因此 \(h(t)=g(t)-g(\sin t)\ge0\)，
+从任意 \(x\in(0,\pi/2)\) 积到 \(\pi/2\)，得选项
+\(\boxed{\mathrm A}\) 恒成立。
+以 \(g(t)=t\) 检验其余选项，此时 \(h(t)>0\)。
+当 \(x<1\) 时 \(\int_x^1 h(t)\,\mathrm dt>0\)，排除(B)；
+当 \(x>1\) 时该积分为负，排除(C)；
+\(\int_x^{\pi/2}h(t)\,\mathrm dt>0\)，排除(D)。
+\end{solution}
+
+\problem{基础高数第8章·8}{25}
+若 $\sqrt{1-x^2}$ 是 $xf(x)$ 的一个原函数，则
+\[
+\int_0^1\frac1{f(x)}\,\mathrm dx=
+\]
+（\quad）。
+\par (A) $-1$\qquad (B) $\dfrac\pi4$\qquad
+(C) $-\dfrac\pi4$\qquad (D) $1$。
+\end{tcolorbox}
+\begin{solution}
+在 $0<x<1$ 上取导数，得 $xf(x)=-x/\sqrt{1-x^2}$。
+因 $x\ne0$，在这段区间 $f(x)=-1/\sqrt{1-x^2}\ne0$，
+故 $1/f(x)=-\sqrt{1-x^2}$。右端可连续延拓到 $[0,1]$；
+若原式在端点没有定义，则用此延拓或取单侧截断极限。
+于是积分为单位圆四分之一的面积取负：
+\[
+\int_0^1\frac{\mathrm dx}{f(x)}
+=-\int_0^1\sqrt{1-x^2}\,\mathrm dx=\boxed{-\frac{\pi}{4}}.
+\]
+选 C。
+
+原函数关系仅在内点确定 \(1/f(x)=-\sqrt{1-x^2}\)，
+不能据此推出 \(f(0)\) 的具体值。
+若端点的倒数有有限值，单个点的赋值不影响定积分；
+若未定义，按上述单侧截断或连续补值亦得到同一积分值。
+\end{solution}
+
+\problem{基础高数第8章·9}{25}
+已知函数 $f$ 是
+\[
+\int_1^{e^x}\frac{1}{1+t^3}\,\mathrm dt
+\]
+的反函数，则 $f'(0)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+记 $H(x)=\int_1^{e^x}\frac{dt}{1+t^3}$，则
+$H(0)=0$，且由变上限求导法则
+$H'(x)=e^x/(1+e^{3x})$，所以 $H'(0)=1/2\ne0$。
+其反函数 $f=H^{-1}$ 在0可导，由反函数求导公式
+$\boxed{f'(0)=1/H'(0)=2}$。
+\end{solution}
+
+\problem{基础高数第8章·10}{25}
+设 $f(x)$ 是 $(-\infty,+\infty)$ 上可导的奇函数，任意 $x\in(-\infty,+\infty)$ 均有 $f(x+1)-f(x)=f(1)$，$f\!\left(\frac12\right)=0$，则下列是偶函数的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_0^x[\sin f(t)+f(t+1)]\,\mathrm dt$；
+\item $\displaystyle\int_0^x[\sin f'(t)+f'(t+1)]\,\mathrm dt$；
+\item $\displaystyle\int_0^x[\cos f(t)+f(t+2)]\,\mathrm dt$；
+\item $\displaystyle\int_0^x[\cos f'(t)+f'(t+2)]\,\mathrm dt$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在周期差式中取 $x=-1/2$。由奇性及 $f(1/2)=0$ 得 $f(1)=0$，
+所以 $f(t+1)=f(t)$，也有 $f'(t+1)=f'(t)$。
+(A) 的被积函数化为连续奇函数 $\sin f(t)+f(t)$。
+对积分作 $t=-u$ 换元，变上限积分取 $x$ 或 $-x$ 的值相同，
+所以 (A) 恒为偶函数。
+
+(C)、(D) 取 $f\equiv0$ 时都化为 $x$。
+(B) 取 $f(t)=\sin(2\pi t)/(2\pi)$ 时，
+被积函数为连续偶函数 $\sin(\cos 2\pi t)+\cos 2\pi t$，
+在 $0$ 处取正值，因此积分是非零奇函数，排除 (B)。
+故选 $\boxed{\mathrm A}$。
+
+若采用通常的黎曼积分，原条件也未保证含 $f'$ 的选项一定有定义。
+例如令 $s=\sin(2\pi t)$，取 $f(t)=s^3\sin(s^{-4})$（$s\ne0$）
+及 $f(t)=0$（$s=0$）。此函数为 $1$ 周期奇函数且 $f(1/2)=0$。
+在 $s=0$ 的各点，由 $f(t)=O((t-t_0)^3)$ 可知可导，
+但在这些点附近 $f'$ 中的 $-4s^{-2}s'\cos(s^{-4})$ 项使其无界。
+加上有界的 $\sin f'$ 或 $\cos f'$ 仍不能保证黎曼可积。
+\end{solution}
+
+\problem{基础高数第8章·11}{25}
+设 $f(x)$ 是实数集上连续的偶函数，在 $(-\infty,0)$ 上有唯一零点 $x_0=-1$，且 $f'(x_0)=1$，则函数
+\[
+F(x)=\int_0^x f(t)\,\mathrm dt
+\]
+的严格单调增区间是（\quad）。
+\par (A) $(-\infty,-1)$\qquad (B) $(-1,0)$\qquad
+(C) $(-1,1)$\qquad (D) $(1,+\infty)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f$ 偶且在负半轴只有零点 $-1$，其正半轴唯一对应零点为1。
+又 $f'(-1)=1>0$，所以 $f$ 在 $-1$ 左侧为负、右侧为正；连续性及无其他零点保证此符号在每个相邻区间保持不变。
+由偶性可知 $f>0$ 于 $(-1,0)\cup(0,1)$，$f<0$ 于 $(-\infty,-1)\cup(1,\infty)$。
+由连续性，$f(0)\ge0$。对任意 \(-1\le a<b\le1\)，\((a,b)\) 中有非零内点 \(t\) 使 \(f(t)>0\)；
+由连续性，\(F(b)-F(a)=\int_a^b f(t)\,\mathrm dt>0\)。
+因此允许包含端点时，完整的严格递增区间是 \([-1,1]\)。
+任何向外的扩张都包含 \(f<0\) 的一段，使 \(F\) 在那里下降。
+在题给选项中，最大的严格递增开区间为 \(\boxed{(-1,1)}\)，选 \(\boxed{\mathrm C}\)。
+选项 B 是其中的真子区间，也严格递增，单选须理解为取最大开区间。
+\end{solution}
+
+\problem{基础高数第8章·12}{25}
+设 $f(x)$ 在 $[0,2]$ 上单调连续，$f(0)=1$、$f(2)=2$，且对任意 $x_1,x_2\in[0,2]$ 总有
+\[
+f\!\left(\frac{x_1+x_2}{2}\right)>
+\frac{f(x_1)+f(x_2)}2.
+\]
+$g(x)$ 是 $f(x)$ 的反函数，$P=\displaystyle\int_1^2g(x)\,\mathrm dx$，则（\quad）。
+\par (A) $3<P<4$\qquad (B) $2<P<3$\qquad
+(C) $1<P<2$\qquad (D) $0<P<1$。
+\end{tcolorbox}
+\begin{solution}
+取 \(x_1=x_2\)，原印严格不等式化为 \(f(x_1)>f(x_1)\)，
+故按字面无满足条件的 \(f\)。
+
+若将严格不等式限定于 \(x_1\ne x_2\)，连续性及二分逼近给出凹性。
+由端点条件，\(f(t)\ge1+t/2\)，且 \(t=1\) 时严格大于 \(3/2\)，
+故 \(\int_0^2 f(t)\,\mathrm dt>3\)。
+又 \(f\) 单调且端点值递增；若两不同点函数值相等，单调性会使其中点
+也取同一值，与严格中点不等式矛盾。因此 \(f\) 严格递增，
+\(g\) 存在，且在 \(1<x<2\) 时 \(g(x)>0\)。
+由反函数面积公式，
+\[
+0<P=4-\int_0^2 f(t)\,\mathrm dt<1.
+\]
+修订条件下选 \(\boxed{\mathrm D}\)。
+这也是全部可能取值：取 \(f_\alpha(t)=1+(t/2)^\alpha\)，
+其中 \(0<\alpha<1\)。其反函数为 \(g_\alpha(x)=2(x-1)^{1/\alpha}\)，
+从而 \(P=2\alpha/(1+\alpha)\)，恰好遍历 \((0,1)\)。
+
+所用面积恒等式也可直接证明。在矩形
+\(0\le t\le2,\ 1\le s\le2\) 内，取曲线 \(s=f(t)\) 下方
+且位于 \(s=1\) 上方的区域。它的竖直截线长为 \(f(t)-1\)，
+而水平截线由 \(t\ge g(s)\) 给出，长为 \(2-g(s)\)。
+两次按截线求面积，便得到 \(\int_0^2(f(t)-1)\,\mathrm dt=2-P\)。
+\end{solution}
+
+
+\problem{基础高数第8章·13}{25}
+下列反常积分中，发散的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_0^{+\infty}xe^{-x}\,\mathrm dx$；
+\item $\displaystyle\int_{-\infty}^{+\infty}xe^{-x^2}\,\mathrm dx$；
+\item $\displaystyle\int_{-\infty}^{+\infty}\frac{\arctan x}{1+x^2}\,\mathrm dx$；
+\item $\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\,\mathrm dx$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A) 利用分部积分得 $\int_0^\infty xe^{-x}dx=1$；
+(B) 的绝对值可积，因 $|x|e^{-x^2}$ 在全实轴积分为1；
+(C) 由换元 $u=\arctan x$，成为
+$\int_{-\pi/2}^{\pi/2}u\,du=0$，且绝对可积。
+(D) 在 $(0,\infty)$ 上
+$\int_0^R x/(1+x^2)\,dx=\frac12\ln(1+R^2)\to+\infty$，
+左半轴则趋 $-\infty$，故按通常两端分别取极限的反常积分发散（对称主值0不等于收敛）。
+因此选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{基础高数第8章·14}{25}
+若反常积分
+\[
+\int_0^{+\infty}\frac{\ln x}{(1+x)x^{1-p}}\,\mathrm dx
+\]
+收敛，则（\quad）。
+\par (A) $p<1$\qquad (B) $p>1$\qquad
+(C) $0<p<1$\qquad (D) $0\le p<1$。
+\end{tcolorbox}
+\begin{solution}
+在 $0<x<1$，绝对值的可积性等价于 $x^{p-1}(-\ln x)$ 的可积性，
+因为 $1\le1+x\le2$。取 $x=e^{-t}$，比较积分成为
+$\int_0^\infty t e^{-pt}\,\mathrm dt$，恰在 $p>0$ 时收敛。
+在 $x>1$，由 $x\le1+x\le2x$，同理比较 $x^{p-2}\ln x$；
+取 $x=e^t$ 得 $\int_0^\infty t e^{-(1-p)t}\,\mathrm dt$，
+恰在 $p<1$ 时收敛。两个端点附近各自不变号，
+因此分别绝对收敛是通常反常积分收敛的充要条件。
+
+故参数的精确范围为 $\boxed{0<p<1}$，按求充要范围的单选意图选 C。
+若把题面的“则”仅理解为单向推出，A、D 也是必要条件；
+例如 D 额外包含 $p=0$，但该值使 $0$ 端的比较积分发散。
+\end{solution}

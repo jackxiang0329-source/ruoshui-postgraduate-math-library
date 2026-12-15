@@ -1,0 +1,300 @@
+% 原书目录：基础篇 / 线性代数 / 第1章
+\section{基础篇·第1章：行列式}
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页74
+\subsection{线性代数·行列式：基础题（原PDF第74页）}
+\problem{线代·行列式·填空(1)}{74}
+设
+\[
+f(x)=\begin{vmatrix}
+x+2&-2&3\\1&2x+3&4\\-2&-1&3x+1
+\end{vmatrix},
+\]
+求多项式中 \(x^2\) 项的系数。
+\end{tcolorbox}
+\begin{solution}
+按列的多重线性，产生 $x^2$ 的项必须在两个不同的列中取含 $x$ 的部分。
+这些部分分别为 $x e_1,2x e_2,3x e_3$，其中 $e_i$ 为标准基。
+从其余一列取常数部分时，只有该列的对角元能贡献行列式。
+所以 $x^2$ 的系数为
+\[
+\boxed{1\cdot2\cdot1+1\cdot3\cdot3+2\cdot3\cdot2=23}.
+\]
+
+直接按首行展开也可得到
+$f(x)=(x+2)(6x^2+11x+7)+2(3x+9)+3(4x+5)$，
+二次项系数为 $11+2\cdot6=23$。
+
+\end{solution}
+
+\problem{线代·行列式·填空(2)}{74}
+三阶矩阵 \(A\) 第一行元素为 \(1,2,3\)，而
+\(|A|\) 第二行元素的代数余子式分别为
+\(a+1,a-2,a-1\)，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+把 $A$ 的第二行换成它的第一行，所得行列式因前两行相同而等于零。
+此操作不改变第二行各位置的代数余子式，因为计算它们时都删除第二行。
+沿新的第二行展开便有
+$1(a+1)+2(a-2)+3(a-1)=0$。解得 $\boxed{a=1}$。
+\end{solution}
+
+\problem{线代·行列式·填空(3)}{74}
+设 \(A\) 为 \(m\) 阶、\(B\) 为 \(n\) 阶矩阵，
+\(|A|=a,|B|=b\)，求分块行列式
+\(\left|\begin{smallmatrix}O&A\\B&O\end{smallmatrix}\right|\)。
+\end{tcolorbox}
+\begin{solution}
+将前 \(n\) 列与后 \(m\) 列互换（共进行 \(mn\)
+次相邻列换位），矩阵化为
+\(\operatorname{diag}(A,B)\)。
+故
+\[
+\boxed{\begin{vmatrix}O&A\\B&O\end{vmatrix}
+=(-1)^{mn}|A||B|=(-1)^{mn}ab}.
+\]
+不需要假设 \(m=n\)。
+
+具体地，左列块的宽度为 $n$，右列块的宽度为 $m$。
+将右列块依原顺序整体移到左边，块内顺序保持，每一列跨越原左块的 $n$ 列，
+共发生 $mn$ 次两列交换。
+
+\end{solution}
+
+\problem{线代·行列式·填空(4)}{74}
+\(A=(A_1,A_2,A_3)\) 为三阶矩阵，\(|A|=-2\)。
+求
+\[
+|-A_1-2A_2,\ 2A_2+3A_3,\ -3A_3+2A_1|.
+\]
+\end{tcolorbox}
+\begin{solution}
+这三个列向量的坐标矩阵为
+\(T=\left(\begin{smallmatrix}-1&0&2\\-2&2&0\\0&3&-3\end{smallmatrix}\right)\)，
+直接计算 \(|T|=-6\)，由乘积行列式
+\[
+\boxed{|AT|=(-2)(-6)=12}.
+\]
+
+按 $T$ 的首行展开，
+$\det T=(-1)\bigl(2(-3)-0\cdot3\bigr)+2\bigl((-2)3-2\cdot0\bigr)=6-12=-6$。
+
+\end{solution}
+
+\problem{线代·行列式·填空(5)}{74}
+三阶矩阵 \(A=(\alpha,\gamma_1,\gamma_2)\)，
+\(B=(\beta,\gamma_1,\gamma_2)\)，
+已知 \(|A|=3,\ |B|=4\)，求 \(|5A-2B|\)。
+\end{tcolorbox}
+\begin{solution}
+逐列运算
+\(5A-2B=(5\alpha-2\beta,3\gamma_1,3\gamma_2)\)。
+按行列式对第一列的线性性，
+\[
+\boxed{|5A-2B|=3^2(5|A|-2|B|)
+=9(15-8)=63}.
+\]
+\end{solution}
+
+\problem{线代·行列式·选择(1)}{74}
+\(A\) 为三阶、\(B\) 为四阶方阵，\(|A|=2,|B|=6\)。
+求
+\(\left|-\left(\begin{smallmatrix}A^{-1}&O\\O&2B^{\mathsf T}\end{smallmatrix}\right)\right|\)。
+原书选项：（A）24；（B）\(-24\)；（C）48；（D）\(-48\)。
+\end{tcolorbox}
+\begin{solution}
+分块矩阵总阶数为7，提取全矩阵负号产生 \((-1)^7\)。
+又 \(|A^{-1}|=1/2,\ |2B^{\mathsf T}|=2^4|B|=96\)，
+故
+\(\boxed{-\frac12\cdot96=-48}\)，选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线代·行列式·选择(2)}{74}
+\(A\) 为二阶矩阵，每行元素之和均为4，
+且 \(|E+A|=0\)。求 \(|2E+A^2|\)。
+原书选项：0、54、\(-2\)、\(-24\)。
+\end{tcolorbox}
+\begin{solution}
+各行元素之和为4，所以 $A(1,1)^{\mathsf T}=4(1,1)^{\mathsf T}$。
+又 $\det(E+A)=0$，故 $-1$ 也是 $A$ 的特征值。
+两个特征值互异，相应特征向量构成一组基，在此基下 $2E+A^2$ 的对角元分别为18和3。
+故 $\boxed{\det(2E+A^2)=54}$，选（B）。
+
+也可直接由 $\det(A+E)=\det A+\operatorname{tr}A+1=0$，
+以及 $\det(A-4E)=\det A-4\operatorname{tr}A+16=0$，
+求得 $\operatorname{tr}A=3$、$\det A=-4$。
+于是 $\operatorname{tr}(A^2)=(\operatorname{tr}A)^2-2\det A=17$，
+$\det(2E+A^2)=4+2\cdot17+16=54$。
+
+\end{solution}
+
+\problem{线代·行列式·解答(1)}{74}
+计算
+\(\begin{vmatrix}
+3&1&1&1\\1&3&1&1\\1&1&3&1\\1&1&1&3
+\end{vmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+矩阵等于 \(2I_4+J_4\)，其中 \(J_4=\mathbf1\mathbf1^{\mathsf T}\)，
+特征值为4、0、0、0。
+故原矩阵特征值为6、2、2、2，行列式
+\(\boxed{6\cdot2^3=48}\)。
+
+也可用初等变换核对。将原矩阵后 3 行逐一加到第一行，
+第一行变为 $(6,6,6,6)$。提取 6 后，把新第一行分别从后 3 行减去，
+得到对角元 $1,2,2,2$ 的上三角矩阵，故结果为 $6\cdot2^3$。
+
+\end{solution}
+
+\problem{线代·行列式·解答(2)}{74}
+计算
+\[
+D=\begin{vmatrix}
+a^2&(a+2)^2&(a+4)^2\\
+b^2&(b+2)^2&(b+4)^2\\
+c^2&(c+2)^2&(c+4)^2
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对列操作 \(C_3\leftarrow C_3-2C_2+C_1\)
+得到第三列常数8，再以
+\(C_2\leftarrow C_2-C_1\) 得第二列 \(4a+4,4b+4,4c+4\)。
+故
+\[
+D=32\begin{vmatrix}a^2&a+1&1\\b^2&b+1&1\\c^2&c+1&1\end{vmatrix}
+=32\begin{vmatrix}a^2&a&1\\b^2&b&1\\c^2&c&1\end{vmatrix}.
+\]
+由范德蒙德式，\(\boxed{D=32(a-b)(a-c)(b-c)}\)。
+
+从 $[1,t,t^2]$ 型的标准范德蒙德矩阵出发，交换第一列与第三列一次，
+得到 $[t^2,t,1]$ 型矩阵，所以
+$\det[t^2,t,1]=-(b-a)(c-a)(c-b)=(a-b)(a-c)(b-c)$。
+这也适用于有两个参数相同的情形，此时行列式和乘积均为0。
+
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/101-行列式-基础填空选择解答物理74页.tex
+% >>> SOURCE chapters/线性代数/102-行列式-基础解答3至6物理75页.tex
+% !TeX encoding = UTF-8
+% 《2023汤家凤1800·数一》原PDF第75页（原印069）：行列式解答3—6
+
+% 来源：006-第十章无穷级数-入门填空1-11-PDF物理62-63页.tex，源PDF物理页75
+\subsection{线性代数·行列式：解答3—6（原PDF第75页）}
+
+\problem{线代·行列式·解答(3)}{75}
+证明
+\[
+D=\begin{vmatrix}
+b+c&c+a&a+b\\
+b_1+c_1&c_1+a_1&a_1+b_1\\
+b_2+c_2&c_2+a_2&a_2+b_2
+\end{vmatrix}
+=2\begin{vmatrix}a&b&c\\a_1&b_1&c_1\\a_2&b_2&c_2\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设 \(X=(\boldsymbol a,\boldsymbol b,\boldsymbol c)\)，其中
+\(\boldsymbol a=(a,a_1,a_2)^{\mathsf T}\) 等。
+原矩阵恰为
+\[
+X\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+=X(J_3-I_3).
+\]
+右因子特征值为 \(2,-1,-1\)，行列式为2。
+因而 \(\boxed{D=2\det X}\)，对任意参数成立。
+\end{solution}
+
+\problem{线代·行列式·解答(4)(1)}{75}
+计算
+\[
+D=\begin{vmatrix}
+2&-5&1&2\\
+-3&7&-1&4\\
+5&-9&2&7\\
+4&-6&1&2
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+第三行普通余子式为 \((-6,12,-54,-3)\)；代数余子式为 \((-6,-12,-54,3)\)。
+因此 \(D=5(-6)-9(-12)+2(-54)+7(3)=\boxed{-9}\)。
+
+例如删去第 3 行第 2 列后，
+\[
+M_{32}=\begin{vmatrix}2&1&2\\-3&-1&4\\4&1&2\end{vmatrix}
+=2(-2-4)-(-6-16)+2(-3+4)=12 .
+\]
+该位置的代数余子式为 $(-1)^{3+2}M_{32}=-12$，
+故该项贡献为 $(-9)(-12)=108$。
+
+\end{solution}
+
+\problem{线代·行列式·解答(4)(2)}{75}
+沿用上题 \(D\)，求普通\emph{余子式}之和
+\(M_{31}+M_{33}+M_{34}\)（\(M_{ij}\) 不是代数余子式）。
+\end{tcolorbox}
+\begin{solution}
+删去原矩阵第三行及指定列，依次得到
+\[
+M_{31}=\begin{vmatrix}-5&1&2\\7&-1&4\\-6&1&2\end{vmatrix}=-6,
+\]
+\[
+M_{33}=\begin{vmatrix}2&-5&2\\-3&7&4\\4&-6&2\end{vmatrix}=-54,
+\quad
+M_{34}=\begin{vmatrix}2&-5&1\\-3&7&-1\\4&-6&1\end{vmatrix}=-3.
+\]
+故 \(\boxed{M_{31}+M_{33}+M_{34}=-63}\)。
+\end{solution}
+
+\problem{线代·行列式·解答(5)}{75}
+求
+\[
+D=\begin{vmatrix}
+2a&-1&0&0\\a^2&2a&-1&0\\0&a^2&2a&-1\\0&0&a^2&2a
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记首 \(k\) 行列构成的主子式为 \(D_k\)，令 \(D_0=1\)。
+三对角行列式满足
+\[
+D_k=2aD_{k-1}+a^2D_{k-2},\qquad
+D_1=2a.
+\]
+依次得 \(D_2=5a^2,\ D_3=12a^3\)，从而
+\[
+\boxed{D=D_4=2a\cdot12a^3+a^2\cdot5a^2=29a^4}.
+\]
+
+沿第 $k$ 行展开时，对角元 $2a$ 贡献 $2aD_{k-1}$。
+倒数第二列的元素 $a^2$ 的余子式，沿最后一列继续展开，值为 $-D_{k-2}$。
+倒数第二列的代数余子式再乘上 $(-1)^{k+k-1}=-1$，
+故该项为 $a^2D_{k-2}$。推导未除以 $a$，也适用于 $a=0$。
+
+\end{solution}
+
+\problem{线代·行列式·解答(6)}{75}
+求
+\[
+D=\begin{vmatrix}
+a&1&0&0\\0&a&1&0\\0&0&a&1\\1&x&x^2&x^3
+\end{vmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿末行展开，末行四个普通余子式依次为 $1,a,a^2,a^3$，
+代数余子式符号依次为 $-,+,-,+$。
+因此
+\[
+D=-1+ax-a^2x^2+a^3x^3
+=\boxed{(ax-1)(a^2x^2+1)} .
+\]
+
+这些余子式均可用三角形矩阵复算。
+以第 3 个为例，删去最后一行、第 3 列后余下
+$\left(\begin{smallmatrix}a&1&0\\0&a&0\\0&0&1\end{smallmatrix}\right)$，
+行列式为 $a^2$。其代数余子式的符号为 $(-1)^{4+3}=-1$。
+
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/102-行列式-基础解答3至6物理75页.tex

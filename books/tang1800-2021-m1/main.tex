@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=none,a4paper,11pt,oneside]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.16},SlantedFont=Noto Serif CJK SC,SlantedFeatures={FakeSlant=0.16}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,hyperref,xcolor}
+\usepackage{esint}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{173B59}
+\definecolor{accent}{HTML}{137D85}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\ctexset{section={format=\Large\bfseries\color{ink}}}
+% Give each heading room for the first question box, including its title.
+\AddToHook{cmd/section/before}{\Needspace{12\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{8\baselineskip}}
+\newcommand{\problem}[2]{\begin{tcolorbox}[enhanced,breakable,lines before break=4,colback=accent!3,colframe=accent,boxrule=.6pt,arc=2mm,title={原题 #1\hfill PDF第 #2 页},fonttitle=\small]}
+\newenvironment{solution}{\par\noindent\textcolor{ink}{\bfseries【独立解析】}\quad}{\par\medskip}
+\title{2021汤家凤接力题典1800题\\\large 数学一·逐题原生LaTeX录入}
+\author{原题目册录入与独立解析}
+\date{2026年11月}
+\begin{document}
+\maketitle
+\noindent\textbf{说明：}本稿按原题目册的基础篇、提高篇顺序编排，共 48 章、2\,099 个题目及独立分问，每题均附独立解析。
+题框页码为原题目册 PDF 的物理页码。题意有歧义或条件不足时，在解析中说明适用假设及其结论。
+\tableofcontents
+\input{chapters/001-基础篇-高等数学-第01章-函数、极限与连续.tex}
+\input{chapters/002-基础篇-高等数学-第02章-导数与微分.tex}
+\input{chapters/003-基础篇-高等数学-第03章-中值定理与一元函数微分学应用.tex}
+\input{chapters/004-基础篇-高等数学-第04章-不定积分.tex}
+\input{chapters/005-基础篇-高等数学-第05章-定积分及其应用.tex}
+\input{chapters/006-基础篇-高等数学-第06章-向量代数与空间解析几何.tex}
+\input{chapters/007-基础篇-高等数学-第07章-多元函数微分学.tex}
+\input{chapters/008-基础篇-高等数学-第08章-重积分.tex}
+\input{chapters/009-基础篇-高等数学-第09章-曲线积分与曲面积分.tex}
+\input{chapters/010-基础篇-高等数学-第10章-无穷级数.tex}
+\input{chapters/011-基础篇-高等数学-第11章-常微分方程.tex}
+\input{chapters/012-基础篇-线性代数-第01章-行列式.tex}
+\input{chapters/013-基础篇-线性代数-第02章-矩阵.tex}
+\input{chapters/014-基础篇-线性代数-第03章-向量.tex}
+\input{chapters/015-基础篇-线性代数-第04章-线性方程组.tex}
+\input{chapters/016-基础篇-线性代数-第05章-矩阵的特征值与特征向量.tex}
+\input{chapters/017-基础篇-线性代数-第06章-二次型.tex}
+\input{chapters/018-基础篇-概率论与数理统计-第01章-随机事件与概率.tex}
+\input{chapters/019-基础篇-概率论与数理统计-第02章-随机变量及其分布.tex}
+\input{chapters/020-基础篇-概率论与数理统计-第03章-多维随机变量及其分布.tex}
+\input{chapters/021-基础篇-概率论与数理统计-第04章-随机变量的数字特征.tex}
+\input{chapters/022-基础篇-概率论与数理统计-第05章-大数定律与中心极限定理.tex}
+\input{chapters/023-基础篇-概率论与数理统计-第06章-数理统计的基本概念.tex}
+\input{chapters/024-基础篇-概率论与数理统计-第07章-参数估计.tex}
+\input{chapters/025-基础篇-概率论与数理统计-第08章-假设检验.tex}
+\input{chapters/026-提高篇-高等数学-第01章-函数、极限与连续.tex}
+\input{chapters/027-提高篇-高等数学-第02章-一元函数微分学.tex}
+\input{chapters/028-提高篇-高等数学-第03章-一元函数积分学.tex}
+\input{chapters/029-提高篇-高等数学-第04章-向量代数与空间解析几何.tex}
+\input{chapters/030-提高篇-高等数学-第05章-多元函数微分学.tex}
+\input{chapters/031-提高篇-高等数学-第06章-重积分.tex}
+\input{chapters/032-提高篇-高等数学-第07章-曲线积分与曲面积分.tex}
+\input{chapters/033-提高篇-高等数学-第08章-无穷级数.tex}
+\input{chapters/034-提高篇-高等数学-第09章-常微分方程.tex}
+\input{chapters/035-提高篇-线性代数-第01章-行列式.tex}
+\input{chapters/036-提高篇-线性代数-第02章-矩阵.tex}
+\input{chapters/037-提高篇-线性代数-第03章-向量.tex}
+\input{chapters/038-提高篇-线性代数-第04章-线性方程组.tex}
+\input{chapters/039-提高篇-线性代数-第05章-矩阵的特征值与特征向量.tex}
+\input{chapters/040-提高篇-线性代数-第06章-二次型.tex}
+\input{chapters/041-提高篇-概率论与数理统计-第01章-随机事件与概率.tex}
+\input{chapters/042-提高篇-概率论与数理统计-第02章-随机变量及其分布.tex}
+\input{chapters/043-提高篇-概率论与数理统计-第03章-多维随机变量及其分布.tex}
+\input{chapters/044-提高篇-概率论与数理统计-第04章-随机变量的数字特征.tex}
+\input{chapters/045-提高篇-概率论与数理统计-第05章-大数定律与中心极限定理.tex}
+\input{chapters/046-提高篇-概率论与数理统计-第06章-数理统计的基本概念.tex}
+\input{chapters/047-提高篇-概率论与数理统计-第07章-参数估计.tex}
+\input{chapters/048-提高篇-概率论与数理统计-第08章-假设检验.tex}
+\end{document}

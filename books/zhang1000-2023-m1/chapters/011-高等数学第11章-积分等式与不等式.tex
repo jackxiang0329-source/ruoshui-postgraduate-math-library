@@ -1,0 +1,310 @@
+% 依据原书章序与PDF物理页归并原主卷和补遗，原题及已有解答全文保留。
+\section{高等数学第11章：积分等式与不等式}
+
+\subsection{原书 PDF 物理第45页}
+% >>> SOURCE chapters/高等数学/41-第十一章积分不等式强化1至9物理45页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理45页/印刷37页，第11章强化1--9，6题两问均已核对。
+% 历史原节标题：第十一章 积分等式与不等式：强化1—9（物理45页）
+\problem{第十一章·强化训练·选择(1)}{45}
+常数 \(a>0\)，\(I_1=\int_0^{\pi/2}\frac{\cos x}{1+x^a}dx\)，\(I_2=\int_0^{\pi/2}\frac{\sin x}{1+x^a}dx\)。比较大小。
+(A) \(I_1>I_2\)；(B) \(I_1<I_2\)；(C) \(I_1=I_2\)；(D) 随 \(a\) 而变。
+\end{tcolorbox}
+\begin{solution}
+记 \(w(x)=(1+x^a)^{-1}\)，对 \(x>0\) 严格递减。
+两积分相减并对后半区间作 \(x\mapsto\pi/2-x\)：
+\[
+I_1-I_2=\int_0^{\pi/4}(\cos x-\sin x)
+[w(x)-w(\pi/2-x)]dx>0.
+\]
+故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十一章·强化训练·选择(2)}{45}
+设 \(f:[0,1]\to(0,\infty)\) 连续且单调减少，对 \(0<a<b<1\)，下列哪项\textbf{不正确}？
+(A) \(a\int_0^b f(x)dx>b\int_0^a f(x)dx\)；
+(B) \(b\int_0^a f(x)dx>a\int_0^b f(x)dx\)；
+(C) \(a\int_0^b\sqrt{f(x)}dx<b\int_0^a\sqrt{f(x)}dx\)；
+(D) \(b\int_0^a\sqrt{f(x)}dx<b\int_0^b\sqrt{f(x)}dx\)。
+\end{tcolorbox}
+\begin{solution}
+按教材中「单调减少」指严格递减的约定，凡 \(0\le x<a<y\le b\) 均有 \(f(x)>f(y)\)。
+因此
+\[
+\begin{aligned}
+b\int_0^a f(x)\,dx-a\int_0^b f(x)\,dx
+&=(b-a)\int_0^a f(x)\,dx-a\int_a^b f(y)\,dy\\
+&=\int_0^a\int_a^b[f(x)-f(y)]\,dy\,dx>0.
+\end{aligned}
+\]
+对严格递减的 \(\sqrt f\) 同样成立，故 B、C 正确。
+D 的两边之差为 \(b\int_a^b\sqrt{f(x)}\,dx>0\)，故唯一错误项为 \(\boxed{\mathrm A}\)。
+若「单调减少」按非增理解，正的常值函数使 A、B、C 三个严格不等式都不成立，
+题目要保持单选即须使用严格递减的约定。
+\end{solution}
+
+
+\problem{第十一章·强化训练·填空(3)}{45}
+求 \(\displaystyle\lim_{n\to\infty}\int_{-1}^2(\arctan nx)^3dx\)。
+\end{tcolorbox}
+\begin{solution}
+先由奇性将积分约为 \(\int_1^2(\arctan(nx))^3\,dx\)。
+在 \([1,2]\) 上有 \(0<\pi/2-\arctan(nx)\le\pi/2-\arctan n\to0\)，故被积函数一致收敛。
+区间长度为 \(1\)，所求极限为 \(\boxed{\pi^3/8}\)。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(4)}{45}
+函数 \(f\) 在 \([a,b]\) 连续且 \(f(x)>0\)。证明存在 \(\xi\in(a,b)\) 使
+\[
+\int_a^b f(x)dx=\int_a^\xi f(x)dx+
+\int_{a+b-\xi}^{b}f(x)dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+原等式等价于 $\int_{\xi}^{a+b-\xi} f(x)\,dx=0$。
+因 $f$ 连续且严格为正，若两端点不同，则该有向积分的符号与 $a+b-2\xi$ 相同，因而不能为零。
+所以唯一可能的是 $\boxed{\xi=(a+b)/2}$。当 $a<b$ 时它位于内点，代回即成立。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(5)}{45}
+设 \(f\) 在 \([a,b]\) 连续且单调增加。证明存在 \(\xi\in[a,b]\) 使
+\[
+\int_a^b f(x)dx=f(a)(\xi-a)+f(b)(b-\xi).
+\]
+\end{tcolorbox}
+\begin{solution}
+由单调性
+\((b-a)f(a)\le\int_a^b f\le(b-a)f(b)\)。
+右侧关于 \(\xi\) 的连续仿射函数
+\(H(\xi)=f(a)(\xi-a)+f(b)(b-\xi)\)
+从 \(H(a)=(b-a)f(b)\) 变化至 \(H(b)=(b-a)f(a)\)，
+由介值定理必取积分值；常值函数时任意 \(\xi\) 均可。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(6)(1)}{45}
+设 \(f\) 在 \([0,1]\) 上可导，\(\int_0^1 f(x)dx=1\)。
+证明存在 \(\xi\in(0,1)\) 使 \(f(\xi)=1\)。
+\end{tcolorbox}
+\begin{solution}
+由积分中值定理存在 \(\xi\in[0,1]\) 使 \(f(\xi)=1\)。
+若仅在端点取值1而所有内点都不同于1，则由连续性内点 \(f-1\)
+不能同时取正负值，故 \(\int_0^1(f-1)\ne0\)，矛盾。
+因此至少一个内点满足 \(f(\xi)=1\)。
+\end{solution}
+
+% 历史原节标题：第十一章积分不等式强化解答第6题第二问
+% 原PDF物理45页；新增为原印历史漏题，完整数学出版终审及全书XeLaTeX未做。
+\problem{第十一章·强化训练·解答(6)(2)}{45}
+设函数 $f(x)$ 在区间 $[0,1]$ 上可导，且
+\[
+\int_0^1 f(x)\,\mathrm dx=1.
+\]
+已知由本题第（1）问可取 $\xi\in(0,1)$ 使得 $f(\xi)=1$。
+证明：存在 $\eta\in(0,1)$ 且 $\eta\ne\xi$，使得
+\[
+\eta f'(\eta)+f(\eta)=1.
+\]
+\end{tcolorbox}
+\begin{solution}
+由第(1)问已知存在 $\xi\in(0,1)$，使 $f(\xi)=1$。
+令 $h(x)=x[f(x)-1]$，则
+$h$ 在 $[0,\xi]$ 连续、在 $(0,\xi)$ 可导，且
+$h(0)=0$、$h(\xi)=\xi[f(\xi)-1]=0$。
+应用罗尔定理，存在 $\eta\in(0,\xi)$ 使 $h'(\eta)=0$。
+因
+$h'(x)=f(x)-1+xf'(x)$，故
+\[
+\boxed{\eta f'(\eta)+f(\eta)=1}.
+\]
+又 $0<\eta<\xi$，自动有 $\eta\ne\xi$，满足题意。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(7)}{45}
+证明 \(\displaystyle\frac{2}{\sqrt[4]e}\le\int_0^2e^{x^2-x}\,dx\le2e^2\)。
+\end{tcolorbox}
+\begin{solution}
+在 \([0,2]\)，
+\(x^2-x=(x-\tfrac12)^2-\tfrac14\ge-\tfrac14\)，
+且 \(x^2-x\le2\)。
+所以逐点有 \(e^{-1/4}\le e^{x^2-x}\le e^2\)，积分即证。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(8)}{45}
+设 \(f\) 在 \([a,b]\) 连续且单调增加，证明对 \(n\in\mathbb N\)：
+\[
+\int_a^b\left(\frac{b-x}{b-a}\right)^n f(x)\,dx
+\le\frac1{n+1}\int_a^b f(x)\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 $L=b-a>0$、$w(x)=((b-x)/L)^n$。$w$ 单调不增，$f$ 单调不减，故 $(w(x)-w(y))(f(x)-f(y))\le0$。
+将其在 $[a,b]^2$ 上积分并展开，得到
+\[
+2L\int_a^b wf-2\left(\int_a^b w\right)\left(\int_a^b f\right)\le0.
+\]
+而换元给 $\int_a^b w(x)\,dx=L/(n+1)$，代入即得所证。
+当 $n\ge1$ 时 $w$ 严格递减，若 $f$ 非恒定，则被积式在某个开矩形上严格为负，故严格不等；恒定 $f$ 取等。
+若 $n=0$ 计入自然数，则取 $w\equiv1$，两边恒等。
+\end{solution}
+
+
+\problem{第十一章·强化训练·解答(9)}{45}
+设 \(f\) 在 \([a,b]\) 连续且 \(f(x)>0\)，证明
+\[
+\ln\left[\frac1{b-a}\int_a^bf(x)dx\right]
+\ge\frac1{b-a}\int_a^b\ln f(x)\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(m=(b-a)^{-1}\int_a^b f(x)\,dx>0\)。
+对 \(u>0\)，函数 \(u-1-\ln u\) 的导数为 \(1-1/u\)，它在 \(u=1\)
+取得唯一最小值 \(0\)。取 \(u=f(x)/m\)，对 \([a,b]\) 积分并除以 \(b-a\)，得
+\[
+\frac1{b-a}\int_a^b\ln\frac{f(x)}m\,dx
+\le \frac1{b-a}\int_a^b\left(\frac{f(x)}m-1\right)dx=0.
+\]
+移项即得所证不等式。连续的非负差函数积分为零时必须处处为零，
+故等号当且仅当 \(f(x)\equiv m\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第46页}
+
+\problem{第十一章·巩固提高·选择(1)}{46}
+求 \(\displaystyle\lim_{n\to\infty}\int_0^1(n+1)x^n\ln(1+x)dx\)。
+(A) \(\ln2\)；(B) 1；(C) \(e^2\)；(D) \(+\infty\)。
+\end{tcolorbox}
+\begin{solution}
+记 $J_n=\int_0^1(n+1)x^n\ln(1+x)\,dx$。
+由于 $\int_0^1(n+1)x^n\,dx=1$，且由中值定理 $0\le\ln2-\ln(1+x)\le 1-x$（$0\le x\le1$），有
+\[
+0\le\ln2-J_n\le(n+1)\int_0^1x^n(1-x)\,dx=\frac1{n+2}.
+\]
+依夹逼定理 $\boxed{J_n\to\ln2}$，选 (A)。
+\end{solution}
+
+
+\problem{第十一章·巩固提高·解答(2)}{46}
+设 \(f\) 在 \([a,b]\) 具有二阶连续导数，证明存在 \(\xi\in[a,b]\) 使
+\[
+\int_a^b f(x)dx=(b-a)f\!\left(\frac{a+b}{2}\right)
++\frac{(b-a)^3}{24}f''(\xi).
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(m=(a+b)/2,\ h=(b-a)/2\)。对 \(0\le t\le h\)
+分别展开 \(f(m+t)\)、\(f(m-t)\)，一次项相消，得
+\[
+f(m+t)+f(m-t)-2f(m)
+=\int_0^t(t-s)[f''(m+s)+f''(m-s)]\,ds.
+\]
+对 \(t\) 从 \(0\) 到 \(h\) 积分，在三角形 \(0\le s\le t\le h\) 上交换次序。
+由于 \(\int_s^h(t-s)\,dt=(h-s)^2/2\)，故
+\[
+\int_a^b f(x)\,dx-(b-a)f(m)
+=\int_{-h}^h\frac{(h-|s|)^2}{2}f''(m+s)\,ds.
+\]
+权重非负，总积分为 \(\int_0^h(h-s)^2\,ds=h^3/3=(b-a)^3/24\)。
+由加权积分中值定理，右端等于 \((b-a)^3f''(\xi)/24\)，其中 \(\xi\in[a,b]\)。
+\end{solution}
+
+
+\problem{第十一章·巩固提高·解答(3)}{46}
+若 \(f\) 在 \([0,1]\) 有连续导数，证明
+\[
+\int_0^1|f(x)|dx\le
+\max\left\{\int_0^1|f'(x)|dx,\ 
+\left|\int_0^1f(x)dx\right|\right\}.
+\]
+\end{tcolorbox}
+\begin{solution}
+若 \(f\) 不变号，则
+\(\int|f|=|\int f|\)。否则由连续性有 \(c\in(0,1)\)
+使 \(f(c)=0\)，所以
+\[
+|f(x)|=\left|\int_c^x f'(t)dt\right|
+\le\int_0^1|f'(t)|dt
+\]
+逐点成立；对 \(x\in[0,1]\) 再积分，得
+\(\int_0^1|f|\le\int_0^1|f'|\)。
+两种情形合并即证。
+\end{solution}
+
+
+\problem{第十一章·巩固提高·解答(4)(1)}{46}
+证明
+\[
+\ln(n+1)<1+\frac12+\cdots+\frac1n<1+\ln n.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 $H_n=\sum_{k=1}^n 1/k$。因 $x\mapsto1/x$ 严格递减，对 $k\ge1$ 有
+$\int_k^{k+1}dx/x<1/k$，相加得 $\ln(n+1)<H_n$。
+对 $k\ge2$ 则有 $1/k<\int_{k-1}^k dx/x$，对 $k=2,\ldots,n$ 相加，在 $n\ge2$ 时得到 $H_n<1+\ln n$。
+原印未列 $n$ 的下界。$n=1$ 时 $H_1=1=1+\ln1$，所以原印右侧严格不等式从 $n=2$ 起成立；若含 $n=1$，则写 $H_n\le1+\ln n$。
+\end{solution}
+
+
+\problem{第十一章·巩固提高·解答(4)(2)}{46}
+设
+\(a_n=1+\frac12+\cdots+\frac1n-\ln(n+1)\)，证明 \(a_n\) 单调增加且 \(0<a_n<1\)。
+\end{tcolorbox}
+\begin{solution}
+由(1)的积分比较，\(a_n>0\)，且
+\(H_n<1+\ln n\)（\(n\ge2\)），因此
+\(a_n<1+\ln n-\ln(n+1)<1\)；
+\(n=1\) 时 \(a_1=1-\ln2\in(0,1)\)。
+又
+\[
+a_{n+1}-a_n=\frac1{n+1}-\ln\left(1+\frac1{n+1}\right)>0
+\]
+由 \(\ln(1+t)<t\) 得严格单调增加。
+\end{solution}
+
+
+\problem{第十一章·巩固提高·解答(4)(3)}{46}
+求 \(\displaystyle\lim_{n\to\infty}\frac{\sum_{k=1}^n1/k}{\ln n}\)。
+\end{tcolorbox}
+\begin{solution}
+由(1)夹逼
+\(\ln(n+1)<H_n<1+\ln n\)，对 \(n>1\)
+同除 \(\ln n>0\)：
+\[
+\frac{\ln(n+1)}{\ln n}<\frac{H_n}{\ln n}
+<1+\frac1{\ln n}.
+\]
+两端均趋于1，故 \(\boxed1\)。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/42-第十一章强化10与巩固1至4物理46页.tex
+
+
+% <<< SOURCE chapters/高等数学/41-第十一章积分不等式强化1至9物理45页.tex
+
+
+% >>> SOURCE chapters/高等数学/42-第十一章强化10与巩固1至4物理46页.tex
+% !TeX encoding = UTF-8
+% PDF物理46页/印刷38页：第十一章强化10，巩固1,2,3,4(1)(2)(3)。
+% 历史原节标题：第十一章 积分等式与不等式：强化10及巩固1—4
+\problem{第十一章·强化训练·解答(10)}{46}
+设 \(f\) 在 \([0,1]\) 二阶可导，且 \(f(1/2)=1,\ f''(x)>0\)。证明
+\(\int_0^1 f(x)dx\ge1\)。
+\end{tcolorbox}
+\begin{solution}
+严格凸性给每点
+\(f(x)\ge f(1/2)+f'(1/2)(x-1/2)\)，
+且 \(x\ne1/2\) 时严格成立。
+积分后一次项为0，故
+\[
+\int_0^1 f(x)dx\ge\int_0^1[1+f'(1/2)(x-1/2)]dx=1.
+\]
+实际上因严格凸性积分严格大于1，命题的弱式当然成立。
+\end{solution}
+

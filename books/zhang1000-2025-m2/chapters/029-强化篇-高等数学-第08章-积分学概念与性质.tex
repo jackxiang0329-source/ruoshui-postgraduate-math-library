@@ -1,0 +1,572 @@
+\section{强化篇第8章 一元函数积分学的概念与性质（1—19）}
+\problem{强化高数第8章·1}{71}
+设
+$f(x)=\begin{cases}e^x,&x\le0,\\x^2+a,&x>0,\end{cases}$
+且 $F(x)=\displaystyle\int_{-1}^x f(t)\,\mathrm dt$，则在 $x=0$ 处 $F(x)$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 极限存在但不连续
+\item 连续但不可导
+\item 可导
+\item 是否可导与 $a$ 的取值有关
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+不论 \(a\) 如何，\(f\) 在零点附近分段连续，
+故 \(F(x)=\int_{-1}^x f(t)\,dt\) 总是连续。
+若 \(h<0\)，则
+\[
+\frac{F(h)-F(0)}h=\frac1h\int_0^h e^t\,dt\longrightarrow1.
+\]
+若 \(h>0\)，则
+\[
+\frac{F(h)-F(0)}h=\frac1h\int_0^h(t^2+a)\,dt
+=\frac{h^2}3+a\longrightarrow a.
+\]
+故 \(F'(0)\) 存在当且仅当 \(a=1\)，
+此时 \(F'(0)=1\)。
+所以 \(\boxed{\text{选 D：是否可导取决于 }a}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·2}{71}
+设 $f(x)$ 是以 $T$ 为周期的连续函数（若下式中使用到 $f'(x)$，则设 $f'(x)$ 存在）。则下列结论中不正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $f'(x)$ 必以 $T$ 为周期
+\item $\displaystyle\int_0^x f(t)\,\mathrm dt$ 必以 $T$ 为周期
+\item $\displaystyle\int_0^x[f(t)-f(-t)]\,\mathrm dt$ 必以 $T$ 为周期
+\item $\displaystyle\int_0^x f(t)\,\mathrm dt-\frac xT\int_0^T f(t)\,\mathrm dt$ 必以 $T$ 为周期
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 $T>0$，记 $G(x)=\int_0^x f(t)\,\mathrm dt$、
+$m=\int_0^T f(t)\,\mathrm dt$。函数
+$G(x+T)-G(x)$ 的导数为 $f(x+T)-f(x)=0$，故它恒等于 $m$。
+所以 (B) 只有在 $m=0$ 时成立；取 $f\equiv1$ 即可否定其必然性。
+从 $f(x+T)=f(x)$ 两边求导得到 (A)。
+对 $h(t)=f(t)-f(-t)$，有 $h(t+T)=h(t)$，且
+\[
+\int_0^T f(-t)\,\mathrm dt
+=\int_{-T}^0 f(u)\,\mathrm du=\int_0^T f(u)\,\mathrm du.
+\]
+所以 $h$ 在一个周期上的积分为零，得到 (C)。
+而 $G(x)-xm/T$ 平移 $T$ 后的改变量为 $m-m=0$，得到 (D)。
+故不正确的是 $\boxed{\mathrm B}$。
+
+这里的 \(T\) 是一个周期。若 \(f\) 非常数且 \(T\) 是最小正周期，
+那么 (D) 中的函数也以 \(T\) 为最小正周期：
+若它另有更短正周期，其导数 \(f-m/T\) 也有这个周期，与 \(T\) 的最小性矛盾。
+另外 \(G(x)-cx\) 有周期 \(T\) 当且仅当 \(m-cT=0\)，
+所以减去的线性漂移系数唯一为 \(m/T\)。
+\end{solution}
+
+
+\problem{强化高数第8章·3}{71}
+已知
+$\displaystyle f(x)=\lim_{t\to0^+}\frac{x+e^{x/t}}{1+e^{x/t}}$。
+判断下列命题：
+① $f(x)$ 在 $[-1,1]$ 上有原函数；
+② $f(x)$ 在 $[-1,1]$ 上可积；
+③ $F(x)=\int_{-1}^x f(t)\,\mathrm dt$ 在 $x=0$ 处可导；
+④ $F(x)=\int_{-1}^x f(t)\,\mathrm dt$ 在 $x=0$ 处连续但不可导。
+正确命题的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 0
+\item 1
+\item 2
+\item 3
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+固定 \(x\)，考察 \(t\to0^+\)：
+\(x<0\) 时 \(e^{x/t}\to0\)，\(x>0\) 时将分子和分母同除以 \(e^{x/t}\)，
+而 \(x=0\) 时直接代入。于是
+\[
+f(x)=\begin{cases}x,&x<0,\\1/2,&x=0,\\1,&x>0.\end{cases}
+\]
+若 \(f\) 是原函数的导数，它必具有介值性质。
+然而 \(f(-1/2)=-1/2\)、\(f(1/2)=1\)，
+且 \(f\) 在二者之间不取 \(1/4\)，故①错误。
+\(f\) 有界且分段连续，②正确。直接积分得
+\[
+F(x)=\begin{cases}
+(x^2-1)/2,&-1\le x\le0,\\
+x-1/2,&0<x\le1.
+\end{cases}
+\]
+因此 \(F\) 在 \(0\) 连续，左、右导数分别为 \(0,1\)，③错误、④正确。
+共有 \(\boxed{2}\) 个正确命题，选 C。
+\end{solution}
+
+
+\problem{强化高数第8章·4}{71}
+设
+$I_1=\displaystyle\int_0^1\frac{\cos x}{\sqrt{1-x^2}}\,\mathrm dx$，
+$I_2=\displaystyle\int_0^1\frac{\sin x}{\sqrt{1-x^2}}\,\mathrm dx$，
+$I_3=\displaystyle\int_0^1\frac{x}{\sqrt{1-x^2}}\,\mathrm dx$。
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $I_1<I_2<I_3$
+\item $I_2<I_3<I_1$
+\item $I_3<I_2<I_1$
+\item $I_2<I_1<I_3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(0<x<1\) 有 \(\sin x<x\)，且权重 \((1-x^2)^{-1/2}>0\)，
+故 \(I_2<I_3\)。
+同时
+\[
+I_3=\int_0^1\frac{x}{\sqrt{1-x^2}}\,dx=1.
+\]
+利用 \(\cos x\ge1-\frac{x^2}{2}\)（\(x\in[0,1]\)），
+\[
+I_1\ge\int_0^1\frac{1-x^2/2}{\sqrt{1-x^2}}\,dx
+=\frac\pi2-\frac\pi8=\frac{3\pi}8>1.
+\]
+因此 \(\boxed{I_2<I_3<I_1}\)，选 \(\boxed{\mathrm B}\)。
+所有积分在 \(x=1\) 端有可积的平方根型奇性。
+
+具体令 \(x=\sin t\)，先在截断区间换元，再使上端趋于 \(\pi/2\)。
+三个积分化为 \([0,\pi/2]\) 上连续函数的定积分，
+其中 \(I_3=\int_0^{\pi/2}\sin t\,\mathrm dt=1\)，且
+\(I_1\ge\int_0^{\pi/2}(1-\tfrac12\sin^2t)\,\mathrm dt=3\pi/8>1\)。
+\end{solution}
+
+
+\problem{强化高数第8章·5}{71}
+设
+$I_1=\displaystyle\int_0^{\pi/2}\frac{\sin x}{x}\,\mathrm dx$，
+$I_2=\displaystyle\int_0^{\pi/2}\frac{x}{\sin x}\,\mathrm dx$。
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $I_1<1<I_2$
+\item $I_2<1<I_1$
+\item $1<I_1<I_2$
+\item $I_1<I_2<1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+在 \(0<x<\pi/2\) 有 \(0<\sin x<x\)，所以
+\[
+\frac{\sin x}{x}<1<\frac{x}{\sin x},
+\qquad I_1<I_2.
+\]
+又由正弦函数的严格凹性，
+\(\sin x>2x/\pi\) 在该区间内成立，从而
+\[
+I_1>\int_0^{\pi/2}\frac2\pi\,dx=1.
+\]
+故 \(\boxed{1<I_1<I_2}\)，选 \(\boxed{\mathrm C}\)。
+零点处两 integrand 的可去间断均按连续延拓计算。
+\end{solution}
+
+
+\problem{强化高数第8章·6}{71}
+设
+$I_k=\displaystyle\int_0^{k\pi}e^{\sin x}\sin x\,\mathrm dx$
+（$k=1,2,3$）。
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $I_2<I_1<I_3$
+\item $I_3<I_2<I_1$
+\item $I_2<I_3<I_1$
+\item $I_1<I_2<I_3$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记
+\[
+P=\int_0^\pi e^{\sin t}\sin t\,dt>0,\qquad
+N=\int_0^\pi e^{-\sin t}\sin t\,dt>0.
+\]
+因 \(\sin t>0\) 在 \((0,\pi)\) 内，严格有 \(P>N\)。
+利用 \(\sin(t+\pi)=-\sin t\)，
+\[
+I_1=P,\qquad I_2=P-N,\qquad I_3=2P-N.
+\]
+于是
+\(\boxed{I_2<I_1<I_3}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·7}{71}
+设
+$I_1=\displaystyle\int_1^x\frac{2}{1+t^2}\,\mathrm dt$，
+$I_2=\displaystyle\int_1^x\frac{\ln t}{t-1}\,\mathrm dt$，
+$I_3=\displaystyle\int_1^x\frac1{\sqrt t}\,\mathrm dt$，
+其中 $x>1$。则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $I_1<I_2<I_3$
+\item $I_1<I_3<I_2$
+\item $I_2<I_3<I_1$
+\item $I_3<I_1<I_2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+沿用强化篇第6章第23题的不等式，对 \(t>1\) 有
+\(\ln t/(t-1)>2/(t+1)>2/(1+t^2)\)。
+另一方面，对 \(t>1\)，
+\[
+\frac{\mathrm d}{\mathrm dt}\left(\frac{t-1}{\sqrt t}-\ln t\right)
+=\frac{(\sqrt t-1)^2}{2t^{3/2}}>0 .
+\]
+括号在 \(t=1\) 为零，故 \(\ln t/(t-1)<1/\sqrt t\)。
+中间的被积函数在 \(1\) 处可连续补值为 \(1\)。
+逐项积分得到 \(\boxed{I_1<I_2<I_3}\)，选 \(\mathrm A\)。
+\end{solution}
+
+
+\problem{强化高数第8章·8}{71--72}
+设
+$I_1=\displaystyle\int_0^1\ln(x+\sqrt{1+x^2})\,\mathrm dx$，
+$I_2=\displaystyle\int_0^1\frac{x}{\sqrt{1+x^2}}\,\mathrm dx$，
+$I_3=\displaystyle\int_0^1\frac{x}{1+x^2}\,\mathrm dx$。
+则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $I_1<I_2<I_3$
+\item $I_1<I_3<I_2$
+\item $I_3<I_2<I_1$
+\item $I_3<I_1<I_2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(\operatorname{arsinh}x=\ln(x+\sqrt{1+x^2})\)。
+当 \(x>0\)，有
+\[
+\operatorname{arsinh}x
+=\int_0^x\frac{dt}{\sqrt{1+t^2}}
+>\frac{x}{\sqrt{1+x^2}}
+>\frac{x}{1+x^2}.
+\]
+中间不等式来自 \(t<x\) 时
+\(1/\sqrt{1+t^2}>1/\sqrt{1+x^2}\)；
+最后一步因 \(\sqrt{1+x^2}<1+x^2\)。
+在 \((0,1)\) 逐项积分得
+\(\boxed{I_3<I_2<I_1}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·9}{72}
+设函数 $f(x)$ 连续且 $f(x)\ne0$，并满足
+\[
+f(x)=\int_0^x f(x-t)\,\mathrm dt+\int_0^1 f^2(t)\,\mathrm dt.
+\]
+求 $f(x)$。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(C=\int_0^1 f(t)^2\,\mathrm dt\)。令 \(u=x-t\)，原式化为
+\(f(x)=\int_0^x f(u)\,\mathrm du+C\)，该换元也适用于 \(x<0\)。
+由 \(f\) 连续，右边可导且导数等于 \(f(x)\)，故 \(f'=f\)、\(f(0)=C\)，
+即 \((e^{-x}f(x))'=0\)、\(f(x)=Ce^x\)。
+将它代入 \(C\) 的定义，得 \(C=C^2(e^2-1)/2\)。
+\(C=0\) 给出恒零函数，题设排除，故 \(C=2/(e^2-1)\)。
+反代右端得 \(C(e^x-1)+C^2(e^2-1)/2=Ce^x\)，确认其满足原方程。
+所以 \(\boxed{f(x)=2e^x/(e^2-1)}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·10}{72}
+已知 $\alpha>0$，判断反常积分
+$\displaystyle\int_0^1\frac{\ln x}{x^\alpha}\,\mathrm dx$
+的敛散性，正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 当 $\alpha\ge1$ 时，积分收敛
+\item 当 $\alpha<1$ 时，积分收敛
+\item 敛散性与 $\alpha$ 的取值无关，必收敛
+\item 敛散性与 $\alpha$ 的取值无关，必发散
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(x=e^{-u}\)，则
+\[
+\int_0^1\frac{\ln x}{x^\alpha}\,dx
+=-\int_0^\infty u e^{-(1-\alpha)u}\,du.
+\]
+当 \(1-\alpha>0\) 时由指数衰减收敛，
+并可算得值 \(-1/(1-\alpha)^2\)；
+当 \(\alpha=1\) 时化为 \(-\int_0^\infty u\,du\) 发散；
+当 \(\alpha>1\) 时亦发散。
+因此收敛当且仅当 \(0<\alpha<1\)，
+选 \(\boxed{\mathrm B}\)（题设已要求 \(\alpha>0\)）。
+\end{solution}
+
+
+\problem{强化高数第8章·11}{72}
+已知
+$\displaystyle\int_1^{+\infty}\frac1{x^a+x^b}\,\mathrm dx$
+收敛，且 $a>b>0$。则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $a\le1$
+\item $b\le1$
+\item $a>1$
+\item $b>1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\to+\infty\)，由 \(a>b>0\) 有
+\[
+\frac1{x^a+x^b}
+=\frac{x^{-a}}{1+x^{b-a}}\sim x^{-a}.
+\]
+由无穷远端 \(p\) 型反常积分的比较判别法，
+\(\int_1^\infty x^{-a}\,dx\) 收敛的充要条件是 \(a>1\)。
+所以题给积分收敛必推出
+\(\boxed{a>1}\)，选 \(\boxed{\mathrm C}\)；
+\(b\) 未必大于1。
+\end{solution}
+
+
+\problem{强化高数第8章·12}{72}
+设 $p$ 为常数。若积分
+$\displaystyle\int_0^1\frac{\ln x}{x^p(1-x)^{1-p}}\,\mathrm dx$
+收敛，则 $p$ 的取值范围为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(-1,1)$
+\item $(-1,2)$
+\item $(-\infty,1)$
+\item $(-\infty,2)$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+将积分在 \(1/2\) 处分开。因被积函数在 \(0<x<1\) 为负，可对其绝对值使用比较判别法。
+在 \(x\to0^+\) 时，\((1-x)^{p-1}\to1\)，绝对值与 \(x^{-p}(-\ln x)\) 等价。
+在这个比较积分中作 \(x=e^{-u}\)，得到
+\(\int_{\ln2}^{+\infty} u e^{-(1-p)u}\,\mathrm du\)，恰在 \(p<1\) 收敛。
+在 \(x\to1^-\) 时，\(-\ln x\sim1-x\) 且 \(x^{-p}\to1\)，
+绝对值与 \((1-x)^p\) 等价，恰在 \(p>-1\) 收敛。
+故所求为 \(\boxed{-1<p<1}\)，选 A。\(p=1\) 在左端发散，\(p=-1\) 在右端发散。
+\end{solution}
+
+
+\problem{强化高数第8章·13}{72}
+已知
+$\displaystyle\int_0^2\frac1{|\ln x|^a}\,\mathrm dx$
+收敛，其中 $a$ 为常数。则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1<a\le2$
+\item $a<1$
+\item $1\le a<2$
+\item $a>2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+只有 \(x=0,1\) 附近需要检查。
+当 \(x\to1\)，\(|\ln x|\sim|x-1|\)，
+故积分在 \(x=1\) 附近与
+\(\int |x-1|^{-a}\,dx\) 同敛散，要求 \(a<1\)。
+当 \(x\to0^+\)，令 \(u=-\ln x\)，则
+\[
+\int_0^{1/2}\frac{dx}{|\ln x|^a}
+=\int_{\ln2}^{\infty}e^{-u}u^{-a}\,du,
+\]
+由于指数衰减对所有实数 \(a\) 都收敛。
+故唯一条件为
+\(\boxed{a<1}\)，选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·14}{72}
+若反常积分
+$\displaystyle\int_1^{+\infty}(e^{-\cos(1/x)}-e^{-1})x^k\,\mathrm dx$
+收敛，求 $k$ 的取值范围。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\to+\infty\)，有
+\[
+\cos(1/x)=1-\frac1{2x^2}+O(x^{-4}),
+\]
+于是
+\[
+e^{-\cos(1/x)}-e^{-1}
+=e^{-1}\left(e^{1/(2x^2)+O(x^{-4})}-1\right)
+\sim\frac{e^{-1}}{2x^2}.
+\]
+所以原积分尾部与
+\(\int_1^\infty x^{k-2}\,dx\) 同敛散，
+其收敛条件是 \(k-2<-1\)。
+故 \(\boxed{k<1}\)。
+\end{solution}
+
+
+\problem{强化高数第8章·15}{72}
+下列反常积分中发散的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_0^{+\infty}\frac{e^{-x}}{\sqrt x}\,\mathrm dx$
+\item $\displaystyle\int_0^{+\infty}x^2e^{-x^2}\,\mathrm dx$
+\item $\displaystyle\int_0^{+\infty}\frac1{x\ln^2x}\,\mathrm dx$
+\item $\displaystyle\int_0^{+\infty}\frac1{(x+2)\ln^2(x+2)}\,\mathrm dx$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+(A) 在零点与 \(x^{-1/2}\) 同阶可积，
+在无穷远受指数因子控制，收敛。
+(B) 在零点有界，在无穷远 \(x^2e^{-x^2}\) 快速衰减，收敛。
+(C) 在 \(x=1\) 处有额外奇点：
+\[
+\frac1{x\ln^2x}\sim\frac1{(x-1)^2}
+\quad(x\to1),
+\]
+因此分裂为两段的反常积分发散，不能只检查零点与无穷远。
+(D) 将 \(u=\ln(x+2)\) 换元，
+\[
+\int_0^\infty\frac{dx}{(x+2)\ln^2(x+2)}
+=\int_{\ln2}^{\infty}\frac{du}{u^2}<\infty.
+\]
+所以发散的是 \(\boxed{\mathrm C}\)。
+
+可用 \(u=\ln x\) 独立复核 (C)：它变成
+\(\int_{-\infty}^{+\infty}u^{-2}\,\mathrm du\)，
+两个无穷远端均收敛，但 \(u=0\) 左右都发散。
+(D) 中的新积分从 \(\ln2>0\) 开始，精确值是 \(1/\ln2\)。
+\end{solution}
+
+
+\problem{强化高数第8章·16}{72}
+下列反常积分中收敛的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{\sqrt{x^2-1}}$
+\item $\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{\sqrt{x(x-1)}}$
+\item $\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{x^2\sqrt{x^2-1}}$
+\item $\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{x(x^2-1)}$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+(A)、(B) 的被积函数在 $x\to+\infty$ 时均与 $1/x$ 等价，
+故两积分都发散。(D) 的被积函数在 $x\to1^+$ 时与 $1/[2(x-1)]$ 等价，
+故在下端发散。
+(C) 的被积函数在 $1^+$ 时与 $1/\sqrt{2(x-1)}$ 等价，
+在 $+\infty$ 时与 $x^{-3}$ 等价，因此两端都收敛。
+在 $x>1$ 时有
+\[
+\frac{\mathrm d}{\mathrm dx}\sqrt{1-x^{-2}}
+=\frac1{x^2\sqrt{x^2-1}}.
+\]
+取两端的单侧极限，得到 (C) 的积分等于 $1-0=1$，
+故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{强化高数第8章·17}{72}
+求 $p$ 的取值范围，使
+$\displaystyle\int_1^{+\infty}\sin\frac\pi x\cdot\frac{\mathrm dx}{\ln^p x}$
+收敛。
+\end{tcolorbox}
+
+\begin{solution}
+当 \(x\to1^+\)，有 \(\pi-\pi/x=\pi(x-1)/x\)，所以
+\(\sin(\pi/x)=\sin[\pi(x-1)/x]\sim\pi(x-1)\)。
+因 \(\ln x\sim x-1\)，被积函数等价于 \(\pi(x-1)^{1-p}\)，
+在 \(1\) 端收敛当且仅当 \(p<2\)。
+当 \(x\to+\infty\)，因 \(\sin(\pi/x)\sim\pi/x\)，用 \(u=\ln x\) 将比较积分
+\(\int_2^\infty \frac{\mathrm dx}{x(\ln x)^p}\) 化为
+\(\int_{\ln 2}^{\infty}u^{-p}\,\mathrm du\)，故无穷远端收敛当且仅当 \(p>1\)。
+因此 \(\boxed{1<p<2}\)。在 \(p=1,2\) 时，分别在无穷远端和 \(1\) 端对数发散。
+\end{solution}
+
+
+\problem{强化高数第8章·18（1）}{72}
+设
+\[
+f(x)=\lim_{n\to\infty}\frac xn
+\left(e^{-x^2/n^2}+e^{-4x^2/n^2}+\cdots+e^{-x^2}\right).
+\]
+求 $f(x)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+原式内第 \(k\) 项为
+\(e^{-k^2x^2/n^2}\)（\(k=1,\ldots,n\)），故
+\[
+f(x)=\lim_{n\to\infty}
+\frac{x}{n}\sum_{k=1}^n e^{-x^2(k/n)^2}
+=x\int_0^1e^{-x^2t^2}\,dt.
+\]
+这是连续函数的 Riemann 和，固定 \(x\in\mathbb R\) 均成立。
+当 \(x\ne0\) 令 \(u=xt\)，
+当 \(x=0\) 两侧亦一致，故
+\[
+\boxed{f(x)=\int_0^xe^{-u^2}\,du},
+\qquad x\in\mathbb R.
+\]
+该表达式是奇函数。
+
+这个黎曼和在任意 \([-M,M]\) 上都一致收敛。
+事实上，\(u\mapsto e^{-x^2u^2}\) 在 \([0,1]\) 上非增，
+故等距右和与积分之差的绝对值不超过
+\((1-e^{-x^2})/n\le1/n\)。乘以 \(x\) 后，
+原式的有限和与 \(f(x)\) 的距离至多 \(M/n\)。
+\end{solution}
+
+
+\problem{强化高数第8章·18（2）}{72}
+在第18题条件下，求曲线 $y=e^{x^2}f(x)$ 的拐点。
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(F(x)=\int_0^xe^{-u^2}\,du\)，
+\(y(x)=e^{x^2}F(x)\)。
+由微积分基本定理 \(F'(x)=e^{-x^2}\)，
+所以
+\[
+y'(x)=2xy(x)+1,\qquad
+y''(x)=2y(x)+2xy'(x)
+=(2+4x^2)y(x)+2x.
+\]
+由于 \(F\) 是严格递增的奇函数，且指数因子为正，
+\(y(x)\) 与 \(x\) 同号；
+因此 \(y''(x)\) 当 \(x>0\) 为正，当 \(x<0\) 为负，
+在 \(x=0\) 恰为零且凹凸性发生改变。
+故唯一拐点为
+\[
+\boxed{(0,0)}.
+\]
+\end{solution}
+
+
+\problem{强化高数第8章·19}{72}
+设 $f(x)=x^2$，$f[\varphi(x)]=-x^2+2x+3$，且 $\varphi(x)\ge0$。求极限
+\[
+\lim_{n\to\infty}\frac1{n^3}
+\sum_{i=1}^n i^2(n-i)\cdot\frac1{n+\varphi(x)}
+\]
+（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\frac1{12}$
+\item $\frac16$
+\item $\frac13$
+\item $\frac23$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+由 $\varphi(x)\ge0$ 和 $\varphi(x)^2=4-(x-1)^2$，
+有 $\varphi(x)=\sqrt{4-(x-1)^2}$，实定义域为 $[-1,3]$，
+其上 $0\le\varphi(x)\le2$。利用平方和、立方和公式，
+\[
+\sum_{i=1}^n i^2(n-i)
+=n\frac{n(n+1)(2n+1)}6-\left(\frac{n(n+1)}2\right)^2
+=\frac{n^2(n^2-1)}{12}.
+\]
+故题中表达式等于 $(1-n^{-2})/[12(1+\varphi(x)/n)]$。
+它与 $1/12$ 的差的绝对值不超过 $(n^{-2}+2/n)/12$，
+对所有允许的 $x$ 都成立。故所求极限为 $\boxed{1/12}$，选 A。
+\end{solution}
+

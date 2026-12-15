@@ -1,0 +1,2340 @@
+% 题目按原书顺序，原题与独立解析相邻。
+
+\section{高等数学·第4章　多元函数微分学}
+
+\subsection{选择题}
+
+\problem{选择501}{240}
+设函数 $f(x,y)$ 在点 $P(x_0,y_0)$ 的两个偏导数 $f'_x(x_0,y_0)$ 和 $f'_y(x_0,y_0)$ 都存在，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f(x,y)$ 在 $P$ 点连续
+\item $f(x,y)$ 在 $P$ 点可微
+\item $\lim_{x\to x_0}f(x,y_0)$ 及 $\lim_{y\to y_0}f(x_0,y)$ 都存在
+\item $\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)$ 存在
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(h=x-x_0,\ k=y-y_0\)。偏导数存在，表示
+\(h\mapsto f(x_0+h,y_0)\) 与 \(k\mapsto f(x_0,y_0+k)\)
+都在零点可导，因而连续。两条坐标线上的极限均为 \(f(x_0,y_0)\)，
+所以 C 必成立。
+为检验全平面上的极限，构造
+\(f(x_0+h,y_0+k)=hk/(h^2+k^2)\)（\((h,k)\ne(0,0)\)），
+并令 \(f(P)=0\)。沿坐标线函数恒为零，故两偏导数均为零；
+沿 \(h=k\ne0\) 则函数恒为 \(1/2\)。
+二元极限不存在，所以 D、A 都未必成立；
+可微必连续，所以 B 也未必成立。故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择502}{240}
+函数 $f(x,y)$ 的两个偏导函数 $f'_x(x,y)$ 和 $f'_y(x,y)$ 在点 $P(x_0,y_0)$ 存在且连续是 $f(x,y)$ 在点 $P$ 可微的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 充分条件 \item 必要条件 \item 充分必要条件 \item 既非充分又非必要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(\rho=\sqrt{h^2+k^2}\)。将 \(f(x_0+h,y_0+k)-f(x_0,y_0)\)
+先沿水平线、再沿竖直线拆成两段。由一元中值定理，
+\[
+\Delta f=f_x(x_0+\theta h,y_0+k)h+f_y(x_0,y_0+\eta k)k
+\]
+其中 \(0<\theta,\eta<1\)，某增量为零时相应项直接取零。
+两偏导在 \(P\) 连续，故两系数与在 \(P\) 的值分别相差 \(o(1)\)。
+因 \(|h|,|k|\le\rho\)，余项是 \(o(\rho)\)，所以 \(f\) 可微。
+
+反过来，取 \(f(x,y)=x^2\sin(1/x)\)（\(x\ne0\)）且 \(f(0,y)=0\)。
+因 \(|f(x,y)|\le x^2\le\rho^2\)，原点可微且微分为零。
+但沿 \(x_n=(2\pi n)^{-1},y_n=0\)，有 \(f_x(x_n,0)=-1\)，
+与 \(f_x(0,0)=0\) 不相等。故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{选择503}{240}
+设函数 $z=f(x,y)$ 在点 $P_0(x_0,y_0)$ 处存在二阶偏导数，则函数在 $P_0$ 点必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 一阶偏导数且连续
+\item 一阶偏导数不一定连续
+\item 全微分存在
+\item $f''_{xy}(x_0,y_0)=f''_{yx}(x_0,y_0)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}\par\textbf{二阶偏导存在不保证一阶偏导连续}\par
+构造
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{x^2y^2}{x^2+y^2}\sin\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+由于 $f(x,0)=f(0,y)=0$，原点的一阶偏导数均为零。
+进一步，对任意固定 $y$，$f_x(0,y)=0$（$y\ne0$ 时分子含 $x^2$）；
+同理对任意固定 $x$，$f_y(x,0)=0$。因此由偏导数定义，
+\[
+f_{xx}(0,0)=f_{yx}(0,0)=f_{xy}(0,0)=f_{yy}(0,0)=0.
+\]
+这里混合偏导的下标次序无论采用哪一种约定，均成立。
+然而当 $t\ne0$ 时直接求导得到
+\[
+f_x(t,t)=\frac{t}{2}\sin\frac1{2t^2}
+-\frac1{4t}\cos\frac1{2t^2}.
+\]
+取 $t_n=(4\pi n)^{-1/2}$，则 $1/(2t_n^2)=2\pi n$，
+从而 $f_x(t_n,t_n)=-1/(4t_n)\to-\infty$，而 $f_x(0,0)=0$。
+故 $f_x$ 在原点不连续，尽管该点全部四个二阶偏导数存在。
+这排除了 (A)。为排除 (C)，令
+\[
+g(x,y)=\frac{x^2y^2}{(x^2+y^2)^{3/2}}\quad ((x,y)\ne(0,0)),
+\qquad g(0,0)=0.
+\]
+同样由两条坐标轴上的取值及偏导数可知，$g$ 在原点的四个二阶偏导数均为零。
+若 $g$ 在原点可微，其微分只能是零。但
+$g(t,t)/\sqrt{2t^2}=1/4$（$t\ne0$），故不可微。
+为排除 (D)，令
+\[
+h(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\quad ((x,y)\ne(0,0)),
+\qquad h(0,0)=0.
+\]
+此时 $h_x(0,y)=-y$、$h_y(x,0)=x$，所以
+$\partial_y(h_x)(0,0)=-1$、$\partial_x(h_y)(0,0)=1$；
+两个纯二阶偏导数仍为零。故应选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{选择504}{240}
+设 $z=f(x,y)$ 在点 $P_0(x_0,y_0)$ 处连续，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f(x,kx)$ 在 $x=x_0$ 处连续
+\item $f(x,y_0)$ 与 $f(x_0,y)$ 分别在 $x=x_0$ 与 $y=y_0$ 处连续
+\item $f(x,y_0)$ 在 $x=x_0$ 处与 $f(x_0,y)$ 在 $y=y_0$ 处仅有一个连续
+\item $f(x,y_0)$ 在 $x=x_0$ 处与 $f(x_0,y)$ 在 $y=y_0$ 处都不一定连续
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}\par
+二元连续意味着对任何趋于 $(x_0,y_0)$ 的点列函数值趋于 $f(x_0,y_0)$。
+特别取水平、竖直直线上的点，两个截面函数分别连续，故 B。
+选项 A 的路径趋向 $(x_0,kx_0)$，只有在 $kx_0=y_0$ 时，才能直接
+使用题设在 $P_0$ 的连续性。例如令 $f$ 在 $y=0,x\ne1$ 时为 $1$，
+其余点为 $0$。它在 $(1,1)$ 连续，取 $k=0$ 时 $f(x,kx)$ 在 $x=1$ 不连续。
+\end{solution}
+
+\problem{选择505}{241}
+设函数 $z=f(x,y)$ 在点 $(x_0,y_0)$ 处有 $f'_x(x_0,y_0)=a$，$f'_y(x_0,y_0)=b$，则下列结论正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 极限 $\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)$ 存在，但 $f(x,y)$ 在 $(x_0,y_0)$ 处不连续
+\item $f(x,y)$ 在 $(x_0,y_0)$ 处连续
+\item $\left.dz\right|_{(x_0,y_0)}=a\,dx+b\,dy$
+\item $\lim_{x\to x_0}f(x,y_0)$ 及 $\lim_{y\to y_0}f(x_0,y)$ 都存在且相等
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+偏导存在，意味着沿坐标截线的一元函数在相应点可导，
+所以两条坐标极限均等于 \(f(x_0,y_0)\)，选 \(\boxed{\mathrm D}\)。
+因此，如果二元极限存在，也只能等于这个函数值，排除 A。
+
+令 \(h=x-x_0,\ k=y-y_0\)，取 \(f(P)=0\)，其余点令
+\(f(x,y)=ah+bk+hk/(h^2+k^2)\)。沿两轴可直接验证两个偏导
+分别为 \(a,b\)，但沿 \(h=k\ne0\)，函数值趋于 \(1/2\)。
+故 B 不必成立。可微蕴含连续，这也排除 C。
+\end{solution}
+
+\problem{选择506}{241}
+设函数
+\[
+f(x,y)=\begin{cases}
+\dfrac{xy}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\[3pt]
+0,&x^2+y^2=0,
+\end{cases}
+\]
+则 $f(x,y)$ 在点 $(0,0)$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 连续但偏导数不存在
+\item 不连续但偏导数存在
+\item 偏导数存在但不可微
+\item 偏导数存在且可微
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。}\par
+记 $r=\sqrt{x^2+y^2}$，由 $2|xy|\le r^2$ 得 $|f(x,y)|\le r/2$，故在原点连续。
+对 $y=0$ 或 $x=0$，$f$ 恒为零，故 $f_x(0,0)=f_y(0,0)=0$。
+若可微，必要有 $f(h,k)=o(\sqrt{h^2+k^2})$；但沿 $h=k=t$，
+\[
+\frac{f(t,t)}{\sqrt{2t^2}}
+=\frac{|t|/\sqrt2}{\sqrt2|t|}=\frac12
+\quad(t\ne0),
+\]
+故不可微，选 C。
+\end{solution}
+
+\problem{选择507}{241}
+设 $u=f(x^2+y^2+z^2)$，其中 $f$ 可导，则 $\dfrac{\partial u}{\partial x}=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f'(x^2+y^2+z^2)$
+\item $2xf'(x^2+y^2+z^2)$
+\item $f'_x(x^2+y^2+z^2)$
+\item $2xf'_x(x^2+y^2+z^2)$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。}\par
+由一元复合函数链式法则，
+\[
+\frac{\partial u}{\partial x}
+=f'(x^2+y^2+z^2)\frac{\partial(x^2+y^2+z^2)}{\partial x}
+=2xf'(x^2+y^2+z^2).
+\]
+故选 B。
+\end{solution}
+
+\problem{选择508}{242}
+若函数 $f,g$ 均可微，设 $z=f[xy,\ln x+g(xy)]$，则 $x\dfrac{\partial z}{\partial x}-y\dfrac{\partial z}{\partial y}=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f'_1$ \item $f'_2$ \item $0$ \item $1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。} 记 $u=xy,\ v=\ln x+g(xy)$，定义域要求 $x>0$。链式法则给出
+\[
+z_x=f_1(u,v)y+f_2(u,v)\left(\frac1x+yg'(xy)\right),\quad
+z_y=f_1(u,v)x+f_2(u,v)xg'(xy).
+\]
+故 $xz_x-yz_y=f_2(u,v)$。这里 $f_2$ 表示 $f$ 对第二个自变量的偏导数。
+\end{solution}
+
+\problem{选择509}{242}
+设函数 $z=z(x,y)$ 是由方程 $z=f(x,y,z)$ 确定的可微函数，且 $1-f'_z\ne0$，则在点 $(x,y,z)$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $dz=f'_x\,dx+f'_y\,dy+f'_z\,dz$
+\item $dz=f'_x\,dx+f'_y\,dy$
+\item $\Delta z=f'_x\Delta x+f'_y\Delta y+f'_z\Delta z$
+\item $\Delta z=f'_x\Delta x+f'_y\Delta y$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{原书选 A，需补充 $f$ 在所论点可微。} 此时对恒等式 $z=f(x,y,z)$ 求全微分，得到
+$dz=f_x\,dx+f_y\,dy+f_z\,dz$。由 $1-f_z\ne0$ 还可化为
+\[
+dz=\frac{f_x\,dx+f_y\,dy}{1-f_z}.
+\]
+选项 B 的右边缺少一般情形下的因子 $(1-f_z)^{-1}$，C、D 的有限增量公式通常也不成立。
+
+仅有 $z$ 可微及各偏导数存在时，取
+$f(x,y,z)=x/2+x^2z/(x^2+z^2)$，其中 $(x,z)=(0,0)$ 时定义为 $0$。
+当 $x\ne0$，置 $r=z/x$，方程化为
+$(r-1)(2r^2+r+1)=0$，故 $z=x$；当 $x=0$ 也有 $z=0$。
+但在原点 $f_x=1/2$、$f_y=f_z=0$，选项 A 会给出
+$\mathrm dz=\tfrac12\,\mathrm dx$，与 $\mathrm dz=\mathrm dx$ 矛盾。
+\end{solution}
+
+\problem{选择510}{242}
+$f'_x(x_0,y_0)=0$，$f'_y(x_0,y_0)=0$ 是函数 $f(x,y)$ 在点 $(x_0,y_0)$ 取得极值的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 必要条件 \item 充分条件 \item 充分必要条件 \item 既非充分也非必要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+取 \(f(x,y)=\sqrt{x^2+y^2}\)。它在原点取得严格极小值，
+但沿每条坐标轴的差商为 \(|h|/h\)，左右极限分别为 \(1,-1\)，
+故偏导数均不存在，题给条件对一般函数并非必要。
+取 \(g(x,y)=x^2-y^2\)，其在原点两偏导为零；
+沿 \(y=0\) 取得正值，沿 \(x=0\) 取得负值，原点没有极值。
+因此该条件也不充分，选 \(\boxed{\mathrm D}\)。
+若另加极值点是内点且两个偏导数存在，
+固定另一变量的一元截线都在对应点取得极值。
+由费马定理，两偏导数这时必须为零。
+\end{solution}
+
+\problem{选择511}{242}
+设函数 $z=f(x,y)$ 在点 $P(x_0,y_0)$ 处取得极大值，则有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f'_x(x_0,y_0)=f'_y(x_0,y_0)=0$
+\item $f''_{xx}(x_0,y_0)f''_{yy}(x_0,y_0)-[f''_{xy}(x_0,y_0)]^2>0$ 且 $f''_{xx}(x_0,y_0)<0$
+\item $f(x_0,y)$ 在 $y_0$ 取得极大值
+\item 以上结论都不对
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。} 若 $f(x_0,y_0)$ 为局部极大值，则存在邻域使
+$f(x,y)\le f(x_0,y_0)$。令 $x=x_0$，即知一元函数
+$y\mapsto f(x_0,y)$ 在 $y_0$ 处取局部极大值。
+题目未要求偏导数或二阶偏导数存在，故A、B均非必然。
+例如 \(f(x,y)=-|x|-|y|\) 在原点取严格局部极大值，
+但两个偏导都不存在。即使 \(f\) 光滑，B 也未必成立：
+\(f(x,y)=-x^4-y^4\) 在原点取严格极大值，Hessian 矩阵却为零。
+\end{solution}
+
+\problem{选择512}{243}
+设二元函数 $F(x,y)$ 具有二阶连续偏导数，且 $F(x_0,y_0)=0$，$F'_x(x_0,y_0)=0$，$F'_y(x_0,y_0)>0$。若一元函数 $y=y(x)$ 是由方程 $F(x,y)=0$ 所确定的在点 $(x_0,y_0)$ 附近的隐函数，则 $x_0$ 是函数 $y=y(x)$ 的极小值点的一个充分条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $F''_{xx}(x_0,y_0)>0$
+\item $F''_{xx}(x_0,y_0)<0$
+\item $F''_{yy}(x_0,y_0)>0$
+\item $F''_{yy}(x_0,y_0)<0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：B。} 由隐函数定理，$F_y(x_0,y_0)>0$ 保证附近可定义
+$y=y(x)$。对 $F(x,y(x))=0$ 求导：
+\[
+y'=-\frac{F_x}{F_y},\qquad
+F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_y y''=0.
+\]
+在 $x_0$ 处 $F_x=0$，故 $y'(x_0)=0$ 且
+$y''(x_0)=-F_{xx}(x_0,y_0)/F_y(x_0,y_0)$。
+若 $F_{xx}<0$，则 $y''(x_0)>0$，由二阶导数判别法得严格局部极小值。
+令 \(P=(0,0)\)，\(F(x,y)=y+x^2+c y^2\)，其中 \(c=1\) 或 \(-1\)。
+此时 \(F_y(P)=1,\ F_x(P)=0\)，而 \(F_{yy}(P)=2c\) 可正可负。
+两种情形都有 \(y''(0)=-2\)，即隐函数在此取严格极大值。
+\end{solution}
+
+\problem{选择513}{243}
+设二元函数 $f(x,y)$ 在点 $(0,0)$ 的某邻域内连续，且
+\[
+\lim_{\substack{x\to0\\y\to0}}\frac{f(x,y)-x^2y^2}{(x^2+y^2)^2}=-1,
+\]
+则 $f(x,y)$ 在点 $(0,0)$ 处（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 取极大值 \item 取极小值 \item 不取极值 \item 可能取极大值，也可能取极小值
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。
+对 \(r>0\)，可写 \(f(x,y)=x^2y^2+(-1+\varepsilon(x,y))r^4\)，
+其中 \(\varepsilon(x,y)\to0\)。
+由 \(2|xy|\le x^2+y^2\)，有 \(x^2y^2\le r^4/4\)，
+所以 \(f(x,y)\to0\)，由连续性 \(f(0,0)=0\)。
+取充分小的去心邻域使 \(|\varepsilon|<1/4\)，则
+\[
+f(x,y)\le\bigl(\tfrac14-1+\varepsilon(x,y)\bigr)r^4
+<-\tfrac12r^4<0=f(0,0).
+\]
+故原点是严格局部极大值点，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{选择514}{243}
+已知 $(ae^y+4xy)\,dx+(xe^y+bx^2)\,dy$ 为某函数 $u(x,y)$ 的全微分，则 $u(x,y)=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $e^y+2x^2+C$
+\item $xe^y+2x^2y+C$
+\item $xe^y+4xy+C$
+\item $xe^y+2x^2+C$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 \(M=ae^y+4xy\)、\(N=xe^y+bx^2\)。
+若 \(M\,\mathrm dx+N\,\mathrm dy=\mathrm du\)，则
+\(u_x=M,\ u_y=N\)。因两系数光滑，可交换混合偏导，
+由 \(M_y=N_x\) 得
+\((a-1)e^y+(4-2b)x=0\)。
+此式在开区域中恒成立；对 \(x\) 求导得到 \(b=2\)，
+再代回得到 \(a=1\)。
+此时 \(u_x=e^y+4xy\)，对 \(x\) 积分得到
+\(u=xe^y+2x^2y+C(y)\)；比较 \(u_y\) 得 \(C'(y)=0\)。
+直接求微分可核验
+\(\boxed{u=xe^y+2x^2y+C}\)，选 B。
+\end{solution}
+
+\problem{选择515}{244}
+设表达式 $\dfrac{ax\,dx+b\,dy}{(x^2+y)^2}$ 为某一函数的全微分，则下面答案中正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $a=-1,b=1$ \item $a=1,b=-1$ \item $a=-2,b=-1$ \item $a=-2,b=1$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+在 \(x^2+y\ne0\) 的开区域内，记
+\(M=ax/(x^2+y)^2,\ N=b/(x^2+y)^2\)。
+两系数光滑。若该式为全微分，必有
+\[
+M_y=-\frac{2ax}{(x^2+y)^3}
+=N_x=-\frac{4bx}{(x^2+y)^3}.
+\]
+开区域含 \(x\ne0\) 的点，故必须 \(a=2b\)。
+反过来，此时可直接构造原函数，因为
+\[
+\mathrm d\left(-\frac b{x^2+y}\right)
+=\frac{2bx\,\mathrm dx+b\,\mathrm dy}{(x^2+y)^2}.
+\]
+因此 \(a=2b\) 也是充分条件，四个选项中只有 C 符合。
+\end{solution}
+
+\problem{选择516}{244}
+设 $f(x,y)$ 有连续偏导数，且 $f(x,y)(y\,dx+x\,dy)$ 为某一函数 $u(x,y)$ 的全微分，则下列等式成立的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $xf'_y=yf'_x$
+\item $-xf'_x=yf'_y$
+\item $xf'_x=yf'_y$
+\item $f'_x=f'_y$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：C。} 令 $M=yf(x,y),\ N=xf(x,y)$。
+全微分要求 $M_y=N_x$，即
+$f+yf_y=f+xf_x$，因此 $xf_x=yf_y$。
+题给连续偏导数确保上述混合偏导比较合法。
+\end{solution}
+
+\subsection{填空题}
+
+\problem{填空517}{244}
+设 $f(x,y)=\dfrac{xy}{x^2+y}$，则 $f\left(xy,\dfrac{x}{y}\right)=$\underline{\hspace{4cm}}。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：$\displaystyle\frac{xy}{1+xy^3}$。}
+按复合函数的两个自变量直接代入，
+\[
+f\left(xy,\frac{x}{y}\right)
+=\frac{(xy)(x/y)}{(xy)^2+x/y}
+=\frac{xy}{1+xy^3}.
+\]
+原分母等于 $(x/y)(1+xy^3)$，故须同时满足
+$x\ne0$、$y\ne0$、$1+xy^3\ne0$。
+\end{solution}
+
+\problem{填空518}{244}
+设函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处的偏导数存在，则
+\[
+\lim_{x\to0}\frac{f(x_0+x,y_0)-f(x_0-x,y_0)}{x}=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案：$\displaystyle 2f_x(x_0,y_0)$。}
+令 $h(t)=f(x_0+t,y_0)$，则
+\[
+\frac{h(t)-h(-t)}{t}
+=\frac{h(t)-h(0)}{t}+
+\frac{h(-t)-h(0)}{-t}.
+\]
+由于偏导数 $f_x(x_0,y_0)$ 存在，两项各趋于该偏导数，
+故所求极限为 $2f_x(x_0,y_0)$。
+\end{solution}
+
+\problem{填空519}{245}
+设 $u=z\sqrt{\dfrac{x}{y}}$，则 $\mathrm du(1,1,1)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0,y>0$ 的邻域内，$u=z x^{1/2}y^{-1/2}$，故
+\[
+\mathrm du=\frac{z}{2\sqrt{xy}}\,\mathrm dx
+-\frac{z\sqrt{x}}{2y^{3/2}}\,\mathrm dy
++\sqrt{\frac{x}{y}}\,\mathrm dz.
+\]
+代入 $(x,y,z)=(1,1,1)$，得
+$\boxed{\mathrm du|_{(1,1,1)}=\tfrac12\mathrm dx-\tfrac12\mathrm dy+\mathrm dz}$。
+\end{solution}
+
+\problem{填空520}{245}
+设 $z=f\left(2x-y,\dfrac{y}{x}\right)$，其中 $f$ 可微分，且
+$f'_1(-1,3)=-2,\ f'_2(-1,3)=1$，则
+$\left.\mathrm dz\right|_{\substack{x=1\\y=3}}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+记 $s=2x-y,t=y/x$（$x\ne0$）。由链式法则，
+\[
+\mathrm dz=f'_1(s,t)(2\,\mathrm dx-\mathrm dy)
++f'_2(s,t)\left(-\frac{y}{x^2}\,\mathrm dx+\frac1x\,\mathrm dy\right).
+\]
+$(1,3)$ 对应 $(s,t)=(-1,3)$，代入题给
+$f'_1=-2,f'_2=1$，得
+$\boxed{\mathrm dz|_{(1,3)}=-7\,\mathrm dx+3\,\mathrm dy}$。
+\end{solution}
+
+\problem{填空521}{245}
+设 $z=(1+xy)^y$，则
+$\displaystyle\left.\frac{\partial z}{\partial y}\right|_{(1,1)}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+在 $1+xy>0$ 的邻域内，取对数
+$\ln z=y\ln(1+xy)$，于是
+\[
+\frac{\partial z}{\partial y}
+=(1+xy)^y\left(\ln(1+xy)+\frac{xy}{1+xy}\right).
+\]
+在 $(1,1)$ 处得到
+$\boxed{\left.z_y\right|_{(1,1)}=2\ln2+1}$。
+\end{solution}
+
+\problem{填空522}{245}
+设
+\[
+f(x,y)=\int_{\sin\frac{y}{x}}^{x^2+y^2}g(t)\,\mathrm dt,
+\]
+其中 $g(t)$ 连续，则 $\dfrac{\partial f}{\partial x}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+固定 \(y\)，并记 \(A(x)=\sin(y/x),\ B(x)=x^2+y^2\)，其中 \(x\ne0\)。
+连续函数 \(g\) 有原函数 \(G\)，于是
+\(f(x,y)=G(B(x))-G(A(x))\)。链式法则给出
+\(f_x=g(B)B_x-g(A)A_x\)，且 \(B_x=2x\)、
+\(A_x=-y\cos(y/x)/x^2\)。所以
+\[
+\boxed{f_x=2x\,g(x^2+y^2)+
+\frac{y}{x^2}\cos(y/x)\,g(\sin(y/x))}.
+\]
+用原函数之差表示定积分，涵盖上下限的任意次序。
+\end{solution}
+
+\problem{填空523}{246}
+设 $z=f(x+y,xy,\sin(x^2y))$，且 $f$ 可微，则
+$\dfrac{\partial z}{\partial x}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+记 $a=x+y,b=xy,c=\sin(x^2y)$。固定 $y$ 对 $x$ 求导，
+$a_x=1,\ b_x=y,\ c_x=2xy\cos(x^2y)$，因此
+\[
+\boxed{z_x=f'_1(a,b,c)+y f'_2(a,b,c)
++2xy\cos(x^2y)f'_3(a,b,c)}.
+\]
+这里 $f'_i$ 表示对第 $i$ 个自变量的偏导数。
+\end{solution}
+
+\problem{填空524}{246}
+设 $z=f\bigl(2x-\cos y+g(x-2y)\bigr)$，其中 $f,g$ 具有二阶连续导数，则
+$\dfrac{\partial^2 z}{\partial x\,\partial y}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+设 $s=x-2y$，$h=2x-\cos y+g(s)$，则
+$h_x=2+g'(s)$，$h_y=\sin y-2g'(s)$，
+$h_{xy}=-2g''(s)$。由二阶链式法则
+\[
+\boxed{z_{xy}
+=f''(h)\bigl(2+g'(s)\bigr)\bigl(\sin y-2g'(s)\bigr)
+-2f'(h)g''(s)}.
+\]
+题设二阶连续可导保证混合偏导交换合法。
+\end{solution}
+
+\problem{填空525}{246}
+设
+\[
+z=\int_0^{xy^2}f(e^t,t)\,\mathrm dt,
+\]
+其中 $f$ 存在偏导数，则 $\dfrac{\partial^2z}{\partial x\,\partial y}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+记 $a=xy^2$，$G(t)=f(e^t,t)$。当 $G$ 在积分区间及其端点附近连续、
+且 $f$ 在 $(e^a,a)$ 可微时，微积分基本定理给出 $z_y=2xyG(a)$。
+再对 $x$ 求导得
+\[
+\boxed{\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial y}\right)
+=2y f(e^a,a)+2xy^3\bigl[e^a f_1(e^a,a)+f_2(e^a,a)\bigr].}
+\]
+题面只给偏导数存在，尚不足以使用上式。例如令
+$f(u,v)=H(u-e,v-1)$，其中 $H(s,r)=s^2r/(s^2+r^2)$，
+$H(0,0)=0$。$H$ 连续且原点两偏导数均为零，而
+\[
+G'(1)=\lim_{h\to0}\frac{(e^{1+h}-e)^2}{(e^{1+h}-e)^2+h^2}
+=\frac{e^2}{1+e^2}.
+\]
+因此 $\partial_x z_y(1,1)=2e^2/(1+e^2)$，代入所框公式却得到零。
+
+混合偏导数甚至可以不存在。把上例的 $H$ 改为
+\[
+K(s,r)=\frac{s^2r^2}{(s^2+r^2)^{3/2}}\quad ((s,r)\ne(0,0)),
+\qquad K(0,0)=0.
+\]
+$K$ 连续且处处存在两个偏导数。令 $f(u,v)=K(u-e,v-1)$，
+则 $G(1)=0$ 且
+\[
+G(1+h)=\frac{e^2}{(1+e^2)^{3/2}}|h|+o(|h|).
+\]
+此时仍有 $z_y(x,1)=2xG(x)$，但在 $x=1$ 处的左右导数
+互为相反数且非零，所以 $\partial_x z_y(1,1)$ 不存在。
+即便先对 \(x\) 求导，上述 \(K\) 仍给反例：
+\(z_x(1,y)=y^2G(y^2)\)，且 \(y^2-1=2(y-1)+o(|y-1|)\)。
+于是 \(z_x(1,y)\) 在 \(y=1\) 的两侧差商也有不同极限，
+所以另一方向的混合偏导同样不存在。
+\end{solution}
+
+\problem{填空526}{246}
+设函数 $f(u)$ 一阶可导，
+\[
+z(x,y)=\int_0^y e^{-y}f(x+t)\,\mathrm dt,
+\]
+则 $\dfrac{\partial^2z}{\partial x\,\partial y}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+换元 $s=x+t$ 得 $z=e^{-y}\int_x^{x+y} f(s)\,\mathrm ds$。
+由于 $f$ 可导而连续，先求
+$z_x=e^{-y}[f(x+y)-f(x)]$，再对 $y$ 求导得到
+\[
+\boxed{\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial x}\right)
+=e^{-y}\bigl[f'(x+y)-f(x+y)+f(x)\bigr].}
+\]
+先对 $y$ 求导时，
+$z_y=e^{-y}\bigl[f(x+y)-\int_x^{x+y}f(s)\,\mathrm ds\bigr]$，
+再对 $x$ 求导得到同一结果。
+\end{solution}
+
+\problem{填空527}{246}
+设方程 $x+y+z=e^z$ 确定 $z=z(x,y)$，则
+$\dfrac{\partial^2z}{\partial x\,\partial y}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+令 $F=x+y+z-e^z$。在 $F=0$ 且 $1-e^z\ne0$
+的点，由隐函数定理存在局部 $C^2$ 函数 $z(x,y)$。
+对 $x,y$ 分别求导，
+\[
+z_x=z_y=-\frac1{1-e^z}.
+\]
+再对 $y$ 求导得
+\[
+z_{xy}=-\frac{e^z z_y}{(1-e^z)^2}
+=\boxed{\frac{e^z}{(1-e^z)^3}}.
+\]
+记 $s=x+y$。函数 $z\mapsto e^z-z$ 在 $z<0$ 时严格递减，
+在 $z>0$ 时严格递增，并且在两端都趋于 $+\infty$。
+因此 $s>1$ 时恰有一个负根和一个正根，所框公式分别适用于两支，
+负根对应正的混合偏导，正根对应负的混合偏导。
+$s<1$ 时无实根，$s=1$ 时只有 $z=0$。沿有解一侧，
+$s-1=e^z-z-1\sim z^2/2$，趋向 $z=0$ 的分支没有有限的单侧偏导数。
+\end{solution}
+
+\problem{填空528}{247}
+设 $\dfrac{x}{z}=\varphi\left(\dfrac{y}{z}\right)$，其中 $\varphi$ 为可导函数，则
+$x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+原关系写为 $F(x,y,z)=x-z\varphi(y/z)=0$，要求 $z\ne0$。
+在能够由该方程确定可微隐函数 $z(x,y)$ 的点，记 $t=y/z$，有
+\[
+F_z=-\varphi(t)+t\varphi'(t).
+\]
+对 $x=z\varphi(y/z)$ 关于 $x$ 求导得
+$1=[\varphi(t)-t\varphi'(t)]z_x$，故可微分支上分母必非零。
+再对 $y$ 求导可得
+\[
+z_x=\frac{1}{\varphi(t)-t\varphi'(t)},\qquad
+z_y=-\frac{\varphi'(t)}{\varphi(t)-t\varphi'(t)}.
+\]
+于是
+\[
+xz_x+yz_y=\frac{x-y\varphi'(t)}{\varphi(t)-t\varphi'(t)}
+=z.
+\]
+故填 $\boxed{z}$，适用于 $z\ne0$ 的可微隐函数分支。
+\end{solution}
+
+\problem{填空529}{247}
+设 $x^2+2xy+y+ze^z=1$，则
+$\left.\mathrm dz\right|_{(0,1)}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(F(x,y,z)=x^2+2xy+y+ze^z-1\)。
+在 \((x,y)=(0,1)\)，方程化为 \(ze^z=0\)，故 \(z=0\)。
+\(F\) 光滑，且 \(F_z(0,1,0)=1\ne0\)，
+所以隐函数定理保证存在经过该点的局部可微分支。
+对 \(F(x,y,z(x,y))=0\) 微分，
+\[
+(2x+2y)\,\mathrm dx+(2x+1)\,\mathrm dy+
+e^z(1+z)\,\mathrm dz=0 .
+\]
+代入 \((0,1,0)\) 得 \(\boxed{\mathrm dz=-2\,\mathrm dx-\mathrm dy}\)。
+\end{solution}
+
+\problem{填空530}{247}
+设 $z=z(x,y)$ 是由方程
+\[
+x^2+y^3+(z-1)e^z=9
+\]
+确定的隐函数，则
+$\left.\mathrm dz\right|_{\substack{x=-1\\y=2}}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+代入 $(-1,2)$，有 $1+8+(z-1)e^z=9$，故 $(z-1)e^z=0$，即 $z=1$。
+全微分为
+\[
+2x\,\mathrm dx+3y^2\,\mathrm dy+ze^z\,\mathrm dz=0.
+\]
+由于 $ze^z|_{z=1}=e\ne0$，隐函数定理适用，于是
+\[
+\boxed{\left.\mathrm dz\right|_{(-1,2)}
+=\frac2e\,\mathrm dx-\frac{12}e\,\mathrm dy}.
+\]
+原书答案行将 $\mathrm dy$ 项印为正号，后续演算与上式一致。
+\end{solution}
+
+\problem{填空531}{248}
+设 $\varphi(x,y)$ 为连续函数，若
+$f(x,y)=|x-y|\varphi(x,y)$ 在点 $(0,0)$ 的偏导数存在，则
+$\varphi(0,0)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+沿 $y=0$ 考察原点处关于 $x$ 的偏导数：
+\[
+\frac{f(h,0)-f(0,0)}h
+=\frac{|h|}{h}\varphi(h,0).
+\]
+因 $\varphi$ 在原点连续，右极限为 $\varphi(0,0)$，左极限为
+$-\varphi(0,0)$。偏导数存在迫使二者相等，故
+\[
+\boxed{\varphi(0,0)=0}.
+\]
+反之，若 $\varphi(0,0)=0$，则
+$|x-y|\le\sqrt2\sqrt{x^2+y^2}$，而 $\varphi(x,y)=o(1)$，
+故 $f(x,y)=o(\sqrt{x^2+y^2})$。此时 $f$ 在原点可微，微分为零。
+\end{solution}
+
+\problem{填空532}{248}
+当 $u>0$ 时，$f(u)$ 有一阶连续导数，且 $f(1)=0$，又二元函数
+$z=f(e^x-e^y)$ 满足
+\[
+\frac{\partial z}{\partial x}+\frac{\partial z}{\partial y}=1,
+\]
+则 $f(u)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=e^x-e^y>0$，则
+\[
+z_x=e^x f'(u),\qquad z_y=-e^y f'(u),
+\]
+故题设 $z_x+z_y=1$ 化为 $u f'(u)=1$。由于 $u>0$，
+\[
+f(u)=\ln u+C.
+\]
+由 $f(1)=0$ 得 $C=0$，因此
+\[
+\boxed{f(u)=\ln u\quad(u>0).}
+\]
+任取 \(u>0\)，可取 \(y=0,\ x=\ln(1+u)\)，使 \(e^x-e^y=u\)。
+因此得到的常微分方程确实覆盖整个正半轴。
+代入 \(f(u)=\ln u\)，也直接得 \(z_x+z_y=(e^x-e^y)/u=1\)。
+\end{solution}
+
+\problem{填空533}{248}
+已知 $f''_{xx}(x,y)=1$，$f'_x(0,y)=y$，$f(0,y)=y^2$，
+则 $f(x,y)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+对 $f_{xx}=1$ 关于 $x$ 积分，得 $f_x=x+A(y)$。
+由 $f_x(0,y)=y$ 知 $A(y)=y$，再积分得
+$f(x,y)=x^2/2+xy+B(y)$。
+由 $f(0,y)=y^2$ 知 $B(y)=y^2$，所以
+\[
+\boxed{f(x,y)=\frac{x^2}{2}+xy+y^2}.
+\]
+直接求两次 $x$ 偏导并代入两项初值，可核验三条件。
+\end{solution}
+
+\problem{填空534}{248}
+设二元函数 $z=f(x,y)$ 满足
+$\dfrac{\partial^2f}{\partial y^2}=2$ 且 $f(x,0)=1$、$f'_y(x,0)=x$，
+则 $f(x,y)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+由 $f_{yy}=2$ 得 $f_y=2y+A(x)$。
+利用 $f_y(x,0)=x$ 得 $A(x)=x$。
+再积分得 $f(x,y)=y^2+xy+B(x)$。
+利用 $f(x,0)=1$ 得 $B(x)=1$，所以
+\[
+\boxed{f(x,y)=y^2+xy+1}.
+\]
+\end{solution}
+
+\problem{填空535}{249}
+设 $z$ 为 $x,y$ 的可微函数，$x=au+bv$、$y=cu+dv$（$a,b,c,d$ 均为常数）。若
+\[
+x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}=m,
+\]
+则 $u\dfrac{\partial z}{\partial u}+v\dfrac{\partial z}{\partial v}=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+由链式法则，
+\[
+z_u=az_x+cz_y,\qquad z_v=bz_x+dz_y.
+\]
+于是
+\[
+uz_u+vz_v=(au+bv)z_x+(cu+dv)z_y
+=xz_x+yz_y=\boxed{m}.
+\]
+此恒等式不要求线性变换矩阵可逆，只需题设复合函数可微。
+\end{solution}
+
+\problem{填空536}{249}
+设 $f(x),g(x)$ 是可微函数，且满足
+\[
+\begin{cases}
+u(x,y)=f(2x+5y)+g(2x-5y),\\
+u(x,0)=\sin2x,\\
+u'_y(x,0)=0,
+\end{cases}
+\]
+则 $f(x)=\underline{\qquad}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=2x\)，则 \(s\) 可取任意实数。
+由 \(u(x,0)=\sin2x\) 得 \(f(s)+g(s)=\sin s\)。
+由链式法则，\(u_y(x,0)=5f'(s)-5g'(s)=0\)，
+所以 \((f-g)'=0\)，即 \(f-g\) 为常数。
+联立和与差，得到
+\[
+\boxed{f(s)=\tfrac12\sin s+C},\qquad
+g(s)=\tfrac12\sin s-C,\qquad C\in\mathbb R .
+\]
+代回可见两个常数在 \(u\) 中抵消；在 \(y=0\) 处
+函数值为 \(\sin2x\)，对 \(y\) 的偏导为零。
+故两项条件对每个 \(C\) 都成立，也无法单独确定 \(C\)。
+\end{solution}
+
+\newpage
+\subsection{解答题}
+
+\problem{解答537}{249}
+设 $f(x,y)=x+2y$，求 $f\bigl(xy,f(x,y)\bigr)$。
+\end{tcolorbox}
+\begin{solution}
+由$f(u,v)=u+2v$，故$f(xy,f(x,y))=xy+2(x+2y)=\boxed{xy+2x+4y}$。
+\end{solution}
+
+\problem{解答538（I）}{249}
+证明极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\frac{xy}{x^2+y^2}$ 不存在。
+\end{tcolorbox}
+\begin{solution}
+沿$y=x\ne0$趋于原点，$\frac{xy}{x^2+y^2}=\frac12$；沿$y=-x\ne0$，其值为$-\frac12$。两条路径的极限不同，故二元极限不存在。
+\end{solution}
+
+\problem{解答538（II）}{249}
+证明极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\frac{xy}{\sqrt{x^2+y^2}}=0$。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}>0\)。由 \((|x|-|y|)^2\ge0\) 得
+\(2|xy|\le x^2+y^2=r^2\)，所以
+\[
+\left|\frac{xy}{\sqrt{x^2+y^2}}\right|\le\frac r2.
+\]
+任给 \(\varepsilon>0\)，取 \(\delta=2\varepsilon\)。
+若 \(0<r<\delta\)，则左端严格小于 \(\varepsilon\)。
+这个估计同时适用于所有方向，故所求二元极限为 \(\boxed0\)。
+\end{solution}
+
+\problem{解答539}{250}
+设
+\[
+f(x,y)=\begin{cases}0,&xy=0,\\1,&xy\ne0.\end{cases}
+\]
+试求 $f'_x(0,0)$、$f'_y(0,0)$，并讨论 $f(x,y)$ 在点 $(0,0)$ 处是否连续。
+\end{tcolorbox}
+\begin{solution}
+坐标轴上恒有$f(h,0)=f(0,h)=0$，故按定义$f_x(0,0)=f_y(0,0)=0$。然而沿$y=x\ne0$趋于原点，$f(x,x)=1$，而$f(0,0)=0$，所以函数在原点不连续。
+\end{solution}
+
+\problem{解答540（i）}{250}
+设
+\[
+f(x,y)=
+\begin{cases}
+(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0.
+\end{cases}
+\]
+讨论函数在点 $(0,0)$ 处的连续性。
+\end{tcolorbox}
+\begin{solution}
+记$r=\sqrt{x^2+y^2}$。由$|f(x,y)|=|r^2\sin(1/r)|\le r^2\to0=f(0,0)$，故在原点连续。
+\end{solution}
+
+\problem{解答540（ii）}{250}
+设
+\[
+f(x,y)=
+\begin{cases}
+(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0.
+\end{cases}
+\]
+讨论函数在点 $(0,0)$ 处的偏导数的存在性。
+\end{tcolorbox}
+\begin{solution}
+按定义
+\[
+f_x(0,0)=\lim_{h\to0}\frac{h^2\sin(1/|h|)}h
+=\lim_{h\to0}h\sin(1/|h|)=0.
+\]
+同理$f_y(0,0)=0$，两偏导均存在。
+\end{solution}
+
+\problem{解答540（iii）}{250}
+设
+\[
+f(x,y)=
+\begin{cases}
+(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0.
+\end{cases}
+\]
+讨论函数在点 $(0,0)$ 处的可微性。
+\end{tcolorbox}
+\begin{solution}
+因两偏导均为零，候选线性主部为零；且
+\[
+\frac{|f(x,y)-f(0,0)|}{\sqrt{x^2+y^2}}\le r\to0.
+\]
+故原点可微，全微分为$0$。
+\end{solution}
+
+\problem{解答540（iv）}{250}
+设
+\[
+f(x,y)=
+\begin{cases}
+(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0.
+\end{cases}
+\]
+讨论函数在点 $(0,0)$ 处的偏导函数的连续性。
+\end{tcolorbox}
+\begin{solution}
+在$r>0$处，
+\[
+f_x=2x\sin(1/r)-\frac{x}{r}\cos(1/r),\qquad
+f_y=2y\sin(1/r)-\frac{y}{r}\cos(1/r).
+\]
+沿$(x,y)=(t,0)$、$t>0$，$f_x(t,0)=2t\sin(1/t)-\cos(1/t)$。
+分别取 $t=1/(2n\pi)$ 和 $t=1/((2n+1)\pi)$，函数值为 $-1$ 和 $1$，
+故 $f_x$ 在原点不连续。将 $x,y$ 互换同理可知 $f_y$ 也不连续。
+\end{solution}
+
+\problem{解答541}{250}
+设 $f(x,y)=\sqrt{xy+\dfrac{x}{y}}$，求 $f'_x(2,1)$、$f'_y(1,2)$。
+\end{tcolorbox}
+\begin{solution}
+记 \(A(x,y)=xy+x/y\)。在所求的两点，\(y\ne0\)、\(A>0\)，
+所以都可在邻域内使用链式法则：
+\[
+f_x=\frac{y+1/y}{2\sqrt A},\qquad
+f_y=\frac{x-x/y^2}{2\sqrt A}.
+\]
+在 \((2,1)\)，有 \(A=4,\ y+1/y=2\)，故
+\(\boxed{f_x(2,1)=1/2}\)。
+在 \((1,2)\)，有 \(A=5/2,\ x-x/y^2=3/4\)，故
+\(\boxed{f_y(1,2)=3/(4\sqrt{10})=3\sqrt{10}/40}\)。
+\end{solution}
+
+\problem{解答542}{251}
+设 $z=a^{\sqrt{x^2-y^2}}$（$a>0$），求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(q=\sqrt{x^2-y^2}\)。在 \(x^2>y^2\) 处由链式法则
+\[
+\boxed{z_x=a^q\ln a\,\frac{x}{q}},\qquad
+\boxed{z_y=-a^q\ln a\,\frac{y}{q}}.
+\]
+在非零边界点 \(x^2=y^2\)，两条坐标截线都只有单侧落在定义域内。
+沿任一可行方向新增的根式与 \(c\sqrt{|h|}\) 等价（\(c>0\)）。
+当 \(a\ne1\) 时，\(a^q-1\sim q\ln a\)，故没有有限的单侧偏导；
+当 \(a=1\) 时存在的单侧差商均为零。
+
+在原点，\(x\) 轴截面为 \(a^{|x|}\)，所以 \(z_x(0,0)\)
+只在 \(a=1\) 时存在，且等于零。\(y\) 轴截面只有原点，
+无法形成关于 \(y\) 的偏导数。
+\end{solution}
+
+\problem{解答543}{251}
+设 $u=\sqrt{\ln(y+z)+x^2}$，求 $\dfrac{\partial u}{\partial x}$、$\dfrac{\partial u}{\partial y}$、$\dfrac{\partial u}{\partial z}$。
+\end{tcolorbox}
+\begin{solution}
+令$A=\ln(y+z)+x^2$。在$y+z>0$且$A>0$处，
+\[
+\boxed{u_x=\frac{x}{\sqrt A}},\quad
+\boxed{u_y=\frac1{2(y+z)\sqrt A}},\quad
+\boxed{u_z=\frac1{2(y+z)\sqrt A}}.
+\]
+若 \(A=0\)，沿 \(y\) 或 \(z\) 的可行正向增量 \(h>0\)，
+根号内增量与 \(h/(y+z)\) 等价，相应差商趋于 \(+\infty\)。
+若同时 \(x\ne0\)，沿 \(x\) 的可行单侧增量使根号内增量
+与 \(2xh\) 等价，故也无有限偏导。若 \(x=0\)，固定 \(y,z\)
+所得截面为 \(|x|\)，关于 \(x\) 的双侧导数仍不存在。
+\end{solution}
+
+\problem{解答544}{251}
+设 $z=\sqrt{x^2+y^4}$，求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+在$(x,y)\ne(0,0)$处，
+\[
+\boxed{z_x=\frac{x}{\sqrt{x^2+y^4}}},\qquad
+\boxed{z_y=\frac{2y^3}{\sqrt{x^2+y^4}}}.
+\]
+在原点，$z(h,0)=|h|$，故$x$偏导不存在；而$z(0,h)=h^2$，故$z_y(0,0)=0$。不能把分母为零处套入一般公式。
+\end{solution}
+
+\problem{解答545}{251}
+设
+\[
+f(x,y)=\begin{cases}
+\dfrac{x^3y-xy^3}{x^2+y^2},&x^2+y^2\ne0,\\[4pt]
+0,&x^2+y^2=0.
+\end{cases}
+\]
+求 $f''_{xy}(0,0)$ 及 $f''_{yx}(0,0)$。
+\end{tcolorbox}
+\begin{solution}
+固定 \(y\ne0\)，因 \(f(0,y)=0\)，
+\[
+f_x(0,y)=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y.
+\]
+在 \(y=0\) 时，沿 \(x\) 轴的差商恒为零，仍有 \(f_x(0,0)=0\)。
+同样，固定 \(x\ne0\)，利用 \(f(x,0)=0\)，得到
+\[
+f_y(x,0)=\lim_{h\to0}\frac{x(x^2-h^2)}{x^2+h^2}=x;
+\]
+在 \(x=0\) 仍成立。于是沿两轴分别对 \(f_x,f_y\) 取差商，
+\[
+\boxed{\partial_y(f_x)(0,0)=-1},\qquad
+\boxed{\partial_x(f_y)(0,0)=1}.
+\]
+按原书下标次序，这两个结果分别是 \(f''_{xy}\)、\(f''_{yx}\)。
+\end{solution}
+
+\problem{解答546}{251}
+已知 $f\left(x+y,\dfrac{y}{x}\right)=x^2-y^2$，求 $f'_x(x,y)$ 及 $f'_y(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x+y,\ v=y/x$，在 $x\ne0,\ v\ne-1$ 的可逆坐标区域，
+$x=u/(1+v),\ y=uv/(1+v)$。于是
+\[
+ f(u,v)=x^2-y^2=u^2\frac{1-v}{1+v}.
+\]
+因此（右侧下标表示 $f$ 自身两个自变量的偏导）
+\[
+ \boxed{f_x(x,y)=\frac{2x(1-y)}{1+y}},\qquad
+ \boxed{f_y(x,y)=-\frac{2x^2}{(1+y)^2}}.
+\]
+这里最后一式的 $x,y$ 分别为 $f$ 的第一、第二自变量。
+原代换的像包含 $\{(u,v):u\ne0,\ v\ne-1\}$ 以及 $(0,-1)$，
+其中 $f(0,-1)=0$。若 $f$ 在 $u=0,\ v\ne-1$ 处连续延拓，
+则上述函数式与偏导公式也适用于该延拓；原条件未规定这种延拓。
+在例外点 \((u,v)=(0,-1)\) 上，原式只给出该点的值。
+其 \(v\) 偏导可随 \(f(0,v)\) 的选取而改变，\(u\) 偏导也可随未受约束的直线 \(v=-1\) 上的值而改变。
+而且 \(f\) 在该点不可能连续：沿 \(u=h,\ v=-1+h^2\)（\(h\ne0\)），
+有 \(f(h,-1+h^2)=2-h^2\to2\ne f(0,-1)\)。
+\end{solution}
+
+\problem{解答547}{252}
+设 $z=\arcsin\dfrac{x}{y^2}$，求 $\mathrm dz$。
+\end{tcolorbox}
+\begin{solution}
+设$w=x/y^2$，在$y\ne0$且$|w|<1$处，
+\[
+\boxed{\mathrm dz=\frac{1}{y^2\sqrt{1-x^2/y^4}}\,\mathrm dx
+-\frac{2x}{y^3\sqrt{1-x^2/y^4}}\,\mathrm dy}.
+\]
+根号化简后，$\mathrm dy$ 的系数为
+$-2x/[y\sqrt{y^4-x^2}]$，保留 $y$ 的符号。
+由于 \(y^2>0\)，所求微分也可写成
+\(\mathrm dz=(\mathrm dx-(2x/y)\,\mathrm dy)/\sqrt{y^4-x^2}\)。
+在 \(|x|=y^2\) 处，固定 \(y\) 沿可行侧改变 \(x\)，
+反正弦在端点的差商无有限极限。
+\end{solution}
+
+\problem{解答548}{252}
+设 $z=(1+y)^x$，求 $\mathrm dz$。
+\end{tcolorbox}
+\begin{solution}
+在 \(y>-1\) 的实数开区域，\(z=(1+y)^x=e^{x\ln(1+y)}\)。
+先求指数整体的微分，
+\(\mathrm d[x\ln(1+y)]=\ln(1+y)\,\mathrm dx+x\,\mathrm dy/(1+y)\)；
+乘以指数函数本身，得到
+\[
+\boxed{\mathrm dz
+=(1+y)^x\left[\ln(1+y)\,\mathrm dx+\frac{x}{1+y}\,\mathrm dy\right]}.
+\]
+这一区域保证能在每一点的邻域中同时对 \(x,y\) 作实数变化。
+\end{solution}
+
+\problem{解答549}{252}
+设 $u=e^{x^2+y^2+z^2}$，求 $\mathrm du$。
+\end{tcolorbox}
+\begin{solution}
+按$u=e^{x^2+y^2+z^2}$逐变量求导，
+\[
+\boxed{\mathrm du=2e^{x^2+y^2+z^2}(x\,\mathrm dx+y\,\mathrm dy+z\,\mathrm dz)}.
+\]
+\end{solution}
+
+\problem{解答550}{252}
+设 $z=z(x,y)$ 是由方程
+\[
+\frac{e^3}{8}xy^2z^3=e^{\sqrt{3x^2+2y^2+z^2}}
+\]
+所确定的函数，求 $z=z(x,y)$ 在点 $(1,1)$ 处的全微分。
+\end{tcolorbox}
+\begin{solution}
+在 $(1,1)$ 处，$z=2$ 满足原方程。由于右端为正，方程要求 $xy^2z^3>0$；在 $(1,1,2)$ 邻域可取对数，写为
+\[
+F(x,y,z)=3+\ln x+2\ln y+3\ln z-\ln8-\sqrt{3x^2+2y^2+z^2}=0.
+\]
+在 $(1,1,2)$，根号值为 $3$，故
+\[
+F_x=\frac1x-\frac{3x}{\sqrt{3x^2+2y^2+z^2}}=0,\quad
+F_y=\frac2y-\frac{2y}{\sqrt{3x^2+2y^2+z^2}}=\frac43,
+\]
+\[
+F_z=\frac3z-\frac z{\sqrt{3x^2+2y^2+z^2}}=\frac56\ne0.
+\]
+由隐函数定理，存在唯一经过 $(1,1,2)$ 的局部可微分支，并且
+\[
+\boxed{\left.\mathrm dz\right|_{(1,1)}=-\frac{F_x}{F_z}\,\mathrm dx-\frac{F_y}{F_z}\,\mathrm dy=-\frac85\,\mathrm dy.}
+\]
+原书默认 $z(1,1)=2$。如果只指定 $(x,y)=(1,1)$，
+记 $H(s)=3+3\ln(s/2)-\sqrt{5+s^2}$（$s>0$）。有
+$H(2)=0,\ H'(2)=5/6$，且
+$H''(s)=-3/s^2-5/(5+s^2)^{3/2}<0$，$H(s)\to-\infty$（$s\to+\infty$）。
+所以另有且仅有一个正根 $s_*>2$，满足 $H'(s_*)<0$，
+同样给出局部可微分支。记 $R_*=\sqrt{5+s_*^2}$，则第二个分支的全微分为
+\[
+\boxed{\left.\mathrm dz\right|_{(1,1)}
+=-\frac{(1-3/R_*)\,\mathrm dx+(2-2/R_*)\,\mathrm dy}
+{3/s_*-s_*/R_*}.}
+\]
+数值上 $s_*\approx5.746773$，此分支约为
+$1.252722\,\mathrm dx+4.087925\,\mathrm dy$。
+其 $\mathrm dx$ 系数非零，故仅给出 $(x,y)=(1,1)$ 无法唯一确定全微分。
+\end{solution}
+
+\problem{解答551}{252}
+设 $u=f(x,y,z)$，$y=\varphi(x)$，$z=\psi(x,y)$，其中 $f,\varphi,\psi$ 均可微，求 $\dfrac{\mathrm du}{\mathrm dx}$。
+\end{tcolorbox}
+\begin{solution}
+沿给定复合关系，令 \(y=\varphi(x)\)、
+\(z=\psi(x,\varphi(x))\)。先计算
+\[
+\mathrm dy=\varphi'(x)\,\mathrm dx,\qquad
+\mathrm dz=(\psi_x+\psi_y\varphi'(x))\,\mathrm dx.
+\]
+代入 \(\mathrm du=f_x\,\mathrm dx+f_y\,\mathrm dy+f_z\,\mathrm dz\)，
+得到
+\[
+\boxed{\frac{\mathrm du}{\mathrm dx}
+=f_x+f_y\varphi'(x)+f_z\bigl(\psi_x+\psi_y\varphi'(x)\bigr)} .
+\]
+其中 \(\psi_x,\psi_y\) 在 \((x,\varphi(x))\) 求值，
+\(f_x,f_y,f_z\) 在 \((x,\varphi(x),\psi(x,\varphi(x)))\) 求值。
+\end{solution}
+
+\problem{解答552}{253}
+设 $u=f(x,xy,xyz)$，其中 $f$ 具有二阶连续偏导数，求
+$\dfrac{\partial u}{\partial x}$ 及 $\dfrac{\partial^2u}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+记 $f_i,f_{ij}$ 为 $f$ 在 $(x,xy,xyz)$ 处的偏导数。链式法则给出
+\[
+ \boxed{u_x=f_1+yf_2+yzf_3}.
+\]
+再对 $y$ 求导，注意第三个自变量是 $xyz$，$z$ 在本题中是独立变量：
+\[
+ \boxed{u_{xy}
+ =x f_{12}+xz f_{13}+f_2+xy f_{22}
+ +2xyz f_{23}+z f_3+xyz^2 f_{33}}.
+\]
+题设二阶偏导连续，故可合并 $f_{23}=f_{32}$ 对应的两项。
+\end{solution}
+
+\problem{解答553}{253}
+设 $z=x^4-y^4-3x^2y^2$，求二阶偏导数。
+\end{tcolorbox}
+\begin{solution}
+直接逐项求导：
+\[
+ z_x=4x^3-6xy^2,\quad z_y=-4y^3-6x^2y,
+\]
+\[
+ \boxed{z_{xx}=12x^2-6y^2,\quad
+ z_{xy}=z_{yx}=-12xy,\quad z_{yy}=-12y^2-6x^2}.
+\]
+多项式在 $\mathbb R^2$ 上光滑，混合偏导交换合法。
+\end{solution}
+
+\problem{解答554}{253}
+设 $z=\ln\tan\dfrac{x}{y}$，求二阶偏导数。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=x/y\)、\(h(s)=\ln(\tan s)\)。
+在 \(y\ne0,\ \tan s>0\) 的开区域内，
+\[
+h'(s)=\frac{2}{\sin2s},\qquad
+h''(s)=-\frac{4\cos2s}{\sin^22s}.
+\]
+内层函数的导数为 \(s_x=1/y,\ s_y=-s/y\)，且
+\(s_{xx}=0,\ s_{xy}=-1/y^2,\ s_{yy}=2s/y^2\)。
+用 \(z_{ij}=h''(s)s_is_j+h'(s)s_{ij}\) 得
+\[
+\boxed{z_{xx}=\frac{h''(s)}{y^2}},\qquad
+\boxed{z_{xy}=z_{yx}=-\frac{h'(s)+s h''(s)}{y^2}},
+\]
+\[
+\boxed{z_{yy}=\frac{2s h'(s)+s^2h''(s)}{y^2}}.
+\]
+上述区域内复合函数是光滑的，故两个混合偏导数相等。
+\end{solution}
+
+\problem{解答555}{253}
+设 $z=\ln\sqrt{xy+\sqrt{x^2y^2+1}}$，求二阶偏导数。
+\end{tcolorbox}
+\begin{solution}
+设 $q=xy$。因为
+$\ln\sqrt{q+\sqrt{q^2+1}}=\frac12\operatorname{arsinh}q$，
+且 $q+\sqrt{q^2+1}>0$ 对所有实数 $q$ 成立，故
+\[
+ z_x=\frac{y}{2\sqrt{1+x^2y^2}},\qquad
+ z_y=\frac{x}{2\sqrt{1+x^2y^2}}.
+\]
+再次求导得
+\[
+ \boxed{z_{xx}=-\frac{xy^3}{2(1+x^2y^2)^{3/2}}},
+ \quad
+ \boxed{z_{yy}=-\frac{x^3y}{2(1+x^2y^2)^{3/2}}},
+ \quad
+ \boxed{z_{xy}=z_{yx}=\frac{1}{2(1+x^2y^2)^{3/2}}}.
+\]
+\end{solution}
+
+\problem{解答556}{254}
+设
+\[
+f(x,y)=\int_0^{xy}e^{-t^2}\,\mathrm dt,
+\]
+求 $\dfrac{\partial^2f}{\partial x^2}$、$\dfrac{\partial^2f}{\partial y^2}$、$\dfrac{\partial^2f}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+令 $s=xy$、$G(s)=\int_0^s e^{-t^2}\,\mathrm dt$，则
+$G'(s)=e^{-s^2}$，$G''(s)=-2s e^{-s^2}$。
+由链式法则
+\[
+f_x=y e^{-x^2y^2},\qquad f_y=x e^{-x^2y^2}.
+\]
+继续求导可得
+\[
+\boxed{f_{xx}=-2xy^3 e^{-x^2y^2},\qquad
+f_{yy}=-2x^3y e^{-x^2y^2},\qquad
+f_{xy}=(1-2x^2y^2)e^{-x^2y^2}.}
+\]
+由于被积函数光滑，$f$ 在 $\mathbb R^2$ 上光滑，故 $f_{xy}=f_{yx}$。
+\end{solution}
+
+\problem{解答557}{254}
+设 $z=\arcsin(x+y)$，$x=2t$，$y=3t^2$，求 $\dfrac{\mathrm dz}{\mathrm dt}$。
+\end{tcolorbox}
+\begin{solution}
+代入 $x=2t,y=3t^2$，有 $z=\arcsin(2t+3t^2)$。
+因此在 $|2t+3t^2|<1$ 的可导区间
+\[
+ \boxed{\frac{\mathrm dz}{\mathrm dt}
+ =\frac{2+6t}{\sqrt{1-(2t+3t^2)^2}}}.
+\]
+因 $2t+3t^2\ge-1/3$，实数定义区间为 $[-1,1/3]$。
+两端的内函数均为 $1$，且内函数导数分别为 $-4,4$；
+$\arcsin(1)-\arcsin(s)\sim\sqrt{2(1-s)}$，故两端均无有限单侧导数。
+\end{solution}
+
+\problem{解答558}{254}
+设 $z=f(xy,x^2+y^2)$，$x=\sin t$，$y=e^t$，求 $\dfrac{\mathrm dz}{\mathrm dt}$。
+\end{tcolorbox}
+\begin{solution}
+令 $a=xy=e^t\sin t,\ b=x^2+y^2=\sin^2t+e^{2t}$，
+则
+\[
+ a'=e^t(\sin t+\cos t),\qquad
+ b'=2\sin t\cos t+2e^{2t}.
+\]
+若 $f$ 在对应复合点可微，由链式法则
+\[
+ \boxed{\frac{\mathrm dz}{\mathrm dt}
+ =e^t(\sin t+\cos t)f_1(a,b)
+ +(2\sin t\cos t+2e^{2t})f_2(a,b)}.
+\]
+这里 $f_1,f_2$ 分别指 $f$ 对第一、第二自变量的偏导。
+题面未明示 $f$ 的正则性，以上采用教材求链式导数时的可微约定。
+即使只补上两偏导处处存在也不够。记
+\(P(s,r)=s^2r^2/(s^2+r^2)^{3/2}\)，延拓 \(P(0,0)=0\)，
+取 \(f(a,b)=P(a,b-1)\)。它在 \((0,1)\) 的两个偏导为零。
+当 \(t\to0\)，有 \(a=t+O(t^2)\)、\(b-1=2t+O(t^2)\)，
+从而 \(f(a,b)=4|t|/5^{3/2}+o(|t|)\)，左右差商不同。
+\end{solution}
+
+\problem{解答559}{254}
+设 $z=\dfrac1y f(xy)+x f\left(\dfrac yx\right)$，$f$ 具有二阶导数，求
+$\dfrac{\partial^2z}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0,y\ne0$ 的定义域内设 $u=xy$、$v=y/x$，有
+\[
+z=\frac{f(u)}y+xf(v),\qquad
+z_x=f'(u)+f(v)-v f'(v).
+\]
+对 $y$ 求偏导，注意 $u_y=x$、$v_y=1/x$，于是
+\[
+z_{xy}=x f''(u)+\frac1x f'(v)
+-\frac1x\bigl(f'(v)+v f''(v)\bigr)
+= x f''(u)-\frac v x f''(v).
+\]
+故
+\[
+\boxed{\frac{\partial^2z}{\partial x\,\partial y}
+=x f''(xy)-\frac y{x^2}f''\!\left(\frac yx\right).}
+\]
+只使用题设的二阶可导性；$x=0$ 或 $y=0$ 不属于原式定义域。
+\end{solution}
+
+\problem{解答560}{255}
+设 $u=f(x,y,z)$，$z=\ln\sqrt{x^2+y^2}$，其中 $f$ 的二阶偏导连续，求
+$\dfrac{\partial^2u}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+记 $f_i,f_{ij}$ 为 $f$ 对第 $i,j$ 个自变量的偏导数，均在
+$(x,y,\frac12\ln(x^2+y^2))$ 处取值。设 $r^2=x^2+y^2>0$，
+则 $z_x=x/r^2,\ z_y=y/r^2,\ z_{xy}=-2xy/r^4$。
+先固定 \(y\) 求得 \(u_x=f_1+f_3z_x\)。再固定 \(x\) 对 \(y\) 求导，
+由链式法则及乘积法则，得到
+\[
+\partial_y(u_x)=f_{12}+f_{13}z_y+(f_{32}+f_{33}z_y)z_x+f_3z_{xy}.
+\]
+利用 \(f_{32}=f_{23}\) 并代入 \(z\) 的各阶偏导，得
+\[
+u_{xy}=f_{12}+f_{13}\frac{y}{r^2}
++f_{23}\frac{x}{r^2}
++f_{33}\frac{xy}{r^4}
+-\frac{2xy}{r^4}f_3.
+\]
+\(f\) 的二阶偏导连续，故最终结果与先对 \(y\)、再对 \(x\) 求导相同。
+\end{solution}
+
+\problem{解答561}{255}
+设 $z=f\bigl(x+y,\varphi(x,y)\bigr)+g\left(\dfrac yx\right)$，其中 $f,\varphi$ 具有二阶连续偏导数，$g$ 有二阶导数，求
+$\dfrac{\partial^2z}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+设 $a=x+y,\ b=\varphi(x,y)$，$f$ 的各偏导在 $(a,b)$ 取值，
+\(g'\) 与 \(g''\) 均在 \(y/x\) 取值。先求
+$z_x=f_1+f_2\varphi_x-g'(y/x)y/x^2$，再对 $y$ 求导：
+\[
+\boxed{z_{xy}=f_{11}+f_{12}(\varphi_x+\varphi_y)
++f_{22}\varphi_x\varphi_y+f_2\varphi_{xy}
+-\frac{g'(y/x)}{x^2}-\frac{y\,g''(y/x)}{x^3}.}
+\]
+条件为 \(x\ne0\) 且复合函数有定义。反过来从
+\(z_y=f_1+f_2\varphi_y+g'(y/x)/x\) 对 \(x\) 求导，也得到同一结果。
+这一核对只使用 \(g\) 二阶可导，无需另设 \(g''\) 连续。
+\end{solution}
+
+\problem{解答562}{255}
+设 $z=f(2x-y)+g(x,xy)$，其中函数 $f(t)$ 二阶可导，$g(u,v)$ 具有连续二阶偏导数，求
+$\dfrac{\partial^2z}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+记 $t=2x-y,\ (a,b)=(x,xy)$，则
+$z_x=2f'(t)+g_1(a,b)+yg_2(a,b)$。对 $y$ 求导得
+\[
+\boxed{z_{xy}=-2f''(2x-y)+xg_{12}(x,xy)
++g_2(x,xy)+xyg_{22}(x,xy).}
+\]
+\end{solution}
+
+\problem{解答563}{255}
+设
+\[
+\frac{x}{z}=\ln\frac{z}{y},
+\]
+求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$、$\left.\mathrm dz\right|_{(0,1)}$。
+\end{tcolorbox}
+\begin{solution}
+令 $F(x,y,z)=x/z-\ln(z/y)$，在实数域要求 $y,z$ 同号且 $z\ne0$。
+$F_z=-(x+z)/z^2$，故在 $x+z\ne0$ 的局部隐函数支上
+\[
+\boxed{z_x=\frac{z}{x+z},\qquad z_y=\frac{z^2}{y(x+z)}.}
+\]
+当 $(x,y)=(0,1)$，原方程给出 $z=1$，且 $F_z=-1\ne0$，
+于是 $\boxed{\left.dz\right|_{(0,1)}=dx+dy}$。
+原书单列的 $z_y$ 式前有误印的负号。直接由
+$0=1/y-(x+z)z_y/z^2$ 可核验正号，也与原书的全微分一致。
+令 \(r=z/y>0\)，原方程等价于 \(x/y=r\ln r\)。
+函数 \(r\ln r\) 在 \((0,e^{-1})\) 严格递减、在 \((e^{-1},\infty)\)
+严格递增，最小值为 \(-1/e\)，左端极限为 \(0^-\)。
+所以 \(-1/e<x/y<0\) 时有两支，\(x/y\ge0\) 时有一支。
+当 \(x/y=-1/e\) 时仅有 \(z=y/e\)，该点的任意开邻域都含
+\(x/y<-1/e\) 的无解点，故该分支点没有定义于开邻域的实隐函数。
+\end{solution}
+
+\problem{解答564}{256}
+设 $e^z-xyz=0$，求 $\dfrac{\partial^2 z}{\partial x^2}$。
+\end{tcolorbox}
+\begin{solution}
+记 $F=e^z-xyz$。由 $e^z=xyz>0$ 可知 $xyz>0$，且在
+$F_z=e^z-xy=xy(z-1)\ne0$ 的局部隐函数分支上，
+\[
+z_x=-\frac{F_x}{F_z}=\frac{yz}{xy(z-1)}
+=\frac{z}{x(z-1)}.
+\]
+再次对 $x$ 求导（$y$ 固定），得到
+\[
+\boxed{z_{xx}=-\frac{z}{x^2(z-1)}
+-\frac{z}{x^2(z-1)^3}
+=-\frac{z\bigl((z-1)^2+1\bigr)}{x^2(z-1)^3}.}
+\]
+实分支可由 $xy=\phi(z)=e^z/z$ 分类。因为
+$\phi'(z)=e^z(z-1)/z^2$，所以在 $z<0$ 上，$\phi$ 严格递减，
+从 $0^-$ 降到 $-\infty$。当 $xy<0$ 时恰有一个负实根。
+在 $z>0$ 上，$\phi$ 先减后增，在 $z=1$ 处取得最小值 $e$，
+且两端均趋于 $+\infty$。当 $xy>e$ 时恰有两个正实根，
+分别位于 $(0,1)$ 与 $(1,\infty)$，都可用上式求导。
+当 $xy=e$ 时只有 $z=1$，其任意邻域内都有 $0<xy<e$ 的点，
+故不能在该点的开邻域定义实分支。当 $0\le xy<e$ 时无实根。
+\end{solution}
+
+\problem{解答565}{256}
+设 $z+e^z=xy$，求 $\dfrac{\partial^2z}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+由 $z+e^z=xy$ 得
+$z_x=y/(1+e^z)$，对 $y$ 求导：
+\[
+z_{xy}=\frac1{1+e^z}
+-\frac{ye^zz_y}{(1+e^z)^2},\qquad
+z_y=\frac{x}{1+e^z}.
+\]
+故
+\[
+\boxed{z_{xy}=\frac1{1+e^z}-\frac{xy e^z}{(1+e^z)^3}.}
+\]
+由于 $1+e^z>0$，实数解处隐函数条件自动成立。
+此外 \(z\mapsto z+e^z\) 在全实轴严格递增，且两端的极限
+分别为 \(-\infty,+\infty\)。因此对每个 \((x,y)\) 都有唯一实根，
+这些局部光滑解组成全平面上的光滑函数。
+\end{solution}
+
+\problem{解答566}{256}
+设 $u=f(x^2,y-z)$，其中 $f$ 具有二阶连续偏导数，而 $z=z(x,y)$ 是由方程
+\[
+e^{x+y}\sin(x+z)=\sqrt2
+\]
+确定的隐函数，求 $\dfrac{\partial^2u}{\partial x\,\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+令 $t=x+z(x,y)$。隐函数关系为
+$e^{x+y}\sin t=\sqrt2$，因而 $\sin t\ne0$。
+在 $\cos t\ne0$ 的局部分支上，分别求偏导得
+\[
+z_x=-1-\tan t,\qquad z_y=-\tan t,\qquad
+z_{xy}=-\sec^2t\,z_y=\sec^2t\tan t.
+\]
+记 $f_i,f_{ij}$ 均在 $(x^2,y-z)$ 处取值。由
+$u_x=2xf_1-z_xf_2$，继续对 $y$ 求导（$x$ 固定）得
+\[
+u_{xy}=2xf_{12}(1-z_y)-z_{xy}f_2-z_xf_{22}(1-z_y).
+\]
+故
+\[
+\boxed{u_{xy}=2x(1+\tan t)f_{12}
++(1+\tan t)^2f_{22}
+-\sec^2t\tan t\,f_2.}
+\]
+若 $\cos t=0$，方程强制 $\sin t=1$、$x+y=\ln\sqrt2$，
+而 $x+y<\ln\sqrt2$ 时没有实根，因此该点没有定义在开邻域的实分支。
+\end{solution}
+
+\problem{解答567}{257}
+设函数 $u=u(x)$ 由
+\[
+\begin{cases}
+u=f(x,y),\\
+g(x,y,z)=0,\\
+h(x,z)=0
+\end{cases}
+\]
+所确定，且 $\dfrac{\partial h}{\partial z}\ne0$、$\dfrac{\partial g}{\partial y}\ne0$，
+求 $\dfrac{\mathrm du}{\mathrm dx}$。
+\end{tcolorbox}
+\begin{solution}
+在所论点附近，若 \(g,h\) 连续可微且题设两处偏导非零，
+先由隐函数定理从 \(h=0\) 得到 \(z=z(x)\)，再从
+\(g(x,y,z(x))=0\) 得到 \(y=y(x)\)。若 \(f\) 在对应点可微，
+外层复合也可求导。对 \(h(x,z(x))=0\) 求导得
+\[
+z'=-\frac{h_x}{h_z}.
+\]
+再对 $g(x,y(x),z(x))=0$ 求导，由 $g_y\ne0$ 得
+\[
+y'=-\frac{g_x+g_zz'}{g_y}
+=\frac{g_zh_x-g_xh_z}{g_yh_z}.
+\]
+故
+\[
+\boxed{\frac{\mathrm du}{\mathrm dx}
+=f_x+\frac{f_y(g_zh_x-g_xh_z)}{g_yh_z}.}
+\]
+各偏导数均在对应点取值。$z$ 对 $u$ 的影响已经通过 $y'$ 计入。
+题面只列出 \(h_z,g_y\) 非零，这不足以保证 \(u\) 可导。
+例如取 \(h=z-x\)、\(g=y-z\)、\(f(x,y)=|y|\)，
+两处偏导恒等于 \(1\)，但 \(u(x)=|x|\) 在原点不可导。
+\end{solution}
+
+\problem{解答568}{257}
+设 $z=f(u)$，而 $u=u(x,y)$ 满足
+\[
+u=y+x\varphi(u),\qquad 1-x\varphi'(u)\ne0,
+\]
+证明 $\dfrac{\partial z}{\partial x}=\varphi(u)\dfrac{\partial z}{\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+隐式关系 $u=y+x\varphi(u)$ 两侧分别求偏导，得到
+\[
+(1-x\varphi'(u))u_x=\varphi(u),\qquad
+(1-x\varphi'(u))u_y=1.
+\]
+由题设非零条件，$u_x=\varphi(u)u_y$。
+再由 $z=f(u)$ 的链式法则，
+\[
+\boxed{z_x=f'(u)u_x=\varphi(u)f'(u)u_y
+=\varphi(u)z_y.}
+\]
+上述计算使用了 \(u\) 的可微性和 \(f\) 在相应点可导。
+例如 \(\varphi\) 连续可微、\(1-x\varphi'(u)\ne0\) 时，
+隐函数定理保证局部 \(u\) 可微；再要求 \(f\) 可导便足够。
+题面没有明示 \(f\) 的可导性。取 \(\varphi\equiv0\)、
+\(f(u)=|u|\)，则 \(u=y\)，虽然非零条件成立，
+但 \(z=|y|\) 在 \(y=0\) 的 \(y\) 偏导不存在。
+\end{solution}
+
+\problem{解答569}{257}
+设 $y=g(x,z)$，而 $z$ 是由方程 $f(x-z,xy)=0$ 所确定的 $x,y$ 的函数，$f,g$ 具有一阶偏导数，且
+$f'_1-xf'_2g'_2\ne0$，求 $\dfrac{\mathrm dz}{\mathrm dx}$。
+\end{tcolorbox}
+\begin{solution}
+若 $f,g$ 在对应点可微，且所求分支可微，
+代入 $y=g(x,z(x))$，得
+$H(x,z)=f(x-z,xg(x,z))=0$。用 $f_1,f_2$ 表示
+$f$ 对两个自变量的偏导，用 $g_1,g_2$ 表示
+$g$ 对其两个自变量的偏导，均在对应点取值。
+\[
+0=f_1(1-z')+
+f_2\bigl(g+xg_1+xg_2z'\bigr).
+\]
+由于题设 $f_1-xf_2g_2\ne0$，可解得
+\[
+\boxed{\frac{\mathrm dz}{\mathrm dx}
+=\frac{f_1+f_2(g+xg_1)}{f_1-xf_2g_2}.}
+\]
+例如 $f,g$ 在对应点附近连续可微时，分母非零即可由隐函数定理得到
+所需分支。单有偏导数存在不足以保证上述链式求导。
+取 $g\equiv1$，$f(u,v)=u-v/2-v^2u/(v^2+u^2)$，原点定义为零。
+当 \((u,v)\ne(0,0)\) 时，把 \(f\) 通分可得
+\[
+f(u,v)=\frac{(u-v)(2u^2+uv+v^2)}{2(u^2+v^2)}.
+\]
+因 \(2u^2+uv+v^2=u^2+(u+v/2)^2+3v^2/4>0\)，
+再结合原点的定义，\(f(u,v)=0\) 当且仅当 \(u=v\)，
+故原题联立给出 $z=0$。但在原点 $f_1=1,\ f_2=-1/2$，
+且分母为 $1$，形式代入所框公式会得到 $1/2$。
+\end{solution}
+
+\problem{解答570}{258}
+设 $f(x,y,z)=x^2yz^3$，其中 $z=z(x,y)$ 是由方程
+\[
+x^2+y^2+z^2-3xyz=0
+\]
+所确定的隐函数，求 $f'_x(1,1,1)$。
+\end{tcolorbox}
+\begin{solution}
+记 $F=x^2+y^2+z^2-3xyz$，在 $(1,1,1)$，
+$F_z=2z-3xy=-1\ne0$，因此
+$z_x=-F_x/F_z=-(2x-3yz)/(2z-3xy)=-1$。
+令 $\widetilde f(x,y)=f(x,y,z(x,y))$，固定 $y$ 求导：
+\[
+\widetilde f_x=2xyz^3+3x^2yz^2z_x,\qquad
+\boxed{\widetilde f_x(1,1)=2-3=-1.}
+\]
+原书用 $f'_x(1,1,1)$ 表示这一复合导数。若把 $z$ 固定为独立变量，
+三元函数自身的偏导 $f_x(1,1,1)$ 等于 $2$。
+\end{solution}
+
+\problem{解答571}{258}
+设
+\[
+\begin{cases}
+u+v=x+y,\\
+xu+yv=1,
+\end{cases}
+\]
+试求 $\dfrac{\partial u}{\partial x}$、$\dfrac{\partial u}{\partial y}$、
+$\dfrac{\partial v}{\partial x}$、$\dfrac{\partial v}{\partial y}$。
+\end{tcolorbox}
+\begin{solution}
+联立 $u+v=x+y,\ xu+yv=1$。在 $x\ne y$ 时
+\[
+u=\frac{1-y(x+y)}{x-y},\qquad
+v=\frac{x(x+y)-1}{x-y}.
+\]
+记 $D=x-y,\ N=1-xy-y^2,\ M=x^2+xy-1$，
+用商法则逐一求导：
+\[
+\boxed{\begin{aligned}
+u_x&=\frac{-yD-N}{D^2},&
+u_y&=\frac{(-x-2y)D+N}{D^2},\\
+v_x&=\frac{(2x+y)D-M}{D^2},&
+v_y&=\frac{xD+M}{D^2}.
+\end{aligned}}
+\]
+也可直接微分原方程组：
+\[
+du+dv=dx+dy,\qquad x\,du+y\,dv=-u\,dx-v\,dy.
+\]
+因此 \(D\,dv=(u+x)\,dx+(v+x)\,dy\)，
+而 \(D\,du=-(u+y)\,dx-(v+y)\,dy\)。
+原书第二种解法所列 \(dv\) 多印了负号，其最终偏导式为正号。
+当 \(x=y\) 时系数矩阵行列式为零，不能套用这些公式；
+若同时 $2x^2=1$，方程组有无穷多组解，否则无解。
+在奇异有解点 \(x=y=s\)，有 \(2s^2=1\)。
+沿 \(y=s,\ x=s+h\) 得 \(u=-s\)；沿 \(x=s,\ y=s+h\) 得 \(u=3s+h\)。
+因 \(s\ne0\)，两个极限不同，故无法在任一奇异有解点连续延拓。
+\end{solution}
+
+\problem{解答572}{258}
+设函数 $z=z(x,y)$ 满足
+\[
+\frac{\partial^2z}{\partial x\,\partial y}=2x,\qquad
+z\big|_{(0,y)}=y^2,\qquad
+z'_x\big|_{(x,0)}=x,
+\]
+求 $z(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+沿用书后答案的求导次序，将题给混合偏导写为
+\(\partial_y(z_x)=2x\)。在包含相关坐标线段的区域内，
+固定 \(x\)，从 \(0\) 到 \(y\) 积分得 \(z_x(x,y)-z_x(x,0)=2xy\)。
+将这一等式写成 \(z_x=2xy+A(x)\)，其中 \(A(x)=z_x(x,0)\)。
+边界条件 $z_x(x,0)=x$ 给出 $A(x)=x$，故
+$z=x^2y+x^2/2+B(y)$。再由 $z(0,y)=y^2$ 得
+$B(y)=y^2$。因此
+\[
+\boxed{z(x,y)=x^2y+\frac{x^2}{2}+y^2.}
+\]
+直接求导可验证全部三个条件。
+\end{solution}
+
+\problem{解答573}{259}
+设 $y=f(x,t)$，而 $t$ 是由方程 $F(x,y,t)=0$ 所确定的 $x,y$ 的函数，其中 $f,F$ 都具有一阶连续偏导数，证明
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\dfrac{\partial f}{\partial x}\dfrac{\partial F}{\partial t}
+-\dfrac{\partial f}{\partial t}\dfrac{\partial F}{\partial x}}
+{\dfrac{\partial f}{\partial t}\dfrac{\partial F}{\partial y}
++\dfrac{\partial F}{\partial t}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+沿所求的可微曲线 $y=y(x),t=t(x)$ 对
+$y=f(x,t)$ 与 $F(x,y,t)=0$ 求全导数：
+\[
+y'=f_x+f_t t',\qquad F_x+F_y y'+F_t t'=0.
+\]
+消去 $t'$ 得
+\[
+(F_t+f_tF_y)y'=f_xF_t-f_tF_x.
+\]
+当 $F_t+f_tF_y\ne0$，由隐函数定理可局部求出
+$y(x),t(x)$，并有
+\[
+\boxed{y'=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}.}
+\]
+分母非零是求导商式的必要前提。例如取
+$F(x,y,t)=t-y$、$f(x,t)=x+t-t^3$，则 $t=y$ 且 $y^3=x$。
+两函数均光滑，但在原点分母为零，$y(x)=\sqrt[3]x$ 在此不可导。
+对方程组 \(y-f(x,t)=0,\ F(x,y,t)=0\)，
+未知量 \((y,t)\) 的雅可比矩阵是
+\(\begin{pmatrix}1&-f_t\\ F_y&F_t\end{pmatrix}\)，
+行列式正是 \(F_t+f_tF_y\)。
+\end{solution}
+
+\problem{解答574}{259}
+已知
+\[
+\lim_{\substack{x\to0\\y\to0}}
+\frac{f(x,y)-f(0,0)-2x+3y}{\sqrt{x^2+y^2}}=0,
+\]
+计算 $\displaystyle\lim_{x\to0}\frac{f(x,0)-f(0,-2x)}{3x}$。
+\end{tcolorbox}
+\begin{solution}
+给定二元极限恰表明 $f$ 在原点可微，且
+$f_x(0,0)=2,\ f_y(0,0)=-3$。于是
+\[
+f(x,0)=f(0,0)+2x+o(|x|),\quad
+f(0,-2x)=f(0,0)+6x+o(|x|).
+\]
+故
+\[
+\boxed{\lim_{x\to0}\frac{f(x,0)-f(0,-2x)}{3x}=-\frac43.}
+\]
+\end{solution}
+
+\problem{解答575}{259}
+设 $f(x,y)$ 是可微函数，$f(x,2x)=x$，$f'_x(x,2x)=x^2$，
+求 $f'_y(x,2x)$。
+\end{tcolorbox}
+\begin{solution}
+沿曲线 $y=2x$ 对恒等式 $f(x,2x)=x$ 求导：
+$f_x(x,2x)+2f_y(x,2x)=1$。
+代入 $f_x(x,2x)=x^2$，得
+\[
+\boxed{f_y(x,2x)=\frac{1-x^2}{2}.}
+\]
+两条已知条件相容，例如取
+\(f(x,y)=x+\tfrac12(y-2x)(1-x^2)\)。
+沿 \(y=2x\) 有 \(f=x\)，在该直线上也确有 \(f_x=x^2\)。
+\end{solution}
+
+\problem{解答576}{260}
+设函数 $f(x,y)$ 可微，$f(1,1)=1$、$f'_x(1,1)=a$、$f'_y(1,1)=b$，
+且记
+\[
+\varphi(x)=f\bigl(x,f[x,f(x,x)]\bigr),
+\]
+求 $\varphi'(1)$。
+\end{tcolorbox}
+\begin{solution}
+设 $h(x)=f(x,x)$，$g(x)=f(x,h(x))$，
+$\varphi(x)=f(x,g(x))$。因 $h(1)=f(1,1)=1$，
+$g(1)=f(1,1)=1$，链式法则给出
+\[
+h'(1)=a+b,\quad
+g'(1)=a+b(a+b),\quad
+\varphi'(1)=a+b\,g'(1).
+\]
+因此
+\[
+\boxed{\varphi'(1)=a+ab+ab^2+b^3.}
+\]
+\end{solution}
+
+\problem{解答577（i）}{260}
+设函数 $f(x,y)$ 具有连续的二阶偏导数，且满足
+$f(tx,ty)=t^n f(x,y)$。证明
+\[
+x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=nf(x,y).
+\]
+\end{tcolorbox}
+\begin{solution}
+固定 $(x,y)$，对 $f(tx,ty)=t^n f(x,y)$
+关于 $t$ 求导，得到
+$xf_x(tx,ty)+yf_y(tx,ty)=nt^{n-1}f(x,y)$。
+在 $t=1$ 处有
+\[
+\boxed{xf_x+yf_y=nf.}
+\]
+若 $n$ 为任意实数，取 $t>0$ 即可；只需在 $t=1$ 邻域求导。
+\end{solution}
+
+\problem{解答577（ii）}{260}
+设函数 $f(x,y)$ 具有连续的二阶偏导数，且满足
+$f(tx,ty)=t^n f(x,y)$。证明
+\[
+x^2\frac{\partial^2f}{\partial x^2}
++2xy\frac{\partial^2f}{\partial x\,\partial y}
++y^2\frac{\partial^2f}{\partial y^2}=n(n-1)f(x,y).
+\]
+\end{tcolorbox}
+\begin{solution}
+对同一齐次恒等式关于 $t$ 再求导：
+\[
+x^2f_{xx}(tx,ty)+2xyf_{xy}(tx,ty)+y^2f_{yy}(tx,ty)
+=n(n-1)t^{n-2}f(x,y).
+\]
+由二阶偏导连续性，$f_{xy}=f_{yx}$；令 $t=1$ 得
+\[
+\boxed{x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f.}
+\]
+\end{solution}
+
+\problem{解答578（i）}{260}
+已知
+\[
+(y^2+ay^2\sin x)\,\mathrm dx+(bxy-2y\cos x)\,\mathrm dy
+\]
+是函数 $u(x,y)$ 的全微分。求常数 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+记 $P=y^2+ay^2\sin x,\ Q=bxy-2y\cos x$。
+若 \(P\,dx+Q\,dy=du\)，由于 \(P,Q\) 光滑，\(u\) 的二阶偏导连续且 \(P_y=Q_x\)。于是
+\[
+P_y=2y+2ay\sin x,\quad Q_x=by+2y\sin x.
+\]
+在任一非空开区域中可选取 \(y\ne0\) 的水平小线段。
+除以 \(y\) 后得到 \(2-b+2(a-1)\sin x=0\)。
+由于 \(\sin x\) 在任何开区间上都不是常数，故
+\[
+\boxed{a=1,\qquad b=2.}
+\]
+\end{solution}
+
+\problem{解答578（ii）}{260}
+已知
+\[
+(y^2+ay^2\sin x)\,\mathrm dx+(bxy-2y\cos x)\,\mathrm dy
+\]
+是函数 $u(x,y)$ 的全微分。求函数 $u(x,y)$。
+\end{tcolorbox}
+\begin{solution}
+代入 $a=1,b=2$，对 $u_x=y^2(1+\sin x)$
+关于 $x$ 积分：
+\[
+u(x,y)=xy^2-y^2\cos x+C(y).
+\]
+再对 $y$ 求导，与 $u_y=2xy-2y\cos x$ 比较，
+得 $C'(y)=0$。故
+\[
+\boxed{u(x,y)=xy^2-y^2\cos x+C,\quad C\in\mathbb R.}
+\]
+直接微分验证与题设一致。任意两个原函数的梯度差为零，
+所以它们在每个连通分支上相差常数。若定义域为全平面，只需一个 \(C\)。
+\end{solution}
+
+\problem{解答579}{261}
+设 $z=u(x,y)e^{ax+by}$，其中 $u(x,y)$ 满足
+$\dfrac{\partial^2u}{\partial x\,\partial y}=0$，试确定 $a,b$，使函数 $z$ 满足方程
+\[
+\frac{\partial^2z}{\partial x\,\partial y}
+-\frac{\partial z}{\partial x}-\frac{\partial z}{\partial y}+z=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 $z=e^{ax+by}u$ 和 $u_{xy}=0$，直接计算
+\[
+z_{xy}-z_x-z_y+z=e^{ax+by}
+\bigl[(a-1)(b-1)u+(b-1)u_x+(a-1)u_y\bigr].
+\]
+要求对任意满足 $u_{xy}=0$ 的 $u$ 均成立，分别取
+\(u\equiv1\)、\(u=x\)、\(u=y\)。第一式先给出
+\((a-1)(b-1)=0\)，第二、第三式分别给出 \(b-1=0\)、\(a-1=0\)。反之代入后方程恒为零，故
+\[
+\boxed{a=b=1.}
+\]
+如果只要求对某个已指定的 $u$ 成立，参数可以有其他取值。
+例如 $u\equiv1$ 时条件退化为 $(a-1)(b-1)=0$。
+\end{solution}
+
+\problem{解答580}{261}
+设 $f,g$ 有二阶连续导数，
+\[
+z=xf\left(\frac yx\right)+yg\left(\frac xy\right),
+\]
+证明
+\[
+x^2\frac{\partial^2z}{\partial x^2}
++2xy\frac{\partial^2z}{\partial x\,\partial y}
++y^2\frac{\partial^2z}{\partial y^2}=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0,y\ne0$ 且复合函数有定义的区域，任取 $t>0$，
+\[
+z(tx,ty)=tx f(y/x)+ty g(x/y)=t z(x,y).
+\]
+对 $t$ 连续求导两次，得
+\[
+\frac{d^2}{dt^2}z(tx,ty)
+=x^2z_{xx}(tx,ty)+2xy z_{xy}(tx,ty)+y^2z_{yy}(tx,ty)=0.
+\]
+取 $t=1$ 即
+\[
+\boxed{x^2z_{xx}+2xy z_{xy}+y^2z_{yy}=0.}
+\]
+此处二阶连续性保证混合偏导相等。
+\end{solution}
+
+\problem{解答581}{261}
+设对任意的 $x,y$，有
+\[
+\left(\frac{\partial f}{\partial x}\right)^2+
+\left(\frac{\partial f}{\partial y}\right)^2=4.
+\]
+用变量代换
+\[
+\begin{cases}
+x=uv,\\
+y=\dfrac12(u^2-v^2)
+\end{cases}
+\]
+将 $f(x,y)$ 变换成 $g(u,v)$，求满足
+\[
+a\left(\frac{\partial g}{\partial u}\right)^2
+-b\left(\frac{\partial g}{\partial v}\right)^2=u^2+v^2
+\]
+中的常数 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+设 \(p=f_x(x,y)\)、\(q=f_y(x,y)\)，题设为 \(p^2+q^2=4\)。
+按原书链式法则的可微前提，由 \(x=uv,\ y=(u^2-v^2)/2\) 得
+\[
+g_u=vp+uq,\qquad g_v=up-vq.
+\]
+故
+\[
+g_u^2+g_v^2=(u^2+v^2)(p^2+q^2)=4(u^2+v^2).
+\]
+取 \(a=\frac14,\ b=-\frac14\)，即有
+\[
+a g_u^2-b g_v^2=\frac14(g_u^2+g_v^2)=u^2+v^2.
+\]
+为证对所有满足题设的可微 \(f\) 通用时的唯一性，取 \(f(x,y)=2x\)；
+此时 \(g(u,v)=2uv\)，因而 \(4av^2-4bu^2=u^2+v^2\) 必须对任意
+\(u,v\) 成立。令 \((u,v)=(0,1)\) 与 \((1,0)\)，分别得
+\(a=1/4\) 与 \(b=-1/4\)。所求为
+\(\boxed{a=\frac14,\ b=-\frac14}\)。
+\end{solution}
+
+\problem{解答582}{262}
+设函数 $u=f(x,y)$ 具有二阶连续偏导数，且满足等式
+\[
+4\frac{\partial^2u}{\partial x^2}
++12\frac{\partial^2u}{\partial x\,\partial y}
++5\frac{\partial^2u}{\partial y^2}=0,
+\]
+确定 $a,b$ 的值，使等式在变换 $\xi=x+ay,\ \eta=x+by$ 下简化为
+$\dfrac{\partial^2u}{\partial\xi\,\partial\eta}=0$。
+\end{tcolorbox}
+\begin{solution}
+记 $u(x,y)=U(\xi,\eta)$，其中
+$\xi=x+ay,\eta=x+by$。链式法则给出
+\[
+4u_{xx}+12u_{xy}+5u_{yy}
+=(4+12a+5a^2)U_{\xi\xi}
++(8+12(a+b)+10ab)U_{\xi\eta}
++(4+12b+5b^2)U_{\eta\eta}.
+\]
+欲只剩混合项，须令
+$5t^2+12t+4=(5t+2)(t+2)=0$，
+故 $\{a,b\}=\{-2,-2/5\}$。
+此时 $a\ne b$，变换可逆，混合项系数
+$8+12(a+b)+10ab=-64/5\ne0$，因此方程等价于
+$U_{\xi\eta}=0$。结论为
+\[
+\boxed{(a,b)=(-2,-2/5)\ \text{或}\ (-2/5,-2).}
+\]
+\end{solution}
+
+\problem{解答583}{262}
+设 $u=f(x,y)$ 具有二阶连续偏导数，求线性变换
+$\xi=x+ay,\ \eta=x+by$，将方程
+\[
+\frac{\partial^2u}{\partial x^2}
++4\frac{\partial^2u}{\partial x\,\partial y}
++3\frac{\partial^2u}{\partial y^2}=0
+\]
+化为方程 $\dfrac{\partial^2u}{\partial\xi\,\partial\eta}=0$。
+\end{tcolorbox}
+\begin{solution}
+同样设 $u(x,y)=U(x+ay,x+by)$，则
+\[
+u_{xx}+4u_{xy}+3u_{yy}
+=(1+4a+3a^2)U_{\xi\xi}
++[2+4(a+b)+6ab]U_{\xi\eta}
++(1+4b+3b^2)U_{\eta\eta}.
+\]
+因 $3t^2+4t+1=(3t+1)(t+1)$，需
+$\{a,b\}=\{-1,-1/3\}$。此时 $a\ne b$，
+且混合项系数
+$2+4(-4/3)+6(1/3)=-4/3\ne0$，
+所以所求变换为
+\[
+\boxed{(a,b)=(-1,-1/3)\ \text{或}\ (-1/3,-1).}
+\]
+在这两种变换下，原方程均等价于 $U_{\xi\eta}=0$。
+\end{solution}
+
+\problem{解答584}{263}
+求函数 $z=x^3+y^3-3(x^2+y^2)$ 的极值。
+\end{tcolorbox}
+\begin{solution}
+对 $z=x^3+y^3-3(x^2+y^2)$ 求导，
+\[
+z_x=3x(x-2),\qquad z_y=3y(y-2).
+\]
+驻点为 $(0,0),(0,2),(2,0),(2,2)$。
+Hessian 为对角阵
+$\operatorname{diag}(6x-6,6y-6)$。
+在 $(0,0)$ 处负定，故为严格局部极大值点，
+$z(0,0)=0$；在 $(2,2)$ 处正定，故为严格局部极小值点，
+$z(2,2)=-8$。在 $(0,2),(2,0)$ 处 Hessian 行列式
+为 $-36<0$，均为鞍点。综上，
+\[
+\boxed{\text{局部极大值 }0\text{（在 }(0,0)\text{）；
+局部极小值 }-8\text{（在 }(2,2)\text{）。}}
+\]
+函数在整个 $\mathbb R^2$ 上无全局最大值或最小值。
+\end{solution}
+
+\problem{解答585}{263}
+求由方程
+\[
+2x^3-6xy+3y^2+ze^{z-1}=0
+\]
+所确定的函数 $z=f(x,y)$ 的极值。
+\end{tcolorbox}
+\begin{solution}
+记
+\[
+F(x,y,z)=2x^3-6xy+3y^2+ze^{z-1}.
+\]
+在满足 $F=0$ 且 $F_z=e^{z-1}(1+z)\ne0$ 的点附近，隐函数定理保证 $z=f(x,y)$ 为光滑函数，并有
+\[
+z_x=-\frac{6x^2-6y}{e^{z-1}(1+z)},\qquad
+z_y=-\frac{-6x+6y}{e^{z-1}(1+z)}.
+\]
+若 $z$ 在该正则支上有局部极值，必须有 $y=x^2$ 及 $y=x$，故 $(x,y)=(0,0)$ 或 $(1,1)$。
+在 $(1,1)$，方程化为 $ze^{z-1}=1$；由于 $z\mapsto ze^{z-1}$ 在 $z>0$ 严格递增，唯一解为 $z=1$。此时 $F_z=2$，并且
+\[
+(F_{ij})_{i,j=x,y}=\begin{pmatrix}12&-6\\-6&6\end{pmatrix}
+\]
+正定（首顺序主子式为 $12,36$）。在驻点处
+$\nabla^2z=-(F_{ij})/F_z$，故 $z$ 在 $(1,1)$ 取严格局部极大值 $\boxed{1}$。
+在 \((0,0)\)，\(F=0\) 等价于 \(ze^{z-1}=0\)，故 \(z=0\)。
+由 \(F_z=e^{-1}\) 可知，在该驻点
+\(z_{xx}=0,\ z_{xy}=6e,\ z_{yy}=-6e\)。
+此点的 \((x,y)\) 二阶子矩阵为
+\[
+(F_{ij})_{i,j=x,y}=\begin{pmatrix}0&-6\\-6&6\end{pmatrix}
+\]
+行列式为 $-36<0$，故对应点为鞍点而非极值。
+若 $F_z=0$，则 $z=-1$。令 $P=2x^3-6xy+3y^2$，此时 $P=e^{-2}$。
+$P$ 的驻点只有 $(0,0),(1,1)$，函数值分别为 $0,-1$，
+所以 $\nabla P\ne0$，任意邻域都有 $P>e^{-2}$ 的点。
+而 $ze^{z-1}\ge-e^{-2}$，在这些点方程无实根。
+因此 $z=-1$ 处不存在定义在开邻域的实分支。
+\end{solution}
+
+\problem{解答586}{264}
+设 $z=z(x,y)$ 是由方程
+\[
+2(x^2-1)y+y^2z^2+z=0
+\tag{1}
+\]
+确定的隐函数，求 $z(x,y)$ 的极值。
+\end{tcolorbox}
+\begin{solution}
+设
+\[
+F(x,y,z)=2(x^2-1)y+y^2z^2+z.
+\]
+在 $F_z=1+2y^2z\ne0$ 的正则隐函数支上，驻点满足
+\[
+F_x=4xy=0,\qquad F_y=2(x^2-1)+2yz^2=0,\qquad F=0.
+\]
+若 $y=0$，第二式给出 $x=\pm1$，再由 $F=0$ 得 $z=0$。在这两点 $F_z=1$，
+\[
+(F_{ij})_{i,j=x,y}=\begin{pmatrix}0&4x\\4x&0\end{pmatrix}
+\]
+行列式 $-16<0$，故均为鞍点。
+若 $x=0$，第二式给出 $yz^2=1$，于是 $y\ne0$；代入 $F=0$ 得 $z=y$，从而 $y^3=1$，即 $(x,y,z)=(0,1,1)$。此时 $F_z=3$，
+\[
+(F_{ij})_{i,j=x,y}=\begin{pmatrix}4&0\\0&2\end{pmatrix}.
+\]
+因驻点处 $\nabla^2z=-(F_{ij})/F_z$ 为负定矩阵，故
+\[
+\boxed{z(0,1)=1\text{ 是严格局部极大值。}}
+\]
+若 $F_z=0$，则 $y\ne0$，且把原方程看作 $z$ 的二次方程时，
+判别式 $\Delta=1+8y^3(1-x^2)=0$。
+此时 $\partial_y\Delta=24y^2(1-x^2)=-3/y\ne0$，
+故任意邻域内都有 $\Delta<0$ 的点，不能定义开邻域上的实分支。
+\end{solution}
+
+\problem{解答587}{264}
+求函数 $z=xy^3$ 在区域
+\[
+D:\quad x^2+y^2\le1
+\]
+上的最大值与最小值。
+\end{tcolorbox}
+\begin{solution}
+原题为在闭圆盘 $x^2+y^2\le1$ 上求 $z=xy^3$ 的最值。
+连续函数在紧集上取到最值。书后答案将内部驻点写成只有原点；
+实际上 \(\nabla z=(y^3,3xy^2)\)，故所有 \((x,0)\)、\(|x|<1\)
+都是内部驻点，函数值均为零。下面的估计直接覆盖圆盘整域。由
+\[
+ |xy^3|=|x|\,|y|^3,\qquad x^2\le 1-y^2,
+\]
+令 $t=y^2\in[0,1]$，则
+\[
+ |xy^3|^2=x^2t^3\le(1-t)t^3.
+\]
+函数 $h(t)=(1-t)t^3$ 满足 $h'(t)=t^2(3-4t)$，
+故最大值在 $t=3/4$ 处取得，且
+\[
+ |xy^3|\le\sqrt{\frac14\left(\frac34\right)^3}
+ =\frac{3\sqrt3}{16}.
+\]
+取等需 $x^2=1/4,\ y^2=3/4$。$x,y$ 同号时取最大值，
+异号时取最小值。因此
+\[
+ \boxed{\max_D z=\frac{3\sqrt3}{16},\qquad
+ \min_D z=-\frac{3\sqrt3}{16}.}
+\]
+具体地，最大值在 \((1/2,\sqrt3/2)\)、\((-1/2,-\sqrt3/2)\) 取到，
+最小值在 \((1/2,-\sqrt3/2)\)、\((-1/2,\sqrt3/2)\) 取到。
+\end{solution}
+
+\problem{解答588}{265}
+求函数 $f(x,y)=2x^2+6xy+y^2$ 在 $x^2+2y^2\le3$ 上的最大值和最小值。
+\end{tcolorbox}
+\begin{solution}
+原题要求在 $x^2+2y^2\le3$ 上求
+$f(x,y)=2x^2+6xy+y^2$ 的最值。
+令 $u=x,\ v=\sqrt2y$，则 $u^2+v^2\le3$，且
+\[
+ f=\begin{pmatrix}u&v\end{pmatrix}
+ \begin{pmatrix}2&3/\sqrt2\\3/\sqrt2&1/2\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}.
+\]
+对称矩阵的特征多项式为
+\[
+ (2-\lambda)(\tfrac12-\lambda)-\tfrac92
+ =\lambda^2-\tfrac52\lambda-\tfrac72
+ =(\lambda-\tfrac72)(\lambda+1).
+\]
+由实对称矩阵的正交对角化及 Rayleigh 商界，
+\[
+ - (u^2+v^2)\le f\le \tfrac72(u^2+v^2).
+\]
+由于正、负特征值分别为 $\frac72,-1$，两端极值均在
+$u^2+v^2=3$ 上沿对应单位特征向量达到，故
+\[
+ \boxed{\max f=\frac{21}{2},\qquad \min f=-3.}
+\]
+对应特征方向分别为 $v=u/\sqrt2$ 和 $v=-\sqrt2u$。
+回代得最大值取于 $(\sqrt2,\sqrt2/2)$ 及其相反点，
+最小值取于 $(1,-1)$ 和 $(-1,1)$。
+也可直接用两个平方恒等式核验：
+\(f+(x^2+2y^2)=3(x+y)^2\)，
+\(\tfrac72(x^2+2y^2)-f=\tfrac32(x-2y)^2\)。
+配合 \(x^2+2y^2\le3\) 可立即得到两界及取等直线。
+\end{solution}
+
+\problem{解答589}{265}
+求函数 $f(x,y)=(x-1)y$ 在闭区域
+\[
+D:\quad x^2+y^2\le3,\qquad x-y\ge0
+\]
+上的最大值和最小值。
+\end{tcolorbox}
+\begin{solution}
+函数 \(f=(x-1)y\) 在闭区域 \(D=\{x^2+y^2\le3,\ x\ge y\}\) 上必有最值。
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \fill[blue!8] ({-sqrt(3/2)},{-sqrt(3/2)})
+    arc[start angle=-135,end angle=45,radius={sqrt(3)}] -- cycle;
+  \draw[->] (-1.9,0) -- (2.1,0) node[right] {$x$};
+  \draw[->] (0,-1.95) -- (0,1.7) node[above] {$y$};
+  \draw[thick,blue!65!black] ({-sqrt(3/2)},{-sqrt(3/2)})
+    arc[start angle=-135,end angle=45,radius={sqrt(3)}] -- cycle;
+  \node[above left] at (1,1) {$y=x$};
+  \node at (1.03,-0.45) {$D$};
+  \fill (-1,{-sqrt(2)}) circle (1.4pt) node[below left] {$(-1,-\sqrt2)$};
+  \fill (1.5,{-sqrt(3)/2}) circle (1.4pt) node[right] {$(3/2,-\sqrt3/2)$};
+\end{tikzpicture}
+\end{center}
+内部驻点满足 \(f_x=y=0,\ f_y=x-1=0\)，仅有 \((1,0)\)，函数值0。
+直线边界 \(x=y=t,\ |t|\le\sqrt{3/2}\)，有 \(f=t^2-t\)，
+该段最小值为 \(-1/4\)，最大值为 \(3/2+\sqrt{3/2}\)。
+圆弧边界取 \(x=\sqrt3\cos\theta,\ y=\sqrt3\sin\theta\)，
+\(-3\pi/4\le\theta\le\pi/4\)，则
+\[
+h(\theta)=\frac32\sin2\theta-\sqrt3\sin\theta,\qquad
+h'(\theta)=3\cos2\theta-\sqrt3\cos\theta.
+\]
+令 \(c=\cos\theta\)，驻点方程
+\(6c^2-\sqrt3c-3=0\) 给出 \(c=\sqrt3/2\) 或 \(c=-1/\sqrt3\)。
+圆弧驻点依次为 \((3/2,\pm\sqrt3/2)\)、\((-1,-\sqrt2)\)，
+函数值分别为 \(\pm\sqrt3/4,2\sqrt2\)；
+两端点 \(x=y=\pm\sqrt{3/2}\) 的函数值分别为
+\(3/2\mp\sqrt{3/2}\)。
+比较全部内部、直线及圆弧候选值，
+\[
+\boxed{\max_Df=2\sqrt2\text{ 在 }(-1,-\sqrt2),\quad
+\min_Df=-\frac{\sqrt3}{4}\text{ 在 }(3/2,-\sqrt3/2).}
+\]
+两点均满足全部约束。
+最大值的两个候选可用
+\(3/2+\sqrt{3/2}<11/4<14/5<2\sqrt2\) 比较。
+最小值方面 \(-\sqrt3/4<-1/4\)，故来自圆弧驻点。
+\end{solution}
+
+\problem{解答590}{266}
+求函数 $z=f(x,y)=x^2(y-1)$ 在由抛物线 $y=4-x^2$ 与 $x$ 轴所围成的闭区域 $D$ 上的最大值和最小值。
+\end{tcolorbox}
+\begin{solution}
+由抛物线 $y=4-x^2$ 与 $x$ 轴围成的闭区域为
+\[
+D=\{(x,y):-2\le x\le2,\ 0\le y\le4-x^2\}.
+\]
+令 $t=x^2$，则 $0\le t\le4$，且 $0\le y\le4-t$。
+对固定 $t$，目标函数 $z=t(y-1)$ 关于 $y$ 单调不减（$t=0$ 时恒为零），故
+\[
+-t\le z\le t(3-t).
+\]
+左端在 $y=0$ 取到，右端在 $y=4-t$ 取到。
+于是
+\[
+\min_D z=\min_{0\le t\le4}(-t)=-4,
+\]
+取等于 $(x,y)=(\pm2,0)$；而配方
+\[
+t(3-t)=\frac94-\left(t-\frac32\right)^2
+\]
+给出
+\[
+\max_D z=\frac94,
+\]
+取等于 $\bigl(x,y\bigr)=\bigl(\pm\sqrt{3/2},5/2\bigr)$。
+原书答案只列 $(0,1)$ 为驻点。实际上整个内部线段
+$x=0,\ 0<y<4$ 都满足 $z_x=z_y=0$，其函数值恒为零，
+已被上述区间估计覆盖。
+\end{solution}
+
+\problem{解答591}{266}
+已知平面上两定点 $A(1,3)$、$B(4,2)$，试在方程为
+\[
+\frac{x^2}{9}+\frac{y^2}{4}=1,\qquad x\ge0,\quad y\ge0
+\]
+的椭圆周上求一点 $C$，使 $\triangle ABC$ 的面积最大。
+\end{tcolorbox}
+\begin{solution}
+由 \(A(1,3)\)、\(B(4,2)\)、\(C(x,y)\)，三角形面积为
+\[
+S=\frac12\left|\det\begin{pmatrix}3&-1\\x-1&y-3\end{pmatrix}\right|
+=\frac12|x+3y-10|.
+\]
+椭圆第一象限弧上 \(x,y\ge0\)，且 \(x^2/9+y^2/4=1\)。
+由柯西不等式，
+\[
+x+3y=3\frac{x}{3}+6\frac{y}{2}
+\le\sqrt{3^2+6^2}\sqrt{\frac{x^2}{9}+\frac{y^2}{4}}
+=3\sqrt5<10.
+\]
+故 \(S=(10-x-3y)/2\)，求面积最大等价于求 \(x+3y\) 最小。
+由于 $x,y\ge0$，
+\[
+x+3y\ge x+\frac32 y\ge\sqrt{x^2+\frac94y^2}=3.
+\]
+两步同时取等号当且仅当 $y=0$，由椭圆约束得 $x=3$。于是
+\[
+\boxed{C=(3,0),\qquad S_{\max}=\frac{10-3}{2}=\frac72}.
+\]
+原书取 $C=(3/\sqrt5,4/\sqrt5)$，该点使 $x+3y=3\sqrt5$ 最大，
+因此实际取得的是面积最小值 $(10-3\sqrt5)/2$。
+\end{solution}
+
+\subsection{判断题}
+
+\problem{判断592}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处偏导数存在，则
+$\displaystyle\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)$ 一定存在。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{错误（\(\times\)）。} 设
+\[
+f(x,y)=\begin{cases}xy/(x^2+y^2),&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}
+\]
+原点有 \(f_x=f_y=0\)，但沿 \(y=0\) 函数为0，
+沿 \(y=x\ne0\) 函数为 \(1/2\)，二元极限不存在。
+\end{solution}
+
+\problem{判断593}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处偏导数存在，则 $f(x,y)$ 在点 $(x_0,y_0)$ 处一定连续。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{错误（\(\times\)）。} 取 \(f(x,y)=xy/(x^2+y^2)\)（非原点），并定义 \(f(0,0)=0\)。
+因两条坐标轴上函数恒为零，原点两偏导均存在且为零。
+沿 \(y=x\ne0\)，函数值恒为 \(1/2\)，故在原点不连续。
+\end{solution}
+
+\problem{判断594}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处偏导数存在，则 $f(x,y)$ 在点 $(x_0,y_0)$ 处一定可微。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{错误（\(\times\)）。} 取 \(f(x,y)=xy/(x^2+y^2)\)（非原点），并定义 \(f(0,0)=0\)。
+沿两轴的差商为零。若原点可微，其线性部分必须为零，
+因而应有 \(f(x,y)=o(\sqrt{x^2+y^2})\)。取 \(x=y=t\ne0\)，
+此时 \(f(t,t)=1/2\)，所需余项关系不成立。
+\end{solution}
+
+\problem{判断595}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微分，则
+$\displaystyle\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)$ 一定存在。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{正确（\(\surd\)）。} 可微时
+\[
+f(x_0+h,y_0+k)-f(x_0,y_0)
+=Ah+Bk+o(\sqrt{h^2+k^2}),
+\]
+故 \((h,k)\to(0,0)\) 时函数趋于本点函数值，二元极限存在。
+\end{solution}
+
+\problem{判断596}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微分，则 $f(x,y)$ 在点 $(x_0,y_0)$ 处偏导数存在。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{正确（\(\surd\)）。}
+按可微定义，设线性部分为 \(Ah+Bk\)，则
+\(f(x_0+h,y_0+k)-f(x_0,y_0)=Ah+Bk+o(\sqrt{h^2+k^2})\)。
+取 \(k=0\) 并除以 \(h\)，差商趋于 \(A\)；取 \(h=0\)
+并除以 \(k\)，差商趋于 \(B\)。故两偏导均存在，分别为 \(A,B\)。
+\end{solution}
+
+\problem{判断597}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微分，则它在该点一阶偏导一定连续。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{错误（\(\times\)）。} 令 \(r=\sqrt{x^2+y^2}\) 并取
+\[
+f(x,y)=\begin{cases}r^2\sin(1/r),&r>0,\\0,&r=0.\end{cases}
+\]
+因 \(|f|/r\le r\to0\)，原点可微，微分为0。
+但 \(t>0\) 时
+\(f_x(t,0)=2t\sin(1/t)-\cos(1/t)\)，不趋于 \(f_x(0,0)=0\)。
+取 \(t_n=1/(2n\pi)\)，则 \(f_x(t_n,0)=-1\) 恒成立，
+而 \(f_x(0,0)=0\)。互换坐标也可证明 \(f_y\) 不连续。
+\end{solution}
+
+\problem{判断598}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处二阶偏导数连续，那么在该点处一定可微分。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{正确（\(\surd\)），按常规「邻域存在且于该点连续」的含义。}
+全部二阶偏导连续，使一阶偏导 \(f_x,f_y\) 在该点可微，尤其连续；
+一阶偏导在邻域存在且于该点连续是 \(f\) 在该点可微的充分条件。
+此处「连续」不能仅解释为孤立点有数值。
+\end{solution}
+
+\problem{判断599}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处二阶偏导数存在，则在该点处一阶偏导数连续，因此，在点 $(x_0,y_0)$ 处也是可微分的。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{错误（\(\times\)）。} 取
+\[
+f(x,y)=\begin{cases}
+\dfrac{x^2y^2}{(x^2+y^2)^{3/2}},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).
+\end{cases}
+\]
+因坐标轴上 \(f\equiv0\)，且 \(f_x(0,y)=f_y(x,0)=0\)，
+原点四个二阶偏导 \(f_{xx},f_{xy},f_{yx},f_{yy}\) 均存在且为0。
+在非原点，
+\[
+f_x(x,y)=\frac{xy^2(2y^2-x^2)}{(x^2+y^2)^{5/2}}.
+\]
+故 \(f_x(t,t)=\operatorname{sgn}(t)/(4\sqrt2)\)（\(t\ne0\)）。
+故一阶偏导不连续。若 $f$ 在原点可微，则因一阶偏导都为零，
+必有 $f(x,y)=o(\sqrt{x^2+y^2})$。沿 $x=y=t\ne0$，
+$f(t,t)/\sqrt{2t^2}=1/4$，故原点也不可微。
+\end{solution}
+
+\problem{判断600}{267}
+如果 $f(x,y)$ 在点 $(x_0,y_0)$ 处二阶偏导数连续，那么在该点处一阶偏导数可微。（\quad）
+\end{tcolorbox}
+\begin{solution}
+\textbf{正确（\(\surd\)），按通常邻域连续性理解。}
+\(f_x\) 的一阶偏导是 \(f_{xx},f_{xy}\)；
+\(f_y\) 的一阶偏导是 \(f_{yx},f_{yy}\)。
+每组偏导在邻域存在、于该点连续，分别保证 \(f_x,f_y\)
+在该点可微。
+\end{solution}

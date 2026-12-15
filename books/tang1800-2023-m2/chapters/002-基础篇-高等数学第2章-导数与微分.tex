@@ -1,0 +1,1275 @@
+% >>> SOURCE chapters/高等数学/07-函数极限连续-证明与间断点物理18页.tex
+% 原跨章节“第一章：极限、递推与间断点（原PDF第18页）”已按原书题号移至前一章。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% <<< SOURCE chapters/高等数学/07-函数极限连续-证明与间断点物理18页.tex
+
+
+% >>> SOURCE chapters/高等数学/08-导数微分-入门填空物理18页.tex
+\section{第二章：导数与微分——入门填空（原PDF第18页）}
+\problem{导数填空1}{18}
+设 $f$ 连续可导，且
+$\lim_{x\to1}\frac{f(x)+1}{x-1}=2$。
+求
+$\displaystyle\lim_{x\to0}\frac{f(1+2x)-f(1-3x)}x$。
+\end{tcolorbox}
+\begin{solution}
+由已知极限得 $f(1)=-1$、$f'(1)=2$。
+分子
+$=f'(1)(2x-(-3x))+o(x)=5f'(1)x+o(x)$。
+故极限为 $\boxed{10}$。
+\end{solution}
+
+\problem{导数填空2}{18}
+设
+$f(x)=(e^x-1)(e^{2x}-2)\cdots(e^{10x}-10)$，
+求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+在 $x=0$ 第一因子为0，
+乘积求导仅第一因子的导数项保留。
+第一因子导数为1，其余常数为
+$\prod_{k=2}^{10}(1-k)=(-1)^9 9!$，
+所以 $\boxed{f'(0)=-9!}$。
+\end{solution}
+
+\problem{导数填空3}{18}
+设
+\[
+f(x)=\begin{cases}\ln(1+ax),&x>0,\\e^{2x}+b,&x\le0.\end{cases}
+\]
+若 $f'(0)$ 存在，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+若 \(f'(0)\) 存在，则 \(f\) 在 \(0\) 处连续。
+由 \(f(0)=1+b\) 与右极限 \(0\)，先得 \(b=-1\)。
+在此条件下，左右差商的极限分别为
+\[
+\lim_{h\to0^-}\frac{e^{2h}-1}{h}=2,\qquad
+\lim_{h\to0^+}\frac{\ln(1+ah)}{h}=a.
+\]
+对任意固定的 \(a\)，当 \(h>0\) 足够小时对数真数为正，右侧极限由
+\(\ln(1+ah)=ah+o(h)\) 得出，也涵盖 \(a=0\)。
+故必须有 \(a=2\)。代回后两侧差商均趋于 \(2\)，
+所以 \(\boxed{a=2,\ b=-1}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/08-导数微分-入门填空物理18页.tex
+
+
+% >>> SOURCE chapters/高等数学/136-回补函数极限连续解答21与29物理18页.tex
+% 依据原PDF物理18页（印刷10页）回补解答21和29。
+% 原跨章节“历史漏题·极限参数条件与间断点分类（物理18页）”已按原书题号移至前一章。
+
+
+
+
+
+% <<< SOURCE chapters/高等数学/136-回补函数极限连续解答21与29物理18页.tex
+
+
+% >>> SOURCE chapters/高等数学/09-导数微分-入门填空选择物理19页.tex
+\section{导数与微分：数学二原PDF物理第19页·入门练习}
+\noindent\textbf{原PDF：}2023汤家凤接力题典1800数学二物理第19页
+（印刷第11页）。题干、原选项、计算步骤均为原生可编辑中文LaTeX，
+并独立推导；本章节题目已与数学二对应的原PDF页逐号核对，仍未完成官方答案终审及实际XeLaTeX整书编译。
+\problem{入门填空4}{19}
+设 $f$ 在 $x=1$ 处可导，且 $f(1)=0,f'(1)=\pi$，
+求
+\[
+\lim_{x\to0}\frac{f(\cos x)}{\ln(1+x^2)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+因 $\cos x-1=-x^2/2+O(x^4)$，
+由 $f(1)=0$、$f'(1)=\pi$，
+$f(\cos x)=\pi(\cos x-1)+o(x^2)=-\frac\pi2x^2+o(x^2)$。
+分母 $\ln(1+x^2)\sim x^2$，
+故 $\boxed{-\pi/2}$。
+\end{solution}
+
+\problem{入门填空5}{19}
+设 $y=y(x)$ 满足
+$\Delta y=\frac{\Delta x}{1+x^2}+o(\Delta x)$，
+且 $y(0)=1$，求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+按导数定义，
+$y'(x)=\lim_{\Delta x\to0}\Delta y/\Delta x=1/(1+x^2)$。
+因此 $y(x)=\arctan x+C$，
+由初值 $C=1$，
+故 $\boxed{y(x)=1+\arctan x}$。
+\end{solution}
+
+\problem{入门填空6}{19}
+设
+\[
+f(x)=\lim_{t\to0}x^2(1-t^2)^{x/\sin(t^2)},
+\]
+求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+固定任意实数 \(x\)。当 \(0<|t|<1\) 时，\(1-t^2>0\)，对幂因子 \((1-t^2)^{x/\sin(t^2)}\) 取对数：
+$\frac{x}{\sin(t^2)}\ln(1-t^2)
+=x\,[\ln(1-t^2)/t^2]\,[t^2/\sin(t^2)]\to-x$。
+故 $f(x)=x^2e^{-x}$，从而
+$\boxed{f'(x)=(2x-x^2)e^{-x}}$。
+\end{solution}
+
+\problem{入门填空7}{19}
+由 $e^{x+y}=xy+1$ 隐式确定 $y=y(x)$，
+求 $y'(0)$。
+\end{tcolorbox}
+\begin{solution}
+先令 $x=0$ 得 $e^{y(0)}=1$，
+故 $y(0)=0$。
+设 \(F(x,y)=e^{x+y}-xy-1\)，则 \(F_y(0,0)=1\)，
+    由隐函数定理，原点附近存在唯一光滑分支。沿此分支对两边求导：
+$e^{x+y}(1+y')=y+xy'$。
+在 $x=0,y=0$ 处有 $1+y'(0)=0$，
+故 $\boxed{y'(0)=-1}$。
+\end{solution}
+
+\problem{入门填空8}{19}
+设 $y(x)=\dfrac1{2x-1}$，
+求 $y^{(10)}(0)$。
+\end{tcolorbox}
+\begin{solution}
+在 $|2x|<1$ 有幂级数
+$y(x)=-(1-2x)^{-1}=-\sum_{k=0}^{\infty}2^kx^k$。
+根据 Taylor 系数公式，
+$\frac{y^{(10)}(0)}{10!}=-2^{10}$，
+故 $\boxed{y^{(10)}(0)=-2^{10}\cdot10!}$。
+\end{solution}
+
+\problem{入门选择1}{19}
+设 $f$ 在 $x=a$ 连续，
+$\varphi(x)=|x-a|f(x)$。
+若 $\varphi$ 在 $x=a$ 可导，必有哪项？
+(A)$f(a)=0$；(B)$f(a)\ne0$；
+(C)$f'(a)=0$；(D)$f'(a)\ne0$。
+\end{tcolorbox}
+\begin{solution}
+$\varphi(a)=0$，其右差商
+$\lim_{h\to0^+}|h|f(a+h)/h=f(a)$，
+左差商为 $-f(a)$。
+可导必须两者相等，即 $\boxed{f(a)=0}$，选(A)；
+且该条件配合连续性也足以保证导数为0。
+\end{solution}
+
+\problem{入门选择2}{19}
+设 $f$ 以2为周期，$f'(1)=\pi$。
+求
+\[
+\lim_{x\to0}\frac{f(3+2x)-f(-1-\sin x)}{x}.
+\]
+选项为(A)$\pi$；(B)$2\pi$；(C)$3\pi$；(D)$4\pi$。
+\end{tcolorbox}
+\begin{solution}
+周期性给 $f(3)=f(-1)=f(1)$，
+且 $f'(3)=f'(-1)=f'(1)=\pi$。
+因此
+$f(3+2x)=f(1)+2\pi x+o(x)$，
+$f(-1-\sin x)=f(1)-\pi x+o(x)$，
+差商趋于 $\boxed{3\pi}$，选(C)。
+\end{solution}
+
+\problem{入门选择3}{19}
+设 $g(x)$ 有界，
+\[
+f(x)=\begin{cases}
+\dfrac{\cos x-1}{x},&x<0,\\
+x^{3/2}g(x),&x\ge0.
+\end{cases}
+\]
+判断 $f$ 在 $x=0$ 的性质：
+(A)极限不存在；(B)极限存在但不连续；
+(C)连续但不可导；(D)可导。
+\end{tcolorbox}
+\begin{solution}
+由 $g$ 有界，$f(0)=0$，且
+$x^{3/2}g(x)\to0$；
+左侧 $(\cos x-1)/x\to0$，
+所以连续。
+左导数
+$\lim_{x\to0^-}(\cos x-1)/x^2=-1/2$；
+右导数
+$\lim_{x\to0^+}x^{1/2}g(x)=0$，
+故不可导，选 $\boxed{\mathrm{(C)}}$。
+\end{solution}
+
+\problem{入门选择4}{19}
+下列函数中在 $x=0$ 可导者为：
+(A)$|x|/(x+1)$；
+(B)$\sqrt{\cos x}$；
+(C)$x\arctan(1/x)$（$x\ne0$）；
+(D)$\cos\sqrt{|x|}$。
+\end{tcolorbox}
+\begin{solution}
+(A) 在0处左右导数不同；
+(C) 若补 $f(0)=0$，其左、右导数分别为 $-\pi/2$、$\pi/2$；
+(D) 在0处虽连续，但
+$\cos\sqrt{|x|}=1-\frac12|x|+O(x^2)$，不可导。
+(B) 在0的邻域有定义且由复合求导
+$(\sqrt{\cos x})'=-\sin x/(2\sqrt{\cos x})$，
+在0处导数0，故选 $\boxed{\mathrm{(B)}}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/09-导数微分-入门填空选择物理19页.tex
+
+
+% >>> SOURCE chapters/高等数学/10-导数微分-入门求导隐函数物理19页.tex
+\section{导数与微分：数学二原PDF物理第19页·入门练习}
+\noindent\textbf{原PDF：}2023汤家凤接力题典1800数学二物理第19页
+（印刷第11页）。题干、原选项、计算步骤均为原生可编辑中文LaTeX，
+并独立推导；本章节题目已与数学二对应的原PDF页逐号核对，仍未完成官方答案终审及实际XeLaTeX整书编译。
+\problem{入门解答1（1）}{19}
+求导：$y=[\ln(\arctan x)]^2$。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$ 上由链式法则
+\[
+\boxed{y'=\frac{2\ln(\arctan x)}{(1+x^2)\arctan x}}.
+\]
+\end{solution}
+
+\problem{入门解答1（2）}{19}
+求导：
+$y=e^{\sin^2(1/x)}+\arctan\dfrac{1+x}{1-x}$。
+\end{tcolorbox}
+\begin{solution}
+原式的实定义域为 \(\mathbb R\setminus\{0,1\}\)。在此定义域上，第一项求导为
+$-e^{\sin^2(1/x)}\sin(2/x)/x^2$。
+记 $u=(1+x)/(1-x)$，
+则
+$u'/(1+u^2)
+=\frac{2/(1-x)^2}{1+(1+x)^2/(1-x)^2}
+=1/(1+x^2)$。
+故
+\[
+\boxed{y'=-\frac{e^{\sin^2(1/x)}\sin(2/x)}{x^2}
++\frac1{1+x^2}}.
+\]
+\end{solution}
+
+\problem{入门解答1（3）}{19}
+求导：$y=x^{\sin2x}$（$x>0$）。
+\end{tcolorbox}
+\begin{solution}
+取对数，
+$\ln y=\sin2x\ln x$。
+两边求导，
+$y'/y=2\cos2x\ln x+\sin2x/x$。
+故
+\[
+\boxed{y'=x^{\sin2x}
+\left(2\cos2x\ln x+\frac{\sin2x}{x}\right)}.
+\]
+\end{solution}
+
+\problem{入门解答1（4）}{19}
+求导：$y=\dfrac{x}{\sqrt{x^2+1}}$。
+\end{tcolorbox}
+\begin{solution}
+乘积求导：
+$y'=(x^2+1)^{-1/2}
+-x^2(x^2+1)^{-3/2}$，
+合并得
+$\boxed{y'=(x^2+1)^{-3/2}}$。
+\end{solution}
+
+\problem{入门解答2（1）}{19}
+由 $e^{xy}=x^2+y^2+1$ 确定 $y=y(x)$，
+求 $\mathrm dy/\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+两边隐式求导
+$e^{xy}(y+xy')=2x+2yy'$。
+移项得到
+$(xe^{xy}-2y)y'=2x-ye^{xy}$，
+故在分母不为零的可导分支上
+\[
+\boxed{\frac{\mathrm dy}{\mathrm dx}
+=\frac{2x-ye^{xy}}{xe^{xy}-2y}}.
+\]
+若 \(xe^{xy}-2y=0\)，可导分支还必须满足 \(2x-ye^{xy}=0\)。
+若 \(x\ne0\)，联立两式得 \(e^{xy}=2\) 且 \(x=y\)，进而 \(x^2=\ln2\)。
+将这些条件代回原方程却得到 \(2=1+2\ln2\)，与
+\(\ln2=\int_1^2\mathrm dt/t>1/2\) 矛盾。若 \(x=0\)，联立条件迫使 \(y=0\)。
+因此实解上的其他零分母点都没有有限的 \(\mathrm dy/\mathrm dx\)。
+原点处上述商亦无定义。事实上原点是实解集的孤立点：
+当 $|xy|$ 充分小时，中值定理给出
+\[
+|e^{xy}-1|\le\tfrac32|xy|\le\tfrac34(x^2+y^2).
+\]
+若仍满足原方程，则 $x^2+y^2=e^{xy}-1$，由此只能有 $x=y=0$，
+所以原点附近没有定义在开区间上的实函数分支。
+\end{solution}
+
+\problem{入门解答2（2）}{19}
+由 $\sin(xy)+y-3x=1$ 确定 $y(x)$，
+求 $y'(0)$。
+\end{tcolorbox}
+\begin{solution}
+当 $x=0$，方程给 $y(0)=1$。
+方程左端对 \(y\) 的偏导为 \(1+x\cos(xy)\)，在 \((0,1)\) 为 \(1\)。
+由隐函数定理可在该点附近隐式求导，得
+$\cos(xy)(y+xy')+y'-3=0$，
+在 $(0,1)$ 处为 $1+y'(0)-3=0$，
+得 $\boxed{y'(0)=2}$。
+\end{solution}
+
+\problem{入门解答2（3）}{19}
+由 $e^{xy}=\sin2x+y^3$ 确定 $y(x)$，
+求 $y'(0)$。
+\end{tcolorbox}
+\begin{solution}
+在 $x=0$，
+$1=y(0)^3$，所以 $y(0)=1$。
+将各项移至左边，其对 \(y\) 的偏导为 \(xe^{xy}-3y^2\)，
+在 \((0,1)\) 为 \(-3\)，故局部存在唯一光滑分支。求导得到
+$e^{xy}(y+xy')=2\cos2x+3y^2y'$，
+代入 $(0,1)$，$1=2+3y'(0)$，
+故 $\boxed{y'(0)=-\frac13}$。
+\end{solution}
+
+\problem{入门解答3}{19}
+设
+$f(x)=\begin{cases}
+\sin2x,&x<0,\\
+\ln(1+2x),&x\ge0.
+\end{cases}$
+求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+两段在0处均取0，函数连续。
+左导数为 $\lim_{x\to0^-}\sin2x/x=2$，
+右导数为 $\lim_{x\to0^+}\ln(1+2x)/x=2$，
+所以0处可导，
+\[
+\boxed{f'(x)=\begin{cases}
+2\cos2x,&x<0,\\
+2,&x=0,\\
+\dfrac2{1+2x},&x>0.
+\end{cases}}
+\]
+\end{solution}
+
+\problem{入门解答4}{19}
+设
+$f(x)=\begin{cases}
+2x+b,&x<0,\\
+\ln(1+ax)+1,&x\ge0.
+\end{cases}$
+若 $f'(0)$ 存在，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+若 \(f\) 在 \(0\) 可导，则由连续性 \(b=f(0)=1\)。
+代入 \(b=1\) 后，左差商恒为 \(2\)，右差商为
+\(\ln(1+ah)/h\)（\(h>0\)），其极限为 \(a\)。
+于是 \(a=2\)。反过来，当 \(a=2,\ b=1\) 时，右段的对数在
+\(x\ge0\) 上有意义，且左右差商均趋于 \(2\)，故
+\(\boxed{a=2,\ b=1}\)。
+\end{solution}
+
+\problem{入门解答5}{20}
+设 $y=\ln(2x+1)$，求 $y^{(n)}$（$n\ge2$）。
+\end{tcolorbox}
+\begin{solution}
+实数定义域为 \(x>-1/2\)。在该区间 \(y'=2/(2x+1)\)，
+与下列通式在 \(n=1\) 时一致：
+\[
+\boxed{y^{(n)}(x)=(-1)^{n-1}\frac{2^n(n-1)!}{(2x+1)^n}}.
+\]
+若通式对 \(n\) 成立，再求一次导数时，
+\((2x+1)^{-n}\) 产生因子 \(-2n\)，幂次降为 \(-n-1\)。
+系数随之成为 \((-1)^n 2^{n+1}n!\)，故通式对 \(n+1\) 成立。
+由归纳法，该式对所有 \(n\ge1\) 成立。
+\end{solution}
+
+\problem{入门解答6（1）}{20}
+参数方程
+$x=\arctan t,\quad y=\ln(1+t^2)$，
+求 $\mathrm dy/\mathrm dx$ 和 $\mathrm d^2y/\mathrm dx^2$。
+\end{tcolorbox}
+\begin{solution}
+$x'_t=1/(1+t^2)$，$y'_t=2t/(1+t^2)$，
+故
+$\boxed{\mathrm dy/\mathrm dx=2t}$。
+再次求导，
+$\mathrm d^2y/\mathrm dx^2=
+[\mathrm d(2t)/\mathrm dt]/(\mathrm dx/\mathrm dt)$，
+所以 $\boxed{\mathrm d^2y/\mathrm dx^2=2(1+t^2)}$。
+\end{solution}
+
+\problem{入门解答6（2）}{20}
+参数方程
+$x=1+t^2,\quad y=\sin2t$，
+求 $\mathrm dy/\mathrm dx$ 和 $\mathrm d^2y/\mathrm dx^2$。
+\end{tcolorbox}
+\begin{solution}
+当 $t\ne0$ 时，$x'_t=2t,y'_t=2\cos2t$，
+故 $\boxed{\mathrm dy/\mathrm dx=\cos2t/t}$。
+再次求导除以 $2t$：
+\[
+\frac{\mathrm d^2y}{\mathrm dx^2}
+=\frac{-2t\sin2t-\cos2t}{2t^3}
+=\boxed{-\frac{\sin2t}{t^2}-\frac{\cos2t}{2t^3}}.
+\]
+在 $t=0$ 处，$x=1$、$y=0$。两支靠近该点的割线斜率为
+$\sin(2t)/t^2\sim2/t$，分别趋于 $+\infty$、$-\infty$。
+两支均有竖直切线，无有限的 $\mathrm dy/\mathrm dx$，也无通常意义下的二阶导数。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/10-导数微分-入门求导隐函数物理19页.tex
+
+
+% >>> SOURCE chapters/高等数学/11-导数微分-高阶导数参数方程物理20页.tex
+\section{导数与微分：数学二原PDF物理第20页·基础练习}
+\noindent\textbf{来源：}2023汤家凤接力题典1800数学二题目册，物理第20页，
+保留印刷入门解答5、6（1）、6（2）的原题与小题编号。
+原生中文与数学TeX，未经实际XeLaTeX编译和最终数学终审。
+
+
+% <<< SOURCE chapters/高等数学/11-导数微分-高阶导数参数方程物理20页.tex
+
+
+% >>> SOURCE chapters/高等数学/12-导数微分-基础填空物理20页.tex
+\section{导数与微分：数学二原PDF物理第20页·基础练习}
+\noindent\textbf{来源：}2023汤家凤1800题数学二题目册物理第20页（印刷12页）；
+入门解答5与6另行录入。保留本节原题1--16，中文、公式、解析均为原生TeX，
+尚未经实际XeLaTeX及官方解答终审。
+\problem{基础填空1}{20}
+设 $f$ 为连续偶函数，$\lim_{x\to1}(f(x)-2)/(x-1)=1$。
+求 $\lim_{h\to0}[f(1+h)-f(-1+2h)]/h$。
+\end{tcolorbox}
+\begin{solution}
+已知 $f(1)=2,f'(1)=1$。由偶性 $f'(-1)=-1$。
+两项差的主部为 $hf'(1)-2hf'(-1)=3h$，故 $\boxed3$。
+\end{solution}
+
+\problem{基础填空2}{20}
+若 $\lim_{x\to a}(f(x)-1)/(x-a)=2$，且 $f$ 连续，
+求 $\lim_{h\to0}[f^2(a+2h)-f^2(a-h)]/h$。
+\end{tcolorbox}
+\begin{solution}
+由条件 $f(a)=1,f'(a)=2$。
+令 $F(x)=f(x)^2$，则 $F'(a)=2f(a)f'(a)=4$。
+所求为 $3F'(a)=\boxed{12}$。
+\end{solution}
+
+\problem{基础填空3}{20}
+设 $f$ 连续，且 $f(1)=0,f'(1)=-4$，求
+$\lim_{x\to0}[f(\cos x)-f(e^{x^2})]/[x\ln(1+2x)]$。
+\end{tcolorbox}
+\begin{solution}
+$\cos x-e^{x^2}=-3x^2/2+O(x^4)$，
+由在1处的可微性，分子 $=(-4)(-3x^2/2)+o(x^2)=6x^2+o(x^2)$。
+分母 $\sim2x^2$，得 $\boxed3$。
+\end{solution}
+
+\problem{基础填空4}{20}
+设 $f(x)=x(x-1)(x+2)\cdots(x-99)(x+100)$，
+求 $f'(0)$。
+\end{tcolorbox}
+\begin{solution}
+$f=xg(x)$，所以
+$f'(0)=g(0)=(-1)\cdot2\cdot(-3)\cdot4\cdots(-99)\cdot100$。
+负因子共50个，故 $\boxed{100!}$。
+\end{solution}
+
+\problem{基础填空5}{20}
+设 $f(x)=\begin{cases}ax+b,&x<0,\\e^{2x},&x\ge0,\end{cases}$
+在0处可导，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+连续性得 $b=f(0)=1$；左右导数分别为 $a$ 和2。
+由可导性得 $\boxed{a=2,b=1}$。
+\end{solution}
+
+\problem{基础填空6}{20}
+隐函数 $e^{xy}=x^2+y+1$，求 $\mathrm dy/\mathrm dx$。
+\end{tcolorbox}
+\begin{solution}
+设 \(F(x,y)=e^{xy}-x^2-y-1\)。
+在实解点处若 \(F_y=xe^{xy}-1\ne0\)，隐函数定理给出局部光滑分支，
+由 \(F_x+F_y y'=0\) 得
+\[
+\boxed{y'=\frac{2x-ye^{xy}}{xe^{xy}-1}} .
+\]
+
+现在检验 \(F_y=0\) 的实解点。若其上仍有有限的一阶导数，则链式法则要求
+\(F_x=ye^{xy}-2x=0\)。两式推出 \(x>0\)、\(e^{xy}=1/x\) 和 \(y=2x^2\)。
+代入原方程及指数关系，依次得到
+\[
+1-x=3x^3,\qquad -\ln x=2x^3 .
+\]
+第一式推出 \(0<x<1\)。但此时
+\(-\ln x=\int_x^1\mathrm dt/t>1-x=3x^3>2x^3\)，
+与第二式矛盾。因此分母为零的实解点不存在有限的 \(\mathrm dy/\mathrm dx\)。
+\end{solution}
+
+\problem{基础填空7}{20}
+隐函数 $\sqrt{x^2+y^2}+\ln y=1+2xy$，
+求 $y'(0)$。
+\end{tcolorbox}
+\begin{solution}
+因为对数要求 \(y>0\)，在 \(x=0\) 有 \(y(0)+\ln y(0)=1\)。
+函数 \(s+\ln s\) 在 \(s>0\) 上有正导数 \(1+1/s\)，且在 \(s=1\) 取值 \(1\)，
+故 \(y(0)=1\) 是唯一候选。原方程移项后的左端对 \(y\) 的偏导在 \((0,1)\) 为 \(2\)，故此点可用隐函数定理。
+求导得
+$\frac{x+yy'}{\sqrt{x^2+y^2}}+\frac{y'}y=2y+2xy'$，
+代 $(0,1)$ 有 $2y'=2$，故 $\boxed{y'(0)=1}$。
+\end{solution}
+
+\problem{基础填空8}{20}
+隐函数 $e^{x+y}+\cos(xy)=\sin3x+2$，
+求 $y'(0)$。
+\end{tcolorbox}
+\begin{solution}
+代0得 $e^{y(0)}+1=2$，所以 $y(0)=0$。
+求导得
+$e^{x+y}(1+y')-\sin(xy)(y+xy')=3\cos3x$，
+故 $1+y'(0)=3$，$\boxed{y'(0)=2}$。
+将原式移到一边所得函数在 \((0,0)\) 对 \(y\) 的偏导为 \(1\)，故隐函数定理保证该可导分支存在。
+\end{solution}
+
+\problem{基础填空9}{20}
+若 $f$ 是奇函数、$f'(1)=2$，求
+$\left.\frac{\mathrm d}{\mathrm dx}f(x^3)\right|_{x=-1}$。
+\end{tcolorbox}
+\begin{solution}
+由奇性 \(f(-1)=-f(1)\) 且 \(f(-1+h)=-f(1-h)\)，有
+\[
+\frac{f(-1+h)-f(-1)}{h}
+=\frac{f(1-h)-f(1)}{-h}\longrightarrow f'(1)=2 .
+\]
+所以先得到 \(f\) 在 \(-1\) 可导且 \(f'(-1)=2\)。
+再应用链式法则，所求导数为 \(f'(-1)\cdot3(-1)^2=\boxed{6}\)。
+\end{solution}
+
+\problem{基础填空10}{20}
+设 $f$ 以2为周期且连续，
+$\lim_{x\to1}[f(x)+2]/(x-1)=3$。
+求 $y=f(x)$ 在 $(-3,f(-3))$ 处的切线。
+\end{tcolorbox}
+\begin{solution}
+由极限得 $f(1)=-2,f'(1)=3$，
+周期性给 $f(-3)=-2,f'(-3)=3$。
+切线为 $\boxed{y+2=3(x+3)}$。
+\end{solution}
+
+\problem{基础填空11}{20}
+若 $f$ 连续且 $f(0)=0,f'(0)=4$，
+求 $\lim_{x\to0}x^{-2}\int_0^x f(x-t)\,\mathrm dt$。
+\end{tcolorbox}
+\begin{solution}
+换元得积分为 $\int_0^xf(u)\,\mathrm du$。
+写 \(f(u)=4u+u\varepsilon(u)\)，其中 \(\varepsilon(u)\to0\)。对正负两侧的 \(x\)，有
+\[
+\left|\int_0^x u\varepsilon(u)\,\mathrm du\right|
+\le\frac{x^2}{2}\sup_{0<|u|\le |x|}|\varepsilon(u)|=o(x^2).
+\]
+因此分子为 \(2x^2+o(x^2)\)，
+故极限 $\boxed2$。
+\end{solution}
+
+\problem{基础填空12}{20}
+设 $f$ 连续，
+$\varphi(x)=\int_0^{x^2}(x^2-t)f(t)\,\mathrm dt$，
+求 $\varphi''(x)$。
+\end{tcolorbox}
+\begin{solution}
+对 \(z\ge0\)，令
+\[
+H(z)=\int_0^z(z-t)f(t)\,\mathrm dt
+=z\int_0^zf(t)\,\mathrm dt-\int_0^z t f(t)\,\mathrm dt .
+\]
+由微积分基本定理，两项求导时产生的 \(zf(z)\) 抵消，
+故 \(H'(z)=\int_0^z f(t)\,\mathrm dt\)，\(H''(z)=f(z)\)（在 \(z=0\) 取右导数）。
+对 \(x\ne0\)，由 \(\varphi(x)=H(x^2)\) 两次应用链式法则，得
+\[
+\boxed{\varphi''(x)=2\int_0^{x^2}f(t)\,\mathrm dt+4x^2f(x^2)} .
+\]
+在 \(x=0\) 附近，\(f\) 有界，故 \(|H(x^2)|\le M x^4/2\)，于是 \(\varphi'(0)=0\)。
+又对 \(x\ne0\)，\(\varphi'(x)/x=2\int_0^{x^2} f(t)\,\mathrm dt\to0\)，
+所以 \(\varphi''(0)=0\)，也符合框内公式。
+\end{solution}
+
+\problem{基础填空13}{20}
+设 $f$ 连续，求
+$\frac{\mathrm d}{\mathrm dx}\int_{-x}^{x}[f(t+x)+f(t-x)]\,\mathrm dt$。
+\end{tcolorbox}
+\begin{solution}
+两部分分别换元，合为
+$\int_0^{2x}f(u)\,\mathrm du+\int_{-2x}^0f(u)\,\mathrm du
+=\int_{-2x}^{2x}f(u)\,\mathrm du$。
+由变限积分求导得
+$\boxed{2f(2x)+2f(-2x)}$。
+\end{solution}
+
+\problem{基础填空14}{20}
+设 $y=f(x)$ 连续，且 $f(x)=2x+1+o(x-2)$（$x\to2$），
+求 $\left.\mathrm dy\right|_{x=2}$。
+\end{tcolorbox}
+\begin{solution}
+由连续性 $f(2)=5$，令 $x=2+h$，
+$f(2+h)=5+2h+o(h)$，故 $f'(2)=2$，
+所以 $\boxed{\mathrm dy|_{x=2}=2\,\mathrm dx}$。
+\end{solution}
+
+\problem{基础填空15}{20}
+设 $f$ 可导，$y=f(x^2)$、$x_0=-1,\Delta x=0.05$，
+$\Delta y$ 的线性部分为 $0.15$，求 $f'(1)$。
+\end{tcolorbox}
+\begin{solution}
+$y'(-1)\Delta x=0.15$ 得 $y'(-1)=3$。
+由 $y'(x)=2xf'(x^2)$ 得 $-2f'(1)=3$，
+所以 $\boxed{f'(1)=-3/2}$。
+\end{solution}
+
+\problem{基础填空16}{20}
+设 $f(x)=\ln(1-x^2)$，求 $f^{(10)}(0)$。
+\end{tcolorbox}
+\begin{solution}
+$\ln(1-x^2)=-\sum_{k=1}^\infty x^{2k}/k$（$|x|<1$），
+其中 $x^{10}$ 系数为 $-1/5$。
+故 $\boxed{f^{(10)}(0)=-10!/5}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/12-导数微分-基础填空物理20页.tex
+
+
+% >>> SOURCE chapters/高等数学/13-导数微分基础填空17至20和基础选择1至8物理21页.tex
+% 2023汤家凤1800数学二原题，PDF物理页21（印刷13页），源PDF已逐题图像核对。
+\section{导数与微分：基础填空17至20及基础选择1至8（物理21页）}
+
+\problem{基础填空17}{21}
+设 $f(x)=\dfrac{7x-2}{2x^2+x-1}$，求 $f^{(n)}(0)$（$n\in\mathbb N^*$）。
+\end{tcolorbox}
+\begin{solution}
+分母因式分解：$2x^2+x-1=(2x-1)(x+1)$。部分分式分解为
+\[
+f(x)=\frac1{2x-1}+\frac3{x+1}
+=-\frac1{1-2x}+\frac3{1+x}.
+\]
+对 $|x|<1/2$ 展开幂级数，$f(x)=\sum_{k=0}^\infty[3(-1)^k-2^k]x^k$。系数与高阶导数的关系为 $f^{(n)}(0)=n![x^n]f(x)$，故 $\boxed{f^{(n)}(0)=n!\bigl(3(-1)^n-2^n\bigr)}$。
+\end{solution}
+
+\problem{基础填空18}{21}
+设 $f(x)=\ln(2x^2-x-1)$，求 $f^{(n)}(x)$（$n\ge1$，在实数定义域内）。
+\end{tcolorbox}
+\begin{solution}
+对数的实数定义域为 $x<-1/2$ 或 $x>1$。利用 $2x^2-x-1=(2x+1)(x-1)>0$，在上述区间可写为
+$f(x)=\ln|2x+1|+\ln|x-1|$。
+对 $n\ge1$，有 $\bigl(\ln|ax+b|\bigr)^{(n)}=(-1)^{n-1}(n-1)!\,a^n/(ax+b)^n$，故
+\[
+\boxed{f^{(n)}(x)=(-1)^{n-1}(n-1)!
+\left[\frac{2^n}{(2x+1)^n}+\frac1{(x-1)^n}\right]}.
+\]
+该式在每个实数定义区间均成立。
+\end{solution}
+
+\problem{基础填空19}{21}
+设参数方程 $x=1+t^2,\ y=\cos t$，求 $\dfrac{d^2y}{dx^2}$。
+\end{tcolorbox}
+\begin{solution}
+当 $t\ne0$ 时，$dx/dt=2t$、$dy/dt=-\sin t$，所以
+$\frac{dy}{dx}=-\sin t/(2t)$。再对 $t$ 求导并除以 $dx/dt$，得到
+\[
+\boxed{\frac{d^2y}{dx^2}=\frac{\sin t-t\cos t}{4t^3}\quad(t\ne0)}.
+\]
+在 $t=0$ 处，两支参数给出同一函数 $y=\cos\sqrt{x-1}$（$x\ge1$）。
+令 $h=x-1\to0^+$，由 $y=1-h/2+O(h^2)$ 得 $y'_+(1)=-1/2$。
+利用 $\sin t=t-t^3/6+O(t^5)$ 和 $t^2=h$，有
+$y'(1+h)=-1/2+h/12+O(h^2)$。所以
+$\lim_{h\to0^+}[y'(1+h)-y'_+(1)]/h=\boxed{1/12}$，
+这给出端点的右二阶导数。
+\end{solution}
+
+\problem{基础填空20}{21}
+函数 $y=y(x)$ 由参数 $x=\ln(1+t)$ 及隐式关系 $e^{yt}=y+2t+1$ 确定，求 $\dfrac{dy}{dx}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(G(t,y)=e^{ty}-y-2t-1\)。在 \(t>-1\) 上，
+\(x=\ln(1+t)\) 可逆且 \(dt/dx=1+t\)。
+若 \(G_y=te^{ty}-1\ne0\)，由隐函数定理及参数求导，
+\[
+\boxed{\frac{dy}{dx}=\frac{(1+t)(2-ye^{ty})}{te^{ty}-1}} .
+\]
+例如 \(t=0\) 时 \(y=0\)，得 \(y'(0)=-2\)。
+
+若实解点满足 \(G_y=0\)，而 \(\mathrm dy/\mathrm dx\) 仍有限，
+则 \(y(\ln(1+t))\) 对 \(t\) 可导，从 \(G_t+G_y\,dy/dt=0\) 得 \(G_t=0\)。
+因此 \(t>0\)、\(e^{ty}=1/t\)、\(y=2t\)。
+代入题设关系得 \(1-t=4t^2\)，代入指数关系得 \(-\ln t=2t^2\)。
+第一式给出 \(0<t<1\)，于是
+\(-\ln t=\int_t^1\mathrm du/u>1-t=4t^2>2t^2\)，矛盾。
+故零分母实解点无有限的 \(\mathrm dy/\mathrm dx\)。
+\end{solution}
+
+\problem{基础选择1}{21}
+已知 $f'(1)=2$，求 $\displaystyle\lim_{x\to0}\frac{f(1-2x)-f(1+2x)}{\ln(1-4x)}$；选项 A $-2$，B $2$，C $-1/2$，D $1/2$。
+\end{tcolorbox}
+\begin{solution}
+可微性给 $f(1-2x)=f(1)-2xf'(1)+o(x)$、$f(1+2x)=f(1)+2xf'(1)+o(x)$。分子为 $-4xf'(1)+o(x)=-8x+o(x)$；分母 $\ln(1-4x)=-4x+o(x)$。极限为 $\boxed{2}$，选择 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{基础选择2}{21}
+设 \(f(x)=\begin{cases}x^2\sin(1/x),&x\ne0,\\0,&x=0.\end{cases}\)
+问 \(f\) 在 \(x=0\) 处的性质。
+\par (A) 不连续；(B) 连续但不可导；(C) 可导但不连续可导；(D) 连续可导。
+\end{tcolorbox}
+\begin{solution}
+$|f(x)|\le x^2\to0$，故连续。
+差商 $[f(x)-f(0)]/x=x\sin(1/x)\to0$，
+所以 \(f'(0)=0\)。另一方面，\(x\ne0\) 时
+\[
+f'(x)=2x\sin(1/x)-\cos(1/x).
+\]
+取 \(x_n=(2n\pi)^{-1}\)、\(z_n=((2n+1)\pi)^{-1}\)，则分别有
+\(f'(x_n)=-1\)、\(f'(z_n)=1\)。故 \(f'\) 在零点不连续，选原印 (C)。
+\end{solution}
+
+\problem{基础选择3}{21}
+设 \(f\) 在 \(|x|<\delta\) 内有定义且 \(|f(x)|\le x^2\)。
+问 \(f\) 在 \(x=0\) 处的性质。
+\par (A) 不连续；(B) 连续但不可微；(C) 可微且 \(f'(0)=0\)；(D) 可微但 \(f'(0)\ne0\)。
+\end{tcolorbox}
+\begin{solution}
+由界得 $f(0)=0$、连续，
+且
+$|[f(x)-f(0)]/x|\le|x|\to0$，
+故 $\boxed{f'(0)=0}$，选(C)。
+\end{solution}
+
+\problem{基础选择4}{21}
+设 \(g\) 有界，
+\[
+f(x)=\begin{cases}(1-\cos x)/\sqrt x,&x>0,\\x^2g(x),&x\le0.\end{cases}
+\]
+问 \(f\) 在 \(x=0\) 处的性质。
+\par (A) 极限不存在；(B) 极限存在但不连续；(C) 连续但不可导；(D) 可导。
+\end{tcolorbox}
+\begin{solution}
+有界性保证 $f(0)=0$。
+右差商
+$(1-\cos x)/x^{3/2}\sim\sqrt x/2\to0$，
+左差商 $xg(x)\to0$。
+故0处 $\boxed{\text{可导且 }f'(0)=0}$，选(D)。
+\end{solution}
+
+\problem{基础选择5}{21}
+设 \(f(x)=\begin{cases}(x^3-1)/(x-1),&x\ne1,\\3,&x=1.\end{cases}\)
+问 \(f\) 在 \(x=1\) 处的性质。
+\par (A) 不连续；(B) 连续但不可导；(C) 可导但不连续；(D) 连续可导。
+\end{tcolorbox}
+\begin{solution}
+$x\ne1$ 时
+$f(x)=x^2+x+1$，
+在1处的定义恰为该多项式的值3，
+故 $f$ 实际为同一个多项式，
+$\boxed{\text{连续可导，}f'(1)=3}$，选(D)。
+\end{solution}
+
+\problem{基础选择6}{21}
+设 \(f(x)=|x^3-1|g(x)\)，其中 \(g\) 连续。
+问 \(g(1)=0\) 是 \(f\) 在 \(x=1\) 处可导的什么条件。
+\par (A) 充分条件；(B) 必要条件；(C) 充分必要条件；(D) 非充分非必要条件。
+\end{tcolorbox}
+\begin{solution}
+$f(1)=0$。
+差商为
+$\frac{|x^3-1|}{x-1}g(x)$，
+其左、右极限分别为 $-3g(1)$ 与 $3g(1)$。
+两者相等当且仅当 $g(1)=0$，此时导数为0。
+故 $\boxed{\text{充分必要条件}}$，选(C)。
+\end{solution}
+
+\problem{基础选择7}{21}
+设 \(f(x)=\begin{cases}x^3\sin(1/x),&x>0,\\x^2,&x\le0.\end{cases}\)
+问 \(f\) 在 \(x=0\) 处的性质。
+\par (A) 不连续；(B) 连续但不可导；(C) 可导但导数不连续；(D) 导数连续。
+\end{tcolorbox}
+\begin{solution}
+左右差商分别为 $x^2\sin(1/x)\to0$ 与 $x\to0$，
+故 $f'(0)=0$。
+当 $x>0$，
+$f'(x)=3x^2\sin(1/x)-x\cos(1/x)\to0$；
+当 $x<0$，$f'(x)=2x\to0$。
+故导数也在0连续，选(D)。
+\end{solution}
+
+\problem{基础选择8}{21--22}
+设 $f(x)=|x^3-x|(e^x-1)$，问不可导点；原书选项 A $x=0$，B $x=1$，C $x=2$，D $x=3$。
+\end{tcolorbox}
+\begin{solution}
+$x^3-x=x(x-1)(x+1)$ 有三个单零点 $-1,0,1$；绝对值在这些点形成尖点，但需考察外因子。在 \(x=0\) 时，\(|f(x)|\le Cx^2\) 对足够小的 \(|x|\) 成立，故差商趋于零。
+对 \(a\in\{-1,1\}\)，有 \(|x^3-x|=|x-a|\,|x(x+a)|\) 及 \(f(a)=0\)，
+右差商趋于 \(2(e^a-1)\)，左差商趋于 \(-2(e^a-1)\)。
+二者异号且均非零，故 \(a=-1,1\) 均不可导。因此严格数学结论是 $\boxed{x=-1,\ 1}$；原书四个选项中，列出的不可导点对应 $\boxed{\mathrm B}$。此选择题的选项没有列出另一不可导点 $-1$，应在出版校勘中注明。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/13-导数微分基础填空17至20和基础选择1至8物理21页.tex
+
+
+% >>> SOURCE chapters/高等数学/14-导数微分基础选择9至11及解答1至7物理22页.tex
+% 2023汤家凤1800题数学二原题，原PDF物理第22页（印刷14页）。
+% 逐题与原始PDF高分辨率图像核对，含原选择9--11与基础解答1--7的17个分项。
+\section{导数与微分：选择9至11和基础解答1至7（物理22页）}
+
+\problem{基础选择9}{22}
+隐函数 $y=y(x)$ 由
+$x-\displaystyle\int_1^{x+y}e^{-t^2}\,dt=0$ 确定，求 $y''(0)$；选项 A $2e^2$，B $2e^{-2}$，C $e^2-1$，D $e^{-2}-1$。
+\end{tcolorbox}
+\begin{solution}
+代入 $x=0$，积分为零且被积函数恒正，得 $y(0)=1$。两边求导：
+$1-e^{-(x+y)^2}(1+y')=0$，故 $1+y'=e^{(x+y)^2}$。
+继续求导 $y''=2(x+y)e^{(x+y)^2}(1+y')=2(x+y)e^{2(x+y)^2}$。
+在 $x=0,y=1$ 代入得 $\boxed{y''(0)=2e^2}$，故选 $\boxed{\mathrm A}$。
+亦可令 \(G(s)=\int_1^s e^{-t^2}\,\mathrm dt\)。由于 \(G'(1)=e^{-1}>0\)，
+局部有 \(x+y=G^{-1}(x)\)，二阶逆函数导数为
+\(-G''(1)/[G'(1)]^3=2e^2\)，与上式相同。
+\end{solution}
+
+\problem{基础选择10}{22}
+若 \(f(-x)=-f(x)\)，且在 \((0,+\infty)\) 内 \(f'(x)>0,\ f''(x)>0\)，则在 \((-\infty,0)\) 内有：
+\par (A) \(f'(x)<0, f''(x)<0\)；(B) \(f'(x)<0,f''(x)>0\)；
+(C) \(f'(x)>0,f''(x)<0\)；(D) \(f'(x)>0,f''(x)>0\)。
+\end{tcolorbox}
+\begin{solution}
+奇函数在可导处的导数为偶函数，
+$f'(-x)=f'(x)>0$；
+二阶导数为奇函数，
+$f''(-x)=-f''(x)<0$。
+故 $\boxed{f'(x)>0,\ f''(x)<0}$，选(C)。
+\end{solution}
+
+\problem{基础选择11}{22}
+设 \(f\) 在 \([0,+\infty)\) 上连续，在 \((0,+\infty)\) 内可导。
+判断下列哪项成立：
+\begin{align*}
+\text{(A)}\quad&\lim_{x\to0^+}f(x)=0\ \Longrightarrow\ \lim_{x\to0^+}f'(x)=0,\\
+\text{(B)}\quad&\lim_{x\to0^+}f'(x)=0\ \Longrightarrow\ \lim_{x\to0^+}f(x)=0,\\
+\text{(C)}\quad&\lim_{x\to+\infty}f(x)=+\infty\ \Longrightarrow\ \lim_{x\to+\infty}f'(x)=+\infty,\\
+\text{(D)}\quad&\lim_{x\to+\infty}f'(x)=A>0\ \Longrightarrow\ \lim_{x\to+\infty}f(x)=+\infty.
+\end{align*}
+\end{tcolorbox}
+\begin{solution}
+取 \(f(x)=x\) 可排除 (A)、(C)，取 \(f(x)=1\) 可排除 (B)。
+若 \(f'(x)\to A>0\)，存在 \(R>0\) 使 \(x>R\) 时 \(f'(x)>A/2\)。
+对 \([R,x]\) 使用拉格朗日中值定理，得
+\[
+f(x)-f(R)\ge\tfrac A2(x-R)\longrightarrow+\infty.
+\]
+所以选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{基础解答1（1）}{22}
+设 $y=\dfrac{1-\sqrt{x}}{1+x}e^{\sin^2(2x+1)}$，求 $y'$。
+\end{tcolorbox}
+\begin{solution}
+令 $A(x)=(1-\sqrt{x})/(1+x)$，$B(x)=e^{\sin^2(2x+1)}$。商法则给
+\[
+A'(x)=\frac{-\frac{1+x}{2\sqrt{x}}-(1-\sqrt{x})}{(1+x)^2}.
+\]
+复合函数求导给
+$B'(x)=2\sin(4x+2)\,B(x)$。因此在 $x>0$，
+\[
+\boxed{y'=e^{\sin^2(2x+1)}
+\left[\frac{-\frac{1+x}{2\sqrt{x}}-(1-\sqrt{x})}{(1+x)^2}
++\frac{2(1-\sqrt{x})}{1+x}\sin(4x+2)\right]}.
+\]
+外层指数的导数含内层 $2x+1$ 的因子2，不可漏乘。
+原函数在 $x=0$ 也有定义。由
+$y(x)=y(0)-e^{\sin^2 1}\sqrt{x}+O(x)$（$x\to0^+$），
+右侧差商趋于 $-\infty$，故该端点无有限右导数。
+\end{solution}
+
+\problem{基础解答1（2）}{22}
+设 \(y=x^{\sin(1/x)}\)，求 \(y'\)。
+\end{tcolorbox}
+\begin{solution}
+按实数可变幂的标准定义取 \(x>0\)，可写 $\ln y=\sin(1/x)\ln x$。求导得到
+$\frac{y'}y=-\frac{\cos(1/x)\ln x}{x^2}+\frac{\sin(1/x)}x$。故
+\[
+\boxed{y'=x^{\sin(1/x)}
+\left(\frac{\sin(1/x)}x-\frac{\ln x\,\cos(1/x)}{x^2}\right)}.
+\]
+\end{solution}
+
+\problem{基础解答1（3）}{22}
+设 $y=2^{\arctan\frac{1-x^2}{1+x^2}}$，求 $y'$。
+\end{tcolorbox}
+\begin{solution}
+记 $u=(1-x^2)/(1+x^2)$，则
+$u'=-4x/(1+x^2)^2$ 且 $1+u^2=2(1+x^4)/(1+x^2)^2$。故
+$\frac{d}{dx}\arctan u=u'/(1+u^2)=-2x/(1+x^4)$。外层指数函数再乘 $\ln2$，得
+\[
+\boxed{y'=-\frac{2x\ln2}{1+x^4}\,2^{\arctan\frac{1-x^2}{1+x^2}}}.
+\]
+\end{solution}
+
+\problem{基础解答2}{22}
+设 $y=\ln(2+3^{-x})$，求 $dy\big|_{x=0}$。
+\end{tcolorbox}
+\begin{solution}
+由 $3^{-x}=e^{-x\ln3}$，
+$y'=-\frac{(\ln3)3^{-x}}{2+3^{-x}}$。代入 $x=0$ 有 $y'(0)=-(\ln3)/3$，所以所求微分为 $\boxed{dy|_{x=0}=-\frac{\ln3}{3}\,dx}$。
+\end{solution}
+
+\problem{基础解答3}{22}
+设 $y=f\left(\dfrac{2x-1}{x+1}\right)$ 且 $f'(u)=\dfrac13\ln u$，求 $y'$。
+\end{tcolorbox}
+\begin{solution}
+设 $u=(2x-1)/(x+1)>0$，由商法则得 $u'=3/(x+1)^2$。链式法则给
+\[
+\boxed{y'=\frac13\ln u\frac{3}{(x+1)^2}
+=\frac{\ln\frac{2x-1}{x+1}}{(x+1)^2}}.
+\]
+公式适用于 \(u=(2x-1)/(x+1)>0\) 的可导分支，即 \(x\in(-\infty,-1)\cup(1/2,\infty)\)。
+\end{solution}
+
+\problem{基础解答4}{22}
+设 $f(x)=\displaystyle\lim_{t\to0}x(1+tx)^{1/t}$，求 $d[f(x)]\big|_{x=1}$。
+\end{tcolorbox}
+\begin{solution}
+固定实数 \(x\)。当 \(t\ne0\) 充分接近 \(0\) 时，\(1+tx>0\)，
+且由 \(\ln(1+tx)=tx+o(t)\) 得
+\[
+\ln\bigl[(1+tx)^{1/t}\bigr]=\frac{\ln(1+tx)}t\longrightarrow x .
+\]
+因此对每个 \(x\) 都有 \(f(x)=xe^x\)。
+先确定函数表达式，再求导 \(f'(x)=(1+x)e^x\)，得到
+\(\boxed{\mathrm d[f(x)]|_{x=1}=2e\,\mathrm dx}\)。
+\end{solution}
+
+\problem{基础解答5（1）}{22}
+隐函数 $y=y(x)$ 满足 $e^y+6xy+x^2-1=0$，求 $y''(0)$。
+\end{tcolorbox}
+\begin{solution}
+代入 $x=0$ 得 $y(0)=0$。令 $F=e^y+6xy+x^2-1$，则 $F_x=6y+2x$、$F_y=e^y+6x$，在 $(0,0)$ 分别为0与1，故 $y'(0)=-F_x/F_y=0$。二次求导公式
+$F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_yy''=0$。
+代入 $F_{xx}=2,F_{xy}=6,F_{yy}=1,y'(0)=0$，得 $\boxed{y''(0)=-2}$。
+\end{solution}
+
+\problem{基础解答5（2）}{22}
+由 $\sin(xy)+\ln(y-x)=x$ 确定隐函数 $y=y(x)$，求 $dy/dx|_{x=0}$。
+\end{tcolorbox}
+\begin{solution}
+由于 $\ln(y-x)$ 有意义，代入 $x=0$ 得 $\ln y(0)=0$，故 $y(0)=1$。对原方程求导，
+$\cos(xy)(y+xy')+\frac{y'-1}{y-x}=1$。
+代入 $(x,y)=(0,1)$ 得 $1+(y'-1)=1$，故 $\boxed{y'(0)=1}$。此点的隐式方程关于 $y$ 的偏导为1，局部可解。
+\end{solution}
+
+\problem{基础解答5（3）}{22}
+由 $e^{xy}-x+y-2=0$ 确定隐函数 $y=y(x)$，求 $y''(0)$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=0$ 得 $1+y(0)-2=0$，故 $y(0)=1$。令 $F=e^{xy}-x+y-2$，则 $F_x=ye^{xy}-1$、$F_y=xe^{xy}+1$，在 $(0,1)$ 得 $F_x=0,F_y=1$，故 $y'(0)=0$。
+再由 $F_{xx}=y^2e^{xy},\,F_{xy}=(1+xy)e^{xy},\,F_{yy}=x^2e^{xy}$，得到 $y''(0)=-F_{xx}(0,1)/F_y(0,1)=\boxed{-1}$。
+\end{solution}
+
+\problem{基础解答5（4）}{22}
+设隐函数 $y=y(x)>0$ 满足
+$\displaystyle\int_0^{x^2}te^t\,dt+\int_0^{\ln y}e^t\sqrt{1+t^2}\,dt=e^{x^2}$，求 $dy/dx$。
+\end{tcolorbox}
+\begin{solution}
+由 Leibniz 法则，第一积分的导数为 $(x^2e^{x^2})(2x)=2x^3e^{x^2}$；第二积分的导数为
+$e^{\ln y}\sqrt{1+(\ln y)^2}\cdot y'/y
+=\sqrt{1+(\ln y)^2}\,y'$。
+右侧求导是 $2xe^{x^2}$，故
+\[
+\boxed{\frac{dy}{dx}=
+\frac{2x(1-x^2)e^{x^2}}{\sqrt{1+(\ln y)^2}}}.
+\]
+当 $y>0$ 时分母严格为正，隐函数求导合法。
+\end{solution}
+
+\problem{基础解答5（5）}{22}
+由
+$\displaystyle\int_1^{y-x^2}e^{t^2}\,dt=\int_0^x\cos(x-t)^2\,dt$
+确定 $y=y(x)$，求 $dy/dx$。（保留原印右侧的平方记号。）
+\end{tcolorbox}
+\begin{solution}
+左侧求导得 $e^{(y-x^2)^2}(y'-2x)$。右侧令 $u=x-t$，
+按平方作用于余弦的自变量或函数值，有两种读法
+\[
+\begin{aligned}
+\int_0^x\cos\bigl((x-t)^2\bigr)\,dt
+ &=\int_0^x\cos(u^2)\,du,
+ &y'&=2x+e^{-(y-x^2)^2}\cos(x^2),\\
+\int_0^x[\cos(x-t)]^2\,dt
+ &=\int_0^x\cos^2u\,du,
+ &y'&=2x+e^{-(y-x^2)^2}\cos^2x.
+\end{aligned}
+\]
+两式均用微积分基本定理，且左侧对 $y$ 的偏导
+$e^{(y-x^2)^2}>0$。
+\end{solution}
+
+\problem{基础解答6（1）}{22}
+求 \(\displaystyle\frac{\mathrm d}{\mathrm dx}\int_0^{x^2}x f(x-t)\,\mathrm dt\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x-t\)，积分改写为 \(x\int_{x-x^2}^{x}f(u)\,\mathrm du\)。
+若 \(f\) 连续，由乘积法则及微积分基本定理，
+\[
+\boxed{\frac{\mathrm d}{\mathrm dx}\int_0^{x^2}x f(x-t)\,\mathrm dt
+=\int_{x-x^2}^x f(u)\,\mathrm du+x\bigl[f(x)-(1-2x)f(x-x^2)\bigr]}.
+\]
+只需 \(f\) 在积分区间局部可积且在两个端点连续，即可作上述求导。
+原印本问未说明连续性。例取 \(f(u)=\mathbf1_{\{u>1\}}\)，则在 \(x=1\) 附近，
+积分为 \(x\max\{x-1,0\}\)，在 \(x=1\) 不可导。
+\end{solution}
+
+\problem{基础解答6（2）}{22}
+设 $f$ 连续，$g(x)=\displaystyle\int_0^{x}x^2 f(x-t)\,dt$，求 $g'(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x-t$，则 $g(x)=x^2\int_0^x f(u)\,du$。乘积法则及微积分基本定理给
+\[
+\boxed{g'(x)=2x\int_0^x f(u)\,du+x^2f(x)}.
+\]
+上述表达式不含 $f'$，故与原题仅假设连续相容。
+\end{solution}
+
+\problem{基础解答7}{22}
+设
+$\displaystyle f(x)=\begin{cases}\frac{x}{1+e^{1/x}},&x\ne0,\\0,&x=0.\end{cases}$
+讨论 $f$ 在0处的可导性。
+\end{tcolorbox}
+\begin{solution}
+当 $x\to0$ 时 $|f(x)|\le |x|$，因此在0处连续。但差商
+$\frac{f(x)-f(0)}x=\frac1{1+e^{1/x}}$。
+当 \(x\to0^+\)，\(e^{1/x}\to+\infty\)，差商趋于 \(0\)；
+当 \(x\to0^-\)，\(e^{1/x}\to0\)，差商趋于 \(1\)。所以
+\[
+f'_+(0)=0,\qquad f'_-(0)=1,\qquad \boxed{f'(0)\text{ 不存在}}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/14-导数微分基础选择9至11及解答1至7物理22页.tex
+
+
+\section{基础篇·第二章：原书物理第23页导数与微分基础解答续题}
+% 源分卷003：原书物理第23页
+\problem{基础解答8}{23}
+设 $f(x)=\begin{cases}x^2+2x+b,&x\le0,\\
+\ln(1+ax),&x>0.\end{cases}$ 处处可导。确定 $a,b$ 并求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+在0处连续必须 $b=f(0)=\lim_{x\to0^+}\ln(1+ax)=0$。
+左导数为2，右导数为 $a$，由可导得 $a=2$。
+故
+\[
+\boxed{a=2,\ b=0,\quad
+f'(x)=\begin{cases}2x+2,&x<0,\\2,&x=0,\\
+\dfrac2{1+2x},&x>0.\end{cases}}
+\]
+因 $a=2$，右分支在 $x>0$ 全部有定义。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答9}{23}
+对一切实数 $x$ 有 $f(x+1)=2f(x)$，且 $x\in[0,1]$ 时
+$f(x)=x(x^2-1)$。讨论 $f$ 在 $x=0$ 处的可导性。
+\end{tcolorbox}
+\begin{solution}
+由给定公式 $f(0)=0$。$h>0$ 足够小时
+$\frac{f(h)-f(0)}h=h^2-1\to-1$，故 $f'_+(0)=-1$。
+$h<0$ 且 $|h|<1$ 时 $1+h\in(0,1)$，由函数方程
+\[
+f(h)=\frac12 f(1+h)
+=\frac12(1+h)\bigl((1+h)^2-1\bigr).
+\]
+因此
+\[
+\frac{f(h)-f(0)}h=\frac12(1+h)(2+h)\to1.
+\]
+左右导数不等，故
+$\boxed{f'_-(0)=1,\ f'_+(0)=-1,\ f'(0)\text{不存在}}$。
+（直接由单侧公式可见函数在0处连续。）
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答10}{23}
+设 $f$ 二阶可导，$f(0)=0$，令
+$g(x)=\begin{cases}f(x)/x,&x\ne0,\\f'(0),&x=0.\end{cases}$
+(1) 求 $g'(x)$；(2) 讨论 $g'$ 在 $x=0$ 处的连续性。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 处，商法则给
+$g'(x)=[xf'(x)-f(x)]/x^2$。
+由于 $f$ 在0处二阶可导，
+\[
+f(x)=f'(0)x+\tfrac12 f''(0)x^2+o(x^2),\qquad
+f'(x)=f'(0)+f''(0)x+o(x).
+\]
+于是
+\[
+g'(0)=\lim_{x\to0}\frac{f(x)/x-f'(0)}x
+=\frac12f''(0),
+\qquad
+\lim_{x\to0}g'(x)=\frac12f''(0).
+\]
+故
+\[
+\boxed{g'(x)=
+\begin{cases}\dfrac{xf'(x)-f(x)}{x^2},&x\ne0,\\
+\dfrac12f''(0),&x=0,\end{cases}
+\quad g'\text{在0处连续}.}
+\]
+结论只使用二阶可导，无需额外假设 $f''$ 连续。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答11}{23}
+设
+$f(x)=\begin{cases}\cos(\pi x/2),&|x|\le1,\\
+|x-1|,&|x|>1.\end{cases}$ 求 $f'(x)$。
+\end{tcolorbox}
+\begin{solution}
+各开区间内直接求导。$x=1$ 时连续，
+但左导数为 $-\pi/2$，右导数为1，故不可导。
+$x=-1$ 时 $f(-1)=0$，而 $x\to-1^-$ 时
+$|x-1|\to2$，不连续，故也不可导。因此
+\[
+\boxed{f'(x)=
+\begin{cases}
+-1,&x<-1,\\
+-\frac\pi2\sin\frac{\pi x}2,&-1<x<1,\\
+1,&x>1,
+\end{cases}
+\qquad f'(-1),f'(1)\text{均不存在}.}
+\]
+尤其注意原式在 $x<-1$ 为 $|x-1|$，不是 $|x+1|$。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答12}{23}
+求 $a,b$，使
+\[
+f(x)=
+\begin{cases}
+\ln(1+3x)+2ae^x,&x>0,\\
+5\arctan\frac{2x}{1-x}+3b(x+1)^2,&x\le0
+\end{cases}
+\]
+在0处可导。
+\end{tcolorbox}
+\begin{solution}
+由 $f(0)=3b$ 与右极限 $2a$，连续性要求 $2a=3b$。
+在此条件下，右导数为 $3+2a$，左导数为 $10+6b$，其中
+$\left.\left[2x/(1-x)\right]'\right|_{x=0}=2$。
+令两者相等，得到
+\[
+2a=3b,\qquad 3+2a=10+6b.
+\]
+解得 $\boxed{a=-\frac72,\ b=-\frac73}$。此时两侧函数值均为 $-7$，
+两侧导数均为 $-4$，故所求参数唯一。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答13}{23}
+设
+$f(x)=\begin{cases}\frac{\ln(1+x)}x,&x\ne0,\\1,&x=0.\end{cases}$
+求 $f'(x)$，并讨论 $f'$ 在0处的连续性。
+\end{tcolorbox}
+\begin{solution}
+对 \(x>-1,\ x\ne0\)，商法则给出
+\[
+f'(x)=\frac{x/(1+x)-\ln(1+x)}{x^2}.
+\]
+亦可在整个定义域上写
+\[
+f(x)=\int_0^1\frac{\mathrm dt}{1+tx}.
+\]
+当 \(x\ne0\) 时直接算积分可得上式，在 \(x=0\) 时两边均为 \(1\)。
+对任意 \(x_0>-1\)，取其紧邻域包含于 \((-1,\infty)\)；
+在该邻域与 \(0\le t\le1\) 上，\(1+tx\) 有一致正下界，
+故可对积分内连续且有界的偏导数积分，得到
+\[
+f'(x)=-\int_0^1\frac{t}{(1+tx)^2}\,\mathrm dt .
+\]
+右式在 \(x>-1\) 连续，特别是 \(f'(0)=-\int_0^1t\,\mathrm dt=-1/2\)。
+所以 \(\boxed{f'(0)=-1/2,\ f'\text{ 在 }0\text{ 处连续}}\)。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答14}{23}
+$f$ 连续且对任意实数 $x,y$ 满足
+$f(x+y)=f(x)+f(y)+2xy$，$f'(0)=1$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=f(x)-x^2$，则
+$g(x+y)=g(x)+g(y)$，且 $g$ 连续。
+取 \(x=y=0\) 得 \(g(0)=0\)。且 \(g'(0)=f'(0)=1\)。
+对任意 \(x\)，因 \(g(x+h)-g(x)=g(h)\)，有
+\[
+g'(x)=\lim_{h\to0}\frac{g(h)-g(0)}{h}=1.
+\]
+由中值定理，\(g(x)=x\)，因此 \(\boxed{f(x)=x^2+x}\)。
+反验：\((x+y)^2+(x+y)=(x^2+x)+(y^2+y)+2xy\)，且所求函数在零点导数为 \(1\)。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答15}{23}
+$f$ 在 $\mathbb R$ 上连续，$f'(0)=1$，且
+$f(x+y)=f(x)f(y)$ 对一切实数 $x,y$ 成立，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'(0)=1$ 可知 $f$ 非恒零，代入 $y=0$ 得
+$f(0)=1$。又
+\[
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+=f(x)\lim_{h\to0}\frac{f(h)-1}h=f(x).
+\]
+以 $f(0)=1$ 解常微分方程 $f'=f$，
+得 $\boxed{f(x)=e^x}$，满足全部题设。
+\end{solution}
+
+% 源分卷003：原书物理第23页
+\problem{基础解答16}{23}
+设 $f$ 在 $[a,b]$ 上有定义，$M>0$，对任意
+$x,y\in[a,b]$ 有
+$|f(x)-f(y)|\le M|x-y|^k$。
+(1) 证明 $k>0$ 时 $f$ 连续；
+(2) 证明 $k>1$ 时 $f$ 恒为常数。
+\end{tcolorbox}
+\begin{solution}
+(1) 固定 $x_0$，当 $x\to x_0$ 时
+$0\le|f(x)-f(x_0)|\le M|x-x_0|^k\to0$
+（$k>0$），故连续。
+
+(2) 任取 $u<v$ 于 $[a,b]$，分成 $n$ 个等长小段，
+由三角不等式及题设
+\[
+|f(v)-f(u)|\le
+\sum_{j=1}^nM\left(\frac{v-u}{n}\right)^k
+=M(v-u)^k n^{1-k}\xrightarrow[n\to\infty]{}0.
+\]
+当 $k>1$ 得 $f(u)=f(v)$，任意性推出 $f$ 恒为常数。
+\end{solution}

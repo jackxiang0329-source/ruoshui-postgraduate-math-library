@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=none,a4paper,11pt,oneside]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.16},SlantedFont=Noto Serif CJK SC,SlantedFeatures={FakeSlant=0.16}]{Noto Serif CJK SC}
+\xeCJKDeclareCharClass{CJK}{"2160 -> "2163, "2460 -> "2465}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,hyperref,xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{173B59}
+\definecolor{accent}{HTML}{137D85}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\ctexset{section={format=\Large\bfseries\color{ink}}}
+\newcommand{\problem}[2]{\begin{tcolorbox}[enhanced,breakable,colback=accent!3,colframe=accent,boxrule=.6pt,arc=2mm,title={原题 #1\hfill PDF第 #2 页},fonttitle=\small]}
+\newenvironment{solution}{\par\noindent\textcolor{ink}{\bfseries【独立解析】}\quad}{\par\medskip}
+\title{考研数学过关新千题\\\large 数学二·原生可编辑LaTeX原题与解析}
+\author{原题与逐题解析}
+\date{2026年11月15日}
+\begin{document}
+\maketitle
+\noindent\textbf{说明：}源为仓库《考研数学过关新千题 数二.pdf》。
+按原书章节和题号整理第1—1000题，分问单列，共1070个题框。
+题面标注源PDF的物理页码。解析依据原题条件独立推导，并与书后答案及提示对照。
+原书条件有歧义或书后答案有疏漏时，在对应解析中说明成立条件、反例或更正。
+每道题的 LaTeX 独立解析均编排在题框之后。
+\tableofcontents
+\input{chapters/001-高等数学-第01章-函数、极限与连续.tex}
+\input{chapters/002-高等数学-第02章-一元函数微分学.tex}
+\input{chapters/003-高等数学-第03章-一元函数积分学.tex}
+\input{chapters/004-高等数学-第04章-多元函数微分学.tex}
+\input{chapters/005-高等数学-第05章-二重积分.tex}
+\input{chapters/006-高等数学-第06章-常微分方程.tex}
+\input{chapters/007-线性代数-第01章-行列式.tex}
+\input{chapters/008-线性代数-第02章-矩阵.tex}
+\input{chapters/009-线性代数-第03章-向量与线性方程组.tex}
+\input{chapters/010-线性代数-第04章-矩阵的特征值与特征向量.tex}
+\input{chapters/011-线性代数-第05章-二次型.tex}
+\end{document}

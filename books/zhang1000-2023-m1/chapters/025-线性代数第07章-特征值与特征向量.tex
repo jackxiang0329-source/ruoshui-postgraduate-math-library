@@ -1,0 +1,380 @@
+% >>> SOURCE chapters/线性代数/116-第七章特征值强化选择1至6填空7至8物理114页.tex
+\section{线性代数第七章：特征值与特征向量·强化选择1—6、填空7—8（原PDF物理114页，书内108页）}
+\problem{线性代数·第七章·强化训练·选择(1)}{114}
+设 $A=\begin{pmatrix}1&2&3\\x&y&z\\0&0&1\end{pmatrix}$，且 $A$ 的特征值为 $1,2,3$，则：
+（A）$x=2,y=4,z=8$；（B）$x=-1,y=4,z\in\mathbb R$；（C）$x=-2,y=2,z\in\mathbb R$；（D）$x=-1,y=4,z=3$。
+\end{tcolorbox}
+\begin{solution}
+$1$ 已是右下角块的特征值，因此左上 $2\times2$ 块的特征值为 $2,3$。其迹为 $1+y=5$、行列式为 $y-2x=6$，得 $y=4,x=-1$；$z$ 不影响特征多项式。选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·选择(2)}{114}
+设可逆矩阵 $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&a\end{pmatrix}$，$\alpha=(1,b,1)^{\mathsf T}$ 是伴随矩阵 $A^*$ 对应特征值 $\lambda$ 的一个特征向量，$b>0$。求 $(a,b,\lambda)$：
+（A）$(\frac23,\frac53,1)$；（B）$(\frac23,\frac53,4)$；（C）$(2,1,1)$；（D）$(2,2,4)$。
+\end{tcolorbox}
+\begin{solution}
+由 \(A\) 可逆，\(A^*=|A|A^{-1}\) 也可逆，故 \(\lambda\ne0\)。
+将 \(A^*\alpha=\lambda\alpha\) 左乘 \(A\)，得 \(A\alpha=\mu\alpha\)，其中 \(\mu=|A|/\lambda\)。
+按分量比较得 \(3+b=\mu,\ 2+2b=\mu b,\ 1+b+a=\mu\)。
+消去 \(\mu\) 得 \((b-1)(b+2)=0\)。由 \(b>0\)，得 \(b=1,\ \mu=4,\ a=2\)。
+此时 \(A=E+\boldsymbol1\boldsymbol1^{\mathsf T}\)，\(|A|=4\)，故 \(\lambda=1\)。
+所得参数代回满足原方程，故 \(\boxed{(a,b,\lambda)=(2,1,1)}\)，选 C。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·选择(3)}{114}
+已知 $\alpha_1=(-1,1,a,4)^{\mathsf T}$、$\alpha_2=(-2,1,5,a)^{\mathsf T}$、$\alpha_3=(a,2,10,1)^{\mathsf T}$ 是四阶矩阵 $A$ 的三个互不相同特征值对应的特征向量，求 $a$ 的取值范围。选项（A）$a\ne5$、（B）$a\ne-4$、（C）$a\ne-3$、（D）$a\ne-3,-4$。
+\end{tcolorbox}
+\begin{solution}
+设 $M=[\alpha_1,\alpha_2,\alpha_3]$。取第 $1,2,3$ 行及第 $1,2,4$ 行的两个三阶子式。
+在两个子式中先用第三列减去两倍第二列，再按第二行展开，分别得到
+\[
+-(a-5)(a+4),\qquad (a-5)(a+3).
+\]
+当 $a\ne5$ 时，$a+4$ 与 $a+3$ 不可能同时为零，故 $r(M)=3$。
+当 $a=5$ 时，直接代入得 $\alpha_3=9\alpha_1-7\alpha_2$，故三列相关。
+
+不同特征值对应的特征向量必线性无关，所以 $a\ne5$ 是必要条件。
+反之，若 $a\ne5$，将三列扩充为一组基 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$，
+以它们为列构成 $P$。取 $A=P\operatorname{diag}(1,2,3,0)P^{-1}$，
+则前三列确实是三个不同特征值对应的特征向量。故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·选择(4)}{114}
+设矩阵 $A$ 满足 $A^3-A^2=A-E$，判断：
+（A）$A+E$ 与 $A-E$ 都不可逆；（B）二者至少一个可逆；（C）二者恰好一个可逆；（D）二者至多一个可逆。
+\end{tcolorbox}
+\begin{solution}
+整理得 $(A-E)^2(A+E)=O$。若 $A-E$ 与 $A+E$ 都可逆，则其乘积可逆，不可能为零矩阵，故二者不能同时可逆。另一方面 $A=E$ 时 $A+E$ 可逆而 $A-E$ 不可逆；取 $A=\operatorname{diag}(1,-1)$ 时二者均不可逆。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·选择(5)}{114}
+已知 $A$ 是三阶矩阵，$r(A)=1$，判断特征值 $\lambda=0$ 的重数：
+（A）必是二重；（B）至少是二重；（C）至多是二重；（D）一重、二重、三重都有可能。
+\end{tcolorbox}
+\begin{solution}
+$r(A)=1$，故存在非零列向量 $u,v$ 使 $A=uv^{\mathsf T}$：
+取 $u$ 为一个非零列，$v^{\mathsf T}$ 记录各列是 $u$ 的多少倍。
+以 $u$ 为首向量扩充为一组基。在这组基下，$A$ 的像在第一坐标轴上，
+且 $Au=(v^{\mathsf T}u)u$，所以矩阵只有第一行可能非零，
+特征多项式为 $t^2(t-v^{\mathsf T}u)$。
+因此 $0$ 的代数重数至少为 $2$。例如 $\operatorname{diag}(1,0,0)$ 给出二重，
+而只有第 $(1,2)$ 个元素为 $1$ 的矩阵给出三重。故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·选择(6)}{114}
+设 $\alpha,\beta$ 为三维列向量，$A=\alpha\beta^{\mathsf T}$，且 $\alpha^{\mathsf T}\beta=1$，求 $|A^2+A+E|$。选项（A）0，（B）1，（C）2，（D）3。
+\end{tcolorbox}
+\begin{solution}
+$A\alpha=\alpha(\beta^{\mathsf T}\alpha)=\alpha$，且 $Ax=0$ 对每个
+$x\in\ker(\beta^{\mathsf T})$ 成立。由于 $\beta^{\mathsf T}\alpha=1$，
+$\alpha$ 不在这个二维零空间中。以 $\alpha$ 加上该空间的一组基作为 $\mathbb R^3$ 的基，
+$A$ 在此基下为 $\operatorname{diag}(1,0,0)$，
+所以 $A^2+A+E$ 在同一基下为 $\operatorname{diag}(3,1,1)$。
+行列式为 $\boxed{3}$，选 D。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(7)}{114}
+设 $A=E+\alpha\beta^{\mathsf T}$，其中 $\alpha,\beta$ 是 $n$ 维列向量，$\alpha^{\mathsf T}\beta=3$，求 $|A+2E|$。
+\end{tcolorbox}
+\begin{solution}
+$A+2E=3E+\alpha\beta^{\mathsf T}$。由 $\beta^{\mathsf T}\alpha=3$，
+$\alpha$ 非零且不在 $\ker(\beta^{\mathsf T})$ 中。
+在 $\operatorname{span}\{\alpha\}$ 上，$A+2E$ 等于 $6E$；
+在维数为 $n-1$ 的 $\ker(\beta^{\mathsf T})$ 上，它等于 $3E$。
+两个子空间的基合起来构成一组基，故所求行列式为
+$\boxed{6\cdot3^{n-1}=2\cdot3^n}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(8)}{114}
+已知三阶矩阵 $A,B$ 相似，$1,2$ 是 $A$ 的两个特征值，$|B|=2$，求分块行列式
+$\left|\begin{array}{cc}(A+E)^{-1}&O\\O&(2B)^*\end{array}\right|$，其中 $M^*$ 表示伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵行列式相等，故 $|A|=|B|=2$。第三个特征值为 $2/(1\cdot2)=1$。于是 $|A+E|=(1+1)(2+1)(1+1)=12$。三阶矩阵 $2B$ 的行列式为 $2^3|B|=16$，故 $|(2B)^*|=|2B|^2=256$。分块对角行列式等于两块行列式乘积，即 $\boxed{\frac1{12}\cdot256=\frac{64}3}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/116-第七章特征值强化选择1至6填空7至8物理114页.tex
+
+
+% >>> SOURCE chapters/线性代数/117-第七章强化填空9至14解答15至19及巩固选择1物理115页.tex
+\section{线性代数第七章：强化填空9—14、解答15—19及巩固选择1（PDF物理115页，书内109页）}
+\problem{线性代数·第七章·强化训练·填空(9)}{115}
+设三阶矩阵 $A$ 的特征值为 $\lambda_1=1,\lambda_2=-1,\lambda_3=2$，$A^*$ 为其伴随矩阵，$E$ 为三阶单位矩阵。求
+$\displaystyle \det\!\left(|A|\begin{pmatrix}O&A^*\\-2E&A\end{pmatrix}\right)$。
+\end{tcolorbox}
+\begin{solution}
+\(\det A=1\cdot(-1)\cdot2=-2\)，且 \(\det A^*=(\det A)^2=4\)。
+记六阶分块矩阵为 \(M\)。交换 \(M\) 中前后三列，符号因子为 \((-1)^9=-1\)，
+所得分块下三角矩阵的两个对角块为 \(A^*\) 与 \(-2E\)。
+故 \(\det M=-\det(A^*)\det(-2E)=32\)。
+原印的 \(|A|\) 位于外层行列式内，乘在整个六阶矩阵上，所以
+\[
+\boxed{\det((\det A)M)=(-2)^6\det M=2048}.
+\]
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(10)}{115}
+设 $n$ 阶矩阵 $A$ 的元素全为1，求 $A$ 的 $n$ 个特征值（按代数重数计）。
+\end{tcolorbox}
+\begin{solution}
+$A=\mathbf1\mathbf1^{\mathsf T}$，满足 $A\mathbf1=n\mathbf1$；任一满足 $\sum_i x_i=0$ 的向量被 $A$ 映为0，该子空间维数为 $n-1$。所以全部特征值为 $\boxed{n,\,\underbrace{0,\ldots,0}_{n-1\text{个}}}$（$n=1$ 时仅有 $1$）。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(11)}{115}
+设三阶矩阵 $A$ 满足 $|A|=3$、$|A^2+2A|=0$、$|2A^2+A|=0$，求伴随矩阵 $A^*$ 的特征值。
+\end{tcolorbox}
+\begin{solution}
+$A$ 可逆，因此 $|A^2+2A|=|A||A+2E|=0$，知 $-2$ 是 $A$ 特征值；同理 $|2A^2+A|=|A||2A+E|=0$，知 $-\frac12$ 是特征值。第三特征值由其乘积 $|A|=3$ 求得 $3$。伴随矩阵 $A^*=|A|A^{-1}$ 的特征值为 $3/(-2)$、$3/(-\frac12)$、$3/3$，即 $\boxed{-\frac32,\,-6,\,1}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(12)}{115}
+设 $A$ 为 $n$ 阶实对称矩阵，$\lambda_1,\ldots,\lambda_n$ 为其 $n$ 个互不相同的特征值，$\xi_1$ 为 $\lambda_1$ 对应的单位特征向量。求 $B=A-\lambda_1\xi_1\xi_1^{\mathsf T}$ 的全部特征值。
+\end{tcolorbox}
+\begin{solution}
+将 $\xi_1$ 补成 $A$ 的标准正交特征基 $\xi_1,\ldots,\xi_n$。
+对 $j=1$，有 $\xi_1^{\mathsf T}\xi_1=1$，故
+$B\xi_1=\lambda_1\xi_1-\lambda_1\xi_1=0$。
+对 $j\ge2$，有 $\xi_1^{\mathsf T}\xi_j=0$，故 $B\xi_j=\lambda_j\xi_j$。
+因此 $B$ 在此基下的矩阵表示为 $\operatorname{diag}(0,\lambda_2,\ldots,\lambda_n)$，
+其特征值按代数重数计为 $\boxed{0,\lambda_2,\ldots,\lambda_n}$。
+若 $\lambda_2,\ldots,\lambda_n$ 中本来就有一个零，则 $B$ 的零特征值为二重。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(13)}{115}
+设 $A$ 为三阶矩阵，$\xi_1,\xi_2,\xi_3$ 是三个线性无关的三维列向量，满足 $A\xi_i=\xi_i$（$i=1,2,3$）。求 $A$。
+\end{tcolorbox}
+\begin{solution}
+$P=[\xi_1,\xi_2,\xi_3]$ 可逆，由 $AP=P$，右乘 $P^{-1}$ 得 $\boxed{A=E_3}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·填空(14)}{115}
+设 $A$ 为二阶实对称矩阵，特征值 $\lambda_1=4,\lambda_2=-1$；已知 $\xi_1=(-2,1)^{\mathsf T}$ 为 $\lambda_1$ 的特征向量。若 $\beta=(3,1)^{\mathsf T}$，求 $A\beta$。
+\end{tcolorbox}
+\begin{solution}
+由实对称性，另一个特征值对应特征向量可取 $\xi_2=(1,2)^{\mathsf T}$，因为 $\xi_1^{\mathsf T}\xi_2=0$。分解 $\beta=-\xi_1+\xi_2$。因此 $A\beta=4(-\xi_1)+(-1)\xi_2=(8,-4)^{\mathsf T}-(1,2)^{\mathsf T}=\boxed{(7,-6)^{\mathsf T}}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·解答(15)}{115}
+求矩阵 $A=\begin{pmatrix}a&a&a\\a&a&a\\a&a&a\end{pmatrix}$ 的全部特征值与全部特征向量。
+\end{tcolorbox}
+\begin{solution}
+$A=a\mathbf1\mathbf1^{\mathsf T}$。当 $a\ne0$ 时，特征值为 $3a$（一重）及 $0$（二重）。对应 $3a$ 的所有特征向量为 $t(1,1,1)^{\mathsf T}$（$t\ne0$）；对应0的所有特征向量为 $\{(x,y,z)^{\mathsf T}\ne0:x+y+z=0\}$。当 $a=0$ 时 $A=O$，唯一特征值0（三重），任意非零三维向量都是其特征向量。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·解答(16)}{115}
+设 $A=\begin{pmatrix}2&-1&2\\5&-3&3\\-1&0&-2\end{pmatrix}$，$\alpha=(1,k,-1)^{\mathsf T}$ 是伴随矩阵 $A^*$ 对应某特征值 $\lambda$ 的特征向量。求满足条件的常数 $k$。
+\end{tcolorbox}
+\begin{solution}
+计算
+$A^*=\begin{pmatrix}6&-2&3\\7&-2&4\\-3&1&-1\end{pmatrix}$，
+所以 $A^*\alpha=(3-2k,\,3-2k,\,k-2)^{\mathsf T}$。由 $A^*\alpha=\lambda(1,k,-1)^{\mathsf T}$ 比较第一、三坐标得 $\lambda=3-2k=2-k$，故 $k=1$、$\lambda=1$；第二坐标也满足。$\boxed{k=1}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·解答(17)}{115}
+设 $A=\begin{pmatrix}0&0&1\\x&1&y\\1&0&0\end{pmatrix}$，求 $A$ 具有三个线性无关特征向量时 $x,y$ 满足的条件。
+\end{tcolorbox}
+\begin{solution}
+沿第二列展开，得
+\[
+\det(tE-A)=(t-1)\begin{vmatrix}t&-1\\-1&t\end{vmatrix}
+=(t-1)^2(t+1).
+\]
+因此 $-1$ 的特征空间维数为 $1$。不同特征值的特征空间之和为直和，
+故有三个线性无关的特征向量当且仅当 $\dim\ker(A-E)=2$，亦即 $r(A-E)=1$。
+矩阵
+\[
+A-E=\begin{pmatrix}-1&0&1\\x&0&y\\1&0&-1\end{pmatrix}
+\]
+的首行非零，第三行是首行的相反数。第二行在首行张成的直线上当且仅当 $y=-x$，
+所以所求条件是 $\boxed{x+y=0}$。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·解答(18)}{115}
+设 $\lambda_1,\lambda_2$ 是矩阵 $A$ 的两个互不相同的特征值，$x_1,x_2$ 分别为其对应特征向量。证明 $x_1+x_2$ 不是 $A$ 的特征向量。
+\end{tcolorbox}
+\begin{solution}
+不同特征值对应的 $x_1,x_2$ 线性无关。若 $A(x_1+x_2)=\mu(x_1+x_2)$，则 $(\lambda_1-\mu)x_1+(\lambda_2-\mu)x_2=0$。线性无关迫使 $\lambda_1=\mu=\lambda_2$，与互不相同矛盾。
+\end{solution}
+
+\problem{线性代数·第七章·强化训练·解答(19)}{115}
+若任一 $n$ 维非零列向量都是 $n$ 阶矩阵 $A$ 的特征向量，证明 $A$ 是数量矩阵。
+\end{tcolorbox}
+\begin{solution}
+标准基 $e_i$ 都是非零特征向量，故 $Ae_i=\lambda_i e_i$，从而 $A$ 为对角矩阵 $\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。任意 $i\ne j$，非零向量 $e_i+e_j$ 也必须是某特征值 $\mu$ 的特征向量，于是 $\lambda_i e_i+\lambda_j e_j=\mu e_i+\mu e_j$，得 $\lambda_i=\lambda_j$。所以所有对角元相等，$\boxed{A=\lambda E_n}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·选择(1)}{115}
+设 $A,B$ 均为 $n$ 阶非零矩阵，满足 $A^2=A$、$B^2=B$、$AB=BA=O$。判断下列说法正确的个数：
+① $0$ 未必是 $A$ 和 $B$ 的特征值；
+② $1$ 必是 $A$ 和 $B$ 的特征值；
+③ 若 $\alpha$ 是 $A$ 的属于特征值1的特征向量，则 $\alpha$ 必是 $B$ 的属于特征值0的特征向量。
+选项（A）0，（B）1，（C）2，（D）3。
+\end{tcolorbox}
+\begin{solution}
+由 $B\ne O$ 且 $AB=O$，$A$ 非满秩，故0是 $A$ 的特征值；同理0也是 $B$ 的特征值，①错误。非零幂等矩阵 $A^2=A$ 的全部特征值只能是0或1，且非零保证1存在；$B$ 同理，所以②正确。若 $A\alpha=\alpha\ne0$，则 $B\alpha=BA\alpha=0$，③正确。故2项正确，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/117-第七章强化填空9至14解答15至19及巩固选择1物理115页.tex
+
+
+% >>> SOURCE chapters/线性代数/118-第七章巩固选择2至解答13物理115至116页.tex
+\section{线性代数第七章：巩固提高选择2、3与解答4—13（PDF物理115—116页）}
+\noindent\textbf{来源：}《2023张宇1000题·数学一》原扫描，物理115—116页、书内109—110页；跨页选择2按两个页面核对。\par
+
+\problem{线性代数·第七章·巩固提高·选择(2)}{115}
+设 $A$ 是二阶实对称矩阵，$r(A)=1$，$\lambda_1=\sqrt2$ 是其一个特征值，$\xi_1=(1,-1)^{\mathsf T}$ 为相应特征向量。$k$ 为任意常数，求非齐次方程组 $Ax=\xi_1$ 的通解（选项续于原PDF物理116页）。
+\begin{enumerate}[label=(\Alph*)]
+\item $k(1,-1)^{\mathsf T}+(\tfrac{\sqrt2}2,-\tfrac{\sqrt2}2)^{\mathsf T}$；
+\item $k(-1,-1)^{\mathsf T}+(\tfrac{\sqrt2}2,-\tfrac{\sqrt2}2)^{\mathsf T}$；
+\item $k(1,-1)^{\mathsf T}+(-\tfrac{\sqrt2}2,-\tfrac{\sqrt2}2)^{\mathsf T}$；
+\item $k(1,1)^{\mathsf T}+(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2)^{\mathsf T}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由实对称性，$A$ 的另一特征值为0，其特征向量垂直于 $(1,-1)^{\mathsf T}$，故 $\ker A=\operatorname{span}\{(1,1)^{\mathsf T}\}$。由于 $A\xi_1=\sqrt2\,\xi_1$，$\xi_1/\sqrt2=(\sqrt2/2,-\sqrt2/2)^{\mathsf T}$ 为一个特解，故通解为 $x=(\sqrt2/2,-\sqrt2/2)^{\mathsf T}+k(-1,-1)^{\mathsf T}$，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·选择(3)}{116}
+设 $A$ 是三阶不可逆矩阵，$B$ 是 $3\times2$ 矩阵，$r(B)=2$，且 $AB+3B=O$，则 $|A+2E|=$（　）。
+(A) $0$；(B) $2$；(C) $3$；(D) $6$。
+\end{tcolorbox}
+\begin{solution}
+$(A+3E)B=O$，而 $r(B)=2$，故 $A$ 至少有两个线性无关的特征值 $-3$ 对应特征向量；又 $A$ 不可逆，$0$ 是特征值，三阶矩阵的全部特征值为 $-3,-3,0$（按重数）。因此 $|A+2E|=(-1)(-1)(2)=\boxed{2}$，选B。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·填空(4)}{116}
+设 $A,B$ 为三阶相似矩阵，且 $|2E+A|=0$，$\lambda_1=1,\lambda_2=-1$ 是 $B$ 的两个特征值，求行列式 $|A+2AB|$。
+\end{tcolorbox}
+\begin{solution}
+相似矩阵特征值相同。$|2E+A|=0$ 表明 $-2$ 是第三个特征值，因此 $|A|=1(-1)(-2)=2$。由 $A+2AB=A(E+2B)$ 得 $|A+2AB|=|A||E+2B|=2\cdot(3)(-1)(-3)=\boxed{18}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(5)(1)}{116}
+设三阶矩阵 $A$ 满足 $|A-E|=|A-2E|=|A+E|=a$。当 $a=0$ 时，求 $|A+3E|$。
+\end{tcolorbox}
+\begin{solution}
+设 $f(t)=|A-tE|$，三阶首项为 $-t^3$。$a=0$ 时 $t=1,2,-1$ 均为其根，故 $f(t)=-(t-1)(t-2)(t+1)$。所求 $|A+3E|=f(-3)=\boxed{40}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(5)(2)}{116}
+设三阶矩阵 $A$ 满足 $|A-E|=|A-2E|=|A+E|=a$。当 $a=2$ 时，求 $|A+3E|$。
+\end{tcolorbox}
+\begin{solution}
+令 \(f(t)=|A-tE|\)。它是首项系数为 \(-1\) 的三次多项式。
+因 \(f(1)=f(2)=f(-1)=2\)，三次多项式 \(f(t)-2\) 有三个互异零点 \(1,2,-1\)，故
+\[
+f(t)=2-(t-1)(t-2)(t+1).
+\]
+于是 \(\boxed{|A+3E|=f(-3)=2-(-4)(-5)(-2)=42}\)。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(6)(1)}{116}
+设 $A$ 为三阶实对称矩阵，其特征值为 $\lambda_1=0,\lambda_2=\lambda_3=1$，$\alpha_1,\alpha_2$ 是 $A$ 的两个不同的特征向量，且 $A(\alpha_1+\alpha_2)=\alpha_2$。证明 $A\alpha_1=0$。
+\end{tcolorbox}
+\begin{solution}
+\(A\) 实对称，可正交对角化。其特征值只有 \(0,1\)，故 \(A^2=A\)。
+对 \(A(\alpha_1+\alpha_2)=\alpha_2\) 左乘 \(A\)，得
+\(A\alpha_2=A^2(\alpha_1+\alpha_2)=A(\alpha_1+\alpha_2)=\alpha_2\)。
+将此等式从题给等式中减去，即得 \(\boxed{A\alpha_1=0}\)。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(6)(2)}{116}
+沿用第6题条件，求非齐次方程组 $Ax=\alpha_2$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问及题设可得 $A\alpha_1=0$、$A\alpha_2=\alpha_2$。$A$ 的零特征值代数重数为1，实对称矩阵可对角化，故 $\ker A=\operatorname{span}\{\alpha_1\}$。取特解 $x_0=\alpha_2$，所以全部解为 $\boxed{x=\alpha_2+t\alpha_1,\ t\in\mathbb R}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(7)(1)}{116}
+设 $\lambda_1,\ldots,\lambda_n$ 是 $n$ 阶方阵 $A$ 的 $n$ 个互异特征值，$\alpha_1,\ldots,\alpha_n$ 是分别对应的非零特征向量。证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+设 $\sum_{i=1}^{n}c_i\alpha_i=0$。对任意固定的 $j$，定义
+$p_j(t)=\prod_{i\ne j}(t-\lambda_i)$（$n=1$ 时空积为 $1$）。
+由 $A\alpha_i=\lambda_i\alpha_i$，对各项有
+$p_j(A)\alpha_i=p_j(\lambda_i)\alpha_i$。将 $p_j(A)$ 作用在原线性关系上，
+所有指标 $i\ne j$ 的项都消失，留下 $c_jp_j(\lambda_j)\alpha_j=0$。
+因特征值互异，$p_j(\lambda_j)\ne0$，而 $\alpha_j\ne0$，故 $c_j=0$。
+对每个 $j$ 均成立，故 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(7)(2)}{116}
+设 $A,B$ 为 $n$ 阶矩阵，$|B|\ne0$，方程 $|A-\lambda B|=0$ 的全部根 $\lambda_1,\ldots,\lambda_n$ 互异，$\alpha_i$ 为 $(A-\lambda_iB)x=0$ 的非零解。证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+因 $B$ 可逆，分解 $A-\lambda B=B(B^{-1}A-\lambda E)$ 给出
+\[
+\det(A-\lambda B)=\det(B)\det(B^{-1}A-\lambda E).
+\]
+所以 $\lambda_1,\ldots,\lambda_n$ 是 $B^{-1}A$ 的 $n$ 个互异特征值。
+又由 $(A-\lambda_iB)\alpha_i=0$，左乘 $B^{-1}$ 得
+$B^{-1}A\alpha_i=\lambda_i\alpha_i$，且 $\alpha_i\ne0$。
+由第（1）问，$\alpha_1,\ldots,\alpha_n$ 线性无关。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(8)}{116}
+已知 $B$ 为 $n$ 阶方阵，满足 $B^2=E$，求 $B$ 的特征值的取值范围。
+\end{tcolorbox}
+\begin{solution}
+设 $Bv=\lambda v$，其中 $v\ne0$，则 $v=B^2v=\lambda^2v$，故 $\lambda^2=1$，所以 $\boxed{\lambda\in\{-1,1\}}$。两种值均可能出现，例如 $B=E$ 或 $B=-E$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(9)}{116}
+已知 $n$ 阶矩阵 $A$ 的各行元素之和均为 $a$，求 $A$ 的一个特征值。当 $k$ 为正整数时，求 $A^k$ 的每行元素之和。
+\end{tcolorbox}
+\begin{solution}
+令 $\boldsymbol1=(1,\ldots,1)^{\mathsf T}$，则 $A\boldsymbol1=a\boldsymbol1$，所以 $\boxed{a\text{ 为 }A\text{ 的特征值}}$。递推 $A^k\boldsymbol1=a^k\boldsymbol1$，表示 $A^k$ 每行元素之和均为 $\boxed{a^k}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(10)}{116}
+设 $A$ 为三阶矩阵，$\lambda_1,\lambda_2,\lambda_3$ 是其三个互异特征值，$\xi_1,\xi_2,\xi_3$ 是分别对应的特征向量。证明向量组 $\xi_1,\ A(\xi_1+\xi_2),\ A^2(\xi_1+\xi_2+\xi_3)$ 线性无关的充要条件是 $\lambda_2\lambda_3\ne0$。
+\end{tcolorbox}
+\begin{solution}
+在由 $\xi_1,\xi_2,\xi_3$ 构成的基下，这三个向量的坐标分别为 $(1,0,0)^{\mathsf T}$、$(\lambda_1,\lambda_2,0)^{\mathsf T}$、$(\lambda_1^2,\lambda_2^2,\lambda_3^2)^{\mathsf T}$。其坐标列矩阵行列式为 $\lambda_2\lambda_3^2$，非零当且仅当 $\lambda_2\lambda_3\ne0$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(11)}{116}
+设 $A$ 为 $n$ 阶实矩阵，$A\xi=\lambda\xi$、$A^{\mathsf T}\eta=\mu\eta$，其中 $\lambda,\mu$ 是不相等的实数，$\xi,\eta$ 是 $n$ 维非零列向量。证明 $\xi,\eta$ 正交。
+\end{tcolorbox}
+\begin{solution}
+$\lambda\xi^{\mathsf T}\eta=(A\xi)^{\mathsf T}\eta=\xi^{\mathsf T}A^{\mathsf T}\eta=\mu\xi^{\mathsf T}\eta$。故 $(\lambda-\mu)\xi^{\mathsf T}\eta=0$，由 $\lambda\ne\mu$ 得 $\xi^{\mathsf T}\eta=0$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(12)(1)}{116}
+设三阶矩阵 $A$ 有三个互不相同的特征值 $\lambda_1,\lambda_2,\lambda_3$，对应特征向量为 $\alpha_1,\alpha_2,\alpha_3$，令 $\beta=\alpha_1+\alpha_2+\alpha_3$。证明 $\beta,A\beta,A^2\beta$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+在特征向量基下，$\beta,A\beta,A^2\beta$ 的列坐标矩阵为 $\begin{pmatrix}1&\lambda_1&\lambda_1^2\\1&\lambda_2&\lambda_2^2\\1&\lambda_3&\lambda_3^2\end{pmatrix}$，是Vandermonde矩阵，其行列式为 $(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)\ne0$，所以三者无关。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(12)(2)}{116}
+沿用第12题条件，若 $A^3\beta=A\beta$，求 $r(A-E)$ 及 $|A+2E|$。
+\end{tcolorbox}
+\begin{solution}
+由 $A^3\beta=A\beta$ 和特征向量无关得 $\lambda_i^3=\lambda_i$，每个 $\lambda_i\in\{-1,0,1\}$。三特征值互异，恰是 $-1,0,1$。故 $A-E$ 有一个零特征值、另两个非零，所以 $\boxed{r(A-E)=2}$；且 $\boxed{|A+2E|=(1)(2)(3)=6}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(13)(1)}{116}
+设三阶矩阵 $A$ 的特征值为 $\lambda_1=1,\lambda_2=2,\lambda_3=3$，对应特征向量分别为 $\xi_1=(2,2,-1)^{\mathsf T}$、$\xi_2=(-1,2,2)^{\mathsf T}$、$\xi_3=(2,-1,2)^{\mathsf T}$；记 $\beta=(1,2,3)^{\mathsf T}$。求 $A^n\xi_1$（$n$ 为正整数）。
+\end{tcolorbox}
+\begin{solution}
+因 $A\xi_1=1\cdot\xi_1$，有 $A^n\xi_1=1^n\xi_1=\boxed{(2,2,-1)^{\mathsf T}}$。
+\end{solution}
+
+\problem{线性代数·第七章·巩固提高·解答(13)(2)}{116}
+沿用第13题条件，求 $A^n\beta$（$n$ 为正整数）。
+\end{tcolorbox}
+\begin{solution}
+直接计算得 $\xi_1^{\mathsf T}\xi_2=\xi_1^{\mathsf T}\xi_3=\xi_2^{\mathsf T}\xi_3=0$，
+且每个 $\xi_i^{\mathsf T}\xi_i=9$，故三向量构成一组正交基。
+若 $\beta=\sum_{i=1}^{3}c_i\xi_i$，则 $c_i=\xi_i^{\mathsf T}\beta/9$。三个分子依次为
+$2+4-3=3$、$-1+4+6=9$、$2-2+6=6$，所以
+$\beta=\frac13\xi_1+\xi_2+\frac23\xi_3$。
+利用 $A^n\xi_i=\lambda_i^n\xi_i$ 得
+\[
+\boxed{A^n\beta=\tfrac13(2,2,-1)^{\mathsf T}+2^n(-1,2,2)^{\mathsf T}
+     +\tfrac{2\cdot3^n}{3}(2,-1,2)^{\mathsf T}}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/118-第七章巩固选择2至解答13物理115至116页.tex

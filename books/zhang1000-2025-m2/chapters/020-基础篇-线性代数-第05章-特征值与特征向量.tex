@@ -1,0 +1,297 @@
+% >>> SOURCE chapters/线性代数/05-特征值特征向量物理47至48页-仅题目.tex
+% 原书：2025张宇1000题·数学二；原PDF物理47—50页；仅完整题干与小问，解析后置。
+\section{线性代数第5章 特征值与特征向量}
+
+\problem{线代第5章·1}{47}
+已知矩阵 $A$ 有零特征值，且
+\[AB=\begin{bmatrix}a&0&1&1\\1&a&1&0\\1&2&a&0\\a&b&0&2\end{bmatrix},\quad
+\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}=2,\]
+求 $\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因 $0$ 是矩阵 $A$ 的特征值，有 $\det A=0$，故 $\det(AB)=0$。
+将 $AB$ 按第4列展开，该列为 $(1,0,0,2)^{\mathsf T}$，
+\[
+\det(AB)=-\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}
++2\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}.
+\]
+第一个3阶行列式已知为2，故 $0=-2+2D$，所求
+$\boxed{D=1}$。
+\end{solution}
+
+\problem{线代第5章·2}{47}
+设 $A=\begin{bmatrix}3&-4&0\\4&-5&0\\a&2&-1\end{bmatrix}$。若 $A$ 的三重特征值 $\lambda$ 对应两个线性无关的特征向量，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $2$
+\item $-1$
+\item $-2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+按 $\lambda I-A$ 的第三列展开，
+\[
+\det(\lambda I-A)=(\lambda+1)[(\lambda-3)(\lambda+5)+16]
+=(\lambda+1)^3.
+\]
+故唯一特征值是 $-1$。要有两个线性无关的特征向量，
+必须且只需 $\operatorname{rank}(A+I)\le1$。在
+\[
+A+I=\begin{pmatrix}4&-4&0\\4&-4&0\\a&2&0\end{pmatrix}
+\]
+中，前两行相同且非零，所以第三行必须是第一行的倍数。
+由第二分量得倍数为 $-1/2$，第一分量给出 $a=-2$。
+此时矩阵秩恰为 $1$，特征空间维数恰为 $2$，故选 $\boxed{\mathrm D}$。
+
+当 \(a=-2\) 时，唯一独立方程为 \(x_1=x_2\)，因此
+\(\ker(A+I)=\operatorname{span}\{(1,1,0)^{\mathsf T},(0,0,1)^{\mathsf T}\}\)。
+其他 \(a\) 下，前两列上的二阶子式 \(4(a+2)\ne0\)，
+而第三列恒为零，故秩恰为 \(2\)，特征空间是一维。
+\end{solution}
+
+\problem{线代第5章·3}{47}
+已知 $P^{-1}AP=\operatorname{diag}(1,3,3)$，$\alpha_1$ 是矩阵 $A$ 属于特征值 $\lambda=1$ 的特征向量；$\alpha_2,\alpha_3$ 是矩阵 $A$ 属于特征值 $\lambda=3$ 的线性无关特征向量。则矩阵 $P$ 不可以是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $[\alpha_1,-2\alpha_2,\alpha_3]$
+\item $[\alpha_1,\alpha_2+\alpha_3,\alpha_2-2\alpha_3]$
+\item $[\alpha_1,\alpha_3,\alpha_2]$
+\item $[\alpha_1+\alpha_2,\alpha_1-\alpha_2,\alpha_3]$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 \(P=[p_1,p_2,p_3]\)。将等式写成 \(AP=P\operatorname{diag}(1,3,3)\)，
+可知 \(p_1\) 必须是特征值 \(1\) 的非零特征向量，
+\(p_2,p_3\) 必须是特征值 \(3\) 的两个线性无关特征向量。
+(A) 对 \(\alpha_2,\alpha_3\) 作非零倍乘，(C) 交换二者，均可行。
+(B) 的后两列在 \((\alpha_2,\alpha_3)\) 下的系数行列式为 \(-3\ne0\)，也可行。
+而 (D) 的第一列 \(p_1=\alpha_1+\alpha_2\) 满足
+\((A-I)p_1=2\alpha_2\ne0\)，因此不能用作 \(P\)。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线代第5章·4}{47}
+设向量组 $\alpha,A\alpha,A^2\alpha$ 线性无关，其中 $A$ 为 $3$ 阶矩阵，$\alpha$ 为 $3$ 维非零列向量，且 $A^3\alpha=3A\alpha-2A^2\alpha$。求 $A$ 的特征值。
+\end{tcolorbox}
+\begin{solution}
+由 $\alpha,A\alpha,A^2\alpha$ 线性无关知它们构成 $\mathbb R^3$ 的一组基。
+由 $A^3\alpha=3A\alpha-2A^2\alpha$，在这组基下
+\[
+[A]=\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}
+\]
+（列依次为 $A\alpha,A^2\alpha,A^3\alpha$ 的坐标）。
+其特征多项式为
+$\lambda(\lambda^2+2\lambda-3)=\lambda(\lambda-1)(\lambda+3)$。
+故特征值为 $\boxed{0,1,-3}$。
+\end{solution}
+
+\problem{线代第5章·5}{47}
+设
+$A=\begin{bmatrix}-3&0&0\\0&-1&2\\0&2&2\end{bmatrix}$，
+$B=\begin{bmatrix}0&3&0\\3&0&0\\0&0&k\end{bmatrix}$。
+若 $A$ 与 $B$ 合同但不相似，则常数 $k$ 的取值范围为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $k>0$ 且 $k\ne2$
+\item $k>0$ 且 $k\ne3$
+\item $k<0$ 且 $k\ne-2$
+\item $k<0$ 且 $k\ne-3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+$A$ 为实对称矩阵，其特征值为
+$-3$ 及子块 $\begin{pmatrix}-1&2\\2&2\end{pmatrix}$ 的特征值 $-2,3$，
+故惯性为一正二负。$B$ 特征值为 $-3,3,k$；
+按 Sylvester 惯性定律，$A,B$ 合同当且仅当 $k<0$。
+两者均为对称矩阵，可相似当且仅当特征值多重集相同，
+即 $k=-2$。
+所以合同但不相似要求 $\boxed{k<0,\ k\ne-2}$，选 $\mathrm C$。
+\end{solution}
+
+\problem{线代第5章·6}{47}
+设 $A$ 是 $3$ 阶矩阵，将 $A$ 的第 $2$ 列加到第 $3$ 列得矩阵 $B$，再将 $B$ 的第 $3$ 行的 $-1$ 倍加到第 $2$ 行得
+\[\begin{bmatrix}1&1&0\\0&2&0\\0&2&a\end{bmatrix},\]
+其中 $a$ 为常数，则 $A$ 的特征值为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1,2,a$
+\item $1,2,-2$
+\item $1,-1,2$
+\item $1,a,-a$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(E_{23}\) 为仅在第 \(2\) 行第 \(3\) 列为 \(1\) 的矩阵单位。
+将第 \(2\) 列加至第 \(3\) 列即右乘 \(C=I+E_{23}\)；
+再将第 \(3\) 行的负一倍加至第 \(2\) 行即左乘 \(R=I-E_{23}\)。
+由于 \(E_{23}^2=O\)，有 \(R=C^{-1}\)，故题给最终矩阵 \(F=C^{-1}AC\) 与 \(A\) 相似。
+沿 \(F\) 的第一列展开得到
+\[
+\det(\lambda I-F)=(\lambda-1)(\lambda-2)(\lambda-a).
+\]
+所以 \(A\) 的特征值按重数为 \(\boxed{1,2,a}\)，选 A。
+\end{solution}
+
+\problem{线代第5章·7}{47}
+下列矩阵中，不能相似对角化的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{bmatrix}1&2&-1\\2&0&1\\-1&1&0\end{bmatrix}$
+\item $\begin{bmatrix}3&2&1\\0&2&1\\0&0&0\end{bmatrix}$
+\item $\begin{bmatrix}2&0&0\\0&2&0\\1&0&1\end{bmatrix}$
+\item $\begin{bmatrix}0&0&0\\1&2&0\\0&1&2\end{bmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A) 为实对称矩阵，可正交对角化。(B) 为上三角矩阵，三个特征值 \(3,2,0\) 互异。
+(C) 的特征值为 \(2,2,1\)，且减去 \(2I\) 后只剩第三行
+\((1,0,-1)\)，故特征值 \(2\) 的几何重数为 \(2\)，可以对角化。
+(D) 的特征值为 \(0,2,2\)，而
+\[
+D-2I=\begin{pmatrix}-2&0&0\\1&0&0\\0&1&0\end{pmatrix}
+\]
+的秩为 \(2\)，所以特征值 \(2\) 的几何重数为 \(1\)，小于其代数重数 \(2\)。
+故不能相似对角化的是 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线代第5章·8}{48}
+设 $A$ 为 $2$ 阶矩阵，$\alpha=\begin{bmatrix}1\\0\end{bmatrix}$ 是方程组 $Ax=0$ 的解，$\beta=\begin{bmatrix}1\\1\end{bmatrix}$ 是方程组 $Ax=\beta$ 的解，求矩阵 $A$。
+\end{tcolorbox}
+\begin{solution}
+设 $A$ 的两列为 $c_1,c_2$。因
+$A(1,0)^{\mathsf T}=0$，得 $c_1=0$；
+又 $\beta=(1,1)^{\mathsf T}$ 本身是 $Ax=\beta$ 的解，
+即 $A(1,1)^{\mathsf T}=\beta$，故 $c_1+c_2=\beta$。
+因此 $\boxed{A=\begin{pmatrix}0&1\\0&1\end{pmatrix}}$。
+\end{solution}
+
+\problem{线代第5章·9}{48}
+已知 $A$ 为 $2$ 阶方阵，可逆矩阵 $P=[\alpha,\beta]$ 使得
+$P^{-1}AP=\begin{bmatrix}1&0\\0&2\end{bmatrix}$。若 $Q=[\beta,\alpha]$，求 $Q^{-1}A^*Q$。
+\end{tcolorbox}
+\begin{solution}
+$P=[\alpha,\beta]$ 使 $P^{-1}AP=\operatorname{diag}(1,2)$。
+对2阶可逆矩阵有 $A^*=(\det A)A^{-1}=2A^{-1}$，
+因此 $P^{-1}A^*P=\operatorname{diag}(2,1)$。
+$Q=[\beta,\alpha]$ 只交换基向量顺序，故
+\[
+\boxed{Q^{-1}A^*Q=\operatorname{diag}(1,2)}.
+\]
+\end{solution}
+
+\problem{线代第5章·10}{48}
+已知 $1$ 与 $-1$ 是矩阵
+$A=\begin{bmatrix}3&1&-2\\-a&-1&a\\4&1&-3\end{bmatrix}$
+的特征值，若矩阵 $A$ 可相似对角化，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-1$
+\item $0$
+\item $1$
+\item $2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+$\operatorname{tr}A=-1$，且已知 $1,-1$ 是特征值，
+所以剩余一个按重数计的特征值为 $-1$。
+要相似对角化，$-1$ 的特征空间须为二维，即 $r(A+I)=1$。
+而
+\[
+A+I=\begin{pmatrix}4&1&-2\\-a&0&a\\4&1&-2\end{pmatrix}.
+\]
+若 $a\ne0$，第二行非零且不与第一行成比例，秩为 $2$；
+若 $a=0$，仅第一及第三行相同非零，秩为 $1$。
+此时 $-1$ 的一组特征向量为 $(1,-4,0)^{\mathsf T}$、
+$(0,2,1)^{\mathsf T}$；$1$ 的特征向量可取 $(1,0,1)^{\mathsf T}$。
+三者线性无关，确可用于对角化。因此 $\boxed{a=0}$，选 B。
+\end{solution}
+
+\problem{线代第5章·11}{48}
+已知 $A=\begin{bmatrix}1&-1&-a\\2&a&-2\\-a&-1&1\end{bmatrix}$。求 $A$ 的特征值，并讨论 $A$ 可否相似对角化。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=\lambda-1\)。按 \(\lambda I-A\) 的第二行展开得
+\[
+\det(\lambda I-A)=(\lambda-a)(u^2-a^2)
+=(\lambda-a)(\lambda-a-1)(\lambda+a-1).
+\]
+这里第一、三列对应的另外两项分别为 \(2(u-a)\) 和 \(-2(u-a)\)，相互抵消。
+故特征值为 \(\boxed{a,\ a+1,\ 1-a}\)。
+只有 \(a=0\) 或 \(a=\tfrac12\) 会出现重根；其他实数 \(a\) 对应三个互异的特征值，
+因而可对角化。对两种重根情形：
+\begin{itemize}
+\item \(a=0\) 时，重根是 \(1\)。\((A-I)x=0\) 依次给出 \(x_2=0\) 及 \(x_1=x_3\)。
+\item \(a=\tfrac12\) 时，重根是 \(\tfrac12\)。
+\((A-\tfrac12 I)x=0\) 的第二式给出 \(x_1=x_3\)，第一式遂给出 \(x_2=0\)。
+\end{itemize}
+两种情形重根的特征空间均只有一维，故均不能对角化。
+因此可相似对角化的充要条件为 \(\boxed{a\notin\{0,\tfrac12\}}\)。
+\end{solution}
+
+\problem{线代第5章·12(1)}{48}
+已知矩阵
+$A=\begin{bmatrix}1&1&1&1\\1&1&1&1\\2&1&0&-1\\-1&0&1&2\end{bmatrix}$，
+$B=\begin{bmatrix}1&1\\1&1\\0&1\\1&0\end{bmatrix}$，
+且 $A=BC$。求矩阵 $C$。
+\end{tcolorbox}
+\begin{solution}
+题给 $B$ 的两列线性无关，故 $A=BC$ 的 $C$ 唯一。
+逐列解 $Bc_j=A_j$（亦可左乘 $(B^{\mathsf T}B)^{-1}B^{\mathsf T}$）
+得到
+\[
+\boxed{C=\begin{pmatrix}-1&0&1&2\\2&1&0&-1\end{pmatrix}}.
+\]
+在此矩阵左侧乘原 $B$，即可逐列还原题中 $A$ 的四列。
+\end{solution}
+
+\problem{线代第5章·12(2)}{48}
+在第12题条件下，计算 $A^{10}$。
+\end{tcolorbox}
+\begin{solution}
+对题给 $A$ 计算得特征多项式
+$\lambda^2(\lambda-1)(\lambda-3)$，且 $r(A)=2$，故
+特征值0的特征空间维数2；另外两个单根分别为1、3。
+因而 $A$ 可对角化，最小多项式整除
+$\lambda(\lambda-1)(\lambda-3)$。
+对 $n\ge1$ 由 Lagrange 插值得
+\[
+A^n=3^n\frac{A(A-I)}6-\frac{A(A-3I)}2.
+\]
+在 $n=10$ 时化简可得
+\[
+\boxed{A^{10}=
+\begin{pmatrix}
+19683&19683&19683&19683\\
+19683&19683&19683&19683\\
+19684&19683&19682&19681\\
+-1&0&1&2
+\end{pmatrix}}.
+\]
+\textbf{复核。}由 $A=BC$ 有 $A^n=B(CB)^{n-1}C$。
+这里 $CB=\begin{pmatrix}1&0\\2&3\end{pmatrix}$。
+归纳得 $(CB)^k=\begin{pmatrix}1&0\\3^k-1&3^k\end{pmatrix}$；
+取 $k=9$，在两侧分别乘 $B$、$C$，即得上述各项。
+
+特征多项式可从分解 \(A=BC\) 直接推出。
+\(B\) 列满秩，\(CB\) 可逆，因此 \(C\) 行满秩，
+且若 \(Bz\in\ker C\)，则 \(CBz=0\) 推出 \(z=0\)。
+所以 \(\mathbb R^4=\operatorname{im}B\oplus\ker C\)，两子空间都为二维。
+\(A\) 在 \(\ker C\) 上为零，在 \(\operatorname{im}B\) 上满足 \(A(Bz)=B(CB)z\)，
+故在后一个子空间以 \(B\) 的两列为基时表示矩阵就是 \(CB\)。
+由此得到 \(\det(\lambda I-A)=\lambda^2(\lambda-1)(\lambda-3)\)。
+\end{solution}
+
+\problem{线代第5章·13}{48}
+设 $A$ 为 $3$ 阶实对称矩阵，已知 $A$ 的每行元素之和为 $3$，且有二重特征值 $\lambda_1=\lambda_2=1$。求 $A$ 的全部特征值、特征向量，并求 $A^n$。
+\end{tcolorbox}
+\begin{solution}
+设 $e=(1,1,1)^{\mathsf T}$。每行元素之和为3，故 $Ae=3e$。
+已知另两个特征值为1，且实对称矩阵可正交对角化，所以全体特征值为
+$\boxed{3,1,1}$。
+特征值3的特征空间为 $\operatorname{span}\{e\}$；
+因不同特征值的特征向量正交，
+特征值1的特征空间为
+$\{x:x_1+x_2+x_3=0\}$。
+相应正交投影 $P_3=ee^{\mathsf T}/3=J/3$，
+故 $A=I+2J/3$，并且
+\[
+\boxed{A^n=I+\frac{3^n-1}{3}J},\quad n\ge0,
+\]
+其中 $J$ 为全1矩阵。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/05-特征值特征向量物理47至48页-仅题目.tex

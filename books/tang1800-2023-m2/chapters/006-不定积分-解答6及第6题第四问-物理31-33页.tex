@@ -1,0 +1,60 @@
+% 原书：2023 汤家凤接力题典1800·数学二；物理页31、33；基础解答6（4）按原印校勘分母。
+\section{不定积分：漏录原题}
+\problem{不定积分入门解答6}{31}
+设 $\dfrac{\sin x}{x}$ 为 $f(x)$ 的一个原函数，求
+$\displaystyle\int f'(2x-1)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+题设 \(F(t)=\sin t/t\) 是 \(f(t)\) 的一个原函数，
+所以 \(f(t)=F'(t)\)。
+令 \(u=2x-1\)，则
+\[
+\int f'(2x-1)\,dx
+=\frac12 f(2x-1)+C
+=\frac12 F'(2x-1)+C.
+\]
+由于
+\[
+F'(u)=\frac{u\cos u-\sin u}{u^2}\qquad(u\ne0),
+\]
+得到
+\[
+\boxed{
+\int f'(2x-1)\,dx
+=\frac{(2x-1)\cos(2x-1)-\sin(2x-1)}
+{2(2x-1)^2}+C.}
+\]
+原印的 $F(t)=\sin t/t$ 在 $t=0$ 无定义，故上述答案按题面在
+$x=1/2$ 两侧各自成立。若将 $F$ 光滑延拓为 $F(0)=1$，
+则由正弦幂级数
+\(F(t)=\sum_{k=0}^{\infty}(-1)^k t^{2k}/(2k+1)!\)，
+可知延拓函数在 \(0\) 附近可逐项求导，\(f(0)=F'(0)=0\)。
+相应的 \(\frac12 f(2x-1)+C\) 在 \(x=1/2\) 取值 \(C\)，
+由链式法则其导数在该点仍等于 \(f'(2x-1)\)。
+\end{solution}
+
+\problem{不定积分基础解答6（4）}{33}
+计算不定积分
+\[
+\int\frac{\mathrm dx}{\sin x\cos^4x}.
+\]
+\end{tcolorbox}
+\begin{solution}
+在 \(\sin x\cos x\ne0\) 的各个连通区间内，令 \(u=\sec x\)，则
+$\mathrm du=\sin x\,\mathrm dx/\cos^2x$，且 $u^2-1=\tan^2x$。因此
+\[
+\begin{aligned}
+\int\frac{\mathrm dx}{\sin x\cos^4x}
+ &=\int\frac{u^4}{u^2-1}\,\mathrm du\\
+ &=\int\left(u^2+1+\frac{1}{u^2-1}\right)\mathrm du.
+\end{aligned}
+\]
+对最后一项作部分分式分解，得
+\[
+\boxed{\frac{\sec^3x}{3}+\sec x+
+\frac12\ln\left|\frac{\sec x-1}{\sec x+1}\right|+C}.
+\]
+检验：将框内表达式视为 \(u\) 的函数，导数是
+\(u^2+1+1/(u^2-1)=u^4/(u^2-1)\)。
+再乘 \(\mathrm du/\mathrm dx=\sin x/\cos^2x\)，恰得 \(1/(\sin x\cos^4x)\)。
+\end{solution}

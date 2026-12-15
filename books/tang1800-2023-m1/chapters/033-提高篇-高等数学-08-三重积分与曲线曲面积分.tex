@@ -1,0 +1,572 @@
+% 原书目录：提高篇 / 高等数学 / 第8章
+\section{提高篇·高等数学·第8章：三重积分与曲线曲面积分（续录与历史补录）}
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页137
+% >>> SOURCE chapters/高等数学/171-提高篇三重曲线积分-填空1至6物理137页.tex
+% !TeX encoding = UTF-8
+\subsection{提高篇第八章：三重积分与曲线曲面积分——填空1--6（物理137页）}
+\problem{高数·提高篇·第八章·填空(1)}{137}
+设连续函数 \(f\) 满足 \(f(0)=0\)，
+\(\displaystyle F(t)=\iiint_{\Omega_t}[z^2+f(x^2+y^2)]\,dx\,dy\,dz\)，
+其中 \(\Omega_t=\{(x,y,z):x^2+y^2\le t^2,\ 0\le z\le1\}\)。
+求 \(\displaystyle\lim_{t\to0^+}F(t)/t^2\)。
+\end{tcolorbox}
+\begin{solution}
+将积分分开：
+\(\iiint_{\Omega_t}z^2\,dV=\pi t^2\int_0^1z^2dz=\pi t^2/3\)。
+由 \(f\) 在零点连续且 \(f(0)=0\)，
+\(\sup_{0\le r^2\le t^2}|f(r^2)|\to0\)，
+故另一项绝对值不超过
+\(\pi t^2\sup_{0\le u\le t^2}|f(u)|=o(t^2)\)。
+极限为 \(\boxed{\pi/3}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(2)}{137}
+求曲面 \((x-z)^2+4(y-z)^2=z\sin^2z\) 在 \(z=0\) 与 \(z=\pi\) 之间围成的体积。
+\end{tcolorbox}
+\begin{solution}
+固定 \(z\in[0,\pi]\)，截面为中心 \((z,z)\) 的椭圆，
+半轴 \(\sqrt z\sin z\) 与 \(\sqrt z\sin z/2\)；
+面积为 \(A(z)=\pi z\sin^2z/2\)。
+于是
+\[
+V=\frac\pi2\int_0^\pi z\sin^2z\,dz
+=\frac\pi2\cdot\frac{\pi^2}{4}
+=\boxed{\frac{\pi^3}{8}}.
+\]
+积分用 \(z\mapsto\pi-z\) 对称性或分部积分求得。
+由 $\sin^2(\pi-z)=\sin^2z$，两次写积分取平均得 $\int_0^\pi z\sin^2z\,dz=(\pi/2)\int_0^\pi\sin^2z\,dz=\pi^2/4$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(3)}{137}
+设 \(f\) 连续，\(A=\int_0^1f(x)\,dx\)，求
+\(\displaystyle\int_0^1dx\int_0^xdy\int_0^yf(x)f(y)f(z)\,dz\)。
+\end{tcolorbox}
+\begin{solution}
+三重积分的区域为 \(0\le z\le y\le x\le1\)，是单位立方体按三个坐标排序分成的六个全等单纯形之一。
+被积函数 \(f(x)f(y)f(z)\) 对置换三个坐标不变，
+故该积分是立方体积分的 \(1/6\)：
+\[
+\boxed{\frac16\left(\int_0^1f(t)\,dt\right)^3=\frac{A^3}{6}}.
+\]
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(4)}{137}
+设 \(L\) 为从 \(A(0,-1,1)\) 到 \(B(1,0,2)\) 的直线段，求
+\(\displaystyle\int_L(x+y+z)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+参数化 \(r(t)=(t,t-1,t+1)\)，\(0\le t\le1\)，
+则 \(x+y+z=3t,\ ds=\sqrt3\,dt\)。
+故 \(\boxed{\int_0^1 3\sqrt3\,t\,dt=3\sqrt3/2}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(5)}{137}
+设 \(L\) 是球面 \(x^2+y^2+z^2=a^2\) 与平面 \(x+y+z=0\) 的交线，求
+\(\displaystyle\int_L(x^2+2y^2+z)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+设 $R=|a|>0$，取平面的标准正交基
+$e_1=(1,-1,0)/\sqrt2$、$e_2=(1,1,-2)/\sqrt6$。
+交线参数式为 $R(e_1\cos t+e_2\sin t)$（$0\le t\le2\pi$），故 $ds=R\,dt$。
+由 $\int_0^{2\pi}\cos t\sin t\,dt=0$ 及 $\int_0^{2\pi}\cos^2 t\,dt=\int_0^{2\pi}\sin^2t\,dt=\pi$，
+分别有 $\int_L x^2\,ds=\int_L y^2\,ds=2\pi R^3/3$。
+再由中心对称 $\int_Lz\,ds=0$，故答案为 $\boxed{2\pi |a|^3}$。
+$a=0$ 时弧长为零，极限值也为零。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(6)}{137}
+设 \(L:(x^2+y^2)^2=a^2(x^2-y^2)\ (a>0)\)，求
+\(\displaystyle\int_L|y|\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+极坐标 \(x=r\cos\theta,\ y=r\sin\theta\) 下，
+\(r^2=a^2\cos2\theta\)。
+右瓣取 \(-\pi/4\le\theta\le\pi/4\)，
+\(r=a\sqrt{\cos2\theta}\)，
+\[
+ds=\sqrt{r^2+(dr/d\theta)^2}\,d\theta
+=\frac{a}{\sqrt{\cos2\theta}}\,d\theta.
+\]
+于是 \(|y|\,ds=a^2|\sin\theta|\,d\theta\)。
+左右两瓣相同，故
+\[
+\int_L|y|\,ds
+=2a^2\int_{-\pi/4}^{\pi/4}|\sin\theta|\,d\theta
+=4a^2(1-\cos\tfrac\pi4)
+=\boxed{(4-2\sqrt2)a^2}.
+\]
+原点是两瓣相接的结点。靠近 $\theta=\pm\pi/4$ 时弧长密度至多为边界角距的 $-1/2$ 次幂，故弧长可积；截去端点角邻域再取极限即可。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/171-提高篇三重曲线积分-填空1至6物理137页.tex
+% >>> SOURCE chapters/高等数学/172-提高篇三重曲线积分-填空选择解答物理138页.tex
+% !TeX encoding = UTF-8
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页138
+\subsection{提高篇第八章：三重积分、曲线曲面积分——填空7--9、选择1--5及解答1--2（物理138页）}
+\problem{高数·提高篇·第八章·填空(7)}{138}
+设向量场 \(\mathbf A=(2x^3yz,\,-x^2y^2z,\,-x^2yz^2)\)，求散度 \(\operatorname{div}\mathbf A\) 在 \(M(1,1,2)\) 沿方向 \(\ell=(2,2,-1)\) 的方向导数。
+\end{tcolorbox}
+\begin{solution}
+先算散度：
+\(\operatorname{div}\mathbf A=6x^2yz-2x^2yz-2x^2yz=2x^2yz\)。
+故 \(\nabla(\operatorname{div}\mathbf A)=(4xyz,2x^2z,2x^2y)\)，
+在 \(M\) 为 \((8,4,2)\)。
+方向单位向量 \(\hat\ell=(2,2,-1)/3\)，
+方向导数为
+\(\boxed{(8,4,2)\cdot(2,2,-1)/3=22/3}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(8)}{138}
+设 \(L\) 为从 \((0,0)\) 到 \((2,0)\) 的有向抛物线弧 \(y=x(2-x)\)，求
+\(\displaystyle\int_L(ye^x-e^{-y}+y)\,dx+(xe^{-y}+e^x)\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+将一形式拆成全微分与剩余项：
+\[
+(ye^x-e^{-y}+y)\,dx+(xe^{-y}+e^x)\,dy
+=d(ye^x-xe^{-y})+y\,dx.
+\]
+端点处 \(ye^x-xe^{-y}\) 的差为 \(-2-0=-2\)。
+又 \(\int_L y\,dx=\int_0^2x(2-x)\,dx=4/3\)。
+因此积分为 \(\boxed{-2/3}\)。
+特别注意原题指数是 \(e^{-y}\)，不能误抄为 \(e^y\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·填空(9)}{138}
+设 \(f\) 连续可导，且 \(\int_0^4f(u)\,du=2\)。
+\(L\) 是半圆周 \(y=\sqrt{2x-x^2}\) 从 \((0,0)\) 到 \((2,0)\) 的有向弧，
+求 \(\displaystyle I=\int_L f(x^2+y^2)(x\,dx+y\,dy)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x^2+y^2\)，则 \(du=2(x\,dx+y\,dy)\)。
+弧上起点 \(u=0\)，终点 \(u=4\)，所以
+\(\displaystyle I=\frac12\int_0^4f(u)\,du=\boxed{1}\)。
+该一形式为全微分，结果与具体路径无关。
+\end{solution}
+
+\problem{高数·提高篇·第八章·选择(1)}{138}
+设 \(\Omega\) 为圆锥 \(z=\sqrt{x^2+y^2}\) 与平面 \(z=2\) 所围成的均匀立体，质心 \((0,0,\bar z)\) 的 \(\bar z\) 为何？选项：(A) \(1/2\)；(B) \(1\)；(C) \(3/2\)；(D) \(5/4\)。
+\end{tcolorbox}
+\begin{solution}
+水平截面积 \(A(z)=\pi z^2\ (0\le z\le2)\)。
+质心高度
+\[
+\bar z=\frac{\int_0^2 zA(z)\,dz}{\int_0^2A(z)\,dz}
+=\frac{\pi\cdot4}{\pi\cdot8/3}
+=\boxed{\frac32},
+\]
+故选 \(\boxed{\text{C}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·选择(2)}{138}
+设场 \(\mathbf A=(x^3+2y,\ y^3+2z,\ z^3+2x)\)，
+\(S:x^2+y^2+z^2=2z\) 取内侧，求穿过 \(S\) 的通量。
+选项：(A) \(32\pi\)；(B) \(-32\pi\)；(C) \(32\pi/5\)；(D) \(-32\pi/5\)。
+\end{tcolorbox}
+\begin{solution}
+散度 \(\nabla\cdot\mathbf A=3(x^2+y^2+z^2)\)。
+球体中心 \((0,0,1)\)，半径1。
+平移 \(z=w+1\)，对称性消去 \(2w\)：
+\[
+\iiint_\Omega(x^2+y^2+z^2)\,dV
+=\iiint_{B_1}(x^2+y^2+w^2+1)\,dV
+=\frac{4\pi}{5}+\frac{4\pi}{3}.
+\]
+外向通量为 \(3(4\pi/5+4\pi/3)=32\pi/5\)；
+题取内侧，故 \(\boxed{-32\pi/5}\)，选 \(\boxed{\text{D}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·选择(3)}{138}
+设 \(L:x^{2/3}+y^{2/3}=2^{2/3}\)，求
+\(\displaystyle\int_L(x^{4/3}+x^{2/3}y^{2/3})\,ds\)。
+选项：(A) \(3\sqrt[3]2\)；(B) \(6\sqrt[3]2\)；(C) \(9\sqrt[3]2\)；(D) \(12\sqrt[3]2\)。
+\end{tcolorbox}
+\begin{solution}
+由曲线方程，被积式
+\(x^{2/3}(x^{2/3}+y^{2/3})=2^{2/3}x^{2/3}\)。
+参数化 \(x=2\cos^3t,\ y=2\sin^3t,\ 0\le t\le2\pi\)，
+有 \(ds=6|\sin t\cos t|\,dt\)，
+\(x^{2/3}=2^{2/3}\cos^2t\)。
+利用四象限对称：
+\[
+I=6\cdot2^{4/3}\cdot4\int_0^{\pi/2}\cos^3t\sin t\,dt
+=6\cdot2^{4/3}
+=\boxed{12\sqrt[3]2},
+\]
+选 \(\boxed{\text{D}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·选择(4)}{138}
+设 \(L\) 是从 \(A(2,0)\) 沿 \(y=\sqrt{2x-x^2}\) 到 \(O(0,0)\) 的有向弧。
+在 \(P(x,y)\) 处力 \(\mathbf F\) 的大小为 \(\sqrt{x^2+y^2}\)，方向与 \(\overrightarrow{OP}\) 垂直且与 \(y\) 轴夹锐角。
+求力做的功。选项：(A) \(\pi/2\)；(B) \(-\pi/2\)；(C) \(\pi\)；(D) \(-\pi\)。
+\end{tcolorbox}
+\begin{solution}
+由于弧上 \(x>0\)，垂直于 \((x,y)\) 且向上分量为正的力为
+\(\mathbf F=(-y,x)\)，其模正好为 \(\sqrt{x^2+y^2}\)。
+故功为 \(\int_L(-y\,dx+x\,dy)=\int_Lr^2\,d\theta\)。
+极坐标下圆周 \(r=2\cos\theta\)，路径从 \(\theta=0\) 到 \(\pi/2\)，
+所以
+\[
+W=\int_0^{\pi/2}4\cos^2\theta\,d\theta=\boxed{\pi},
+\]
+选 \(\boxed{\text{C}}\)。
+给定方向在弧内部明确。在 $A$ 处，极限力方向恰沿正 $y$ 轴，与正向的夹角为零；在 $O$ 处力的模为零，方向未定。两点对曲线积分无贡献，按内部力的连续延拓计算即可。
+\end{solution}
+
+\problem{高数·提高篇·第八章·选择(5)}{138}
+设 \(\Sigma\) 是锥面 \(z=\sqrt{x^2+y^2}\) 被柱面 \(x^2+y^2=2x\) 截得的部分，求
+\(\displaystyle\iint_\Sigma(x^2+xy)\,dS\)。
+选项：(A) \(5\sqrt2\pi/4\)；(B) \(5\pi/4\)；(C) \(3\sqrt2\pi/4\)；(D) \(3\pi/4\)。
+\end{tcolorbox}
+\begin{solution}
+锥面图形 \(z=\sqrt{x^2+y^2}\) 除顶点外有
+\(dS=\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\sqrt2\,dx\,dy\)。
+投影域 \(D:(x-1)^2+y^2\le1\)。
+关于 \(y=0\) 对称，\(\iint_Dxy=0\)。
+令 \(u=x-1\)，
+\(\iint_Dx^2=\iint_{u^2+y^2\le1}(u+1)^2=\pi/4+\pi=5\pi/4\)。
+故积分为 \(\boxed{5\sqrt2\pi/4}\)，选 \(\boxed{\text{A}}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(1)}{138}
+设 \(\Omega=\{(x,y,z):x^2+y^2+z^2\le2z\}\)，求
+\(\displaystyle\iiint_\Omega(x+x^2\sin y+z)\,dV\)。
+\end{tcolorbox}
+\begin{solution}
+球心为 \((0,0,1)\)，半径1。
+区域关于 \(x\mapsto-x\) 对称，故 \(\iiint_\Omega x\,dV=0\)；
+关于 \(y\mapsto-y\) 对称，故 \(\iiint_\Omega x^2\sin y\,dV=0\)。
+由球心对称性，\(z\) 在球体的平均值为1，球体积为 \(4\pi/3\)，
+所以 \(\boxed{I=4\pi/3}\)。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(2)}{138}
+设 \(\Omega\) 由圆锥 \(z=\sqrt{x^2+y^2}\) 与上半球面 \(z=\sqrt{2-x^2-y^2}\) 围成，
+求 \(\displaystyle\iiint_\Omega(x^2z+x\sin^2y)\,dV\)。
+\end{tcolorbox}
+\begin{solution}
+两曲面交于 \(r=1,z=1\)。
+区域关于 \(x\mapsto-x\) 对称，\(x\sin^2y\) 为奇函数，积分为零。
+取柱坐标 \(x=r\cos\theta\)，
+\(0\le r\le1,\ r\le z\le\sqrt{2-r^2}\)：
+\[
+I=\int_0^{2\pi}\cos^2\theta\,d\theta
+\int_0^1r^3\,dr\int_r^{\sqrt{2-r^2}}z\,dz
+=\pi\int_0^1r^3(1-r^2)\,dr
+=\boxed{\frac{\pi}{12}}.
+\]
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/172-提高篇三重曲线积分-填空选择解答物理138页.tex
+% >>> SOURCE chapters/高等数学/173-提高篇曲线曲面积分-解答精选物理139至140页.tex
+% !TeX encoding = UTF-8
+
+% 来源：012-提高篇第九章-无穷级数解答5-物理141页.tex，源PDF物理页138
+\subsection{三重积分：原PDF物理138—139页跨页解答(3)}
+
+\problem{高数·提高篇·第八章·解答(3)}{138--139}
+设 \(f(x)\) 连续，\(F(t)=\iiint_V\bigl[z^2+f(x^2+y^2)\bigr]\,dV\)，其中
+\[
+V=\{(x,y,z)\mid x^2+y^2\le t^2,\quad 0\le z\le h\}
+\quad(t>0).
+\]
+求 \(\displaystyle\lim_{t\to0^+}\frac{F(t)}{t^2}\)。
+\end{tcolorbox}
+\begin{solution}
+若 $h>0$，按柱坐标分离 $z$ 与径向变量，得
+\[
+F(t)=\frac{\pi h^3}{3}t^2+2\pi h\int_0^t f(r^2)r\,dr
+=\frac{\pi h^3}{3}t^2+\pi h\int_0^{t^2}f(u)\,du .
+\]
+因 $f$ 在零点连续，最后积分为 $t^2 f(0)+o(t^2)$，
+所以 $\boxed{\lim_{t\downarrow0}F(t)/t^2=\pi[h^3/3+hf(0)]}$。
+若 $h=0$，区域退化，二者都为零；若允许 $h<0$，题中不等式 $0\le z\le h$ 所给区域为空。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/224-历史缺项严审-三重积分解答3物理138至139页.tex
+% >>> SOURCE chapters/高等数学/225-历史缺项严审-中值定理解答9_11_13_15物理121页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理121页（印刷117页）：中值定理提高篇解答9/11/13/15/16漏题。
+
+% 来源：011-提高篇第八章-三重积分与曲线曲面积分-填空1-6-物理137页.tex，源PDF物理页139
+\subsection{提高篇第八章：曲线、曲面积分——解答题精选（原PDF物理139--140页）}
+
+\problem{高数·提高篇·第八章·解答(4)}{139}
+设 $\Omega:x^2+y^2+z^2\le1$，证明
+$\displaystyle\frac{4\sqrt[3]{2}\pi}{3}\le
+\iiint_\Omega\sqrt[3]{x+2y-2z+5}\,dx\,dy\,dz\le\frac{8\pi}{3}$。
+\end{tcolorbox}
+\begin{solution}
+由柯西不等式，$|x+2y-2z|\le\sqrt{1+4+4}\sqrt{x^2+y^2+z^2}\le3$。
+故 $2\le x+2y-2z+5\le8$，开立方根得
+$\sqrt[3]2\le\sqrt[3]{x+2y-2z+5}\le2$。
+单位球体积为 $4\pi/3$，逐点积分即得所证两端界。
+在开单位球内 $|x+2y-2z|<3$，因此两个点态界在正测度集合上严格。题设的两个弱不等式均可加强为严格不等式。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(5)}{139}
+$f(x,y,z)$ 连续；$\Sigma$ 为 $2z=x^2+y^2$ 位于 $z=2$ 与 $z=8$ 之间部分的上侧。计算
+$\displaystyle\iint_\Sigma[yf+x]\,dy\,dz+[xf+y]\,dz\,dx+[2xyf+z]\,dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+取 $z=(x^2+y^2)/2$，投影域 $D:4\le x^2+y^2\le16$。
+上侧有有向面积元 $(dy\,dz,dz\,dx,dx\,dy)=(-x,-y,1)\,dx\,dy$。
+因此通量被积式为
+$-x(yf+x)-y(xf+y)+(2xyf+z)=z-x^2-y^2=-(x^2+y^2)/2$，
+所有含 $f$ 项严格抵消。极坐标计算
+$-\frac12\int_0^{2\pi}\int_2^4r^3\,dr\,d\theta
+=-\frac\pi4(4^4-2^4)=\boxed{-60\pi}$。
+上向面积向量由 $\partial_x(x,y,z)\times\partial_y(x,y,z)=(-x,-y,1)$ 得到。特别是 $dz\,dx$ 是循环顺序的第二分量，系数 $-y$，不能换作 $dx\,dz$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(6)}{139}
+设
+\[
+\int_{(0,0)}^{(t,t^2)} f(x,y)\,dx+x\cos y\,dy=t^2,
+\]
+其中 \(f\) 有一阶连续偏导数，求 \(f(x,y)\)。
+\end{tcolorbox}
+\begin{solution}
+若端点积分按任意路径均成立理解，则对某条从原点到 \((t,t^2)\) 的路径插入任意闭曲线，积分值不变。由格林公式及连续性得 \(f_y=\cos y\)。于是 \(f(x,y)=\sin y+g(x)\)，该一形式为
+\[
+d(x\sin y)+g(x)\,dx.
+\]
+端点等式变成 \(t\sin(t^2)+\int_0^t g(x)\,dx=t^2\)。两边求导，
+\[
+\boxed{f(x,y)=\sin y+2x-\sin(x^2)-2x^2\cos(x^2)}.
+\]
+对应的势函数为 \(x\sin y+x^2-x\sin(x^2)\)，可直接核对。
+如果原印积分只指沿抛物线 \(y=x^2\)，则只能求出 \(f(x,x^2)\)。例如在上述解中加上 \(y-x^2\) 仍满足沿该曲线的积分等式，故这种读法下无法唯一确定整个平面上的 \(f\)。
+
+沿抛物线读法还可给出全部解。用 \(x\) 参数化，有
+\(\int_0^t[f(x,x^2)+2x^2\cos(x^2)]\,dx=t^2\)，对 \(t\) 求导即得
+\(f(x,x^2)=2x-2x^2\cos(x^2)\)。
+故所有满足该读法的 \(C^1\) 函数恰为
+\(f(x,y)=2x-2x^2\cos(x^2)+h(x,y)\)，
+其中 \(h\in C^1\) 且 \(h(x,x^2)\equiv0\)。代入曲线积分即验证充分性。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(7)}{139}
+$L:|x|+|y|=1$ 取逆时针方向，求
+$\displaystyle\oint_L\frac{(x-y)\,dx+(x+4y)\,dy}{x^2+4y^2}$。
+\end{tcolorbox}
+\begin{solution}
+分子拆为 $\frac12d(x^2+4y^2)+(-y\,dx+x\,dy)$。
+前项除以分母后为 $\frac12d\ln(x^2+4y^2)$，闭路积分为零。
+令 $u=x,v=2y$，则
+$\frac{-y\,dx+x\,dy}{x^2+4y^2}
+=\frac12\frac{-v\,du+u\,dv}{u^2+v^2}=\frac12d\arg(u+iv)$。
+变换保持定向且围绕原点一次，故积分 $\boxed{\pi}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(8)}{139}
+点 $(0,1)$ 的质点 $A$ 对质点 $M$ 的引力大小为 $k/r^2$（$k>0$，$r=|AM|$）。
+$M$ 沿 $y=\sqrt{2x-x^2}$ 从 $B(2,0)$ 到 $(0,0)$，求 $A$ 对 $M$ 所做的功。
+\end{tcolorbox}
+\begin{solution}
+令 $\mathbf R=(x,y-1)$，引力 $\mathbf F=-k\mathbf R/|\mathbf R|^3$，
+且 $d(1/|\mathbf R|)=-\mathbf R\cdot d\mathbf R/|\mathbf R|^3$。
+故 $\mathbf F\cdot d\mathbf r=k\,d(1/r)$，路径不经过 $A$。
+起点 $r_B=\sqrt5$，终点 $r_O=1$，功为
+$\boxed{k(1-1/\sqrt5)}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(9)}{139}
+在力场 $\mathbf F=(yz,zx,xy)$ 下，质点由原点沿直线移至椭球
+$x^2/a^2+y^2/b^2+z^2/c^2=1$ 第一卦限点 $M(\xi,\eta,\zeta)$。
+求功最大时的 $\xi,\eta,\zeta$ 及最大功（$a,b,c>0$）。
+\end{tcolorbox}
+\begin{solution}
+$\mathbf F=\nabla(xyz)$，从原点到 $M$ 的功为 $\xi\eta\zeta$。
+令 $X=\xi/a,Y=\eta/b,Z=\zeta/c$，则 $X,Y,Z\ge0$ 且
+$X^2+Y^2+Z^2=1$。均值不等式给出
+$XYZ\le[(X^2+Y^2+Z^2)/3]^{3/2}=1/(3\sqrt3)$，
+等号当 $X=Y=Z=1/\sqrt3$。故
+$\boxed{M=(a,b,c)/\sqrt3,\quad W_{\max}=abc/(3\sqrt3)}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(10)}{139}
+设 \(f\) 二阶连续可导，且曲线积分
+\[
+\int y[3f'(x)-2f(x)+xe^{2x}]\,dx+f'(x)\,dy
+\]
+与路径无关，求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+在全平面上，令 \(P=y(3f'-2f+xe^{2x})\)、\(Q=f'\)。路径无关的充要条件为 \(P_y=Q_x\)，即
+\[
+f''-3f'+2f=xe^{2x}.
+\]
+齐次方程的特征根为1和2。取 \(f=e^{2x}u\)，则方程化为 \(u''+u'=x\)，可取特解 \(u=x^2/2-x\)。因此
+\[
+\boxed{f(x)=C_1e^x+e^{2x}(C_2+x^2/2-x)}.
+\]
+代回可得 \(P=yf''(x)\)、\(Q=f'(x)\)，对应一形式为 \(d(yf'(x))\)，也直接验证了充分性。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(11)}{139}
+$S$ 为圆柱面 $x^2+y^2=a^2$（$a>0$）位于 $z=-a$ 与 $z=a$ 间的部分，
+求 $\displaystyle\iint_S\frac{dS}{x^2+y^2+z^2}$。
+\end{tcolorbox}
+\begin{solution}
+参数化 $(a\cos\theta,a\sin\theta,z)$，有 $dS=a\,d\theta\,dz$。
+故积分
+$\displaystyle\int_0^{2\pi}\int_{-a}^a\frac{a}{a^2+z^2}\,dz\,d\theta
+=2\pi[\arctan(z/a)]_{-a}^{a}=\boxed{\pi^2}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(12)}{139}
+$S:x^2+y^2+z^2=a^2$，求
+$\displaystyle\iint_S(x^2+4y^2+9z^2)\,dS$。
+\end{tcolorbox}
+\begin{solution}
+球面对三个坐标轴旋转对称，故
+$\iint_Sx^2\,dS=\iint_Sy^2\,dS=\iint_Sz^2\,dS$。
+三者之和等于 $a^2\operatorname{area}(S)=4\pi a^4$，
+每项均为 $4\pi a^4/3$，所以原积分
+$\boxed{(1+4+9)4\pi a^4/3=56\pi a^4/3}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(13)}{139}
+$\Sigma$ 为曲线 $z=1-x^2,\ y=0,\ |x|\le1$ 绕 $z$ 轴旋转所得曲面，取上侧，
+求 $\displaystyle\iint_\Sigma(x^3+z)\,dy\,dz+(y^3+x)\,dz\,dx+dx\,dy$。
+\end{tcolorbox}
+\begin{solution}
+旋转曲面是 $z=1-x^2-y^2$（$x^2+y^2\le1$）。
+上侧面积向量 $(2x,2y,1)\,dx\,dy$，通量化为
+$\iint_D[2x^4+2xz+2y^4+2xy+1]\,dx\,dy$。
+对称性使 $xz,xy$ 的积分为零。
+单位圆盘上 $\iint_Dx^4\,dA=\iint_Dy^4\,dA=\pi/8$，
+故结果 $\boxed{2(\pi/8+\pi/8)+\pi=3\pi/2}$。
+例如 $\iint_Dx^4\,dA=(\int_0^1r^5dr)(\int_0^{2\pi}\cos^4\theta\,d\theta)=\tfrac16\cdot\tfrac{3\pi}{4}=\pi/8$，而 $y$ 的四次矩相同。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(14)}{139}
+$C$ 是 $x^2+y^2+z^2=1$ 与 $y=z$ 的交线，从 $z$ 轴正向看为逆时针，
+求 $\displaystyle\oint_C xyz\,dz$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=\cos t,\ y=z=\sin t/\sqrt2$（$0\le t\le2\pi$）。
+其 $xy$ 投影逆时针，符合题定方向，$dz=\cos t\,dt/\sqrt2$。
+于是
+$\displaystyle\oint_C xyz\,dz=\frac1{2\sqrt2}\int_0^{2\pi}\cos^2t\sin^2t\,dt
+=\boxed{\frac{\pi}{8\sqrt2}}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(15)}{139}
+$L$ 为 $x^2+y^2=4y$ 与 $3y-z+1=0$ 的交线，从 $z$ 轴正向看逆时针。
+求 $\displaystyle\oint_L yz\,dx+3xz\,dy-xy\,dz$。
+\end{tcolorbox}
+\begin{solution}
+平面上 $z=3y+1$，$dz=3dy$，故被积式为
+$(3y^2+y)\,dx+x(6y+3)\,dy$。
+$xy$ 投影域是 $(x)^2+(y-2)^2\le4$，方向逆时针。
+格林公式给出
+$\displaystyle\iint_D[(6y+3)-(6y+1)]\,dx\,dy
+=2\cdot4\pi=\boxed{8\pi}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(16)}{139}
+空间曲线 $C$ 是立方体 $0\le x,y,z\le1$ 的表面与平面
+$x+y+z=3/2$ 的截线。计算
+$\displaystyle\left|\oint_C(z^2-y^2)\,dx+(x^2-z^2)\,dy+(y^2-x^2)\,dz\right|$。
+\end{tcolorbox}
+\begin{solution}
+令 $\mathbf F=(z^2-y^2,x^2-z^2,y^2-x^2)$，
+则 $\nabla\times\mathbf F=(2y+2z,2z+2x,2x+2y)$。
+截面取法向 $(1,1,1)$，投影到 $xy$ 平面区域
+$D=\{(x,y)\in[0,1]^2:1/2\le x+y\le3/2\}$，
+面积为 $1-2\cdot(1/2)(1/2)^2=3/4$。
+斯托克斯公式中
+$(\nabla\times\mathbf F)\cdot(1,1,1)=4(x+y+z)=6$，
+故绝对值为 $\boxed{6\cdot3/4=9/2}$。
+这里的 $(1,1,1)\,dx\,dy$ 是有向面积向量，因为截面图形为 $z=3/2-x-y$。若改用单位法向，需同时乘面积放大因子 $\sqrt3$，得到相同结果。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(17)}{139}
+$L$ 是绕原点旋转一周的正向光滑闭曲线，求
+$\displaystyle I=\oint_L\frac{(x+y)\,dx-(x-y)\,dy}{x^2+y^2}$。
+\end{tcolorbox}
+\begin{solution}
+分子为 $x\,dx+y\,dy+y\,dx-x\,dy$，
+故一形式为 $d(\ln r)-d\theta$（$r=\sqrt{x^2+y^2}$）。
+第一项沿闭路积分为零；正向绕原点一周意味着 $\Delta\theta=2\pi$，
+因此 $\boxed{I=-2\pi}$。曲线须不穿过原点。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(18)}{139}
+$f$ 在 $D:x^2+y^2\le1$ 上有连续偏导，且在 $L:x^2+y^2=1$ 上 $f\equiv0$。
+证明
+$\displaystyle f(0,0)=-\frac1{2\pi}\lim_{r\to0^+}
+\iint_{D_r}\frac{x f_x+y f_y}{x^2+y^2}\,dx\,dy$，
+其中 $D_r:r^2\le x^2+y^2\le1$。
+\end{tcolorbox}
+\begin{solution}
+在极坐标中 $xf_x+yf_y=\rho\,\partial_\rho f$，
+$dA=\rho\,d\rho\,d\theta$，故所求环域积分恰为
+$\int_0^{2\pi}\int_r^1\partial_\rho f(\rho\cos\theta,\rho\sin\theta)
+\,d\rho\,d\theta
+=-\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta$。
+利用 $f$ 在闭圆盘连续及 $r\to0^+$ 时一致收敛到 $f(0,0)$，
+极限为 $-2\pi f(0,0)$，得证。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(19)}{140}
+$L$ 是不经过 $(2,0),(-2,0)$ 的分段光滑简单正向闭曲线。
+分别讨论
+$\displaystyle I=\oint_L\left[
+\frac{y}{(2-x)^2+y^2}+\frac{y}{(2+x)^2+y^2}\right]dx+
+\left[\frac{2-x}{(2-x)^2+y^2}-\frac{2+x}{(2+x)^2+y^2}\right]dy$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $a\in\mathbb R$，有
+$\frac{y\,dx-(x-a)\,dy}{(x-a)^2+y^2}=-d\arg(x-a+iy)$。
+题中一形式是 $a=2$ 与 $a=-2$ 两项之和。
+所以 $I=-2\pi[\operatorname{Ind}_L(2,0)+\operatorname{Ind}_L(-2,0)]$。
+简单正向曲线对内部点的绕数为1，对外部点为0。
+故两点均在内部时 $\boxed{-4\pi}$；恰有一点在内部时
+$\boxed{-2\pi}$；均在外部时 $\boxed0$。
+若用格林公式独立验证，可将曲线内部的每个奇点挖去一个小圆盘。剩余区域上的旋度为零，外边界积分等于这些小圆的逆时针积分之和。围住某奇点的小圆给出 $-2\pi$，其中另一项在该圆盘内光滑且旋度为零。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(20)}{140}
+$u,v$ 在 $D:x^2+y^2\le1$ 上一阶连续可偏导，
+$\mathbf f=v\mathbf i+u\mathbf j$，
+$\mathbf g=(u_x-u_y)\mathbf i+(v_x-v_y)\mathbf j$，
+且边界上 $u\equiv1,v=y$。求 $\displaystyle\iint_D\mathbf f\cdot\mathbf g\,d\sigma$。
+\end{tcolorbox}
+\begin{solution}
+直接相乘并使用乘积法则：
+$\mathbf f\cdot\mathbf g=v(u_x-u_y)+u(v_x-v_y)
+=\partial_x(uv)-\partial_y(uv)$。
+二维散度定理给出
+$\iint_D\mathbf f\cdot\mathbf g\,dA
+=\int_{\partial D}uv(n_x-n_y)\,ds$。
+边界 $uv=y$，再用格林公式或散度定理延拓 $uv$ 为 $y$，
+结果为 $\iint_D(\partial_xy-\partial_yy)\,dA=-\operatorname{area}(D)
+=\boxed{-\pi}$。
+\end{solution}
+
+\problem{高数·提高篇·第八章·解答(21)}{140}
+曲线 $L$ 的长度为 $l$，且
+$\max_{(x,y)\in L}\sqrt{P^2+Q^2}=M$。证明
+$\displaystyle\left|\int_LP\,dx+Q\,dy\right|\le Ml$。
+\end{tcolorbox}
+\begin{solution}
+对分段光滑的有向曲线取参数 $(x(t),y(t))$（$t\in[a,b]$），在每一光滑段应用柯西不等式，
+\[
+|P x'(t)+Qy'(t)|
+\le\sqrt{P^2+Q^2}\sqrt{[x'(t)]^2+[y'(t)]^2}
+\le M\sqrt{[x'(t)]^2+[y'(t)]^2}.
+\]
+积分后用三角不等式得
+$\left|\int_L P\,dx+Q\,dy\right|\le M\int_a^b\sqrt{(x')^2+(y')^2}\,dt=Ml$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/173-提高篇曲线曲面积分-解答精选物理139至140页.tex
+% >>> SOURCE chapters/高等数学/174-提高篇无穷级数-填空选择物理140至141页.tex
+% !TeX encoding = UTF-8

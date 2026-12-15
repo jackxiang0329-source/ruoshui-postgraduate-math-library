@@ -1,0 +1,809 @@
+% 2025张宇1000题数学二习题分册强化篇第10章积分几何应用1—27题，原PDF物理75—76页，6/8双小问及10/20图原生TikZ。
+\section{强化篇第10章 一元函数积分学的应用（一）——几何应用（1—27）}
+\problem{强化高数第10章·1}{75}
+曲线 $e^y+xy+x^3=e$ 在点 $(0,1)$ 处的切线与两坐标轴所围成的三角形面积为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+
+\begin{solution}
+记
+\(F(x,y)=e^y+xy+x^3-e\)，在 \((0,1)\)
+有 \(F_y=e\ne0\)。
+隐式求导
+\[
+(e^y+x)y'+y+3x^2=0
+\quad\Rightarrow\quad y'(0)=-1/e.
+\]
+切线为 \(y=1-x/e\)，
+与两坐标轴交于 \((0,1),(e,0)\)，
+故三角形面积为
+\[
+\boxed{S=\tfrac12 e}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·2}{75}
+极坐标曲线 $r=2\cos3\theta$ 从 $\theta=0$ 到 $\theta=\frac\pi6$ 所围图形的面积为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+
+\begin{solution}
+极坐标曲线 \(r=2\cos3\theta\)，
+在 \(0\le\theta\le\pi/6\) 有 \(r\ge0\)。
+极坐标扇形面积公式
+\[
+S=\frac12\int_0^{\pi/6}r^2\,d\theta
+=2\int_0^{\pi/6}\cos^2(3\theta)\,d\theta.
+\]
+利用 \(\cos^2u=(1+\cos2u)/2\)，
+得到
+\[
+\boxed{S=\frac\pi6}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·3}{75}
+若极坐标曲线 $r=a(1+\cos\theta)$（$a>0$）所围图形的面积为 $6\pi$，则 $a=$\underline{\hspace{2cm}}。
+\end{tcolorbox}
+
+\begin{solution}
+心形线 \(r=a(1+\cos\theta)\) 的面积是
+\[
+S=\frac12\int_0^{2\pi}r^2\,d\theta
+=\frac{a^2}{2}\int_0^{2\pi}(1+\cos\theta)^2\,d\theta
+=\frac{3\pi a^2}{2}.
+\]
+由 \(S=6\pi\) 得 \(a^2=4\)，题设 \(a>0\)，所以
+\(\boxed{a=2}\)。
+\end{solution}
+
+
+\problem{强化高数第10章·4}{75}
+设函数 $y=y(x)$ 满足微分方程
+$y''+3y'+2y=e^{-x}$，且
+$\displaystyle\lim_{x\to0}\frac{y(x)}x=1$。
+求曲线 $y=y(x)$ 与 $x$ 轴正半轴围成的平面图形面积，以及该图形绕 $y$ 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+由于 \((D+1)(D+2)\) 的齐次解为 \(C_1e^{-x}+C_2e^{-2x}\)，
+其中 \(D=\mathrm d/\mathrm dx\)，且将 \(xe^{-x}\) 代入左端正好得到 \(e^{-x}\)，
+通解为 \(y=(C_1+x)e^{-x}+C_2e^{-2x}\)。
+有限极限 \(\lim_{x\to0}y(x)/x=1\) 先给出 \(y(0)=0\)，然后给出 \(y'(0)=1\)。
+代入通解得 \(C_1+C_2=0\)、\(C_1+2C_2=0\)，故 \(y=xe^{-x}\)。
+该函数在正半轴为正，且趋于零。先截取 \(0\le x\le R\)，求面积和柱壳体积，再令 \(R\to+\infty\)：
+\[
+S=\int_0^\infty xe^{-x}\,\mathrm dx=1,\qquad
+V=2\pi\int_0^\infty x^2e^{-x}\,\mathrm dx=4\pi .
+\]
+两积分经分部积分分别为 \(1,2\)，各边界项在无穷远处趋于零。
+故 \(\boxed{S=1,\quad V=4\pi}\)。
+\end{solution}
+
+
+\problem{强化高数第10章·5}{75}
+曲线 $y=\sqrt x$ 与 $y=x^2$ 所围平面有界区域绕直线 $y=x$ 旋转一周所得旋转体的体积为\underline{\hspace{2cm}}。
+\end{tcolorbox}
+
+\begin{solution}
+区域 $D=\{(x,y):y\ge x^2,\ x\ge y^2\}$ 是两个凸集的交，
+关于 $y=x$ 对称。垂直于轴的每条截线与 $D$ 的交集为线段且关于轴对称，
+旋转后得到圆盘。取正交坐标
+$u=(x+y)/\sqrt2,\ v=(y-x)/\sqrt2$。
+在 $v\ge0$ 的半区，$0\le x\le y\le1$，故 $y\ge x^2$ 自动成立。
+在固定 $x+y$ 的截线上增大 $y$，$x-y^2$ 严格减小，
+所以外端落在 $x=y^2$ 上。以 $y=t$ 记该端点，
+\[
+u=\frac{t+t^2}{\sqrt2},\qquad R=\frac{t-t^2}{\sqrt2},
+\qquad 0\le t\le1.
+\]
+由于 $u$ 随 $t$ 严格递增，可用 $t$ 计算体积：
+\[
+V=\pi\int R^2\,\mathrm du
+=\frac{\pi}{2\sqrt2}\int_0^1t^2(1-t)^2(1+2t)\,\mathrm dt
+=\boxed{\frac{\sqrt2\pi}{60}} .
+\]
+最后一步由 $t^2(1-t)^2$ 关于 $1/2$ 对称，
+将积分化为 $2\int_0^1t^2(1-t)^2\,\mathrm dt=1/15$。
+
+确切地，\(D\) 内有 \(x,y\ge0\)，
+而 \(x\ge y^2\ge x^4\) 给 \(x\le1\)，同理得 \(y\le1\)。
+在每个允许的 \(u=(x+y)/\sqrt2\) 截面上，轴点
+\(x=y=u/\sqrt2\in[0,1]\) 属于 \(D\)。
+故圆盘的内半径为零，截面积没有重复计数。
+\end{solution}
+
+
+\problem{强化高数第10章·6（1）}{75}
+过坐标原点作曲线 $y=e^x$ 的切线，该切线与曲线 $y=e^x$ 以及 $x$ 轴围成向 $x$ 轴负向无限伸展的图形 $D$。
+求 $D$ 的面积。
+\end{tcolorbox}
+
+\begin{solution}
+曲线 \(y=e^x\) 在横坐标 \(c\) 的切线为
+\(y=e^c(x-c+1)\)。
+切线通过原点当且仅当 \(c=1\)，
+故切线为 \(y=ex\)。
+题给区域向负无穷延伸，
+\(x<0\) 部分在曲线 \(e^x\) 与 \(x\) 轴之间，
+\(0<x<1\) 部分在曲线与切线 \(ex\) 之间。
+因此
+\[
+S=\int_{-\infty}^1e^x\,dx-\int_0^1ex\,dx
+=e-\frac e2
+=\boxed{\frac e2}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·6（2）}{75}
+在第6题条件下，求 $D$ 绕直线 $x=1$ 旋转一周所得旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+绕竖直线 \(x=1\) 旋转，采用柱壳法：
+壳半径为 \(1-x\)。
+区域高度为 \(e^x\)（\(x<0\)），
+以及 \(e^x-ex\)（\(0<x<1\)）。
+因此
+\[
+V=2\pi\left[
+\int_{-\infty}^1(1-x)e^x\,dx-
+e\int_0^1(1-x)x\,dx
+\right].
+\]
+第一积分为 \(e\)，后一积分为 \(1/6\)，
+故
+\[
+\boxed{V=\frac{5\pi e}{3}}.
+\]
+两个反常积分绝对收敛。
+\end{solution}
+
+
+\problem{强化高数第10章·7}{75}
+求曲线 $y=e^{-x/2}\sqrt{\sin x}$（$x\ge0$）绕 $x$ 轴旋转一周所成旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+实函数
+\(y=e^{-x/2}\sqrt{\sin x}\)（\(x\ge0\)）
+只有在 \(\sin x\ge0\) 的各分支上有实值，
+即
+\(\bigcup_{k=0}^{\infty}[2k\pi,(2k+1)\pi]\)。
+将全部实值分支分别绕 \(x\) 轴旋转，体积相加：
+\[
+V=\pi\sum_{k=0}^\infty
+\int_{2k\pi}^{(2k+1)\pi}e^{-x}\sin x\,dx.
+\]
+因原函数是
+\(-e^{-x}(\sin x+\cos x)/2\)，
+第 \(k\) 项为
+\((e^{-2k\pi}+e^{-(2k+1)\pi})/2\)。
+故
+\[
+V=\frac\pi2
+\frac{1+e^{-\pi}}{1-e^{-2\pi}}
+=\boxed{\frac{\pi}{2(1-e^{-\pi})}}.
+\]
+原题给出 \(x\ge0\)，因此须计入全部实值分支。
+\end{solution}
+
+
+\problem{强化高数第10章·8（1）}{75}
+曲线 $y=ax^2$（$x\ge0,\ a>0$）与曲线 $y=1-x^2$ 交于点 $A$，过坐标原点 $O$ 与点 $A$ 的直线和曲线 $y=ax^2$ 围成平面图形 $D$。
+求 $D$ 绕 $x$ 轴旋转一周所得旋转体体积 $V(a)$。
+\end{tcolorbox}
+
+\begin{solution}
+两曲线交于横坐标
+\(c=1/\sqrt{1+a}\)，纵坐标为 \(ac^2\)。
+原点与交点的直线是 \(y=acx\)。
+在 \(0<x<c\) 有 \(acx>ax^2\)，
+故绕 \(x\) 轴旋转产生的截面是外半径 \(acx\)、
+内半径 \(ax^2\) 的圆环。
+于是
+\[
+\begin{aligned}
+V(a)&=\pi\int_0^c[(acx)^2-(ax^2)^2]\,dx\\
+&=\pi a^2c^5\left(\frac13-\frac15\right)
+=\boxed{\frac{2\pi a^2}{15(1+a)^{5/2}}}.
+\end{aligned}
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·8（2）}{75}
+承第8题，求使 $V(a)$ 最大的 $a$ 值。
+\end{tcolorbox}
+
+\begin{solution}
+利用前问
+\(V(a)=\frac{2\pi}{15}a^2(1+a)^{-5/2}\)。
+对 \(a>0\) 取对数求导：
+\[
+\frac{V'(a)}{V(a)}
+=\frac2a-\frac5{2(1+a)}
+=\frac{4-a}{2a(1+a)}.
+\]
+所以 \(V\) 在 \(0<a<4\) 增、
+在 \(a>4\) 减，且两端 \(a\to0^+\) 与
+\(a\to\infty\) 的体积极限均为0。
+唯一全局最大点为
+\[
+\boxed{a=4},\qquad
+V_{\max}=\frac{32\pi}{15\cdot5^{5/2}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·9}{75}
+设函数 $f(x)$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且满足 $xf'(x)=f(x)+x^2$。
+已知曲线 $y=f(x)$ 与 $x=0,\ x=1,\ y=0$ 所围图形 $S$ 的面积为 $2$。
+求 $f(x)$ 的表达式，并求 $S$ 绕 $x$ 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(0<x<1\)，原方程等价于 \((f(x)/x)'=1\)，
+故 \(f(x)=x^2+Cx\)。连续性使此表达式在 \(x=0,1\) 也成立。
+题给面积为 \(\int_0^1 x|x+C|\,\mathrm dx=2\)。
+\begin{itemize}
+\item \(C\ge0\) 时，面积为 \(1/3+C/2\)，得到 \(C=10/3\)。
+\item \(C\le-1\) 时，面积为 \(-1/3-C/2\)，得到 \(C=-14/3\)。
+\item \(-1<C<0\) 时，\(|x+C|<1\) 在 \(0<x<1\) 上成立，故面积小于 \(\int_0^1x\,\mathrm dx=1/2\)。
+\end{itemize}
+前两个参数都落在各自的范围内，并满足面积条件。
+无论曲线在轴的哪一侧，绕 \(x\) 轴的圆盘半径为 \(|f(x)|\)，所以
+\[
+V=\pi\int_0^1(x^2+Cx)^2\,\mathrm dx
+=\pi\left(\frac15+\frac C2+\frac{C^2}3\right).
+\]
+综合得到两组 \(\boxed{(f,V)=(x^2+\tfrac{10}3x,\tfrac{752\pi}{135})}\)、
+\(\boxed{(f,V)=(x^2-\tfrac{14}3x,\tfrac{692\pi}{135})}\)。
+\end{solution}
+
+
+\problem{强化高数第10章·10}{75}
+当 $x\ge0$ 时，在曲线 $y=e^{-2x}$ 上面作台阶曲线，每个台阶宽度均为 $1$（见图）。求图中无穷多个阴影部分的面积之和 $S$。
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=2.0cm,>=stealth]
+\draw[->](-.2,0)--(5.4,0) node[right]{$x$};
+\draw[->](0,-.06)--(0,1.16) node[above]{$y$};
+\draw[thick,domain=0:5,samples=90] plot(\x,{exp(-2*\x)});
+\foreach \k in {0,1,2,3,4}{
+\pgfmathsetmacro{\h}{exp(-2*\k)}
+\draw[thick] (\k,\h)--(\k+1,\h);
+\draw[gray] (\k+1,0)--(\k+1,\h);
+\fill[gray!18,domain=\k:\k+1,samples=25]
+plot(\x,{\h})--plot[domain=\k+1:\k,samples=25](\x,{exp(-2*\x)})--cycle;
+}
+\node at (3.5,.56){$y=e^{-2x}$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\begin{solution}
+依原PDF图，左端点高度定义水平台阶，
+在 \(k\le x\le k+1\) 上方阶梯为
+\(e^{-2k}\)（整数 \(k\ge0\)）。
+阴影是阶梯下方减去曲线上方的差额，
+所以
+\[
+\begin{aligned}
+S&=\sum_{k=0}^{\infty}\int_k^{k+1}
+(e^{-2k}-e^{-2x})\,\mathrm dx\\
+&=\sum_{k=0}^{\infty}e^{-2k}
+-\int_0^\infty e^{-2x}\,\mathrm dx
+=\frac1{1-e^{-2}}-\frac12\\
+&=\boxed{\frac{e^2+1}{2(e^2-1)}}.
+\end{aligned}
+\]
+每项非负且数列几何收敛，逐段求和合法。
+\end{solution}
+
+
+\problem{强化高数第10章·11}{75}
+设函数 $y=f(x)$ 满足微分方程
+$\displaystyle y'+y=\frac{e^{-x}\cos x}{2\sqrt{\sin x}}$
+且 $f(\pi)=0$。
+求曲线 $y=f(x)$（$x\ge0$）绕 $x$ 轴旋转一周所得旋转体的体积。
+\end{tcolorbox}
+\begin{solution}
+右端的实数定义域要求 $\sin x>0$，在 $x\ge0$ 下即
+$I_k=(2k\pi,(2k+1)\pi)$（$k=0,1,\ldots$）。
+若要求该实方程在每个 $x\ge0$ 逐点成立，则右端在一部分点上没有定义。
+在每个 $I_k$ 上可分别求解：
+\[
+(e^xf(x))'=(\sqrt{\sin x})',\qquad
+f(x)=e^{-x}(\sqrt{\sin x}+C_k).
+\]
+将 $f(\pi)=0$ 理解为第一段的连续端点条件，得 $C_0=0$。
+第一段的圆盘积分因此为
+\[
+V_0=\pi\int_0^\pi e^{-2x}\sin x\,\mathrm dx
+=\boxed{\frac{\pi}{5}(1+e^{-2\pi})}.
+\]
+若计入所有实值分段，$C_k$（$k\ge1$）没有由这个端点条件确定。
+例如全取 $C_k=0$ 时，总量为
+$V_0\sum_{k\ge0}e^{-4k\pi}=\pi/[5(1-e^{-2\pi})]$。
+若仅把 $C_1$ 改为 $1$，第二段的 $f(x)^2$ 在内部逐点增大，
+其余体积不变，得到不同的有限总量。因此只有在限定第一段时
+体积由所给条件唯一确定。
+
+若对全部区间求和，甚至不能保证总体积有限。
+例如对 \(k\ge1\) 取 \(C_k=e^{2k\pi}\)，则在 \(x=2k\pi+t\)
+（\(0<t<\pi\)）有 \(f(x)\ge e^{-t}\)，
+每段体积至少为 \(\pi\int_0^\pi e^{-2t}\,\mathrm dt>0\)。
+首个端点条件仍成立，但总和发散。
+\end{solution}
+
+
+\problem{强化高数第10章·12}{75}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内非负连续，且满足
+\[
+\int_0^x t f(x^2)f(x^2-t^2)\,\mathrm dt=\sin^2x^2.
+\]
+求 $f(x)$ 在 $[0,\pi]$ 上的平均值。
+\end{tcolorbox}
+
+\begin{solution}
+取 \(u=x^2\ge0\)，
+\(F(u)=\int_0^uf(v)\,\mathrm dv\)。
+以 \(s=x^2-t^2\) 换元，注意
+\(t\,\mathrm dt=-\mathrm ds/2\)，
+原方程转为
+\[
+\frac12f(u)F(u)=\sin^2u.
+\]
+因 \(F'=f\)，
+\((F^2)'=2Ff=4\sin^2u\)。
+从 \(F(0)=0\) 积分得
+\[
+F(u)^2=2u-\sin2u.
+\]
+题给 \(f\ge0\)，故 \(F\ge0\)，
+在 \(u=\pi\) 有
+\(\int_0^\pi f=F(\pi)=\sqrt{2\pi}\)。
+所以所求平均值为
+\[
+\boxed{\frac1\pi\int_0^\pi f(x)\,\mathrm dx
+=\sqrt{\frac2\pi}}.
+\]
+
+为核实存在性，\(u>0\) 时 \(2u-\sin2u=4\int_0^u\sin^2 t\,\mathrm dt>0\)，
+故 \(F(u)=\sqrt{2u-\sin2u}\) 的导数为
+\(2\sin^2 u/\sqrt{2u-\sin2u}\ge0\)。
+它在 \(u\downarrow0\) 时等价于 \(\sqrt3\,\sqrt u\)，
+所以可在 \(0\) 处补为零，并在负半轴取零得到连续非负 \(f\)。
+代回 \(\tfrac12 f(u)F(u)=\sin^2u\)，检验了原方程的一致性。
+\end{solution}
+
+
+\problem{强化高数第10章·13}{75}
+已知
+$\displaystyle\frac1{1+e^{1/x}}$
+是函数 $f(x)$ 的一个原函数，求 $f(x)$ 在 $[-1,1]$ 上的平均值。
+\end{tcolorbox}
+\begin{solution}
+设 \(F(x)=1/(1+e^{1/x})\)（\(x\ne0\)）。其左右极限
+\(F(0^-)=1\)、\(F(0^+)=0\) 不同，故 \(F\) 无法补成跨过 \(0\) 的原函数。
+若把题设理解为 \(f(x)=F'(x)\) 在 \(x\ne0\) 时成立，则
+\[
+f(x)=\frac{e^{1/x}}{x^2(1+e^{1/x})^2}\longrightarrow0
+\quad(x\to0),
+\]
+因为该式在两侧分别受 \(e^{-1/|x|}/x^2\) 控制。
+所以可取 \(f(0)=0\) 连续补值。按两段应用微积分基本定理，
+\[
+\frac12\int_{-1}^1 f(x)\,\mathrm dx
+=\frac12\bigl[F(0^-)-F(-1)+F(1)-F(0^+)\bigr]
+=\boxed{\frac{1}{1+e}}.
+\]
+这里 \(F(-1)=e/(1+e)\)、\(F(1)=1/(1+e)\)。
+若要求题给的 \(F\) 在整个区间作原函数，则该要求与其在 \(0\) 处的跳跃矛盾。
+
+若需一个跨过 \(0\) 的原函数，可在 \(x<0\) 时取 \(H(x)=F(x)-1\)，
+在 \(x>0\) 时取 \(H(x)=F(x)\)，并令 \(H(0)=0\)。
+它在 \(0\) 连续，且左右的导数均趋于 \(0\)；
+由中值定理 \(H'(0)=0\)。因此连续补值后的 \(f\)
+确有 \([-1,1]\) 上的原函数 \(H\)，并给
+\((H(1)-H(-1))/2=1/(1+e)\)。
+\end{solution}
+
+
+\problem{强化高数第10章·14}{76}
+已知函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内是函数
+$\displaystyle\frac{\sin\pi x}{x}$
+的一个原函数，且 $f(1)=0$，求 $f(x)$ 在 $[0,1]$ 上的平均值。
+\end{tcolorbox}
+
+\begin{solution}
+题给
+\(f'(x)=\sin(\pi x)/x\)（\(0<x<1\)），
+并且 \(f(1)=0\)。
+故
+\[
+f(x)=-\int_x^1\frac{\sin(\pi t)}t\,dt.
+\]
+在 \([0,1]\) 交换积分次序：
+\[
+\int_0^1 f(x)\,dx
+=-\int_0^1\int_x^1\frac{\sin(\pi t)}t\,dt\,dx
+=-\int_0^1 \sin(\pi t)\,dt.
+\]
+于是区间长度为1的平均值是
+\[
+\boxed{-\frac2\pi}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·15}{76}
+设函数 $f(x)$ 非负连续，且满足
+$\displaystyle f(x)\int_0^1 f(xt)\,\mathrm dt=2x^2$。
+求 $f(x)$ 在 $[0,2]$ 上的平均值。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(x>0\)，令 \(F(x)=\int_0^x f(u)\,du\)。
+换元 \(u=xt\)，题给变为
+\[
+f(x)\frac{F(x)}x=2x^2
+\quad\Longrightarrow\quad F'(x)F(x)=2x^3.
+\]
+由 \(F(0)=0\)，积分
+\((F^2)'=4x^3\)，得 \(F(x)^2=x^4\)。
+又 \(f\ge0\) 使 \(F(x)\ge0\)，故 \(F=x^2\)，
+\(f(x)=2x\)。
+区间 \([0,2]\) 的平均值为
+\[
+\boxed{\frac12\int_0^2 2x\,dx=2}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·16}{76}
+设 $f(x)$ 是 $[0,3]$ 上的非负连续函数，满足
+$\displaystyle f(x)\int_1^2 f(xt-x)\,\mathrm dt=2x^2$
+（$x\in[0,3]$）。
+求 $f(x)$ 在 $[1,3]$ 上的平均值。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(x>0\)，换元 \(u=x(t-1)\) 得
+\[
+\int_1^2f(xt-x)\,dt=\frac1x\int_0^x f(u)\,du.
+\]
+令 \(F(x)=\int_0^x f(u)\,du\)；
+由 \(f\ge0\)、\(F(0)=0\) 和题给关系
+\(F'(x)F(x)=2x^3\)，
+得到 \(F(x)^2=x^4\)、\(F(x)=x^2\)。
+因此 \(f(x)=2x\) 于 \([0,3]\)。
+所求在 \([1,3]\) 上的平均值是
+\[
+\boxed{\frac1{3-1}\int_1^3 2x\,dx=4}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·17}{76}
+已知函数 $f(x)$ 在 $[0,\frac{3\pi}2]$ 上连续，在 $(0,\frac{3\pi}2)$ 内是函数
+$\displaystyle\frac{\cos x}{2x-3\pi}$
+的一个原函数，且 $f(0)=0$。
+求 $f(x)$ 在 $[0,\frac{3\pi}2]$ 上的平均值。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(L=3\pi/2\)。题给 \(f'(t)=\cos t/(2t-3\pi)=\cos t/[2(t-L)]\)，且 \(f(0)=0\)。
+因为 \(\cos L=0\)，在 \(t=L\) 的比值奇性可去，
+并可按端点连续延拓。
+由 Fubini 定理，
+\[
+\int_0^L f(x)\,dx
+=\int_0^L(L-t)f'(t)\,dt
+=-\frac12\int_0^L\cos t\,dt
+=-\frac12\sin(3\pi/2)=\frac12.
+\]
+所以在 \([0,L]\) 的平均值为
+\[
+\boxed{\frac{1/2}{3\pi/2}=\frac1{3\pi}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·18}{76}
+设平面区域 $D$ 由 $y=0,\ y=a,\ x=0,\ x=\sqrt{a^2+y^2}$ 围成（$a>0$）。
+求 $D$ 绕 $y$ 轴旋转所得旋转体的体积 $V$，以及旋转体的表面积 $S$（表面积＝侧面积＋上、下底面积）。
+\end{tcolorbox}
+
+\begin{solution}
+对 \(0\le y\le a\)，旋转截面的半径是
+\(R(y)=\sqrt{a^2+y^2}\)，构成圆盘。
+因此
+\[
+\boxed{V=\pi\int_0^aR(y)^2\,dy
+=\frac{4\pi a^3}{3}}.
+\]
+旋转侧面的面积为
+\[
+S_{\rm side}=2\pi\int_0^a R(y)\sqrt{1+[R'(y)]^2}\,dy
+=2\pi\int_0^a\sqrt{a^2+2y^2}\,dy.
+\]
+精确积分得
+\[
+S_{\rm side}=\pi a^2\left[
+\sqrt3+\frac1{\sqrt2}\operatorname{arsinh}\sqrt2
+\right].
+\]
+上下两个圆盘面积分别为 \(\pi a^2\)、\(2\pi a^2\)。
+因此总表面积为
+\[
+\boxed{S=\pi a^2\left[
+3+\sqrt3+\frac{\operatorname{arsinh}\sqrt2}{\sqrt2}
+\right]}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·19}{76}
+设非负函数 $y(x)$ 是微分方程 $2yy'=\cos x$ 满足 $y(0)=0$ 的解。
+求曲线
+$\displaystyle f_n(x)=n\int_0^{x/n}y(t)\,\mathrm dt$
+（$0\le x\le n\pi$）的弧长。
+\end{tcolorbox}
+
+\begin{solution}
+若要求 $y$ 在 $0$ 可导且方程也在该点成立，则
+$2y(0)y'(0)=0$ 与 $\cos0=1$ 矛盾。
+若按方程在 $(0,\pi)$ 上成立、在 $0$ 处连续满足初值来理解，
+由 $(y^2)'=\cos x$ 得 $y^2=\sin x+C$；令 $x\downarrow0$ 得 $C=0$。
+因此非负解支为 $y(x)=\sqrt{\sin x}$，连续延拓到 $[0,\pi]$。
+虽然 $y$ 本身在端点不必可导，但 $f_n$ 的导数
+$f_n'(x)=y(x/n)$ 可连续延拓到两端，弧长公式可直接使用。
+换元 $u=x/n$ 后，
+\[
+L_n=n\int_0^\pi\sqrt{1+\sin u}\,\mathrm du
+=n\int_0^\pi(\sin(u/2)+\cos(u/2))\,\mathrm du=\boxed{4n},
+\]
+因为 $0\le u/2\le\pi/2$，所取平方根为非负的和。
+\end{solution}
+
+
+\problem{强化高数第10章·20}{76}
+设 $y=f(x)$ 在区间 $[0,a]$ 上非负，$f''(x)>0$，且 $f(0)=0$。有一块质量均匀分布的平板 $D$，其占据的区域是由 $y=f(x)$、直线 $x=a$ 及 $x$ 轴围成的平面图形。用 $\overline x$ 表示平板 $D$ 质心的横坐标（如图），证明
+$\displaystyle\overline x>\frac{2a}{3}$。
+\begin{center}
+\begin{tikzpicture}[x=.90cm,y=.92cm,>=stealth]
+\draw[->](-.2,0)--(4.8,0) node[right]{$x$};
+\draw[->](0,-.18)--(0,3.1) node[above]{$y$};
+\fill[gray!16,domain=0:4,samples=45] plot(\x,{.15*\x*\x})--(4,0)--cycle;
+\draw[thick,domain=0:4,samples=45] plot(\x,{.15*\x*\x}) node[above right]{$y=f(x)$};
+\draw[thick](4,0)--(4,2.4);
+\node at (3,0.9){$D$};
+\node[below] at (3,0){$\overline x$};
+\node[below] at (4,0){$a$};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\begin{solution}
+由 \(f(0)=0\) 和 \(f''>0\)，对 \(0<x<y\le a\) 的弦有
+\(f(x)<(x/y)f(y)\)，所以 \(h(x)=f(x)/x\) 严格递增。
+板的面积 \(\int_0^a f(x)\,\mathrm dx>0\)，质心横坐标为
+\[
+\overline x=\frac{\int_0^a x f(x)\,\mathrm dx}{\int_0^a f(x)\,\mathrm dx}.
+\]
+令 \(c=2a/3\)，则 \(\int_0^a x(x-c)\,\mathrm dx=0\)。
+因此
+\[
+\int_0^a (x-c)f(x)\,\mathrm dx
+=\int_0^a x(x-c)\,[h(x)-h(c)]\,\mathrm dx>0.
+\]
+严格不等式来自 \(x-c\) 与 \(h(x)-h(c)\) 在 \(x\ne c\) 时同号。
+除以面积即得 \(\boxed{\overline x>2a/3}\)。
+
+系数 \(2/3\) 不能提高。对 \(\varepsilon>0\)，
+取 \(f_\varepsilon(x)=x+\varepsilon x^2\)，它满足题设的非负性和严格凸性。
+相应质心
+\[
+\overline x_\varepsilon
+=\frac{a^3/3+\varepsilon a^4/4}{a^2/2+\varepsilon a^3/3}
+\longrightarrow 2a/3\qquad(\varepsilon\downarrow0).
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·21}{76}
+求摆线一拱
+$\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t)\end{cases}$
+（$0\le t\le2\pi,\ a>0$）与 $x$ 轴围成的平面图形绕 $x$ 轴旋转一周所得旋转体的体积与表面积。
+\end{tcolorbox}
+
+\begin{solution}
+一拱摆线
+\(x=a(t-\sin t),y=a(1-\cos t)\)，
+\(0\le t\le2\pi\)，满足
+\(x'=a(1-\cos t)\ge0\)，
+\(ds=\sqrt{x'^2+y'^2}\,dt=2a\sin(t/2)\,dt\)。
+绕 \(x\) 轴的旋转体体积
+\[
+V=\pi\int y^2\,dx
+=\pi a^3\int_0^{2\pi}(1-\cos t)^3\,dt
+=\boxed{5\pi^2a^3}.
+\]
+旋转曲面面积
+\[
+S=2\pi\int y\,ds
+=4\pi a^2\int_0^{2\pi}(1-\cos t)\sin(t/2)\,dt
+=8\pi a^2\int_0^{2\pi}\sin^3(t/2)\,dt.
+\]
+最后的正弦积分为 \(8/3\)，故
+\[
+\boxed{S=\frac{64\pi a^2}{3}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·22}{76}
+已知摆线参数方程
+$\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t)\end{cases}$
+（$0\le t\le2\pi,\ a>0$）。
+若摆线一拱的弧长数值等于此拱绕 $x$ 轴旋转一周围成的旋转曲面的面积，求 $a$。
+\end{tcolorbox}
+
+\begin{solution}
+对于一拱摆线，前问或直接求弧长给
+\[
+L=\int_0^{2\pi}2a\sin(t/2)\,dt=8a.
+\]
+在一拱内 $x'(t)=a(1-\cos t)\ge0$ 且内部严格为正，
+用旋转曲面面积公式得
+\[
+ S=2\pi\int_0^{2\pi}a(1-\cos t)\,2a\sin(t/2)\,\mathrm dt
+  =16\pi a^2\int_0^\pi\sin^3 u\,\mathrm du
+  =\frac{64\pi a^2}{3}.
+\]
+题设 \(L=S\)，且 \(a>0\)，
+\[
+8a=\frac{64\pi a^2}{3}
+\quad\Longrightarrow\quad
+\boxed{a=\frac3{8\pi}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·23}{76}
+求曲线
+$\begin{cases}x=1+\sqrt2\cos t,\\y=-1+\sqrt2\sin t\end{cases}$
+（$t\in[\frac\pi4,\frac{3\pi}4]$）绕 $x$ 轴旋转所得旋转体的体积和表面积。
+\end{tcolorbox}
+
+\begin{solution}
+写 \(r=\sqrt2\)。在给定参数区间上，\(y=r\sin t-1\ge0\)，
+\(x'=-r\sin t<0\)，且 \(\mathrm ds=r\,\mathrm dt\)。
+按从左到右的方向积分，
+\[
+V=\pi\int_{\pi/4}^{3\pi/4}(r\sin t-1)^2r\sin t\,\mathrm dt.
+\]
+该区间上，\(\sin t,\sin^2 t,\sin^3 t\) 的积分依次为
+\(\sqrt2,\,\pi/4+1/2,\,5\sqrt2/6\)。展开后得
+\(\boxed{V=\pi(10/3-\pi)}\)。
+两端半径为零，表面积为
+\[
+S=2\pi r\int_{\pi/4}^{3\pi/4}(r\sin t-1)\,\mathrm dt
+=\boxed{\sqrt2\pi(4-\pi)}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·24}{76}
+计算摆线
+$\begin{cases}x=t-\sin t,\\y=1-\cos t\end{cases}$
+（$t\in[0,2\pi]$）绕 $x$ 轴旋转所得旋转体的体积与表面积。
+\end{tcolorbox}
+
+\begin{solution}
+该摆线取 \(a=1\)，是上一类曲线的特例。
+因 \(x'=1-\cos t\ge0\)，
+\[
+V=\pi\int_0^{2\pi}(1-\cos t)^3\,dt
+=\boxed{5\pi^2}.
+\]
+而 \(ds=2\sin(t/2)\,dt\)，故
+\[
+S=2\pi\int_0^{2\pi}(1-\cos t)\,
+2\sin(t/2)\,dt
+=\boxed{\frac{64\pi}{3}}.
+\]
+\end{solution}
+
+
+\problem{强化高数第10章·25}{76}
+设 $a>0$，求摆线
+$\begin{cases}x=a(\theta-\sin\theta),\\y=a(1-\cos\theta)\end{cases}$
+（$0\le\theta\le2\pi$）绕 $y$ 轴旋转所得旋转面的面积。
+\end{tcolorbox}
+
+\begin{solution}
+摆线一拱的横坐标
+\(x=a(\theta-\sin\theta)\ge0\)，
+且
+\(ds=2a\sin(\theta/2)\,d\theta\)。
+绕 \(y\) 轴形成的曲面面积是
+\[
+S=2\pi\int_0^{2\pi}x\,ds
+=4\pi a^2\int_0^{2\pi}
+(\theta-\sin\theta)\sin(\theta/2)\,d\theta.
+\]
+分部积分可得
+\(\int_0^{2\pi}\theta\sin(\theta/2)\,d\theta=4\pi\)；
+另外
+\(\int_0^{2\pi}\sin\theta\sin(\theta/2)\,d\theta=0\)。
+故
+\[
+\boxed{S=16\pi^2 a^2}.
+\]
+
+还可用对称性避开分部积分。
+参数从 \(\theta\) 换为 \(2\pi-\theta\) 时，两点横坐标之和为 \(2\pi a\)，
+弧长密度相同，故 \(\int x\,\mathrm ds=\pi a\int\mathrm ds\)。
+代入一拱弧长 \(8a\)，再次得到 \(S=2\pi\cdot\pi a\cdot8a=16\pi^2a^2\)。
+\end{solution}
+
+
+\problem{强化高数第10章·26}{76}
+求由参数方程
+$\begin{cases}x=e^t\cos t,\\y=e^t\sin t\end{cases}$
+（$t\in[0,\frac\pi2]$）确定的曲线绕 $x$ 轴旋转形成曲面的面积。
+\end{tcolorbox}
+
+\begin{solution}
+设 \(c=\cos t,\ s=\sin t\)。由 \(x'=e^t(c-s)\)、\(y'=e^t(s+c)\)，
+得到 \(\mathrm ds=\sqrt2e^t\,\mathrm dt\)。
+在 \(0\le t\le\pi/2\)，有 \(y\ge0\)、\(y'=e^t(s+c)>0\)，
+故绕 \(x\) 轴所得各参数圆的半径严格递增，旋转曲面没有重复覆盖。
+于是旋转曲面面积为
+\[
+S=2\pi\int y\,\mathrm ds
+ =2\pi\sqrt2\int_0^{\pi/2}e^{2t}\sin t\,\mathrm dt
+ =\boxed{\frac{2\sqrt2\pi}{5}(2e^\pi+1)}.
+\]
+最后一步使用原函数 \(e^{2t}(2\sin t-\cos t)/5\)。
+\end{solution}
+
+
+\problem{强化高数第10章·27}{76}
+计算上半心形线
+$\begin{cases}x=a(1+\cos\theta)\cos\theta,\\y=a(1+\cos\theta)\sin\theta\end{cases}$
+（$0\le\theta\le\pi$）绕 $x$ 轴旋转一周所得旋转体的体积 $V$。
+\end{tcolorbox}
+
+\begin{solution}
+上半心形线
+\(r=a(1+\cos\theta)\)，
+\(0\le\theta\le\pi\)，
+与 \(x\) 轴围成的上半区域
+在极坐标中为
+\(0\le \rho\le a(1+\cos\theta)\)。
+把此平面区域绕 \(x\) 轴旋转，
+体积可用以轴距为半径的柱壳/微元转动公式
+\[
+V=2\pi\iint_Dy\,dA
+=2\pi\int_0^\pi\int_0^{a(1+\cos\theta)}
+\rho^2\sin\theta\,d\rho\,d\theta.
+\]
+先积径向变量，再令 \(u=1+\cos\theta\)，有
+\[
+V=\frac{2\pi a^3}{3}\int_0^\pi
+(1+\cos\theta)^3\sin\theta\,d\theta
+=\frac{2\pi a^3}{3}\cdot4.
+\]
+故
+\[
+\boxed{V=\frac{8\pi a^3}{3}}.
+\]
+该公式积分的是上半心形线包围的平面区域，而非仅一条曲线。
+\end{solution}
+

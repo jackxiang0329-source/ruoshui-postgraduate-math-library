@@ -1,0 +1,29 @@
+% Compile this smoke test from the repository root with XeLaTeX.
+\documentclass[UTF8,a4paper,11pt,twoside,openany]{ctexbook}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{geometry,needspace,xcolor,hyperref,fontspec,fancyhdr,enumitem}
+\input{tools/latex/proof-reader-style.tex}
+\input{tools/latex/proof-legacy-compat.tex}
+\begin{document}
+\frontmatter
+\tableofcontents
+\mainmatter
+\part{原书习题及解析}
+\SourceChapter{题面}{极限与连续性}
+\begin{ProofSection}{1.1.1}{极限存在性}{21}
+\ProofProblem{1}{1}{证明 $\lim_{x\to0}x^2=0$。}
+\end{ProofSection}
+\SourceSolutionsDivider
+\begin{SolutionSection}{1.1.1}{2.1.1}{极限存在性}{21}
+\ProofSolution{1}{当 $|x|<1$ 时有 $0\le x^2\le |x|$，故极限为零。}
+\end{SolutionSection}
+\part{现有扩展证明题（501--1000）}
+\ProofTopicChapter{积分与极限}
+\ProofExampleHeading{501}{积分不等式}
+\begin{ProofStatement}
+证明 $\int_0^1 2x\,dx=1$。
+\end{ProofStatement}
+\ProofAnswerLabel
+由微积分基本定理，$\int_0^1 2x\,dx=x^2\big|_0^1=1$。
+\ProofExampleEnd
+\end{document}

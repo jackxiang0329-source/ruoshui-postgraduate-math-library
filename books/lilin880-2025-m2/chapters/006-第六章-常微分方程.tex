@@ -1,0 +1,911 @@
+% 第六章 常微分方程：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/高等数学/31-微分方程基础选择填空原书50页.tex
+% 2025李林880题数学二，原PDF物理第50页（第六章）。
+\section{第六章：微分方程基础选择与填空（原书物理第50页）}
+
+\problem{第六章·基础选择（1）}{50}
+判断方程 $y'+x/y=0$（$y\ne0$）的通解：A $x^2+y^2=C^2$；B $x^2-y^2=C^2$；C $x^2+y^2=C$；D $x^2-y^2=C$。
+\end{tcolorbox}
+\begin{solution}
+分离变量 $y\,dy=-x\,dx$，积分得 $x^2+y^2=K$。
+由于原式要求 $y\ne0$，须有 $K>0$，并在 $|x|<\sqrt K$ 内取
+$y=\sqrt{K-x^2}$ 或 $y=-\sqrt{K-x^2}$。两支求导均满足原式。
+原印要求 $C$ 为任意常数；在只计入方程有定义的实曲线时，
+A 中 $C^2$ 与 C 中 $C$ 都能表示任意正的 $K$，两者给出相同解族。
+通常将积分常数线性写为 C 项的形式，严格按解族判断时无法区分 A、C。
+\end{solution}
+
+\problem{第六章·基础选择（2）}{50}
+微分方程 $y'+P(x)y=0$ 的一个特解为 $y=\cos2x$。求满足 $y(0)=2$ 的特解。
+\par A. $2\cos x$；B. $2\cos2x$；C. $\cos2x$；D. $\cos2x+1$。
+\end{tcolorbox}
+\begin{solution}
+在包含原点且 $\cos2x\ne0$ 的区间，由给定解代入原方程可得
+$P(x)=2\tan2x$。任意解在此区间满足
+\[
+\left(\frac{y}{\cos2x}\right)'
+=\frac{y'+2y\tan2x}{\cos2x}=0.
+\]
+故由 $y(0)=2$ 得 $\boxed{y=2\cos2x}$，选 B，且直接代回满足方程。
+含原点的最大正则区间为 $(-\pi/4,\pi/4)$。在任一端点，
+$\cos2x=0$ 而其导数非零，所以给定解不可能在该点满足有有限系数 $P$ 的原方程。
+\end{solution}
+
+\problem{第六章·基础选择（3）}{50}
+方程 $y''+2y'-3y=e^{-x}+x$ 的特解应设成哪种形式？A $ae^{-x}+bx+c$；B $axe^{-x}+x(bx+c)$；C $axe^{-x}+bx+c$；D $ae^x+x(bx+c)$。
+\end{tcolorbox}
+\begin{solution}
+特征方程 $\lambda^2+2\lambda-3=0$ 的根为 $1,-3$，而 $-1$ 与 $0$ 都不是特征根。因此 $e^{-x}$ 的待定系数式取 $ae^{-x}$，一次多项式 $x$ 的待定系数式取 $bx+c$。故选 $\boxed{\mathrm A}$。
+
+具体地，代入这一形式使左端化为
+\[
+-4ae^{-x}-3bx+2b-3c .
+\]
+逐项比较得到 \(a=-1/4,\ b=-1/3,\ c=-2/9\)，核实该待定形式确能产生所需右端。
+\end{solution}
+
+\problem{第六章·基础选择（4）}{50}
+设 $y_1(x),y_2(x)$ 是 $y'+P(x)y=0$ 的两个不同特解，其中 $P$ 在 $\mathbb R$ 上连续且不恒为零。选出错误结论。
+\par A. $y_1-y_2$ 为常数。\quad B. $C(y_1-y_2)$ 是方程的通解。
+\par C. $y_1-y_2$ 处处非零。\quad D. $y_2/y_1$ 为常数（$y_1\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+令 $H(x)=\exp(-\int_0^x P(t)\,dt)$，则 $H>0$，每个解均为 $cH$。写作 $y_i=c_iH$，且 $c_1\ne c_2$。故差 $(c_1-c_2)H$ 处处非零，它的任意常数倍遍历通解。若 $y_1\ne0$，则 $y_2/y_1=c_2/c_1$。
+由于 $P$ 不恒为零且 $H'=-PH$，$H$ 不是常函数，$y_1-y_2$ 也不是常函数。故错误项只有 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{第六章·基础选择（5）}{50}
+设 $y_1,y_2,y_3$ 是 $y''+p(x)y'+q(x)y=f(x)$ 的三个线性无关解，$f(x)\not\equiv0$。写出该方程通解。
+\par A. $C_1y_1+C_2y_2+y_3$；
+B. $C_1y_1+(1-2C_1)y_2+C_1y_3$；
+C. $(C_1-C_2)y_1+C_2y_2+y_3$；
+D. $C_1y_1+C_2y_2+C_3y_3$，其中 $C_1+C_2+C_3=1$。
+\end{tcolorbox}
+\begin{solution}
+因为 $L(y_i)=f$，任意线性组合 $\sum_{i=1}^3c_i y_i$
+满足 $L(\sum c_i y_i)=(\sum c_i)f$。它是非齐次方程的解
+当且仅当 $\sum c_i=1$。两个差 $u=y_1-y_3,v=y_2-y_3$ 均为齐次解；
+若 $Au+Bv=0$，则 $Ay_1+By_2-(A+B)y_3=0$，
+由题设线性无关性得 $A=B=0$。
+在方程的正则区间，齐次解空间是二维，故 $u,v$ 为一组基。
+于是通解为 $y=y_3+Au+Bv$，亦即
+$\boxed{y=C_1y_1+C_2y_2+C_3y_3,\ C_1+C_2+C_3=1}$，原书选项 D。
+\end{solution}
+
+\problem{第六章·基础填空（1）}{50}
+求微分方程 $(y-x\sin x)\,dx+x\,dy=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+改写为 $d(xy)=x\sin x\,dx$。积分得到
+$xy=-x\cos x+\sin x+C$，故
+\[
+\boxed{xy+x\cos x-\sin x=C}.
+\]
+此外，在 $x\ne0$ 时亦可写 $y=-\cos x+(\sin x+C)/x$。隐式通解可避免误删 $x=0$ 处可能存在的解延拓。
+
+若要求 $y(x)$ 的定义区间经过 $0$，由 $x=0$ 代回第一积分得
+$C=0$，且原微分方程在此点给出 $y(0)=0$。
+此时 $\sin x/x-\cos x=x^2/3+O(x^4)$，因而可光滑延拓，
+这是经过 $x=0$ 的唯一解。
+\end{solution}
+
+\problem{第六章·基础填空（2）}{50}
+求 $(1+y^2)\,dx+(2x-1)y\,dy=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+观察
+\[
+d[(2x-1)(1+y^2)]
+=2[(1+y^2)\,dx+(2x-1)y\,dy].
+\]
+因此一阶微分式正比于全微分，通解为
+$\boxed{(2x-1)(1+y^2)=C}$。
+作为微分形式的积分曲线，$C=0$ 对应竖直直线 $x=1/2$。
+若只考虑函数 $y(x)$，则须取 $C\ne0$，并在 $C/(2x-1)-1>0$
+的连通区间内选定正、负平方根。若 $y$ 在某内点为零，
+原方程 $1+y^2+(2x-1)yy'=0$ 在该点将给出 $1=0$，
+故这两个函数分支不能经 $y=0$ 拼接为可微解。
+\end{solution}
+
+\problem{第六章·基础填空（3）}{50}
+求 $y'=y/x+\tan(y/x)$ 满足 $y(1)=\pi/6$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$ 邻域令 $u=y/x$，则 $y'=u+xu'$，从而 $xu'=\tan u$。积分 $\cot u\,du=dx/x$ 得 $\ln|\sin u|=\ln x+C$，即 $\sin(y/x)=Cx$。代入 $x=1,y=\pi/6$ 得 $C=1/2$。取经过 $\pi/6$ 的连续反正弦分支，故
+$\boxed{y=x\arcsin(x/2)}$，在包含 $x=1$ 且 $0<x<2$ 的区间成立。
+
+这个初值解的最大开区间恰为 \((0,2)\)。在左端 \(x=0\) 时原方程中的 \(y/x\) 无定义。在右端 \(y/x\to\pi/2\)，正切项趋于 \(+\infty\)，不能继续作为该显式方程的解。
+\end{solution}
+
+\problem{第六章·基础填空（4）}{50}
+求微分方程 $xy'=\sqrt{x^2+y^2}+y$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+在 $x\ne0$ 的解曲线上，计算 $R=\sqrt{x^2+y^2}$：
+$R'=(x+yy')/R$。由 $xy'=R+y$ 得 $x+yy'=(x^2+yR+y^2)/x=R(R+y)/x=Ry'$，故 $R'=y'$。因此 $R-y=C$，而当 $x\ne0$ 时 $C>0$。平方整理得
+$\boxed{y=(x^2-C^2)/(2C),\ C>0}$。反代可检查恒等式；公式亦在 $x=0$ 作连续延拓。
+
+若解的定义区间包含 $0$，任取一侧的解，连续性给出
+$y(0)=-C/2<0$。所以两侧的参数都等于 $-2y(0)$，
+不能用不同参数拼接，也不存在 $y(0)=0$ 的连续解。
+所得抛物线在 $0$ 处的原方程两边均为零，故确为跨零点的解。
+\end{solution}
+
+\problem{第六章·基础填空（5）}{50}
+求微分方程
+\[
+y''+2y'+y=xe^x,\qquad y(0)=0,\qquad y'(0)=0
+\]
+的特解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征方程 $(\lambda+1)^2=0$，齐次通解为
+$(C_1+C_2x)e^{-x}$。设特解 $y_p=e^x(Ax+B)$，代入得到
+\[
+y_p''+2y_p'+y_p=e^x(4Ax+4A+4B).
+\]
+故 $A=1/4$、$B=-1/4$。通解
+\[
+y=(C_1+C_2x)e^{-x}+\frac{x-1}{4}e^x.
+\]
+由 $y(0)=0$ 得 $C_1=1/4$；再由 $y'(0)=0$ 得
+$C_2=C_1=1/4$。因此
+\[
+\boxed{y(x)=\frac{(x+1)e^{-x}+(x-1)e^x}{4}
+=\frac{x\cosh x-\sinh x}{2}}.
+\]
+对结果求导并代回原方程、两个初值，三式均成立。
+\end{solution}
+
+\problem{第六章·基础填空（6）}{50}
+求微分方程
+\[
+y''-3y'+2y=10e^{-x}\sin x
+\]
+满足 $x\to+\infty$ 时 $y(x)\to0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $1,2$，故通解为
+\[
+y=C_1e^x+C_2e^{2x}+e^{-x}(\sin x+\cos x).
+\]
+逐项求导可验证最后一项满足非齐次方程。
+$e^{-x}(\sin x+\cos x)\to0$。若整体解也趋零，先将通解除以
+$e^{2x}$ 并取极限，得 $C_2=0$；再除以 $e^x$ 并取极限，得 $C_1=0$。于是
+\[
+\boxed{y(x)=e^{-x}(\sin x+\cos x)}.
+\]
+\end{solution}
+
+\problem{第六章·基础填空（7）}{50}
+求微分方程
+\[
+(1-x^2)y''-xy'=0,\qquad y(0)=0,\quad y'(0)=1
+\]
+的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $v=y'$，方程成为
+$(1-x^2)v'-xv=0$，在包含原点的区间 $|x|<1$ 内分离变量：
+\[
+\frac{v'}v=\frac{x}{1-x^2},\qquad
+\ln|v|=-\frac12\ln(1-x^2)+C.
+\]
+由 $v(0)=1$，得到 $v(x)=1/\sqrt{1-x^2}$。积分并用 $y(0)=0$，
+\[
+\boxed{y(x)=\arcsin x,\qquad -1<x<1}.
+\]
+反代有 $(1-x^2)y''-xy'=0$，且满足两项初值。
+当 $x\to\pm1$ 时 $|y'(x)|\to+\infty$，所以该初值解不能
+以有限一阶导数延拓跨过 $x=\pm1$。
+\end{solution}
+
+\problem{第六章·基础填空（8）}{50}
+二阶线性非齐次微分方程的三个特解分别为 $x,e^x,e^{-x}$。求其通解。
+\end{tcolorbox}
+\begin{solution}
+三个特解之差 $u=e^x-x$ 和 $v=e^{-x}-x$ 均满足相应的齐次方程。若 $Au+Bv$ 在一个非空区间恒为零，则求二阶导数得 $Ae^x+Be^{-x}=0$，即 $Ae^{2x}+B=0$ 在该区间恒成立，故 $A=B=0$。
+因此 $u,v$ 构成二阶齐次方程的基础解系，非齐次通解是
+$\boxed{y=x+C_1(e^x-x)+C_2(e^{-x}-x)}$。
+\end{solution}
+
+\problem{第六章·基础填空（9）}{50}
+已知二阶常系数线性微分方程
+\[
+y''+ay'+by=ce^x
+\]
+有特解 $y^*=e^{-x}(1+xe^{2x})=e^{-x}+xe^x$，
+求该方程的通解。
+\end{tcolorbox}
+\begin{solution}
+设 $P(\lambda)=\lambda^2+a\lambda+b$。由
+\[
+P(D)e^{-x}=P(-1)e^{-x},\qquad
+P(D)(xe^x)=e^x\bigl(P(1)x+P'(1)\bigr)
+\]
+可知
+\[
+P(-1)=0,\quad P(1)=0,\quad c=P'(1).
+\]
+前两式给 $1-a+b=0$ 与 $1+a+b=0$，所以 $a=0,b=-1$，而 $c=P'(1)=2$。
+方程为 $y''-y=2e^x$，其齐次特征根为 $\pm1$，
+$x e^x$ 是相应非齐次方程的特解。因此
+\[
+\boxed{y(x)=C_1e^x+C_2e^{-x}+xe^x}.
+\]
+注意原书右端为 $ce^x$ 而不是 $ce^{-x}$；误抄会导致完全不同的参数和通解。
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/31-微分方程基础选择填空原书50页.tex
+
+% >>> SOURCE chapters/高等数学/32-微分方程基础解答综合选择原书51页.tex
+% 原PDF物理页51：第六章基础解答1--8、综合选择1--4、综合填空1。
+\section{第六章：基础解答与综合选择（原书第51页）}
+
+\problem{第六章·基础解答（1）}{51}
+求积分曲线满足 $x^2y''-(y')^2=0$、经过 $P(1,0)$ 且在 $P$ 处与 $y=x-1$ 相切的解。
+\end{tcolorbox}
+\begin{solution}初值为 \(y(1)=0,\ y'(1)=1\)。令 \(p=y'\)，则 \(x^2p'=p^2\)。
+在初值点附近 \(p\ne0\)，分离变量得 \(-1/p=-1/x+C\)。
+由 \(p(1)=1\) 得 \(C=0\)。又因 \(p'=p^2/x^2\) 在 \(x>0\)
+满足局部初值唯一性，正半轴上的解为
+\(\boxed{y=(x^2-1)/2}\)。它甚至在整个实轴上满足原方程。
+
+若要分类所有跨过 \(x=0\) 的二阶可导延拓，必须有
+\(y(0)=-1/2,\ p(0)=0,\ p'(0)=1\)。在负侧靠近零点有 \(p(x)/x\to1\)。
+同一分离变量计算给出 \(p=x/(1-Cx)\)，其中 \(C\) 可独立选取。
+由 \(y(0)=-1/2\) 积分得
+\[
+y(x)=
+\begin{cases}
+(x^2-1)/2,& C=0,\\
+-1/2-x/C-\ln(1-Cx)/C^2,& C\ne0.
+\end{cases}
+\]
+负侧解取与零点相邻且 \(1-Cx>0\) 的分支。\(C\ge0\) 时可延拓到
+整个负半轴，\(C<0\) 时左端点为 \(1/C\)，此处对数项发散。
+负侧 \(p'=1/(1-Cx)^2\to1\)，与正侧匹配，且零点处两边均有
+\(p(x)/x\to1\)，所以这些延拓均二阶连续可导并满足原方程。
+若还要求在零点三阶可导，则 \(y''\) 的差商从负侧趋于 \(2C\)，
+从正侧等于零，故仅 \(C=0\) 可行。
+\end{solution}
+
+\problem{第六章·基础解答（2）}{51}
+设连续函数 $f$ 满足 $f(x)=\cos x-\int_0^x(x-t)f(t)\,dt$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+积分式可两次求导：$f'(x)=-\sin x-\int_0^xf(t)dt$，$f''(x)=-\cos x-f(x)$。因此 $f''+f=-\cos x$，初值 $f(0)=1,f'(0)=0$。共振特解为 $-\frac x2\sin x$，解得 $\boxed{f(x)=\cos x-\frac x2\sin x}$。
+验证时令 $R(x)=f(x)-\cos x+\int_0^x(x-t)f(t)\,dt$。
+所得 $f$ 满足 $R''=f''+\cos x+f=0$，且 $R(0)=R'(0)=0$，
+故 $R\equiv0$，原积分等式成立。
+\end{solution}
+
+\problem{第六章·基础解答（3）}{51}
+设可导函数 $f$ 对所有实数 $x,y$ 满足 $f(x+y)=e^xf(y)+e^yf(x)$ 且 $f'(0)=e$，求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $x=0$ 得 $f(0)=0$。对原式关于 $x$ 求导并取 $x=0$：
+$f'(y)=f(y)+e^y f'(0)=f(y)+e^{y+1}$。因此 $(e^{-y}f(y))'=e$，结合 $f(0)=0$ 得 $\boxed{f(y)=e\,y e^y}$。代回有 $f(x+y)=e e^{x+y}(x+y)$，右边也等于此式，满足全部条件。
+
+另一种做法是令 \(g(x)=e^{-x}f(x)\)。原式即
+\(g(x+y)=g(x)+g(y)\)，且 \(g(0)=0,\ g'(0)=e\)。
+由 \(g(x+h)-g(x)=g(h)\) 可得 \(g'(x)=g'(0)=e\)，
+所以 \(g(x)=ex\)，这也证明了解的唯一性。
+\end{solution}
+
+\problem{第六章·基础解答（4）}{51}
+求方程 $y'''-y'=0$ 的一条积分曲线，使曲线在原点有拐点，且在原点的切线为 $y=2x$。
+\end{tcolorbox}
+\begin{solution}
+通解为 $y=C_1+C_2e^x+C_3e^{-x}$。原点在曲线上及切线条件给 $y(0)=0,y'(0)=2$；拐点必要条件 $y''(0)=0$。从而 $C_2+C_3=0,C_2-C_3=2,C_1=0$，解得 $C_2=1,C_3=-1$。故 $\boxed{y=e^x-e^{-x}}$。其 $y''=e^x-e^{-x}$ 在原点两侧改变符号，因而确为拐点。
+\end{solution}
+
+\problem{第六章·基础解答（5）}{51}
+设 $f$ 二阶连续可导，$z=f(\sqrt{x^2+y^2})$ 满足 $z_{xx}+z_{yy}=x^2+y^2$，求 $z$。
+\end{tcolorbox}
+\begin{solution}
+令 $r=\sqrt{x^2+y^2}$。当 $r>0$，链式法则给出
+$z_{xx}+z_{yy}=f''(r)+f'(r)/r$，于是 $(rf'(r))'=r^3$。
+积分得 $f(r)=r^4/16+C_1\ln r+C_2$。原题要求 $f$ 二阶连续可导，且未排除原点，故 $f$ 在 $r=0$ 处连续，必须 $C_1=0$。所以
+\[
+\boxed{z=\frac{(x^2+y^2)^2}{16}+C_2}.
+\]
+直接求二阶偏导可验证在全平面均满足方程。若另行限制在不含原点的径向区间，才允许附加 $C_1\ln r$。
+\end{solution}
+
+\problem{第六章·基础解答（6）}{51}
+利用 $u=e^x$ 求微分方程 $y''-(2e^x+1)y'+e^{2x}y=e^{3x}$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+设 $Y(u)=y(x)$，则 $y'=uY_u$、$y''=u^2Y_{uu}+uY_u$。代入并除以 $u^2>0$ 得 $Y_{uu}-2Y_u+Y=u$。齐次通解 $(C_1+C_2u)e^u$；取特解 $Y_p=u+2$，因 $(D-1)^2(u+2)=u$。于是
+$\boxed{y=(C_1+C_2e^x)e^{e^x}+e^x+2}$。
+\end{solution}
+
+\problem{第六章·基础解答（7）Ⅰ}{51}
+设平面曲线 $L$ 上任一点 $P(x,y)$（$x>0$）到原点的距离等于该点处切线在 $y$ 轴上的截距，且 $L$ 经过 $(1/2,0)$。求 $L$ 的方程。
+\end{tcolorbox}
+\begin{solution}
+切线的纵截距为 $y-xy'$，故原印条件为 $y-xy'=r$，其中 $r=\sqrt{x^2+y^2}>0$。由 $xy'=y-r$，
+\[
+(r+y)'=\frac{x+(y+r)y'}r
+=\frac{x^2+(y+r)(y-r)}{xr}=0.
+\]
+所以 $r+y$ 为常数。曲线经过 $(1/2,0)$，故 $r+y=1/2$。平方整理得
+$\boxed{y=1/4-x^2\quad(x>0)}$。反代时 $r=1/4+x^2=y-xy'$，因而满足原来的带符号截距条件。
+\end{solution}
+
+\problem{第六章·基础解答（7）Ⅱ}{51}
+求 $L$ 位于第一象限部分的一条切线，使该切线与 $L$ 以及两坐标轴所围的面积最小。
+\end{tcolorbox}
+\begin{solution}
+第一象限内取切点横坐标 $t\in(0,1/2)$。切线为
+$Y=-2tX+(t^2+1/4)$，位于抛物线上方，两轴截距均为正。它在 $x$ 轴的截距
+$(t^2+1/4)/(2t)\ge1/2$，所以所求面积等于切线的截距三角形面积减去抛物线第一象限弧下的固定面积：
+\[
+S(t)=\frac{(t^2+1/4)^2}{4t}-\int_0^{1/2}(1/4-x^2)\,dx
+=\frac{(t^2+1/4)^2}{4t}-\frac1{12}.
+\]
+求导得 $S'(t)=(4t^2+1)(12t^2-1)/(64t^2)$。导数在 $t=1/(2\sqrt3)$ 由负转正，故该切点给出唯一最小值。切线和最小面积分别为
+\[
+\boxed{Y=-X/\sqrt3+1/3},\qquad
+\boxed{S_{\min}=\sqrt3/18-1/12}.
+\]
+\end{solution}
+
+\problem{第六章·基础解答（8）}{51}
+曲线弧 $\widehat{OA}$ 从 $O(0,0)$ 延伸到 $A(1,1)$ 且向上凸，点 $P(x,y)$ 在弧上，曲线弧 $\widehat{OP}$ 与有向线段 $OP$ 围成图形面积为 $x^2$。求曲线。
+\end{tcolorbox}
+\begin{solution}
+“向上凸”使弧在连接端点的弦上方，因此面积关系为
+$\int_0^x y(t)\,dt-\frac12xy(x)=x^2$。
+对 $x\in(0,1]$ 求导，得到 $y-\frac12(y+xy')=2x$，即 $xy'-y=-4x$。因此 $(y/x)'=-4/x$，积分得 $y=x(C-4\ln x)$。由 $y(1)=1$ 知 $C=1$，故
+$\boxed{y=x(1-4\ln x),\ 0<x\le1}$，并以 $x\ln x\to0$ 连续延拓为 $y(0)=0$。
+由 $y''=-4/x<0$ 可验曲线在弦的上方。对每个 $x>0$，
+\[
+\int_0^x t(1-4\ln t)\,dt=x^2(3/2-2\ln x).
+\]
+减去弦下三角形面积 $xy(x)/2=x^2(1/2-2\ln x)$，
+恰得 $x^2$，故两端条件与面积条件都成立。
+\end{solution}
+
+\problem{第六章·综合选择（1）}{51}
+以 $y=C_1e^x+C_2\cos x+C_3\sin x$ 为通解的微分方程，判断正确方程。
+\par A. $y'''-y''+y'-y=0$；B. $y'''+y''+y'-y=0$；
+C. $y'''+y''-y'-y=0$；D. $y'''-y''-y'-y=0$。
+\end{tcolorbox}
+\begin{solution}
+基础解系 $e^x,\cos x,\sin x$ 对应特征根 $1,i,-i$，所以特征多项式
+$(\lambda-1)(\lambda^2+1)=\lambda^3-\lambda^2+\lambda-1$。
+故微分方程为 $\boxed{y'''-y''+y'-y=0}$，选 A。
+\end{solution}
+
+\problem{第六章·综合选择（2）}{51}
+已知齐次方程 $y''+py'+qy=0$ 的通解为 $C_1e^x+C_2xe^x$。求 $y''+py'+qy=x$、$y(0)=2,y'(0)=0$ 的特解。
+\par A. $xe^x-x-2$；B. $xe^x-x+2$；
+C. $-xe^x+x+2$；D. $-xe^x-x+2$。
+\end{tcolorbox}
+\begin{solution}
+特征根 $1$ 为二重根，故 $p=-2,q=1$。对非齐次方程取特解 $x+2$，齐次通解为 $(C_1+C_2x)e^x$。由 $y(0)=2$ 得 $C_1=0$，$y'(0)=0$ 得 $C_2=-1$。所以
+$\boxed{y=-xe^x+x+2}$，选 C。
+\end{solution}
+
+\problem{第六章·综合选择（3）}{51}
+设常数 $C$ 任取、$y=e^{Cx+x^2}$，求以此为通解的一阶微分方程。
+\par A. $xy'-y\ln y=x^2y$；B. $xy'+y\ln y=xy^2$；
+C. $xy'-y\ln(y^2)=xy$；D. $xy'+y\ln y=xy$。
+\end{tcolorbox}
+\begin{solution}
+由 $\ln y=Cx+x^2$ 与 $y'/y=C+2x$，消去 $C$：
+$x y'/y-\ln y=x^2$，即
+$\boxed{xy'-y\ln y=x^2y}$，选 A。定义域需要 $y>0$，这与指数函数表达式一致。
+
+反过来，对 $y>0$ 令 $u=\ln y$。在 $x\ne0$ 时，
+原方程给 $(u/x)'=1$，积分即得 $u=x^2+Cx$。
+若解区间跨过 $0$，由原方程有 $y(0)=1$。
+两侧常数分别等于 $u$ 在零点的左右导数，可导性迫使它们相等，
+因此没有遗漏跨零点的正解。
+\end{solution}
+
+\problem{第六章·综合选择（4）}{51}
+设 $y_1,y_2$ 为一阶线性非齐次方程 $y'+P(x)y=Q(x)$ 的两个解。若 $\lambda y_1+\mu y_2$ 为该方程的解，而 $\lambda y_1-\mu y_2$ 为对应齐次方程的解，求 $\lambda,\mu$。
+\par A. $\lambda=\mu=-\tfrac12$；B. $\lambda=\mu=\tfrac12$；
+C. $\lambda=\tfrac13,\ \mu=\tfrac23$；D. $\lambda=\mu=\tfrac23$。
+\end{tcolorbox}
+\begin{solution}
+由于非齐次右端 $Q\not\equiv0$，要满足 $L(\lambda y_1+\mu y_2)=Q$，需 $\lambda+\mu=1$；而 $L(\lambda y_1-\mu y_2)=0$ 需 $\lambda-\mu=0$。解得
+$\boxed{\lambda=\mu=1/2}$，选 B。
+\end{solution}
+
+\problem{第六章·综合填空（1）}{51}
+求 $y'=\frac{y}{x+(y+1)^2}$（$y$ 不为常数）的通解。
+\end{tcolorbox}
+\begin{solution}
+在 $y\ne0$、$x+(y+1)^2\ne0$ 的局部区域，视 $x$ 为 $y$ 的函数：
+$dx/dy=x/y+(y+1)^2/y$。移项并乘积分因子 $1/y$，
+$\frac d{dy}(x/y)=(y+1)^2/y^2=1+2/y+1/y^2$。
+积分得 $x/y=y+2\ln|y|-1/y+C$，因此
+$\boxed{x=y^2+2y\ln|y|-1+Cy}$。
+反过来，对该表达式求 $dx/dy$ 可还原 $(x+(y+1)^2)/y$；
+在它非零且 $y\ne0$ 时，反解即满足原方程。
+若某正则解经过 $y=0$，该点必有 $x\ne-1$，常数解 $y\equiv0$
+也经过该点；由局部初值唯一性，不能从此点转到非恒定解。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/32-微分方程基础解答综合选择原书51页.tex
+
+% >>> SOURCE chapters/高等数学/33-微分方程综合填空与解答原书52页.tex
+% 源PDF物理52页，原第六章综合填空2--9、解答1--8。
+\section{第六章：微分方程综合填空与解答（原书物理第52页）}
+
+\problem{第六章·综合填空（2）}{52}
+求 $y''-y=\sin x$ 满足 $y(0)=0,\ y'(0)=3/2$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+齐次特征根为 $\pm1$。取特解 $-\frac12\sin x$，通解 $C_1e^x+C_2e^{-x}-\frac12\sin x$。初值给 $C_1+C_2=0$、$C_1-C_2-\frac12=\frac32$，即 $C_1=1,C_2=-1$。故 $\boxed{y=e^x-e^{-x}-\frac12\sin x}$。
+\end{solution}
+
+\problem{第六章·综合填空（3）}{52}
+求 $y'=\frac{y^2-x}{2y(x+1)}$ 的通解（$y(x+1)\ne0$）。
+\end{tcolorbox}
+\begin{solution}
+设 $u=y^2$，则 $u'=2yy'=(u-x)/(x+1)$，即 $u'-u/(x+1)=-x/(x+1)$。乘积分因子 $1/(x+1)$ 后得到
+$(u/(x+1))'=-x/(x+1)^2$。积分
+$u/(x+1)=-\ln|x+1|-1/(x+1)+C$，因此
+$\boxed{y^2+1=(x+1)(C-\ln|x+1|)}$。需在使 $y\ne0$ 的解区间内选取连续分支。
+\end{solution}
+
+\problem{第六章·综合填空（4）}{52}
+求 $y'=\frac{y-x}{y+x}$、$y(1)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+以极坐标 $x=r\cos\theta$、$y=r\sin\theta$ 描述经过 $(1,0)$ 的曲线，取该点对应 $r=1,\theta=0$。沿解曲线由原方程得到
+\[
+\frac{dr}{dx}=\frac{x+yy'}r=\frac{r}{x+y},\qquad
+\frac{d\theta}{dx}=\frac{xy'-y}{r^2}=-\frac1{x+y}.
+\]
+因此 $d(\ln r+\theta)/dx=0$，代入初值得 $\ln r+\theta=0$。故特解可表示为
+\[
+\boxed{x=e^{-\theta}\cos\theta,\qquad y=e^{-\theta}\sin\theta,
+\quad -\pi/4<\theta<3\pi/4}.
+\]
+在此区间 $x+y>0$ 且 $dx/d\theta=-e^{-\theta}(\cos\theta+\sin\theta)<0$，故它定义了经过初值点的单值函数 $y(x)$。两端均满足 $x+y=0$，原显式方程在端点无定义。
+
+两端的 \(x\) 坐标依次为 \(e^{\pi/4}/\sqrt2\) 与
+\(-e^{-3\pi/4}/\sqrt2\)。端点处 \(y-x\ne0\)，而 \(y+x\to0\)，
+故 \(|y'|\to\infty\)，最大开区间为
+\[
+\left(-\frac{e^{-3\pi/4}}{\sqrt2},\,\frac{e^{\pi/4}}{\sqrt2}\right).
+\]
+\end{solution}
+
+% 源跨章补遗：chapters/高等数学/36-2025原书微积分微分方程遗漏题精选复核.tex；原书第六章
+\problem{第六章·综合填空（5）}{52}
+求微分方程
+$\displaystyle y'\sec^2y+\frac{x}{1+x^2}\tan y=x$
+满足 $y(0)=0$ 的特解。
+\end{tcolorbox}
+\begin{solution}
+令 $u(x)=\tan y(x)$，则 $u'=y'\sec^2y$，且 $u(0)=0$。原非线性方程化为一阶线性方程
+\[
+u'+\frac{x}{1+x^2}u=x.
+\]
+积分因子为 $\mu(x)=e^{\int x/(1+x^2)\,dx}=\sqrt{1+x^2}$。于是
+$\bigl(u\sqrt{1+x^2}\bigr)'=x\sqrt{1+x^2}$，积分得
+$u\sqrt{1+x^2}=\frac13(1+x^2)^{3/2}+C$。
+由 $u(0)=0$ 得 $C=-1/3$，所以
+$\tan y=\frac{1+x^2}{3}-\frac1{3\sqrt{1+x^2}}$。
+取满足 $y(0)=0$ 的连续反正切分支，得到
+\[
+\boxed{y(x)=\arctan\!\left(\frac{1+x^2}{3}
+-\frac{1}{3\sqrt{1+x^2}}\right)}.
+\]
+将 $u$ 及其导数反代可逐项检验原方程。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/36-2025原书微积分微分方程遗漏题精选复核.tex
+
+\problem{第六章·综合填空（6）}{52}
+求 $y''+y=x+\cos x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+齐次通解为 $C_1\cos x+C_2\sin x$；右端的 $x$ 对应特解 $y_1=x$，共振项 $\cos x$ 对应特解 $y_2=\frac x2\sin x$，因为 $(D^2+1)(x\sin x)=2\cos x$。故
+$\boxed{y=C_1\cos x+C_2\sin x+x+\frac x2\sin x}$。
+\end{solution}
+
+\problem{第六章·综合填空（7）}{52}
+求 $y''-y=\sin^2x$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+右端 $\sin^2x=(1-\cos2x)/2$。齐次通解 $C_1e^x+C_2e^{-x}$；常数特解取 $-1/2$，余项取 $\frac1{10}\cos2x$，因为 $(D^2-1)\cos2x=-5\cos2x$。故
+$\boxed{y=C_1e^x+C_2e^{-x}-\frac12+\frac1{10}\cos2x}$。
+\end{solution}
+
+\problem{第六章·综合填空（8）}{52}
+设 $f$ 有连续导数，并满足对任意 $a$：
+$f(x+a)=\int_x^{x+a}\frac{t(t^2+1)}{f(t)}dt+f(x)$，且 $f(1)=\sqrt2$。求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+对 $a$ 在 $0$ 处求导：
+$f'(x)=x(x^2+1)/f(x)$，从而
+$(f^2)'=2x(x^2+1)$。积分得 $f(x)^2=(x^2+1)^2/2+C$，由 $f(1)^2=2$ 得 $C=0$。由于积分式要求 $f$ 不为零、实线上的连续符号不变，而 $f(1)>0$，故
+$\boxed{f(x)=(x^2+1)/\sqrt2}$。代回原积分式右端确为 $f(x+a)$。
+\end{solution}
+
+\problem{第六章·综合填空（9）}{52}
+设 $y$ 满足 $y''+2ay'+b^2y=0$（$a>b>0$），且 $y(0)=1,\ y'(0)=1$。求 $\int_0^\infty y(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+两个不同的特征根 $-a\pm\sqrt{a^2-b^2}$ 都是负数，
+故 $y,y'$ 指数衰减且 $\int_0^\infty y(x)\,dx$ 绝对收敛。
+在 $[0,R]$ 上积分原式再令 $R\to\infty$，得到
+$[y']_0^\infty+2a[y]_0^\infty+b^2\int_0^\infty y\,dx=0$。
+即 $-1-2a+b^2I=0$，所以 $\boxed{I=(1+2a)/b^2}$。
+
+还可令 \(\lambda_-<\lambda_+<0\) 为两根，
+\(y=C_+e^{\lambda_+ x}+C_-e^{\lambda_-x}\)。初值给出
+\(C_+=(1-\lambda_-)/(\lambda_+-\lambda_-)>1,\ C_-=1-C_+<0\)。
+当 \(x\ge0\) 时 \(e^{\lambda_-x}\le e^{\lambda_+x}\)，由此
+\(y\ge e^{\lambda_+x}>0\)。逐项积分得
+\[
+-\frac{C_+}{\lambda_+}-\frac{C_-}{\lambda_-}
+=\frac{y'(0)-(\lambda_++\lambda_-)y(0)}{\lambda_+\lambda_-}
+=\frac{1+2a}{b^2}.
+\]
+\end{solution}
+
+\problem{第六章·综合解答（1）}{52}
+设 $f(x+y)=\frac{f(x)+f(y)}{1-f(x)f(y)}$，且 $f'(0)$ 存在。求 $f'(x)$ 及 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=y=0$，由 $f(0)[1-f(0)^2]=2f(0)$ 及 $f(0)$ 为实数，
+得 $f(0)=0$。令 $c=f'(0)$，从原式对足够小的 $h$ 得
+\[
+\frac{f(x+h)-f(x)}h
+=\frac{f(h)}h\frac{1+f(x)^2}{1-f(x)f(h)}.
+\]
+因为 $f$ 在 $0$ 可导，$f(h)\to0$，故上式的极限存在，
+且 $f'(x)=c[1+f(x)^2]$。分离变量并用初值 $f(0)=0$，得
+$\arctan f(x)=cx$，故局部通解
+$\boxed{f(x)=\tan(cx)}$（在含零点的局部区间）。
+正切和角公式可核对它满足原恒等式，条件是三处函数值和分母均有定义。
+若题意要求在全实轴对任意 $x,y$ 成立，则 $\arctan f(x)=cx$ 在
+全实轴成立而左端有界，只能 $c=0$，此时 $f\equiv0$。
+\end{solution}
+
+\problem{第六章·综合解答（2）}{52}
+利用代换 $x=\sin t,\ y=Y(t)$（$0<t<\pi/2$），求
+$(1-x^2)y''-xy'+y=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+有 $dx/dt=\cos t$，
+$y_x=Y_t/\cos t$，
+$(1-x^2)y_{xx}-xy_x=Y_{tt}$。
+原式化为 $Y''+Y=0$，故
+$Y=C_1\cos t+C_2\sin t$。返回 $x=\sin t$，得到
+$\boxed{y=C_1\sqrt{1-x^2}+C_2x}$（$0<x<1$）。
+\end{solution}
+
+\problem{第六章·综合解答（3）Ⅰ}{52}
+设 $y''+(4x+e^{2y})(y')^3=0$。若把 $x$ 看作因变量、$y$ 看作自变量，化简方程。
+\end{tcolorbox}
+\begin{solution}
+在 $y'\ne0$ 的局部区间令 $x=X(y)$。由反函数求导
+$y'=1/X'$、$y''=-X''/(X')^3$。代入原式并乘 $(X')^3$ 得
+$\boxed{X''(y)-4X(y)=e^{2y}}$，这是常系数二阶非齐次线性方程。
+\end{solution}
+
+\problem{第六章·综合解答（3）Ⅱ}{52}
+沿用上一小问，求原方程的通解（包括因代换丢失的常数解）。
+\end{tcolorbox}
+\begin{solution}
+$X''-4X=e^{2y}$ 的齐次特征根为 $\pm2$，取共振特解 $\frac14ye^{2y}$，得到
+\[
+\boxed{x=C_1e^{2y}+C_2e^{-2y}+\frac14ye^{2y}}.
+\]
+在 $dx/dy\ne0$ 的区间反解即可得到非恒定的解。另一方面，原方程等价于系统
+$y'=p$、$p'=-(4x+e^{2y})p^3$。右端光滑，初值问题局部唯一，故若某点 $p=0$，则相应解在连通区间上为常数。
+因此还须列入所有常数解 $\boxed{y\equiv C}$。
+\end{solution}
+
+\problem{第六章·综合解答（4）}{52}
+方程 $y''+ay'+by=(cx+d)e^{2x}$ 有特解 $y^*=2e^x+(x^2-1)e^{2x}$，求 $a,b,c,d$ 与通解。
+\end{tcolorbox}
+\begin{solution}
+记 $P(\lambda)=\lambda^2+a\lambda+b$。右端只有 $e^{2x}$，故 $P(1)=0$。又 $P(D)[e^{2x}(x^2-1)]$ 的二次项系数为 $P(2)$，而右侧仅为一次多项式，故 $P(2)=0$。所以 $P(\lambda)=(\lambda-1)(\lambda-2)$，得 $a=-3,b=2$。由
+$P(D)[e^{2x}(x^2-1)]=e^{2x}[2x+2]$
+可得 $c=2,d=2$。齐次通解 $C_1e^x+C_2e^{2x}$，最终
+$\boxed{y=C_1e^x+C_2e^{2x}+(x^2-1)e^{2x}}$。
+\end{solution}
+
+\problem{第六章·综合解答（5）}{52}
+设 $y\in C^1[x_0,\infty)$，且 $\lim_{x\to\infty}[y'(x)+y(x)]=k$。求 $\lim_{x\to\infty}y(x)$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=y'(x)+y(x)-k$，则 $g(x)\to0$。方程 $(y-k)'+(y-k)=g$ 的常数变易公式为
+\[
+y(x)-k=e^{-(x-x_0)}[y(x_0)-k]+\int_{x_0}^xe^{-(x-t)}g(t)\,dt.
+\]
+第一项趋零。给定 $\varepsilon>0$，取 $M\ge x_0$ 使得 $t\ge M$ 时
+$|g(t)|\le\varepsilon$。对 $x\ge M$，有
+\[
+\begin{aligned}
+\left|\int_{x_0}^xe^{-(x-t)}g(t)\,dt\right|
+&\le e^{-(x-M)}\int_{x_0}^M e^{-(M-t)}|g(t)|\,dt\\
+&\quad+\varepsilon(1-e^{-(x-M)}).
+\end{aligned}
+\]
+第一项极限为零，第二项至多为 $\varepsilon$。因 $\varepsilon$ 任意，
+该积分趋零，所以 $\boxed{\lim_{x\to\infty}y(x)=k}$。
+\end{solution}
+
+\problem{第六章·综合解答（6）}{52}
+设 $f'=g$，$g(x)=\int_0^x[1-f(t)]\,dt+1$，且 $f(0)=1$。求
+$I=\int_0^{\pi/2}e^{-x}[g(x)-f(x)]dx$。
+\end{tcolorbox}
+\begin{solution}
+由 $f''=g'=1-f$ 得 $f''+f=1$，初值 $f(0)=1,f'(0)=g(0)=1$。故 $f(x)=1+\sin x$、$g(x)=\cos x$。
+两者满足 $f'=g$，且 $\int_0^x[1-f(t)]\,dt+1=\cos x$。
+因此
+\[
+I=\int_0^{\pi/2}e^{-x}(\cos x-\sin x-1)\,dx
+=[e^{-x}\sin x]_0^{\pi/2}-[1-e^{-\pi/2}]
+=\boxed{2e^{-\pi/2}-1}.
+\]
+\end{solution}
+
+\problem{第六章·综合解答（7）}{52}
+设 $y$ 一阶连续可导、$y(0)=1$，且
+$y'(x)+3\int_0^xy'(t)dt+2x\int_0^1y(xu)du+e^{-x}=0$。求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+注意 $3\int_0^xy'=3[y(x)-1]$，且 $x\int_0^1y(xu)du=\int_0^xy(t)dt$（$x<0$ 时是有向积分，$x=0$ 时两端同为零）。在 $x=0$ 时原式给 $y'(0)=-1$。对方程求导得
+$y''+3y'+2y=e^{-x}$。特征根为 $-1,-2$，共振特解 $xe^{-x}$，所以
+$y=C_1e^{-x}+C_2e^{-2x}+xe^{-x}$。
+初值 $C_1+C_2=1$ 与 $-C_1-2C_2+1=-1$ 得 $C_1=0,C_2=1$。故 $\boxed{y=e^{-2x}+xe^{-x}}$。令 $R=y'+3(y-1)+2\int_0^x y(t)\,dt+e^{-x}$。
+所得 $y$ 使 $R'=0$，且 $R(0)=y'(0)+1=0$，故原式成立。
+\end{solution}
+
+\problem{第六章·综合解答（8）}{52}
+设 $f$ 二阶连续可导，且 $f(x)=\int_0^xf(1-t)dt+1$。求 $f(x)$。
+\end{tcolorbox}
+\begin{solution}
+在两侧求导得 $f'(x)=f(1-x)$、$f''(x)=-f'(1-x)=-f(x)$，所以 $f''+f=0$，$f(0)=1$。设 $f(x)=\cos x+C\sin x$。条件在 $x=0$ 还要求 $f'(0)=f(1)$，即 $C=\cos1+C\sin1$，所以 $C=\cos1/(1-\sin1)$。因此
+$\boxed{f(x)=\cos x+\frac{\cos1}{1-\sin1}\sin x}$。
+验证时，对 $C=\cos1/(1-\sin1)$ 有 $C=\cos1+C\sin1$，
+并且 $\sin1-C\cos1=-1$。因此
+$f(1-x)=C\cos x-\sin x=f'(x)$。
+从 $0$ 到 $x$ 积分并用 $f(0)=1$，即恢复原式。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/33-微分方程综合填空与解答原书52页.tex
+
+% >>> SOURCE chapters/高等数学/34-微分方程综合拓展原书53至54页.tex
+% 源PDF物理53--54页：第六章综合解答9--15，拓展解答1--4。
+\section{第六章：微分方程综合后段与应用（原书物理第53—54页）}
+\noindent\textbf{来源：}原 PDF 物理第 52--54 页。
+
+\problem{第六章·综合解答（9）Ⅰ}{52--53}
+设 $f:(0,\infty)\to\mathbb R$ 满足 $f(xy)=yf(x)+xf(y)$，且 $f'(1)=1$。证明 $f$ 可导，并满足 $f'(x)=f(x)/x+1$。
+\end{tcolorbox}
+\begin{solution}
+取 $x=y=1$ 得 $f(1)=0$。固定 $x>0$，用 $f(xh)=h f(x)+x f(h)$ 在 $h\to1$ 的差商：
+\[
+\frac{f(xh)-f(x)}{x(h-1)}
+=\frac{f(x)}x+\frac{f(h)-f(1)}{h-1}\to\frac{f(x)}x+1.
+\]
+故 $f'(x)$ 存在且 $\boxed{f'(x)=f(x)/x+1}$。该结论没有暗中假定 $f$ 先验处处可导。
+\end{solution}
+
+\problem{第六章·综合解答（9）Ⅱ}{52--53}
+沿用上一小问，求函数 $f(x)$ 在 $(0,+\infty)$ 上的极值。
+\end{tcolorbox}
+\begin{solution}
+由上一问，$(f/x)'=1/x$。结合 $f(1)=0$，得到 $f(x)=x\ln x$。
+于是 $f'(x)=1+\ln x$，在 $(0,e^{-1})$ 上为负，在 $(e^{-1},+\infty)$ 上为正。
+故 $f$ 在 $x=e^{-1}$ 处取得唯一极小值，也是最小值
+$\boxed{f(e^{-1})=-e^{-1}}$。区间内没有极大值。
+\end{solution}
+
+\problem{第六章·综合解答（10）}{53}
+设上凸曲线 $y=y(x)>0$ 上任一点 $M(x,y)$ 的切线与 $x$ 轴交于 $N$，且 $|OM|=|ON|$。已知 $y(0)=1$、$y'(x)>0$，求曲线。
+\end{tcolorbox}
+\begin{solution}
+切线在 $x$ 轴的截距为 $a=x-y/y'$，距离条件给
+$|a|=\sqrt{x^2+y^2}=r$。由于 $y>0,y'>0$，必有 $a<x$，而 $r\ge|x|$，只能 $a=-r$；即 $x-y/y'=-r$，所以
+$y'=\frac{y}{x+r}=\frac{r-x}{y}$。
+于是 $r'=(x+yy')/r=1$，故 $r-x=C$。由 $(0,1)$ 得 $C=1$，平方得到 $y^2=1+2x$。
+因此 $\boxed{y=\sqrt{1+2x},\ x>-1/2}$，且 $y'=1/y>0$、$y''=-1/y^3<0$，满足上凸条件。此时切线横截距为 $x-y^2=-1-x=-r$，也满足距离条件。
+\end{solution}
+
+\problem{第六章·综合解答（11）}{53}
+设向上凸曲线 $y=y(x)$ 在任一点的曲率为 $1/\sqrt{1+(y')^2}$，且在 $(0,1)$ 处的切线为 $y=x+1$。求曲线方程。
+\end{tcolorbox}
+\begin{solution}
+按高等数学常用的“向上凸”（曲线位于其弦上方）约定，$y''<0$，这与“向上凹”（$y''>0$）必须区分。平面曲线的曲率为
+$K=|y''|/[1+(y')^2]^{3/2}$，故题设化为
+$-y''=1+(y')^2$。
+令 $p=y'$，则 $(\arctan p)'=-1$；由切线条件 $y(0)=1,y'(0)=1$，得到
+$p(x)=\tan(\pi/4-x)$。
+积分并代初值，
+\[
+\boxed{y(x)=1+\ln\frac{\cos(\pi/4-x)}{\cos(\pi/4)}}.
+\]
+由 $-\pi/2<\pi/4-x<\pi/2$，含原点的最大解区间是
+$(-\pi/4,3\pi/4)$。其上 $y''=-\sec^2(\pi/4-x)<0$，按曲率公式
+恰有 $K=1/\sqrt{1+(y')^2}$。当 $x$ 到达任一端点时，
+余弦从正值趋于零，因而 $y\to-\infty$，无法作连续延拓。
+\end{solution}
+\problem{第六章·综合解答（12）Ⅰ}{53}
+设 $a(t)$ 在 $[0,+\infty)$ 上非负且连续。证明：当且仅当 $\int_0^\infty a(t)\,dt$ 发散时，方程 $x'(t)+a(t)x(t)=0$ 的每个解都满足 $\lim_{t\to\infty}x(t)=0$。
+\end{tcolorbox}
+\begin{solution}
+记 $A(t)=\int_0^t a(s)\,ds$。积分因子法得
+$x(t)=x(0)e^{-A(t)}$。因 $a\ge0$，$A(t)$ 单调不减。若广义积分发散，则 $A(t)\to+\infty$，从而任意初值所对应的解都趋于零。
+反之，若广义积分收敛到有限的 $A_\infty$，则取初值 $x(0)=1$，得到极限 $e^{-A_\infty}>0$，所以并非每个解都趋于零。
+\end{solution}
+
+\problem{第六章·综合解答（12）Ⅱ}{53}
+设 $a>0$，$f:[0,\infty)\to\mathbb R$ 连续有界。证明 $x'(t)+ax(t)=f(t)$ 的所有解在 $[0,\infty)$ 上有界。
+\end{tcolorbox}
+\begin{solution}令 \(M=\sup_{t\ge0}|f(t)|<\infty\)。乘积分因子 \(e^{at}\) 后积分，
+得到
+\[
+x(t)=e^{-at}x(0)+\int_0^t e^{-a(t-s)}f(s)\,\mathrm ds.
+\]
+对每个 \(t\ge0\) 有
+\[
+\begin{aligned}
+|x(t)|&\le e^{-at}|x(0)|+\frac{M}{a}(1-e^{-at})\\
+&\le \max\{|x(0)|,\,M/a\}.
+\end{aligned}
+\]
+故所有解全程有界，而且 \(\limsup_{t\to\infty}|x(t)|\le M/a\)。
+常值外力 \(f\equiv M\) 且 \(x(0)=M/a\) 时正好有
+\(x(t)\equiv M/a\)，因此一般不能降低这一渐近上界。
+\end{solution}
+
+\problem{第六章·综合解答（13）}{53}
+设曲线 $y=y(x)$ 有二阶连续导数且 $y''(x)>0$，任一点处曲率为 $K=1/(2y^2\cos\alpha)$（$\cos\alpha>0$，$\alpha$ 为切线倾角），曲线在 $(1,1)$ 处取得极小值，求曲线。
+\end{tcolorbox}
+\begin{solution}由 \(\cos\alpha=(1+(y')^2)^{-1/2}\) 以及 \(y''>0\)，原曲率条件化为
+\[
+p'=\frac{(1+p^2)^2}{2y^2},\qquad p=y'.
+\]
+极小点给出 \(y(1)=1,\ p(1)=0\)。在含 \(1\) 的解区间内 \(y>0\)，
+否则由连续性必经过使曲率公式无定义的 \(y=0\)。
+直接求导得
+\[
+\frac{\mathrm d}{\mathrm dx}
+ \left(\frac{1}{1+p^2}-\frac{1}{y}\right)
+=-\frac{2pp'}{(1+p^2)^2}+\frac{p}{y^2}=0.
+\]
+因此 \(1/(1+p^2)=1/y\)，这一步在 \(p=0\) 也成立。
+代回 \(p'\) 的方程即得 \(p'=1/2\)。积分并代入初值，
+得到 \(\boxed{y=1+(x-1)^2/4}\)。它在全实轴上为正，并满足
+\(y''=1/2>0\)、\(1+(y')^2=y\)，故满足原曲率条件。
+\end{solution}
+
+\problem{第六章·综合解答（14）}{53}
+设 $y=y(x)$ 在 $x\ge0$ 上二阶可导、$y'(x)>0,y(0)=1$。在点 $(x,y)$ 作切线及 $x$ 轴垂线，与 $x$ 轴围成三角形面积为 $S_1$，区间 $[0,x]$ 以 $y=y(x)$ 为曲边的曲边梯形面积为 $S_2$，且 $2S_1-S_2=1$。求 $y(x)$。
+\end{tcolorbox}
+\begin{solution}
+切线在 $x$ 轴的截距为 $x-y/y'$，所以三角形面积 $S_1=y^2/(2y')$；曲边梯形面积 $S_2=\int_0^xy(t)dt$。题设即
+$\frac{y^2}{y'}-\int_0^xy(t)dt=1$。
+求导：$2y-y^2y''/(y')^2-y=0$，故 $yy''=(y')^2$，即 $(\ln y)''=0$。由于 $y(0)=1$ 且 $y'>0$，故 $y(x)>0$ 在 $x\ge0$ 上成立，得到 $y=e^{Cx}$。令 $x=0$ 于原始等式得 $1/y'(0)=1$，即 $C=1$。所以
+$\boxed{y=e^x}$，并能直接核对 $2S_1-S_2=e^x-(e^x-1)=1$。
+\end{solution}
+
+\problem{第六章·综合解答（15）}{53}
+质量 $4.5\,\mathrm t$ 的飞机以 $600\,\mathrm{km/h}$ 着陆，减速伞阻力与速度成正比；滑行 $500\,\mathrm m$ 时速度降至 $100\,\mathrm{km/h}$。忽略其他阻力，求阻力系数及所需最短跑道长度。
+\end{tcolorbox}
+\begin{solution}
+设 $m=4500\,\mathrm{kg}$、阻力 $F=-kv$，则 $m\,dv/dt=-kv$。由 $dv/dt=v\,dv/ds$（$v>0$）得 $dv/ds=-k/m$，故速度随滑行距离线性下降。换算速度差 $\Delta v=500/3.6=1250/9\,\mathrm{m/s}$，于是
+\[
+k=m\frac{\Delta v}{500\,\mathrm m}
+=\boxed{1250\,\mathrm{N\,s/m}},
+\qquad\frac{k}{m}=\frac5{18}\,\mathrm{s^{-1}}.
+\]
+降至零所需总距离为 $s_{\rm stop}=m\,v_0/k$，其中 $v_0=600/3.6\,\mathrm{m/s}$，所以
+$\boxed{s_{\rm stop}=600\,\mathrm m}$。该模型中速度在有限时刻始终为正，$600\,\mathrm m$ 是滑行距离在 $t\to\infty$ 时的极限。
+\end{solution}
+
+\problem{第六章·拓展解答（1）}{53}
+环境温度恒为 $20^\circ\mathrm C$，物体温度在 $10\,\mathrm s$ 内从 $100^\circ\mathrm C$ 降到 $60^\circ\mathrm C$，冷却速度与物体温度同环境的温差成正比。求其从 $100^\circ\mathrm C$ 降到 $25^\circ\mathrm C$ 的时间。
+\end{tcolorbox}
+\begin{solution}
+牛顿冷却定律 $T'(t)=-k[T(t)-20]$，解为 $T(t)-20=80e^{-kt}$。由 $T(10)=60$ 得 $e^{-10k}=1/2$、$k=(\ln2)/10$。降至 $25^\circ\mathrm C$ 时 $5=80e^{-kt}$，故 $e^{-kt}=1/16=2^{-4}$，因此 $\boxed{t=40\,\mathrm s}$。
+\end{solution}
+
+\problem{第六章·拓展解答（2）Ⅰ}{53}
+设 $f:[0,\infty)\to\mathbb R$ 连续，满足
+\[
+f(t)=e^{4\pi t^2}+\iint_{x^2+y^2\le4t^2}
+\left[x^2-y^2+f\!\left(\tfrac12\sqrt{x^2+y^2}\right)\right]dxdy.
+\]
+求 $f(t)$。
+\end{tcolorbox}
+\begin{solution}
+圆盘上 $\iint(x^2-y^2)dA=0$。对另一项取极坐标、再令 $u=r/2$，有
+\[
+f(t)=e^{4\pi t^2}+8\pi\int_0^t u f(u)\,du.
+\]
+故 $f(0)=1$，且 $f'(t)=8\pi t e^{4\pi t^2}+8\pi t f(t)$。乘积分因子 $e^{-4\pi t^2}$：
+$(f(t)e^{-4\pi t^2})'=8\pi t$。
+积分并由 $f(0)=1$ 得
+$\boxed{f(t)=(1+4\pi t^2)e^{4\pi t^2}}$。
+为核对原方程，注意
+$\bigl(4\pi t^2e^{4\pi t^2}\bigr)'=8\pi t f(t)$。
+积分后给出 $8\pi\int_0^t u f(u)\,du=4\pi t^2e^{4\pi t^2}$，
+加上题设的 $e^{4\pi t^2}$ 即为所求 $f(t)$，在 $t=0$ 也成立。
+\end{solution}
+
+\problem{第六章·拓展解答（2）Ⅱ}{53}
+沿用上一问，求 $\displaystyle\lim_{t\to0^+}[f(t)]^{1/t^2}$。
+\end{tcolorbox}
+\begin{solution}
+由上一问
+$\ln f(t)=\ln(1+4\pi t^2)+4\pi t^2$，所以
+\[
+\lim_{t\to0^+}\frac{\ln f(t)}{t^2}=4\pi+4\pi=8\pi.
+\]
+取指数得 $\boxed{e^{8\pi}}$。原题是指数形式极限，不能直接将 $f(0)=1$ 当成极限。
+\end{solution}
+
+\problem{第六章·拓展解答（3）}{53}
+设 $y_1=x$、$y_2=xu(x)$ 为 $(x^2\ln x)y''-xy'+y=0$（$x>0$）的两个解，$u(1)=1,u(e^{-1})=0$。求 $u(x)$ 及通解。
+\end{tcolorbox}
+\begin{solution}
+代入 $y=xu$，有 $y'=u+xu'$、$y''=2u'+xu''$，从而
+$x\ln x\,u''+(2\ln x-1)u'=0$。
+对 $x\ne1$，方程等价于 $\bigl(x^2u'/\ln x\bigr)'=0$，故各侧分别得到
+$y=A_\pm x+B_\pm(1+\ln x)$。
+在 $x=1$ 处，左右极限分别为 $A_\pm+B_\pm$，二阶导数左右极限分别为 $-B_\pm$。
+若 $y$ 在 $(0,+\infty)$ 上二阶可导，则连续性及 $y'$ 在 $1$ 处可导要求这两对极限分别相等（对 $y'$ 用中值定理），所以两侧系数相同。反代验证所得解在 $1$ 处也满足原方程。因此
+$\boxed{y=Ax+B(1+\ln x)}$。
+对 $y_2=xu(x)$，条件 $u(e^{-1})=0$ 给出 $A=0$，再由 $u(1)=1$ 得 $B=1$，故
+$\boxed{u(x)=(1+\ln x)/x}$。
+
+也可直接检验拼接条件。连续性给
+\(y(1)=A_-+B_-=A_++B_+\)，因此两侧 \(y'(x)=A_\pm+B_\pm/x\)
+都趋于同一个 \(y'(1)=y(1)\)。再计算
+\[
+\frac{y'(x)-y'(1)}{x-1}=-\frac{B_\pm}{x}\qquad (x\ne1).
+\]
+两侧极限相等当且仅当 \(B_-=B_+\)，进一步得到 \(A_-=A_+\)。
+该拼接证明只用二阶导数在 \(1\) 处存在，未预设其连续性。
+\end{solution}
+
+\problem{第六章·拓展解答（4）Ⅰ}{54}
+飞机从原点 $O(0,0)$ 沿 $y$ 轴正向匀速 $v$ 飞行；导弹从 $P_0(16,0)$ 发射，导弹速度恒为 $2v$ 且方向始终指向飞机（坐标如原书图6-1）。设导弹轨迹为 $y=y(x)$，求轨迹表达式。
+\end{tcolorbox}
+\begin{solution}
+令导弹自发射起的路程为 $s(x)=\int_x^{16}\sqrt{1+(y')^2}\,d\xi$（导弹向 $x$ 递减方向飞行）。同一时刻飞机在 $(0,s/2)$；导弹切线始终指向飞机，故
+$x y'=y-s/2$。对 $x$ 求导，注意 $s'(x)=-\sqrt{1+(y')^2}$，得
+$x y''=\frac12\sqrt{1+(y')^2}$。初始 $y(16)=0$、$y'(16)=0$。令 $p=y'$，有
+$d(\operatorname{arsinh}p)/dx=1/(2x)$，故
+$\operatorname{arsinh}p=\frac12\ln(x/16)$，
+$p=\sqrt x/8-2/\sqrt x$。
+积分并用 $y(16)=0$，得到
+\[
+\boxed{y(x)=\frac{x^{3/2}}{12}-4\sqrt x+\frac{32}{3},\quad0<x\le16}.
+\]
+导弹在 $x\downarrow0$ 时命中飞机；轨迹端点按连续极限理解。
+\end{solution}
+
+\problem{第六章·拓展解答（4）Ⅱ}{54}
+沿用上一问，求飞机被导弹击中的位置以及自发射到命中所需时间 $T$。
+\end{tcolorbox}
+\begin{solution}
+由轨迹式 $y(0^+)=32/3$，因此命中点在飞机飞行轴上，
+$\boxed{(x,y)=(0,32/3)}$。飞机沿 $y$ 轴以速度 $v$ 飞行，故
+$\boxed{T=32/(3v)}$。独立核对：导弹总弧长
+\[
+L=\int_0^{16}\sqrt{1+(y')^2}\,dx
+=\int_0^{16}\left(\frac{\sqrt x}{8}+\frac2{\sqrt x}\right)dx
+=\frac{64}{3},
+\]
+其耗时 $L/(2v)=32/(3v)$，与飞机位置所给的时间一致。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/34-微分方程综合拓展原书53至54页.tex

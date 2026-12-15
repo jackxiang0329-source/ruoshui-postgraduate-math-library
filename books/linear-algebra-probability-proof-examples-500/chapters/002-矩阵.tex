@@ -1,0 +1,349 @@
+% BEGIN ORIGINAL SOURCE: 003-矩阵-题面.tex
+\begin{ProofSection}{1.2.1}{矩阵的概念、线性运算、乘积与转置}{9--11}
+
+\ProofProblem{1}{9}{已知 3 阶方阵 \(A=(a_{ij})\) 与任意 3 阶方阵 \(B\) 可交换。证明 \(A\) 是数量矩阵。}
+
+\ProofProblem{2}{9}{证明 \(n\) 阶数量矩阵 \(A=aE_n\) 和任意 \(n\) 阶矩阵 \(B\) 可交换。}
+
+\ProofProblem{3}{9}{证明任意 \(A_{m\times n},B_{n\times m}\) 均有 \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)，其中 \(\operatorname{tr}\) 为主对角线元素之和。}
+
+\ProofProblem{4}{9}{若 \(A,B\) 为 \(n\) 阶实或复方阵，证明 \(AB-BA=E_n\) 不可能成立。}
+
+\ProofProblem{5}{9}{设 \(A,B\) 都是 \(n\) 阶对角矩阵。证明 \(AB\) 仍为对角矩阵，且 \(AB=BA\)。}
+
+\ProofProblem{6}{9}{设 \(A=\operatorname{diag}(a_1,\ldots,a_n)\)，其中 \(i\ne j\) 时 \(a_i\ne a_j\)。证明与 \(A\) 可交换的矩阵只能是对角矩阵。}
+
+\ProofProblem{7}{9}{证明两个 \(n\) 阶上（下）三角矩阵的乘积仍为上（下）三角矩阵。}
+
+\ProofProblem{8}{10}{设 \(A^2=E_n,\ B^2=E_n\)。证明 \((AB)^2=E_n\) 当且仅当 \(AB=BA\)。}
+
+\ProofProblem{9}{10}{设 \(AB+BA=E_n\)，且 \(A^2=O\) 或 \(B^2=O\)。证明 \((AB)^2=AB\)。}
+
+\ProofProblem{10}{10}{设 \(A^2=A,\ B^2=B\)。证明 \((A+B)^2=A+B\) 当且仅当 \(AB+BA=O\)。}
+
+\ProofProblem{11}{10}{设 \(A,B\) 为 \(n\) 阶实或复矩阵，\(A^2=A,\ B^2=B,\ (A-B)^2=A+B\)。证明 \(AB=BA=O\)。}
+
+\ProofProblem{12}{10}{若 \(AB=BA,\ AC=CA\)，证明 \(A(B+C)=(B+C)A,\ A(BC)=(BC)A\)。}
+
+\ProofProblem{13}{10}{若 \(A=(B+E_n)/2\)，证明 \(A^2=A\) 当且仅当 \(B^2=E_n\)。}
+
+\ProofProblem{14}{10}{设 \(A,B\) 是 \(n\) 阶实或复方阵，\(A^2=A,\ B^2=B\)。证明（1）若 \((A+B)^2=A+B\)，则 \(AB=O\)；（2）若 \(AB=BA\)，则 \((A+B-AB)^2=A+B-AB\)。}
+
+\ProofProblem{15}{10}{设 \(A\) 为 \(m\times n\) 矩阵。证明 \(AA^{\mathsf T}\) 和 \(A^{\mathsf T}A\) 分别是 \(m\) 阶和 \(n\) 阶对称矩阵。}
+
+\ProofProblem{16}{10}{设 \(A,B\) 为 \(n\) 阶对称矩阵。证明 \(AB\) 对称当且仅当 \(AB=BA\)。}
+
+\ProofProblem{17}{10}{设 \(A\) 为 \(n\) 阶对称矩阵，\(B\) 为 \(n\) 阶反对称矩阵。证明（1）\(AB-BA\) 对称；（2）\(AB+BA\) 反对称。}
+
+\ProofProblem{18}{10}{证明若 \(A\) 是 \(n\) 阶实对称矩阵且 \(A^2=O\)，则 \(A=O\)。}
+
+\ProofProblem{19}{10}{证明任意 \(n\) 阶实或复方阵都可表为一个对称矩阵与一个反对称矩阵之和。}
+
+\ProofProblem{20}{10}{设 \(A\) 为 \(n\) 阶实或复方阵，满足 \(AA^{\mathsf T}=E_n,\ \det A=-1\)。证明 \(\det(E_n+A)=0\)。}
+
+\ProofProblem{21}{10--11}{设 \(A,B\) 为 \(n\) 阶方阵。证明 \(\det\begin{pmatrix}A&E_n\\E_n&B\end{pmatrix}=\det(AB-E_n)\)。}
+
+\end{ProofSection}
+
+\par\penalty0
+\begin{ProofSection}{1.2.2}{逆矩阵}{11--13}
+
+\ProofProblem{1}{11}{设 \(A\) 是 \(n\) 阶可逆矩阵，证明其逆矩阵唯一。}
+
+\ProofProblem{2}{11}{设 \(A^k=O\)，\(k\) 为正整数，证明 \((E_n-A)^{-1}=E_n+A+\cdots+A^{k-1}\)。}
+
+\ProofProblem{3}{11}{设 \(A=(a_{ij})\) 为 \(n\) 阶矩阵。证明 \(A\) 可逆当且仅当 \(\det A\ne0\)。}
+
+\ProofProblem{4}{11}{设 \(A\) 为 \(n\) 阶矩阵，\(A^*\) 为其伴随矩阵。证明 \(AA^*=A^*A=(\det A)E_n\)。}
+
+\ProofProblem{5}{11}{设 \(A=(a_{ij})\) 为 \(n\) 阶非零实矩阵，且每个元素 \(a_{ij}\) 等于其代数余子式 \(A_{ij}\)。证明 \(\det A>0\)。}
+
+\ProofProblem{6}{11}{设 \(A\) 为 \(n\) 阶可逆矩阵。证明 \(A^{-1}=(\det A)^{-1}A^*\)，其中 \(A^*\) 为伴随矩阵。}
+
+\ProofProblem{7}{11}{设 \(A,B\) 为 \(n\) 阶方阵，且 \(AB=E_n\)。证明 \(BA=E_n\)。}
+
+\ProofProblem{8}{11}{设 \(A\) 为 \(n\ge2\) 阶可逆矩阵。证明 \(\det(A^*)=(\det A)^{n-1}\)。}
+
+\ProofProblem{9}{11}{设 \(A,B\) 是 \(n\) 阶可逆矩阵，\(\lambda\ne0\)。证明（1）\((\lambda A)^*=\lambda^{n-1}A^*\)；（2）\((AB)^*=B^*A^*\)；（3）\((A^{-1})^*=(A^*)^{-1}\)；（4）\((A^{\mathsf T})^*=(A^*)^{\mathsf T}\)。}
+
+\ProofProblem{10}{11--12}{设 \(A\) 为 \(n\) 阶可逆矩阵，\((A^*)^*\) 为 \(A^*\) 的伴随矩阵。证明（1）\((A^*)^*=(\det A)^{n-2}A\)；（2）原印等式为 \(\det((A^*)^*)=(\det A)^{(n-2)^2}\)。判断该等式是否成立，并给出正确公式。}
+
+\ProofProblem{11}{12}{证明上三角矩阵 \(A=(a_{ij})_{n\times n}\) 可逆的充分必要条件是所有对角元 \(a_{11},\dots,a_{nn}\) 均非零。}
+
+\ProofProblem{12}{12}{证明可逆的上（下）三角矩阵的逆矩阵仍为上（下）三角。}
+
+\ProofProblem{13}{12}{证明可逆对称矩阵 \(A\) 的逆矩阵也是对称矩阵。}
+
+\ProofProblem{14}{12}{设 \(A\) 是 \(n\) 阶实或复反对称矩阵。证明 \(n\) 为奇数时 \(A\) 不可逆。}
+
+\ProofProblem{15}{12}{若 \(A^2-A+E_n=O\)，证明 \(A\) 与 \(E_n-A\) 都可逆。}
+
+\ProofProblem{16}{12}{若 \(A^2=A\)，证明或者 \(A=E_n\)，或者 \(\det A=0\)。}
+
+\ProofProblem{17}{12}{若 \(A+B=AB\)，证明 \(AB=BA\)。}
+
+\ProofProblem{18}{12}{设 \(A,B,C\) 均为 \(n\) 阶方阵，\(E_n\) 为单位矩阵。若 \(B=E_n+AB,\ C=A+CA\)，证明 \(B-C=E_n\)。}
+
+\ProofProblem{19}{12}{设 \(A,B\) 为 \(n\) 阶可逆矩阵。证明 \((AB)^{-1}=A^{-1}B^{-1}\) 当且仅当 \(AB=BA\)。}
+
+\ProofProblem{20}{12}{若 \(A,B,C\) 为 \(n\) 阶方阵且 \(ABC=E_n\)，证明 \(CAB=E_n\)。}
+
+\ProofProblem{21}{12}{设 \(A,B,A+B\) 都是 \(n\) 阶可逆矩阵。证明 \(A^{-1}+B^{-1}\) 可逆。}
+
+\ProofProblem{22}{12}{设 \(A,B,P\) 为 \(n\) 阶方阵，\(P\) 可逆，\(B=P^{-1}AP\)。证明 \(B^m=P^{-1}A^mP\)，其中 \(m\) 是正整数。}
+
+\ProofProblem{23}{12--13}{设 \(A=E_n-\xi\xi^{\mathsf T}\)，其中 \(\xi\) 是 \(n\) 维非零列向量。证明（1）\(A^2=A\) 当且仅当 \(\xi^{\mathsf T}\xi=1\)；（2）\(\xi^{\mathsf T}\xi=1\) 时 \(A\) 不可逆。}
+
+\ProofProblem{24}{13}{设 \(A=(a_{ij})\) 是 \(n\) 阶正交矩阵。证明（1）\(\det A=\pm1\)；（2）\(A^{-1}\) 正交；（3）\(A^{\mathsf T}\) 正交；（4）\(\sum_{j=1}^n a_{ij}a_{kj}=\delta_{ik}\)，且 \(\sum_{i=1}^n a_{ij}a_{il}=\delta_{jl}\)，其中 \(\delta\) 为克罗内克符号。}
+
+\ProofProblem{25}{13}{设 \(A\) 是上三角正交矩阵。证明 \(A\) 为对角矩阵，且主对角元均为 \(1\) 或 \(-1\)。}
+
+\ProofProblem{26}{13}{设 \(A,B\) 为 \(n\) 阶正交矩阵，且 \(\det A=-\det B\)。证明 \(\det(A+B)=0\)。}
+
+\ProofProblem{27}{13}{证明 \(n\) 阶方阵 \(A\) 若满足以下三条件中的两个，便满足第三个。（1）\(A^2=E_n\)；（2）\(AA^{\mathsf T}=E_n\)；（3）\(A^{\mathsf T}=A\)。}
+
+\ProofProblem{28}{13}{设 \(A,B,AB-E_n\) 均为 \(n\) 阶可逆矩阵。证明 \(A-B^{-1}\) 和 \((A-B^{-1})^{-1}-A^{-1}\) 都可逆。}
+
+\ProofProblem{29}{13}{设 \(A,B\) 为 \(n\) 阶方阵，且 \(E_n-AB\) 可逆。证明 \(E_n-BA\) 可逆。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.2.3}{矩阵的初等变换与初等矩阵及矩阵的秩}{13--14}
+
+\ProofProblem{1}{13}{设 \(A\) 为 3 阶方阵，交换它的第 1、2 列得 \(B\)，再把 \(B\) 的第 2 列加到第 3 列得 \(C\)。证明可逆矩阵 \(Q=\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}\) 满足 \(AQ=C\)。}
+
+\ProofProblem{2}{14}{设 \(A\) 为 3 阶方阵，把第 2 行加到第 1 行得 \(B\)，再把 \(B\) 的第 1 列的 \(-1\) 倍加到第 2 列得 \(C\)。令 \(P=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}\)。证明 \(C=PAP^{-1}\)。}
+
+\ProofProblem{3}{14}{设 \(A\) 为 \(m\times n\) 矩阵，且 \(n<m\)。证明 \(\det(AA^{\mathsf T})=0\)。}
+
+\ProofProblem{4}{14}{设 \(A\) 为 \(m\times n\) 矩阵，\(C\) 为 \(n\) 阶可逆矩阵，\(B=AC\)。证明 \(r(A)=r(B)\)。}
+
+\ProofProblem{5}{14}{设 \(A=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}\)。证明 \(r(A^3)=1\)。}
+
+\ProofProblem{6}{14}{设 \(A\) 为 \(n\) 阶方阵，且 \(r(A)=1\)。证明 \(A^2=kA\)，其中 \(k=\operatorname{tr}A\)。}
+
+\end{ProofSection}
+
+\par\penalty0
+\begin{ProofSection}{1.2.4}{分块矩阵}{14--15}
+
+\ProofProblem{1}{14}{设 \(A,B\) 为 \(n\) 阶方阵，\(A^*,B^*\) 为其伴随矩阵，\(C=\operatorname{diag}(A,B)\)。验证 \(C^*=\operatorname{diag}((\det B)A^*,(\det A)B^*)\)。}
+
+\ProofProblem{2}{14--15}{设 \(T=\begin{pmatrix}A&C\\O&B\end{pmatrix}\)，其中 \(A,B\) 分别为 \(m,n\) 阶可逆矩阵，\(C\) 为 \(m\times n\) 矩阵。证明 \(T\) 可逆且 \(T^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{pmatrix}\)。}
+
+\ProofProblem{3}{15}{设 \(A\) 为 \(n\) 阶可逆矩阵，\(\alpha\) 为 \(n\) 维列向量，\(b\) 为常数。记 \(P=\begin{pmatrix}E_n&O\\-\alpha^{\mathsf T}A^*&\det A\end{pmatrix}\)，\(Q=\begin{pmatrix}A&\alpha\\\alpha^{\mathsf T}&b\end{pmatrix}\)。证明（1）\(PQ=\begin{pmatrix}A&\alpha\\O&(\det A)(b-\alpha^{\mathsf T}A^{-1}\alpha)\end{pmatrix}\)；（2）\(Q\) 可逆当且仅当 \(\alpha^{\mathsf T}A^{-1}\alpha\ne b\)。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 003-矩阵-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{第二章 矩阵}
+\fi
+% BEGIN ORIGINAL SOURCE: 004-矩阵-解析.tex
+\begin{SolutionSection}{1.2.1}{2.2.1}{矩阵的概念、线性运算、乘积与转置}{59--69}
+
+\ProofSolution{1}{取矩阵单位 \(E_{ii}\)，等式 \(AE_{ii}=E_{ii}A\) 迫使第 \(i\) 行与第 \(i\) 列的非对角元为零。故 \(A=\operatorname{diag}(a_1,a_2,a_3)\)。再取 \(E_{ij}\)（\(i\ne j\)），由 \(AE_{ij}=a_iE_{ij}\)、\(E_{ij}A=a_jE_{ij}\) 知 \(a_i=a_j\)。\par
+同一证明适用于任意阶数。这里 \(E_{ij}\) 表示仅第 \((i,j)\) 元为 \(1\)、其余元均为 \(0\) 的矩阵。
+\par 原书第 59--60 页在三阶情形只需三个试探矩阵 \(E_{12},E_{21},E_{13}\)。与 \(E_{ij}\) 交换，迫使 \(A\) 的第 \(i\) 列和第 \(j\) 行的非对角元为零，并有 \(a_{ii}=a_{jj}\)。先用 \(E_{12},E_{21}\) 消去全部六个非对角元，再用 \(E_{13}\) 补出 \(a_{11}=a_{33}\)。}
+
+\ProofSolution{2}{有 \(AB=aE_nB=aB=aBE_n=BA\)。}
+
+\ProofSolution{3}{左端展开为 \(\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ji}\)，交换有限和的顺序得到右端。}
+
+\ProofSolution{4}{取迹，左端由第 3 题为 \(0\)，右端为 \(n>0\)，矛盾。}
+
+\ProofSolution{5}{若对角元分别为 \(a_i,b_i\)，乘积 \(AB\) 和 \(BA\) 的非对角元均为零，第 \(i\) 个对角元均为 \(a_i b_i\)。}
+
+\ProofSolution{6}{令 \(B=(b_{ij})\)。由 \(AB=BA\) 逐项比较得 \((a_i-a_j)b_{ij}=0\)，故 \(i\ne j\) 时 \(b_{ij}=0\)。
+\par 逐项条件也说明对角元两两不同的作用。若有重值，仍要求 \(a_i\ne a_j\) 时 \(b_{ij}=0\)，而 \(a_i=a_j\) 的位置可任取。即在按相等对角元分组后，与 \(A\) 交换的矩阵恰为相应的分块对角矩阵。}
+
+\ProofSolution{7}{对上三角情形，若 \(i>j\)，乘积的第 \((i,j)\) 元中，\(a_{ik}b_{kj}\) 只有在 \(i\le k\le j\) 时才可能不为零，因此该元为零。下三角时条件换成 \(i\ge k\ge j\)，同理。
+\par\checknote 原书第 64 页先指出 \(a_{ij}=b_{ij}=0\)。对乘积元还须逐个检查求和下标 \(k\)，上面的区间条件给出了每个乘积项为零的理由。}
+
+\ProofSolution{8}{有 \(A^{-1}=A,\ B^{-1}=B\) 以及 \((AB)^{-1}=BA\)。所以 \((AB)^2=E_n\) 等价于 \(AB=(AB)^{-1}=BA\)。\par
+\checknote 原印第 64 页评注将 \(A^2=E_n\) 的矩阵称为「幂零矩阵」。此处应称对合矩阵。幂零矩阵满足某个正整数次幂为零。
+\par 原书第 64 页的初等证明不需要逆矩阵。若 \(ABAB=E_n\)，等式左乘 \(A\)、右乘 \(B\) 化为 \(BA=AB\)。反过来，若 \(AB=BA\)，则 \(ABAB=A^2B^2=E_n\)。}
+
+\ProofSolution{9}{由 \(BA=E_n-AB\) 得 \((AB)^2=A(BA)B=AB-A^2B^2=AB\)。}
+
+\ProofSolution{10}{直接展开得 \((A+B)^2=A+B+(AB+BA)\)。}
+
+\ProofSolution{11}{展开给出 \(AB+BA=O\)。左乘 \(A\) 得 \(AB+ABA=O\)，右乘 \(A\) 得 \(ABA+BA=O\)，故 \(AB=BA\)。再用 \(AB+BA=O\) 得 \(2AB=O\)。在实数域或复数域中除以 \(2\)，得二者皆为零。}
+
+\ProofSolution{12}{对和用分配律 \(A(B+C)=AB+AC=BA+CA\)，对积用结合律 \(A(BC)=(AB)C=B(AC)=B(CA)=(BC)A\)。由此对 \(A\) 的各次幂归纳，再用线性性可知，若 \(AB=BA\)，则 \(Bf(A)=f(A)B\) 对任意多项式 \(f\) 成立。}
+
+\ProofSolution{13}{展开有 \(4(A^2-A)=B^2-E_n\)，故两种条件等价。}
+
+\ProofSolution{14}{（1）由第 10 题得 \(AB+BA=O\)，分别左乘、右乘 \(A\) 后相减得 \(AB=BA\)，故 \(AB=O\)。（2）\(E_n-A\) 与 \(E_n-B\) 是可交换的幂等矩阵，因此 \(P=(E_n-A)(E_n-B)\) 幂等。它的补矩阵 \(E_n-P=A+B-AB\) 也幂等。
+\par 第 66--67 页也直接展开第（2）问。记 \(S=A+B-AB\)。因 \(A,B\) 可交换，\((A+B)AB=2AB,\ (AB)^2=AB\)，故 \(S^2=(A+B)^2-2(A+B)AB+(AB)^2=A+B-AB\)。第（1）问结论同时给出 \(BA=O\)。}
+
+\ProofSolution{15}{按转置乘法公式，\((AA^{\mathsf T})^{\mathsf T}=AA^{\mathsf T}\)，\((A^{\mathsf T}A)^{\mathsf T}=A^{\mathsf T}A\)。}
+
+\ProofSolution{16}{由 \((AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}=BA\) 立即得到等价性。
+\par 第 67 页还有三项评注。对称矩阵的正整数次幂仍对称，因为 \((A^k)^{\mathsf T}=(A^{\mathsf T})^k=A^k\)。两个对称矩阵的乘积可能不对称，例如取 \(A=\operatorname{diag}(1,0)\) 与 \(B=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，则 \(AB=E_{12}\)。若 \(A\) 为反对称矩阵、\(B\) 为对称矩阵，则 \((AB)^{\mathsf T}=-BA\)，故乘积反对称当且仅当 \(AB=BA\)。}
+
+\ProofSolution{17}{由 \((AB)^{\mathsf T}=-BA\) 和 \((BA)^{\mathsf T}=-AB\)，直接得到
+\[
+(AB-BA)^{\mathsf T}=AB-BA,\qquad
+(AB+BA)^{\mathsf T}=-(AB+BA).
+\]}
+
+\ProofSolution{18}{由 \(AA^{\mathsf T}=A^2=O\)，第 \(i\) 个对角元 \(\sum_j a_{ij}^2=0\)。各元为实数，故每个 \(a_{ij}=0\)。
+\par 实数条件保证平方和只能因各项为零而消失。若在复数域仅要求转置对称，矩阵 \(\begin{pmatrix}1&i\\i&-1\end{pmatrix}\) 非零而平方为零。}
+
+\ProofSolution{19}{写成 \(A=(A+A^{\mathsf T})/2+(A-A^{\mathsf T})/2\)。直接取转置即验证两个加数的性质。若 \(A=S+K\) 且 \(S^{\mathsf T}=S\)、\(K^{\mathsf T}=-K\)，则 \(A^{\mathsf T}=S-K\)。联立两式还可知该分解唯一。}
+
+\ProofSolution{20}{乘以 \(A\) 得 \(A(E_n+A^{\mathsf T})=A+E_n\)，故 \(\det(E_n+A)=-\det(E_n+A^{\mathsf T})=-\det(E_n+A)\)。
+\par 因所用数域中 \(2\ne0\)，得 \(\det(E_n+A)=0\)。因此存在非零向量 \(v\) 使 \(Av=-v\)，即 \(-1\) 是 \(A\) 的特征值。}
+
+\ProofSolution{21}{将上块行减去 \(A\) 倍的下块行，得到 \(\begin{pmatrix}O&E_n-AB\\E_n&B\end{pmatrix}\)。交换上下两个 \(n\) 行块的符号因子为 \((-1)^{n^2}=(-1)^n\)，交换后呈块上三角，行列式为 \(\det(E_n-AB)\)。乘回符号因子即得结论。\par
+原书采用列变换。右乘行列式为 \(1\) 的矩阵
+\(\begin{pmatrix}E_n&-B\\O&E_n\end{pmatrix}\)，再将第 \(i\) 列与第 \(n+i\) 列逐对交换，共交换 \(n\) 次，得到 \(\begin{pmatrix}E_n-AB&A\\O&E_n\end{pmatrix}\)。两种证法都适用于奇异的 \(A\) 或 \(B\)。}
+
+\end{SolutionSection}
+
+\par\penalty0
+\begin{SolutionSection}{1.2.2}{2.2.2}{逆矩阵}{70--85}
+
+\ProofSolution{1}{若 \(B,C\) 都是逆矩阵，则 \(B=B(AC)=(BA)C=C\)。}
+
+\ProofSolution{2}{把右方和式左乘或右乘 \(E_n-A\)，两种乘积都为 \(E_n-A^k=E_n\)。
+\par 用求和符号写作 \(\sum_{j=0}^{k-1}A^j\)，其中 \(A^0=E_n\)。这也包括 \(k=1\)，此时 \(A=O\)，和式只有单位矩阵一项。}
+
+\ProofSolution{3}{若 \(AB=E_n\)，取行列式得 \(\det A\det B=1\)。反之，依第 4 题直接由余子式得到的伴随矩阵恒等式，\((\det A)^{-1}A^*\) 是两侧逆。}
+
+\ProofSolution{4}{记 \(A_{jk}\) 为代数余子式，则 \((AA^*)_{ij}=\sum_k a_{ik}A_{jk}\)。当 \(i=j\) 为按行展开；当 \(i\ne j\) 为第 \(j\) 行换成第 \(i\) 行后的行列式，因有两相同行而为零。因为转置把第 \((i,j)\) 个余子式换为第 \((j,i)\) 个，\((A^{\mathsf T})^*=(A^*)^{\mathsf T}\)。对 \(A^{\mathsf T}\) 应用前一恒等式再转置，得到 \(A^*A=(\det A)E_n\)。
+\par 原书第 73 页强调 \(A\) 可以奇异。上述余子式展开未除以 \(\det A\)，因此在奇异情形仍给出 \(AA^*=A^*A=O\)。}
+
+\ProofSolution{5}{沿第 \(i\) 行展开，得到 \(\det A=\sum_j a_{ij}A_{ij}=\sum_j a_{ij}^2\)。选取某个非零行，该和严格大于零。
+\par 按第 73--74 页的矩阵论证，设 \(C=(A_{ij})\) 为余子式矩阵，则 \(A^*=C^{\mathsf T}=A^{\mathsf T}\)，故 \(AA^{\mathsf T}=(\det A)E_n\)。每一行的平方和均等于 \(\det A\)。其中至少一行非零，且各元为实数，故行列式为正。}
+
+\ProofSolution{6}{由 \(AA^*=(\det A)E_n\) 及 \(\det A\ne0\)，左乘 \(A^{-1}\) 再除以 \(\det A\)。
+\par 第 74 页的二阶例子为 \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，当 \(ad-bc\ne0\) 时，\(A^{-1}=(ad-bc)^{-1}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)。反过来，由同一公式得 \(A^*=(\det A)A^{-1}\)，可用于后面的伴随矩阵恒等式。}
+
+\ProofSolution{7}{取行列式得 \(\det A\ne0\)，所以 \(B=A^{-1}\)，从而 \(BA=E_n\)。
+\par 第 75 页的单侧逆判据要求两个矩阵同阶。若 \(A=(1,0)\)、\(B=(1,0)^{\mathsf T}\)，则 \(AB=E_1\)，但 \(BA=\operatorname{diag}(1,0)\ne E_2\)。}
+
+\ProofSolution{8}{对 \(AA^*=(\det A)E_n\) 取行列式，得 \(\det A\,\det(A^*)=(\det A)^n\)。在可逆情形可除以 \(\det A\)。\par
+原印第 75 页评注指出奇异情形也适用。对 \(A+tE_n\) 应用可逆情形的恒等式，取 \(t\to0\) 并避开 \(\det(A+tE_n)\) 的有限个零点。行列式与余子式都是矩阵元素的多项式，所以等式延拓到奇异矩阵。}
+
+\ProofSolution{9}{统一使用 \(X^*=(\det X)X^{-1}\)。（1）行列式乘 \(\lambda^n\)，逆矩阵乘 \(\lambda^{-1}\)。（2）行列式相乘，逆矩阵按逆序相乘。（3）\((A^{-1})^*=(\det A)^{-1}A\)，正是 \(A^*\) 的逆。（4）行列式经转置不变，且 \((A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}\)。
+\par 第（3）式涉及 \(A^{-1}\)，依赖可逆性。第（1）、（2）、（4）式也适用于奇异方阵。第（1）式由各代数余子式的齐次次数 \(n-1\) 得出。第（2）式对 \(A+tE_n,B+tE_n\) 应用可逆情形，再避开有限个坏值令 \(t\to0\)。第（4）式则由对应余子式的转置直接得到。}
+
+\ProofSolution{10}{
+\checknote 第（2）问的指数 \((n-2)^2\) 为原印式，通常不成立，正确指数是 \((n-1)^2\)，原书第 76 页推导也得到该指数。例如 \(n=2,\ A=2E_2\) 时 \((A^*)^*=A\)，其行列式为 \(4\)，误印指数给出 \(1\)。\par
+（1）由第 8 题同样的行列式恒等式和
+\[(A^*)^{-1}=(\det A)^{-1}A\]
+得到
+\[(A^*)^*=(\det A)^{n-1}(\det A)^{-1}A.\]
+（2）对（1）取行列式，指数化简为
+\[n(n-2)+1=(n-1)^2.\]
+\par 约定一阶矩阵的伴随矩阵为 \(E_1\)，则可逆的一阶情形也符合两式。第（1）式对 \(n=2\) 可直接从二阶伴随矩阵的定义验证为 \((A^*)^*=A\)，包含奇异矩阵。当 \(n\ge3\) 时，公式两边都是矩阵元素的多项式，用 \(A+tE_n\) 逼近 \(A\) 可延拓到奇异矩阵，此时 \((A^*)^*=O\)。}
+
+\ProofSolution{11}{上三角矩阵的行列式为 \(\prod_i a_{ii}\)，用可逆判据即可。}
+
+\ProofSolution{12}{若 \(A\) 上三角，则逐列从底向顶求解 \(Ax=e_j\)。因为对角元非零，且 \(i>j\) 的方程右端为零，回代得该列第 \(i>j\) 个分量皆为零。下三角时对 \(A^{\mathsf T}\) 应用结论并转置。
+\par 依第 77 页的逐列回代，第 \(j\) 列的第 \(j\) 个分量还满足 \(a_{jj}(A^{-1})_{jj}=1\)，故逆矩阵的对角元是原对角元的倒数。转置可得下三角的同一结论。}
+
+\ProofSolution{13}{有 \((A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}=A^{-1}\)。
+\par 第 77 页还指出可逆反对称矩阵的逆仍反对称。若 \(A^{\mathsf T}=-A\)，则 \((A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}=(-A)^{-1}=-A^{-1}\)。}
+
+\ProofSolution{14}{有 \(\det A=\det A^{\mathsf T}=\det(-A)=(-1)^n\det A=-\det A\)，故 \(\det A=0\)。}
+
+\ProofSolution{15}{移项得 \(A(E_n-A)=(E_n-A)A=E_n\)，两矩阵互为逆矩阵。\par
+原书第 78 页评注还有两式。若 \(A^2-2A-4E_n=O\)，则 \((A+E_n)(A-3E_n)=E_n\)。若 \(A^2+2A+3E_n=O\)，则 \(A[-(A+2E_n)/3]=E_n\)。这些因子都是同一个矩阵的多项式，故彼此可交换，也与 \(A\) 可交换，因此分别得到互逆关系和 \(A\) 的逆。}
+
+\ProofSolution{16}{若 \(\det A\ne0\)，对 \(A^2=A\) 左乘 \(A^{-1}\) 得 \(A=E_n\)。}
+
+\ProofSolution{17}{有 \((E_n-A)(E_n-B)=E_n\)。方阵的单侧逆也是另一侧的逆，故 \((E_n-B)(E_n-A)=E_n\)，即 \(BA=A+B=AB\)。}
+
+\ProofSolution{18}{第一式给出 \((E_n-A)B=E_n\)，故 \(B=(E_n-A)^{-1}\)。第二式给出 \(C(E_n-A)=A\)，故 \(C=AB=B-E_n\)。
+\par 第 78--79 页也可直接相减。由第一个式子知 \(B(E_n-A)=E_n\)，再减去 \(C(E_n-A)=A\)，得 \((B-C)(E_n-A)=E_n-A\)。右乘 \((E_n-A)^{-1}\) 即得。}
+
+\ProofSolution{19}{左端总是 \(B^{-1}A^{-1}\)；它等于 \(A^{-1}B^{-1}\) 当且仅当两边取逆所得的 \(AB\) 与 \(BA\) 相等。}
+
+\ProofSolution{20}{把 \(AB\) 视为一个方阵。因为 \((AB)C=E_n\)，也有 \(C(AB)=E_n\)。
+\par 原书第 79 页另用共轭。由 \(\det A\det B\det C=1\) 得 \(C\) 可逆，故 \(CAB=C(ABC)C^{-1}=E_n\)。}
+
+\ProofSolution{21}{因 \(A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}\)，右边是三个可逆矩阵的乘积。
+\par 依第 79--80 页给出的候选逆矩阵，上式取逆得到 \((A^{-1}+B^{-1})^{-1}=B(A+B)^{-1}A\)。交换 \(A,B\) 也可写成 \(A(A+B)^{-1}B\)，因两式都等于同一个逆矩阵。}
+
+\ProofSolution{22}{该式对 \(m=1\) 即题设。若对 \(m\) 成立，再乘 \(B=P^{-1}AP\)，用中间的 \(PP^{-1}=E_n\)，得 \(m+1\) 的公式。}
+
+\ProofSolution{23}{（1）令 \(P=\xi\xi^{\mathsf T}\)，则 \(P^2=(\xi^{\mathsf T}\xi)P\)，所以 \(A^2-A=(\xi^{\mathsf T}\xi-1)P\)。因 \(P\ne O\)，即得所需等价性。（2）此时 \(A\xi=0\) 且 \(\xi\ne0\)。\par
+也可利用幂等性。若 \(A\) 可逆，由 \(A^2=A\) 得 \(A=E_n\)，与 \(\xi\xi^{\mathsf T}\ne O\) 矛盾。另一证法是用 \(A(E_n-A)=O\)，从非零矩阵 \(E_n-A\) 中任选一个非零列即得核中的非零向量。
+\par 原书第 81 页还有秩与迹两证。秩证法用 \(AP=O\) 及 \(\operatorname{rank}P=1\)，从西尔维斯特秩不等式得 \(0\ge\operatorname{rank}A+1-n\)，故 \(\operatorname{rank}A<n\)。
+\par 迹证法用 \(\operatorname{tr}A=n-\operatorname{tr}P=n-\xi^{\mathsf T}\xi=n-1\)。由 \(A^2=A\) 知各特征值只能是 \(0,1\)，而迹等于全部特征值按代数重数相加，故至少有一个零特征值，\(A\) 不可逆。}
+
+\ProofSolution{24}{正交性给出 \(AA^{\mathsf T}=E_n\)，同时 \(A^{\mathsf T}A=E_n\)。取行列式得 \((\det A)^2=1\)。因为 \(A^{-1}=A^{\mathsf T}\) 且 \((A^{\mathsf T})(A^{\mathsf T})^{\mathsf T}=E_n\)，得（2）（3）；逐项写出两个乘积即为（4）。
+\par 第 83 页的评注可直接验证。若 \(A,B\) 正交，则 \((AB)(AB)^{\mathsf T}=A(BB^{\mathsf T})A^{\mathsf T}=E_n\)。和 \(A+B\) 可能不正交，例如 \(A=B=E_n\) 时 \(A+B=2E_n\)。}
+
+\ProofSolution{25}{由第 12 题，\(A^{-1}\) 为上三角；它又等于下三角矩阵 \(A^{\mathsf T}\)。故 \(A^{-1}\) 和 \(A\) 均为对角矩阵，且 \(AA^{\mathsf T}=E_n\) 给出各对角元的平方为 \(1\)。}
+
+\ProofSolution{26}{令 \(U=A^{\mathsf T}B\)。则 \(U\) 正交且 \(\det U=-1\)。由上一小节第 20 题 \(\det(E_n+U)=0\)。又 \(A+B=A(E_n+U)\)，故结论成立。
+\par 原书第 83 页的直接证法利用 \(A+B=B(B^{\mathsf T}+A^{\mathsf T})A\)。取行列式并使用 \(\det A\det B=-1\) 和转置不改变行列式，得到 \(\det(A+B)=-\det(A+B)\)，从而行列式为零。}
+
+\ProofSolution{27}{若有（1）（2），则 \(A=A^{-1}=A^{\mathsf T}\)。有（1）（3）时，\(AA^{\mathsf T}=A^2=E_n\)。有（2）（3）时，\(A^2=AA^{\mathsf T}=E_n\)。}
+
+\ProofSolution{28}{记 \(X=A-B^{-1}=(AB-E_n)B^{-1}\)，故 \(X\) 可逆。又 \(X^{-1}-A^{-1}=X^{-1}(A-X)A^{-1}=X^{-1}B^{-1}A^{-1}\)，也是可逆矩阵的乘积。
+\par 原书第 84 页进一步写出逆矩阵。由 \(X^{-1}=B(AB-E_n)^{-1}\)，保持因子次序可得
+\[
+X^{-1}-A^{-1}
+=A^{-1}\bigl[AB(AB-E_n)^{-1}-E_n\bigr]
+=A^{-1}(AB-E_n)^{-1}.
+\]
+因此 \(\bigl[(A-B^{-1})^{-1}-A^{-1}\bigr]^{-1}=(AB-E_n)A=ABA-A\)。原书把最后这个等式称为华罗庚等式。}
+
+\ProofSolution{29}{记 \(R=(E_n-AB)^{-1}\)。直接相乘得 \((E_n-BA)(E_n+BRA)=E_n-BA+B(E_n-AB)RA=E_n\)。由单侧逆判据，\(E_n-BA\) 可逆，且
+\[
+(E_n-BA)^{-1}=E_n+B(E_n-AB)^{-1}A.
+\]
+\par 同一乘法还适用于 \(A\) 为 \(m\times n\)、\(B\) 为 \(n\times m\) 的情形。若 \(E_m-AB\) 可逆，则 \(E_n-BA\) 可逆，逆为 \(E_n+B(E_m-AB)^{-1}A\)。交换 \(A,B\) 即得相应的反向结论。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.2.3}{2.2.3}{矩阵的初等变换与初等矩阵及矩阵的秩}{85--88}
+
+\ProofSolution{1}{若 \(A=[c_1,c_2,c_3]\)，两次列变换后 \(C=[c_2,c_1,c_3+c_1]=AQ\)。原书把这两步写成 \(B=AE_1\)、\(C=BE_2\)，其中
+\[
+E_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},
+\qquad
+E_2=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+第一步交换第 \(1\)、\(2\) 列，第二步把变换后的第 \(2\) 列加到第 \(3\) 列。直接相乘得 \(Q=E_1E_2\)，故 \(\det Q=(-1)\cdot 1=-1\)。\par
+\checknote \(Q\) 在可逆解中唯一，当且仅当 \(A\) 可逆。若 \(A\) 可逆，左乘 \(A^{-1}\) 即得唯一性。若 \(A\) 奇异，取非零 \(v\in\ker A\) 及非零 \(w\) 使 \(w^{\mathsf T}v=0\)。则 \(N=vw^{\mathsf T}\ne O\)，且 \(AN=O\)、\(N^2=O\)。于是 \((E_3+N)Q\) 也满足同一方程，它可逆（\(E_3+N\) 的逆是 \(E_3-N\)），且与 \(Q\) 不同。}
+
+\ProofSolution{2}{令 \(U=E_{12}\)，则 \(U^2=O\)，\(P=E_3+U\)，\(P^{-1}=E_3-U\)。左乘 \(P\) 施行题给行变换，右乘 \(P^{-1}\) 把 \(B\) 的第 \(1\) 列的 \(-1\) 倍加到第 \(2\) 列，故 \(C=PAP^{-1}\)。}
+
+\ProofSolution{3}{每一列 \(AA^{\mathsf T}\) 都是 \(A\) 的列向量的线性组合，故其秩至多为 \(n<m\)。
+\par 原书另以乘积秩不等式写作 \(r(AA^{\mathsf T})\le\min\{r(A),r(A^{\mathsf T})\}=r(A)\le n\)。因此 \(m\) 阶方阵 \(AA^{\mathsf T}\) 的行列式为零。}
+
+\ProofSolution{4}{从 \(B=AC\) 知 \(B\) 的列空间包含于 \(A\) 的列空间，从 \(A=BC^{-1}\) 得到反向包含，故维数相等。
+\par 原书把 \(C\) 写成初等矩阵的乘积。右乘每个初等矩阵是一次初等列变换，每一步都保秩，亦得 \(r(AC)=r(A)\)。第 87 页评注推广到可逆的 \(m\) 阶 \(P\)、\(n\) 阶 \(Q\)：\(r(PAQ)=r(A)\)。其中 \(Q\) 保持列空间，\(P\) 再把该空间等维映射到新列空间。}
+
+\ProofSolution{5}{对标准基列 \(e_j\)，\(Ae_1=0\) 且 \(Ae_j=e_{j-1}\)（\(j=2,3,4\)）。故 \(A^3e_4=e_1\)，其余各基列被映成零，像空间是一维。\par
+\checknote 原印第 87 页把结论写作 \(\operatorname{rank}(A^2)=1\)。实际 \(A^2\) 的像由 \(e_1,e_2\) 张成，秩为 \(2\)，题目所问的 \(A^3\) 的秩才是 \(1\)。
+\par 原书直接算得 \(A^2=E_{13}+E_{24}\)、\(A^3=E_{14}\)，其中 \(E_{ij}\) 仅第 \((i,j)\) 元为 \(1\)。一般地，由上述基列递推，\(A^k e_j=e_{j-k}\)（\(j>k\)），否则为零。因此 \(r(A^k)=\max(4-k,0)\)（整数 \(k\ge0\)）。}
+
+\ProofSolution{6}{取 \(A\) 的一个非零列 \(u\)。所有列都是其倍数，故 \(A=uv^{\mathsf T}\)。于是 \(A^2=(v^{\mathsf T}u)A\)，而 \(\operatorname{tr}(uv^{\mathsf T})=v^{\mathsf T}u\)。
+\par 也可按原书从二阶子式构造分解。选 \(a_{ij}\ne0\)，取 \(u_k=a_{kj}\)、\(v_\ell=a_{i\ell}/a_{ij}\)。二阶子式为零给出 \(a_{ij}a_{k\ell}=a_{kj}a_{i\ell}\)，所以 \(a_{k\ell}=u_k v_\ell\)。当 \(k=i\) 或 \(\ell=j\) 时等式直接成立，亦覆盖一阶情形。这个构造允许部分行或列为零。}
+
+\end{SolutionSection}
+
+\newpage
+\begin{SolutionSection}{1.2.4}{2.2.4}{分块矩阵}{88--91}
+
+\ProofSolution{1}{若两块可逆，由 \(C^*=(\det C)C^{-1}\)，直接得到公式。对任意 \(A,B\)，取趋于零的实数 \(t\)，避开 \(\det(A+tE_n)\det(B+tE_n)\) 的有限个零点。对两可逆块成立的恒等式取极限，由行列式与余子式的连续性得一般情形。\par
+\checknote 原印第 88 页只验算了候选矩阵 \(D\) 满足 \(CD=(\det C)E_{2n}\)。当 \(C\) 奇异时，这个等式不能唯一确定 \(D\)，例如 \(C=O\) 时任意 \(D\) 都满足。上面的极限论证覆盖这一情形。
+\par 也可直接计算代数余子式。删去同一对角块中的一行一列，所得子式是删后块的子式乘另一块行列式，且余子式的符号与删后块内的符号相同。删去不同行块和列块的一行一列时，列数未减少的那个块中的 \(n\) 列只支撑在本块剩余的 \(n-1\) 行，因而线性相关，子式为零。将这些代数余子式转置即得所求伴随矩阵。}
+
+\ProofSolution{2}{将所给候选矩阵与 \(T\) 作分块相乘，对角块为单位矩阵，右上块为 \(-CB^{-1}+CB^{-1}=O\)，左下块也是零。由单侧逆判据得结论。\par
+原书另从 \(TX=E_{m+n}\) 求逆。将 \(X\) 按 \(T\) 分块为 \(X_{ij}\)。下方两块给出 \(X_{21}=O\)、\(X_{22}=B^{-1}\)，代入上方两块即得 \(X_{11}=A^{-1}\)、\(X_{12}=-A^{-1}CB^{-1}\)。
+\par 原书的四个块方程是 \(AX_{11}+CX_{21}=E_m\)、\(AX_{12}+CX_{22}=O\)、\(BX_{21}=O\)、\(BX_{22}=E_n\)。求解时只用 \(A,B\) 可逆，\(X_{11},X_{22}\) 的可逆性由求出的值给出。}
+
+\ProofSolution{3}{（1）记 \(d=\det A\)。因 \(A^*A=dE_n\)，相乘后的左下块为 \(-\alpha^{\mathsf T}A^*A+d\alpha^{\mathsf T}=O\)；右下块为 \(db-\alpha^{\mathsf T}A^*\alpha=d(b-\alpha^{\mathsf T}A^{-1}\alpha)\)。（2）\(P\) 的行列式为 \(d\ne0\)，故 \(Q\) 可逆与 \(PQ\) 可逆等价。后者是分块上三角，其行列式为 \(d^2(b-\alpha^{\mathsf T}A^{-1}\alpha)\)。
+\par 因 \(\det(PQ)=(\det P)(\det Q)\)，原书的计算还给出 \(\det Q=d(b-\alpha^{\mathsf T}A^{-1}\alpha)\)。若标量 \(b-\alpha^{\mathsf T}A^{-1}\alpha=0\)，则取列向量 \(\binom{-A^{-1}\alpha}{1}\)，分块相乘可直接验证它是 \(\ker Q\) 中的非零向量。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 004-矩阵-解析.tex

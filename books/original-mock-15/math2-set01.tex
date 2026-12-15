@@ -1,0 +1,214 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学二第一套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学二 · 第一套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学二\enspace·\enspace 第一套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $f$ 在 $0$ 的某邻域连续，$f(0)=2$。则 $\displaystyle\lim_{x\to0}\frac{1}{x^3}\int_0^x t\int_0^t f(s)\,\mathrm ds\,\mathrm dt=$}
+\choice{$0$}{$\frac13$}{$\frac23$}{$2$}
+\medskip
+\question{2}{设 $F(x)=\int_0^1 |t-x|(1+t)\,\mathrm dt$，$0\le x\le1$。使 $F(x)$ 取得最小值的 $x$ 为}
+\choice{$\frac12$}{$\sqrt2-1$}{$\sqrt{\frac52}-1$}{$\frac34$}
+\medskip
+\question{3}{设 $f\in C^2[0,1]$，且 $f''(x)>0$。记 $M=\int_0^1 f(x)\,\mathrm dx$。下列关系必成立的是}
+\choice{$M<f(1/2)$}{$M>\frac{f(0)+f(1)}2$}{$M=f(1/2)$}{$f(1/2)<M<\frac{f(0)+f(1)}2$}
+\medskip
+\question{4}{函数 $f$ 在 $[0,1]$ 上连续且严格递减，$f(0)=1,f(1)=-1$。令 $F(x)=\int_0^x f(t)\,\mathrm dt$。则下列结论一定正确的是}
+\choice{$F$ 在 $(0,1)$ 恰有一个驻点且为严格极大点}{$F(1)=0$}{$F$ 在 $(0,1)$ 恰有一个零点}{$F$ 的最大值一定为 $1/2$}
+\medskip
+\question{5}{设 $u(x,y)=f(xy)+g(x/y)$，其中 $f,g$ 二阶连续可导，$x,y>0$。令 $v=xu_x-yu_y$，则 $xv_x+yv_y$ 等于}
+\choice{$4xy f'(xy)$}{$0$}{$2(x/y)g'(x/y)$}{$4(x/y)^2g''(x/y)$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $D=\{(x,y):x\ge0,y\ge0,x+y\le1\}$，被积函数在原点定义为零。则 $\displaystyle\iint_D\frac{(x-y)^2}{x+y}\,\mathrm dx\,\mathrm dy=$}
+\choice{$\frac19$}{$\frac16$}{$\frac13$}{$\frac1{12}$}
+\medskip
+\question{7}{反常积分 $\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{x^p(1+x)}\,\mathrm dx$ 收敛的充要条件是}
+\choice{$p<2$}{$p>0$}{$0<p\le2$}{$0<p<2$}
+\medskip
+\question{8}{设 $A,B$ 为三阶实矩阵，$AB=0$，$\operatorname{rank}A=2$，$\operatorname{rank}B=1$。下列结论一定成立的是}
+\choice{$BA=0$}{$B^2=0$}{$A+B$ 可逆}{$B$ 的列向量的任一极大线性无关组均为 $Ax=0$ 的基础解系}
+\medskip
+\question{9}{二次型 $Q=(x+y)^2+(y+z)^2+t(x-z)^2$ 的秩为1的充要条件是}
+\choice{$t=0$}{$t=-\frac12$}{$t=-1$}{$t=\frac12$}
+\medskip
+\question{10}{设 $D_n$ 为 $n$ 阶三对角行列式，主对角线元素均为2，与主对角线相邻的两条对角线元素均为 $-1$，其余为0。则 $D_6=$}
+\choice{$6$}{$8$}{$7$}{$12$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{曲线 $x=1+t^2,\ y=t^3$（$t>0$）在 $t=1$ 处的曲率为\ansline。}
+\bigskip
+\question{12}{在 $x>0$ 的区间上求不定积分：\[\int\frac{1}{x(x+1)^2}\dd x=\ansline\]}
+\bigskip
+\question{13}{设 $y'+y=(1+x)^{-1}$（$x\ge0$），$y(0)=0$。则 $\displaystyle\lim_{x\to+\infty}x^2\left(y(x)-\frac1{1+x}\right)=$\ansline。}
+\bigskip
+\question{14}{设 $f$ 在 $(0,0)$ 可微且 $f(0,0)=0$。若 $f(t,t)=3t+o(t)$、$f(t,-t)=t+o(t)$（$t\to0$），则 $f(2t,-t)=\ansline+o(t)$，其中横线处填写关于 $t$ 的一次项。}
+\bigskip
+\question{15}{设 $f\in C^3[0,3]$，$f(0)=f(1)=f(2)=0$，$f(3)=1$。\par 则存在 $\xi\in(0,3)$，使 $f^{(3)}(\xi)=$\ansline。}
+\bigskip
+\question{16}{设 $u,v,w$ 线性无关。若 $2u-3v+w=a(u+v)+b(v+w)+c(w+u)$，则 $a^2+b^2+c^2=$\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f\in C^2[0,1]$，且 $\int_0^1 x^k f(x)\,\mathrm dx=0$（$k=0,1,2$）。\begin{enumerate}\item 证明 $f$ 在 $(0,1)$ 内至少有三个不同的零点。\item 证明存在 $\xi\in(0,1)$ 使 $f''(\xi)=0$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\question{18}{（12分）设 $f(x,y)=(y-x^2)^2+x^6-x^8$，定义域为 $\mathbb R^2$。
+\begin{enumerate}\item 求全部驻点并判定其类型。\item 判断 $f$ 在全平面是否有最大值或最小值，给出严格理由。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\clearpage
+\question{19}{（12分）设 $y''+y=\sin x$，$y(0)=y'(0)=0$。
+\begin{enumerate}\item 求初值问题的解。\item 证明该解的第一个正零点存在且唯一地位于 $(\pi,3\pi/2)$，并证明它之前的函数值恒正。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\question{20}{（12分）设平面区域 $D$ 是两个闭圆盘 $(x+1/2)^2+y^2\le1$ 与 $(x-1/2)^2+y^2\le1$ 的交集。
+\begin{enumerate}\item 求 $D$ 的面积。\item 计算 $\iint_D |x|\dd x\dd y$，并解释为什么截线必须使用两个圆盘边界中较严格的一个。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\clearpage
+\question{21}{（12分）平面区域 $D$ 由 $0\le y\le1$、$y^2\le x\le2-y$ 确定。
+\begin{enumerate}\item 求 $D$ 的面积。\item 将 $D$ 分别绕直线 $x=0$ 与 $x=1$ 旋转一周，求两个旋转体的体积。说明第二个旋转体为何不能把轴两侧的体积直接相加。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\question{22}{（12分）对实参数 $t$，考虑方程组
+\[\begin{cases}x+y+z=1,\\x+ty+2z=2,\\x+2y+tz=2.\end{cases}\]
+\begin{enumerate}\item 分类讨论方程组解的存在性、唯一性，写出所有有解情形的通解。\item 在有无穷多解时求 $x^2+y^2+z^2$ 的最小值及取等解。\item 证明当参数趋向使方程组有无穷多解的取值时，唯一解的各分量分别趋于第二问取等解的对应分量。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.25\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &C&C&D&A&B&A&D&D&B&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$6/(13\sqrt{13})$&$\ln\frac{x}{x+1}+\frac1{x+1}+C$&$1$&$3t$&$1$&$14$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}C。令 $F(t)=\int_0^t f(s)\,\mathrm ds$。由连续性，$F(t)=2t+o(t)$（$t\to0$）。故 $tF(t)=2t^2+o(t^2)$。对任意 $\varepsilon>0$，充分靠近零点有 $|tF(t)-2t^2|\le\varepsilon t^2$；从 $0$ 到 $x$ 积分（$x<0$ 时反向），误差绝对值不超过 $\varepsilon|x|^3/3$。因此分子为 $2x^3/3+o(x^3)$，极限为 $2/3$。}
+\medskip
+\answer{2}{\textbf{答案：}C。在 $0<x<1$ 时按 $t=x$ 分割积分，\[F(x)=\int_0^x(x-t)(1+t)\,\mathrm dt+\int_x^1(t-x)(1+t)\,\mathrm dt.\] 两项的变限边界项均为零，故 $F'(x)=2\int_0^x(1+t)\,\mathrm dt-3/2=x^2+2x-3/2$。又 $F''(x)=2+2x>0$，且 $F'(0^+)=-3/2,F'(1^-)=3/2$。唯一驻点 $x=\sqrt{5/2}-1$ 位于 $(0,1)$；函数先减后增，因此是闭区间唯一最小值点。}
+\medskip
+\answer{3}{\textbf{答案：}D。由 $f''>0$，$f'$ 严格递增。中点处的切线在除切点外的各点严格低于曲线，即 $f(x)>f(1/2)+f'(1/2)(x-1/2)$（$x\ne1/2$）。积分即得左侧严格不等式。严格凸性又给出 $f(x)<(1-x)f(0)+xf(1)$（$0<x<1$），积分得右侧严格不等式。}
+\medskip
+\answer{4}{\textbf{答案：}A。由介值定理和严格递减性，存在唯一 $c\in(0,1)$ 使 $f(c)=0$。由微积分基本定理，$F'=f$；$F$ 在 $[0,c]$ 严格增加，在 $[c,1]$ 严格减少，故 A 正确。取 $f(x)=1-2x$，则 $F(x)=x-x^2$，内部无零点且最大值 $1/4$，排除 C、D；取 $f(x)=1-2x^2$，则 $F(1)=1/3$，排除 B。}
+\medskip
+\answer{5}{\textbf{答案：}B。记 $s=xy,r=x/y$。由复合函数求导法则，
+\begin{align*}
+u_x&=yf'(s)+g'(r)/y,\\
+u_y&=xf'(s)-xg'(r)/y^2,\\
+v&=xu_x-yu_y=2rg'(r).
+\end{align*}
+又 $r_x=1/y,\ r_y=-x/y^2$，所以
+\[
+xv_x+yv_y=2[g'(r)+rg''(r)](xr_x+yr_y)=0.
+\]这一结论与 $f,g$ 的具体取法无关。}
+\medskip
+\answer{6}{\textbf{答案：}A。因 $0\le (x-y)^2/(x+y)\le x+y$，原点连续延拓合理。先把积分写成 $\int_0^1\int_0^{1-x}\cdots\,\mathrm dy\,\mathrm dx$，内层令 $s=x+y$，再交换积分次序，得 $\int_0^1\int_0^s(2x-s)^2/s\,\mathrm dx\,\mathrm ds$。内层为 $s^2/3$，故结果为 $1/9$。}
+\medskip
+\answer{7}{\textbf{答案：}D。在 $x\to0^+$ 时，被积函数与 $x^{1-p}$ 等价，故零端收敛当且仅当 $p<2$。在 $x\to\infty$ 时，与 $(\ln x)/x^{p+1}$ 等价。令 $x=e^t$，后者在 $[1,\infty)$ 的积分化为 $\int_0^\infty te^{-pt}\,\mathrm dt$，当且仅当 $p>0$ 收敛（$p\le0$ 时显然发散）。合并两端条件得到 D。}
+\medskip
+\answer{8}{\textbf{答案：}D。由 $AB=0$，$B$ 的每一列都是 $Ax=0$ 的解。由 $\operatorname{rank}A=2$，该齐次方程组的基础解系仅含一个向量。又 $\operatorname{rank}B=1$，其任一极大线性无关组均含一个非零向量，该向量是 $Ax=0$ 的解，因而构成基础解系。令 $A=\operatorname{diag}(1,1,0)$，$B=e_3e_1^T$，则 $BA=B\ne0$ 且 $A+B$ 的第三列为零，排除 A、C。取同一 $A$ 及 $B=e_3e_3^T$，有 $B^2=B\ne0$，排除 B。}
+\medskip
+\answer{9}{\textbf{答案：}B。令 $u=x+y,v=y+z,w=y$，该线性变换可逆，$x-z=u-v$。故 $Q=(1+t)(u^2+v^2)-2tuv$。再令 $a=(u+v)/\sqrt2,b=(u-v)/\sqrt2$，有 $Q=a^2+(1+2t)b^2$，不含 $w$。秩恰为1当且仅当 $1+2t=0$。}
+\medskip
+\answer{10}{\textbf{答案：}C。沿第一行展开，再对相应余子式的第一列展开，得 $D_n=2D_{n-1}-D_{n-2}$（$n\ge2$），约定 $D_0=1$，且 $D_1=2$。因此 $D_n-D_{n-1}=D_{n-1}-D_{n-2}=1$，归纳得到 $D_n=n+1$，故 $D_6=7$。}
+\medskip
+\clearpage\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$6/(13\sqrt{13})$。因 $(x',y')=(2t,3t^2)$ 在 $t=1$ 非零，可用参数曲线曲率公式 $\kappa=|x'y''-y'x''|/(x'^2+y'^2)^{3/2}$。代入 $x'=2,y'=3,x''=2,y''=6$，得分子6、分母 $13^{3/2}$。}
+\medskip
+\answer{12}{\textbf{答案：}$\ln\frac{x}{x+1}+\frac1{x+1}+C$。将有理函数分解为\[\frac1{x(x+1)^2}=\frac1x-\frac1{x+1}-\frac1{(x+1)^2}.\]逐项积分得 $\ln x-\ln(x+1)+1/(x+1)+C$，即所求。$C$ 为任意常数。}
+\medskip
+\answer{13}{\textbf{答案：}$1$。令 $z=y-(1+x)^{-1}$，则 $z'+z=(1+x)^{-2},z(0)=-1$。积分因子为 $e^x$，故 $e^xz(x)=-1+\int_0^x e^t/(1+t)^2\,\mathrm dt$。记 $D(x)=e^x/(1+x)^2$；分子与 $D(x)$ 均趋于正无穷（被积函数最终大于1）。对 $x>1$，$D'(x)=D(x)(1-2/(1+x))>0$。由洛必达法则，$\lim_{x\to\infty}(1+x)^2z(x)=\lim_{x\to\infty}D(x)/D'(x)=1$。乘以 $x^2/(1+x)^2\to1$ 即得所求。}
+\medskip
+\answer{14}{\textbf{答案：}$3t$。记 $a=f_x(0,0),b=f_y(0,0)$。由可微性，$f(h,k)=ah+bk+o(\sqrt{h^2+k^2})$。沿两条给定直线代入，得 $a+b=3,a-b=1$，解得 $a=2,b=1$。沿 $(h,k)=(2t,-t)$ 代入，得 $f(2t,-t)=3t+o(t)$。}
+\medskip
+\answer{15}{\textbf{答案：}$1$。构造 $P(x)=x(x-1)(x-2)/6$，与 $f$ 在四个给定点同值。对 $f-P$ 连用三次罗尔定理，存在 $\xi\in(0,3)$ 使 $(f-P)^{(3)}(\xi)=0$。由 $P^{(3)}=1$ 得所求值。}
+\medskip
+\answer{16}{\textbf{答案：}$14$。由线性无关性，比较 $u,v,w$ 系数得 $a+c=2,a+b=-3,b+c=1$。相加得 $a+b+c=0$，逐一相减得 $a=-1,b=-2,c=3$，故平方和为14。该系数解唯一。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）若 $f\equiv0$，结论显然。反设 $f$ 在 $(0,1)$ 中至多有两个不同零点。将其中使 $f$ 变号的零点记为 $c_1,\ldots,c_m$，则 $0\le m\le2$。取多项式 $P(x)=\prod_{j=1}^m(x-c_j)$（$m=0$ 时取1）。在相邻零点之间 $f$ 不为零且符号恒定；遇到变号零点时 $f$ 与 $P$ 同时改变符号，遇到不变号零点时二者均不改变符号。因此 $Pf$ 在整个 $(0,1)$ 上同号或为零，并在某个开子区间严格非零。由连续性，$\int_0^1 Pf\,\mathrm dx\ne0$。但 $P$ 次数不超过2，由给定的三个积分等式及积分线性性，$\int_0^1 Pf\,\mathrm dx=0$，矛盾。故至少存在三个不同的内部零点。（7分）\par （2）取三个不同零点 $a<b<c$。在 $[a,b]$ 与 $[b,c]$ 上分别应用罗尔定理，得到 $p\in(a,b),q\in(b,c)$ 使 $f'(p)=f'(q)=0$。再对 $f'$ 在 $[p,q]$ 上应用罗尔定理，得到 $\xi\in(p,q)\subset(0,1)$ 使 $f''(\xi)=0$。（3分）}
+\bigskip
+\answer{18}{（1）$f_y=2(y-x^2)$，故驻点必有 $y=x^2$。此时 $f_x=6x^5-8x^7=2x^5(3-4x^2)$，得 $(0,0)$、$(\pm\sqrt3/2,3/4)$。
+令 $h(x)=x^6(1-x^2)$。当 $|x|<1$ 时 $h(x)\ge0$，且仅 $x=0$ 时等号成立。故在原点邻域 $f\ge0$ 且仅原点取零，原点为严格局部极小点。
+在 $a=\pm\sqrt3/2$ 处，$h''(a)=30a^4-56a^6=-12a^4<0$。沿曲线 $y=x^2$，靠近但不等于 $a$ 时 $f=h(x)<h(a)$；沿直线 $x=a$ 且 $y\ne a^2$ 时 $f=h(a)+(y-a^2)^2>h(a)$。故其余两点的任意邻域内既有比该点函数值大的点，又有比该点函数值小的点，均不是极值点。（8分）
+
+（2）沿 $x=0$、$|y|\to\infty$，$f=y^2\to+\infty$；沿 $y=x^2$、$|x|\to\infty$，$f=x^6-x^8\to-\infty$。故不存在全局最大值或最小值。（4分）}
+\bigskip
+\clearpage
+\answer{19}{（1）齐次解为 $C_1\cos x+C_2\sin x$。因右端与齐次解同型，可取特解 $-x\cos x/2$；直接求导可验其满足非齐次方程。初值给出 $C_1=0,C_2=1/2$，故
+\[y(x)=\frac{\sin x-x\cos x}{2}.\]
+系数连续，线性初值问题解唯一。（6分）
+
+（2）$y'(x)=x\sin x/2$。在 $(0,\pi)$ 上严格递增且 $y(0)=0$，故恒正；在 $(\pi,3\pi/2)$ 上严格递减，$y(\pi)=\pi/2>0$、$y(3\pi/2)=-1/2<0$。连续性与严格单调性保证区间内恰有一根；此前无正零点，且函数恒正。（6分）}
+\bigskip
+\answer{20}{（1）区域关于两坐标轴对称。第一象限 $x\ge0$ 时 $(x+1/2)^2\ge(x-1/2)^2$，因而较严格的约束为左圆盘，截线为 $0\le y\le\sqrt{1-(x+1/2)^2}$，$0\le x\le1/2$。令 $u=x+1/2$，则
+\begin{align*}
+|D|&=4\int_{1/2}^1\sqrt{1-u^2}\dd u\\
+&=4\left[\frac{u\sqrt{1-u^2}+\arcsin u}{2}\right]_{1/2}^1
+=\frac{2\pi}3-\frac{\sqrt3}2.
+\end{align*}
+（6分）
+
+（2）由于 $|x|$ 关于两轴均对称，所求为
+\begin{align*}
+4\int_{1/2}^1(u-1/2)\sqrt{1-u^2}\dd u
+&=4\left(\frac{\sqrt3}8-\frac12\left(\frac\pi6-\frac{\sqrt3}8\right)\right)\\
+&=\frac{3\sqrt3}4-\frac\pi3.
+\end{align*}
+交集要求两个不等式同时成立，若使用较宽的截线就会把交集外的点计入。（6分）}
+\bigskip
+\clearpage
+\answer{21}{（1）每条水平截线长度 $2-y-y^2\ge0$，故面积
+\[\int_0^1(2-y-y^2)\dd y=\frac76.\tag*{（3分）}\]
+（2）绕 $x=0$ 时，截面是内半径 $y^2$、外半径 $2-y$ 的圆环，因此
+\[V_0=\pi\int_0^1[(2-y)^2-y^4]\dd y=\frac{32\pi}{15}.\tag*{（4分）}\]
+绕 $x=1$ 时，因 $y^2\le1\le2-y$，截线包含旋转轴，截面是圆盘；其半径为 $\max\{1-y^2,1-y\}=1-y^2$，其中 $y^2\le y$。轴两侧旋转生成同心圆盘，较小圆盘包含在较大圆盘内，若相加即重复计数。因此
+\[V_1=\pi\int_0^1(1-y^2)^2\dd y=\frac{8\pi}{15}.\tag*{（5分）}\]}
+\bigskip
+\answer{22}{（1）后两式分别减去第一式，得 $(t-1)y+z=1$，$y+(t-1)z=1$。相加、相减得到
+\[t(y+z)=2,\qquad(t-2)(y-z)=0.\]
+这些变换可逆。若 $t=0$，第一式矛盾，无解；若 $t\ne0,2$，唯一解为 $(1-2/t,1/t,1/t)$；若 $t=2$，有无穷多解 $(0,s,1-s)$，$s\in\mathbb R$。（6分）
+
+（2）无穷多解时，
+\[x^2+y^2+z^2=s^2+(1-s)^2=2(s-1/2)^2+1/2.\]
+唯一最小值 $1/2$ 在 $(0,1/2,1/2)$ 取得。（4分）
+
+（3）当 $t\to2$ 且 $t\ne2$，唯一解的三分量分别趋于 $0,1/2,1/2$，即趋于上述取等解。（2分）}
+\bigskip
+\end{document}

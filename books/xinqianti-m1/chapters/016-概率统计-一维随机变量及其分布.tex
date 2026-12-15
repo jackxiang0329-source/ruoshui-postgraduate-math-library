@@ -1,0 +1,407 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/91-一维随机变量-选择856至863.tex
+\section{概率论与数理统计：一维随机变量与分布（原题856—863）}
+
+\problem{解答856}{418}
+设随机变量 $X$ 的分布函数为 $F(x)$，下列函数中一定仍为分布函数的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item $F(2x-1)$；\item $F(1-x)$；\item $F(x^2)$；\item $1-F(-x)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 $Y=(X+1)/2$，则
+$P(Y\le x)=P(X\le2x-1)=F(2x-1)$，所以 (A) 必为分布函数。
+(B) 在 $x\to+\infty$ 时趋于 $0$，(C) 在 $x\to-\infty$ 时趋于 $1$，
+两者均违反分布函数的端点条件。
+(D) 不一定右连续，例如 $X\equiv0$ 时 $1-F(-x)=\mathbf1_{\{x>0\}}$，
+在零点的值为零，右极限为一。
+事实上 $-X$ 的分布函数为 $1-F((-x)^-)$，因为
+$P(-X\le x)=1-P(X<-x)$。若 $F$ 连续，两种写法才处处一致。
+因此\textbf{选 A}。书后末句排除的应为 (D)。
+\end{solution}
+
+\problem{解答857}{418}
+设 $P\{X=k\}=b\lambda^k$（$k=1,2,\ldots$），求常数 $b,\lambda$ 必须满足的条件（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $b>0$；\item $0<\lambda<1$；\item $b=1/\lambda-1$；\item 以上都应满足。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(D)。}由总质量为1，$b$、$\lambda$ 均不为零。于是首两项 $b\lambda$、$b\lambda^2$ 都必须严格为正，取比得 $\lambda>0$，继而 $b>0$。概率质量的级数收敛要求 $\lambda<1$，再由
+\[
+1=\sum_{k=1}^\infty b\lambda^k=\frac{b\lambda}{1-\lambda}
+\]
+得 $b=1/\lambda-1$。这组条件也保证概率非负且归一。
+\end{solution}
+
+\problem{解答858}{418}
+$f$ 为随机变量 $X$ 的密度，下面哪个函数\textbf{不是}密度（\quad）？
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $f(1+x)$；\item $f(2x)$；\item $[f(x)+f(-x)]/2$；\item $2f(x)\int_{-\infty}^{x}f(t)\,dt$。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(B)。} 四函数非负。利用变量代换，(A)、(C) 的全实数积分都为1，(B) 的积分为 $\frac12\int_{\mathbb R}f(u)\,du=\frac12$。令 $F'=f$（几乎处处），则 (D) 的积分为\[\int_{\mathbb R}2f(x)F(x)\,dx=[F(x)^2]_{-\infty}^{+\infty}=1.\]因此仅(B)不符合归一化。
+\end{solution}
+
+\problem{解答859}{419}
+从上午6时起，每隔15分钟有一班公共汽车经过站点；乘客到站时刻在8:00—9:00服从均匀分布。候车少于5分钟的概率为（\quad）。\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $1/3$；\item $2/3$；\item $1/4$；\item $1/2$。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(A)。} 该小时内四个15分钟循环，每循环恰有临近下一班车的5分钟满足条件，合计有20分钟。端点概率为零，故 $P=20/60=\boxed{1/3}$。这里到站时刻必须均匀，而非仅“任意随机”。
+\end{solution}
+
+\problem{解答860}{419}
+设 $X\sim N(0,\sigma^2)$，对任意实数 $a$，下列恒正确者为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $P(X<a)=P(X>a)$；\item $P(X<a)=1-P(X<-a)$；\item $aX\sim N(0,a^2\sigma^2)$；\item $X+a\sim N(a,\sigma^2+a^2)$。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(B)。} 在 $\sigma>0$ 的非退化正态约定下，对称性和连续性给出\[P(X<a)=P(X>-a)=1-P(X\le-a)=1-P(X<-a).\](A)仅 $a=0$ 时成立；(D)加常数不改变方差。对 $a\ne0$，(C)确实为正态分布，但 $a=0$ 时为常量0，其方差为0，不符合非退化正态分布的标准约定。若允许退化正态，(C)也成立，\textbf{原题选项唯一性依赖正态分布参数要求方差严格为正}，应在编辑稿注明。
+\end{solution}
+
+\problem{解答861}{419}
+设 $f(x)=Ce^{-x^2+2x}$ 是密度函数，求 $C$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item $2/\sqrt{\pi e}$；\item $1/\sqrt{2\pi e}$；
+\item $1/(e\sqrt{\pi})$；\item $1/\sqrt{2\pi}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(C)。}配方得到 $-x^2+2x=1-(x-1)^2$，故由高斯积分
+\[
+1=\int_{-\infty}^{\infty}Ce^{-x^2+2x}\,dx
+=Ce\int_{-\infty}^{\infty}e^{-(x-1)^2}\,dx
+=Ce\sqrt{\pi},
+\qquad \boxed{C=\frac1{e\sqrt{\pi}}}.
+\]
+原印物理第419页的选项(C)中 $e$ 在根号外。书后物理第428页配方中的 $(x+1)^2$ 应为 $(x-1)^2$，积分值及选项不受此笔误影响。
+\end{solution}
+
+\problem{解答862}{419}
+下列结论\textbf{不正确}的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]\item $X\sim B(n,p)\Rightarrow 2X\sim B(2n,p)$；\item $X\sim U[a,b]\Rightarrow 2X\sim U[2a,2b]$；\item $X\sim E(\lambda)\Rightarrow2X\sim E(\lambda/2)$；\item $X\sim N(\mu,\sigma^2)\Rightarrow2X\sim N(2\mu,4\sigma^2)$。\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(A)。} 以 $n=1,p=1/2$ 为反例，$2X$ 仅取 $0,2$，而 $B(2,1/2)$ 在1处概率为1/2；一般二项分布不能这样倍乘。其余各项由分布函数的线性代换或特征函数立即得出；指数分布取\emph{率参数} $\lambda$。
+\end{solution}
+
+\problem{解答863}{420}
+随机变量的分布函数为\[F(x)=\begin{cases}0,&x<0,\\1-e^{-1},&0\le x<1-e^{-1},\\x,&1-e^{-1}\le x<1,\\1,&x\ge1.\end{cases}\]
+判断其类型：（A）离散型；（B）连续型；（C）既非离散型也非连续型；（D）二者兼有。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案(C)。} $F$ 在零点跳跃 $1-e^{-1}>0$，故有原子 $P(X=0)=1-e^{-1}$，不可能为连续型；在 $(1-e^{-1},1)$ 上 $F'(x)=1$，有绝对连续部分的总质量 $e^{-1}>0$，因此不可能为纯离散型。二者混合，故(C)。在 $1-e^{-1}$ 和1处 $F$ 连续，不存在其他原子。
+
+准确地说，此分布是点质量与均匀分布的混合：
+\[
+\mathcal L(X)=(1-e^{-1})\delta_0+e^{-1}\,\mathcal U[1-e^{-1},1].
+\]
+其中 $\delta_0$ 表示集中在 $0$ 的单位点质量。
+选项(D)若理解为“有这两种成分”，是在描述混合分布；
+若理解为“同时属于离散型和连续型”，则不成立。按分布类型分类应选(C)。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率论/91-一维随机变量-选择856至863.tex
+
+% >>> SOURCE chapters/概率论/92-一维随机变量-填空864至871.tex
+\section{概率论与数理统计：一维随机变量与分布（原题864—871）}
+
+\problem{解答864}{420}
+分布函数 $F(x)=\begin{cases}a+be^{-x},&x>0,\\0,&x\le0\end{cases}$。求 $P(-1<X<1)$。
+\end{tcolorbox}
+\begin{solution}
+分布函数须在0右连续且 $\lim_{x\to+\infty}F(x)=1$，故 $a+b=0$、$a=1$、$b=-1$。于是 $F(x)=1-e^{-x}$（$x>0$），在区间端点没有原子，\[\boxed{P(-1<X<1)=F(1)-F(-1)=1-e^{-1}}.\]
+\end{solution}
+
+\problem{解答865}{420}
+若 $P(X=n)=k/[n(n+1)]$，$n=1,2,\ldots$，求 $k$。
+\end{tcolorbox}
+\begin{solution}
+利用恒等式 $1/[n(n+1)]=1/n-1/(n+1)$，\[1=\sum_{n=1}^{\infty}\frac{k}{n(n+1)}=k\lim_{N\to\infty}\Bigl(1-\frac1{N+1}\Bigr)=k,\]所以 $\boxed{k=1}$，并且各项均非负。
+\end{solution}
+
+\problem{解答866}{420}
+密度 $f(x)=kx e^{-2x}$（$x>0$），其他处为0。求 $P(-1<X<2)$。
+\end{tcolorbox}
+\begin{solution}
+规范化得 $1=k\int_0^\infty xe^{-2x}\,dx=k/4$，故 $k=4$。分部积分或Gamma分布函数给出\[\boxed{P(-1<X<2)=\int_0^2 4xe^{-2x}\,dx=1-5e^{-4}}.\]
+\end{solution}
+
+\problem{解答867}{421}
+$X\sim P(\lambda)$，且 $P(X=1)=2P(X=2)$。求 $P(X=3)$。
+\end{tcolorbox}
+\begin{solution}
+令泊松参数 $\lambda>0$，约去 $e^{-\lambda}\lambda$ 得 $1=\lambda$，因此\[\boxed{P(X=3)=e^{-1}\frac{1^3}{3!}=\frac1{6e}}.\]若允许参数 $\lambda=0$，等式也成立但 $P(X=3)=0$，故原题依赖泊松参数通常约定 $\lambda>0$。
+\end{solution}
+
+\problem{解答868}{421}
+密度 $f$、分布函数 $F$ 满足 $F(x)=0$（$x\le0$），且 $f(x)+F(x)=1$（$x>0$）。求 $f(x)$（$x>0$）。
+\end{tcolorbox}
+\begin{solution}
+设 $F(x)=\int_{-\infty}^x f(t)\,\mathrm dt$，则 $F$ 在每个有界区间上绝对连续，
+且 $F'=f$ 几乎处处成立。由题给等式，$F'+F=1$ 在正半轴几乎处处成立。
+在 $[0,x]$ 上对绝对连续函数 $e^tF(t)$ 使用微积分基本定理，
+\[
+ e^xF(x)-F(0)=\int_0^x e^t\bigl(F'(t)+F(t)\bigr)\,\mathrm dt=e^x-1.
+\]
+既然 $F(0)=0$，便得 $F(x)=1-e^{-x}$（$x>0$）。
+题给 $f(x)+F(x)=1$ 在 $x>0$ 逐点成立，所以
+$\boxed{f(x)=e^{-x}\quad(x>0)}$。代回可知它非负且归一。
+\end{solution}
+
+\problem{解答869}{421}
+$X$ 的密度为 $2x^3e^{-x^2}$（$x>0$），其余为0。对 $X$ 进行5次独立观测，求事件 $X>1$ 恰发生3次的概率。
+\end{tcolorbox}
+\begin{solution}
+令 $u=x^2$，有 $2x^3\,\mathrm dx=u\,\mathrm du$，故单次出现 $X>1$ 的概率为
+\[
+ p=\int_1^\infty ue^{-u}\,\mathrm du
+ =\bigl[-(u+1)e^{-u}\bigr]_1^\infty=2/e.
+\]
+五次观测相互独立，从五个位置中选三个成功位置，每一种位置安排的概率是
+$p^3(1-p)^2$。所以
+\[
+ P(\text{恰出现三次})=\binom53\left(\frac2e\right)^3
+ \left(\frac{e-2}{e}\right)^2
+ =\boxed{\frac{80(e-2)^2}{e^5}} .
+\]
+书后已经写出了两次失败对应的平方，但在最后化简时漏掉了一个 $(e-2)$ 因子。
+\end{solution}
+
+\problem{解答870}{421}
+随机变量 $X$ 的分布律为\[\begin{array}{c|rrrr}x&-1&0&1&2\\\hline P&1/4&1/4&1/3&1/6\end{array}\]求 $Y=X^2$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+$Y$ 只取0、1、4；分别有\[P(Y=0)=\frac14,\quad P(Y=1)=P(X=-1)+P(X=1)=\frac7{12},\quad P(Y=4)=\frac16.\]它们相加为1，故\[\boxed{Y\sim\begin{pmatrix}0&1&4\\\tfrac14&\tfrac7{12}&\tfrac16\end{pmatrix}}.\]
+\end{solution}
+
+\problem{解答871}{422}
+$X\sim U[0,1]$，$Y=2(1-X)$，求 $Y$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+线性映射 $y=2-2x$ 将 $[0,1]$ 双射到 $[0,2]$，逆映射 $x=1-y/2$，绝对Jacobian为1/2，故\[\boxed{f_Y(y)=\begin{cases}\frac12,&0<y<2,\\0,&\text{其他}.\end{cases}}\]端点处密度取值任意，不影响分布。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率论/92-一维随机变量-填空864至871.tex
+
+% >>> SOURCE chapters/概率论/93-一维随机变量-解答872至879.tex
+\section{概率论与数理统计：一维随机变量与分布（原题872—879）}
+
+\problem{解答872}{422}
+甲、乙、丙三人分别以0.4、0.5、0.7的命中率各向同一目标射击一次。令 $X$ 为命中人数，求其分布律。
+\end{tcolorbox}
+\begin{solution}
+令 $I_1,I_2,I_3$ 表示三人是否命中，$X=I_1+I_2+I_3$。
+若三次命中相互独立，$E[z^X]=\prod_i E[z^{I_i}]$，于是
+\[
+ E[z^X]=(0.6+0.4z)(0.5+0.5z)(0.3+0.7z)
+       =0.09+0.36z+0.41z^2+0.14z^3.
+\]
+因此 $X=0,1,2,3$ 的概率依次为 $\boxed{0.09,\ 0.36,\ 0.41,\ 0.14}$，
+四项相加为 $1$。
+
+原印未明写独立性。若取同一个 $U\sim U[0,1]$，令三人的命中事件分别为
+$\{U\le0.4\}$、$\{U\le0.5\}$、$\{U\le0.7\}$。命中率仍符合题设，
+但按 $U$ 所在区间，$X=0,1,2,3$ 的概率分别为 $0.30,0.20,0.10,0.40$。
+所以三人的边缘命中率不足以唯一确定分布律。
+\end{solution}
+
+\problem{解答873}{423}
+设 $f(x)=\begin{cases}\frac12\cos x,&-\pi/2\le x<0,\\\frac12\sin x,&0\le x<\pi/2,\\0,&\text{其他}.
+\end{cases}$ 判断它是否为随机变量的概率密度；\textbf{若是，求其分布函数 $F(x)$}。
+\end{tcolorbox}
+\begin{solution}
+在各指定区间，三角函数均非负，且
+\[\int_{\mathbb R}f(x)\,dx=\frac12\int_{-\pi/2}^{0}\cos x\,dx+\frac12\int_{0}^{\pi/2}\sin x\,dx=\frac12+\frac12=1.\]
+故是密度。累积分段积分得到
+\[\boxed{F(x)=\begin{cases}0,&x<-\pi/2,\\(1+\sin x)/2,&-\pi/2\le x<0,\\1-(\cos x)/2,&0\le x<\pi/2,\\1,&x\ge\pi/2.
+\end{cases}}\]
+逐点检验三个接合点 $-\pi/2,0,\pi/2$ 左右值分别为0、1/2、1，连续且全域右连续。
+\end{solution}
+
+\problem{解答874}{423}
+昆虫产卵数 $\xi\sim P(\lambda)$，每个虫卵独立地以概率 $p$ 发育成幼虫。证明幼虫数 $\eta\sim P(\lambda p)$。
+\end{tcolorbox}
+\begin{solution}
+给定产卵数 $\xi=n$ 后，有 $\eta\mid(\xi=n)\sim B(n,p)$。对每个 $k\ge0$，由全概率公式和绝对收敛的指数级数
+\[\begin{aligned}
+P(\eta=k)&=\sum_{n=k}^{\infty} e^{-\lambda}\frac{\lambda^n}{n!}\binom nk p^k(1-p)^{n-k}\\
+&=e^{-\lambda}\frac{(\lambda p)^k}{k!}\sum_{j=0}^{\infty}\frac{[\lambda(1-p)]^j}{j!}
+=\boxed{e^{-\lambda p}\frac{(\lambda p)^k}{k!}}.
+\end{aligned}\]
+这恰为泊松分布的质量函数。$p=0$ 时退化为恒为0，须允许泊松参数0的退化约定；$0\le p\le1$ 其余情形均成立。\textbf{参考答案校误：}书后全概率变形中一处把应有的分母 $k!$ 误写为 $r!$（求和变量），新稿已更正。
+\end{solution}
+
+\problem{解答875}{424}
+电子管寿命 $X\sim N(1600,\sigma^2)$（小时），要求 $P(X>1200)\ge0.96$。求 $\sigma$ 的范围。
+\end{tcolorbox}
+\begin{solution}
+令 $Z=(X-1600)/\sigma\sim N(0,1)$，假定 $\sigma>0$。由标准正态分布函数 $\Phi$ 的严格递增性，
+\[P(X>1200)=P(Z>-400/\sigma)=\Phi(400/\sigma)\ge0.96.\]
+记 $z_{0.96}=\Phi^{-1}(0.96)\approx1.7506861$，可得
+\[\boxed{0<\sigma\le\frac{400}{z_{0.96}}\approx228.48\ \mathrm{h}}.\]
+原书按粗略统计表用1.75，得到约228.6，是表值近似而非严格精确上界；出版稿优先用分位数表示。
+\end{solution}
+
+\problem{解答876（I）}{424}
+元件寿命密度 $f(x)=\frac1{1000}e^{-x/1000}$（$x>0$），其他处为0。求它能使用1200小时以上的概率。
+\end{tcolorbox}
+\begin{solution}
+由尾分布积分
+\[P(X>1200)=\int_{1200}^{\infty}\frac1{1000}e^{-x/1000}\,dx=\boxed{e^{-6/5}}.\]
+这与指数分布的无记忆尾概率相符。
+\end{solution}
+
+\problem{解答876（II）}{424}
+接原题876：有5个这样的电子元件，求其中至多3个能使用1200小时以上的概率。
+\end{tcolorbox}
+\begin{solution}
+令 $p=e^{-6/5}$，在\textbf{五个元件寿命相互独立}的条件下，超时寿命元件数 $N\sim B(5,p)$，于是
+\[\begin{aligned}P(N\le3)&=1-P(N=4)-P(N=5)\\&=1-5p^4(1-p)-p^5\\&=\boxed{1-5e^{-24/5}+4e^{-6}}.\end{aligned}\]
+原题只给了单件寿命的边缘分布。若五件寿命全都等于同一个随机变量 $X$，则 $N$ 只可能是0或5，此时 $P(N\le3)=1-p$。因此边缘分布相同仍可得到不同答案。
+
+还可求出仅给定边缘分布时的范围。由 $EN=5p$ 与
+$N\ge4\mathbf1_{\{N\ge4\}}$，有 $P(N\le3)\ge1-5p/4$。
+令 $N$ 以概率 $5p/4$ 取 $4$、否则取 $0$，并在五个位置中均匀
+选择 $N$ 个位置使寿命超过阈值，则每个位置的超时概率仍为 $p$，
+且等号成立。类似地，以概率 $5p/2$ 选两个位置、否则不选，
+则 $P(N\le3)=1$。给定所选位置后，分别按指数分布在阈值两侧的
+条件分布生成寿命，即可保持原边缘分布。混合两种构造得到完整范围
+$\boxed{[1-5p/4,\,1]}$。
+\end{solution}
+
+\problem{解答877（I）}{424}
+概率密度 $f(x)=a(x-b)e^{-x}$（$x>0$），其他处为0；曲线 $y=f(x)$ 在 $(2,f(2))$ 为拐点。求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+在 $x>0$ 内部，
+\[f'(x)=a(1+b-x)e^{-x},\qquad f''(x)=a(x-b-2)e^{-x}.\]
+拐点必有 $f''(2)= -ab e^{-2}=0$。合法密度不允许 $a=0$，故 $b=0$。再由
+\[1=\int_0^\infty ax e^{-x}\,dx=a\Gamma(2)=a\]
+得 $\boxed{a=1,b=0}$。此时 $f''(x)=(x-2)e^{-x}$ 在2左右变号，确为真正拐点而不仅是二阶导数零点。
+\end{solution}
+
+\problem{解答877（II）}{424}
+接原题877，设 $g(t)=P(t<X<t+1)$（$t>0$），求使 $g(t)$ 最大的 $t$。
+\end{tcolorbox}
+\begin{solution}
+已知 $f(x)=xe^{-x}$（$x>0$），对移动积分上下限应用Leibniz公式：
+\[g'(t)=f(t+1)-f(t)=e^{-t-1}\bigl[1-(e-1)t\bigr].\]
+因此当 $0<t<1/(e-1)$ 时 $g'(t)>0$，超过此值时 $g'(t)<0$。唯一全局最大点为
+\[\boxed{t_*=\frac1{e-1}}.\]
+该区间内曲线连续且 $g(t)$ 的导数换号，最大值存在；不能只由驻点便断言最大。
+\end{solution}
+
+\problem{解答878}{425}
+若 $X$ 服从率参数为 $\lambda>0$ 的指数分布，证明对 $s,t>0$，$P(X>s+t\mid X>s)=P(X>t)$。
+\end{tcolorbox}
+\begin{solution}
+指数变量的尾分布是 $P(X>u)=e^{-\lambda u}$（$u\ge0$）。因为 $\{X>s+t\}\subset\{X>s\}$ 且分母 $e^{-\lambda s}>0$，
+\[P(X>s+t\mid X>s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t).\]
+这是无记忆性，强调是\emph{条件概率}恒等式而非独立性结论。
+\end{solution}
+
+\problem{解答879（I）}{425}
+$X$ 有偶函数密度 $f(-x)=f(x)$，对应分布函数 $F$。证明对所有实数 $x$，$F(x)+F(-x)=1$。
+\end{tcolorbox}
+\begin{solution}
+以积分代换 $t=-u$ 并利用密度偶性，
+\[F(-x)=\int_{-\infty}^{-x}f(t)\,dt=\int_x^\infty f(-u)\,du=\int_x^\infty f(u)\,du=1-F(x).\]
+等号成立是因为连续分布在单点没有原子；取 $x=0$ 得 $F(0)=1/2$。
+\end{solution}
+
+\problem{解答879（II）}{425}
+接原题879，证明 $x>0$ 时 $F(-x)=\frac12-\int_0^x f(t)\,dt$。
+\end{tcolorbox}
+\begin{solution}
+由上一问 $F(-x)=1-F(x)$ 及偶密度的半轴质量 $F(0)=1/2$，
+\[F(x)=\int_{-\infty}^{0}f(t)\,dt+\int_0^x f(t)\,dt=\frac12+\int_0^x f(t)\,dt,\]
+因此 $\boxed{F(-x)=\frac12-\int_0^x f(t)\,dt}$。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率论/93-一维随机变量-解答872至879.tex
+
+% >>> SOURCE chapters/概率论/94-一维随机变量-解答880至885.tex
+\section{概率论与数理统计：一维随机变量与分布（原题880—885）}
+
+\problem{解答880}{425}
+离散随机变量 $P(X=k)=2^{-k}$（$k=1,2,\ldots$）。求 $Y=\sin(\pi X/2)$ 的分布律。
+\end{tcolorbox}
+\begin{solution}
+对整数 $k$，$Y=1$ 当且仅当 $k=4j+1$（$j\ge0$），$Y=-1$ 当且仅当 $k=4j+3$，而 $Y=0$ 当且仅当 $k=2j$（$j\ge1$）。分别求几何级数：
+\[\begin{aligned}P(Y=1)&=\sum_{j=0}^{\infty}2^{-(4j+1)}=\frac8{15},\\P(Y=-1)&=\sum_{j=0}^{\infty}2^{-(4j+3)}=\frac2{15},\\P(Y=0)&=\sum_{j=1}^{\infty}2^{-2j}=\frac13.\end{aligned}\]
+三者和为1，故
+\[\boxed{Y\sim\begin{pmatrix}-1&0&1\\\frac2{15}&\frac13&\frac8{15}\end{pmatrix}}.\]
+\end{solution}
+
+\problem{解答881}{426}
+测得圆片直径 $X\sim U[5,6]$，求圆片面积 $Y=\pi X^2/4$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+在原有支撑 $X>0$ 上映射严格递增，$y=\pi x^2/4$ 的反函数为 $x=2\sqrt{y/\pi}$，逆导数的绝对值为 $1/\sqrt{\pi y}$。支撑区间为 $[25\pi/4,9\pi]$，故
+\[\boxed{f_Y(y)=\begin{cases}\frac1{\sqrt{\pi y}},&25\pi/4<y<9\pi,\\0,&\text{其他}.
+\end{cases}}\]
+验证 $\int_{25\pi/4}^{9\pi}(\pi y)^{-1/2}\,dy=1$。
+\end{solution}
+
+\problem{解答882}{426}
+$X\sim U[0,2\pi]$，求 $Y=\sin X$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 $-1<y<1$，将一整周期分为两个长度为 $\pi$ 的单调支，
+例如在等概率的周期代表区间 $[-\pi/2,3\pi/2]$ 上取
+$[-\pi/2,\pi/2]$ 和 $[\pi/2,3\pi/2]$。
+令 $u=\arcsin y$。第一支中满足 $\sin x\le y$ 的长度为
+$u+\pi/2$，第二支中是从 $\pi-u$ 到 $3\pi/2$，长度同样为 $u+\pi/2$。
+由均匀分布，
+\[
+ F_Y(y)=\frac12+\frac{\arcsin y}{\pi},\qquad -1<y<1.
+\]
+在 $y\le-1$ 时分布函数为零，在 $y\ge1$ 时为一。
+端点连续，因此求导得
+\[
+ \boxed{f_Y(y)=\begin{cases}
+ 1/(\pi\sqrt{1-y^2}),& -1<y<1,\\
+ 0,&\text{其他}.
+ \end{cases}}
+\]
+两个端点都没有点质量，密度在端点的取值可任意指定。
+\end{solution}
+
+\problem{解答883}{426}
+$X\sim U[-1,2]$，求 $Y=|X|$ 的密度。
+\end{tcolorbox}
+\begin{solution}
+若 $0<y<1$，逆像 $x=\pm y$ 均位于 $[-1,2]$，各贡献 $1/3$；若 $1<y<2$，只剩 $x=y$ 有贡献。因而
+\[\boxed{f_Y(y)=\begin{cases}\dfrac23,&0<y<1,\\\dfrac13,&1<y<2,\\0,&\text{其他}.
+\end{cases}}\]
+检验 $\frac23\cdot1+\frac13\cdot1=1$。在 $y=0,1,2$ 的密度取值不影响分布。
+\end{solution}
+
+\problem{解答884}{427}
+连续型随机变量 $X$ 的分布函数为 $F$，且对任意 $a<b$ 有 $P(a<X<b)>0$。证明 $Y=F(X)\sim U[0,1]$。
+\end{tcolorbox}
+\begin{solution}
+由于 $F$ 连续且 $F(b)-F(a)=P(a<X\le b)>0$（连续型无原子），故 $F$ 在 $\mathbb R$ 严格递增；结合两端极限0、1，可知对任意 $0<u<1$ 存在唯一 $x_u$ 使 $F(x_u)=u$。于是
+\[P(Y\le u)=P(F(X)\le u)=P(X\le x_u)=F(x_u)=u.\]
+严格递增性和两端极限还保证 $0<F(x)<1$ 对每个有限 $x$ 成立。因此 $u\le0$ 时概率为0，$u\ge1$ 时为1，两个端点都无需调用反函数。因此
+\[\boxed{F_Y(u)=\begin{cases}0,&u<0,\\u,&0\le u<1,\\1,&u\ge1.\end{cases}}\]
+\textbf{注：}全实轴上每个开区间均有正概率是确保严格单调的\emph{充分非必要}条件；一般连续CDF即使有平台段，概率积分变换仍成立，但证明要使用广义逆。
+
+事实上，只要 $F$ 连续，结论就成立。对 $0<u<1$ 设
+$b_u=\sup\{x:F(x)\le u\}$。由两端极限、单调性及连续性，
+此集合为 $(-\infty,b_u]$，且 $F(b_u)=u$，所以
+$P(F(X)\le u)=P(X\le b_u)=u$。令 $u\downarrow0$ 可得
+$P(F(X)\le0)=0$，而 $P(F(X)\le1)=1$。
+\end{solution}
+
+\problem{解答885}{427}
+连续型随机变量 $Z$ 的分布函数为 $F_Z$，且每个非空开区间概率均正；$U\sim U[0,1]$。证明 $Y=F_Z^{-1}(U)$ 与 $Z$ 同分布。
+\end{tcolorbox}
+\begin{solution}
+给定条件保证 $F_Z$ 在全实轴连续、严格递增且值域覆盖 $(0,1)$。对每个实数 $y$，由于单调性，$F_Z^{-1}(U)\le y$ 当且仅当 $U\le F_Z(y)$（忽略概率为零的端点 $U=0,1$），从而
+\[F_Y(y)=P\{F_Z^{-1}(U)\le y\}=P\{U\le F_Z(y)\}=F_Z(y).\]
+分布函数一致，故 $\boxed{Y\overset d=Z}$。当原分布函数存在平坦区间时，可改用 $F^{-1}(u)=\inf\{x:F(x)\ge u\}$ 的广义分位数定义，结论仍成立。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率论/94-一维随机变量-解答880至885.tex

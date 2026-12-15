@@ -1,0 +1,190 @@
+% 原书章节重排：第二十章；原内容、公式和题框保留，来源注记保留于各分段。
+\section{第二十章：大数定律与中心极限定理}
+\problem{第二十章·基础选择(1)}{98}
+\(X_i\) 为简单随机样本，\(E(X^k)=a_k\ (k=1,2,3,4)\)。用中心极限定理近似 \(Y_n=n^{-1}\sum_{i=1}^nX_i^2\) 的分布。选择一项。
+\[
+\begin{aligned}
+\text{A. }&N\bigl(a_2,(a_4-a_2^2)/n\bigr),&
+\text{B. }&N(a_2,a_4-a_2^2),\\
+\text{C. }&N\bigl(a_1,(a_4-a_2^2)/n\bigr),&
+\text{D. }&N(a_2,a_2^2).
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(Z_i=X_i^2\)。这些变量独立同分布，\(EZ_i=a_2,\ DZ_i=a_4-a_2^2\)。若 \(a_4-a_2^2>0\)，由独立同分布的中心极限定理，
+\[
+\frac{\sqrt n\,(Y_n-a_2)}{\sqrt{a_4-a_2^2}}\ \xrightarrow{\mathrm d}\ N(0,1).
+\]
+故大样本时用 \(\boxed{N(a_2,(a_4-a_2^2)/n)}\) 近似，选 A。若 \(a_4=a_2^2\)，每个 \(Z_i\) 几乎必然等于 \(a_2\)，\(Y_n\) 也为该常数。
+\end{solution}
+
+
+\problem{第二十章·基础选择(2)}{98}
+\(X_1,\ldots,X_n\) 相互独立，\(Y_n=X_1+\cdots+X_n\)。以下条件何者足以按列维—林德伯格中心极限定理近似正态？A. 同一离散分布；B. 同一连续分布；C. 同一指数分布；D. 具有相同的期望与方差。
+\end{tcolorbox}
+\begin{solution}
+同一指数分布意味着独立同分布且均值方差有限非零，因此经典中心极限定理适用。仅同一离散/连续分布未限制有限方差；仅同均值方差也不足以替代所需条件。故选 \(\boxed{\mathrm C}\)。
+
+A 可取 \(P(X_i=k)=c/k^2\)（\(k=1,2,\ldots\)，\(c\) 为归一化常数），
+此时均值发散；B 可取标准柯西分布，其方差不存在。
+对 D，取独立 \(X_i\) 使 \(P(X_i=i)=P(X_i=-i)=1/(2i^2)\)，
+且 \(P(X_i=0)=1-1/i^2\)，则每个 \(EX_i=0\)、\(DX_i=1\)。
+由于 \(\sum_i P(X_i\ne0)<\infty\)，由第一 Borel--Cantelli 引理，
+几乎必然只有有限个 \(X_i\) 非零，故 \(Y_n/\sqrt n\to0\) 几乎必然，
+其极限分布退化在 \(0\)，并非标准正态。
+\end{solution}
+
+
+\problem{第二十章·基础选择(3)}{98}
+\(X_i\) 独立同分布且 \(E(X_i^2)<\infty\)。对任意 \(\varepsilon>0\)，选出成立的结论。记 \(S_n=n^{-1}\sum_{i=1}^n X_i^2\)、\(m=E(X_i^2)\)。
+\[
+\begin{aligned}
+\text{A. }&\lim_{n\to\infty}P(|S_n|<\varepsilon)=0,&
+\text{B. }&\lim_{n\to\infty}P(|S_n-m|<\varepsilon)=0,\\
+\text{C. }&\lim_{n\to\infty}P(|S_n-m|<\varepsilon)=1,&
+\text{D. }&\lim_{n\to\infty}P(|S_n|\ge\varepsilon)=0.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+\(X_i^2\) 独立同分布且一阶绝对矩 \(E|X_i^2|<\infty\)，由大数定律，
+\(n^{-1}\sum X_i^2\to E(X^2)\) 依概率收敛，故极限为 \(\boxed1\)，选 C。不需要 \(E(X^4)<\infty\)。
+\end{solution}
+
+
+\problem{第二十章·基础填空(1)}{98}
+独立 \(X_i\sim B(i,0.2),i=1,\dots,10\)。用切比雪夫不等式给出 \(P(6<\sum_{i=1}^{10}X_i<16)\) 的下界。
+\end{tcolorbox}
+\begin{solution}
+\(ES=\sum i\cdot0.2=11,\ DS=\sum i(0.2)(0.8)=8.8\)。
+因为 \(6<S<16\iff|S-11|<5\)，切比雪夫不等式给
+\[
+\boxed{P(6<S<16)\ge1-\frac{8.8}{25}=\frac{81}{125}}.
+\]
+
+作为对照，由独立性将概率生成函数相乘可得
+\(S\sim B(55,1/5)\)，因此精确概率为
+\[
+5^{-55}\sum_{k=7}^{15}\binom{55}{k}4^{55-k}\approx0.873236.
+\]
+题目所求的切比雪夫下界仍为 \(81/125=0.648\)。
+\end{solution}
+
+
+\problem{第二十章·基础填空(2)}{98}
+\(EX=-2,EY=2,DX=1,DY=4,\rho_{XY}=-1/2\)。用切比雪夫不等式估计 \(P(|X+Y|\ge6)\) 的上界。
+\end{tcolorbox}
+\begin{solution}
+\(E(X+Y)=0\)，协方差 \(=-\frac12(1)(2)=-1\)，所以 \(D(X+Y)=1+4-2=3\)。于是
+\(\boxed{P(|X+Y|\ge6)\le3/6^2=1/12}\)。
+\end{solution}
+
+
+\problem{第二十章·基础填空(3)}{98}
+设 \(X\) 在区间 \([-1,b]\) 上服从均匀分布。原书称由切比雪夫不等式有
+\(P\{|X-1|<\varepsilon\}\ge\frac23\)，要求填 \(b\) 与 \(\varepsilon\)。
+\end{tcolorbox}
+\begin{solution}
+若附加 \(1=EX=(-1+b)/2\)，并要求切比雪夫的下界恰为 \(2/3\)，
+则 \(b=3\)、\(DX=4/3\)，由 \(1-DX/\varepsilon^2=2/3\) 得
+\(\boxed{(b,\varepsilon)=(3,2)}\)。
+
+仅由原印的概率条件，取 \(b>-1\)、\(\varepsilon>0\)，与均匀区间求交可得
+\[
+P(|X-1|<\varepsilon)=
+\frac{[\min(b,1+\varepsilon)-\max(-1,1-\varepsilon)]_+}{b+1},
+\qquad [z]_+=\max(0,z).
+\]
+方括号内的差是 \(b+1,2\varepsilon,b-1+\varepsilon,2+\varepsilon\) 四项的最小值。
+故满足原概率不等式的所有参数恰为
+\[
+b>-1,\qquad
+\varepsilon\ge\max\left\{\frac{b+1}{3},\frac{5-b}{3},\frac{2(b+1)}{3}-2\right\}.
+\]
+例如 \(b=2,\varepsilon=1\) 时，事件的区间长度为 \(2\)，概率即为 \(2/3\)。
+\end{solution}
+
+\problem{第二十章·基础填空(4)}{98}
+\(X_1,\dots,X_{200}\) 为独立 \(B(1,0.5)\) 随机变量，令 \(S=\sum_{i=1}^{100}(X_{2i}-X_{2i-1})^2\)。用正态近似求 \(P(S\le59.8)\)，已知 \(\Phi(1.96)=0.975\)。
+\end{tcolorbox}
+\begin{solution}
+每一对不同的概率为 \(1/2\)，且不同配对独立，故 \(S\sim B(100,1/2)\)，\(ES=50,DS=25\)。由中心极限定理
+\[
+P(S\le59.8)\approx\Phi((59.8-50)/5)
+=\Phi(1.96)=\boxed{0.975}.
+\]
+这是题意要求的 CLT 近似，不是精确值。
+
+由于 \(S\) 为整数，事件等于 \(\{S\le59\}\)。
+作连续性校正，取临界点 \(59.5\)，得
+\(\Phi((59.5-50)/5)=\Phi(1.9)\approx0.97128\)。
+精确二项概率为
+\[
+2^{-100}\sum_{k=0}^{59}\binom{100}{k}\approx0.97156.
+\]
+它们与按题给分位数作的未校正近似 \(0.975\) 对应三种不同的计算口径。
+\end{solution}
+
+
+\problem{第二十章·基础解答(1)}{98}
+生产线产品合格率为 \(0.8\)，要求一批产品的合格率在 \(76\%\) 至 \(84\%\) 之间的概率至少为 \(90\%\)。问至少生产多少件。已知 \(\Phi(1.645)=0.95\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(n\) 件独立产品，样本合格率的近似分布为 \(N(0.8,0.16/n)\)。要求
+\[
+P(|\widehat p-0.8|<0.04)\approx 2\Phi\!\left(\frac{0.04\sqrt n}{0.4}\right)-1\ge0.9.
+\]
+因此 \(0.1\sqrt n\ge z_{0.95}\approx1.645\)，得 \(n\ge270.60\)，取 \(\boxed{n=271}\)。这给出按题给分位数作正态近似的样本量。
+
+在各件独立的同一模型下也可作精确二项比较。若“之间”按开区间，合格数 \(K\) 的允许整数范围是
+\[
+\left\lfloor19n/25\right\rfloor+1\le K\le
+\left\lfloor(21n-1)/25\right\rfloor .
+\]
+以 \(L_n,U_n\) 记这两个端点，所求概率为
+\[
+5^{-n}\sum_{k=L_n}^{U_n}\binom nk4^k.
+\]
+逐个整数 \(n\) 用 \(10\sum_{k=L_n}^{U_n}\binom nk4^k\ge9\cdot5^n\) 判定，
+开区间的首个可行值是 \(n=255\)，概率约为 \(0.90034\)。
+若把两端计入，则改用 \(L_n=\lceil19n/25\rceil\)、\(U_n=\lfloor21n/25\rfloor\)，首个可行值为 \(250\)，概率约为 \(0.90369\)。
+由于整数端点随 \(n\) 变化，逐项比较才能确定最小值。
+\end{solution}
+
+
+\problem{第二十章·基础解答(2)}{99}
+设随机变量 \(X\) 的密度 \(f(x)=x^ne^{-x}/n!\ (x\ge0,\ n\in\mathbb N^+)\)，其他为0。用切比雪夫不等式证明 \(P(0<X<2(n+1))\ge n/(n+1)\)。
+\end{tcolorbox}
+\begin{solution}
+由分部积分，\(\int_0^\infty x^j e^{-x}\,\mathrm dx=j!\)（整数 \(j\ge0\)）。利用题给密度得
+\[
+EX=\frac{(n+1)!}{n!}=n+1,\qquad
+E(X^2)=\frac{(n+2)!}{n!}=(n+1)(n+2).
+\]
+故 \(DX=n+1\)。事件 \(0<X<2(n+1)\) 等价于 \(|X-(n+1)|<n+1\)。对其补事件用切比雪夫不等式，得到
+\[
+P(0<X<2(n+1))\ge1-\frac{DX}{(n+1)^2}
+=\boxed{\frac n{n+1}}.
+\]
+\end{solution}
+
+
+\problem{第二十章·基础解答(3)}{99}
+独立 \(X_i\) 的分布为 \(P(X_i=-ia)=P(X_i=ia)=1/(2i^2),P(X_i=0)=1-1/i^2\)。对任意 \(\varepsilon>0\)，用大数定律证明 \(P(|n^{-1}\sum_{i=1}^nX_i|\ge\varepsilon)\to0\)。
+\end{tcolorbox}
+\begin{solution}
+每个 \(EX_i=0\)；\(E(X_i^2)=(ia)^2/i^2=a^2\)，故 \(D(\sum_{i=1}^nX_i)=na^2\)（独立）。
+由 Chebyshev
+\[
+P\left(\left|\frac1n\sum_{i=1}^nX_i\right|\ge\varepsilon\right)
+\le\frac{na^2}{n^2\varepsilon^2}=\frac{a^2}{n\varepsilon^2}\to0.
+\]
+因此该序列的样本均值依概率趋于零。
+
+若 \(a\ne0\)，还有 \(\sum_i P(X_i\ne0)=\sum_i i^{-2}<\infty\)，
+由第一 Borel--Cantelli 引理，几乎必然只有有限个 \(X_i\) 非零，
+故 \(n^{-1}\sum_{i=1}^nX_i\to0\) 几乎必然。若 \(a=0\)，三处质量都落在 \(0\)，结论直接成立。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/06-数字特征余题与大数定律97-99.tex

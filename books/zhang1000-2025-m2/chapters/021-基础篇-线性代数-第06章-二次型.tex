@@ -1,0 +1,357 @@
+% >>> SOURCE chapters/线性代数/06-二次型物理49至50页-仅题目.tex
+% 原书：2025张宇1000题·数学二；原PDF物理47—50页；仅完整题干与小问，解析后置。
+\section{线性代数第6章 二次型}
+
+\problem{线代第6章·1}{49}
+二次型 $f(x_1,x_2,x_3)=-2x_1x_2-2x_1x_3+6x_2x_3$ 的正惯性指数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $3$
+\item $2$
+\item $1$
+\item $0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x_2+x_3,\ v=x_2-x_3\)，则
+\[
+f=-2x_1u+\frac32(u^2-v^2)
+=\frac32\left(u-\frac23x_1\right)^2-\frac23x_1^2-\frac32v^2.
+\]
+\(u-\frac23x_1,x_1,v\) 是三个独立线性坐标，故该配方给出合同对角形式。
+由惯性定律，正惯性指数为 \(\boxed{1}\)，选 C。
+\end{solution}
+
+\problem{线代第6章·2}{49}
+已知二次型
+$f(x_1,x_2,x_3)=(x_1-x_2+x_3)^2+(x_2-ax_3)^2+(ax_3+x_1)^2$
+的秩为 $2$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+把三个线性式作为行，得到
+\[
+M=\begin{pmatrix}1&-1&1\\0&1&-a\\1&0&a\end{pmatrix},
+\qquad f(x)=x^{\mathsf T}M^{\mathsf T}Mx .
+\]
+因为 $x^{\mathsf T}M^{\mathsf T}Mx=\|Mx\|^2$，
+所以 $M^{\mathsf T}M$ 与 $M$ 的核相同，秩也相同。
+用第三行减去第一行与第二行之和，得第三行为 $(0,0,2a-1)$，
+故 $\det M=2a-1$。左上二阶子式恒等于 $1$，
+所以 $M$ 恰为秩 $2$ 当且仅当 $\boxed{a=\tfrac12}$。
+\end{solution}
+
+\problem{线代第6章·3}{49}
+设二次型
+$f(x_1,x_2,x_3)=a(x_1^2+x_2^2+x_3^2)+4(x_1x_2+x_1x_3+x_2x_3)$
+经正交变换可化为标准形 $f=5y_1^2-y_2^2-y_3^2$，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $0$
+\item $1$
+\item $2$
+\item $3$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原二次型的矩阵为 $S=aI+2(J-I)$，其中 $J$ 为3阶全1矩阵。
+沿向量 $(1,1,1)^{\mathsf T}$ 的特征值为 $a+4$，
+其正交补上的二重特征值为 $a-2$。
+正交标准形的特征值集合为 $\{5,-1,-1\}$，故
+$a-2=-1$、$a+4=5$，解得 $\boxed{a=1}$，选 $\mathrm B$。
+\end{solution}
+
+\problem{线代第6章·4(1)}{49}
+二次型
+$f(x_1,x_2,x_3)=x_1^2-x_2x_3$
+经正交变换 $x=Qy$ 化为二次型
+$g(y_1,y_2,y_3)=y_1y_2+ay_3^2$。求 $a$ 的值。
+\end{tcolorbox}
+\begin{solution}
+$f=x_1^2-x_2x_3$ 对应矩阵
+$S=\begin{pmatrix}1&0&0\\0&0&-1/2\\0&-1/2&0\end{pmatrix}$，
+特征值为 $1,1/2,-1/2$。
+$g=y_1y_2+a y_3^2$ 的矩阵特征值为 $1/2,-1/2,a$。
+正交变换保持特征值（含重数），故 $\boxed{a=1}$。
+\end{solution}
+
+\problem{线代第6章·4(2)}{49}
+承第4题，求正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+取正交矩阵
+\[
+\boxed{Q=\begin{pmatrix}0&0&1\\1&0&0\\0&-1&0\end{pmatrix}}.
+\]
+直接计算 $Q^{\mathsf T}Q=I$，
+而在第（1）问矩阵 $S$ 下
+\[
+Q^{\mathsf T}SQ=
+\begin{pmatrix}0&1/2&0\\1/2&0&0\\0&0&1\end{pmatrix},
+\]
+即变换后为 $g=y_1y_2+y_3^2$。故此 $Q$ 满足要求。
+\end{solution}
+
+\problem{线代第6章·5(1)}{49}
+设
+\[
+f(x_1,x_2,x_3)=[x_1+(a-2)x_2-2x_3]^2
+ +(x_1+ax_2+x_3)^2+[x_1+ax_2+(a-2)x_3]^2.
+\]
+求方程 $f(x_1,x_2,x_3)=0$ 的解。
+\end{tcolorbox}
+\begin{solution}
+实平方和为零当且仅当三项均为零，故需求
+\[
+Mx=0,\qquad M=\begin{pmatrix}1&a-2&-2\\1&a&1\\1&a&a-2\end{pmatrix}.
+\]
+第三行减第二行得到 \((0,0,a-3)\)，第二行减第一行得到 \((0,2,3)\)，
+故 \(\det M=2(a-3)\)。当 \(a\ne3\) 时仅有零解。
+当 \(a=3\) 时，简化方程为 \(2x_2+3x_3=0\)、\(x_1+x_2-2x_3=0\)。
+令 \(x_3=2t\)，得 \(x_2=-3t,\ x_1=7t\)。
+综上，\(a=3\) 时解为 \(\boxed{x=t(7,-3,2)^{\mathsf T},\ t\in\mathbb R}\)。
+\end{solution}
+
+\problem{线代第6章·5(2)}{49}
+在第5题条件下，求二次型 $f(x_1,x_2,x_3)$ 的规范形。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，\(f=\|Mx\|^2\)。对称矩阵 \(M^{\mathsf T}M\) 半正定，
+且 \(\ker(M^{\mathsf T}M)=\ker M\)，故其秩为 \(r(M)\)，正惯性指数也为 \(r(M)\)。
+当 \(a\ne3\) 时 \(r(M)=3\)，当 \(a=3\) 时 \(r(M)=2\)。
+按惯性定律，规范形为
+\[
+\boxed{\begin{cases}
+z_1^2+z_2^2+z_3^2,&a\ne3,\\
+z_1^2+z_2^2,&a=3.
+\end{cases}}
+\]
+
+也可直接构造新坐标。记 \(L_1,L_2,L_3\) 为三项原线性式。
+当 \(a\ne3\) 时取 \(z_i=L_i(x)\)，其变换矩阵就是可逆的 \(M\)。
+当 \(a=3\) 时 \(L_3=L_2\)，可取
+\(z_1=L_1(x),\ z_2=\sqrt2 L_2(x),\ z_3=x_3\)。
+变换矩阵行列式为 \(2\sqrt2\ne0\)，原式即 \(z_1^2+z_2^2\)。
+\end{solution}
+
+\problem{线代第6章·6(1)}{49}
+设二次型
+$f(x_1,x_2,x_3)=x^{\mathsf T}\begin{bmatrix}1&0&6\\4&4&4\\0&8&9\end{bmatrix}x$，
+其中 $x=[x_1,x_2,x_3]^{\mathsf T}$。用正交变换 $x=Qy$ 将其化为标准形，并求出 $Q$。
+\end{tcolorbox}
+\begin{solution}
+二次型只由给定矩阵的对称部分决定：
+\[
+S=\frac12(M+M^{\mathsf T})
+=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}
+=vv^{\mathsf T},\qquad v=(1,2,3)^{\mathsf T}.
+\]
+一组规范正交特征向量为
+$q_1=v/\sqrt{14}$、
+$q_2=(-2,1,0)^{\mathsf T}/\sqrt5$、
+$q_3=(-3,-6,5)^{\mathsf T}/\sqrt{70}$。
+故 $\boxed{Q=(q_1,q_2,q_3)}$ 为正交矩阵，且
+$Q^{\mathsf T}SQ=\operatorname{diag}(14,0,0)$，
+标准形 $\boxed{14y_1^2}$。
+\end{solution}
+
+\problem{线代第6章·6(2)}{49}
+承第6题，求
+$g(x_1,x_2,x_3)=\dfrac{f(x_1,x_2,x_3)}{x_1^2+x_2^2+x_3^2}$
+的最大值，并求出一个最大值点，其中 $x_1^2+x_2^2+x_3^2\ne0$。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问
+$f(x)=(x_1+2x_2+3x_3)^2=(v^{\mathsf T}x)^2$。
+Cauchy--Schwarz 不等式给出
+\[
+g(x)=\frac{(v^{\mathsf T}x)^2}{\|x\|^2}
+\le\|v\|^2=14.
+\]
+等号在任意非零 $x$ 与 $v$ 平行时成立，例如 $x=(1,2,3)^{\mathsf T}$。
+故最大值 $\boxed{14}$。
+\end{solution}
+
+\problem{线代第6章·7(1)}{49}
+已知二次型
+$f(x_1,x_2,x_3)=ax_1^2+ax_2^2+ax_3^2+2x_1x_2+2x_1x_3-2x_2x_3$
+对应的矩阵为 $A$，且其在正交变换 $x=Qy$ 下的标准形为
+$y_1^2+y_2^2-2y_3^2$。求 $a$ 的值和正交矩阵 $Q$。
+\end{tcolorbox}
+\begin{solution}
+设 \(v=(-1,1,1)^{\mathsf T}\)。题给对称矩阵可写成
+\(A=(a+1)I-vv^{\mathsf T}\)。
+故在 \(v^\perp\) 上特征值为 \(a+1\)（二重），沿 \(v\) 的特征值为 \(a-2\)（单重）。
+与给定的 \(\operatorname{diag}(1,1,-2)\) 比较，得 \(\boxed{a=0}\)。
+取
+\[
+q_1=\frac{(1,1,0)^{\mathsf T}}{\sqrt2},\qquad
+q_2=\frac{(1,-1,2)^{\mathsf T}}{\sqrt6},\qquad
+q_3=\frac{v}{\sqrt3}.
+\]
+前两向量在 \(v^\perp\) 内，三者两两正交且范数均为 \(1\)。
+故 \(\boxed{Q=[q_1,q_2,q_3]}\) 正交，且 \(Q^{\mathsf T}AQ=\operatorname{diag}(1,1,-2)\)。
+\end{solution}
+
+\problem{线代第6章·7(2)}{49}
+承第7题，设
+$B=\begin{bmatrix}1&0&0\\c&b&0\\-1&-1&1\end{bmatrix}$。
+若 $A$ 与 $B$ 相似，求 $b,c$ 的值。在此情形下，是否存在正交矩阵 $P$ 使
+$P^{\mathsf T}AP=B$？若存在，求 $P$；若不存在，请说明理由。
+\end{tcolorbox}
+\begin{solution}
+\(B\) 是下三角矩阵，其特征值为 \(1,b,1\)。
+若与第（1）问的 \(A\) 相似，则 \(b=-2\)，且特征值 \(1\) 的几何重数必须为 \(2\)。
+此时
+\[
+B-I=\begin{pmatrix}0&0&0\\c&-3&0\\-1&-1&0\end{pmatrix}.
+\]
+上式的秩为 \(1\) 当且仅当 \(c=-3\)。这时两个特征空间的维数分别为 \(2,1\)，
+故 \(B\) 可对角化，与 \(A\) 确实相似。因此 \(\boxed{b=-2,\ c=-3}\)。
+而 \(P^{\mathsf T}AP\) 对任意实矩阵 \(P\) 都对称，所求 \(B\) 却有 \(B_{13}\ne B_{31}\)，故不存在题给的正交矩阵 \(P\)。
+
+可以显式核对充分性。取 \(b=-2,c=-3\) 后，
+\(B\) 的特征值 \(1\) 的特征向量可取
+\((1,-1,0)^{\mathsf T}\)、\((0,0,1)^{\mathsf T}\)，
+特征值 \(-2\) 的可取 \((0,3,1)^{\mathsf T}\)。
+以三者为列得到可逆矩阵，并把 \(B\) 相似变为
+\(\operatorname{diag}(1,1,-2)\)。
+另一方面，等式左侧的转置等于自身，故连一般实可逆合同变换也不能使左侧等于该 \(B\)。
+\end{solution}
+
+\problem{线代第6章·8}{49}
+设矩阵
+$A=\begin{bmatrix}1&0&1\\0&-2&0\\1&0&a\end{bmatrix}$
+与
+$B=\begin{bmatrix}1&2&1\\2&-5&2\\1&2&1\end{bmatrix}$
+合同，求 $a$，并求可逆矩阵 $P$，使得 $P^{\mathsf T}AP=B$。
+\end{tcolorbox}
+\begin{solution}
+先配方：
+\[
+x^{\mathsf T}Ax=(x_1+x_3)^2-2x_2^2+(a-1)x_3^2,\qquad
+z^{\mathsf T}Bz=(z_1+2z_2+z_3)^2-9z_2^2.
+\]
+右式的两个平方是独立线性函数，所以 \(r(B)=2\)。
+左式用独立坐标 \(x_1+x_3,x_2,x_3\) 表示，故 \(r(A)=2\) 当且仅当 \(a=1\)。
+在 \(a=1\) 时，令 \(x_1=z_1+2z_2,\ x_2=3z_2/\sqrt2,\ x_3=z_3\)，
+两个二次型对所有 \(z\) 相等。因此
+\[
+\boxed{a=1,\quad P=\begin{pmatrix}1&2&0\\0&3/\sqrt2&0\\0&0&1\end{pmatrix}} .
+\]
+\(\det P=3/\sqrt2\ne0\)，且二次型相等的两边均对应实对称矩阵，故 \(P^{\mathsf T}AP=B\)。
+\end{solution}
+
+\problem{线代第6章·9}{49--50}
+设 $A$ 为 $n$（$n>1$）阶方阵，$i,j=1,2,\ldots,n$，$i\ne j$。互换 $A$ 的第 $i$ 行与第 $j$ 行得到矩阵 $B$，再互换 $B$ 的第 $i$ 列与第 $j$ 列得到矩阵 $C$，则 $A$ 与 $C$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 等价，相似且合同
+\item 等价、合同但不相似
+\item 合同、相似但不等价
+\item 等价、相似但不合同
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记交换第 $i,j$ 行的置换矩阵为 $P$，则 $P^{-1}=P^{\mathsf T}=P$。
+两次行列交换等价于
+$C=PAP=P^{-1}AP=P^{\mathsf T}AP$。
+因此 $A,C$ 相似且合同；相似必等价。故三种关系均成立，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{线代第6章·10}{50}
+设矩阵 $A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$，与 $A$ 合同但不相似的矩阵为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{bmatrix}1&0\\0&0\end{bmatrix}$
+\item $\begin{bmatrix}2&0\\0&0\end{bmatrix}$
+\item $\begin{bmatrix}0&1\\1&0\end{bmatrix}$
+\item $\begin{bmatrix}-1&-1\\-1&-1\end{bmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原矩阵 $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$ 的特征值为 $2,0$。
+令 $P=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$，则 $\det P=-1\ne0$，
+且 $P^{\mathsf T}AP=\operatorname{diag}(1,0)$，
+所以选项 (A) 与 $A$ 合同；它的非零特征值为 $1$，
+故与 $A$ 不相似。
+选项 (B) 有与 $A$ 相同的特征值，且两矩阵都可正交对角化，
+因此相似。选项 (C) 特征值为 $1,-1$，是不定矩阵；
+选项 (D) 特征值为 $-2,0$，是负半定矩阵。
+二者的惯性都与 $A$ 不同，故均不与 $A$ 合同。选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{线代第6章·11(1)}{50}
+已知 $A$ 为 $3$ 阶矩阵，$E$ 为 $3$ 阶单位矩阵，且
+$(aE+A)^2=\begin{bmatrix}1&0&1\\0&2&0\\1&0&1\end{bmatrix}$，
+$\operatorname{tr}(A)=2\sqrt2-3a$，$a$ 为常数。求矩阵 $A$。
+\end{tcolorbox}
+\begin{solution}
+令 \(X=aI+A\)，题设 \(X^2=M=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}\)，
+且 \(\operatorname{tr}X=2\sqrt2\)。
+\(X\) 与 \(M\) 交换，故保持 \(M\) 的二维特征空间 \(E_2\) 与一维特征空间 \(E_0\)。
+在 \(E_0\) 上，\(X^2=0\) 强制 \(X=0\)。在 \(E_2\) 上，
+\(X\) 满足无重根多项式 \(t^2-2\)，故可对角化，特征值只能为 \(\pm\sqrt2\)。
+迹条件迫使两个特征值均为 \(\sqrt2\)，因此 \(X|_{E_2}=\sqrt2 I\)。
+于是 \(X=M/\sqrt2\)，所求唯一解为
+\[
+\boxed{A=\frac{1}{\sqrt2}
+\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}-aI}.
+\]
+由 \(M^2=2M\) 与 \(\operatorname{tr}M=4\) 可直接反代两项条件。
+\end{solution}
+
+\problem{线代第6章·11(2)}{50}
+在第11题条件下，若 $A$ 正定，求 $a$ 的取值范围。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问，$A$ 在 $M$ 的特征值2空间上特征值为
+$\sqrt2-a$（二重），在零空间上特征值为 $-a$。
+若 $A$ 正定，必须且只需
+$\sqrt2-a>0$ 且 $-a>0$，
+故 $\boxed{a<0}$。
+
+当 \(a=0\) 时，非零向量 \((1,0,-1)^{\mathsf T}\) 位于 \(M\) 的零空间，
+故二次型在该方向为零，矩阵只是半正定。
+当 \(a>0\) 时，同一向量对应的二次型值为 \(-2a<0\)，从而不可能正定。
+\end{solution}
+
+\problem{线代第6章·12(1)}{50}
+设
+$A=\begin{bmatrix}1&1&a\\1&a&1\\a&1&1\end{bmatrix}$，
+$\beta=\begin{bmatrix}1\\1\\a\end{bmatrix}$。
+若齐次线性方程组 $Ax=0$ 的线性无关的解向量个数为 $1$，
+求常数 $a$ 的值及非齐次线性方程组 $Ax=\beta$ 的解。
+\end{tcolorbox}
+\begin{solution}
+题给线性无关解向量的最大个数为 $1$，
+即 $\dim\ker A=1$，所以 $r(A)=2$。
+按第一行展开，
+\[
+\det A=3a-2-a^3=-(a-1)^2(a+2).
+\]
+若 $a=1$，$A$ 为全 $1$ 矩阵，秩仅为 $1$。
+若 $a=-2$，左上二阶子式为 $-3\ne0$，且各行元素之和为零，
+所以秩恰为 $2$，$\ker A=\operatorname{span}\{(1,1,1)^{\mathsf T}\}$。
+$\beta$ 是 $A$ 的第一列，所以 $e_1=(1,0,0)^{\mathsf T}$ 是特解。
+因此 $a=\boxed{-2}$，非齐次方程的全部解为
+$\boxed{x=(1+t,t,t)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+
+\problem{线代第6章·12(2)}{50}
+在第12题条件下，求一个正交变换 $x=Qy$ 将二次型
+$f(x)=x^{\mathsf T}Ax$ 化为标准形，并写出该标准形。
+\end{tcolorbox}
+\begin{solution}
+沿用第（1）问 $a=-2$ 的实对称矩阵。
+直接检验有一组正交特征向量：
+\[
+\begin{aligned}
+q_1&=(-1,0,1)^{\mathsf T}/\sqrt2 &&(\lambda=3),\\
+q_2&=(1,-2,1)^{\mathsf T}/\sqrt6 &&(\lambda=-3),\\
+q_3&=(1,1,1)^{\mathsf T}/\sqrt3 &&(\lambda=0).
+\end{aligned}
+\]
+取 $\boxed{Q=(q_1,q_2,q_3)}$，则 $Q^{\mathsf T}Q=I$ 且
+\[
+\boxed{Q^{\mathsf T}AQ=\operatorname{diag}(3,-3,0)},
+\]
+故所求标准形为 $\boxed{3y_1^2-3y_2^2}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/06-二次型物理49至50页-仅题目.tex

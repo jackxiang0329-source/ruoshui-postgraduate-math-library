@@ -1,0 +1,474 @@
+% 原书目录：基础篇 / 线性代数 / 第3章
+\section{基础篇·第3章：向量}
+% 来源：007-线性代数-矩阵-基础填空1-8-原PDF第75页.tex，源PDF物理页79
+\subsection{线性代数·向量：基础填空与选择1—8（第79—80页）}
+\problem{线代·向量·填空(1)}{79}
+\(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\) 为四阶方阵，
+\(AX=O\) 的通解 \(X=k(1,1,2,-3)^{\mathsf T}\)。
+求 \(\alpha_2\) 用 \(\alpha_1,\alpha_3,\alpha_4\) 的线性表示。
+\end{tcolorbox}
+\begin{solution}
+代入给定零空间向量，得
+\(\alpha_1+\alpha_2+2\alpha_3-3\alpha_4=0\)，
+所以 \(\boxed{\alpha_2=-\alpha_1-2\alpha_3+3\alpha_4}\)。
+\end{solution}
+
+\problem{线代·向量·填空(2)}{79}
+三向量 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，
+而 \(\alpha_1+a\alpha_2+4\alpha_3,\ 
+2\alpha_1+\alpha_2-\alpha_3,\ 
+\alpha_2+\alpha_3\) 线性相关。求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+在无关基 \((\alpha_1,\alpha_2,\alpha_3)\) 下，
+这三向量坐标矩阵为
+\(C=\begin{pmatrix}1&2&0\\a&1&1\\4&-1&1\end{pmatrix}\)。
+\(|C|=-2(a-5)\)；由线性相关得
+\(\boxed{a=5}\)。
+直接按第一行展开得
+ $\det C=(1+1)-2(a-4)=10-2a$；当 $a=5$ 时，
+ 新组的第 $1$ 个向量减去第 $2$ 个的一半恰为第 $3$ 个的 $9/2$ 倍，
+ 因而确有非平凡线性关系。
+\end{solution}
+
+\problem{线代·向量·填空(3)}{79}
+设
+\(\alpha=(1,2,3)^{\mathsf T},\
+\beta=(3,a+1,1)^{\mathsf T},\
+\gamma=(b+2,a-4,9)^{\mathsf T}\)。
+三者两两正交，求 \(a,b\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(\alpha\cdot\beta=0\)
+得 \(3+2(a+1)+3=2a+8=0\)，
+所以 \(a=-4\)。
+由 \(\alpha\cdot\gamma=0\)
+得 \(b+2+2(a-4)+27=b+2a+21=0\)，
+故 \(b=-13\)。代入第三个条件
+\(\beta\cdot\gamma=0\) 亦成立。
+\(\boxed{a=-4,\ b=-13}\)。
+\end{solution}
+
+\problem{线代·向量·填空(4)}{79}
+三维空间的两组基分别为
+\[
+\varepsilon_1=(1,0,0)^{\mathsf T},\
+\varepsilon_2=(1,1,0)^{\mathsf T},\
+\varepsilon_3=(1,1,1)^{\mathsf T},
+\]
+\[
+e_1=(1,0,-2)^{\mathsf T},\
+e_2=(1,1,-4)^{\mathsf T},\
+e_3=(0,2,1)^{\mathsf T}.
+\]
+求从基 \((\varepsilon_1,\varepsilon_2,\varepsilon_3)\)
+到基 \((e_1,e_2,e_3)\) 的过渡矩阵。
+\end{tcolorbox}
+\begin{solution}
+按教材过渡矩阵约定，
+\((e_1,e_2,e_3)=(\varepsilon_1,\varepsilon_2,\varepsilon_3)P\)。
+令
+\(E=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\)，
+\(F=\begin{pmatrix}1&1&0\\0&1&2\\-2&-4&1\end{pmatrix}\)，
+则 \(P=E^{-1}F\)，计算得
+\[
+\boxed{P=\begin{pmatrix}1&0&-2\\2&5&1\\-2&-4&1\end{pmatrix}}.
+\]
+列代回 \(EP=F\) 逆验。
+第一列表示 $e_1=\varepsilon_1+2\varepsilon_2-2\varepsilon_3$，
+ 其余两列同理由 $EP=F$ 回验。对同一向量 $v$，
+ 这个约定下坐标满足 $[v]_\varepsilon=P[v]_e$，从 $\varepsilon$ 坐标求 $e$ 坐标则用 $P^{-1}$。
+\end{solution}
+
+\problem{线代·向量·选择(1)}{79}
+若 \(\alpha_1,\alpha_2,\alpha_3\) 线性相关，
+\(\alpha_2,\alpha_3,\alpha_4\) 线性无关，
+判断正确者：(A) \(\alpha_1\) 可由 \(\alpha_2,\alpha_3\)
+表示；(B) \(\alpha_4\) 可由前三向量表示；
+(C) \(\alpha_2\) 可由 \(\alpha_1,\alpha_3\) 表示；
+(D) \(\alpha_4\) 可由 \(\alpha_1,\alpha_2\) 表示。
+\end{tcolorbox}
+\begin{solution}
+$\alpha_2,\alpha_3$ 线性无关，由 $\alpha_1,\alpha_2,\alpha_3$ 线性相关，
+可知 $\alpha_1\in\operatorname{span}(\alpha_2,\alpha_3)$，所以（A）成立。
+由于 $\alpha_4$ 不在这个张成空间内，（B）、（D）均不成立。
+（C）也不必成立：取 $\alpha_1=\alpha_3=e_2,\ \alpha_2=e_1,\ \alpha_4=e_3$，
+此时 $\alpha_2$ 不能由 $\alpha_1,\alpha_3$ 线性表示。
+故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{线代·向量·选择(2)}{79}
+已知 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 线性无关。
+下列四向量组哪一组线性无关？
+(A) \(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_4,\alpha_4+\alpha_1\)；
+(B) \(\alpha_1-\alpha_2,\alpha_2-\alpha_3,\alpha_3-\alpha_4,\alpha_4-\alpha_1\)；
+(C) \(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_4,\alpha_4-\alpha_1\)；
+(D) \(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3-\alpha_4,\alpha_4-\alpha_1\)。
+\end{tcolorbox}
+\begin{solution}
+在原向量组张成的空间内，以原四向量为基。四个选项的坐标矩阵都形如
+\[
+M=\begin{pmatrix}1&0&0&s_4\\s_1&1&0&0\\0&s_2&1&0\\0&0&s_3&1\end{pmatrix},
+\qquad \det M=1-s_1s_2s_3s_4.
+\]
+四个选项中负号个数依次为 \(0,4,1,2\)，故行列式依次为 \(0,0,2,0\)，只有 \(\boxed{\mathrm C}\) 线性无关。
+在 Leibniz 展开中，某个非对角项一旦被选中，
+ 它占用的行将迫使下一列也取非对角项，直至四列都如此。
+ 因此除主对角项外只有一个四循环，符号为 $(-1)^3=-1$。
+\end{solution}
+
+\problem{线代·向量·选择(3)}{79--80}
+向量组 \(\alpha_1,\ldots,\alpha_m\) 线性无关
+的充分必要条件是哪项？
+(A) 另加一个向量 \(\beta\) 后仍线性无关；
+(B) 存在一组不全为零的数使线性组合不为零；
+(C) 向量的维数大于向量个数；
+(D) 每一向量均不能由其余 \(m-1\) 个向量线性表示。
+\end{tcolorbox}
+\begin{solution}
+若有一向量能由其余表示，
+移项即得到非平凡零线性组合；
+反过来任意非平凡零线性组合可解出某个非零系数
+对应的向量由其余向量表示。故充分必要条件是
+\(\boxed{\mathrm D}\)。
+（A）取 $\mathbb R^2$ 的一组基，加入任何向量都相关。
+ （B）取 $(e_1,e_1)$，虽相关但系数组 $(1,0)$ 给出非零组合。
+ （C）取 $\mathbb R^2$ 的标准基，维数等于向量个数。
+\end{solution}
+
+\problem{线代·向量·选择(4)}{80}
+向量组 \(\alpha_1,\ldots,\alpha_m\) 线性无关，
+\(\beta_1\) 可由其表示而 \(\beta_2\) 不能由其表示。
+判断：(A) \(\alpha_1,\ldots,\alpha_{m-1},\beta_1\) 相关；
+(B) \(\alpha_1,\ldots,\alpha_{m-1},\beta_1,\beta_2\) 相关；
+(C) \(\alpha_1,\ldots,\alpha_m,\beta_1+\beta_2\) 相关；
+(D) 同一组线性无关。
+\end{tcolorbox}
+\begin{solution}
+记 $U=\operatorname{span}(\alpha_1,\ldots,\alpha_m)$。因 $\beta_1\in U$、
+$\beta_2\notin U$，若 $\beta_1+\beta_2\in U$，相减便得 $\beta_2\in U$，矛盾。
+因此 $\alpha_1,\ldots,\alpha_m,\beta_1+\beta_2$ 线性无关，选 $\boxed{\mathrm D}$。
+（A）、（B）并非必真：取 $m=2,\ \alpha_1=e_1,\ \alpha_2=\beta_1=e_2,\ \beta_2=e_3$，
+则（A）、（B）中的向量组都线性无关。
+\end{solution}
+
+\problem{线代·向量·选择(5)}{80}
+两个各由 \(m<n\) 个 \(n\) 维列向量组成的向量组
+\(\alpha_1,\ldots,\alpha_m\) 与 \(\beta_1,\ldots,\beta_m\)。
+已知第一组线性无关，哪一条件是第二组线性无关的
+充分必要条件？
+(A) 第一组可由第二组线性表示；
+(B) 第二组可由第一组线性表示；
+(C) 两组等价；
+(D) 两个 \(n\times m\) 列矩阵等价。
+\end{tcolorbox}
+\begin{solution}
+设 $A=(\alpha_1,\ldots,\alpha_m)$、$B=(\beta_1,\ldots,\beta_m)$。
+题设 $r(A)=m$。第二组线性无关当且仅当 $r(B)=m$，
+即 $r(A)=r(B)$。同型矩阵等价的充要条件正是秩相同：
+对两矩阵分别进行初等行、列变换，均可化为只含秩阶单位块的标准形。
+因此选 $\boxed{\mathrm D}$。
+
+（A）、（C）不必要。例如 $m=1,n=2$，取 $\alpha_1=e_1,\beta_1=e_2$。
+（B）不充分，例如取 $\beta_1=0$。向量组的等价要求张成空间相同，和矩阵的等价条件不同。
+\end{solution}
+
+\problem{线代·向量·选择(6)}{80}
+\(\alpha_1,\alpha_2,\alpha_3\) 线性无关，
+\(\beta_1\) 可由其表示，
+\(\beta_2\) 不能由其表示。对任意常数 \(k\)
+判断以下必真者：
+(A) \(\alpha_1,\alpha_2,\alpha_3,k\beta_1+\beta_2\) 无关；
+(B) 同一组相关；
+(C) \(\alpha_1,\alpha_2,\alpha_3,\beta_1+k\beta_2\) 无关；
+(D) 同一组相关。
+\end{tcolorbox}
+\begin{solution}
+记 $U=\operatorname{span}(\alpha_1,\alpha_2,\alpha_3)$。
+对任意 $k$，有 $k\beta_1\in U$、$\beta_2\notin U$，因此 $k\beta_1+\beta_2\notin U$，
+将它加入原线性无关组后仍线性无关，选 $\boxed{\mathrm A}$。
+至于 $\beta_1+k\beta_2$，当 $k=0$ 时在 $U$ 内，当 $k\ne0$ 时在 $U$ 外，
+所以（C）、（D）都不能对任意 $k$ 成立。
+\end{solution}
+
+\problem{线代·向量·选择(7)}{80}
+\(A=(\alpha_1,\ldots,\alpha_n)\)，
+\(B=(\beta_1,\ldots,\beta_n)\)，
+\(AB=(\gamma_1,\ldots,\gamma_n)\)。
+若 \(\gamma\) 向量组线性相关，必真者：
+(A) \(\alpha,\beta\) 两组均相关；
+(B) \(\alpha\) 组相关；
+(C) \(\beta\) 组相关；
+(D) \(\alpha,\beta\) 至少一组相关。
+\end{tcolorbox}
+\begin{solution}
+由于 \(\gamma\) 组相关即
+\(\det(AB)=0\)，而
+\(\det(AB)=\det A\det B\)，
+故 \(\det A=0\) 或 \(\det B=0\)。
+所以 \(\boxed{\mathrm D}\)。
+取 $A=E,B=O$，则只有第二组相关；取 $A=O,B=E$，则只有第一组相关。
+ 两种情形下 $AB=O$ 均符合题设，故（A）、（B）、（C）均无法保证。
+\end{solution}
+
+\problem{线代·向量·选择(8)}{80}
+向量组（I）\(\alpha_1,\ldots,\alpha_s\) 的秩为 \(r_1\)，向量组（II）\(\beta_1,\ldots,\beta_s\) 的秩为 \(r_2\)，且（II）可由（I）线性表示。判断下列结论何者成立。
+\begin{enumerate}
+\item[(A)] \(r(\alpha_1+\beta_1,\ldots,\alpha_s+\beta_s)=r_1+r_2\)。
+\item[(B)] \(r(\alpha_1-\beta_1,\ldots,\alpha_s-\beta_s)=r_1-r_2\)。
+\item[(C)] \(r(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s)=r_1+r_2\)。
+\item[(D)] \(r(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_s)=r_1\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+（II）的每个向量都在（I）的张成空间内，合并后张成空间不变，故选 \(\boxed{\mathrm D}\)。
+取 \(s=1\) 且 \(\beta_1=2\alpha_1\ne0\)，则 \(r_1=r_2=1\)，和组、差组与合并组的秩均为1，分别排除（A）、（B）和（C）。
+\end{solution}
+
+
+% <<< SOURCE chapters/线性代数/108-向量-基础填空与选择1至8物理79至80页.tex
+% >>> SOURCE chapters/线性代数/109-向量-基础选择10与解答1至13物理81页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第81页（原印075页）；本章连续记录可见完整原题，题号原样保留。
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页80
+\subsection{向量：原PDF物理80—81页跨页选择题与基变换严格回补}
+
+\problem{线代·向量·选择(9)}{80--81}
+向量组 \(\alpha_1,\alpha_2,\ldots,\alpha_s\) 线性无关的充要条件是（\(\quad\)）。
+\begin{enumerate}
+\item[(A)] \(\alpha_1,\ldots,\alpha_s\) 都不是零向量；
+\item[(B)] \(\alpha_1,\ldots,\alpha_s\) 中任意两个向量不成比例；
+\item[(C)] \(\alpha_1,\ldots,\alpha_s\) 中任一向量都不可由其余向量线性表示；
+\item[(D)] \(\alpha_1,\ldots,\alpha_s\) 中有一个部分向量组线性无关。
+\end{enumerate}
+原题选项(D)印在物理第81页第一行。
+\end{tcolorbox}
+\begin{solution}
+若一组向量线性相关，存在不全为零的系数 \(c_i\) 满足 \(\sum_i c_i\alpha_i=0\)；取 \(c_k\ne0\)，便有 \(\alpha_k=-\sum_{i\ne k}(c_i/c_k)\alpha_i\)。反之，若某个向量可以由其他向量表示，移项即得到非平凡线性关系。以上证明了线性相关当且仅当至少有一个向量可由其余向量线性表示。对两边同时取否定，得到线性无关的充要条件为 \(\boxed{\mathrm C}\)。A和B通常只是必要条件，D不保证全组线性无关（即使存在非零部分组）。
+取 $(e_1,e_2,e_1+e_2)$，三个向量都非零且两两不成比例，
+ 其中 $(e_1,e_2)$ 是线性无关的部分组；但全组有非平凡零关系，
+ 因此（A）、（B）、（D）均不充分。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/线性代数/215-历史缺题回补-向量选择9解答13物理80至81页.tex
+% >>> SOURCE chapters/线性代数/216-历史缺题回补-线性方程组选择4及解答3_10_13物理83至84页.tex
+% !TeX encoding = UTF-8
+% 来源：007-线性代数-矩阵-基础填空1-8-原PDF第75页.tex，源PDF物理页81
+\subsection{向量组：基础选择与解答（原PDF第81页）}
+\problem{线代·向量·基础选择(10)}{81}
+设 \(A\) 为 \(n\) 阶方阵，且 \(|A|=0\)。判断下列必真命题：
+(A) 有一列全零；(B) 有两行成比例；
+(C) 有一列可由其余列线性表示；
+(D) 任意一列都可由其余列线性表示。
+\end{tcolorbox}
+\begin{solution}
+由于列向量组线性相关，存在至少一个非零系数的齐次关系，
+故对应列由其他列表示，选 \(\boxed{\mathrm C}\)。
+(A)(B)并非奇异的必要条件；(D)也不必真，
+例如 \(\operatorname{diag}(1,0)\) 的第一列不在零向量列的张成空间。
+例如 $A=\left(\begin{smallmatrix}1&0&1\\0&1&1\\1&1&2\end{smallmatrix}\right)$
+ 的第三行是前两行之和，行列式为零，却没有零列，也没有成比例的两行。
+\end{solution}
+
+\problem{线代·向量·基础解答(1)}{81}
+设 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
+证明 \(\alpha_1+\alpha_2+\alpha_3,\ 
+\alpha_1+2\alpha_2+3\alpha_3,\ 
+\alpha_1+4\alpha_2+9\alpha_3\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+在无关基组下，其列坐标矩阵为
+\(\begin{pmatrix}1&1&1\\1&2&4\\1&3&9\end{pmatrix}\)，
+行列式是
+\((2-1)(3-1)(3-2)=2\ne0\)（范德蒙德行列式）。
+因此三个新向量线性无关。
+\end{solution}
+
+\problem{线代·向量·基础解答(2)}{81}
+设 \(\alpha_1,\ldots,\alpha_m,\beta\) 为 \(m+1\) 个
+\(n\) 维向量，\(\beta=\alpha_1+\cdots+\alpha_m\)，且 \(m>1\)。
+证明：若 \(\alpha_1,\ldots,\alpha_m\) 线性无关，
+则 \(\beta-\alpha_1,\ldots,\beta-\alpha_m\) 也线性无关。
+\end{tcolorbox}
+\begin{solution}
+设 \(\sum_{i=1}^m c_i(\beta-\alpha_i)=0\)，令 \(s=\sum_i c_i\)。
+由 \(\beta=\sum_j\alpha_j\)，可化为
+\(\sum_j(s-c_j)\alpha_j=0\)。原组无关，故 \(c_j=s\) 对所有 \(j\)。
+于是 \(s=ms\)，由于 \(m>1\)，\(s=0\)，进而各 \(c_j=0\)。
+故新组线性无关。
+\end{solution}
+
+\problem{线代·向量·基础解答(3)}{81}
+设 \(n\ge2\)，\(\alpha_1,\ldots,\alpha_n\) 线性无关。
+证明：当且仅当 \(n\) 为奇数时，
+\(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\ldots,
+\alpha_{n-1}+\alpha_n,\alpha_n+\alpha_1\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+设这 \(n\) 个相邻和向量的线性组合为零，
+其系数为 \(c_1,\ldots,c_n\)，令下标循环，
+原组无关推出 \(c_{i-1}+c_i=0\)。
+逐次递推得 \(c_i=(-1)^{i-1}c_1\)，
+最后要求 \(c_n+c_1=0\)：
+\([1+(-1)^{n-1}]c_1=0\)。
+\(n\) 为奇数时 \(c_1=0\) 且全部系数为零；
+偶数时取 \(c_i=(-1)^{i-1}\)，得到非平凡关系。
+故结论成立。
+\end{solution}
+
+\problem{线代·向量·基础解答(4)}{81}
+设 \(A\) 为 \(n\) 阶矩阵，
+\(\alpha_1\ne0\)，且 \(A\alpha_1=\alpha_1,\ 
+A\alpha_2=\alpha_1+\alpha_2,\ A\alpha_3=\alpha_2+\alpha_3\)。
+证明 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+令 \(N=A-E\)，则
+\(N\alpha_1=0,\ N\alpha_2=\alpha_1,\ N\alpha_3=\alpha_2\)。
+若 \(c_1\alpha_1+c_2\alpha_2+c_3\alpha_3=0\)，
+两次作用 \(N\) 得 \(c_3\alpha_1=0\)，故 \(c_3=0\)。
+再作用一次 \(N\) 得 \(c_2\alpha_1=0\)，故 \(c_2=0\)，
+最后 \(c_1\alpha_1=0\)，得 \(c_1=0\)。
+因此三个向量线性无关。
+\end{solution}
+
+\problem{线代·向量·基础解答(5)}{81}
+证明：一个向量组若有一个部分向量组线性相关，
+则整个向量组线性相关。
+\end{tcolorbox}
+\begin{solution}
+将相关部分组的非平凡零线性组合扩展为整个组的系数，
+在其他位置补零，仍是不全为零的零线性组合，故整体相关。
+\end{solution}
+
+\problem{线代·向量·基础解答(6)}{81}
+设 \(n\) 维列向量 \(\alpha_1,\ldots,\alpha_{n-1}\) 线性无关，
+非零向量 \(\beta\) 与各 \(\alpha_i\) 正交。
+证明 \(\alpha_1,\ldots,\alpha_{n-1},\beta\) 线性无关。
+\end{tcolorbox}
+\begin{solution}
+若
+\(\sum_{i=1}^{n-1}c_i\alpha_i+c\beta=0\)，
+与 \(\beta\) 作内积得 \(c\|\beta\|^2=0\)，所以 \(c=0\)。
+原 \(\alpha_i\) 组无关，再得所有 \(c_i=0\)，证毕。
+\end{solution}
+
+\problem{线代·向量·基础解答(7)}{81}
+证明：两两正交的非零向量组必线性无关；
+再举反例说明逆命题不成立。
+\end{tcolorbox}
+\begin{solution}
+若 \(\sum_i c_i\alpha_i=0\)，与非零的
+\(\alpha_j\) 内积得 \(c_j\|\alpha_j\|^2=0\)，于是 \(c_j=0\)。
+反例 \((1,0)^{\mathsf T},(1,1)^{\mathsf T}\) 线性无关，
+但内积为1，不正交。
+\end{solution}
+
+\problem{线代·向量·基础解答(8)}{81}
+设 \(A\) 为 \(n\times m\) 矩阵、
+\(B\) 为 \(m\times n\) 矩阵，且 \(m>n,\ AB=E_n\)。
+证明 \(B\) 的列向量组线性无关。
+\end{tcolorbox}
+\begin{solution}
+若 \(Bx=0\)，两边左乘 \(A\)，
+得 \(x=ABx=0\)，因此 \(B\) 的零空间仅零向量，
+其 \(n\) 个列向量线性无关。注意 \(m>n\) 并不妨碍列满秩。
+\end{solution}
+
+\problem{线代·向量·基础解答(9)}{81}
+若 \(\alpha_1,\ldots,\alpha_m,\beta_1,\ldots,\beta_n\) 线性无关，
+而 \(\alpha_1,\ldots,\alpha_m,\gamma\) 线性相关，
+证明 \(\gamma\) 可由
+\(\alpha_1,\ldots,\alpha_m,\beta_1,\ldots,\beta_n\) 线性表示。
+\end{tcolorbox}
+\begin{solution}
+大向量组无关蕴含其前 \(m\) 个 \(\alpha_i\) 也线性无关。
+因此在 \((\alpha_1,\ldots,\alpha_m,\gamma)\) 的非平凡零关系中，
+\(\gamma\) 前系数不可能为零，故可解出
+\(\gamma=\sum_{i=1}^m c_i\alpha_i\)。
+自然也可由题给的整个大组表示。
+\end{solution}
+
+\problem{线代·向量·基础解答(10)}{81}
+设
+\(\alpha_1=(1,t+2,3)^{\mathsf T}\)，
+\(\alpha_2=(2,-1,1)^{\mathsf T}\)，
+\(\alpha_3=(t-1,1,-1)^{\mathsf T}\)。
+已知三个向量线性相关，但任意两个线性无关，求 \(t\)。
+\end{tcolorbox}
+\begin{solution}
+三向量的列行列式为 \((t+1)(t+5)\)，线性相关给出 \(t=-1\) 或 \(t=-5\)。
+当 \(t=-1\) 时 \(\alpha_3=-\alpha_2\)，应排除。
+当 \(t=-5\) 时，对 \((\alpha_1,\alpha_2)\)、\((\alpha_1,\alpha_3)\)、\((\alpha_2,\alpha_3)\) 分别取第一、第三行组成的二阶子式，依次得 \(-5,17,4\)，均非零。因此唯一符合条件的是 \(\boxed{t=-5}\)。
+把第三列加上第二列，第三列化为 $(t+1,0,0)^{\mathsf T}$。
+ 沿第三列展开，得到 $(t+1)((t+2)\cdot1-(-1)\cdot3)=(t+1)(t+5)$。
+\end{solution}
+
+\problem{线代·向量·基础解答(11)}{81}
+若 \(\alpha_1,\ldots,\alpha_n\) 是 \(n\) 维线性无关列向量，
+且 \(\beta\) 与每个 \(\alpha_i\) 正交，证明 \(\beta=0\)。
+\end{tcolorbox}
+\begin{solution}
+无关的 \(n\) 个 \(n\) 维向量构成 \(\mathbb R^n\) 的一组基；
+任意向量皆可表示为它们的线性组合。
+因此 \(\beta\) 与整个空间正交，特别
+\(\|\beta\|^2=\beta^{\mathsf T}\beta=0\)，故 \(\boxed{\beta=0}\)。
+\end{solution}
+
+\problem{线代·向量·基础解答(12)}{81}
+三维空间中两组基
+\(\alpha_1=(1,0,0)^{\mathsf T},\
+\alpha_2=(1,1,0)^{\mathsf T},\
+\alpha_3=(1,1,1)^{\mathsf T}\)，
+\(\beta_1=(1,2,1)^{\mathsf T},\
+\beta_2=(2,3,4)^{\mathsf T},\
+\beta_3=(3,4,3)^{\mathsf T}\)。
+向量 \(\gamma\) 在基 \(\beta\) 下坐标是
+\((1,1,1)^{\mathsf T}\)，求它在基 \(\alpha\) 下的坐标。
+\end{tcolorbox}
+\begin{solution}
+设
+\(P=(\alpha_1,\alpha_2,\alpha_3)
+=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\)，
+\(Q=(\beta_1,\beta_2,\beta_3)\)。
+则 \(\gamma=Q(1,1,1)^{\mathsf T}=(6,9,8)^{\mathsf T}\)。
+解 \(Px=\gamma\)：\(x_3=8\)，\(x_2=9-8=1\)，
+\(x_1=6-1-8=-3\)，故
+\(\boxed{[\gamma]_\alpha=(-3,1,8)^{\mathsf T}}\)。
+\end{solution}
+
+\problem{线代·向量·基础解答(13)}{81}
+设 \(\mathbb R^3\) 中的向量 \(\xi\) 在基
+\[
+\alpha_1=(1,-2,1)^{\mathsf T},\quad
+\alpha_2=(0,1,1)^{\mathsf T},\quad
+\alpha_3=(3,2,1)^{\mathsf T}
+\]
+下的坐标为 \(X=(x_1,x_2,x_3)^{\mathsf T}\)，在基 \(\beta_1,\beta_2,\beta_3\) 下的坐标为 \(Y=(y_1,y_2,y_3)^{\mathsf T}\)，且
+\[
+y_1=x_1-x_2-x_3,\qquad
+y_2=-x_1+x_2,\qquad
+y_3=x_1+2x_3.
+\]
+求从基 \((\beta_1,\beta_2,\beta_3)\) 到基 \((\alpha_1,\alpha_2,\alpha_3)\) 的过渡矩阵。
+\end{tcolorbox}
+\begin{solution}
+记两组基的列矩阵为 \(U=(\alpha_1,\alpha_2,\alpha_3)\)、\(V=(\beta_1,\beta_2,\beta_3)\)。
+题给坐标关系为
+\[
+Y=TX,\qquad T=\begin{pmatrix}1&-1&-1\\-1&1&0\\1&0&2\end{pmatrix}.
+\]
+按过渡矩阵的定义，所求 \(P\) 满足 \(U=VP\)。对任意向量 \(\xi=UX=VY=VTX\)，故 \(U=VT\)，从而 \(\boxed{P=T}\)。
+例如取 \(X=(1,0,0)^{\mathsf T}\)，可得 \(\alpha_1=\beta_1-\beta_2+\beta_3\)，与 \(P\) 第一列一致。
+另外 $\det T=1\ne0$。由 $U=VT$ 可逐列读出
+ $\alpha_2=-\beta_1+\beta_2$、$\alpha_3=-\beta_1+2\beta_3$，
+ 与题给 $Y=TX$ 的第二、三列一致。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/109-向量-基础选择10与解答1至13物理81页.tex
+% >>> SOURCE chapters/线性代数/110-线性方程组-基础填空1至8及选择1物理82页.tex
+% !TeX encoding = UTF-8
+% 2023汤家凤数一PDF物理第82页（原印076页），四、线性方程组填空1—8和选择1

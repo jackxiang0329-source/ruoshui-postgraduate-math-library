@@ -1,0 +1,130 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,needspace,fancyhdr,xcolor,tikz,hyperref}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\newif\ifsolutions
+\ifdefined\ShowAnswers\solutionstrue\fi
+\ifsolutions\def\booklabel{解析册}\else\def\booklabel{试题册}\fi
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={数学专业考研原创模拟二十套卷},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 数学专业考研原创模拟卷}
+\rhead{\small \booklabel}\ifsolutions\lhead{\small\nouppercase{\leftmark}}\fi
+\cfoot{\thepage}
+\ctexset{section={format=\centering\Large\bfseries\color{ink},name={第,章},number=\chinese{section}},subsection={format=\centering\large\bfseries\color{ink}}}
+\setcounter{tocdepth}{2}
+\linespread{1.15}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\jot}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[2]
+% 解析册保持11pt字号；收紧非内容性垂直间距，减少孤立续页。
+\ifsolutions
+  \linespread{1.10}
+  \setlength{\parskip}{2.5pt plus 1pt}
+  \setlength{\jot}{5pt}
+  \AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt}}
+  \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\fi
+\newcounter{paper}[section]
+\newcounter{qno}
+\newsavebox{\stemBox}
+\newcommand{\framedstem}[2]{%
+  \begingroup\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.5pt}%
+  \sbox{\stemBox}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+  \setlength{\parindent}{0pt}\noindent\textcolor{ink}{\bfseries 第\arabic{qno}题（#1分）}\par\smallskip
+  #2\par\end{minipage}}%
+  \Needspace{\dimexpr\ht\stemBox+\dp\stemBox+2\fboxsep+2\fboxrule+4\baselineskip\relax}%
+  \noindent\fcolorbox{ink!60}{white}{\usebox{\stemBox}}\par\nobreak\smallskip\endgroup}
+\newcommand{\exam}[1]{\ifnum\value{paper}>0\relax\clearpage\fi\def\examname{#1}\ifsolutions\markboth{\ifnum\value{section}=1 数学分析\else 高等代数\fi\quad #1}{}\fi\stepcounter{paper}\setcounter{qno}{0}\subsection*{#1}\addcontentsline{toc}{subsection}{#1}\begin{center}满分150分\quad 建议180分钟\end{center}}
+\newcommand{\subcalc}[2]{\par\noindent\hspace*{1em}\textbf{（#1）}\enspace #2\par\vspace{5pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textcolor{ink}{\textbf{（#1分）}}\enspace\ignorespaces}
+\newcommand{\calcscore}[3]{\par\nobreak\smallskip\noindent{\small\interlinepenalty=10000\color{ink!85}\textbf{评分细则：}#1（2分）；#2（2分）；#3（1分）。\par}\smallskip}
+\newcommand{\criterion}[2]{#2（#1分）；}
+\newcommand{\scorepart}[2]{\textbf{第#1步：}#2\hspace{.5em}}
+\newcommand{\proofscore}[1]{\par\nobreak\smallskip\noindent{\small\interlinepenalty=10000\color{ink!85}\textbf{证明评分细则：}#1\par}\smallskip}
+\newcommand{\algebrascore}[1]{\par\nobreak\smallskip\noindent{\small\interlinepenalty=10000\color{ink!85}\textbf{高代评分细则：}#1\par}\smallskip}
+\newcommand{\continuation}{\begin{center}{\large\bfseries\color{ink}\examname（续）}\end{center}\medskip}
+% 第2参数为内部考点标签，不在试题册提示考生。
+\newcommand{\Q}[4]{\par\stepcounter{qno}%
+  \ifsolutions\else
+  \ifnum\value{section}=1\relax
+    \ifnum\value{qno}=4\relax\clearpage\continuation\fi
+    \ifnum\value{qno}=7\relax\clearpage\continuation\fi
+    \ifnum\value{qno}=10\relax\clearpage\continuation\fi
+  \else
+    \ifnum\value{qno}=5\relax\clearpage\continuation\fi
+    \ifnum\value{qno}=9\relax\clearpage\continuation\fi
+  \fi
+  \fi
+  % 对实测出现短套末续页的题位重新平衡页流。
+  % 第二十一轮：高代第九套第11、12题各整题另页，避免短续页。
+  % 第十九轮：数分第十套第12题整题另页，避免仅剩结论和评分的套末续页。
+  \ifsolutions\ifnum\value{section}=1\relax\ifnum\value{paper}=10\relax\ifnum\value{qno}=12\relax\clearpage\fi\fi\fi\fi
+  \ifsolutions\ifnum\value{section}=2\relax
+    \ifnum\value{paper}=1\relax\ifnum\value{qno}=11\relax\clearpage\fi\fi
+    \ifnum\value{paper}=9\relax\ifnum\value{qno}=11\relax\clearpage\fi\ifnum\value{qno}=12\relax\clearpage\fi\fi
+  \fi\fi
+  \Needspace{5\baselineskip}%
+  \ifsolutions
+    \framedstem{#1}{#3}%
+    \noindent\textcolor{ink}{\bfseries\ifnum\value{section}=1\relax\ifnum\value{qno}=1\relax 详细解答\else 详细证明\fi\else 详细解答\fi}\par\nobreak
+    #4\else
+    \noindent\textcolor{ink}{\bfseries 第\arabic{qno}题（#1分）}\par\nobreak\smallskip
+    #3\fi\par\medskip
+  \ifsolutions\else\vfill\fi}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\end{tikzpicture}
+\vspace*{35mm}
+\begin{center}
+{\color{ink}\fontsize{31}{40}\selectfont\bfseries 数学专业考研\par}
+\vspace{8mm}
+{\color{ink}\fontsize{25}{33}\selectfont 原创模拟二十套卷\par}
+\vspace{9mm}
+{\Large 数学分析\quad 高等代数\par}
+\vspace{6mm}
+{\large \booklabel\par}
+\vfill
+{\small 公众号：三千弱水杂谈\par}
+\end{center}
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\ifsolutions\markboth{数学专业考研原创模拟卷}{}\fi\section*{前言}
+\addcontentsline{toc}{section}{前言}
+本书面向数学及相关专业硕士研究生入学考试，收录数学分析、高等代数各十套原创模拟试卷。两科均按每套12题、150分、180分钟设计。专业课由高校自主命题，各校考试范围与题型并不完全一致；本书以本科核心课程的通用知识为边界，参考公开院校考试大纲，不代替报考院校的正式考试要求。
+
+\subsection*{命题思路}
+同科十套试卷力求错开具体考点、设问角度与主要解法，兼顾概念辨析、计算能力、定理运用和逻辑证明。数学分析每套第1题为五道计算小题（数列极限、函数极限、不定积分、定积分、级数），共25分；第2至12题均为证明题，其中8题各10分、3题各15分，涵盖积分不等式、实数完备性、一元与多元分析、级数及含参积分等；高等代数覆盖多项式、行列式、矩阵、线性空间、线性变换、二次型与欧氏空间。重点知识可以从不同角度考查，但不以简单改换数字制造重复题，不以超出常见本科课程的理论增加难度。各卷均附分步解析与建议评分，便于检验推理完整性。每科前四套为基础卷（巩固核心定理和规范推导），第五至七套为强化卷（引入多步综合、参数分析和最优常数），第八至十套为冲刺卷（重视构造、逆向论证、临界条件和综合推导）。各层保留适量基本分，难度为编者初评，并非对任何院校真题比例或实测得分率的预测。
+
+\subsection*{使用方法}
+建议先核对目标院校当年考试大纲，按基础、强化、冲刺顺序选卷，在180分钟内闭卷独立完成，在卷面留白处列出思路，必要时另纸书写完整推导。随后使用解析册逐题订正，依据分步评分辨认知识、计算与证明方面的薄弱环节，并结合教材和目标院校真题复习。评分仅供自测参考，等价正确解法同样应予认可。
+
+\ifsolutions
+\subsection*{统一评分说明}
+每个标有分值的解析段对应一项数学任务；其他正确解法按等价任务给分。计算题以关键变换、必要条件与正确结果综合评定，每小题满分5分，解析后列出2+2+1分的具体评分细则；数学分析证明题及高等代数题在解答后列出各步骤的具体得分任务，其分值为原步骤的细分，不重复计分。只写结论、遗漏必要条件或未证明取等条件，不能获得相应步骤的全部分值。前段出现计算错误而后段方法独立正确时，按其实际成立的步骤给分，不因同一错误机械重复扣分；逻辑依赖于错误前提的结论则不能按已证明计分。每题实得分不超过题面分值，以下评分为自测建议，不代替目标院校阅卷细则。
+\fi
+本书为AI辅助命题整理的非官方模拟学习资料。解析采用逐步列式、定理条件说明及自然分页，重要公式单独展示。题目与解析仅供学习参考，仍欢迎读者结合教材和院校要求独立复核。
+\clearpage
+\tableofcontents
+\clearpage
+\input{chapters/001-数学分析.tex}
+\clearpage
+\input{chapters/002-高等代数.tex}
+\end{document}

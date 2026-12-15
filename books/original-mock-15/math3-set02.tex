@@ -1,0 +1,192 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学三第二套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学三 · 第二套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学三\enspace·\enspace 第二套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $a_n>0$，$S_0=0$，$S_n=\sum_{k=1}^n a_k$，且 $S_n\to+\infty$。下列级数中必收敛的是}
+\choice{$\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{1+S_n}$}{$\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{(1+S_{n-1})^2}$}{$\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{(1+S_n)^2}$}{$\displaystyle\sum_{n=1}^{\infty}\frac1{1+S_n}$}
+\medskip
+\question{2}{设 $f\in C^2(\mathbb R)$，且处处 $f^{\prime}>0,f^{\prime\prime}<0$，反函数 $g$ 定义在 $f(\mathbb R)$ 上。下列结论正确的是}
+\choice{$g^{\prime}<0,g^{\prime\prime}<0$}{$g^{\prime}>0,g^{\prime\prime}>0$}{$g^{\prime}>0,g^{\prime\prime}<0$}{$g^{\prime}<0,g^{\prime\prime}>0$}
+\medskip
+\question{3}{某产品销售量为 $q>0$，需求价格为 $p(q)=\ln(1+1/q)$，总收益 $R(q)=qp(q)$。下列结论正确的是}
+\choice{严格递增，趋于1但无最大值}{严格递减，趋于0}{在 $q=1$ 取得最大值}{存在两个不同驻点}
+\medskip
+\question{4}{设 $D=\{(x,y):1\le x\le2,\ 1\le xy\le2\}$，则 $\displaystyle\iint_D xy\dd x\dd y=$}
+\choice{$\ln2$}{$\frac32$}{$2\ln2$}{$\frac32\ln2$}
+\medskip
+\question{5}{设 $A,B$ 为同阶实方阵，满足 $A+B+AB=0$。下列结论必成立的是}
+\choice{$AB=BA$}{$A=B$}{$A+B=0$}{$A,B$ 均可逆}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设 $A,B$ 为同阶实对称正定矩阵。下列结论必成立的是}
+\choice{$AB$ 为实对称矩阵}{$A-B$ 正定}{$AB=BA$}{$A+B$ 正定}
+\medskip
+\question{7}{设三阶实矩阵 $A$ 各行元素之和均为2，$\operatorname{tr}A=5$，$\det A=4$。则 $\det(I+A)=$}
+\choice{$6$}{$12$}{$24$}{$18$}
+\medskip
+\question{8}{将数字 $1,2,3$ 随机等可能排列。记 $X$ 为处在原编号位置的数字个数，则 $E(X\mid X>0)$ 等于}
+\choice{$\frac32$}{$1$}{$\frac43$}{$2$}
+\medskip
+\question{9}{独立随机变量 $X,Y$ 的密度均为 $2x$（$0<x<1$，其余为0）。则 $P(X^2+Y^2\le1)$ 等于}
+\choice{$\frac14$}{$\frac13$}{$\frac12$}{$\frac\pi4$}
+\medskip
+\question{10}{某产品由甲、乙两条生产线生产，占比分别为 $2/3,1/3$，次品率分别为 $1/10,1/5$。随机抽取一件产品，已知它是次品，则它来自乙生产线的概率为}
+\choice{$1/3$}{$1/2$}{$1/5$}{$2/3$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{求 $\displaystyle\lim_{h\to0^+}\frac{\int_0^1(\sqrt{t^2+h^2}-t)\dd t}{h^2\ln(1/h)}=$\ansline。}
+\bigskip
+\question{12}{$\displaystyle\int_0^\pi|\sin x-\sin2x|\dd x=$\ansline。}
+\bigskip
+\question{13}{$\displaystyle\int_0^1\int_x^1 e^{y^2}\dd y\dd x=$\ansline。}
+\bigskip
+\question{14}{若幂级数 $\sum_{n=1}^{\infty}a_nx^n$ 的收敛半径为4，则 $\sum_{n=1}^{\infty}na_nx^{2n}$ 的收敛半径为\ansline。}
+\bigskip
+\question{15}{设四阶矩阵 $A=(a_{ij})$，其中 $a_{ij}=\min\{i,j\}$（$1\le i,j\le4$）。则 $\det A=$\ansline。}
+\bigskip
+\question{16}{两独立样本分别来自 $N(0,\sigma_1^2)$ 与 $N(0,\sigma_2^2)$（方差为正），容量分别为4与6；$S_1^2,S_2^2$ 为通常的无偏样本方差。则 $\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ 服从\ansline 分布。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f$ 在 $[0,1]$ 上连续且恒正，满足 $f(x)f(1-x)=1$。\begin{enumerate}\item 证明 $\int_0^1 f(x)\dd x\ge1$，并确定取等条件。\item 若 $\int_0^1f(x)\dd x=2$，证明 $\max_{[0,1]}f>2+\sqrt3$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $y\in C^2[0,1]$ 满足 $y^{\prime\prime}-y=x$，$y(0)=y(1)=0$。\begin{enumerate}\item 求边值问题的解并证明唯一性。\item 不直接使用显式解，证明在 $0<x<1$ 时 $y(x)<0$。\item 求 $\int_0^1 y(x)\dd x$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）某消费者的效用函数为 $U(x,y)=\ln(1+x)+\ln(1+y)$，$x,y\ge0$。两种商品的单价分别为2和1，预算为 $b>0$，且全部支出，即 $2x+y=b$。\begin{enumerate}\item 按 $b$ 的取值求唯一最优消费组合。\item 求最大效用 $V(b)$，证明它在 $b=1$ 处可导但二阶导数不存在。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $D=\{(x,y):x\le x^2+y^2\le2x\}$。\begin{enumerate}\item 求 $D$ 的面积。\item 计算 $\displaystyle\iint_D \frac{x^2+y^2}{x}\dd x\dd y$，在原点将被积函数定义为零，并说明积分存在性。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $u=(1,0,0)^T,v=(1,1,0)^T,w=(1,1,1)^T$。三阶实矩阵 $A$ 满足 $Au=v,Av=w,Aw=u$。\begin{enumerate}\item 求 $A$，并证明 $A^3=I$。\item 求 $(2I-A)^{-1}$。\item 对任意 $b\in\mathbb R^3$，讨论 $(I+A+A^2)x=b$ 的相容条件，并写出有解时的通解。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设相互独立的随机变量 $X\sim U(0,1)$、$Y\sim U(0,2)$，记 $S=X+Y$。
+\begin{enumerate}
+\item 求 $S$ 的分布函数及概率密度。
+\item 求 $P(S>2\mid S>1)$。
+\item 求 $E[\max\{S-2,0\}]$。
+\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &C&B&A&D&A&D&D&A&C&B\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$1/2$&$5/2$&$(e-1)/2$&$2$&$1$&$F(3,5)$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}C。由 $S_n-S_{n-1}=a_n>0$，有
+\[
+0<\frac{a_n}{(1+S_n)^2}\le
+\frac1{1+S_{n-1}}-\frac1{1+S_n}.
+\]
+右侧前 $N$ 项的和为 $1-1/(1+S_N)<1$，故 C 的部分和单调增加且有上界，级数收敛。取 $a_n=1$，则 $S_n=n$，A、D 均化为发散的调和型级数。对于 B，递推取 $a_n=(1+S_{n-1})^2$，此时 $a_n\ge1$，故 $S_n\ge n$ 满足题设，而 B 的每个通项均为1，级数发散。注意分母中使用 $S_n$ 或 $S_{n-1}$ 的差别，不能将 C 的估计直接套到 B。}
+\medskip
+\answer{2}{\textbf{答案：}B。由 $f^{\prime}>0$ 知 $f$ 严格递增且反函数在其值域内二阶可导。对 $f(g(y))=y$ 求导，得 $g^{\prime}(y)=1/f^{\prime}(g(y))>0$；再求导，得 $g^{\prime\prime}(y)=-f^{\prime\prime}(g(y))/[f^{\prime}(g(y))]^3>0$。故 B 唯一正确。}
+\medskip
+\answer{3}{\textbf{答案：}A。求导得 $R^{\prime}(q)=\ln(1+1/q)-1/(q+1)$。对 $s>0$，$\ln(1+s)=\int_0^s(1+t)^{-1}\dd t>s/(1+s)$。取 $s=1/q$ 得 $R^{\prime}>0$，无驻点。又 $R(q)=\ln(1+s)/s\to1$（$s\to0^+$），结合严格递增性可知每个有限 $q>0$ 都有 $R(q)<1$，且不存在最大值，A 正确。}
+\medskip
+\answer{4}{\textbf{答案：}D。固定 $x$ 时，$1/x\le y\le2/x$。内层积分令 $t=xy$，则 $\dd y=\dd t/x$，所以 $\iint_D xy\dd x\dd y=\int_1^2x^{-1}\dd x\int_1^2t\dd t=3\ln2/2$。所有截线均在 $x>0$ 内，换元无奇点。}
+\medskip
+\answer{5}{\textbf{答案：}A。条件等价于 $(I+A)(I+B)=I$，故二者可逆且互为逆矩阵，因此 $(I+B)(I+A)=I$。展开得 $A+B+BA=0$，与题设相减得 $AB=BA$。取一阶矩阵 $A=1,B=-1/2$，排除 B、C；取 $A=B=0$ 排除 D。}
+\medskip
+\answer{6}{\textbf{答案：}D。任取非零向量 $x$，有 $x^T(A+B)x=x^TAx+x^TBx>0$，且 $A+B$ 对称，故 D 成立。取 $A=\operatorname{diag}(1,2)$，$B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，二者均正定而 $AB\ne BA$，从而 $AB$ 不对称；取 $A=B=I$ 排除 B。}
+\medskip
+\answer{7}{\textbf{答案：}D。记 $u=(1,1,1)^T$，由行和条件 $Au=2u$，故2为特征值。其余两个特征值（按代数重数计）记为 $\lambda,\mu$，由迹及行列式关系知 $\lambda+\mu=3,\lambda\mu=2$，故 $\{\lambda,\mu\}=\{1,2\}$。不要求矩阵可对角化；由特征值平移公式，$\det(I+A)=3\cdot2\cdot3=18$。例如 $\begin{pmatrix}2&0&0\\0&2&0\\1&0&1\end{pmatrix}$ 满足题设。}
+\medskip
+\answer{8}{\textbf{答案：}A。六种排列中，原排列有3个固定点，三个交换两个数字的排列各有1个固定点，另外两个循环排列均无固定点。因此 $P(X>0)=4/6$，由条件概率公式，$P(X=1\mid X>0)=3/4$，$P(X=3\mid X>0)=1/4$，其余取值的条件概率为零。故按期望定义得 $E(X\mid X>0)=1\cdot3/4+3\cdot1/4=3/2$。}
+\medskip
+\answer{9}{\textbf{答案：}C。设 $U=X^2,V=Y^2$，对 $0<u<1$ 有 $P(U\le u)=\int_0^{\sqrt u}2x\dd x=u$，故 $U,V$ 相互独立且均为 $U(0,1)$。事件 $U+V\le1$ 是单位正方形中面积为 $1/2$ 的三角形，概率即为 $1/2$。}
+\medskip
+\answer{10}{\textbf{答案：}B。由全概率公式，次品概率为 $(2/3)(1/10)+(1/3)(1/5)=2/15$。乙线且为次品的概率为 $1/15$，由贝叶斯公式可得条件概率 $1/2$。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$1/2$。对 $h>0$，用分部积分可得
+\[
+\int_0^1\sqrt{t^2+h^2}\dd t
+=\frac12\left[\sqrt{1+h^2}
++h^2\ln\frac{1+\sqrt{1+h^2}}h\right].
+\]
+因此分子为
+\[
+\frac12\left[\sqrt{1+h^2}-1+
+h^2\ln\frac{1+\sqrt{1+h^2}}h\right].
+\]其中 $\sqrt{1+h^2}-1=h^2/(1+\sqrt{1+h^2})=O(h^2)$，$\ln(1+\sqrt{1+h^2})$ 有界，而 $\ln(1/h)\to+\infty$。将分子各项除以分母即可得 $1/2$。}
+\medskip
+\answer{12}{\textbf{答案：}$5/2$。$\sin x-\sin2x=\sin x(1-2\cos x)$，在 $(0,\pi/3)$ 为负，在 $(\pi/3,\pi)$ 为正。无绝对值的积分为2，负段积分为 $[-\cos x+\frac12\cos2x]_0^{\pi/3}=-1/4$。故绝对值积分等于 $2-2(-1/4)=5/2$。}
+\medskip
+\answer{13}{\textbf{答案：}$(e-1)/2$。被积函数连续，积分域为 $0\le x\le y\le1$，交换积分次序得 \[\int_0^1\int_0^y e^{y^2}\dd x\dd y=\int_0^1ye^{y^2}\dd y=\frac{e-1}{2}.\]不能将内层 $e^{y^2}$ 按初等原函数直接积分。}
+\medskip
+\answer{14}{\textbf{答案：}$2$。幂级数 $\sum na_nt^n$ 的收敛半径仍为4（由幂级数逐项求导的性质）。代入 $t=x^2$，在 $|x|<2$ 时绝对收敛，在 $|x|>2$ 时发散，故收敛半径为2。}
+\medskip
+\answer{15}{\textbf{答案：}$1$。从第4行到第2行依次作 $R_i\leftarrow R_i-R_{i-1}$，由于自下而上操作，被减的行尚未改变。得到第 $i$ 行前 $i-1$ 个元素为0，其余为1；第一行全为1。因此所得矩阵为主对角线全为1的上三角矩阵，行列式不变，结果为1。}
+\medskip
+\answer{16}{\textbf{答案：}$F(3,5)$。正态总体样本方差性质给出 $U=3S_1^2/\sigma_1^2\sim\chi^2(3)$、$V=5S_2^2/\sigma_2^2\sim\chi^2(5)$。两样本独立故 $U,V$ 独立，且 $P(V=0)=0$。所求统计量为 $(U/3)/(V/5)$，按定义服从 $F(3,5)$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）换元 $x\mapsto1-x$，得 $\int_0^1 f=\int_0^1 1/f$，故\[2\int_0^1f\dd x=\int_0^1(f+1/f)\dd x\ge2.\]最后一步来自 $f+1/f-2=(f-1)^2/f\ge0$。连续非负函数积分为零当且仅当恒为零，因此取等当且仅当 $f\equiv1$。（5分）\par （2）记最大值为 $M$，由互反条件，最小值为 $1/M$，且 $M\ge1$。对 $t\in[1/M,M]$，有 $(M-t)(t-1/M)\ge0$，除以 $t>0$ 得 $t+1/t\le M+1/M$。又 $f(1/2)=1$；若积分为2，则 $M>1$，在 $x=1/2$ 处上述不等式严格。由连续性，在其某邻域也严格，故\[4=\int_0^1(f+1/f)\dd x<M+1/M.\]即 $M^2-4M+1>0$，结合 $M>1$ 得 $M>2+\sqrt3$。（5分）}
+\bigskip
+\answer{18}{（1）齐次解为 $C_1e^x+C_2e^{-x}$，特解为 $-x$。由 $y(0)=0$ 得 $C_2=-C_1$；由 $y(1)=0$ 得 $C_1=1/(e-e^{-1})$。故\[y(x)=-x+\frac{e^x-e^{-x}}{e-e^{-1}}.\]因 $e-e^{-1}>0$，常数唯一确定，代回方程和两个端点即可验证存在性。（5分）\par （2）若某个内部点函数值为正，则连续函数在闭区间上的正最大值必在内部取得。若内部有零值而没有正值，该零值亦为内部最大值。两种情形均存在 $c\in(0,1)$ 使 $y(c)\ge0$ 且 $y^{\prime\prime}(c)\le0$，与 $y^{\prime\prime}(c)=c+y(c)>0$ 矛盾。因此内部恒负。（4分）\par （3）直接积分，\[\int_0^1y(x)\dd x=-\frac12+\frac{e+e^{-1}-2}{e-e^{-1}}=-\frac12+\frac{e-1}{e+1}.\]由第二问该值必为负，可作为符号校验。（3分）}
+\bigskip
+\clearpage
+\answer{19}{（1）消去 $y=b-2x$，$0\le x\le b/2$。令 $F_b(x)=\ln(1+x)+\ln(1+b-2x)$，则\[F_b^{\prime}(x)=\frac1{1+x}-\frac2{1+b-2x},\quad F_b^{\prime\prime}(x)=-\frac1{(1+x)^2}-\frac4{(1+b-2x)^2}<0.\]若 $0<b\le1$，$F_b^{\prime}(0)\le0$，且其后严格下降，唯一最优点为 $(0,b)$；若 $b>1$，唯一驻点为 $x=(b-1)/4$，位于 $(0,b/2)$，对应 $y=(b+1)/2$，严格凹性保证唯一最大值。（7分）\par （2）代入得\[V(b)=\begin{cases}\ln(1+b),&0<b\le1,\\2\ln(b+3)-\ln8,&b>1.\end{cases}\]两侧在1处均为 $\ln2$，一阶导数的单侧极限均为 $1/2$，由单侧差商（或中值定理）知 $V^{\prime}(1)=1/2$。一阶导数的左右导数分别为 $-1/4$、$-1/8$，不相等，故 $V^{\prime\prime}(1)$ 不存在。（5分）}
+\bigskip
+\answer{20}{（1）由不等式知 $x\ge0$，$x=0$ 仅含原点。极坐标下，忽略面积为零的原点，区域为 $-\pi/2\le\theta\le\pi/2$、$\cos\theta\le r\le2\cos\theta$。故\[|D|=\frac32\int_{-\pi/2}^{\pi/2}\cos^2\theta\dd\theta=\frac{3\pi}{4}.\]亦可由半径1与半径 $1/2$ 的内切圆盘面积之差验证。（5分）\par （2）在 $D\setminus\{(0,0)\}$ 上，$1\le (x^2+y^2)/x\le2$，且函数连续；仅原点可能不连续，区域有界、边界分片光滑，故积分存在。采用极坐标计算二重积分，$x=r\cos\theta$，被积函数为 $r/\cos\theta$，面积微元为 $r\dd r\dd\theta$。于是\[\iint_D\frac{x^2+y^2}{x}\dd x\dd y=\int_{-\pi/2}^{\pi/2}\frac{\int_{\cos\theta}^{2\cos\theta}r^2\dd r}{\cos\theta}\dd\theta=\frac73\int_{-\pi/2}^{\pi/2}\cos^2\theta\dd\theta=\frac{7\pi}{6}.\]端点处按连续延拓积分，且无需将原点的函数值取为某一方向极限。（7分）}
+\bigskip
+\clearpage
+\answer{21}{（1）$P=(u,v,w)$ 为上三角矩阵且行列式为1，故三向量构成基。标准基为 $e_1=u,e_2=v-u,e_3=w-v$，因此 $Ae_1=v,Ae_2=w-v,Ae_3=u-w$，得\[A=\begin{pmatrix}1&0&0\\1&0&-1\\0&1&-1\end{pmatrix}.\]三次作用后每个基向量复原，故 $A^3=I$。（4分）\par （2）$(2I-A)(4I+2A+A^2)=8I-A^3=7I$，故 $2I-A$ 可逆，逆为 $(4I+2A+A^2)/7$。（3分）\par （3）令 $x=su+tv+rw$，则 $(I+A+A^2)x=(s+t+r)(u+v+w)$。故有解当且仅当 $b=\lambda(3,2,1)^T$，其中 $\lambda\in\mathbb R$；有解时 $s+t+r=\lambda$，可写成\[x=\lambda w+s(u-w)+t(v-w),\qquad s,t\in\mathbb R.\]由于 $u,v,w$ 构成基，两个自由参数独立，通解没有遗漏。（5分）}
+\bigskip
+\answer{22}{（1）由独立性，$(X,Y)$ 在矩形 $0<x<1,0<y<2$ 上的联合密度为 $1/2$。事件 $S\le s$ 对应直线 $x+y=s$ 下方与该矩形的公共部分。由面积计算：当 $0<s<1$，该部分为两直角边长均为 $s$ 的三角形；当 $1\le s\le2$，面积为 $\int_0^1(s-x)\dd x=s-1/2$；当 $2<s<3$，补集为两直角边长均为 $3-s$ 的三角形。因此
+\[F_S(s)=\begin{cases}0,&s\le0,\\s^2/4,&0<s<1,\\s/2-1/4,&1\le s\le2,\\1-(3-s)^2/4,&2<s<3,\\1,&s\ge3.\end{cases}\]
+由分段求导，得到概率密度的一个连续取法
+\[f_S(s)=\begin{cases}s/2,&0<s<1,\\1/2,&1\le s\le2,\\(3-s)/2,&2<s<3,\\0,&\text{其他}.\end{cases}\]
+（6分）
+\par （2）由第一问，$P(S>2)=1/4$、$P(S>1)=3/4$，且前者事件包含于后者，故条件概率为 $1/3$。（3分）
+\par （3）由于 $\max\{S-2,0\}$ 在 $S\le2$ 时取零，故
+\[E[\max\{S-2,0\}]=\frac12\int_2^3(s-2)(3-s)\dd s=\frac1{12}.\]
+（3分）}
+\bigskip
+\end{document}

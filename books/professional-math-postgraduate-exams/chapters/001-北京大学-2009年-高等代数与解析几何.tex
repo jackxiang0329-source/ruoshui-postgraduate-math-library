@@ -1,0 +1,67 @@
+\section{北京大学 2009 年高等代数与解析几何}
+\noindent 来源：原稿 1--200 页分段，第 70--157 行。以下题意按 OCR 整理，分值和原题号保留；$A'$ 表示转置，$|A|$ 表示行列式。
+\problem{1}{10}
+何种向量组的极大线性无关部分组唯一？证明结论。
+\solution 结论：按向量在原组中的位置区分，所有非零向量组成的部分组线性无关，当且仅当极大线性无关部分组唯一。充分性：零向量不能入选，任何遗漏的非零向量都可加入，故唯一的极大部分组恰为全部非零向量。必要性：设唯一极大部分组为 $B$。任意非零向量 $v$ 自身组成线性无关组，可在有限向量组内不断扩充至极大线性无关部分组，因此 $v$ 必属于 $B$。故所有非零向量都属于 $B$，从而线性无关。全零向量组的唯一极大部分组为空组。
+\problem{2}{10}
+设非零多项式 $f(x)$ 的复根全为实数，若 $a$ 是 $f'(x)$ 的重根，证明 $f(a)=0$。
+\solution 设 $f(x)=c\prod_{j=1}^{r}(x-t_j)^{m_j}$，其中 $t_j$ 互异且实，$m_j\ge1$。重根条件有意义时 $f$ 至少二次。由 Rolle 定理，相邻不同根之间至少有一个导数根，而每个 $t_j$ 是 $f'$ 的 $m_j-1$ 重根（重数为零时不计）。总数至少为 $\sum_j(m_j-1)+(r-1)=\deg f-1$，恰为导数次数，所以各相邻根区间恰有一个简单根，无其他根。因此导数的重根必在原根集合中。
+\problem{3}{10}
+设 $S$ 为 $n$ 阶实对称矩阵，$S_1,S_2$ 为 $m$ 阶实对称矩阵。若 $\operatorname{diag}(S,S_1)$ 与 $\operatorname{diag}(S,S_2)$ 合同，证明 $S_1,S_2$ 合同。
+\solution 记实对称矩阵 $T$ 的正、负惯性指数分别为 $p(T),q(T)$。准对角矩阵的正、负惯性指数分别为各块指数之和。由合同不变性，
+\[p(S)+p(S_1)=p(S)+p(S_2),\quad q(S)+q(S_1)=q(S)+q(S_2).\]
+两边消去 $S$ 的指数，得到 $p(S_1)=p(S_2)$、$q(S_1)=q(S_2)$。两矩阵阶数同为 $m$，零惯性指数也相等。由 Sylvester 惯性定律，二者合同。
+\problem{4}{15}
+解方程组
+\[\begin{cases}x+y+z=2,\\(x-y)^2+(y-z)^2+(z-x)^2=14,\\x^2y^2z+x^2yz^2+xy^2z^2=2.\end{cases}\]
+\solution 令 $p=x+y+z,q=xy+yz+zx,r=xyz$。第二式为 $2(p^2-3q)=14$，故 $q=-1$。第三式为 $rq=2$，故 $r=-2$。因此 $x,y,z$ 是多项式
+\[t^3-2t^2-t+2=(t-2)(t-1)(t+1)\]
+的三个根（计重数）。三个根互异，解恰为 $(2,1,-1)$ 的六个排列。反向代入得 $p=2,q=-1,r=-2$，故六组均满足三式。原稿中数字 ``1 4'' 按 14 排版，仍待扫描件核对。
+\problem{5}{15}
+设 $A$ 为 $n$ 阶实矩阵且 $AA'=A^2$，证明 $A=A'$。
+\solution 取迹可得 $\operatorname{tr}(AA')=\operatorname{tr}(A^2)$。利用迹的循环不变性，
+\[\|A-A'\|_F^2=2\operatorname{tr}(AA')-2\operatorname{tr}(A^2)=0.\]
+左端为实矩阵各元素平方和，故 $A-A'=0$。实数条件保证平方和非负。
+\problem{6}{15}
+设 $n\ge2$，$F(K)$ 为数域 $K$ 上 $n$ 阶矩阵到 $K$ 的所有函数构成的线性空间，加法及数乘按点定义。$\mathrm{SP}(K)$ 为对每列分别线性且有两列相同即取零值的函数集合。证明其为子空间，并求维数及一组基。
+\solution 零函数满足两性质，两性质在函数的任意线性组合下均保持，故为子空间。设 $e_1,\ldots,e_n$ 为标准列基。固定其他列，对两列同时取 $u+v$，由交替性展开得交换两列变号。将各列 $a_j=\sum_i a_{ij}e_i$ 展开，多线性给出
+\[f(A)=\sum_{i_1,\ldots,i_n}a_{i_1 1}\cdots a_{i_n n}f(e_{i_1},\ldots,e_{i_n}).\]
+重复指标项为零，剩余项由排列 $\sigma$ 给出 $f(e_{\sigma(1)},\ldots,e_{\sigma(n)})=\operatorname{sgn}(\sigma)f(I)$。故 $f(A)=f(I)\det A$。而行列式确满足条件且 $\det I=1$，故维数为 1，一组基为 $\{\det\}$。
+\problem{7}{15}
+设 $A\in K^{n\times m},B\in K^{m\times p}$，$U=\ker(AB)$，$W=\{BX:X\in U\}$。证明 $W$ 是子空间且 $\dim W=\operatorname{rank}B-\operatorname{rank}(AB)$，并证明相容矩阵的秩不等式
+\[\operatorname{rank}(AB)+\operatorname{rank}(BC)\le\operatorname{rank}B+\operatorname{rank}(ABC).\]
+\solution 由定义 $W=\operatorname{im}B\cap\ker A$：一方面 $ABX=0$ 蕴含 $BX\in\ker A$；另一方面 $Y\in\operatorname{im}B\cap\ker A$ 可写为 $BX$ 且 $ABX=0$。交集是子空间。将 $A$ 限制于 $\operatorname{im}B$，其核为 $W$，像为 $\operatorname{im}(AB)$，秩零化度定理给出所求维数。又 $\operatorname{im}(BC)\subseteq\operatorname{im}B$，故
+\[\begin{aligned}\operatorname{rank}(BC)-\operatorname{rank}(ABC)&=\dim(\operatorname{im}(BC)\cap\ker A)\\&\le\dim W=\operatorname{rank}B-\operatorname{rank}(AB).\end{aligned}\]
+移项即得结论。
+\problem{8}{10}
+设 $\alpha_1,\ldots,\alpha_s$ 是 $\mathbb R^n$ 中线性无关向量，$B=((\alpha_i,\alpha_j))_{i,j=1}^s$。经 Schmidt 正交化（不归一化）得 $\beta_1,\ldots,\beta_s$，证明 $|B|=\prod_{i=1}^s\|\beta_i\|^2$。
+\solution 将原向量与正交向量分别按行组成矩阵 $X,Y$。正交化的每一步为减去此前向量的投影，故 $Y=LX$，其中 $L$ 为单位下三角矩阵，$\det L=1$。于是
+\[YY'=LXX'L'=LBL'=\operatorname{diag}(\|\beta_1\|^2,\ldots,\|\beta_s\|^2).\]
+取行列式即得结论。线性无关保证各正交向量非零。
+\problem{9}{12}
+直线 $l$ 为两平面 $A_ix+B_iy+C_iz+D_i=0\ (i=1,2)$ 的交线。求其经过原点、与 $x$ 轴平行但不重合、与 $y$ 轴相交、与 $z$ 轴垂直（可不相交）的条件。
+\solution 题设为直线，故两法向量 $n_i=(A_i,B_i,C_i)$ 线性无关；方向向量 $d=n_1\times n_2\ne0$。各条件如下。
+\begin{enumerate}
+\item 原点满足两个方程，当且仅当 $D_1=D_2=0$。
+\item 与 $x$ 轴平行，当且仅当 $A_1=A_2=0$（轴方向垂直两法向量）；再要求 $(D_1,D_2)\ne(0,0)$ 排除重合。
+\item 单点相交当且仅当 $(B_1,B_2)\ne(0,0)$ 且 $B_1D_2-B_2D_1=0$。这是联立 $B_i y+D_i=0$ 有唯一解的条件。若允许重合，则另纳入 $B_1=B_2=D_1=D_2=0$。
+\item $d$ 与 $z$ 轴方向正交，当且仅当 $A_1B_2-A_2B_1=0$。无需两直线实际相交。
+\end{enumerate}
+\problem{10}{15}
+设平面 $Ax+By+Cz+D=0$ 与双曲抛物面 $2z=x^2-y^2$ 的交线为两条直线，证明 $A^2-B^2-2CD=0$。
+\solution 若 $C=0$，平面竖直，其在 $xy$ 平面的投影为直线，可参数化为 $(x,y)=(x_0,y_0)+t(u,v)$。曲面给出的 $z$ 是 $t$ 的单值二次函数，交线至多为一条直线或一条抛物线，不可能为两条不同直线。因此 $C\ne0$。消去 $z$ 并配方，
+\[\left(x+\frac AC\right)^2-\left(y-\frac BC\right)^2=\frac{A^2-B^2-2CD}{C^2}.\]
+投影在此非竖直平面上为仿射双射。左端为两独立线性因式之积；右端非零时是非退化双曲线，不是两条直线。故右端为零，即所证；此时确为两相交直线。
+\problem{11}{10}
+曲面 $x^2+y^2-z^2=1$，取过 $z$ 轴的平面 $\Sigma$，研究与其平行的平面随距离变化所得截线。
+\solution 曲面绕 $z$ 轴旋转不变，可令 $\Sigma:x=0$。平行平面写成 $x=h$，距离为 $|h|$，截线在该平面内满足 $y^2-z^2=1-h^2$。
+\begin{enumerate}
+\item $|h|<1$ 时为沿 $y$ 方向开口的等轴双曲线，半实轴与半虚轴均为 $\sqrt{1-h^2}$，随距离增大缩小。
+\item $|h|=1$ 时退化为相交直线 $y=\pm z$。
+\item $|h|>1$ 时为沿 $z$ 方向开口的等轴双曲线，半轴长为 $\sqrt{h^2-1}$，随距离增大增长。
+\end{enumerate}
+\problem{12}{13}
+设球面 $S$ 半径为 1，球外点 $P$ 到球心距离为 2。过 $P$ 的割线与球面交于两点，证明弦中点轨迹位于某球面上，求该球面球心及半径。
+\solution 取原球心 $O$ 为原点，令 $P=(2,0,0)$，弦中点 $M=(x,y,z)$。球心到弦的垂线平分弦，所以 $OM\perp PM$，从而
+\[x(x-2)+y^2+z^2=0,\quad (x-1)^2+y^2+z^2=1.\]
+故所求球面的球心是 $OP$ 中点 $(1,0,0)$，半径为 1。注意实际轨迹并非整个球面：两交点互异要求 $|OM|<1$；若计相切的重合交点则可取等号。反之上述球面上满足此限制的点 $M$ 均不等于 $P$，且 $OM\perp PM$，故直线 $PM$ 与原球面的交弦以 $M$ 为中点。这给出实际轨迹的充要条件。

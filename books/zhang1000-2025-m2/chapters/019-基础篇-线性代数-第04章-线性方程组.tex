@@ -1,0 +1,433 @@
+% >>> SOURCE chapters/线性代数/02-线性方程组原书物理45至46页-仅题目.tex
+% 2025张宇1000题·数学二，原PDF物理45—46页（印刷34—35页）。
+% 线性方程组第1—12题（第8题跨页），仅录原题，全部解析后置。
+\section{线性代数第4章 线性方程组}
+
+\problem{线代第4章·1}{45}
+设 $4$ 阶矩阵 $A=[a_{ij}]$ 不可逆，且元素 $a_{12}$ 的代数余子式
+$A_{12}\ne0$，若矩阵 $A$ 的列向量组为
+$\alpha_1,\alpha_2,\alpha_3,\alpha_4$，$k_1,k_2,k_3$ 为任意常数，
+则方程组 $A^*x=0$ 的通解为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $k_1\alpha_1+k_2\alpha_2+k_3\alpha_3$
+\item $k_1\alpha_1+k_2\alpha_2+k_3\alpha_4$
+\item $k_1\alpha_1+k_2\alpha_3+k_3\alpha_4$
+\item $k_1\alpha_2+k_2\alpha_3+k_3\alpha_4$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+$A$ 不可逆而代数余子式 $A_{12}\ne0$，所以 $r(A)=3$，从而
+$r(A^*)=1$、$\dim\ker A^*=3$。
+因 $A^*A=(\det A)I=O$，$\operatorname{im}A\subseteq\ker A^*$。
+又 $A_{12}$ 是删去第1行第2列所得的非零3阶子式，故第1、3、4列线性无关。
+因此通解为 $\boxed{k_1\alpha_1+k_2\alpha_3+k_3\alpha_4}$，选 $\mathrm C$。
+
+这里 \(r(A^*)=1\) 也可直接推出：\(AA^*=O\) 使 \(A^*\) 的列空间
+包含在一维空间 \(\ker A\) 中，而 \(A_{12}\ne0\) 保证 \(A^*\ne O\)。
+于是 \(\ker A^*\) 确为三维，与其中的三维子空间 \(\operatorname{im}A\) 相同。
+\end{solution}
+
+\problem{线代第4章·2}{45}
+设 $3$ 维列向量组 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，
+$k,l$ 均为非零常数，
+$\beta_1=k\alpha_1+l\alpha_2$，
+$\beta_2=k\alpha_2+l\alpha_3$，
+$\beta_3=k\alpha_3+l\alpha_1$，
+记 $B=[\beta_1,\beta_2,\beta_3]$，
+则齐次线性方程组 $Bx=0$ 有非零解的充分必要条件为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $k-l=0$
+\item $k+l=0$
+\item $k-l\ne0$
+\item $k+l\ne0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+以 $\alpha_1,\alpha_2,\alpha_3$ 为基，$\beta$ 组的系数矩阵为
+\[
+T=\begin{pmatrix}k&0&l\\l&k&0\\0&l&k\end{pmatrix},
+\qquad \det T=k^3+l^3=(k+l)(k^2-kl+l^2).
+\]
+对非零实 $k,l$，第二因子严格为正，所以 $Bx=0$ 有非零解当且仅当
+$\boxed{k+l=0}$，选 $\mathrm B$。
+
+若 \(k+l=0\)，则 \(l=-k\)，将 \(Tx=0\) 除以 \(k\ne0\) 可得
+\(x_1-x_3=x_2-x_1=x_3-x_2=0\)。
+所以全部齐次解为 \(x=t(1,1,1)^{\mathsf T}\)，\(t\in\mathbb R\)。
+实数范围保证 \(k^2-kl+l^2=(k-l/2)^2+3l^2/4>0\)。
+\end{solution}
+
+\problem{线代第4章·3（1）}{45}
+已知 $A$ 是 $n$ 阶矩阵，$\eta$ 是非齐次线性方程组 $Ax=b$
+的一个特解，$\xi_1,\xi_2,\ldots,\xi_{n-r}$
+是对应齐次线性方程组 $Ax=0$ 的基础解系。
+证明：$\eta,\eta+\xi_1,\eta+\xi_2,\ldots,\eta+\xi_{n-r}$
+是 $Ax=b$ 的 $n-r+1$ 个线性无关解。
+\end{tcolorbox}
+\begin{solution}
+记 \(\xi_0=0\)。因 \(A\eta=b\) 且 \(A\xi_i=0\)，
+\(A(\eta+\xi_i)=b\) 对 \(i=0,1,\ldots,n-r\) 均成立。
+若 \(\sum_{i=0}^{n-r}c_i(\eta+\xi_i)=0\)，左乘 \(A\) 得
+\((\sum_{i=0}^{n-r}c_i)b=0\)。此处 \(b\ne0\)，故系数之和为零，
+线性关系化为 \(\sum_{i=1}^{n-r}c_i\xi_i=0\)。
+基础解系线性无关，所以 \(c_1=\cdots=c_{n-r}=0\)，进而 \(c_0=0\)。
+这就证明了列出的 \(n-r+1\) 个向量均为解，且线性无关。
+\end{solution}
+
+\problem{线代第4章·3（2）}{45}
+承上题，方程组 $Ax=b$ 的任一个解均可由
+$\eta,\eta+\xi_1,\ldots,\eta+\xi_{n-r}$ 线性表示。
+\end{tcolorbox}
+\begin{solution}
+任意解 $x$ 与特解 $\eta$ 相差一个齐次解，所以
+$x=\eta+\sum_{i=1}^{n-r}t_i\xi_i$。
+利用 $\xi_i=(\eta+\xi_i)-\eta$，有
+\[
+x=\left(1-\sum_i t_i\right)\eta+
+\sum_i t_i(\eta+\xi_i),
+\]
+故任意解都是前述 $n-r+1$ 个向量的线性组合。
+系数和为1，符合非齐次解集的仿射结构。
+\end{solution}
+
+\problem{线代第4章·4}{45}
+设 $A$ 为 $n$（$n>2$）阶方阵，$r(A^*)=1$，
+$\alpha_1,\alpha_2$ 是非齐次线性方程组 $Ax=b$ 的两个不同解，
+$k$ 为任意常数，则方程组 $Ax=b$ 的通解为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $(k-1)\alpha_1+k\alpha_2$
+\item $(k-1)\alpha_1-k\alpha_2$
+\item $(k+1)\alpha_1+k\alpha_2$
+\item $(k+1)\alpha_1-k\alpha_2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若 $A$ 可逆，则 $A^*=(\det A)A^{-1}$ 可逆，其秩为 $n>2$，
+与 $r(A^*)=1$ 矛盾。又 $A^*$ 非零，说明至少一个 $n-1$ 阶子式非零，
+所以 $r(A)\ge n-1$。二者合得 $r(A)=n-1$，故 $\dim\ker A=1$。
+由于 $\alpha_1\ne\alpha_2$ 且 $A\alpha_1=A\alpha_2=b$，
+非零向量 $\alpha_1-\alpha_2$ 构成 $\ker A$ 的一组基。
+因此全部解是
+\[
+\alpha_1+k(\alpha_1-\alpha_2)
+=\boxed{(k+1)\alpha_1-k\alpha_2},\qquad k\in\mathbb R .
+\]
+选 D。
+\end{solution}
+
+\problem{线代第4章·5（1）}{45}
+已知非齐次线性方程组
+$\begin{cases}
+x_1+x_2+x_3+x_4=-1,\\
+4x_1+3x_2+5x_3-x_4=-1,\\
+ax_1+x_2+3x_3+bx_4=1
+\end{cases}$
+有 $3$ 个线性无关的解，记该方程组的系数矩阵为 $A$。
+求 $a,b$ 的值。
+\end{tcolorbox}
+\begin{solution}
+若取一个特解 \(\eta\)，全部解组成 \(\eta+\ker A\)。
+因 \(A\eta=(-1,-1,1)^{\mathsf T}\ne0\)，\(\eta\notin\ker A\)，
+故解集的线性张成维数为 \(1+\dim\ker A=5-r(A)\)。
+题给三个线性无关解，因此 \(r(A)\le2\)；前两行线性无关，所以 \(r(A)=2\)。
+记第三行 \(R_3=uR_1+vR_2\)，比较第 \(2,3\) 列得
+\(u+3v=1,\ u+5v=3\)，故 \(u=-2,\ v=1\)。
+再比较第 \(1,4\) 列，得 \(\boxed{a=2,\ b=-3}\)。
+反之，这组参数的右端也满足 \(1=(-2)(-1)+(-1)\)，
+且前两式对应的前两列子式为 \(-1\ne0\)，所以系统可解。
+此时核维数为 \(2\)，取核的一组基 \(\xi_1,\xi_2\)，
+则 \(\eta,\eta+\xi_1,\eta+\xi_2\) 为三个线性无关解，所求参数确实满足题意。
+\end{solution}
+\problem{线代第4章·5（2）}{45}
+承上题，求该方程组的通解。
+\end{tcolorbox}
+\begin{solution}
+由第（1）问 $a=2,b=-3$，第三式是前两式线性组合。
+令 $x_3=s,x_4=t$，联立前两式得到
+$x_2=s-5t-3$、$x_1=2-2s+4t$。
+因此
+\[
+\boxed{x=(2,-3,0,0)^{\mathsf T}
++s(-2,1,1,0)^{\mathsf T}
++t(4,-5,0,1)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+\problem{线代第4章·5（3）}{45}
+承上题，求齐次线性方程组 $A^{\mathsf T}Ax=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+任意实矩阵 $A$ 有
+$x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2$，所以
+$A^{\mathsf T}Ax=0\iff Ax=0$。
+由第（2）问得核空间基础解系为
+$(-2,1,1,0)^{\mathsf T}$ 与 $(4,-5,0,1)^{\mathsf T}$。
+故通解为
+\[
+\boxed{x=s(-2,1,1,0)^{\mathsf T}
++t(4,-5,0,1)^{\mathsf T}},\quad s,t\in\mathbb R.
+\]
+\end{solution}
+
+\problem{线代第4章·6}{45}
+设 $A=[\alpha_1,\alpha_2,\ldots,\alpha_n]$ 经过若干次初等行变换
+得到 $B=[\beta_1,\beta_2,\ldots,\beta_n]$，则 $A$ 与 $B$ 有（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 对应的任何部分行向量组具有相同的线性相关性
+\item 对应的任何部分列向量组具有相同的线性相关性
+\item 对应的任何 $k$ 阶子式同时为零或同时不为零
+\item 对应的非齐次方程组 $Ax=b$ 和 $Bx=b$ 是同解方程组
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+有 \(B=PA\)，其中 \(P\) 可逆。任取列下标集 \(J\)，有
+\[
+\sum_{j\in J}c_j\beta_j=0
+\ \Longleftrightarrow\ 
+P\sum_{j\in J}c_j\alpha_j=0
+\ \Longleftrightarrow\
+\sum_{j\in J}c_j\alpha_j=0.
+\]
+因此对应列子组的相关性相同，(B) 成立。
+对其余各项，取 \(A=\operatorname{diag}(1,0)\)，交换两行得
+\(B=\begin{pmatrix}0&0\\1&0\end{pmatrix}\)。
+第 \(1\) 行从非零变成零，且 \((1,1)\) 位置的一阶子式由 \(1\) 变为 \(0\)，
+排除 (A)、(C)。取 \(b=(1,0)^{\mathsf T}\)，\(Ax=b\) 有解，但 \(Bx=b\) 无解，
+排除 (D)。故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{线代第4章·7}{45}
+设 $A$ 是 $3$ 阶非零矩阵，满足 $A^2=O$。
+若非齐次线性方程组 $Ax=b$ 有解，
+则其线性无关解向量的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $1$
+\item $2$
+\item $3$
+\item $4$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 $A^2=O$ 得 $\operatorname{im}A\subseteq\ker A$。
+记 $r=r(A)$，则 $1\le r\le3-r$，故 $r=1$，
+齐次方程的解空间维数为 $2$。
+取非齐次方程的一个特解 $\eta$，并取 $\ker A$ 的基 $u,v$。
+此时 $A\eta=b\ne0$，所以 $\eta,u,v$ 线性无关。
+三个向量 $\eta,\eta+u,\eta+v$ 都是原方程的解，
+且从后两者各减去第一向量得到 $\eta,u,v$，故三解线性无关。
+整个解集包含于 $\mathbb R^3$，不可能选取四个线性无关解。
+所以“线性无关解向量的个数”按最大可选数解释为 $\boxed3$，选 C。
+\end{solution}
+
+\problem{线代第4章·8}{45--46}
+设 $A$ 是 $3$ 阶矩阵，
+$\xi_1=[1,2,-2]^{\mathsf T}$，
+$\xi_2=[2,1,-1]^{\mathsf T}$，
+$\xi_3=[1,1,t]^{\mathsf T}$
+是非齐次线性方程组 $Ax=b$ 的解向量，
+其中 $b=[1,3,-2]^{\mathsf T}$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $t=-1$ 时，必有 $r(A)=1$
+\item $t=-1$ 时，必有 $r(A)=2$
+\item $t\ne-1$ 时，必有 $r(A)=1$
+\item $t\ne-1$ 时，必有 $r(A)=2$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设原题三个解向量为 $\xi_1,\xi_2,\xi_3$，
+它们满足 $A\xi_i=b\ne0$，因而
+\[
+ A(\xi_1-\xi_2)=0,\qquad A(\xi_1-\xi_3)=0.
+\]
+根据原题的坐标，
+\[
+ \xi_1-\xi_2=\begin{pmatrix}-1\\1\\-1\end{pmatrix},
+ \qquad
+ \xi_1-\xi_3=\begin{pmatrix}0\\1\\-2-t\end{pmatrix}.
+\]
+两向量对任何实数 $t$ 都线性无关：若其线性组合为零，
+比较第一分量即得前一向量系数为零，
+再比较第二分量即得后一向量系数为零。
+所以 $\dim\ker A\ge2$，由秩--零化度定理
+$r(A)\le1$。又 $A\xi_1=b\ne0$，
+可知 $r(A)\ge1$，故在原题条件可实现时
+\[
+ \boxed{r(A)=1}.
+\]
+必须继续检验参数可实现性，不能草率断言选项(A)也成立。
+若 $t=-1$，原题列向量直接满足
+\[
+ \xi_3=\frac{\xi_1+\xi_2}{3}.
+\]
+施加 $A$ 后得到
+$b=\frac13(b+b)=\frac23b$，
+推出 $b=0$，与题设 $b=(1,3,-2)^{\mathsf T}\ne0$
+矛盾。因此 $t=-1$ 时\textbf{根本不存在}符合题设的矩阵 $A$。
+反之若 $t\ne-1$，令
+$X=[\xi_1,\xi_2,\xi_3]$，直接计算
+\[
+ \det X=-3(t+1)\ne0.
+\]
+由 $AX=b(1,1,1)$ 可唯一确定
+\[
+ A=b\left(\frac13,\frac{t+2}{3(t+1)},\frac1{3(t+1)}\right).
+\]
+括号内的行向量与 $\xi_1,\xi_2,\xi_3$ 的内积均为 $1$，
+因此该矩阵确实满足题意且秩为 $1$。
+可实现的参数恰为 $t\ne-1$。
+综上，依据题设存在性排除不可实现的 $t=-1$，
+唯一符合原印选择题意的选项为
+\[
+ \boxed{\mathrm{(C)}\quad t\ne-1\text{ 时，必有 }r(A)=1}.
+\]
+\textbf{逻辑备注：}若将(A)误作形式逻辑中的材料蕴含，
+其前件不可实现会出现“空真”；考试中的“设存在上述矩阵”
+必须要求参数与题设相容，故(A)(B)均不是可行参数下的结论。
+本判断依据源图完整跨页题面，不代表官方答案比对通过。
+\end{solution}
+
+
+\problem{线代第4章·9（1）}{46}
+已知 $A$ 是 $3$ 阶矩阵，$A$ 的每行元素之和为 $3$，
+且齐次线性方程组 $Ax=0$ 的通解为
+$k_1[1,2,-2]^{\mathsf T}+k_2[2,1,2]^{\mathsf T}$，
+$\alpha=[1,1,1]^{\mathsf T}$，其中 $k_1,k_2$ 是任意常数。
+证明：对任意的一个 $3$ 维列向量 $\beta$，
+向量 $A\beta$ 和 $\alpha$ 线性相关。
+\end{tcolorbox}
+\begin{solution}
+齐次方程通解由两个线性无关向量张成，故 $r(A)=1$。
+又每行元素之和为3，设 $\alpha=(1,1,1)^{\mathsf T}$，则
+$A\alpha=3\alpha$，所以 $\alpha\in\operatorname{im}A$ 且非零。
+由于像空间仅一维，$\operatorname{im}A=\operatorname{span}\{\alpha\}$；
+于是任意 $\beta$ 的 $A\beta$ 都与 $\alpha$ 线性相关，得证。
+\end{solution}
+\problem{线代第4章·9（2）}{46}
+承上题，若 $\beta=[3,6,-3]^{\mathsf T}$，求 $A\beta$。
+\end{tcolorbox}
+\begin{solution}
+将 $\beta=(3,6,-3)^{\mathsf T}$ 在
+$\xi_1=(1,2,-2)^{\mathsf T}$、
+$\xi_2=(2,1,2)^{\mathsf T}$、
+$\alpha=(1,1,1)^{\mathsf T}$ 组成的基下分解：
+$\beta=2\xi_1-\xi_2+3\alpha$。
+由 $A\xi_i=0$ 与 $A\alpha=3\alpha$ 得
+\[
+\boxed{A\beta=9\alpha=(9,9,9)^{\mathsf T}}.
+\]
+
+也可求出 \(A\) 本身。每一行同时正交于 \(\xi_1,\xi_2\)，因此都是
+\((6,-6,-3)\) 的倍数，这个向量可由两向量的叉积得到。
+行和为 \(3\) 固定该倍数为 \(-1\)，故三行均为 \((-6,6,3)\)。
+直接乘 \(\beta\)，每行的结果是 \(-18+36-9=9\)。
+\end{solution}
+
+\problem{线代第4章·10（1）}{46}
+设 $\alpha_1=[1,0,1]^{\mathsf T}$，
+$\alpha_2=[1,1,2]^{\mathsf T}$，
+$\alpha_3=[1,2,a]^{\mathsf T}$，
+$\beta_1=[-1,2,1]^{\mathsf T}$，
+$\beta_2=[1,0,b]^{\mathsf T}$，
+$A=[\alpha_1,\alpha_2,\alpha_3]$，$B=[\beta_1,\beta_2]$。
+$a,b$ 为何值时，$\beta_1,\beta_2$
+能同时由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示？
+若能表示，写出其表示式。
+\end{tcolorbox}
+\begin{solution}
+设 \(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=(u,v,w)^{\mathsf T}\)。
+前两行给出 \(x_2=v-2x_3\)、\(x_1=u-v+x_3\)，
+第三行等价于 \((a-3)x_3=w-u-v\)。
+\begin{itemize}
+\item \(a\ne3\) 时，两向量对任意 \(b\) 都能唯一表示：
+\[
+\begin{aligned}
+\beta_1&=-3\alpha_1+2\alpha_2,\\
+\beta_2&=\alpha_1+\frac{b-1}{a-3}(\alpha_1-2\alpha_2+\alpha_3).
+\end{aligned}
+\]
+\item \(a=3\) 时，列空间恰为平面 \(w=u+v\)，
+因此两向量能同时表示当且仅当 \(b=1\)。
+此时 \(\alpha_1-2\alpha_2+\alpha_3=0\)，
+两组系数分别为
+\((-3+t,\,2-2t,\,t)\) 和 \((1+s,\,-2s,\,s)\)，其中 \(s,t\in\mathbb R\) 独立。
+\end{itemize}
+\end{solution}
+\problem{线代第4章·10（2）}{46}
+承上题，$a,b$ 为何值时，矩阵方程 $AX=B$ 有解？
+若有解，求出其全部解。
+\end{tcolorbox}
+\begin{solution}
+记 \(X=[x^{(1)},x^{(2)}]\)。则 \(AX=B\) 等价于分别求解
+\(Ax^{(1)}=\beta_1\) 与 \(Ax^{(2)}=\beta_2\)，两列的自由参数独立取值。
+因此由第（1）问可得：
+\[
+\begin{aligned}
+a\ne3:&\quad
+\boxed{X=\begin{pmatrix}
+-3 & 1+\frac{b-1}{a-3}\\
+2 & -2\frac{b-1}{a-3}\\
+0 & \frac{b-1}{a-3}
+\end{pmatrix}},\qquad b\in\mathbb R;\\[3pt]
+a=3,\ b=1:&\quad
+\boxed{X=\begin{pmatrix}-3+t&1+s\\2-2t&-2s\\t&s\end{pmatrix}},\qquad s,t\in\mathbb R .
+\end{aligned}
+\]
+当 \(a=3,\ b\ne1\) 时，第二列方程无解，故矩阵方程无解。
+\end{solution}
+
+\problem{线代第4章·11}{46}
+设 $3$ 维列向量组 $\alpha_1,\alpha_2,\alpha_3$
+与 $\beta_1,\beta_2,\beta_3$ 等价，
+记 $A=[\alpha_1,\alpha_2,\alpha_3]$，
+$B=[\beta_1,\beta_2,\beta_3]$，则下列结论：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item $Ax=0$ 与 $Bx=0$ 同解；
+\item $A^{\mathsf T}x=0$ 与 $B^{\mathsf T}x=0$ 同解；
+\item $\begin{bmatrix}A\\B\end{bmatrix}x=0$ 与 $Ax=0$ 同解；
+\item $\begin{bmatrix}A^{\mathsf T}\\B^{\mathsf T}\end{bmatrix}x=0$
+与 $A^{\mathsf T}x=0$ 同解。
+\end{enumerate}
+所有正确结论的序号是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item ①②
+\item ①③
+\item ②④
+\item ①②③④
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+两向量组等价意味着它们张成相同的列空间，
+即 $\operatorname{im}A=\operatorname{im}B$；于是
+$\ker A^{\mathsf T}=\ker B^{\mathsf T}$，所以②正确。
+④的系数矩阵上下堆叠 $A^{\mathsf T},B^{\mathsf T}$，
+其核是两核交，仍等于 $\ker A^{\mathsf T}$。
+等价不保证 $\ker A=\ker B$。
+例如 $A=\operatorname{diag}(1,0,0)$，$B$ 仅有元素 $b_{12}=1$，其余元素为零。
+二者列空间相同，但各自的核分别由 $x_1=0$ 与 $x_2=0$ 给出，故①③一般不成立。
+故选 $\boxed{\mathrm C}$（②④）。
+\end{solution}
+
+\problem{线代第4章·12}{46}
+设 $A,B,C$ 为 $n$ 阶方阵，下列说法中，正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{bmatrix}O&AB\\BC&B\end{bmatrix}x=0$ 只有零解
+\item $\begin{bmatrix}AB&B\\CAB&O\end{bmatrix}x=0$ 只有零解
+\item $\begin{bmatrix}O&AB\\BC&B\end{bmatrix}x=0$
+与 $\begin{bmatrix}ABC&O\\O&B\end{bmatrix}x=0$ 同解
+\item $\begin{bmatrix}AB&B\\CAB&O\end{bmatrix}x=0$
+与 $\begin{bmatrix}O&CB\\AB&B\end{bmatrix}x=0$ 同解
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+将未知列向量分块为 \((u,v)^{\mathsf T}\)。(D) 左边的方程为
+\[
+ABu+Bv=0,\qquad CABu=0.
+\]
+由第一式左乘 \(C\) 得 \(CABu+CBv=0\)，所以在第一式成立时，
+第二式等价于 \(CBv=0\)。这给出 (D) 的同解结论。
+取 \(A=B=I,\ C=O\)，(A)、(B) 的方程分别有非零解 \((u,0)\) 和 \((u,-u)\)。
+对 (C)，取 \(A=O,\ B=C=I\)，其左式条件为 \(u+v=0\)，右式条件为 \(v=0\)，解集不同。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/02-线性方程组原书物理45至46页-仅题目.tex

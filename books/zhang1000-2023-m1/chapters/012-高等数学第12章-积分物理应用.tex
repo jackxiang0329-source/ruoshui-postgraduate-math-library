@@ -1,0 +1,189 @@
+% 按原书物理页码、同页题型及题号并章；原题及已有解答逐框保留。
+\section{高等数学第12章：积分物理应用}
+
+\subsection{原书 PDF 物理第47页}
+% 历史原节标题：第十二章物理应用强化选择第1题
+% 本批仅原题题干与必要图形条件，来自原PDF物理47页，数学与出版编译终审后置。
+\problem{第十二章·强化训练·选择(1)}{47}
+已知曲线
+\[
+\begin{cases}
+x=\cos^3t,\\y=\sin^3t
+\end{cases}
+\]
+上每一点处的线密度等于该点到坐标原点距离的立方，
+$G$ 为引力常数，则该曲线在第一象限内的部分对坐标原点处单位质点的引力
+在 $x$ 轴上的分量大小为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\dfrac15G$\item $\dfrac25G$\item $\dfrac35G$\item $\dfrac45G$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+曲线的第一象限段可设
+$x=\cos^3t$、$y=\sin^3t$，$0\le t\le\pi/2$。
+令质点到原点的距离为 $r=\sqrt{x^2+y^2}$。
+线密度 $\lambda=r^3$，微元质量为 $\lambda\,ds$。
+引力大小为 $G\lambda\,ds/r^2$，其 $x$ 轴分量
+为
+\[
+dF_x=G\frac{\lambda\,ds}{r^2}\frac{x}{r}
+=Gx\,ds.
+\]
+曲线弧长微元
+\[
+ds=\sqrt{(-3\cos^2t\sin t)^2
++(3\sin^2t\cos t)^2}\,dt
+=3\sin t\cos t\,dt.
+\]
+所以
+\[
+F_x=3G\int_0^{\pi/2}\sin t\cos^4t\,dt
+=\boxed{\frac35G}.
+\]
+所求为分量大小，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+% >>> SOURCE chapters/高等数学/43-第十二章物理强化2至7及巩固1物理47页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理47页/印刷39页：第十二章强化2—7，强化7(1)(2)，巩固1(1)(2)。
+% 只写出原印真实问题及其有量纲的答案。
+% 历史原节标题：第十二章 物理应用：液体压力、引力、功与容器
+\problem{第十二章·强化训练·选择(2)}{47}
+椭圆形薄板的长、短半轴分别为 \(a,b\)。薄板垂直立于液体中，其长轴与液面相齐。
+液体比重为 \(\gamma\)，求液体对薄板的侧压力。
+(A) \(\tfrac23\gamma a^2b\)；(B) \(\tfrac23\gamma ab^2\)；
+(C) \(\tfrac43\gamma a^2b\)；(D) \(\tfrac43\gamma ab^2\)。
+\end{tcolorbox}
+\begin{solution}
+长轴与液面相齐，所以长轴水平、短轴竖直。
+以圆心为原点、深度 \(y\) 向下为正，液面以下的薄板为 \(0\le y\le b\)，
+宽度 \(w(y)=2a\sqrt{1-y^2/b^2}\)。
+因此单侧压力为
+\[
+P=\gamma\int_0^b yw(y)\,dy
+=2\gamma ab^2\int_0^1u\sqrt{1-u^2}\,du
+=\boxed{\tfrac23\gamma ab^2},
+\]
+选B。
+\end{solution}
+
+
+\problem{第十二章·强化训练·填空(3)}{47}
+在 \(y\) 轴的 \([0,1]\) 放置线密度为 \(\rho\) 的均匀细杆，在 \(x=1\) 处有一单位质点，求细杆对该质点引力沿 \(x\) 轴正向的分力（引力常量 \(G\)）。
+\end{tcolorbox}
+\begin{solution}
+杆微元位于 \((0,y)\)，到单位质点 \((1,0)\) 距离
+\(r=\sqrt{1+y^2}\)。微元引力指向 \((0,y)\)，其沿 \(+x\) 的方向余弦为 \(-1/r\)。
+故有符号分量为
+\[
+\boxed{F_x=-G\rho\int_0^1(1+y^2)^{-3/2}\,dy=-\frac{G\rho}{\sqrt2}}.
+\]
+负号表示该分力指向 \(x\) 轴负向。
+\end{solution}
+
+
+\problem{第十二章·强化训练·填空(4)}{47}
+半径为 \(a\) 的球沉入水中，顶部与水面相齐平。球和水密度均记为 \(\rho\)，重力加速度为 \(g\)，将球从水中提出至少需做多少功？
+\end{tcolorbox}
+\begin{solution}
+设球从初始位置竖直提升 $s\in[0,2a]$。露出部分是高 $s$ 的球冠。
+以球顶为零点，向下量 $u\in[0,s]$，水平截面圆盘的半径平方为 $a^2-(a-u)^2=2au-u^2$，故露出体积为
+\[
+V_{\mathrm{out}}(s)=\pi\int_0^s(2au-u^2)\,du=\pi(as^2-s^3/3).
+\]
+球与水的密度同为 $\rho$。由阿基米德原理，重力减浮力等于 $\rho gV_{\mathrm{out}}(s)$。
+忽略耗散，准静态提起的功为
+\[
+W=\rho g\int_0^{2a}V_{\mathrm{out}}(s)\,ds=\boxed{4\pi\rho g a^4/3}.
+\]
+\end{solution}
+
+
+\problem{第十二章·强化训练·填空(5)}{47}
+圆锥形贮水池锥顶朝下，深 \(15\,\mathrm m\)，口径 \(20\,\mathrm m\)，盛满水，求用水泵将水全部抽至池口至少需做的功。
+\end{tcolorbox}
+\begin{solution}
+用米为长度单位，底部起向上高度 \(y\in[0,15]\) 的切片半径为
+\(r(y)=10y/15=2y/3\)，抽至池口须提升 \(15-y\)。
+设 \(\gamma\) 为水的重度（单位 \(\mathrm{N/m^3}\)），则
+\[
+\begin{aligned}
+W&=\gamma\int_0^{15}\pi\left(\frac{2y}{3}\right)^2(15-y)\,dy\\
+&=\frac{4\pi\gamma}{9}\left[5y^3-\frac{y^4}{4}\right]_0^{15}
+=\boxed{1875\pi\gamma\,\mathrm{m^4}}.
+\end{aligned}
+\]
+忽略管路损失且出水口与池口等高时，这就是理论最小值。
+按 \(\gamma=9800\,\mathrm{N/m^3}\) 计算，得 \(W=18\,375\,000\pi\,\mathrm J\)。
+\end{solution}
+
+
+\problem{第十二章·强化训练·填空(6)}{47}
+一块底边 \(8\,\mathrm{cm}\)、高 \(6\,\mathrm{cm}\) 的等腰三角形板，铅直沉在水中，顶端在上、底边在下，底边与水面平行，顶端在水面下 \(3\,\mathrm{cm}\)。求它的一侧所受液体压力。
+\end{tcolorbox}
+\begin{solution}
+以板顶端向下 \(y\in[0,0.06]\) 米，截面宽度
+\(w(y)=\frac{0.08}{0.06}y=\frac43y\) 米，
+实际水深为 \(0.03+y\) 米。水的重度为 \(\gamma=\rho g\)，故
+\[
+\begin{aligned}
+P&=\gamma\int_0^{0.06}(0.03+y)\frac43y\,dy\\
+&=\frac{4\gamma}{3}\left[\frac{0.03}{2}y^2+\frac{y^3}{3}\right]_0^{0.06}
+=\boxed{0.000168\,\gamma\,\mathrm{m^3}}.
+\end{aligned}
+\]
+采用常用水重度 \(\gamma=9800\,\mathrm{N/m^3}\) 时
+\(P=\boxed{1.6464\,\mathrm N}\)。
+\end{solution}
+
+
+\problem{第十二章·巩固提高·解答(1)(1)}{47}
+圆盘半径 \(R\)、厚度 \(h\)，点密度等于该点到垂直于盘面的中心轴的距离平方，求圆盘质量 \(m\)。
+\end{tcolorbox}
+\begin{solution}
+令径向距离为 \(r\)，单位体积密度为 \(r^2\)，
+薄环体积 \(2\pi rh\,dr\)。故
+\[
+\boxed{m=\int_0^R r^2(2\pi rh)dr=\frac{\pi hR^4}{2}}.
+\]
+\end{solution}
+
+
+\problem{第十二章·巩固提高·解答(1)(2)}{47}
+由 \(y=\sqrt x,\ x=1,\ x=4\) 与 \(x\) 轴围成的曲边梯形绕 \(x\) 轴一周得到旋转体 \(V\)，已知点密度为该点到旋转轴距离的平方，求质量 \(M\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\in[1,4]\) 的截面圆盘中使用极坐标半径 \(r\in[0,\sqrt x]\)，体积微元 \(2\pi r\,dr\,dx\)。
+\[
+M=\int_1^4\int_0^{\sqrt x}r^2(2\pi r)\,dr\,dx
+=\frac\pi2\int_1^4x^2dx=\boxed{\frac{21\pi}{2}}.
+\]
+\end{solution}
+
+
+% <<< SOURCE chapters/高等数学/43-第十二章物理强化2至7及巩固1物理47页.tex
+
+\problem{第十二章·强化训练·解答(7)(1)}{47}
+容器内表面由 \(y=x^2\)（\(0\le x\le2\)，长度单位米）绕 \(y\) 轴旋转一周，求容器体积。
+\end{tcolorbox}
+\begin{solution}
+容器高度4米，离底部高度 \(y\in[0,4]\) 的水平截面半径
+\(x=\sqrt y\)，面积为 \(\pi y\)。
+\[
+\boxed{V=\int_0^4\pi y\,dy=8\pi\ {\rm m^3}}.
+\]
+\end{solution}
+
+
+\problem{第十二章·强化训练·解答(7)(2)}{47}
+承前题，以 \(2\,\mathrm{m^3/min}\) 的速率向容器注入液体，求液面上升到 \(1\,\mathrm m\) 时的上升速率。
+\end{tcolorbox}
+\begin{solution}
+记从容器底部量起的液深为 $h(t)\in(0,4)$，截面半径为 $\sqrt h$，所以 $V(h)=\int_0^h\pi y\,dy=\pi h^2/2$。
+注入流量恒为 $2\,\mathrm{m^3/min}$，故在液面尚未到达容器口时
+\[
+2=\frac{d}{dt}V(h(t))=\pi h(t)h'(t).
+\]
+所问时刻 $h=1\,\mathrm m$，代入得 $\boxed{2/\pi\ \mathrm{m/min}}$。
+\end{solution}
+

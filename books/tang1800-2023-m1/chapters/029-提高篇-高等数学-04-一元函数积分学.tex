@@ -1,0 +1,1799 @@
+% 本文件按原书物理页码及同页题型/题号重新编排。
+\section{提高篇·高等数学·第4章：一元函数积分学（续录与历史补录）}
+
+\subsection{原书 PDF 物理第123页}
+
+
+% <<< SOURCE chapters/高等数学/151-提高篇积分学-填空14至25物理123至124页.tex
+% >>> SOURCE chapters/高等数学/152-提高篇积分学-选择1至11物理124至125页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理124--125页原印选项图像核对；每题保留选项与反例/证明。
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页123
+% 原归档小节：跨章回补：历史漏题回补：极限、导数、积分与静水压力（物理110、117、123、128页）
+\problem{高数·提高篇·第四章·填空(1)}{123}
+若 \(f(\sin^2x)=x/\sin x\)，求不定积分
+\(\displaystyle\int\frac{f(x)}{\sqrt{1-x}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+原印没有限定 \(x\) 的取值范围。若等式对所有 \(\sin x\ne0\) 的实数 \(x\) 都成立，同取 \(x=\pi/6\) 与 \(x=5\pi/6\)，左端均为 \(f(1/4)\)，而右端分别为 \(\pi/3\) 与 \(5\pi/3\)，矛盾。
+若按主值分支 \(0<u<\pi/2\) 理解该关系，令积分变量 \(x=\sin^2u\)，则 \(f(x)=u/\sin u\)、\(dx=2\sin u\cos u\,du\)，故
+\[
+\int\frac{f(x)}{\sqrt{1-x}}\,dx
+=\int 2u\,du=\boxed{(\arcsin\sqrt x)^2+C},\qquad 0<x<1.
+\]
+
+也可直接反验主值结果。对 \(0<x<1\)，
+\[
+\frac{d}{dx}(\arcsin\sqrt x)^2=
+\frac{\arcsin\sqrt x}{\sqrt x\sqrt{1-x}}
+=\frac{f(x)}{\sqrt{1-x}}.
+\]
+若改取 \(u\in(\pi/2,\pi)\)，则 \(u=\pi-\arcsin\sqrt x\)，
+同一积分变成 \(-\int 2u\,du\)，给出
+\(-(\pi-\arcsin\sqrt x)^2+C\)。两个取法对应不同的 \(f\)，
+说明指定反解区间会实质改变答案。
+\end{solution}
+
+% 原书目录：提高篇 / 高等数学 / 第4章
+% 原归档小节：提高篇·高等数学·第4章：一元函数积分学（续录与历史补录）
+% 来源：009-提高篇-函数、极限、连续-填空12-26-物理110页.tex，源PDF物理页123
+% 原归档小节：提高篇第四章：一元函数积分学——填空2—13（物理123页）
+\problem{高数·提高篇·第四章·填空(2)}{123}
+设 \(f(\ln x)=\dfrac{\ln(1+x)}x\)，求 \(\displaystyle\int f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\ln x\)，则 \(x=e^t\)，从而 \(f(t)=e^{-t}\ln(1+e^t)\)。分部积分得
+\[
+\int f(t)\,dt=-e^{-t}\ln(1+e^t)+\int\frac{dt}{1+e^t}
+=-e^{-t}\ln(1+e^t)+t-\ln(1+e^t)+C.
+\]
+故所求为 \(\boxed{x-(1+e^{-x})\ln(1+e^x)+C}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(3)}{123}
+设 \(\displaystyle\int xf(x)\,dx=\arcsin x+C\)，求 \(\displaystyle\int\frac{dx}{f(x)}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne0,\ |x|<1\) 的相应区间，对原等式求导得 \(xf(x)=(1-x^2)^{-1/2}\)，故 \(1/f(x)=x\sqrt{1-x^2}\)。令 \(u=1-x^2\)，有
+\[
+\int\frac{dx}{f(x)}=\int x\sqrt{1-x^2}\,dx
+=\boxed{-\frac13(1-x^2)^{3/2}+C}.
+\]
+区间 $(-1,0)$ 与 $(0,1)$ 上的积分常数可以独立取值。若要求原等式在含 $0$ 的区间成立且 $f(0)$ 为有限实数，则求导后在 $x=0$ 得到 $0=1$，故该点不能列入原关系的成立区间。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(4)}{123}
+计算 \(\displaystyle\int\frac{e^{3x}+e^x}{e^{4x}+e^{2x}+1}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(t=e^x>0\)，则
+\[
+\int\frac{e^{3x}+e^x}{e^{4x}+e^{2x}+1}\,dx
+=\int\frac{t^2+1}{t^4+t^2+1}\,dt
+=\frac12\int\left(\frac1{t^2+t+1}+\frac1{t^2-t+1}\right)dt.
+\]
+配方后得
+\[
+\boxed{\frac1{\sqrt3}\left[
+\arctan\frac{2e^x+1}{\sqrt3}+
+\arctan\frac{2e^x-1}{\sqrt3}\right]+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(5)}{123}
+计算 \(\displaystyle\int\frac{dx}{x^4(1+x^2)}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne0\) 上通分可验证
+\[
+\frac1{x^4(1+x^2)}=\frac1{x^4}-\frac1{x^2}+\frac1{1+x^2}.
+\]
+逐项积分，得到
+\[
+\boxed{-\frac1{3x^3}+\frac1x+\arctan x+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(6)}{123}
+计算 \(\displaystyle\int\frac{\sin x}{\sin x+\cos x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在分母非零的连通区间，
+\[
+\frac{\sin x}{\sin x+\cos x}
+=\frac12-\frac12\frac{\cos x-\sin x}{\sin x+\cos x}.
+\]
+所以
+\[
+\boxed{\frac x2-\frac12\ln|\sin x+\cos x|+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(7)}{123}
+计算 \(\displaystyle\int\frac{\sin x\cos x\sqrt{1+\sin^2x}}{2+\sin^2x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=\sqrt{1+\sin^2x}\)，则 \(du=(\sin x\cos x/u)\,dx\)，且 \(2+\sin^2x=1+u^2\)。原积分化为
+\[
+\int\frac{u^2}{1+u^2}\,du=u-\arctan u+C.
+\]
+故答案为
+\[
+\boxed{\sqrt{1+\sin^2x}-\arctan\sqrt{1+\sin^2x}+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(8)}{123}
+设 \(f(x)\) 连续且 \(f(x)>0\)，求
+\(\displaystyle\lim_{n\to\infty}\sqrt[n]{f(1/n)f(2/n)\cdots f(n/n)}\)。
+\end{tcolorbox}
+\begin{solution}
+令 $L_n=\sqrt[n]{\prod_{k=1}^n f(k/n)}$。
+因 $f$ 在 $[0,1]$ 连续且为正，$\ln f$ 也连续，故
+\[
+\ln L_n=\frac1n\sum_{k=1}^n\ln f(k/n)\longrightarrow\int_0^1\ln f(t)\,dt .
+\]
+利用指数函数的连续性，得 $\boxed{\lim L_n=\exp(\int_0^1\ln f(t)\,dt)}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(9)}{123}
+求 \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^n
+\frac1{i+\sqrt{n^2-i^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+把分母提出 \(n\)，这是连续函数 \(h(t)=1/(t+\sqrt{1-t^2})\) 的右端点黎曼和：
+\[
+L=\int_0^1\frac{dt}{t+\sqrt{1-t^2}}.
+\]
+置 \(t=\sin\theta\)，\(\theta\in[0,\pi/2]\)，则
+\[
+L=\int_0^{\pi/2}\frac{\cos\theta}{\sin\theta+\cos\theta}\,d\theta.
+\]
+由 \(\theta\mapsto\pi/2-\theta\) 对称，两份积分之和为 \(\pi/2\)，故 \(\boxed{L=\pi/4}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(10)}{123}
+求 \(\displaystyle\lim_{n\to\infty}
+\frac{\sqrt[n]{(n+1)(n+2)\cdots(n+n)}}n\)。
+\end{tcolorbox}
+\begin{solution}
+令所求为 \(L_n\)，则
+\[
+\ln L_n=\frac1n\sum_{k=1}^n\ln(1+k/n)
+\longrightarrow\int_0^1\ln(1+t)\,dt=2\ln2-1.
+\]
+指数函数连续，故 \(\boxed{\lim L_n=4/e}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(11)}{123}
+设 \(f\) 满足 \(xf'(x)-f(x)=\sqrt{2x-x^2}\)，且 \(f(1)=4\)，求 \(\displaystyle\int_0^1 f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<x\le1\) 上，
+\[
+\left(\frac{f(x)}x\right)'=\frac{\sqrt{2x-x^2}}{x^2}.
+\]
+以 \(f(1)=4\) 积分得
+\(f(x)=x\left(4-\int_x^1\frac{\sqrt{2t-t^2}}{t^2}\,dt\right)\)。
+被积函数在 \(0\) 附近为 \(O(t^{-3/2})\)，乘外层 \(x\) 后可积；由非负核的换序积分，
+\[
+\int_0^1 f(x)\,dx
+=2-\int_0^1\frac{\sqrt{2t-t^2}}{t^2}
+\left(\int_0^t x\,dx\right)dt
+=2-\frac12\int_0^1\sqrt{1-(t-1)^2}\,dt.
+\]
+最后一积分是单位圆的四分之一面积 \(\pi/4\)，故 \(\boxed{2-\pi/8}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(12)}{123}
+设函数 \(y=y(x)\) 满足
+\(\displaystyle\Delta y=\frac{1-x}{\sqrt{2x-x^2}}\Delta x+o(\Delta x)\)，
+且 \(y(1)=1\)，求 \(\displaystyle\int_0^1y(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+微分定义给出 \(y'(x)=(1-x)/\sqrt{2x-x^2}\)（\(0<x<2\)）。
+注意 \(\bigl(\sqrt{2x-x^2}\bigr)'=(1-x)/\sqrt{2x-x^2}\)，故
+\(y(x)=\sqrt{2x-x^2}+C\)。由 \(y(1)=1\) 得 \(C=0\)。
+令 \(u=x-1\)，
+\[
+\int_0^1y(x)\,dx=\int_{-1}^0\sqrt{1-u^2}\,du
+=\boxed{\frac\pi4}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(13)}{123}
+设 \(f(x)=\sin^2(\pi x)+\sqrt{2x-x^2}\displaystyle\int_0^2xf(x)\,dx\)，
+求 \(\displaystyle\int_0^2f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(A=\int_0^2xf(x)\,dx\)，则
+\[
+A=\int_0^2x\sin^2(\pi x)\,dx+
+A\int_0^2x\sqrt{2x-x^2}\,dx
+=1+\frac\pi2 A.
+\]
+这里第一项由对称性或 \(\sin^2=(1-\cos2\pi x)/2\) 得 \(1\)；
+第二个积分以 \(x=1+u\) 换元，奇函数部分消失，值为 \(\pi/2\)。
+故 \(A=2/(2-\pi)\)。再积分原式：
+\[
+\int_0^2f(x)\,dx
+=\int_0^2\sin^2(\pi x)\,dx+A\int_0^2\sqrt{2x-x^2}\,dx
+=1+\frac\pi2 A=\boxed{\frac2{2-\pi}}.
+\]
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/150-提高篇积分学-填空2至13物理123页.tex
+% >>> SOURCE chapters/高等数学/151-提高篇积分学-填空14至25物理123至124页.tex
+% !TeX encoding = UTF-8
+% 原始PDF物理123--124页逐题核对；与第150章无交叠。
+
+% 来源：009-提高篇-函数、极限、连续-填空12-26-物理110页.tex，源PDF物理页123
+% 原归档小节：提高篇第四章：一元函数积分学——填空14—25（物理123—124页）
+\problem{高数·提高篇·第四章·填空(14)}{123}
+计算 \(\displaystyle\int_0^2\left(\lim_{n\to\infty}
+\frac{x+x^{2n+1}}{1+x^{2n-1}}\right)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 $[0,2]$ 上置 $r_n=x^{2n-1}$，则原极限内为 $(x+x^2r_n)/(1+r_n)$。
+若 $0\le x<1$，则 $r_n\to0$，极限为 $x$；若 $1<x\le2$，则 $r_n\to+\infty$，极限为 $x^2$。
+当 $x=1$ 时原分式恒为1，与两段在此的值相同。
+题目先取逐点极限再积分，故所求为
+\[
+\int_0^1 x\,dx+\int_1^2x^2\,dx=\boxed{\frac{17}{6}}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(15)}{123}
+计算 \(\displaystyle\int_{-2}^2\frac{x+|x|}{2+x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(x<0\) 时 \(x+|x|=0\)，当 \(x\ge0\) 时为 \(2x\)。因此
+\[
+\int_{-2}^2\frac{x+|x|}{2+x^2}\,dx
+=\int_0^2\frac{2x}{2+x^2}\,dx
+=\bigl[\ln(2+x^2)\bigr]_0^2=\boxed{\ln3}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(16)}{123}
+计算 \(\displaystyle\int_0^\pi x\left|
+\frac{\sin x\cos x}{1+\sin^4x}\right|\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(g(x)=|\sin x\cos x|/(1+\sin^4x)\)，则 \(g(\pi-x)=g(x)\)。
+故
+\[
+I=\frac\pi2\int_0^\pi g(x)\,dx
+=\pi\int_0^{\pi/2}\frac{\sin x\cos x}{1+\sin^4x}\,dx.
+\]
+令 \(t=\sin^2x\)，\(dt=2\sin x\cos x\,dx\)，得
+\[
+I=\frac\pi2\int_0^1\frac{dt}{1+t^2}
+=\boxed{\frac{\pi^2}8}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(17)}{123}
+计算 \(\displaystyle\int_{-\pi/2}^{\pi/2}
+\frac{x+\sin^2x}{(1+\cos x)^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分母是偶函数，故 \(x/(1+\cos x)^2\) 的积分为零。
+其余部分满足
+\[
+\frac{\sin^2x}{(1+\cos x)^2}=\frac{1-\cos x}{1+\cos x}=\tan^2(x/2).
+\]
+于是令 \(u=x/2\)，
+\[
+I=2\int_{-\pi/4}^{\pi/4}\tan^2u\,du
+=2[\tan u-u]_{-\pi/4}^{\pi/4}
+=\boxed{4-\pi}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(18)}{123}
+计算 \(\displaystyle\int_0^\pi x\sqrt{\cos^2x-\cos^4x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+根式等于 \(|\sin x\cos x|\)。利用 \(g(x)=|\sin x\cos x|\) 关于 \(\pi/2\) 对称，
+\[
+I=\frac\pi2\int_0^\pi|\sin x\cos x|\,dx
+=\frac\pi2\cdot2\int_0^{\pi/2}\sin x\cos x\,dx
+=\boxed{\frac\pi2}.
+\]
+\end{solution}
+
+
+\subsection{原书 PDF 物理第124页}
+
+\problem{高数·提高篇·第四章·填空(19)}{124}
+计算 \(\displaystyle\int_0^1\frac{dx}{\sqrt{(1+x^2)^3}}\)。
+\end{tcolorbox}
+\begin{solution}
+因
+\(\displaystyle\left(\frac{x}{\sqrt{1+x^2}}\right)'=(1+x^2)^{-3/2}\)，
+故
+\[
+\int_0^1\frac{dx}{(1+x^2)^{3/2}}
+=\left[\frac{x}{\sqrt{1+x^2}}\right]_0^1
+=\boxed{\frac1{\sqrt2}}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(20)}{124}
+设 \(\displaystyle\int_a^{2\ln2}\frac{dx}{\sqrt{e^x-1}}=\frac\pi6\)，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+原式为实数需积分区间落在 \(x\ge0\) 内。令 \(t=\sqrt{e^x-1}\)，则 \(dx=2t(1+t^2)^{-1}dt\)，从而
+\[
+\int\frac{dx}{\sqrt{e^x-1}}=2\arctan\sqrt{e^x-1}+C.
+\]
+上限 \(x=2\ln2\) 对应 \(t=\sqrt3\)，所以
+\[
+\frac{2\pi}3-2\arctan\sqrt{e^a-1}=\frac\pi6,
+\quad \arctan\sqrt{e^a-1}=\frac\pi4.
+\]
+故 \(e^a=2\)，即 \(\boxed{a=\ln2}\)。
+若 $a=0$，下端为平方根型可积奇点，换元公式由令下端趋于 $0^+$ 得到，积分值为 $2\pi/3$。若 $a\ge 2\ln2$，积分非正。在 $0<a<2\ln2$ 上，随 $a$ 增大，积分严格减小，故求出的解唯一。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(21)}{124}
+设 \(\displaystyle f(x)=\int_0^xe^{\cos t}\,dt\)，求
+\(\displaystyle\int_0^\pi f(x)\cos x\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分部积分，利用 \(f'(x)=e^{\cos x}\) 和 \(\sin0=\sin\pi=0\)，得
+\[
+I=[f(x)\sin x]_0^\pi-\int_0^\pi e^{\cos x}\sin x\,dx.
+\]
+令 \(u=\cos x\)，则第二项为
+\(\int_{-1}^{1}e^u\,du=e-e^{-1}\)。
+因此 \(\boxed{I=e^{-1}-e}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(22)}{124}
+设 \(f\) 连续，且
+\(\displaystyle\int_0^x t f(2x-t)\,dt=\frac12\arctan(x^2)\)，
+\(f(1)=1\)，求 \(\displaystyle\int_1^2f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=2x-t\)，原等式成为
+\[
+\int_x^{2x}(2x-u)f(u)\,du=\tfrac12\arctan(x^2).
+\]
+由莱布尼茨公式求导，上端边界项为零，下端边界项为 \(-xf(x)\)，故
+\[
+2\int_x^{2x}f(u)\,du-xf(x)=\frac{x}{1+x^4}.
+\]
+取 \(x=1\)，并用 \(f(1)=1\)，得到
+\(2\int_1^2f(u)\,du-1=1/2\)，即 \(\boxed{3/4}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(23)}{124}
+设连续非负函数 \(f\) 满足 \(f(x)f(-x)=1\)，求
+\(\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos x}{1+f(x)}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(f(x)f(-x)=1\) 及非负性可知两者都严格为正，且
+\[
+\frac1{1+f(x)}+\frac1{1+f(-x)}
+=\frac1{1+f(x)}+\frac{f(x)}{1+f(x)}=1.
+\]
+将原积分的正、负半区间配对，得
+\[
+I=\int_0^{\pi/2}\cos x\left[
+\frac1{1+f(x)}+\frac1{1+f(-x)}\right]dx
+=\int_0^{\pi/2}\cos x\,dx=\boxed1.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(24)}{124}
+设 \(\displaystyle I(x)=\int_0^x\frac{2u-1}{u^2-u+1}\,du\)，
+求其在 \([-1,1]\) 上的最大值。
+\end{tcolorbox}
+\begin{solution}
+分子恰为分母导数，而 \(u^2-u+1=(u-\tfrac12)^2+\tfrac34>0\)，故
+\[
+I(x)=\ln(x^2-x+1)-\ln1=\ln(x^2-x+1).
+\]
+二次函数 \(x^2-x+1\) 在 \([-1,1]\) 上最大值为
+\(\max\{3,1\}=3\)，于 \(x=-1\) 取到。
+因此 \(\boxed{\max I=\ln3}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·填空(25)}{124}
+求 \(y=\dfrac{x^2}{\sqrt{1-x^2}}\) 在
+\(\displaystyle\left[\frac12,\frac{\sqrt3}2\right]\) 上的平均值。
+\end{tcolorbox}
+\begin{solution}
+平均值为区间上的积分除以区间长度。令 \(x=\sin\theta\)，则
+\[
+\int\frac{x^2}{\sqrt{1-x^2}}\,dx
+=\int\sin^2\theta\,d\theta
+=\frac12\bigl(\arcsin x-x\sqrt{1-x^2}\bigr)+C.
+\]
+两端 \(x\sqrt{1-x^2}\) 均为 \(\sqrt3/4\)，故定积分为 \(\pi/12\)。
+区间长度为 \((\sqrt3-1)/2\)，于是平均值
+\[
+\boxed{\frac{\pi}{6(\sqrt3-1)}=\frac{\pi(\sqrt3+1)}{12}}.
+\]
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/220-历史缺项严审-极限导数积分及闸门物理110_117_123_128页.tex
+% >>> SOURCE chapters/高等数学/221-历史缺项严审-二重积分积分方程追及物理133_134_136页.tex
+% !TeX encoding = UTF-8
+% 原扫描PDF物理133、134、136页四个独立小问/题框。
+
+% 来源：009-提高篇-函数、极限、连续-填空12-26-物理110页.tex，源PDF物理页124
+% 原归档小节：提高篇第四章：一元函数积分学——选择1—11（物理124—125页）
+\problem{高数·提高篇·第四章·选择(1)}{124}
+设 \(f\) 连续，\(F\) 是 \(f\) 的一个原函数。判断下列何者正确：
+（A）\(f\) 偶则 \(F\) 奇；（B）\(f\) 奇则 \(F\) 偶；
+（C）\(f\) 增则 \(F\) 增；（D）\(f\) 周期则 \(F\) 周期。
+\end{tcolorbox}
+\begin{solution}
+答案为 $\boxed{\mathrm B}$。设 $H(x)=F(x)-F(-x)$，若 $f$ 为奇函数，则
+\[
+H'(x)=f(x)+f(-x)=0,\qquad H(0)=0.
+\]
+所以 $H\equiv0$，任一原函数 $F$ 均为偶函数。
+（A）取 $f(x)=\cos x$ 与 $F(x)=\sin x+1$，因 $F(0)=1$，$F$ 不是奇函数。
+（C）取 $f(x)=x$ 与 $F(x)=x^2/2$，$F$ 在负半轴上严格递减。
+（D）取 $f(x)=2+\cos x$ 与 $F(x)=2x+\sin x$，$F$ 无界，因此不是周期函数。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(2)}{124}
+设 \(f,g\) 连续，\(x\to0\) 时 \(f(x)\sim g(x)\) 且均为无穷小。
+令 \(F(x)=\int_0^xf(x-t)\,dt\)，
+\(G(x)=\int_0^1xg(xt)\,dt\)。
+当 \(x\to0\) 时，\(F(x)\) 是 \(G(x)\) 的哪种无穷小？
+\begin{enumerate}
+\item[(A)] 高阶无穷小。
+\item[(B)] 低阶无穷小。
+\item[(C)] 同阶但非等价无穷小。
+\item[(D)] 等价无穷小。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+换元得 $F(x)=\int_0^x f(u)\,du$、$G(x)=\int_0^x g(u)\,du$。
+按等价无穷小的通常定义，$g$ 在足够小的去心邻域内不为零。
+由连续性，$g$ 在每一侧分别保持同一符号。因此对任意 $\varepsilon>0$，当 $0<|x|$ 充分小时，
+\[
+|F(x)-G(x)|
+\le\int_{\min(0,x)}^{\max(0,x)} |f(u)-g(u)|\,du
+\le\varepsilon\int_{\min(0,x)}^{\max(0,x)}|g(u)|\,du
+=\varepsilon|G(x)|.
+\]
+其中 $G(x)\ne0$。故 $F(x)/G(x)\to1$，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(3)}{124}
+设 \(\displaystyle F(x)=\int_x^{x+2\pi}e^{\sin t}\sin t\,dt\)，判断
+\(F(x)\) 为（A）正常数、（B）负常数、（C）零、（D）随 \(x\) 改变。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm A}\)。
+被积函数 \(2\pi\) 周期，故对 \(x\) 求导有
+\(F'(x)=e^{\sin(x+2\pi)}\sin(x+2\pi)-e^{\sin x}\sin x=0\)，所以为常数。
+再按相隔 \(\pi\) 的两点配对，
+\[
+F(0)=\int_0^\pi \sin t\bigl(e^{\sin t}-e^{-\sin t}\bigr)\,dt>0,
+\]
+故是严格正常数。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(4)}{124}
+设 \(\displaystyle\alpha=\int_0^{5x}\frac{\sin t}{t}\,dt\)，
+\(\displaystyle\beta=\int_0^{\sin x}(1+t)^{1/t}\,dt\)。
+当 \(x\to0\) 时，两个无穷小的关系是哪一项？
+\begin{enumerate}
+\item[(A)] 高阶无穷小。
+\item[(B)] 低阶无穷小。
+\item[(C)] 同阶非等价无穷小。
+\item[(D)] 等价无穷小。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对被积函数在零点按连续值补定义。由于 $\sin t/t\to1$、
+$(1+t)^{1/t}\to e$，有 $\alpha=5x+o(x)$、$\beta=e\sin x+o(\sin x)=ex+o(x)$。
+因此 $\alpha/\beta\to5/e$，两者为同阶非等价无穷小，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(5)}{124}
+设 \(g(x)=\int_0^xf(u)\,du\)，其中
+\[
+f(x)=\begin{cases}\frac12(x^2+1),&0\le x\le1,\\
+\frac13(x-1),&1<x\le2.\end{cases}
+\]
+判断 \(g\) 在 \((0,2)\) 内（A）单调减少、（B）无界、（C）连续、（D）有第一类间断点。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm C}\)。
+\(f\) 在 \([0,2]\) 分段连续且有界，故其变上限积分 \(g(x)\) 在 \([0,2]\) 连续，
+包括 \(x=1\)（积分对一个点的跳跃不敏感）。
+此外 \(f(x)\ge0\)，\(g\) 非减且有界，因此（A）、（B）、（D）均不成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(6)}{124--125}
+设 \(f\) 是 \(\mathbb R\) 上以 \(T>0\) 为周期的连续奇函数。
+判断下列函数中不是周期函数的是：
+（A）\(\int_a^xf(t)\,dt\)；
+（B）\(\int_{-x}^af(t)\,dt\)；
+（C）\(\int_{-x}^0f(t)\,dt-\int_x^0f(t)\,dt\)；
+（D）\(\int_{-x}^xtf(t)\,dt\)。
+\end{tcolorbox}
+\begin{solution}
+设 $P(x)=\int_0^x f(t)\,dt$。奇性给出 $\int_{-T/2}^{T/2} f(t)\,dt=0$；
+而 $\int_u^{u+T} f(t)\,dt$ 对 $u$ 求导为零，故相同结论对每个长度为 $T$ 的区间成立。于是 $P(x+T)=P(x)$，且由奇性知 $P(-x)=P(x)$。
+（A）为 $P(x)-P(a)$，（B）为 $P(a)-P(-x)$，都以 $T$ 为周期。
+（C）为 $-P(-x)+P(x)=0$。
+对（D），取 $f(t)=\sin(\omega t)$，其中 $\omega=2\pi/T$。分部积分得
+\[
+\int_{-x}^{x}t f(t)\,dt
+=\frac{2}{\omega^2}\sin(\omega x)-\frac{2x}{\omega}\cos(\omega x).
+\]
+当 $x=kT$、$k\to\infty$ 时，此表达式无界，而连续周期函数有界。因此（D）未必为周期函数，选 $\boxed{\mathrm D}$。
+题干若理解为（D）对每个允许的 $f$ 都非周期，则取 $f\equiv0$ 即得反例；这里考查的是哪些选项能由条件保证周期性。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第125页}
+
+\problem{高数·提高篇·第四章·选择(7)}{125}
+设 \(f\) 连续，以下变上限积分函数中必为偶函数的是：
+（A）\(\int_0^xt[f(t)-f(-t)]\,dt\)；
+（B）\(\int_0^xt[f(t)+f(-t)]\,dt\)；
+（C）\(\int_0^xf(t^2)\,dt\)；
+（D）\(\int_0^xf^2(t)\,dt\)。
+\end{tcolorbox}
+\begin{solution}
+答案为 $\boxed{\mathrm B}$。其被积函数 $g(t)=t[f(t)+f(-t)]$ 为奇函数，故令 $t=-u$ 有 $\int_0^{-x}g(t)\,dt=\int_0^xg(u)\,du$。
+要排除（A）与（C），同取 $f(t)=t+1$，相应的积分分别为 $2x^3/3$ 与 $x+x^3/3$，都不是偶函数。
+（D）取 $f\equiv1$，积分为 $x$，也不是偶函数。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(8)}{125}
+判断 \(\displaystyle\int_0^{\sqrt{2\pi}}\sin(x^2)\,dx\)
+（A）等于零、（B）大于零、（C）小于零、（D）不能确定。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm B}\)。
+令 \(t=x^2\)，原积分
+\[
+I=\frac12\int_0^{2\pi}\frac{\sin t}{\sqrt t}\,dt
+=\frac12\int_0^\pi\sin t
+\left(\frac1{\sqrt t}-\frac1{\sqrt{t+\pi}}\right)dt>0.
+\]
+末式在 \(0<t<\pi\) 严格为正，\(t=0\) 的瑕积分可积，故 \(I>0\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(9)}{125}
+设
+\[
+I=\int_{-1}^1\frac{1+x}{1+x^4}\,dx,\quad
+J=\int_{-1}^1(1+\sqrt{\cos x})\,dx,\quad
+K=\int_{-1}^1\frac{(x+1)^2}{1+x^2}\,dx.
+\]
+判断（A）\(J<I<K\)、（B）\(I<J<K\)、（C）\(K<I<J\)、（D）\(I<K<J\)。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm D}\)。
+由奇函数积分为零，
+\(I=\int_{-1}^1(1+x^4)^{-1}\,dx<2\)。
+又
+\[
+K=\int_{-1}^1\left(1+\frac{2x}{1+x^2}\right)dx=2.
+\]
+因 \(|x|\le1<\pi/2\) 时 \(\cos x>0\)，
+\(J=2+\int_{-1}^1\sqrt{\cos x}\,dx>2\)。
+所以 \(I<K<J\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(10)}{125}
+若反常积分
+\(\displaystyle\int_1^{+\infty}\frac{1+x}{x^a(\ln x)^b}\,dx\)
+（\(a>0,b>0\)）收敛，判断：
+（A）\(a>1,b>1\)；（B）\(a>1,b<1\)；
+（C）\(a>2,b>1\)；（D）\(a>2,b<1\)。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm D}\)。
+当 \(x\to1^+\)，\(1+x\to2,\ x^a\to1,\ \ln x\sim x-1\)，局部积分等价于
+\(\int_1^{1+\delta}(x-1)^{-b}dx\)，故必须 \(b<1\)。
+当 \(x\to\infty\)，被积函数与 \(x^{1-a}(\ln x)^{-b}\) 等价。
+若 \(a<2\) 必发散；若 \(a=2\)，收敛需 \(b>1\)，与前条件矛盾。
+故收敛当且仅当 \(a>2\) 且 \(0<b<1\)。
+无穷远处还可统一令 $u=\ln x$。在 $x\ge e$ 上，$1\le(1+x)/x\le2$，相应的比较积分为 $\int_1^\infty e^{(2-a)u}u^{-b}\,du$。当 $a>2$ 时由指数衰减收敛；当 $a<2$ 时，被积函数最终超过 $1$；当 $a=2$ 时正是指数为 $b$ 的幂积分。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·选择(11)}{125}
+若曲线 \(y=2\sqrt x\)、其某点处切线及直线 \(x=1,x=3\)
+围成的平面区域面积最小，求该切线：
+（A）\(y=x/\sqrt2+\sqrt2\)；
+（B）\(y=x/2+2\)；
+（C）\(y=x+1\)；
+（D）\(y=\sqrt2x+1/\sqrt2\)。
+\end{tcolorbox}
+\begin{solution}
+答案 \(\boxed{\mathrm A}\)。
+设切点横坐标为 \(t>0\)。因 \(2\sqrt x\) 严格凹，切线
+\[
+\ell_t(x)=\frac{x}{\sqrt t}+\sqrt t
+\]
+位于曲线上方，所围面积为
+\[
+A(t)=\int_1^3[\ell_t(x)-2\sqrt x]dx
+=\frac4{\sqrt t}+2\sqrt t-\frac43(3\sqrt3-1).
+\]
+令 \(u=\sqrt t>0\)，由 \(4/u+2u\ge4\sqrt2\)，等号仅在
+\(u=\sqrt2\) 即 \(t=2\) 时成立。
+因此切线为 \(y=x/\sqrt2+\sqrt2\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/152-提高篇积分学-选择1至11物理124至125页.tex
+% >>> SOURCE chapters/高等数学/153-提高篇积分学-解答1至3九小问物理125页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理125页解答题1(1)--3(3)九个小问原图核对，逐题独立计算。
+
+% 来源：009-提高篇-函数、极限、连续-填空12-26-物理110页.tex，源PDF物理页125
+% 原归档小节：提高篇第四章：一元函数积分学——解答1—3（物理125页）
+\problem{高数·提高篇·第四章·解答(1)(1)}{125}
+计算 \(\displaystyle\int\frac{x+2}{x^2+x+1}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(q=x^2+x+1=(x+\tfrac12)^2+\tfrac34>0\)。
+因 \(x+2=\tfrac12(2x+1)+\tfrac32\)，
+\[
+\int\frac{x+2}{q}\,dx
+=\frac12\ln q+\frac32\int\frac{dx}{(x+\frac12)^2+\frac34}.
+\]
+故
+\[
+\boxed{\frac12\ln(x^2+x+1)+\sqrt3\arctan\frac{2x+1}{\sqrt3}+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(1)(2)}{125}
+计算 \(\displaystyle\int\frac{x+2}{(2x+1)^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=2x+1\)，则 \(x+2=(u+3)/2,\ dx=du/2\)。
+因此
+\[
+\int\frac{x+2}{(2x+1)^2}\,dx
+=\frac14\int\left(\frac1u+\frac3{u^2}\right)du
+=\boxed{\frac14\ln|2x+1|-\frac3{4(2x+1)}+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(1)(3)}{125}
+计算 \(\displaystyle\int\frac{dx}{x^2(x-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne0,1\) 的任一连通区间，
+\[
+\frac1{x^2(x-1)}=\frac1{x-1}-\frac1x-\frac1{x^2}.
+\]
+逐项积分得
+\[
+\boxed{\ln\left|\frac{x-1}{x}\right|+\frac1x+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(1)(4)}{125}
+计算 \(\displaystyle\int\frac{dx}{1+x^4}\)。
+\end{tcolorbox}
+\begin{solution}
+在实数域分解
+\[
+1+x^4=(x^2+\sqrt2x+1)(x^2-\sqrt2x+1).
+\]
+部分分式为
+\[
+\frac1{1+x^4}=
+\frac{x/(2\sqrt2)+1/2}{x^2+\sqrt2x+1}
++\frac{-x/(2\sqrt2)+1/2}{x^2-\sqrt2x+1}.
+\]
+将分子配成分母的导数并配方积分，得
+\[
+\boxed{\begin{aligned}
+&\frac1{4\sqrt2}\ln\frac{x^2+\sqrt2x+1}{x^2-\sqrt2x+1}\\
+&+\frac1{2\sqrt2}\bigl[\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)\bigr]+C.
+\end{aligned}}
+\]
+两个二次因子均严格为正，因此对数实值且无分支问题。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(2)(1)}{125}
+计算 \(\displaystyle\int\frac{dx}{x\sqrt{1-x^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<|x|<1\) 的连通区间，令 \(x=\sin\theta\)，则
+\[
+\int\frac{dx}{x\sqrt{1-x^2}}
+=\int\frac{d\theta}{\sin\theta}
+=\ln\left|\tan\frac\theta2\right|+C.
+\]
+由半角恒等式 \(\tan(\theta/2)=x/(1+\sqrt{1-x^2})\)，
+\[
+\boxed{\ln\left|\frac{x}{1+\sqrt{1-x^2}}\right|+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(2)(2)}{125}
+计算 \(\displaystyle\int\frac{dx}{(5x^2+1)\sqrt{x^2+1}}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=\sinh u\)，则 \(dx/\sqrt{1+x^2}=du\)。
+再令 \(t=\tanh u=x/\sqrt{1+x^2}\)，由
+\(\sinh^2u=t^2/(1-t^2)\) 及 \(du=dt/(1-t^2)\)，得到
+\[
+\int\frac{du}{1+5\sinh^2u}
+=\int\frac{dt}{1+4t^2}
+=\frac12\arctan(2t)+C.
+\]
+故 \(\boxed{\frac12\arctan\frac{2x}{\sqrt{1+x^2}}+C}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(3)(1)}{125}
+计算 \(\displaystyle\int\frac{dx}{1+3\cos^2x}\)。
+\end{tcolorbox}
+\begin{solution}
+令 $I_k=(k\pi-\pi/2,k\pi+\pi/2)$（$k\in\mathbb Z$）。
+在 $I_k$ 上置 $t=\tan x$，则
+\[
+\int\frac{dx}{1+3\cos^2x}=\int\frac{dt}{4+t^2}
+=\frac12\arctan\frac{\tan x}{2}+C_k .
+\]
+原被积函数在全实轴连续。为得到全实轴上的原函数，取
+$C_k=C+k\pi/2$，并在 $x=k\pi+\pi/2$ 处取连续值 $C+k\pi/2+\pi/4$。
+相邻两段在拼接点的值相同，且导数均趋于原被积函数在该点的值1；
+由中值定理，该补定义在拼接点也可导。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(3)(2)}{125}
+计算 \(\displaystyle\int\frac{dx}{1+\sin x+\cos x}\)。
+\end{tcolorbox}
+\begin{solution}
+原分母分解为
+$1+\sin x+\cos x=2\cos(x/2)[\cos(x/2)+\sin(x/2)]$。
+故定义域同时排除 $x=(2k+1)\pi$ 与 $x=-\pi/2+2k\pi$（$k\in\mathbb Z$）。
+在任一连通分支上可以置 $t=\tan(x/2)$，并且 $t\ne-1$。利用半角公式，
+\[
+\int\frac{dx}{1+\sin x+\cos x}=\int\frac{dt}{1+t}
+=\boxed{\ln|1+\tan(x/2)|+C}.
+\]
+半角正切的极点本身就是原分母的零点；各定义区间的积分常数可分别选取。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(3)(3)}{125}
+计算 \(\displaystyle\int\frac{1+\cos x}{1+\sin^2x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+先拆成 $\int dx/(1+\sin^2x)+\int\cos x\,dx/(1+\sin^2x)$。
+第二项为 $\arctan(\sin x)$。第一项在
+$I_k=(k\pi-\pi/2,k\pi+\pi/2)$ 上以 $t=\tan x$ 换元，得到 $\int dt/(1+2t^2)$。
+因此全实轴上的一个原函数在 $I_k$ 上为
+\[
+\boxed{\frac{\arctan(\sqrt2\tan x)+k\pi}{\sqrt2}+\arctan(\sin x)+C}.
+\]
+在 $x=k\pi+\pi/2$ 处取两侧共同极限。
+这样拼接后函数连续，两侧导数趋于同一个被积函数值；由中值定理，拼接点处导数也等于被积函数。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第126页}
+
+
+% <<< SOURCE chapters/高等数学/153-提高篇积分学-解答1至3九小问物理125页.tex
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页126
+% >>> SOURCE chapters/高等数学/154-提高篇积分学-解答4至6精选物理126页.tex
+% !TeX encoding = UTF-8
+% 原书题目册物理126页原图逐小问核对。
+% 原归档小节：提高篇第四章：一元函数积分学——不定积分（物理126页）
+\problem{高数·提高篇·第四章·解答(4)(1)}{126}
+计算 \(\displaystyle\int(\arcsin x)^2\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(-1<x<1\) 上分部积分，令 \(u=(\arcsin x)^2\)、\(dv=dx\)，则
+\[
+I=x(\arcsin x)^2-2\int\frac{x\arcsin x}{\sqrt{1-x^2}}\,dx.
+\]
+置 \(t=\arcsin x\)，后项化为 \(\int t\sin t\,dt=-t\cos t+\sin t\)。
+因此
+\[
+\boxed{I=x(\arcsin x)^2+2\sqrt{1-x^2}\arcsin x-2x+C}.
+\]
+端点处可由连续延拓理解。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(4)(2)}{126}
+计算 \(\displaystyle\int\frac{\ln(1+x)+x}{x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+定义域为 \(x>-1,\ x\ne0\)。分部积分得
+\[
+\int\frac{\ln(1+x)}{x^2}\,dx
+=-\frac{\ln(1+x)}x+\int\frac{dx}{x(1+x)}
+=-\frac{\ln(1+x)}x+\ln|x|-\ln(1+x).
+\]
+再加上 \(\int dx/x=\ln|x|\)，故
+\[
+\boxed{2\ln|x|-\ln(1+x)-\frac{\ln(1+x)}x+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(4)(3)}{126}
+计算 \(\displaystyle\int\frac{xe^x}{\sqrt{e^x+1}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(u=\sqrt{1+e^x}>1\)，则 \(e^x dx=2u\,du\)，且 \(x=\ln(u^2-1)\)。于是
+\[
+I=2\int\ln(u^2-1)\,du
+=2u\ln(u^2-1)-4u+2\ln\frac{u+1}{u-1}+C.
+\]
+代回 \(u\)，得到
+\[
+\boxed{2x\sqrt{1+e^x}-4\sqrt{1+e^x}
++2\ln\frac{\sqrt{1+e^x}+1}{\sqrt{1+e^x}-1}+C}.
+\]
+由于 \(u>1\)，对数的实值分支无歧义。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(4)(4)}{126}
+计算 \(\displaystyle\int x^2\arctan x\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+分部积分取 \(u=\arctan x\)、\(dv=x^2dx\)，得
+\[
+I=\frac{x^3}{3}\arctan x-\frac13\int\frac{x^3}{1+x^2}\,dx.
+\]
+由 \(x^3/(1+x^2)=x-x/(1+x^2)\)，故
+\[
+\boxed{\frac{x^3}{3}\arctan x-\frac{x^2}{6}
++\frac16\ln(1+x^2)+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(5)(1)}{126}
+计算 \(\displaystyle\int\arctan\sqrt{x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ge0\) 上令 \(t=\sqrt{x}\)，则 \(dx=2t\,dt\)。分部积分得到
+\[
+I=t^2\arctan t-\int\frac{t^2}{1+t^2}\,dt
+=(t^2+1)\arctan t-t+C.
+\]
+因此 \(\boxed{(x+1)\arctan\sqrt{x}-\sqrt{x}+C}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(5)(2)}{126}
+计算 \(\displaystyle\int\ln(1+\sqrt{x})\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\sqrt{x}\ge0\)，则
+\[
+I=\int2t\ln(1+t)\,dt
+=t^2\ln(1+t)-\int\frac{t^2}{1+t}\,dt.
+\]
+利用 \(t^2/(1+t)=t-1+1/(1+t)\)，得
+\[
+\boxed{(x-1)\ln(1+\sqrt{x})-\frac x2+\sqrt{x}+C}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(6)(1)}{126}
+计算 \(\displaystyle\int\frac{xe^x}{(x+1)^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne-1\) 的各连通区间直接求导：
+\[
+\left(\frac{e^x}{x+1}\right)'
+=\frac{e^x(x+1)-e^x}{(x+1)^2}
+=\frac{xe^x}{(x+1)^2}.
+\]
+故 \(\boxed{\displaystyle\frac{e^x}{x+1}+C}\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/154-提高篇积分学-解答4至6精选物理126页.tex
+% >>> SOURCE chapters/高等数学/155-提高篇积分学-解答7至17物理126页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理126页：定积分、变限积分、反常积分；逐小问核对。
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页126
+% 原归档小节：提高篇第四章：一元函数积分学——定积分及反常积分（物理126页）
+\problem{高数·提高篇·第四章·解答(6)(2)}{126}
+计算不定积分 \(\displaystyle\int e^x\frac{1+\sin x}{1+\cos x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne(2k+1)\pi\) 的每个连通区间内，
+\[
+\frac{d}{dx}\left(e^x\frac{\sin x}{1+\cos x}\right)
+=e^x\left[\frac{\sin x}{1+\cos x}
++\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}\right]
+=e^x\frac{1+\sin x}{1+\cos x}.
+\]
+所以原函数为 \(\boxed{e^x\tan(x/2)+C}\)，积分常数可随连通区间而异。
+\end{solution}
+
+\problem{高数·提高篇·第四章·解答(7)(1)}{126}
+计算 \(\displaystyle\int_0^2(x^2+1)\sqrt{2x-x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(t=x-1\)，根式为 \(\sqrt{1-t^2}\)，而 \(x^2+1=t^2+2t+2\)。
+奇函数部分在 \([-1,1]\) 上积分为零，故
+\[
+I=\int_{-1}^1(t^2+2)\sqrt{1-t^2}\,dt
+=\frac{\pi}{8}+2\cdot\frac{\pi}{2}
+=\boxed{\frac{9\pi}{8}}.
+\]
+其中 \(\int_{-1}^1t^2\sqrt{1-t^2}\,dt=\pi/8\)，可令 \(t=\sin u\) 验证。
+具体地，$t=\sin u$ 将该积分化为 $\int_{-\pi/2}^{\pi/2}\sin^2u\cos^2u\,du=\frac18\int_{-\pi/2}^{\pi/2}(1-\cos 4u)\,du=\pi/8$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(7)(2)}{126}
+计算 \(\displaystyle\int_{-2\pi}^{2\pi}(|x|+\sin x)\cos^2x\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(\sin x\cos^2x\) 是奇函数，积分为零；其余部分是偶函数。
+\[
+I=2\int_0^{2\pi}x\cos^2x\,dx
+=\int_0^{2\pi}x(1+\cos2x)\,dx.
+\]
+后一项分部积分后边界项均为零，因此 \(\boxed{I=2\pi^2}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(7)(3)}{126}
+计算 \(\displaystyle\int_0^{\ln2}\sqrt{e^{2x}-1}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(t=\sqrt{e^{2x}-1}\ge0\)，则 \(dx=t\,dt/(1+t^2)\)，上下限为 \(0,\sqrt3\)。
+\[
+I=\int_0^{\sqrt3}\frac{t^2}{1+t^2}\,dt
+=[t-\arctan t]_0^{\sqrt3}
+=\boxed{\sqrt3-\frac{\pi}{3}}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(7)(4)}{126}
+计算 \(\displaystyle\int_0^\pi|\sin x+\cos x|\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(\sin x+\cos x\) 在 \([0,3\pi/4)\) 非负，在 \((3\pi/4,\pi]\) 非正。
+\[
+I=\int_0^{3\pi/4}(\sin x+\cos x)\,dx
+-\int_{3\pi/4}^{\pi}(\sin x+\cos x)\,dx.
+\]
+由原函数 \(-\cos x+\sin x\) 得 \(\boxed{I=2\sqrt2}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(7)(5)}{126}
+计算 \(\displaystyle\int_0^{n\pi}x\sin^2x\,dx\)（\(n\) 为正整数）。
+\end{tcolorbox}
+\begin{solution}
+由 \(\sin^2x=(1-\cos2x)/2\)，
+\[
+I=\frac12\int_0^{n\pi}x\,dx-\frac12\int_0^{n\pi}x\cos2x\,dx.
+\]
+第二项的原函数为 \(x\sin2x/2+\cos2x/4\)，在两端取值相等。
+故 \(\boxed{I=n^2\pi^2/4}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(8)}{126}
+计算 \(\displaystyle\int_{-2}^{2}(x^2+3x+4)\sqrt{4|x|-x^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+根式为偶函数，含 \(3x\) 的部分积分为零。
+\[
+I=2\int_0^2(x^2+4)\sqrt{4x-x^2}\,dx.
+\]
+令 \(x=2(1-\cos t)\)，\(0\le t\le\pi/2\)，则
+\[
+I=32\int_0^{\pi/2}(2-2\cos t+\cos^2t)\sin^2t\,dt.
+\]
+三项分别为 \(\pi/2,-2/3,\pi/16\)，因此
+\[
+\boxed{I=18\pi-\frac{64}{3}}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(9)}{126}
+计算 \(\displaystyle\int_0^1\frac{\arctan x}{(1+x^2)^2}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\arctan x\)，则 \(dx/(1+x^2)^2=\cos^2t\,dt\)，
+\[
+I=\int_0^{\pi/4}t\cos^2t\,dt
+=\left[\frac{t^2}{4}+\frac{t\sin2t}{4}+\frac{\cos2t}{8}\right]_0^{\pi/4}.
+\]
+故 \(\boxed{\displaystyle I=\frac{\pi^2}{64}+\frac{\pi}{16}-\frac18}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(10)}{126}
+计算 \(\displaystyle\int_0^2\lim_{n\to\infty}\sqrt[n]{x^n+x^{2n}}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+对于 \(x\ge0\)，由
+\[
+\max(x,x^2)\le (x^n+x^{2n})^{1/n}\le 2^{1/n}\max(x,x^2)
+\]
+可知逐点极限为 \(\max(x,x^2)\)（\(x=0\) 同样成立）。
+因此
+\[
+I=\int_0^1x\,dx+\int_1^2x^2\,dx
+=\frac12+\frac73=\boxed{\frac{17}{6}}.
+\]
+此处题面是先取逐点极限再积分，不需交换极限与积分。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(11)}{126}
+设 \(F\) 是 \(f\) 的原函数，且当 \(x\ge0\) 时
+\(f(x)F(x)=\dfrac{xe^x}{2(1+x)^2}\)，又 \(F(0)=1,\ F(x)>0\)，求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(F'=f\)，
+\[
+(F^2)'=2FF'=\frac{xe^x}{(1+x)^2}
+=\left(\frac{e^x}{1+x}\right)'.
+\]
+所以 \(F^2=e^x/(1+x)+C\)。代入 \(F(0)=1\) 得 \(C=0\)。
+再由正值条件选取正根 \(F=e^{x/2}/\sqrt{1+x}\)，故
+\[
+\boxed{f(x)=F'(x)=\frac{xe^{x/2}}{2(1+x)^{3/2}}},\qquad x\ge0.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(12)}{126}
+设 \(\displaystyle f'(\ln x)=\begin{cases}1,&0<x\le1,\\x,&x>1,\end{cases}\) 求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\ln x\)，则 \(x=e^t\)，题意等价于
+\[
+f'(t)=\begin{cases}1,&t\le0,\\e^t,&t>0.\end{cases}
+\]
+分别积分并利用 \(f\) 在 \(0\) 处可导、因而连续，得
+\[
+\boxed{f(x)=\begin{cases}x+C,&x\le0,\\e^x+C-1,&x>0.\end{cases}}
+\]
+两侧导数在 \(0\) 均为 \(1\)，所以拼接确实可导。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(13)(1)}{126}
+计算 \(\displaystyle\int_0^{\pi/2}\frac{\sin^3x}{\sin^3x+\cos^3x}\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x\mapsto\pi/2-x\)，积分变为
+\(\int_0^{\pi/2}\cos^3x/(\sin^3x+\cos^3x)\,dx\)。
+两式相加为 \(\pi/2\)，所以 \(\boxed{I=\pi/4}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(13)(2)}{126}
+计算 \(\displaystyle\int_0^{\pi/2}\frac{dx}{1+\tan^{\sqrt2}x}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(0<x<\pi/2\) 令 \(x\mapsto\pi/2-x\)，得到
+\[
+I=\int_0^{\pi/2}\frac{\tan^{\sqrt2}x}{1+\tan^{\sqrt2}x}\,dx.
+\]
+两式相加，积分为 \(\pi/2\)，故 \(\boxed{I=\pi/4}\)。
+两端的广义值有界，可按端点极限解释。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(14)}{126}
+设 \(\displaystyle f(x)=\int_1^x e^{t^2}\,dt\)，求
+\(\displaystyle\int_0^1x^2f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+由微积分基本定理 \(f'=e^{x^2}\) 且 \(f(1)=0\)，分部积分得
+\[
+I=\left[\frac{x^3f(x)}3\right]_0^1-\frac13\int_0^1x^3e^{x^2}\,dx
+=-\frac16\int_0^1ue^u\,du.
+\]
+因 \(\int_0^1ue^u\,du=1\)，故 \(\boxed{I=-1/6}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(15)}{126}
+设 \(\displaystyle\int_0^2 f(x)\,dx=4,\ f'(2)=1,\ f(2)=2\)，求
+\(\displaystyle\int_0^1x^2 f''(2x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+按题中定积分为通常的黎曼积分理解。假定 $f$ 在 $[0,2]$ 二阶可导并且题中积分存在。
+令 $u=2x$，所求为 $\frac18\int_0^2 u^2f''(u)\,du$。
+构造
+\[
+H(u)=u^2f'(u)-2uf(u)+2\int_0^u f(t)\,dt.
+\]
+直接求导得到 $H'(u)=u^2f''(u)$，由牛顿--莱布尼茨公式
+\[
+I=\tfrac18[H(2)-H(0)]
+ =\tfrac18\left[4f'(2)-4f(2)+2\int_0^2 f(u)\,du\right]=\boxed{\frac12}.
+\]
+这里无需另加 $f''$ 连续的条件；题中积分的存在性即可用于该公式。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(16)}{126}
+设 \(f\) 连续，且 \(\displaystyle\int_0^x t f(x-t)\,dt=1-\cos x\)，求
+\(\displaystyle\int_0^{\pi/2}f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+置 \(u=x-t\)，左侧为 \(G(x)=\int_0^x(x-u)f(u)\,du\)。
+连续性保证 \(G'(x)=\int_0^x f(u)\,du\)、\(G''(x)=f(x)\)。
+题给 \(G=1-\cos x\)，故 \(f(x)=\cos x\)（\(x\ge0\)），
+\[
+\boxed{\int_0^{\pi/2}f(x)\,dx=1}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(17)(1)}{126}
+计算反常积分 \(\displaystyle\int_0^2\frac{dx}{\sqrt{2x-x^2}}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=x-1\)，积分为 \(\int_{-1}^1dt/\sqrt{1-t^2}\)。
+两个端点的奇性均为可积的平方根型，故
+\(\boxed{I=[\arcsin t]_{-1}^1=\pi}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(17)(2)}{126}
+计算反常积分 \(\displaystyle\int_{1/2}^{3/2}\frac{dx}{\sqrt{|x-x^2|}}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x=1\) 分段，左右均为可积的平方根奇性：
+\[
+I=\int_{1/2}^1\frac{dx}{\sqrt{x(1-x)}}
++\int_1^{3/2}\frac{dx}{\sqrt{x(x-1)}}.
+\]
+第一项令 \(x=\sin^2t\)，得 \(\pi/2\)。
+第二项令 \(x=\cosh^2t\)，得
+\(2\operatorname{arcosh}\sqrt{3/2}
+=2\ln((\sqrt3+1)/\sqrt2)\)。
+因此
+\[
+\boxed{I=\frac\pi2+2\ln\frac{\sqrt3+1}{\sqrt2}}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(17)(3)}{126}
+计算反常积分 \(\displaystyle\int_2^{+\infty}
+\frac{dx}{(x-1)^5\sqrt{x^2-2x}}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x-1\ge1\)，则 \(\sqrt{x^2-2x}=\sqrt{u^2-1}\)。
+再令 \(u=\sec t\)（\(0\le t<\pi/2\)），得
+\[
+I=\int_1^\infty\frac{du}{u^5\sqrt{u^2-1}}
+=\int_0^{\pi/2}\cos^4t\,dt
+=\boxed{\frac{3\pi}{16}}.
+\]
+两端均收敛，故换元及极限合法。
+在 $x=2$ 的右邻域，原被积函数为 $O((x-2)^{-1/2})$。在无穷远处，被积函数为 $O(x^{-6})$。对截断区间先换元，再取两端极限即可。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第127页}
+
+
+% <<< SOURCE chapters/高等数学/155-提高篇积分学-解答7至17物理126页.tex
+% >>> SOURCE chapters/高等数学/157-提高篇积分学-解答18至25物理127页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理127页解答18--25：十个原印题目/小问，原图核对。
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页127
+% 原归档小节：提高篇第四章：一元函数积分学——周期平均与积分不等式（物理127页）
+\problem{高数·提高篇·第四章·解答(18)(1)}{127}
+设 \(S(x)=\int_0^x|\cos t|dt\)，证明：当 \(n\pi\le x<(n+1)\pi\)
+（\(n\) 为非负整数）时，\(2n\le S(x)<2(n+1)\)。
+\end{tcolorbox}
+\begin{solution}
+$|\cos t|$ 的周期为 $\pi$，在 $[0,\pi]$ 的积分为 $2\int_0^{\pi/2}\cos t\,dt=2$。所以
+\[
+S(x)=2n+\int_{n\pi}^{x}|\cos t|\,dt.
+\]
+余项非负。因为 $x<(n+1)\pi$，区间 $[x,(n+1)\pi]$ 里存在一段正长度子区间使 $|\cos t|>0$，故余项严格小于 $\int_{n\pi}^{(n+1)\pi}|\cos t|\,dt=2$。于是 $2n\le S(x)<2(n+1)$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(18)(2)}{127}
+沿用 \(S(x)=\int_0^x|\cos t|dt\)，求 \(\lim_{x\to+\infty}S(x)/x\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(n=\lfloor x/\pi\rfloor\)，由上题及 \(n\pi\le x<(n+1)\pi\)，
+对 \(n\ge1\) 有
+\[
+\frac{2n}{(n+1)\pi}\le\frac{S(x)}x\le\frac{2(n+1)}{n\pi}.
+\]
+两端趋于 \(2/\pi\)，故极限为 \(\boxed{2/\pi}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(19)}{127}
+设 \(f\) 在 \([0,+\infty)\) 连续、非负，以 \(T>0\) 为周期。
+证明
+\(\displaystyle\lim_{x\to+\infty}\frac{\int_0^xf(t)dt}{x}
+=\frac1T\int_0^Tf(t)dt\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(A=\int_0^Tf(t)dt\)，写 \(x=nT+r\)（\(0\le r<T\)）。
+周期性给出 \(\int_0^xf=nA+\int_0^rf\)。
+连续性保证余项在 \(r\in[0,T]\) 时有界，
+又 \(n/x\to1/T\)，故两边除以 \(x\) 后极限为 \(A/T\)。
+非负条件不是必要条件，但这里保留原题设定。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(20)}{127}
+设 \(f\) 在 \([0,1]\) 连续，\(f(0)=0\)，\(\int_0^1f(x)dx=0\)。
+证明存在 \(\xi\in(0,1)\)，使 \(\int_0^\xi f(x)dx=\xi f(\xi)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(G(x)=\int_0^xf(t)dt\)，在 \(x>0\) 时置 \(H(x)=G(x)/x\)，
+并令 \(H(0)=f(0)=0\)。
+因 \(\lim_{x\to0+}G(x)/x=f(0)\)，故 \(H\) 在 \([0,1]\) 连续，
+在 \((0,1)\) 可导，且 \(H(0)=H(1)=0\)。
+由罗尔定理，存在 \(\xi\in(0,1)\) 使
+\[
+0=H'(\xi)=\frac{\xi f(\xi)-\int_0^\xi f(t)dt}{\xi^2},
+\]
+即所求。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(21)(1)}{127}
+设 \(f\) 在 \((-a,a)\) 连续（\(a>0\)），且 \(f'(0)=2\)。
+证明对 \(0<x<a\)，存在 \(0<\theta<1\) 使
+\[
+\int_0^xf(t)dt+\int_0^{-x}f(t)dt
+=x[f(\theta x)-f(-\theta x)].
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $h(t)=f(t)-f(-t)$。经 $t\mapsto-t$ 换元，左侧为 $\int_0^x h(t)\,dt$。记 $m,M$ 分别为 $h$ 在 $[0,x]$ 的最小值与最大值。
+因为 $h'(0)=2f'(0)=4$，$h$ 在该区间上不是常数。连续性保证 $h>m$ 与 $h<M$ 各在一段正长度区间上成立，故
+\[
+m<\frac1x\int_0^x h(t)\,dt<M.
+\]
+取到最小值和最大值的两点之间，由介值定理存在 $\eta\in(0,x)$ 使 $h(\eta)$ 等于上式中间的平均值。令 $\theta=\eta/x$，即得结论。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(21)(2)}{127}
+在上题条件下求 \(\lim_{x\to0+}\theta\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(f'(0)=2\)，当 \(t\to0\) 时
+\(f(t)-f(-t)=4t+o(t)\)。
+余项在 \(0\le t\le x\) 上可统一估计为 \(\varepsilon(x)t\)，
+其中 \(\varepsilon(x)\to0\)。所以
+\[
+\frac1x\int_0^x[f(t)-f(-t)]dt=2x+o(x).
+\]
+而 \(f(\theta x)-f(-\theta x)=4\theta x+o(x)\)（\(0<\theta<1\)），
+由上一小问的等式得 \(4\theta x+o(x)=2x+o(x)\)，
+故 \(\boxed{\lim_{x\to0+}\theta=1/2}\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(22)}{127}
+设 \(a_n=\int_0^{\pi/4}\tan^nx\,dx\)（\(n\ge2\)），证明
+\(\frac1{2(n+1)}<a_n<\frac1{2(n-1)}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=\tan x\)，得 \(a_n=\int_0^1t^n/(1+t^2)dt\)。
+由 \(1/(1+t^2)>1/2\)（\(0<t<1\)）得下界。
+又
+\[
+a_n+a_{n-2}=\int_0^1t^{n-2}dt=\frac1{n-1}.
+\]
+在 \(0<t<1\) 上 \(t^n<t^{n-2}\)，故 \(a_n<a_{n-2}\)，
+从而 \(2a_n<1/(n-1)\)，得到上界。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(23)}{127}
+设 \(f\) 在实数域有定义，且 \(|f(x)-f(y)|\le|x-y|\)。
+证明
+\[
+\left|\int_a^bf(x)dx-(b-a)f(a)\right|\le\frac12(b-a)^2.
+\]
+\end{tcolorbox}
+\begin{solution}
+由题设，$f$ 满足利普希茨条件，因而连续。对任意 $a,b$，
+\[
+\left|\int_a^b f(x)\,dx-(b-a)f(a)\right|
+\le\int_{\min(a,b)}^{\max(a,b)}|f(x)-f(a)|\,dx
+\le\int_{\min(a,b)}^{\max(a,b)}|x-a|\,dx
+=\tfrac12(b-a)^2 .
+\]
+这同时涵盖反向积分与 $a=b$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(24)}{127}
+设 \(f\) 在 \([0,1]\) 连续，\(0<m\le f(x)\le M\)，证明
+\[
+\left(\int_0^1\frac{dx}{f(x)}\right)\left(\int_0^1f(x)dx\right)
+\le\frac{(m+M)^2}{4mM}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 \((M-f)(f-m)\ge0\)，得 \(f+mM/f\le m+M\)。
+记 \(A=\int_0^1f(x)dx\)、\(B=\int_0^1dx/f(x)\)，
+积分得 \(A+mMB\le m+M\)。
+再由算术—几何平均不等式
+\(2\sqrt{mMAB}\le A+mMB\)，
+平方整理得到 \(AB\le(m+M)^2/(4mM)\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(25)}{127}
+设 \(f\) 在 \([a,b]\) 连续且单调增加，证明
+\(\int_a^bxf(x)dx\ge\frac{a+b}{2}\int_a^bf(x)dx\)。
+\end{tcolorbox}
+\begin{solution}
+由于 \((x-y)(f(x)-f(y))\ge0\)（\(x,y\in[a,b]\)），
+对正方形 \([a,b]^2\) 积分并展开，得到
+\[
+0\le\int_a^b\!\int_a^b(x-y)(f(x)-f(y))\,dx\,dy
+=2(b-a)\int_a^bxf(x)dx-(b^2-a^2)\int_a^bf(x)dx.
+\]
+当 \(a<b\) 时除以 \(2(b-a)\) 即得结论。
+当 $a=b$ 时两侧均为零。若 $a<b$ 且 $f$ 不恒定，由连续性可找到正面积的矩形子域，使 $x>y$ 与 $f(x)>f(y)$ 同时成立，因此不等式严格。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/157-提高篇积分学-解答18至25物理127页.tex
+% >>> SOURCE chapters/高等数学/156-提高篇积分学-解答26至32物理127页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理127页解答26--32，逐题独立严格证明。
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页127
+% 原归档小节：提高篇第四章：一元函数积分学——积分估计（物理127页）
+\problem{高数·提高篇·第四章·解答(26)}{127}
+设 \(f\) 在 \((0,+\infty)\) 连续且单调减少。证明对正整数 \(n\) 有
+\[
+\int_1^{n+1}f(x)\,dx\le\sum_{k=1}^nf(k)
+\le f(1)+\int_1^nf(x)\,dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+当 \(x\in[k,k+1]\) 时，\(f(x)\le f(k)\)，
+所以 \(\int_k^{k+1}f(x)dx\le f(k)\)，对 \(k=1,\ldots,n\) 求和得左界。
+当 \(x\in[k-1,k]\) 时，\(f(x)\ge f(k)\)，
+所以 \(f(k)\le\int_{k-1}^kf(x)dx\)，对 \(k=2,\ldots,n\) 求和，
+再加 \(f(1)\) 得右界。证明无需 \(f\) 非负。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(27)}{127}
+设 \(f\) 在 \([0,1]\) 连续且单调减少，证明当 \(0<k<1\) 时
+\(\int_0^kf(x)dx\ge k\int_0^1f(x)dx\)。
+\end{tcolorbox}
+\begin{solution}
+单调性给出
+\(\int_0^kf(x)dx\ge kf(k)\)，
+\(\int_k^1f(x)dx\le(1-k)f(k)\)。
+故
+\[
+(1-k)\int_0^kf(x)dx\ge k(1-k)f(k)
+\ge k\int_k^1f(x)dx.
+\]
+移项即得。即使 \(f\) 有负值，推理仍成立。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(28)}{127}
+设 \(f\) 有界、\(f'\) 连续，且对所有实数 \(x\) 有
+\(|f(x)+f'(x)|\le1\)。证明 \(|f(x)|\le1\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(g(x)=f(x)+f'(x)\)，则 \(|g|\le1\)，
+\((e^xf(x))'=e^xg(x)\)。
+对 \(R>-x\) 在 \([-R,x]\) 积分，得到
+\[
+f(x)=e^{-x-R}f(-R)+\int_{-R}^xe^{t-x}g(t)\,dt.
+\]
+\(f\) 有界，故 \(R\to\infty\) 时第一项趋于零；于是
+\[
+|f(x)|\le\int_{-\infty}^xe^{t-x}|g(t)|dt
+\le\int_{-\infty}^xe^{t-x}dt=1.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(29)}{127}
+设 \(f'\) 在 \([0,1]\) 连续且 \(|f'(x)|\le M\)，证明
+\[
+\left|\int_0^1f(x)dx-\frac1n\sum_{k=1}^nf(k/n)\right|
+\le\frac{M}{2n}.
+\]
+\end{tcolorbox}
+\begin{solution}
+对 \(x\in[(k-1)/n,k/n]\)，微分中值定理给出
+\(|f(x)-f(k/n)|\le M(k/n-x)\)。
+把积分拆为 \(n\) 个小区间并逐项估计，得到
+\[
+\left|\int_0^1f-\frac1n\sum_{k=1}^nf(k/n)\right|
+\le M\sum_{k=1}^n\int_{(k-1)/n}^{k/n}(k/n-x)dx
+=\frac{M}{2n}.
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(30)}{127}
+设 \(f\) 在 \([0,a]\) 一阶连续可导，\(f(0)=0\)，
+\(M=\max_{0\le x\le a}|f'(x)|\)。证明
+\(\left|\int_0^af(x)dx\right|\le a^2M/2\)。
+\end{tcolorbox}
+\begin{solution}
+微积分基本定理与 \(f(0)=0\) 给出
+\[
+|f(x)|=\left|\int_0^xf'(t)dt\right|\le Mx.
+\]
+因此
+\(\left|\int_0^af(x)dx\right|\le\int_0^a|f(x)|dx
+\le M\int_0^axdx=a^2M/2\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(31)}{127}
+设 \(f'\) 在 \([0,1]\) 连续且 \(f(1)-f(0)=1\)，证明
+\(\int_0^1[f'(x)]^2dx\ge1\)。
+\end{tcolorbox}
+\begin{solution}
+由微积分基本定理 \(\int_0^1f'(x)dx=1\)。
+柯西—施瓦茨不等式给出
+\[
+1=\left(\int_0^1f'(x)\cdot1\,dx\right)^2
+\le\left(\int_0^1[f'(x)]^2dx\right)\left(\int_0^11^2dx\right),
+\]
+即所求。等号成立当且仅当 \(f'(x)\equiv1\)。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(32)}{127}
+设 \(f\) 在 \([a,b]\) 连续可导，且 \(f(a)=0\)，证明
+\[
+\int_a^bf^2(x)dx\le\frac{(b-a)^2}{2}\int_a^b[f'(x)]^2dx.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 \(f(x)=\int_a^xf'(t)dt\) 及柯西—施瓦茨不等式，
+\[
+f^2(x)\le(x-a)\int_a^x[f'(t)]^2dt
+\le(x-a)\int_a^b[f'(t)]^2dt.
+\]
+对 \(x\in[a,b]\) 积分得
+\[
+\int_a^bf^2(x)dx\le
+\left(\int_a^b(x-a)dx\right)\int_a^b[f'(t)]^2dt
+=\frac{(b-a)^2}{2}\int_a^b[f'(t)]^2dt.
+\]
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/156-提高篇积分学-解答26至32物理127页.tex
+% >>> SOURCE chapters/高等数学/158-提高篇积分学-解答33至46精选物理127至128页.tex
+% !TeX encoding = UTF-8
+
+% 来源：010-提高篇第四章-一元函数积分学-不定积分-物理126页.tex，源PDF物理页127
+% 原归档小节：提高篇第四章：一元函数积分学——积分不等式与几何物理应用（物理127—128页）
+\problem{高数·提高篇·第四章·解答(33)}{127--128}
+设 \(f\in C^1[a,b]\)，\(f(a)=f(b)=0\)。证明当 \(a<x<b\) 时，\(\displaystyle |f(x)|\le\frac12\int_a^b|f'(t)|\,dt\)。
+\end{tcolorbox}
+\begin{solution}
+由两端零边界条件，\(|f(x)|\le\int_a^x|f'|=:A\)，又 \(|f(x)|\le\int_x^b|f'|=:B\)。因此 \(2|f(x)|\le A+B=\int_a^b|f'|\)。原题起于物理127页，待证不等式续于128页，已合并核对。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第128页}
+
+\problem{高数·提高篇·第四章·解答(34)}{128}
+设 \(f\in C^1[a,b]\)。证明 \(\displaystyle\max_{a\le x\le b}|f(x)|\le\left|\frac1{b-a}\int_a^bf(t)\,dt\right|+\int_a^b|f'(t)|\,dt\)，其中 \(a<b\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(m=(b-a)^{-1}\int_a^bf(t)dt\)。任取 \(x\in[a,b]\)，由微积分基本定理，
+\[
+|f(x)-m|\le\frac1{b-a}\int_a^b|f(x)-f(t)|dt
+\le\frac1{b-a}\int_a^b\!\int_a^b|f'(s)|ds\,dt
+=\int_a^b|f'(s)|ds.
+\]
+结合 \(|f(x)|\le|m|+|f(x)-m|\) 并取最大值即得。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(35)}{128}
+设 \(f\) 在 \([0,1]\) 上二阶可导，且 \(f''(x)<0\)。证明 \(\displaystyle\int_0^1f(x^2)\,dx\le f(1/3)\)。
+\end{tcolorbox}
+\begin{solution}
+记 $c=1/3$。由 $f''<0$ 与中值定理，$f'$ 严格递减。对任意 $t\in[0,1]$ 且 $t\ne c$，设 $\eta$ 位于 $t,c$ 之间，使 $f(t)-f(c)=f'(\eta)(t-c)$。
+当 $t>c$ 时 $f'(\eta)<f'(c)$；当 $t<c$ 时 $f'(\eta)>f'(c)$，但 $t-c<0$。因此两种情形均有
+\[
+f(t)<f(c)+f'(c)(t-c).
+\]
+取 $t=x^2$ 并对 $x\in[0,1]$ 积分。线性项积分为零，且除 $x=1/\sqrt3$ 外点态不等式严格，所以 $\int_0^1 f(x^2)\,dx<f(1/3)$，从而得到题设弱不等式。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(36)}{128}
+设 \(f\) 在 \([0,2]\) 上二阶可导，且 \(f''(x)>0\)。证明 \(\displaystyle\int_0^2f(x)\,dx>2f(1)\)。
+\end{tcolorbox}
+\begin{solution}
+对 $x\in[0,1)$ 分别在 $[x,1]$、$[1,2-x]$ 用中值定理，存在 $x<\xi<1<\eta<2-x$，使
+\[
+f(1)-f(x)=(1-x)f'(\xi),\qquad
+f(2-x)-f(1)=(1-x)f'(\eta).
+\]
+由 $f''>0$，$f'$ 严格递增，故 $f(x)+f(2-x)>2f(1)$。对 $x\in[0,1]$ 积分，利用差函数连续且在 $[0,1)$ 严格为正，即得
+\[
+\int_0^2 f(x)\,dx=\int_0^1[f(x)+f(2-x)]\,dx>2f(1).
+\]
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(37)}{128}
+设 \(f\) 在 \([a,b]\) 上二阶可导，\(f''(x)\ge0\)。证明
+\[
+(b-a)f\left(\frac{a+b}{2}\right)\le\int_a^bf(x)dx\le\frac{b-a}{2}[f(a)+f(b)].
+\]
+\end{tcolorbox}
+\begin{solution}
+由凸性，
+\(f((a+b)/2)\le[f(a+t(b-a))+f(b-t(b-a))]/2\)。
+对 \(t\in[0,1]\) 积分得左式。另一方面凸函数不超过端点连线，
+\(f(a+t(b-a))\le(1-t)f(a)+tf(b)\)，再积分并乘 \(b-a\) 得右式。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(38)}{128}
+设 \(f\in C[0,1]\) 且 \(f(x)>0\)。证明 \(\displaystyle\ln\int_0^1f(x)\,dx\ge\int_0^1\ln f(x)\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+记 $A=\int_0^1 f(x)\,dx>0$。对 $t>0$，令 $q(t)=t-1-\ln t$，其导数为 $1-1/t$，所以 $q$ 在 $t=1$ 取得唯一最小值 $0$。
+取 $t=f(x)/A$ 并积分，得到
+\[
+\int_0^1\ln f(x)\,dx-\ln A
+\le\int_0^1\left(\frac{f(x)}A-1\right)\,dx=0.
+\]
+等号成立当且仅当连续非负函数 $q(f(x)/A)$ 恒为零，也就是 $f\equiv A$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(39)(1)}{128}
+区域 \(D\) 由曲线 \(y=x^2e^{-2x}\ (x\ge0)\) 与 \(x\) 轴围成，求面积。
+\end{tcolorbox}
+\begin{solution}
+曲线非负且趋于零，面积为 $I_2(2)$，其中
+\[
+I_n(\lambda)=\int_0^\infty x^n e^{-\lambda x}\,dx,\qquad \lambda>0.
+\]
+在 $[0,R]$ 上分部积分，再令 $R\to\infty$。由于 $R^n e^{-\lambda R}\to0$，且 $n\ge1$ 时 $0^n=0$，所以 $I_n(\lambda)=nI_{n-1}(\lambda)/\lambda$。以 $I_0(\lambda)=1/\lambda$ 为起点，得到 $I_n(\lambda)=n!/\lambda^{n+1}$，故所求面积是 $\boxed{2!/2^3=1/4}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(39)(2)}{128}
+沿用区域 \(D:\ 0\le y\le x^2e^{-2x},\ x\ge0\)，求其绕 \(x\) 轴旋转所得体积。
+\end{tcolorbox}
+\begin{solution}
+由圆盘法，
+\[
+V=\pi\int_0^\infty x^4e^{-4x}dx
+=\pi\frac{4!}{4^5}=\boxed{\frac{3\pi}{128}}.
+\]
+对 $[0,R]$ 上对应的有限旋转体先用圆盘法，再令 $R\to\infty$，截面积所给的非负积分收敛。所用积分公式来自上一小问的分部积分递推。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(40)}{128}
+求星形线 \(x^{2/3}+y^{2/3}=1\) 绕 \(x\) 轴旋转所成几何体体积（实数 \(2/3\) 次幂理解为立方根的平方）。
+\end{tcolorbox}
+\begin{solution}
+对 $|x|\le1$，旋转体的截面为圆盘，半径平方为 $(1-|x|^{2/3})^3$。利用关于 $y$ 轴的对称性，展开立方后逐项积分：
+\[
+\begin{aligned}
+V&=2\pi\int_0^1(1-3x^{2/3}+3x^{4/3}-x^2)\,dx\\
+ &=2\pi\left(1-\frac95+\frac97-\frac13\right)=\boxed{\frac{32\pi}{105}} .
+\end{aligned}
+\]
+\end{solution}
+
+
+
+
+% <<< SOURCE chapters/高等数学/158-提高篇积分学-解答33至46精选物理127至128页.tex
+% >>> SOURCE chapters/高等数学/159-提高篇多元微分-填空1至10物理128至129页.tex
+% !TeX encoding = UTF-8
+
+% 来源：012-提高篇第九章-无穷级数解答5-物理141页.tex，源PDF物理页128
+% 原归档小节：历史漏题回补：交域面积与旋转体（原PDF物理128页）
+\problem{高数·提高篇·第四章·解答(41)(1)}{128}
+设直线 \(y=ax\) 与抛物线 \(y=x^2\) 所围成的图形面积为 \(S_1\)，它们与直线 \(x=1\) 所围成的图形面积为 \(S_2\)，且 \(a<1\)。确定 \(a\)，使 \(S_1+S_2\) 最小，并求出最小值。
+\end{tcolorbox}
+\begin{solution}
+交点横坐标为 $0,a$。当 $0<a<1$ 时，$S_1$ 与 $S_2$ 分别对应 $[0,a]$ 和 $[a,1]$，
+故
+\[
+S_1+S_2=\int_0^a(ax-x^2)\,dx+\int_a^1(x^2-ax)\,dx
+=\frac13-\frac a2+\frac{a^3}{3}.
+\]
+导数为 $a^2-1/2$，在 $a=1/\sqrt2$ 左负右正，故此处取得
+$\boxed{\frac13-\frac1{3\sqrt2}}$。
+
+若 $a\le0$，与直线 $x=1$ 相邻的有界区域已包含横坐标在 $[0,1]$ 上两曲线之间的全部面积，
+故无论是否在 $S_2$ 中合计 $x\in[a,0]$ 的另一块区域，总面积都至少为
+$\int_0^1(x^2-ax)\,dx=1/3-a/2\ge1/3$。其中 $a=0$ 时可将 $S_1$ 按退化区域面积0理解。
+因此在题设范围内最优参数唯一，为 $\boxed{a=1/\sqrt2}$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(41)(2)}{128}
+承上题，当 \(S_1+S_2\) 最小时，将所对应的平面图形绕 \(x\) 轴旋转一周，求旋转体体积。
+\end{tcolorbox}
+\begin{solution}
+取 \(a=1/\sqrt2\)，两个区域均在 \(x\ge0\) 且上下函数非负，旋转后分别使用圆环截面：
+\[
+\begin{aligned}
+V&=\pi\int_0^a\bigl((ax)^2-x^4\bigr)\,dx
++\pi\int_a^1\bigl(x^4-(ax)^2\bigr)\,dx\\
+&=\pi\left(\frac15-\frac{a^2}{3}+\frac{4a^5}{15}\right)
+=\boxed{\frac{\pi(1+\sqrt2)}{30}}\quad(\text{立方长度单位}).
+\end{aligned}
+\]
+注意 \(0<x<a\) 时直线在抛物线上方，\(a<x<1\) 时次序反转，不能对整个区间只用一个固定外半径。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(42)}{128}
+求椭圆 \(\displaystyle x^2/a^2+y^2/b^2=1\) 与椭圆
+\(\displaystyle x^2/b^2+y^2/a^2=1\) 所围成的公共部分面积（\(a,b>0\)）。
+\end{tcolorbox}
+\begin{solution}
+设 $a\ge b>0$。若 $a=b$，交域为半径 $a$ 的圆盘。以下设 $a>b$。
+在第一象限，公共区域横坐标范围为 $[0,b]$，上界是 $b\sqrt{1-x^2/a^2}$ 和 $a\sqrt{1-x^2/b^2}$ 中的较小者。
+两者相交于 $x=y=h=ab/\sqrt{a^2+b^2}$。在 $x=0$ 第一条较低，在 $x=b$ 第二条较低，且相交仅此一次。故
+\[
+\frac A4=\int_0^h b\sqrt{1-x^2/a^2}\,dx+\int_h^b a\sqrt{1-x^2/b^2}\,dx .
+\]
+令 $\alpha=\arctan(b/a)$，则 $h/a=\sin\alpha$、$h/b=\cos\alpha$。分别换元 $x=a\sin t$ 与 $x=b\cos t$，得
+\[
+\frac A4=ab\int_0^\alpha\cos^2t\,dt+ab\int_0^\alpha\sin^2t\,dt=ab\alpha.
+\]
+最后利用对称性，$\boxed{A=4ab\arctan(\min(a,b)/\max(a,b))}$，公式在 $a=b$ 时也给出 $\pi a^2$。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(43)}{128}
+区域 \(D\) 由 \(y=\sqrt{2x-x^2}\) 与 \(x\) 轴围成，求绕直线 \(x=3\) 旋转所得体积。
+\end{tcolorbox}
+\begin{solution}
+区域是圆 \((x-1)^2+y^2\le1\) 的上半圆盘，面积 \(\pi/2\)，形心横坐标为 \(1\)。轴 \(x=3\) 在区域外，故帕普斯定理给出
+\(V=2\pi(3-1)(\pi/2)=\boxed{2\pi^2}\)。
+也可由圆柱壳积分 \(2\pi\int_0^2(3-x)\sqrt{2x-x^2}\,dx\) 核验。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(44)}{128}
+一半椭圆形闸门，宽为 \(4\) 米，高为 \(1\) 米，水高度到闸门顶部，求水对闸门的压力。
+\end{tcolorbox}
+\begin{solution}
+按原印“半椭圆形、宽4米、高1米”的通常垂直安放图形，下边为长轴（宽4），顶点位于水面（高1）。令竖直向上为 \(y\)，底边 \(y=0\)，顶部 \(y=1\)，则半椭圆截宽
+\(w(y)=4\sqrt{1-y^2}\)；深度为 \(h(y)=1-y\)。
+由静水压强 \(p=\rho gh\)，微元力 \(dF=\rho g(1-y)w(y)\,dy\)，从而
+\[
+F=4\rho g\int_0^1(1-y)\sqrt{1-y^2}\,dy
+=4\rho g\left(\frac{\pi}4-\frac13\right)
+=\boxed{\rho g\left(\pi-\frac43\right)}.
+\]
+若取 \(\rho=1000\,{\rm kg/m^3}\)、\(g=9.8\,{\rm m/s^2}\)，则
+\(\boxed{F=9800(\pi-4/3)\ {\rm N}}\)。
+此题未明示水密度和重力加速度数值，保留 \(\rho g\) 是严格结果；以上数值采用常用水参数。
+若半椭圆闸门按水平长轴在上、椭圆顶点朝下安放，令 $y$ 表水面下的深度，则宽度为 $4\sqrt{1-y^2}$，此时 $F=4\rho g\int_0^1 y\sqrt{1-y^2}\,dy=4\rho g/3$。原题无图，安放方向关系到数值。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(45)}{128}
+打桩机每锤做功相等，土壤对桩的阻力与入土深度成正比，系数 \(k>0\)。第一锤使桩入土 \(1\) 米，求第二锤使桩继续进入土壤的深度。
+\end{tcolorbox}
+\begin{solution}
+阻力 \(F(x)=kx\)。第一锤做功 \(W=\int_0^1kx\,dx=k/2\)。若第二锤结束时总深度 \(d>1\)，则
+\[
+\int_1^dkx\,dx=\frac{k}{2}(d^2-1)=\frac{k}{2},
+\quad d=\sqrt2.
+\]
+所以第二锤新增深度是 \(\boxed{\sqrt2-1\ \mathrm m}\)，而非 \(\sqrt2\) 米。
+\end{solution}
+
+
+\problem{高数·提高篇·第四章·解答(46)}{128}
+井深 \(30\,\mathrm m\)，抓斗自重 \(400\,\mathrm N\)，缆绳每米重 \(50\,\mathrm{N/m}\)，泥初重 \(2000\,\mathrm N\)。以 \(3\,\mathrm{m/s}\) 匀速提升，泥以 \(20\,\mathrm{N/s}\) 漏出。求克服重力的功。
+\end{tcolorbox}
+\begin{solution}
+设已提升 \(x\) 米，历时 \(x/3\) 秒。剩余缆绳长 \(30-x\) 米，泥重 \(2000-20x/3\) 牛，故总负载
+\[
+F(x)=400+50(30-x)+2000-\frac{20x}{3}
+=3900-\frac{170x}{3}.
+\]
+上升 \(30\) 米需 \(10\) 秒，泥重仍为正。做功
+\[
+W=\int_0^{30}F(x)\,dx=3900\cdot30-\frac{170}{3}\cdot\frac{30^2}{2}
+=\boxed{91500\ \mathrm J}.
+\]
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/223-历史缺项严审-积分学解答41与42物理128页.tex
+% >>> SOURCE chapters/高等数学/224-历史缺项严审-三重积分解答3物理138至139页.tex
+% !TeX encoding = UTF-8
+% 原书扫描PDF物理138页底—139页顶：提高篇第八章解答3跨页题。

@@ -1,0 +1,230 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学一第三套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学一 · 第三套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学一\enspace·\enspace 第三套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{数列 $a_n=\cos(\ln n)$（$n\ge1$）。下列结论正确的是}
+\choice{$a_n\to0$}{$a_n$ 不收敛，且有子列分别趋于 $1,-1$}{$a_n$ 单调递减}{$a_n$ 无收敛子列}
+\medskip
+\question{2}{曲面 $z=x^2+xy+y^2$ 的切平面同时经过点 $(1,0,0)$ 和 $(0,1,0)$。符合条件的不同切平面共有}
+\choice{0个}{1个}{3个}{2个}
+\medskip
+\question{3}{设 $C$ 为从 $(0,0)$ 到 $(1,2)$ 的任意分段光滑曲线。对实数 $a$，若积分 $\int_C(2xy+y^2)\dd x+(ax^2+2xy)\dd y$ 与路径无关，则该积分的值为}
+\choice{$6$}{$4$}{$2$}{$8$}
+\medskip
+\question{4}{方程 $y^{\prime}+y=2+\cos x$ 在实轴上恰有一个以 $2\pi$ 为周期的解。该解在 $[0,2\pi]$ 上的最大值为}
+\choice{$3$}{$2+\sqrt2$}{$2+1/\sqrt2$}{$5/2$}
+\medskip
+\question{5}{设 $A,B$ 为三阶实矩阵，$\det A=-2,\det B=3$。则
+\[
+\det\begin{pmatrix}A&B\\A&2B\end{pmatrix}=
+\]}
+\choice{$6$}{$-6$}{$-12$}{$0$}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{设三阶实矩阵 $A$ 有三个互异实特征值，实矩阵 $B$ 满足 $AB=BA$。下列结论一定成立的是}
+\choice{$B$ 可表示为 $c_0I+c_1A+c_2A^2$（$c_i\in\mathbb R$）}{$B$ 必为对称矩阵}{$B$ 必可逆}{$B$ 必有三个互异特征值}
+\medskip
+\question{7}{设两个同为 $m\times n$ 的实矩阵 $A,B$，方程组 $Ax=a$ 与 $Bx=b$ 的解集相同且非空。则必有}
+\choice{$A=B$}{$a=b$}{$A+B$ 的秩等于 $A$ 的秩}{$A,B$ 的秩相等}
+\medskip
+\question{8}{从编号 $1,2,3,4,5$ 的五张卡片中等可能地不放回抽取三张，$X$ 为其中奇数卡片的张数，$Y$ 为中位数为奇数的指示变量。则 $\operatorname{Cov}(X,Y)$ 为}
+\choice{$0$}{$2/25$}{$1/5$}{$-2/25$}
+\medskip
+\question{9}{设 $X\sim N(0,1)$，独立的随机变量 $S$ 以概率 $1/3$ 取1，以概率 $2/3$ 取 $-1$。令 $Y=SX$，则}
+\choice{$Y$ 不服从正态分布}{$Y$ 与 $S$ 不独立}{$\operatorname{Cov}(X,Y)=0$}{$Y\sim N(0,1)$ 且 $Y$ 与 $S$ 独立}
+\medskip
+\question{10}{设 $X_1,\ldots,X_n$ 独立同分布，$EX_i=1,DX_i=4$，$\bar X_n$ 为样本均值，$\Phi$ 为标准正态分布函数。则
+\[
+\lim_{n\to\infty}P\left(|\bar X_n-1|\le\frac2{\sqrt n}\right)=
+\]}
+\choice{$\Phi(1)$}{$1-\Phi(1)$}{$2\Phi(1)-1$}{$2\Phi(2)-1$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{对 $r>0$，记
+\[
+M(r)=\max_{x^2+y^2=r^2}|\sin x\cos y-x|.
+\]
+则 $\displaystyle\lim_{r\to0^+}\frac{M(r)}{r^3}=$\ansline。}
+\bigskip
+\question{12}{反常积分 $\displaystyle\int_0^1\frac{\ln x}{(1+x)^2}\dd x=$\ansline。}
+\bigskip
+\question{13}{空间直线 $L_1:(x,y,z)=(t,t,0)$ 与 $L_2:(x,y,z)=(s,0,1+s)$（$s,t\in\mathbb R$）的距离为\par\noindent\ansline。}
+\bigskip
+\question{14}{立体 $\Omega=\{(x,y,z):x,y,z\ge0,\ z\le x+y,\ x+y+z\le1\}$ 的体积为\ansline。}
+\bigskip
+\question{15}{设 $A,B$ 均为三阶实矩阵，秩分别为1、2。将满足 $AX=0$ 且 $XB=0$ 的三阶实矩阵 $X$ 的全部元素看成9个未知数，则这个齐次线性方程组的基础解系含有的向量个数为\ansline。}
+\bigskip
+\question{16}{设 $X_1,\ldots,X_n$ 独立服从参数 $p$ 的伯努利分布（$0<p<1,n\ge2$），$\bar X$ 与 $S^2$ 分别为样本均值与无偏样本方差。则 $\operatorname{Cov}(\bar X,S^2)$ 等于\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $\lambda\in\mathbb R$，连续函数 $f:[0,1]\to\mathbb R$ 满足\[f(x)=\lambda\int_0^1\min\{x,t\}f(t)\dd t.\]\begin{enumerate}\item 在 $t=x$ 处分割定积分，利用变限积分求导，证明 $f$ 二阶连续可导，并求其满足的二阶常系数微分方程及 $f(0),f'(1)$。\item 求存在非零解的全部 $\lambda$，并写出相应非零解。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）令 $a_n=\int_0^\pi\sin^{2n}x\dd x$（$n=0,1,\ldots$）。\begin{enumerate}\item 证明 $a_{n+1}=\frac{2n+1}{2n+2}a_n$，且 $a_n\to0$。\item 求 $\displaystyle\sum_{n=0}^{\infty}\frac{a_n}{n+1}$，并写出截断到第 $N$ 项（含 $n=N$）的精确余项。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）设 $D=\{(x,y):x\ge y\ge0,\ 1\le x+y\le2\}$。\begin{enumerate}\item 将 $D$ 表示为先固定 $x$、再确定 $y$ 的积分区域；分段写出 $y$ 的上下限。\item 内层积分令 $u=x+y$，交换积分次序，求 $u$ 与 $x$ 的积分上下限。固定 $u$ 时，求 $w=x(u-x)$ 的取值范围及 $\mathrm dw/\mathrm dx$。\item 利用上述一元换元与累次积分计算 $\displaystyle\iint_D(x-y)(x+y)e^{xy}\dd x\dd y$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设圆锥侧面 $S$ 由 $z=\sqrt{x^2+y^2}$、$1\le z\le2$ 确定，面密度 $\rho(x,y,z)=z+x$。\begin{enumerate}\item 证明密度非负，求薄壳质量。\item 求薄壳质心坐标。\item 求薄壳绕 $z$ 轴的转动惯量。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $B=\operatorname{diag}(1,4,9)$，$A=\begin{pmatrix}2&2&0\\2&8&0\\0&0&36\end{pmatrix}$。\begin{enumerate}\item 求可逆矩阵 $P$，使 $P^TBP=I_3$、$P^TAP$ 为对角矩阵。\item 在约束 $x^TBx=1$ 下求 $x^TAx$ 的最大、最小值及全部取等向量。\item 另加约束 $x^TBp=0$，其中 $p=(0,0,1/3)^T$，重新求最大值及全部取等向量。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $X_1,\ldots,X_n$（$n\ge2$）相互独立，其中
+\[P(X_k=1)=\frac{k}{k+1},\qquad P(X_k=0)=\frac1{k+1}.\]
+记 $S_n=\sum_{k=1}^nX_k$。
+\begin{enumerate}
+\item 求 $P(S_n=n)$ 和 $P(S_n=n-1)$。
+\item 求 $E(S_n)$ 与 $D(S_n)$（允许用有限和表示），并证明 $E(S_n)/n\to1$、$D(S_n)\le n$。
+\item 利用切比雪夫不等式，证明任意 $\varepsilon>0$ 均有 $P(|S_n/n-1|\ge\varepsilon)\to0$；说明该结论与 $P(S_n=n)\to0$ 并不矛盾。
+\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&D&A&C&B&A&D&B&D&C\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$\sqrt2/6$&$-\ln2$&$1/\sqrt3$&$1/8$&$2$&$p(1-p)(1-2p)/n$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。取 $n_k=\lfloor e^{2k\pi}\rfloor$（$k\ge1$），则 $n_k/e^{2k\pi}\to1$，所以 $\ln n_k-2k\pi\to0$，$a_{n_k}\to1$。同理取 $m_k=\lfloor e^{(2k+1)\pi}\rfloor$，得 $a_{m_k}\to-1$。两列指标均严格递增。故原数列不收敛且有收敛子列；有界单调数列必收敛，故也不单调递减。}
+\medskip
+\answer{2}{\textbf{答案：}D。设切点为 $(a,b,a^2+ab+b^2)$，切平面方程为 $z=(2a+b)x+(a+2b)y-(a^2+ab+b^2)$。代入两点，得 $2a+b=a+2b=a^2+ab+b^2$，故 $a=b=t$ 且 $3t=3t^2$。仅有 $t=0,1$ 两个解，分别给出平面 $z=0$ 与 $z=3x+3y-3$，确实均满足条件且互不相同。}
+\medskip
+\answer{3}{\textbf{答案：}A。路径无关的必要条件为 $P_y=Q_x$，因为可在一条连接两端点的曲线上插入任意小矩形闭路（及往返连接线段），路径无关推出闭路积分为0；应用格林公式，其旋度的积分为0，连续性给出旋度恒为0。这里 $P_y=2x+2y,Q_x=2ax+2y$，故 $a=1$。此时被积表达式为 $\dd(x^2y+xy^2)$，也证明路径无关。端点代入得 $1^2\cdot2+1\cdot2^2=6$。}
+\medskip
+\answer{4}{\textbf{答案：}C。待定系数给出特解 $2+(\cos x+\sin x)/2$，通解为该特解加 $Ce^{-x}$。周期性要求 $C(e^{-2\pi}-1)=0$，故 $C=0$，周期解唯一。利用 $\cos x+\sin x=\sqrt2\cos(x-\pi/4)$，最大值为 $2+1/\sqrt2$，在 $x=\pi/4$ 取得。}
+\medskip
+\answer{5}{\textbf{答案：}B。对下方三行分别减去上方相应的三行，得到分块上三角矩阵 $\begin{pmatrix}A&B\\0&B\end{pmatrix}$，行列式不变，故其值为 $\det A\det B=-6$。}
+\medskip
+\answer{6}{\textbf{答案：}A。取 $A$ 的三个线性无关特征向量 $v_i$，对应互异实特征值 $\lambda_i$。由 $ABv_i=BAv_i=\lambda_i Bv_i$，每个方程组 $(A-\lambda_i I)x=0$ 的基础解系只含一个向量，否则与其余两个特征值的特征向量合起来将有至少四个线性无关的三维向量。因此 $Bv_i=b_iv_i$（允许 $b_i=0$）。方程组 $c_0+c_1\lambda_i+c_2\lambda_i^2=b_i$ 的系数行列式经初等行变换可得
+\[
+\begin{vmatrix}1&\lambda_1&\lambda_1^2\\1&\lambda_2&\lambda_2^2\\1&\lambda_3&\lambda_3^2\end{vmatrix}
+=(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)\ne0.
+\]
+故有唯一实解。令 $P=(v_1,v_2,v_3)$，则 $BP=(c_0I+c_1A+c_2A^2)P$，右乘 $P^{-1}$ 即得 A。取非对称的 $A=\begin{pmatrix}1&1&0\\0&2&0\\0&0&3\end{pmatrix}$、$B=A$ 排除选项 B；取 $B=0$ 排除 C、D。}
+\medskip
+\answer{7}{\textbf{答案：}D。任取共同解 $x_0$。将两个非齐次方程组的全部解分别减去 $x_0$，得到相同的齐次方程组解集。因此两齐次方程组的基础解系含相同个数的向量，即 $n-\operatorname{rank}A=n-\operatorname{rank}B$，故秩相等。取 $A=(1),B=(-1),a=1,b=-1$，共同解为 $x=1$，而 $A\ne B,a\ne b,\operatorname{rank}(A+B)=0$，故其余结论均不一定成立。}
+\medskip
+\answer{8}{\textbf{答案：}B。无序三元组共有 $\binom53=10$ 种且等可能。每张奇数卡片被抽中的概率为 $3/5$，故 $EX=9/5$。中位数为奇数只能为3，对应三元组为 $(1,3,4),(1,3,5),(2,3,4),(2,3,5)$；相应 $X$ 分别为 $2,3,1,2$。因此 $EY=4/10=2/5$，$E(XY)=8/10=4/5$，协方差为 $4/5-(9/5)(2/5)=2/25$。}
+\medskip
+\answer{9}{\textbf{答案：}D。给定 $S=1$ 或 $-1$，$Y$ 的分布均为标准正态（利用独立性与正态密度对称性），故任意 $y$ 及 $s=\pm1$ 均有 $P(Y\le y,S=s)=\Phi(y)P(S=s)$。因此 $Y$ 与 $S$ 独立且 $Y\sim N(0,1)$。又 $EX=EY=0$，$E(XY)=E(SX^2)=ES\cdot EX^2=-1/3$，故 C 不成立。}
+\medskip
+\answer{10}{\textbf{答案：}C。由独立同分布中心极限定理，标准化变量 $\sqrt n(\bar X_n-1)/2$ 的分布函数趋于 $\Phi$。所求概率对应标准化区间 $[-1,1]$，两端均为连续点，故极限为 $\Phi(1)-\Phi(-1)=2\Phi(1)-1$。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$\sqrt2/6$。令 $x=ru,y=rv$，其中 $u^2+v^2=1$。泰勒公式给出
+\[
+\sin(ru)\cos(rv)-ru=-r^3(u^3/6+uv^2/2)+O(r^5).
+\]
+由一元泰勒公式的余项估计，存在常数 $C>0$，当 $0<r\le1$ 时，对所有 $u^2+v^2=1$ 都有
+\[
+\left|\frac{|\sin(ru)\cos(rv)-ru|}{r^3}
+-\frac{|u|(3-2u^2)}6\right|\le Cr^2.
+\]
+若右侧所比较的函数最大值为 $G$，则对所有方向原函数均不超过 $G+Cr^2$；在使 $G$ 取到的方向上又至少为 $G-Cr^2$。所以 $G-Cr^2\le M(r)/r^3\le G+Cr^2$，由夹逼准则知极限为 $G$。令 $w=|u|\in[0,1]$，函数 $g(w)=w(3-2w^2)/6$ 的导数为 $(1-2w^2)/2$，故在 $w=1/\sqrt2$ 处取得最大值 $\sqrt2/6$。相应 $|v|=1/\sqrt2$，确为可行方向。不能只沿固定方向取极限而忽略最大值随 $r$ 变化。}
+\medskip
+\answer{12}{\textbf{答案：}$-\ln2$。在 $[\varepsilon,1]$ 上分部积分，选取原函数 $x/(1+x)$，得到 $[x\ln x/(1+x)]_{\varepsilon}^1-\int_{\varepsilon}^1(1+x)^{-1}\dd x$。当 $\varepsilon\downarrow0$，边界项趋零且后一积分收敛，因此原反常积分收敛并等于 $-\ln2$。}
+\medskip
+\answer{13}{\textbf{答案：}$1/\sqrt3$。两方向向量 $u=(1,1,0),v=(1,0,1)$ 不平行，其公共法向 $u\times v=(1,-1,-1)$。连接两线上任意两点的向量在该法向上的投影固定，绝对长度为 $|(0,0,1)\cdot(u\times v)|/\|u\times v\|=1/\sqrt3$。为证明可达，直接解正交条件。设连接向量为 $(s-t,-t,1+s)$，与 $u,v$ 内积分别为 $s-2t,2s-t+1$，联立得 $t=-1/3,s=-2/3$，连接向量为 $(-1/3,1/3,1/3)$，长度恰为 $1/\sqrt3$。}
+\medskip
+\answer{14}{\textbf{答案：}$1/8$。先固定 $x$，令内层变量 $s=x+y$，再交换积分次序，得到 $0\le s\le1,0\le x\le s$。给定 $s$ 时，$0\le z\le\min(s,1-s)$。故
+\[
+V=\int_0^{1/2}s^2\dd s+\int_{1/2}^1s(1-s)\dd s=\frac18.
+\]}
+\medskip
+\answer{15}{\textbf{答案：}$2$。从 $B$ 的列向量中选出两个线性无关的向量 $b_1,b_2$，补入 $b_3$ 使 $P=(b_1,b_2,b_3)$ 可逆。则 $XB=0$ 等价于 $XP=(0,0,z)$，且 $AX=0$ 等价于 $Az=0$。由于 $\operatorname{rank}A=1$，齐次方程 $Az=0$ 的基础解系由两个向量组成。每个 $z$ 唯一对应 $X=(0,0,z)P^{-1}$，故原方程组的基础解系含两个向量。}
+\medskip
+\answer{16}{\textbf{答案：}$p(1-p)(1-2p)/n$。因 $X_i^2=X_i$，$S^2=n\bar X(1-\bar X)/(n-1)$。记 $K=n\bar X$，$K\sim B(n,p)$。展开 $K=\sum_{i=1}^nX_i$。因 $X_i^2=X_i$，$K(K-1)$ 是全部 $i\ne j$ 的 $X_iX_j$ 之和，$K(K-1)(K-2)$ 是全部互异指标的 $X_iX_jX_k$ 之和。由独立性与期望线性性，
+\begin{align*}
+EK&=np,\\
+E[K(K-1)]&=n(n-1)p^2,\\
+E[K(K-1)(K-2)]&=n(n-1)(n-2)p^3.
+\end{align*}
+再展开 $K^2,K^3$ 得 $E\bar X^2=p^2+p(1-p)/n$、$E\bar X^3=p^3+3p^2(1-p)/n+p(1-p)(1-2p)/n^2$。代入 $\operatorname{Cov}(\bar X,S^2)=\frac n{n-1}(E\bar X^2-E\bar X^3)-p^2(1-p)$，化简为所求。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）记 $H(x)=\int_0^x tf(t)\dd t+x\int_x^1 f(t)\dd t$。连续性和变限积分求导给出 $H^{\prime}(x)=\int_x^1f(t)\dd t$，$H^{\prime\prime}(x)=-f(x)$。又 $H(0)=H^{\prime}(1)=0$。故原方程推出 $f^{\prime\prime}+\lambda f=0,f(0)=0,f^{\prime}(1)=0$。反之若满足这些条件，则 $g=f-\lambda H$ 满足 $g^{\prime\prime}=0,g(0)=g^{\prime}(1)=0$，故 $g\equiv0$，从而两者等价。（5分）\par （2）$\lambda=0$ 时 $f$ 为仿射函数，由两边界条件只能为0。$\lambda<0$ 时令 $\mu=\sqrt{-\lambda}$，解为 $Ae^{\mu x}+Be^{-\mu x}$；$f(0)=0$ 得 $B=-A$，$f^{\prime}(1)=\mu A(e^\mu+e^{-\mu})=0$，仍只有零解。$\lambda>0$ 时令 $\mu=\sqrt\lambda$，通解 $A\cos\mu x+B\sin\mu x$；边界条件给出 $A=0,B\mu\cos\mu=0$。非零解要求 $\cos\mu=0$，即 $\mu=(k+1/2)\pi$（$k=0,1,\ldots$）。因此且仅因此 $\lambda=(k+1/2)^2\pi^2$ 有非零解 $f(x)=B\sin((k+1/2)\pi x)$（$B\ne0$）。由第一问等价性，这些解均满足原积分方程。（5分）}
+\bigskip
+\answer{18}{（1）分部积分：将 $\sin^{2n+2}x=\sin^{2n+1}x\sin x$，边界项 $[-\sin^{2n+1}x\cos x]_0^\pi=0$，所以 $a_{n+1}=(2n+1)\int_0^\pi\sin^{2n}x\cos^2x\dd x=(2n+1)(a_n-a_{n+1})$，整理即得递推式。（4分）给定 $0<\delta<\pi/2$，在 $[\pi/2-\delta,\pi/2+\delta]$ 上积分不超过 $2\delta$；在其余区间 $\sin x\le\cos\delta<1$，故 $0\le a_n\le2\delta+\pi(\cos\delta)^{2n}$。先令 $n\to\infty$，再令 $\delta\downarrow0$，得 $a_n\to0$。（4分）\par （2）递推式等价于 $a_n/(n+1)=2(a_n-a_{n+1})$。有限和为 $2(a_0-a_{N+1})=2\pi-2a_{N+1}$，故无穷和为 $2\pi$，精确余项为 $2a_{N+1}$。利用递推，也可写为 $2\pi\prod_{j=0}^{N}(2j+1)/(2j+2)$。（4分）}
+\bigskip
+\clearpage
+\answer{19}{（1）由 $0\le y\le x$ 及 $1-x\le y\le2-x$，可知 $1/2\le x\le2$，分为
+\[
+\begin{cases}
+1/2\le x\le1,\quad 1-x\le y\le x,\\
+1\le x\le2,\quad 0\le y\le2-x.
+\end{cases}
+\]
+（3分）
+\par （2）在固定 $x$ 的内层积分令 $u=x+y$，则 $\dd u=\dd y$。新的约束为 $1\le u\le2$、$u/2\le x\le u$，交换次序后先对 $x$ 积分。固定 $u$，$w=x(u-x)$ 在 $x\in[u/2,u]$ 上由 $u^2/4$ 递减到 $0$，且 $\mathrm dw/\mathrm dx=u-2x$。（4分）
+\par （3）由以上两次一元换元及积分次序交换，
+\begin{align*}
+I&=\int_1^2\int_{u/2}^{u}(2x-u)u e^{x(u-x)}\dd x\dd u\\
+&=\int_1^2u\int_0^{u^2/4}e^w\dd w\dd u\\
+&=\int_1^2u(e^{u^2/4}-1)\dd u\\
+&=2(e-e^{1/4})-\frac32.
+\end{align*}
+换元直接使用 $(2x-u)\dd x=-\dd w$，无须在端点除以零。（5分）}
+\bigskip
+\answer{20}{（1）设 $x=r\cos\theta,y=r\sin\theta,z=r$，$1\le r\le2,0\le\theta\le2\pi$。密度为 $r(1+\cos\theta)\ge0$；参数切向量叉积模为 $\sqrt2r$，故 $\dd S=\sqrt2r\dd r\dd\theta$。质量 $M=\sqrt2\int_1^2r^2\dd r\int_0^{2\pi}(1+\cos\theta)\dd\theta=14\sqrt2\pi/3$。（4分）\par （2）$x$ 方向一阶矩为 $\sqrt2\int_1^2r^3\dd r\int_0^{2\pi}(\cos\theta+\cos^2\theta)\dd\theta=15\sqrt2\pi/4$；$y$ 方向一阶矩为0（关于 $y=0$ 对称）；$z$ 方向一阶矩为 $\sqrt2\int_1^2r^3\dd r\cdot2\pi=15\sqrt2\pi/2$。因此质心为 $(45/56,0,45/28)$。（5分）\par （3）到 $z$ 轴距离为 $r$，故 $I_z=\iint_S r^2\rho\dd S=2\sqrt2\pi\int_1^2r^4\dd r=62\sqrt2\pi/5$。（3分）}
+\bigskip
+\clearpage
+\answer{21}{（1）取 $D=\operatorname{diag}(1,1/2,1/3)$，则 $D^TBD=I_3$，$D^TAD=\begin{pmatrix}2&1&0\\1&2&0\\0&0&4\end{pmatrix}$。令正交矩阵 $Q$ 的列为 $(1,-1,0)^T/\sqrt2,(1,1,0)^T/\sqrt2,(0,0,1)^T$，则 $Q^TD^TADQ=\operatorname{diag}(1,3,4)$。取 $P=DQ$ 即得所需。（5分）\par （2）令 $x=Pz$，约束成为 $z_1^2+z_2^2+z_3^2=1$，目标为 $z_1^2+3z_2^2+4z_3^2$。最小值1，仅在 $z=\pm e_1$ 取得，即 $x=\pm(1,-1/2,0)^T/\sqrt2$；最大值4，仅在 $z=\pm e_3$ 取得，即 $x=\pm p$。这两个界均由平方非负直接推出，且已确定全部取等向量。（4分）\par （3）因 $p=Pe_3$ 且 $P^TBP=I$，附加约束即 $z_3=0$。目标变为 $z_1^2+3z_2^2$，最大值3，仅在 $z=\pm e_2$ 取得，即 $x=\pm(1,1/2,0)^T/\sqrt2$。（3分）}
+\bigskip
+\answer{22}{（1）由独立性，全部成功的概率为
+\[P(S_n=n)=\prod_{k=1}^n\frac{k}{k+1}=\frac1{n+1}.\]
+恰有一次失败的 $n$ 种情形互不相容。若第 $j$ 次失败，则其概率等于全部成功的概率乘以 $1/j$。故
+\[P(S_n=n-1)=\frac1{n+1}\sum_{j=1}^n\frac1j.\]
+（4分）
+\par （2）由期望线性性及独立随机变量和的方差公式，
+\[E(S_n)=n-\sum_{k=1}^n\frac1{k+1},\qquad D(S_n)=\sum_{k=1}^n\frac{k}{(k+1)^2}\le n.\]
+利用积分比较 $\sum_{k=1}^n1/(k+1)\le\int_1^{n+1}\dd t/t=\ln(n+1)$，除以 $n$ 后趋于零，故 $E(S_n)/n\to1$。（4分）
+\par （3）任给 $\varepsilon>0$，当 $n$ 充分大时，$|E(S_n)/n-1|<\varepsilon/2$。由三角不等式及切比雪夫不等式，
+\begin{align*}P(|S_n/n-1|\ge\varepsilon)&\le P(|S_n-E(S_n)|\ge n\varepsilon/2)\\&\le \frac{4D(S_n)}{n^2\varepsilon^2}\le \frac4{n\varepsilon^2}\to0.\end{align*}
+由第一问，$P(S_n=n)=1/(n+1)\to0$。依概率趋于1只表示任意固定误差范围外的概率趋于零，不要求 $S_n/n$ 恰好等于1，因此二者不矛盾。（4分）}
+\bigskip
+\end{document}

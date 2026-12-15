@@ -1,0 +1,699 @@
+% >>> SOURCE chapters/线性代数/96-第三章矩阵运算强化选择1至7物理97页.tex
+% 原始169页扫描PDF物理97页／书内91页；2026-11-02逐图核对；未完成全书数学终审。
+\section{线性代数第三章 矩阵运算·强化选择（物理97页）}
+\problem{线性代数·第三章·强化训练·选择(1)}{97}
+设 \(A,B,C\) 均为 \(n\) 阶矩阵，\(E\) 为单位矩阵，若 \(B=E+AB,\ C=A+CA\)，则 \(B-C=(\quad)\)。
+(A) \(E\)；(B) \(-E\)；(C) \(A\)；(D) \(-A\)。
+\end{tcolorbox}
+\begin{solution}
+由 \((E-A)B=E\) 可知 \(E-A\) 可逆且 \(B=(E-A)^{-1}\)。另一方面 \(C(E-A)=A\)，故
+\(C=A(E-A)^{-1}=[E-(E-A)](E-A)^{-1}=B-E\)。所以 \(B-C=\boxed E\)，选 A。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(2)}{97}
+\(A\) 为三阶矩阵，将 \(A\) 的第二列加到第一列得 \(B\)，再交换 \(B\) 的第二行与第三行得单位矩阵。记
+\[
+P_1=\begin{pmatrix}1&0&0\\1&1&0\\0&0&1\end{pmatrix},\quad
+P_2=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+则 \(A^{-1}=(\quad)\)。
+(A) \(P_1P_2\)；(B) \(P_1^{-1}P_2\)；(C) \(P_2P_1\)；(D) \(P_2P_1^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+列变换是 \(B=AP_1\)，交换两行给出 \(P_2B=E\)。故 \(P_2AP_1=E\)，
+\(A=P_2P_1^{-1}\)，进而 \(A^{-1}=\boxed{P_1P_2}\)，选 A。不能把右乘的列变换误作左乘。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(3)}{97}
+设 \(n\) 阶矩阵 \(A\) 与 \(B\) 等价，则下列命题错误的是 \((\quad)\)。
+(A) 存在可逆矩阵 \(P,Q\)，使 \(PAQ=B\)；
+(B) 若 \(A\) 与 \(E\) 等价，则 \(B\) 可逆；
+(C) 若 \(|A|\ne0\)，则存在可逆矩阵 \(P\)，使 \(PB=E\)；
+(D) 若 \(|A|>0\)，则 \(|B|>0\)。
+\end{tcolorbox}
+\begin{solution}
+等价意味着 \(B=PAQ\)，其中 \(P,Q\) 可逆，故 (A) 成立、秩和可逆性不变，(B)(C) 成立。
+但 \(\det B=(\det P)(\det A)(\det Q)\) 可变号。例如 \(A=E,\ B=\operatorname{diag}(-1,1,\ldots,1)\)，两者等价而行列式异号。故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(4)}{97}
+设 \(E\) 是 \(n\) 阶单位矩阵，\(E+A\) 是 \(n\) 阶可逆矩阵，则下列关系式中不恒成立的是 \((\quad)\)。
+(A) \((E-A)(E+A)^2=(E+A)^2(E-A)\)；
+(B) \((E-A)(E+A)^{\mathsf T}=(E+A)^{\mathsf T}(E-A)\)；
+(C) \((E-A)(E+A)^{-1}=(E+A)^{-1}(E-A)\)；
+(D) \((E-A)(E+A)^*=(E+A)^*(E-A)\)，其中星号表示伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+记 $S=I-A,T=I+A$，则 $ST=TS=I-A^2$。
+因此 $ST^2=T^2S$。等式 $ST=TS$ 两端配合乘 $T^{-1}$ 得 $T^{-1}S=ST^{-1}$，
+而 $T^*=(\det T)T^{-1}$，所以 $S$ 与 $T^*$ 也可交换。
+这证明 (A)、(C)、(D) 恒成立。
+
+对 (B) 取 $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$。
+此时 $\det T=1$，但
+$ST^{\mathsf T}=\begin{psmallmatrix}0&-1\\1&1\end{psmallmatrix}$，
+$T^{\mathsf T}S=\begin{psmallmatrix}1&-1\\1&0\end{psmallmatrix}$。
+故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(5)}{97}
+设 \(A\) 为 \(n\) 阶可逆矩阵，下列等式中不一定成立的是 \((\quad)\)。
+(A) \((A+A^{-1})^2=A^2+2AA^{-1}+(A^{-1})^2\)；
+(B) \((A+A^{\mathsf T})^2=A^2+2AA^{\mathsf T}+(A^{\mathsf T})^2\)；
+(C) \((A+A^*)^2=A^2+2AA^*+(A^*)^2\)；
+(D) \((A+E)^2=A^2+2AE+E^2\)。
+\end{tcolorbox}
+\begin{solution}
+一般 \((X+Y)^2=X^2+XY+YX+Y^2\)，只有 \(XY=YX\) 才能合并为 \(2XY\)。
+\(A^{-1},A^*=(\det A)A^{-1},E\) 都与 \(A\) 交换，但 \(A^{\mathsf T}\) 不一定与 \(A\) 交换。
+取 \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\)，则 \(AA^{\mathsf T}\ne A^{\mathsf T}A\)。故选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(6)}{97}
+设 \(n\) 维行向量 \(\alpha=[\frac12,0,\ldots,0,\frac12]\)，矩阵
+\(A=E-\alpha^{\mathsf T}\alpha,\ B=E+2\alpha^{\mathsf T}\alpha\)，则 \(AB=(\quad)\)。
+(A) \(O\)；(B) \(-E\)；(C) \(E\)；(D) \(E+\alpha^{\mathsf T}\alpha\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(K=\alpha^{\mathsf T}\alpha\)。由 \(\alpha\alpha^{\mathsf T}=\frac12\) 得
+\(K^2=\alpha^{\mathsf T}(\alpha\alpha^{\mathsf T})\alpha=\frac12K\)。
+故 \(AB=(E-K)(E+2K)=E+K-2K^2=\boxed E\)，选 C。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(7)}{97}
+设 \(\alpha,\beta\) 为 \(n\) 维单位列向量，\(P\) 为 \(n\) 阶可逆矩阵，则下列矩阵中可逆的是 \((\quad)\)。
+(A) \(E-\alpha\alpha^{\mathsf T}\)；
+(B) \((\alpha^{\mathsf T}P\alpha)P^{-1}-\alpha\alpha^{\mathsf T}\)；
+(C) \((\alpha^{\mathsf T}P^{-1}\beta)P-\beta\alpha^{\mathsf T}\)；
+(D) \(E+\beta\beta^{\mathsf T}\)。
+\end{tcolorbox}
+\begin{solution}
+(A) 乘 $\alpha$ 得 $\alpha-\alpha(\alpha^{\mathsf T}\alpha)=0$。
+(B) 乘 $P\alpha$ 得 $(\alpha^{\mathsf T}P\alpha)\alpha-\alpha(\alpha^{\mathsf T}P\alpha)=0$。
+(C) 乘 $P^{-1}\beta$ 得 $(\alpha^{\mathsf T}P^{-1}\beta)\beta-\beta(\alpha^{\mathsf T}P^{-1}\beta)=0$。
+所用三个向量均非零，故三矩阵均奇异。
+对 (D)，令 $K=\beta\beta^{\mathsf T}$，由 $\beta^{\mathsf T}\beta=1$ 得 $K^2=K$，
+所以 $(I+K)(I-\tfrac12K)=I$。其逆为 $I-\tfrac12K$，选 $\boxed{\mathrm D}$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/96-第三章矩阵运算强化选择1至7物理97页.tex
+
+
+% >>> SOURCE chapters/线性代数/97-第三章矩阵运算强化选择8至10填空11至14物理98页.tex
+% 原始169页扫描PDF物理98页／书内92页；2026-11-02逐图核对；未完成全书数学终审。
+\section{线性代数第三章 矩阵运算·强化选择与填空（物理98页）}
+\problem{线性代数·第三章·强化训练·选择(8)}{98}
+设
+\[
+A=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix},\
+B=\begin{pmatrix}a_{21}&a_{22}&a_{23}\\a_{11}&a_{12}&a_{13}\\a_{31}+a_{11}&a_{32}+a_{12}&a_{33}+a_{13}\end{pmatrix},
+\]
+\[
+P_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\
+P_2=\begin{pmatrix}1&0&0\\0&1&0\\1&0&1\end{pmatrix}.
+\]
+则必有 \((\quad)\)。
+(A) \(AP_1P_2=B\)；(B) \(AP_2P_1=B\)；
+(C) \(P_1P_2A=B\)；(D) \(P_2P_1A=B\)。
+\end{tcolorbox}
+\begin{solution}
+左乘 \(P_2\) 先将第一行加至第三行，左乘 \(P_1\) 再交换第一、二行，恰得到题给 \(B\)。
+故 \(B=\boxed{P_1P_2A}\)，选 C；操作次序从右向左执行。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(9)}{98}
+设
+\[
+A=(a_{ij})_{4\times4},\qquad
+B=\begin{pmatrix}a_{14}&a_{13}&a_{12}&a_{11}\\a_{24}&a_{23}&a_{22}&a_{21}\\a_{34}&a_{33}&a_{32}&a_{31}\\a_{44}&a_{43}&a_{42}&a_{41}\end{pmatrix},
+\]
+\[
+P_1=\begin{pmatrix}0&0&0&1\\0&1&0&0\\0&0&1&0\\1&0&0&0\end{pmatrix},\
+P_2=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.
+\]
+若 \(A\) 可逆，则 \(B^{-1}\) 等于 \((\quad)\)。
+(A) \(A^{-1}P_1P_2\)；(B) \(P_1A^{-1}P_2\)；
+(C) \(P_1P_2A^{-1}\)；(D) \(P_2A^{-1}P_1\)。
+\end{tcolorbox}
+\begin{solution}
+交换第1、4列与第2、3列分别对应右乘 \(P_1,P_2\)，故 \(B=AP_1P_2\)。
+两置换矩阵对合且相互交换，故 \(B^{-1}=P_2P_1A^{-1}=\boxed{P_1P_2A^{-1}}\)，选 C。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·选择(10)}{98}
+设 \(A,B\) 均为三阶矩阵，将 \(A\) 的第二行加到第三行得 \(C\)；将 \(B\) 的第一列的 \(-3\) 倍加到第三列得 \(D\)。已知
+\[
+CD=\begin{pmatrix}1&0&0\\0&-1&0\\0&1&2\end{pmatrix},
+\]
+则 \(AB=(\quad)\)。
+(A) \(\begin{pmatrix}1&0&0\\3&-1&2\\0&0&2\end{pmatrix}\)；
+(B) \(\begin{pmatrix}1&0&0\\0&-1&2\\3&0&2\end{pmatrix}\)；
+(C) \(\begin{pmatrix}1&3&0\\0&-1&0\\0&2&2\end{pmatrix}\)；
+(D) \(\begin{pmatrix}1&0&3\\0&-1&0\\0&2&2\end{pmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(L=E+e_{32}\)，\(R=E-3e_{13}\)，则 \(C=LA,\ D=BR\)。
+因此 \(AB=L^{-1}(CD)R^{-1}=(E-e_{32})(CD)(E+3e_{13})\)，直接计算得
+\[
+AB=\boxed{\begin{pmatrix}1&0&3\\0&-1&0\\0&2&2\end{pmatrix}},
+\]
+选 D。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(11)}{98}
+设
+\[
+B=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix},\quad
+A=E+B+B^2+B^3,
+\]
+求 \(A^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+严格上三角矩阵满足 \(B^4=O\)，故
+\((E-B)(E+B+B^2+B^3)=E-B^4=E\)。
+于是
+\[
+\boxed{A^{-1}=E-B=
+\begin{pmatrix}1&-1&0&0\\0&1&-1&0\\0&0&1&-1\\0&0&0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(12)}{98}
+设 \(A,\Lambda,P\) 为四阶矩阵，\(P\) 可逆，
+\(\Lambda=\operatorname{diag}(-1,1,-1,1)\)，\(A=P^{-1}\Lambda P\)，求 \(A^{10}\)。
+\end{tcolorbox}
+\begin{solution}
+因为 \(\Lambda^2=E\)，所以 \(A^2=P^{-1}\Lambda^2P=E\)。
+因此 \(\boxed{A^{10}=E_4}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(13)}{98}
+设 \(A\) 为实对称矩阵，若 \(A^2=O\)，求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^{\mathsf T}=A\) 和 \(A^2=O\)，对任意实向量 \(x\) 有
+\(\|Ax\|^2=x^{\mathsf T}A^{\mathsf T}Ax=x^{\mathsf T}A^2x=0\)。
+故所有 \(Ax=0\)，即 \(\boxed{A=O}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(14)}{98}
+设 \(A\) 为三阶矩阵，满足 \(A^2=A\)，求 \((A+3E)^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+设逆矩阵形如 \(uE+vA\)，由 \(A^2=A\) 得
+\((A+3E)(uE+vA)=3uE+(u+4v)A\)。
+取 \(u=\frac13,\ v=-\frac1{12}\)，得
+\(\boxed{(A+3E)^{-1}=\frac13E-\frac1{12}A}\)，代回验证左右乘积均为 \(E\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/97-第三章矩阵运算强化选择8至10填空11至14物理98页.tex
+
+
+% >>> SOURCE chapters/线性代数/98-第三章矩阵运算强化填空15至17解答18至27物理99页.tex
+% 原始169页扫描PDF物理99页／书内93页；2026-11-02逐图核对；未完成全书数学终审。
+\section{线性代数第三章 矩阵运算·强化填空与解答（物理99页）}
+\problem{线性代数·第三章·强化训练·填空(15)}{99}
+设
+\[
+A=\begin{pmatrix}1&0&0&0\\-2&3&0&0\\0&-4&5&0\\0&0&-6&7\end{pmatrix},
+\qquad B=(E+A)^{-1}(E-A),
+\]
+求 \((E+B)^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+矩阵 $I+A$ 为下三角矩阵，主对角元 $2,4,6,8$ 都非零，故它可逆。由题设
+\[
+I+B=(I+A)^{-1}\bigl[(I+A)+(I-A)\bigr]=2(I+A)^{-1}.
+\]
+右端可逆，取逆即得
+\[
+\boxed{(I+B)^{-1}=\tfrac12(I+A)=
+\begin{pmatrix}1&0&0&0\\-1&2&0&0\\0&-2&3&0\\0&0&-3&4\end{pmatrix}} .
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(16)}{99}
+设
+\[
+A=\begin{pmatrix}1&-1&1\\0&3&-2\\-1&0&4\end{pmatrix},\qquad
+B=\begin{pmatrix}1&7&-1\\0&3&0\\-3&-2&4\end{pmatrix},
+\]
+求 \(A^2(BA)^*(AB^{-1})^{-1}\)，其中 \(M^*\) 表示伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+直接展开行列式得 \(|A|=13,\ |B|=3\)，故 \(A,B\) 均可逆。
+\[
+(BA)^*=|BA|(BA)^{-1}=39A^{-1}B^{-1},\qquad
+(AB^{-1})^{-1}=BA^{-1}.
+\]
+因此原式
+\(=39A^2A^{-1}B^{-1}BA^{-1}=\boxed{39E_3}\)。
+顺序不可任意交换，以上相邻逆矩阵的消去是合法的。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·填空(17)}{99}
+设
+\[
+A^{-1}=\begin{pmatrix}1&-2&2\\0&1&3\\3&-1&4\end{pmatrix},
+\]
+求 \((A^*)^{-1}\)，其中 \(A^*\) 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+记 \(M=A^{-1}\)。三阶矩阵满足 \(A^*=|A|A^{-1}\)，故
+\((A^*)^{-1}=|A|^{-1}A=|M|M^{-1}=M^*\)。
+对给定 \(M\) 计算 \(|M|=-17\) 及代数余子式，得
+\[
+\boxed{(A^*)^{-1}=\begin{pmatrix}7&6&-8\\9&-2&-3\\-3&-5&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(18)}{99}
+设 \(n\) 阶矩阵 \(A,B\) 满足
+\(A^2=A,\ B^2=B,\ (A+B)^2=A+B\)。证明 \(AB=O\)。
+\end{tcolorbox}
+\begin{solution}
+展开第三式并消去 \(A^2=A,B^2=B\)，得 \(AB+BA=O\)。
+左乘 \(A\) 得 \(AB+ABA=O\)，右乘 \(A\) 得 \(ABA+BA=O\)。
+两式相减得 \(AB=BA\)，代回 \(AB+BA=O\)，得 \(2AB=O\)。
+在实（或复）数域上 \(2\ne0\)，故 \(\boxed{AB=O}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(19)(1)}{99}
+设 \(A,B,C,D\) 为 \(n\) 阶矩阵，若 \(ABCD=E\)，证明 \(A,B,C,D\) 均为可逆矩阵。
+\end{tcolorbox}
+\begin{solution}
+取行列式有 \(|A||B||C||D|=|E|=1\)，每个因子均非零。
+因此四个方阵全部可逆；还可直接写出 \(A^{-1}=BCD,\ D^{-1}=ABC\)，
+其余逆矩阵由乘积关系得到。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(19)(2)}{99}
+在 \(ABCD=E\) 的条件下，证明 \(BCDA=CDAB=E\)。
+\end{tcolorbox}
+\begin{solution}
+由上一小问各矩阵可逆，\(BCD=A^{-1}\)，故 \(BCDA=E\)。
+再由 \(BCDA=E\) 左右进行同样的循环，或用 \(CD=(AB)^{-1}\)，得
+\(CDAB=E\)。两式均证。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(20)(1)}{99}
+设 \(A,B\) 为 \(n\) 阶矩阵，\(E\) 为 \(n\) 阶单位矩阵，计算
+\[
+\begin{pmatrix}E&E\\O&E\end{pmatrix}
+\begin{pmatrix}A&B\\B&A\end{pmatrix}
+\begin{pmatrix}E&-E\\O&E\end{pmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+前两个分块矩阵之积为
+\(\begin{pmatrix}A+B&A+B\\B&A\end{pmatrix}\)。
+再右乘最后一个矩阵，得
+\[
+\boxed{\begin{pmatrix}A+B&O\\B&A-B\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(20)(2)}{99}
+利用上一小问结果证明
+\[
+\left|\begin{matrix}A&B\\B&A\end{matrix}\right|
+=|A+B|\,|A-B|.
+\]
+\end{tcolorbox}
+\begin{solution}
+前一问左、右两个分块三角矩阵的行列式都是 \(1\)。
+故中间矩阵的行列式等于三个因子乘积的行列式。
+该乘积为分块下三角矩阵，所求为 \(\det(A+B)\det(A-B)\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(21)}{99}
+已知三阶初等矩阵 \(E_2(3),E_{12},E_{13}(-1)\) 满足
+\[
+E_2(3)AE_{12}E_{13}(-1)=
+\begin{pmatrix}1&0&1\\2&1&4\\-3&2&5\end{pmatrix}.
+\]
+求矩阵 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+记右端为 \(M\)、\(e_{ij}\) 为矩阵单位。
+若采用 \(E_{ij}(k)=E+k e_{ij}\) 的约定，则
+\(E_{13}(-1)=E-e_{13}\)，右乘它会把第一列的 \(-1\) 倍加到第三列。
+由初等矩阵求逆，
+\[
+A=E_2(\tfrac13) M E_{13}(1)E_{12}
+=\boxed{\begin{pmatrix}0&1&2\\[1pt]1/3&2/3&2\\[1pt]2&-3&2\end{pmatrix}}.
+\]
+具体做法是先将 \(M\) 的第一列加到第三列，再交换头两列，最后将第二行除以 \(3\)。
+此矩阵代回即还原 \(M\)。
+
+若教材的下标顺序采用给第 \(j\) 行加第 \(i\) 行的 \(k\) 倍，
+则 \(E_{13}(1)=E+e_{31}\)，右乘时改为把第三列加到第一列，
+相应得到 \(A=\begin{pmatrix}0&2&1\\1/3&2&4/3\\2&2&5\end{pmatrix}\)。
+原印本题未另行定义下标顺序。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(22)}{99}
+设 \(A\) 为四阶可逆矩阵，将 \(A\) 的第二、三列交换位置，再将第四列乘 \(-2\) 加至第二列，得到矩阵 \(B\)。求 \(B^{-1}A\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(P_{23}\) 交换第2、3列，\(T=E-2e_{42}\)；按原操作顺序
+\(B=AP_{23}T\)，其中 \(e_{ij}\) 为第 \(i,j\) 位是1的矩阵单位。
+故
+\[
+B^{-1}A=T^{-1}P_{23}^{-1}
+=(E+2e_{42})P_{23}
+=\boxed{\begin{pmatrix}
+1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&2&1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(23)}{99}
+设
+\[
+A=\begin{pmatrix}1&2&3\\0&1&4\\0&0&1\end{pmatrix},
+\]
+求 \(A^n\)（\(n\ge3\)）。
+\end{tcolorbox}
+\begin{solution}
+写 \(A=E+N\)，则
+\(N=\begin{pmatrix}0&2&3\\0&0&4\\0&0&0\end{pmatrix}\)，
+\(N^2=8e_{13},\ N^3=O\)。由二项式定理，
+\[
+A^n=E+nN+\binom n2N^2
+=\boxed{\begin{pmatrix}
+1&2n&4n^2-n\\0&1&4n\\0&0&1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(24)}{99}
+已知 \(n\) 阶方阵 \(A\) 满足
+\(A^2-3A-2E=O\)。证明 \(A\) 可逆，并求 \(A^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+移项得 \(A(A-3E)=2E\)，且 \(A-3E\) 与 \(A\) 可交换，
+故 \(\frac12(A-3E)\) 同时是 \(A\) 的左右逆矩阵。
+于是 \(A\) 可逆且
+\(\boxed{A^{-1}=\frac12(A-3E)}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(25)(1)}{99}
+设 \(n\ge3\)，\(a_1a_2\cdots a_n\ne0\)，
+\[
+A=\begin{pmatrix}
+0&a_1&0&\cdots&0\\
+0&0&a_2&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+0&0&0&\cdots&a_{n-1}\\
+a_n&0&0&\cdots&0
+\end{pmatrix}.
+\]
+求矩阵 \(A\) 的所有元素的代数余子式之和。
+\end{tcolorbox}
+\begin{solution}
+该加权循环置换矩阵的行列式为
+\(|A|=(-1)^{n-1}\prod_{i=1}^n a_i\)，且 \(A^{-1}\) 恰有 \(n\) 个非零元，
+分别为 \(a_1^{-1},\ldots,a_n^{-1}\)（位置逆向循环）。
+代数余子式总和等于伴随矩阵所有元素之和，因此
+\[
+\boxed{\sum_{i,j}A_{ij}
+=(-1)^{n-1}\left(\prod_{k=1}^n a_k\right)
+\sum_{k=1}^n\frac1{a_k}}.
+\]
+此式对任意正负非零权重成立。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(25)(2)}{99}
+在上一小问的可逆加权循环矩阵 \(A\) 条件下，求满足
+\[
+AXA^*=A^*+|A|E
+\]
+的矩阵 \(X\)，其中 \(A^*\) 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^*=|A|A^{-1}\) 且 \(|A|\ne0\)，方程等价于
+\(AXA^{-1}=A^{-1}+E\)。
+左乘 \(A^{-1}\)、右乘 \(A\)，得
+\[
+\boxed{X=A^{-1}+E}.
+\]
+此解唯一，因为左右乘以可逆矩阵是可逆线性变换；代入原式亦成立。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(26)}{99}
+设 \(A,B\) 均为 \(n\) 阶矩阵，且 \(AB=A+B\)。
+证明 \(A-E\) 可逆，并求 \((A-E)^{-1}\)。
+\end{tcolorbox}
+\begin{solution}
+直接展开
+\((A-E)(B-E)=AB-A-B+E=E\)。
+两个同阶方阵的乘积为 \(E\)，故二者均可逆且互为逆矩阵。
+于是 \(\boxed{(A-E)^{-1}=B-E}\)。
+\end{solution}
+
+\problem{线性代数·第三章·强化训练·解答(27)}{99}
+设
+\[
+A=\begin{pmatrix}0&1&0\\-1&1&1\\-1&0&-1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&-1\\2&0\\5&-3\end{pmatrix}.
+\]
+矩阵 \(X\) 满足 \(X=AX+B\)，求 \(X\)。
+\end{tcolorbox}
+\begin{solution}
+移项得 $(I-A)X=B$。对 $B$ 的一列 $(b_1,b_2,b_3)^{\mathsf T}$，
+设对应解列 $(u,v,w)^{\mathsf T}$，则 $u-v=b_1$、$u-w=b_2$、$u+2w=b_3$。
+联立给出唯一解
+\[
+w=(b_3-b_2)/3,\qquad u=b_2+w,\qquad v=u-b_1.
+\]
+分别代入 $(b_1,b_2,b_3)=(1,2,5),(-1,0,-3)$，得
+$\boxed{X=\begin{psmallmatrix}3&-1\\2&0\\1&-1\end{psmallmatrix}}$。
+所求两列各自满足三式，因此代回确有 $X=AX+B$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/98-第三章矩阵运算强化填空15至17解答18至27物理99页.tex
+
+
+% >>> SOURCE chapters/线性代数/99-第三章强化28巩固1至6物理100页.tex
+% 原扫描PDF物理100页／书内94页；逐图核对。选择(1)维数条件与选择(3)逻辑歧义均暂缓。
+\section{线性代数第三章·强化解答28与巩固选择（物理100页）}
+\problem{线性代数·第三章·强化训练·解答(28)}{100}
+设
+\[
+B=\begin{pmatrix}1&2&-3&-2\\0&1&2&-3\\0&0&1&2\\0&0&0&1\end{pmatrix},\quad
+C=\begin{pmatrix}1&2&0&1\\0&1&2&0\\0&0&1&2\\0&0&0&1\end{pmatrix},
+\]
+矩阵 \(A\) 满足 \((2E-C^{-1}B)A^{\mathsf T}=C^{-1}\)，求 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+左乘 \(C\) 得 \((2C-B)A^{\mathsf T}=E\)，所以 \(A^{\mathsf T}=(2C-B)^{-1}\)。直接计算
+\[
+2C-B=\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix},\quad
+(2C-B)^{-1}=\begin{pmatrix}1&-2&1&0\\0&1&-2&1\\0&0&1&-2\\0&0&0&1\end{pmatrix}.
+\]
+因此
+\[
+\boxed{A=\begin{pmatrix}1&0&0&0\\-2&1&0&0\\1&-2&1&0\\0&1&-2&1\end{pmatrix}}.
+\]
+代回即得原等式。
+\end{solution}
+\problem{线性代数·第三章·巩固提高·选择(1)}{100}
+设 \(A\) 是 \(n\) 阶矩阵。下列命题中错误的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若对任意 \(n\) 维列向量 \(\xi\)，均有 \(A\xi=0\)，则 \(A=O\)。
+\item 若对任意 \(n\) 维列向量 \(\xi\)，均有 \(\xi^{\mathsf T}A\xi=0\)，则 \(A=O\)。
+\item 若对任意 \(n\) 阶矩阵 \(B\)，均有 \(AB=O\)，则 \(A=O\)。
+\item 若对任意 \(n\) 阶矩阵 \(B\)，均有 \(B^{\mathsf T}AB=O\)，则 \(A=O\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+(A) 逐一取 \(\xi=e_j\)，可知 \(A\) 的每列均为零。
+(C)、(D) 取 \(B=E\) 即得 \(A=O\)。
+对 (B)，在 \(n\ge2\) 时取反对称非零矩阵，
+例如以 \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) 与零矩阵组成分块对角阵。
+因为标量 \(\xi^{\mathsf T}A\xi\) 转置后等于其相反数，
+它对每个 \(\xi\) 都为零，但 \(A\ne O\)。
+所以按任意阶矩阵的通用命题判断，选 \(\boxed{\mathrm B}\)。
+若单将 \(n=1\) 固定下来，取 \(\xi=1\) 时 (B) 也成立。
+\end{solution}
+
+\problem{线性代数·第三章·巩固提高·选择(2)}{100}
+设 \(A\) 为三阶可逆矩阵，把 \(A\) 的第1列的2倍加到第2列得到 \(B\)，\(A^*,B^*\) 分别为伴随矩阵，则 \(B^*\) 可由（\(\quad\)）得到。
+(A) \(A^*\) 第1行的 \(-2\) 倍加到第2行；
+(B) \(A^*\) 第2行的 \(-2\) 倍加到第1行；
+(C) \(-A^*\) 第1行的 \(-2\) 倍加到第2行；
+(D) \(-A^*\) 第2行的 \(-2\) 倍加到第1行。
+\end{tcolorbox}
+\begin{solution}
+记 \(P=E+2e_{12}\)，则 \(B=AP\)、\(\det P=1\)。所以
+\(B^*=\det(B)B^{-1}=\det(A)P^{-1}A^{-1}=(E-2e_{12})A^*\)，即第2行的 \(-2\) 倍加到第1行。选 \(\boxed{\mathrm B}\)。
+\end{solution}
+\problem{线性代数·第三章·巩固提高·选择(3)}{100}
+设 \(A=(a_{ij})\) 是 \(n\) 阶实矩阵，\(A_{ij}\) 是 \(a_{ij}\) 的代数余子式。下列结论不正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若 \(\det A=1\) 且对任意 \(i,j\) 有 \(a_{ij}=-A_{ij}\)，则 \(A\) 为正交矩阵。
+\item 若 \(\det A=-1\) 且对任意 \(i,j\) 有 \(a_{ij}=-A_{ij}\)，则 \(A\) 为正交矩阵。
+\item 若 \(A\) 为正交矩阵且 \(\det A=1\)，则对任意 \(i,j\) 有 \(|a_{ij}|=|A_{ij}|\)。
+\item 若 \(A\) 为正交矩阵且 \(\det A=-1\)，则对任意 \(i,j\) 有 \(|a_{ij}|=|A_{ij}|\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+前两项共有条件 \(A^*=-A^{\mathsf T}\)，故 \(AA^{\mathsf T}=-(\det A)E\)。
+当 \(\det A=-1\) 时，这就是正交条件，故 (B) 成立。
+若 \(A\) 正交，则 \(A^*=(\det A)A^{\mathsf T}\)，得到 (C)、(D)。
+(A) 的前提会推出 \(AA^{\mathsf T}=-E\)，而 \(AA^{\mathsf T}\) 半正定，因此实数域中无实例。
+原题疑拟选 (A)。按蕴涵的严格含义，(A) 的前提永假，因此 (A) 也为真，原题没有逻辑上的错误选项。
+\end{solution}
+
+\problem{线性代数·第三章·巩固提高·选择(4)}{100}
+已知 \(A\) 是 \(n\) 阶方阵，\(E\) 是 \(n\) 阶单位矩阵，且 \(A^3=E\)，则
+\(\begin{pmatrix}O&-E\\A&O\end{pmatrix}^{98}\) 等于（\(\quad\)）。
+(A) \(\begin{pmatrix}A&E\\O&A\end{pmatrix}\)；
+(B) \(\begin{pmatrix}A&O\\E&A\end{pmatrix}\)；
+(C) \(\begin{pmatrix}A&O\\O&A\end{pmatrix}\)；
+(D) \(\begin{pmatrix}-A&O\\O&-A\end{pmatrix}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(M=\begin{pmatrix}O&-E\\A&O\end{pmatrix}\)，则 \(M^2=\operatorname{diag}(-A,-A)\)，故
+\(M^{98}=\operatorname{diag}((-A)^{49},(-A)^{49})=\operatorname{diag}(-A,-A)\)，因 \(A^{49}=A(A^3)^{16}=A\)。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+\problem{线性代数·第三章·巩固提高·选择(5)}{100}
+设 \(A,B\) 均为 \(n\) 阶矩阵，且 \(AB=A+B\)。判断：①若 \(A\) 可逆，则 \(B\) 可逆；②若 \(A+B\) 可逆，则 \(B\) 可逆；③若 \(B\) 可逆，则 \(A+B\) 可逆；④ \(A-E\) 恒可逆。正确的个数为（\(\quad\)）：(A)1；(B)2；(C)3；(D)4。
+\end{tcolorbox}
+\begin{solution}
+由 \((A-E)(B-E)=E\) 知 \(A-E,B-E\) 均可逆且互为逆矩阵。
+若 \(A\) 可逆，则 \(B=(A-E)^{-1}A\) 可逆，①真。
+若 \(A+B=AB\) 可逆，则 \(A,B\) 都可逆，②真。
+若 \(B\) 可逆，则 \(A=B(B-E)^{-1}\) 可逆，故 \(A+B=AB\) 可逆，③真。④已证。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+\problem{线性代数·第三章·巩固提高·选择(6)}{100}
+设 \(A=\begin{pmatrix}a&b\\0&c\end{pmatrix}\)，其中 \(a,b,c\) 为实数。下列选项中，不能使 \(A^{100}=E\) 的是（\(\quad\)）。
+(A) \(a=1,b=2,c=-1\)；(B) \(a=1,b=-2,c=-1\)；
+(C) \(a=-1,b=2,c=1\)；(D) \(a=-1,b=2,c=-1\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(a\ne c\)，则 \(A^m\) 的右上角为 \(b(a^m-c^m)/(a-c)\)，当 \(a,c\in\{1,-1\}\) 且 \(m=100\) 时为零，故(A)(B)(C)均满足。
+(D) 中 \(A=-E+N\)，\(N=\begin{pmatrix}0&2\\0&0\end{pmatrix}\)、\(N^2=0\)，因此 \(A^{100}=E-100N\ne E\)。选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/99-第三章强化28巩固1至6物理100页.tex
+
+
+% >>> SOURCE chapters/线性代数/100-第三章巩固解答9_12_13物理101页.tex
+\section{线性代数第三章·巩固提高（物理101页）}
+\problem{第三章·巩固解答(9)(1)}{101}
+设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵，$E_m+AB$ 可逆。证明 $E_n+BA$ 可逆且 $(E_n+BA)^{-1}=E_n-B(E_m+AB)^{-1}A$。
+\end{tcolorbox}
+\begin{solution}令 $C=(E_m+AB)^{-1}$。由 $(E_m+AB)C=E_m$ 得 $C+ABC=E_m$。直接计算 $(E_n+BA)(E_n-BCA)=E_n+B(A-CA-ABCA)=E_n$，因 $CA+ABCA=A$，结论成立。\end{solution}
+
+\problem{第三章·巩固解答(9)(2)}{101}
+设 $W=\begin{pmatrix}1+a_1b_1&a_1b_2&a_1b_3\\a_2b_1&1+a_2b_2&a_2b_3\\a_3b_1&a_3b_2&1+a_3b_3\end{pmatrix}$，且 $a_1b_1+a_2b_2+a_3b_3=0$。证明 $W$ 可逆并求 $W^{-1}$。
+\end{tcolorbox}
+\begin{solution}令 $a=(a_1,a_2,a_3)^T$、$b=(b_1,b_2,b_3)^T$。有 $W=E+ab^T$，$(ab^T)^2=a(b^Ta)b^T=O$。故 $W^{-1}=E-ab^T$。\end{solution}
+
+\problem{第三章·巩固解答(12)}{101}
+已知 $\alpha=[1,2,3]$，$\beta=[1,\frac12,\frac13]$，$A=\alpha^T\beta$。若 $A^3-2\lambda A^2-\lambda^2 A=O$，求 $\lambda$。
+\end{tcolorbox}
+\begin{solution}由 $\beta\alpha^T=3$ 得 $A^2=3A$、$A^3=9A$。因 $A\ne O$，必有 $9-6\lambda-\lambda^2=0$，故 $\boxed{\lambda=-3\pm3\sqrt2}$。\end{solution}
+
+\problem{第三章·巩固解答(13)(1)}{101}
+设 $\alpha=(a_1,\ldots,a_n)^T\ne0$、$\beta=(b_1,\ldots,b_n)^T\ne0$，$\alpha^T\beta=0$，$A=E+\alpha\beta^T$。求 $|A|$。
+\end{tcolorbox}
+\begin{solution}由矩阵行列式引理，$|A|=1+\beta^T\alpha=\boxed1$。\end{solution}
+
+\problem{第三章·巩固解答(13)(2)}{101}
+沿用第13题条件，求 $A^n$。
+\end{tcolorbox}
+\begin{solution}令 $N=\alpha\beta^T$，则 $N^2=\alpha(\beta^T\alpha)\beta^T=O$。因此 $A^n=(E+N)^n=\boxed{E+n\alpha\beta^T}$。\end{solution}
+
+\problem{第三章·巩固解答(13)(3)}{101}
+沿用第13题条件，求 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}由 $N^2=O$ 得 $(E+N)(E-N)=E$，所以 $A^{-1}=\boxed{E-\alpha\beta^T}$。\end{solution}
+
+% <<< SOURCE chapters/线性代数/100-第三章巩固解答9_12_13物理101页.tex
+
+
+% >>> SOURCE chapters/线性代数/101-第三章巩固解答7_8_10_11_14物理101页.tex
+\section{线性代数第三章·巩固提高（原扫描101页续核）}
+\problem{第三章·巩固解答(7)}{101}
+已知 $A=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}^{5}\begin{pmatrix}1&0&0\\0&5&0\\0&0&3\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}^{4}$，求 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+记三个因子为 $P^5,D,U^4$。因 $P^2=E$，有 $P^5=P$；$U=E+N$ 且 $N^2=O$，故 $U^{-4}=E-4N$。按逆序得
+\[
+A^{-1}=U^{-4}D^{-1}P
+=\begin{pmatrix}1&0&0\\0&1&-4\\0&0&1\end{pmatrix}
+\begin{pmatrix}1&0&0\\0&\frac15&0\\0&0&\frac13\end{pmatrix}
+\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}
+=\boxed{\begin{pmatrix}0&1&0\\\frac15&0&-\frac43\\0&0&\frac13\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第三章·巩固解答(8)}{101}
+设 \(A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix}\)，矩阵 \(X\) 满足
+\(A^*X=A^{-1}+2X\)。求 \(X^*\)，其中星号表示伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+取行列式得 \(\det A=4\)，故 \(A^*=4A^{-1}\)。
+在原方程两边左乘 \(A\) 后移项，得 \((4E-2A)X=E\)。
+这给出 \(X^{-1}=4E-2A\)，而
+\[
+\det(X^{-1})=2^3\det(2E-A)
+=8\det\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}
+=32.
+\]
+故 \(\det X=1/32\)，答案为
+\[
+\boxed{X^*=\frac1{16}\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第三章·巩固解答(10)(1)}{101}
+设 $A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}$。证明当 $n\ge3$ 时 $A^n=A^{n-2}+A^2-E$。
+\end{tcolorbox}
+\begin{solution}
+直接相乘得 $A^2=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix}$，故 $A^2-E=\begin{pmatrix}0&0&0\\1&0&0\\1&0&0\end{pmatrix}=:N$。计算得 $AN=NA=N$，且 $A^3=A+N$。对 $n\ge3$，由 $A^n-A^{n-2}=A^{n-3}(A^3-A)=A^{n-3}N=N$，即得所证。
+\end{solution}
+
+\problem{第三章·巩固解答(10)(2)}{101}
+沿用第10题矩阵，求 $A^{100}$。
+\end{tcolorbox}
+\begin{solution}
+由第(1)问 $A^{n}=A^{n-2}+N$，反复迭代偶数次方得 $A^{100}=A^2+49N$，故
+\[
+\boxed{A^{100}=\begin{pmatrix}1&0&0\\50&1&0\\50&0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{第三章·巩固解答(11)}{101}
+已知 $A=\begin{pmatrix}3&1&0&0&0\\0&3&1&0&0\\0&0&3&0&0\\0&0&0&3&-1\\0&0&0&-9&3\end{pmatrix}$，求 $A^n$（$n\ge2$）。
+\end{tcolorbox}
+\begin{solution}
+矩阵按前三个和后两个坐标分成对角块 $3I_3+N$ 与
+$T=\begin{psmallmatrix}3&-1\\-9&3\end{psmallmatrix}$，其中 $N=e_{12}+e_{23}$。
+由 $N^2=e_{13},\,N^3=O$，二项式定理给
+\[
+(3I_3+N)^n=\begin{pmatrix}
+3^n&n3^{n-1}&\binom n2 3^{n-2}\\
+0&3^n&n3^{n-1}\\
+0&0&3^n
+\end{pmatrix}.
+\]
+另一方面，直接相乘得 $T^2=6T$，所以 $T^n=6^{n-1}T$（$n\ge1$）。
+故 $A^n$ 为上式和 $\boxed{6^{n-1}\begin{psmallmatrix}3&-1\\-9&3\end{psmallmatrix}}$ 构成的分块对角阵。
+\end{solution}
+
+\problem{第三章·巩固解答(14)}{101}
+设 $A$ 是主对角元素为零的四阶实对称矩阵，$E$ 是四阶单位矩阵，$B=\operatorname{diag}(0,0,2,2)$，且 $E+AB$ 是不可逆的对称矩阵，求 $A$。
+\end{tcolorbox}
+\begin{solution}
+把 $A$ 按前后两个坐标分为 $2\times2$ 块。由 $A=A^T$ 且 $AB=(AB)^T=BA$，得跨块元素均为零。因此
+\[
+A=\begin{pmatrix}0&a&0&0\\a&0&0&0\\0&0&0&b\\0&0&b&0\end{pmatrix}.
+\]
+此时 $E+AB=\operatorname{diag}\bigl(E_2,\begin{psmallmatrix}1&2b\\2b&1\end{psmallmatrix}\bigr)$，其行列式为 $1-4b^2$。不可逆等价于 $b=\pm\frac12$，而 $a\in\mathbb R$ 任意。故所有解恰为上述矩阵中 $a\in\mathbb R$、$b=\pm\frac12$；题目并不唯一确定 $A$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/101-第三章巩固解答7_8_10_11_14物理101页.tex

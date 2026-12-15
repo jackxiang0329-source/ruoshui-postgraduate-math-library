@@ -1,0 +1,192 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学二第五套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学二 · 第五套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学二\enspace·\enspace 第五套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $a_n=n(3/2)^n(\sqrt[n]{2^n+3^n}-3)$，则 $\lim_{n\to\infty}a_n=$}
+\choice{$1$}{$2$}{$3$}{$0$}
+\medskip
+\question{2}{设 $f:\mathbb R\to\mathbb R$ 可导且严格递减，$f(f(x))=x$ 对所有实数 $x$ 成立。下列结论必成立的是}
+\choice{恰有一个不动点 $c$，且 $f^{\prime}(c)=-1$}{恰有一个不动点 $c$，且 $f^{\prime}(c)=0$}{恰有两个不同的不动点}{不存在不动点}
+\medskip
+\question{3}{积分 $\displaystyle\int_0^1\frac{1+x^2}{1+x^4}\dd x$ 的值为}
+\choice{$\pi/4$}{$\pi/(2\sqrt2)$}{$\pi/\sqrt2$}{$\ln2$}
+\medskip
+\question{4}{设正函数 $f$ 在 $[1,2]$ 上可导，满足 $f-xf^{\prime}=f^2$，且 $f(1)=1/2$。则 $f(2)=$}
+\choice{$1/3$}{$1/2$}{$3/4$}{$2/3$}
+\medskip
+\question{5}{设 $f$ 在 $[1,+\infty)$ 上连续、在 $(1,+\infty)$ 上可导且有界，并且 $\lim_{x\to\infty}xf^{\prime}(x)=c$ 存在且有限。则必有}
+\choice{$c=0$}{$c>0$}{$c<0$}{$f(x)$ 必有有限极限}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{计算 $\displaystyle\int_0^1\int_0^{\sqrt x}2y\cos(x+y^2)\dd y\dd x$。}
+\choice{$\sin1-\sin2$}{$\frac12(1-\cos2)$}{$\cos1-\frac{1+\cos2}{2}$}{$\frac12(\cos1-\cos2)$}
+\medskip
+\question{7}{反常积分 $\displaystyle\int_1^{+\infty}\frac{1+\sin x}{x^p}\dd x$ 收敛的充要条件是}
+\choice{$p\ge1$}{$p>0$}{$p>1$}{$p>2$}
+\medskip
+\question{8}{设 $A$ 为实方阵，$Au=2u$、$A^Tv=3v$，其中 $u,v$ 为非零实列向量。下列结论必成立的是}
+\choice{$u=v$}{$u^Tv=0$}{$Av=3v$}{$A$ 为对称矩阵}
+\medskip
+\question{9}{设 $A$ 为 $m\times n$ 实矩阵，$B$ 为 $n\times m$ 实矩阵，且 $ABA=A$。下列结论必成立的是}
+\choice{$\operatorname{rank}(BA)=\operatorname{rank}A$}{$BA=I_n$}{$AB=I_m$}{$\operatorname{rank}B=\operatorname{rank}A$}
+\medskip
+\question{10}{设 $a_1,a_2,a_3,a_4$ 为三维实向量，任意三个线性无关且 $\sum_{i=1}^4a_i=0$。则向量组 $a_1-a_2,a_2-a_3,a_3-a_4$ 的秩为}
+\choice{$0$}{$1$}{$2$}{$3$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\int_0^1\frac{\dd x}{\sqrt x+\sqrt[3]x}=$\ansline。}
+\bigskip
+\question{12}{水箱底部高度为0，水面高度为2米。高度 $h$ 处水平截面积为 $(2+h^2)$ 平方米，水的单位体积重量为常数 $\gamma$（牛顿每立方米）。忽略阻力及损耗，将水全部提升至高度3米，所做的功为\ansline 焦耳。}
+\bigskip
+\question{13}{当 $x\to+\infty$ 时，曲线 $y=xe^{1/x}$（$x>0$）的斜渐近线为\ansline。}
+\bigskip
+\question{14}{设 $z=(x^y)^x$（$x>0,y\in\mathbb R$），则 $z_{xy}(1,1)=$\ansline。}
+\bigskip
+\question{15}{设 $f\in C^2$（原点邻域），$f_x(0,0)=f_y(0,0)=0$，且 $f_{xx}(0,0)=0,f_{xy}(0,0)=2,f_{yy}(0,0)=-3$。则二元函数极值判别式 $f_{xx}f_{yy}-f_{xy}^2$ 在原点的值为\ansline。}
+\bigskip
+\question{16}{设 $A$ 为四阶实方阵，对任意非零列向量 $x\in\mathbb R^4$，$Ax$ 与 $x$ 线性相关。若 $\operatorname{tr}A=8$，则 $\det(A+I_4)=$\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $F(x)=x+\ln x-2$（$x>0$），定义 $x_1=1$，$x_{n+1}=x_n-F(x_n)/F^{\prime}(x_n)$。\begin{enumerate}\item 证明 $F$ 在 $(1,2)$ 有唯一零点 $\alpha$。\item 证明 $x_n$ 严格递增且趋于 $\alpha$。\item 求 $\displaystyle\lim_{n\to\infty}\frac{\alpha-x_{n+1}}{(\alpha-x_n)^2}$。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）在点 $(1,0)$ 的邻域内，二阶连续可微函数 $z=z(x,y)$ 满足
+\[e^z+z=x^2+xy+y,\qquad z(1,0)=0.\]
+\begin{enumerate}\item 求 $z_x(1,0),z_y(1,0)$。\item 求该点处的二阶偏导数 $z_{xx},z_{xy},z_{yy}$。\item 令 $g(t)=z(1+t,2t)$，求 $g(t)$ 在 $t=0$ 处带佩亚诺余项的二阶泰勒展开式。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）对 $a,b\in\mathbb R$，设 $F(x,y)=e^{x+y}+e^{x-y}-ax-by$，定义域为 $\mathbb R^2$。\begin{enumerate}\item 求全部驻点，并判定驻点类型。\item 按参数讨论 $F$ 是否有有限常数下界，若有，求最佳下界并判断等号能否成立。\item 判断 $F$ 是否可能有最大值。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设 $D=[0,2]\times[0,1]$。对任意连续函数 $f\in C[0,1]$，令 $I(f)=\iint_D f(x/(x+y))\dd x\dd y$，原点处任取有限值。\begin{enumerate}\item 证明
+\[
+I(f)=\frac12\int_0^{2/3}\frac{f(t)}{(1-t)^2}\dd t+
+2\int_{2/3}^1\frac{f(t)}{t^2}\dd t.
+\]\item 取 $f(t)=t$，求 $I(f)$。\item 证明 $\iint_D (x-y)/(x+y)\dd x\dd y>0$，并说明为何不能直接用交换对称性判为0。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）对 $0\le t\le1$，以 $(0,0),(t^2,0),(0,(1-t)^2)$ 为顶点构成闭三角形 $T_t$（端点允许退化）。令 $D=\bigcup_{0\le t\le1}T_t$。\begin{enumerate}\item 对固定 $0<x<1$，求 $D$ 的竖直截线的上端点，并说明唯一实现上端点的参数。\item 求 $D$ 的面积。\item 求 $D$ 绕 $x$ 轴旋转一周的体积。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）设 $A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&0\end{pmatrix}$。对任意三阶实矩阵 $B,C$，研究 $AX=B,\ XA=C$ 的公共解。\begin{enumerate}\item 分别求齐次方程组 $Ax=0,A^Tx=0$ 的基础解系。\item 证明公共解存在的充要条件为：$B$ 的第三行全为0，$C(1,-1,1)^T=0$，且 $AC=BA$。\item 当
+\[
+B=\begin{pmatrix}1&3&3\\2&1&4\\0&0&0\end{pmatrix},\qquad
+C=\begin{pmatrix}1&3&2\\0&1&1\\2&2&0\end{pmatrix}
+\]
+时，求全部公共解。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &C&A&B&D&A&C&C&B&A&D\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$5-6\ln2$&$12\gamma$&$y=x+1$&$1$&$-4$&$81$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}C。记 $u_n=(2/3)^n$，则 $\sqrt[n]{2^n+3^n}=3\exp(\ln(1+u_n)/n)$。令 $v_n=\ln(1+u_n)/n$，有 $v_n\to0$，且 $a_n=3[(e^{v_n}-1)/v_n][\ln(1+u_n)/u_n]\to3$。两个比值的极限均为1；不能只以根式趋于3判定误差的阶。}
+\medskip
+\answer{2}{\textbf{答案：}A。记 $g(x)=f(x)-x$，它连续且严格递减。任取 $a$，若 $g(a)=0$ 即有不动点；否则 $g(f(a))=a-f(a)=-g(a)$，由介值定理在 $a$ 与 $f(a)$ 之间存在零点。严格递减保证该零点 $c$ 唯一。对 $f(f(x))=x$ 求导，取 $x=c=f(c)$，得 $[f^{\prime}(c)]^2=1$。递减性给出 $f^{\prime}(c)\le0$，故 $f^{\prime}(c)=-1$。}
+\medskip
+\answer{3}{\textbf{答案：}B。先在 $[\varepsilon,1]$ 上令 $u=x-1/x$，则 $\dd u=(1+x^{-2})\dd x$，且 $x^4+1=x^2(u^2+2)$。因此原积分为
+\[
+\lim_{\varepsilon\to0^+}
+\int_{\varepsilon-1/\varepsilon}^{0}\frac{\dd u}{u^2+2}
+=\frac{\pi}{2\sqrt2}.
+\]原被积函数在0处连续，取极限合法。}
+\medskip
+\answer{4}{\textbf{答案：}D。因 $f>0$，令 $z=1/f$，则 $xz^{\prime}=1-z$，即 $(xz)^{\prime}=1$。故 $xz=x+C$，由 $z(1)=2$ 得 $C=1$，从而 $f(x)=x/(x+1)$，代入原式和初值均成立，故 $f(2)=2/3$。}
+\medskip
+\answer{5}{\textbf{答案：}A。若 $c>0$，则充分大的 $x$ 有 $f^{\prime}(x)>c/(2x)$，故 $f(x)-(c/2)\ln x$ 在某个半轴上严格递增，推出 $f$ 无上界。若 $c<0$，对 $-f$ 作同样论证。故 $c=0$。但 $f(x)=\sin(\ln\ln(x+e))$ 有界，$xf^{\prime}(x)\to0$ 而函数本身无极限，故 D 错。}
+\medskip
+\answer{6}{\textbf{答案：}C。固定 $x$，令 $u=x+y^2$，则内积分为 $\int_x^{2x}\cos u\dd u=\sin2x-\sin x$（在 $x=0$ 时也为0）。外积分为 $[-\cos2x/2+\cos x]_0^1=\cos1-(1+\cos2)/2$。}
+\medskip
+\answer{7}{\textbf{答案：}C。当 $p>1$ 时，被积函数非负且不超过 $2/x^p$，故收敛。若 $p\le1$，对 $x\ge1$ 有 $x^{-p}\ge x^{-1}$。在每段 $[2k\pi,(2k+1)\pi]$（$k\ge1$）上 $1+\sin x\ge1$，积分至少为 $\pi/((2k+1)\pi)=1/(2k+1)$。这些区间互不重叠；前 $N$ 项下界之和不小于 $\int_1^{N+1}(2t+1)^{-1}\dd t$，随 $N$ 趋于无穷而发散，故原积分发散。}
+\medskip
+\answer{8}{\textbf{答案：}B。由 $v^TAu=2v^Tu$ 与 $v^TAu=(A^Tv)^Tu=3v^Tu$ 得 $v^Tu=0$。因此非零的 $u,v$ 不可能相等。取 $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$，$u=(1,0)^T,v=(0,1)^T$，满足题设但 $Av=(1,3)^T\ne3v$ 且 $A$ 不对称。}
+\medskip
+\answer{9}{\textbf{答案：}A。由 $A=A(BA)$ 得 $\operatorname{rank}A\le\operatorname{rank}(BA)$，而 $BA$ 是乘积，秩不超过 $\operatorname{rank}A$，故相等。取 $A=\operatorname{diag}(1,0),B=I_2$，满足 $ABA=A$，却有 $AB=BA\ne I_2$ 且 $\operatorname{rank}B=2>1$，排除其余三项。}
+\medskip
+\answer{10}{\textbf{答案：}D。记 $A=(a_1,a_2,a_3,a_4)$，其秩为3。由 $\sum_{i=1}^4a_i=0$，齐次方程 $Ax=0$ 的一个基础解系为 $(1,1,1,1)^T$。若三个差向量的线性组合为零，对应系数向量为 $(c_1,c_2-c_1,c_3-c_2,-c_3)^T$，分量和为0；它满足 $Ax=0$，必为 $(1,1,1,1)^T$ 的倍数；由分量和为零，四个分量只能全部为零。依次得 $c_1=c_2=c_3=0$，故三差向量线性无关。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$5-6\ln2$。在 $x>0$ 令 $u=x^{1/6}$，原积分化为 $6\int_0^1 u^3/(1+u)\dd u$。因 $u^3/(1+u)=u^2-u+1-1/(1+u)$，变换后的被积函数在0连续，原反常积分收敛，积分值为 $6(1/3-1/2+1-\ln2)=5-6\ln2$。}
+\medskip
+\answer{12}{\textbf{答案：}$12\gamma$。厚度为 $\dd h$ 的薄层体积为 $(2+h^2)\dd h$，重量为 $\gamma(2+h^2)\dd h$，提升距离为 $3-h$。在忽略阻力与额外损耗的理想模型中，功为 $\gamma\int_0^2(2+h^2)(3-h)\dd h=12\gamma$。}
+\medskip
+\answer{13}{\textbf{答案：}$y=x+1$。由 $\lim_{x\to+\infty}y/x=\lim_{x\to+\infty}e^{1/x}=1$，斜率为1。令 $t=1/x$，则 $\lim_{x\to+\infty}(y-x)=\lim_{t\to0^+}(e^t-1)/t=1$。故斜渐近线为 $y=x+1$。}
+\medskip
+\answer{14}{\textbf{答案：}$1$。记 $L=xy\ln x$，则 $z=e^L$，$z_{xy}=e^L(L_xL_y+L_{xy})$。其中 $L_x=y(1+\ln x), L_y=x\ln x,L_{xy}=1+\ln x$。在 $(1,1)$ 处 $L=0,L_y=0,L_{xy}=1$，故 $z_{xy}=1$。}
+\medskip
+\answer{15}{\textbf{答案：}$-4$。由题设直接代入，得 $0\cdot(-3)-2^2=-4<0$，故原点不是极值点。}
+\medskip
+\answer{16}{\textbf{答案：}$81$。取标准基 $e_i$，条件给出 $Ae_i=\lambda_i e_i$。对 $i\ne j$，取 $x=e_i+e_j$，有 $\lambda_i e_i+\lambda_j e_j$ 与 $e_i+e_j$ 线性相关，由 $e_i,e_j$ 独立得 $\lambda_i=\lambda_j$。故 $A=\lambda I_4$，由迹为8得 $\lambda=2$，于是 $\det(A+I_4)=3^4=81$。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）$F^{\prime}(x)=1+1/x>0$，$F(1)=-1$、$F(2)=\ln2>0$，故连续性及严格递增性保证存在唯一零点 $\alpha\in(1,2)$。（2分）\par （2）若 $1\le x_n<\alpha$，则 $F(x_n)<0$，故 $x_{n+1}>x_n$。对 $F$ 在 $x_n$ 处作二阶泰勒展开，存在 $\xi_n\in(x_n,\alpha)$ 使\[0=F(x_n)+F^{\prime}(x_n)(\alpha-x_n)+\tfrac12 F^{\prime\prime}(\xi_n)(\alpha-x_n)^2.\]由于 $F^{\prime\prime}(x)=-1/x^2<0$，由递推关系整理得 $\alpha-x_{n+1}=-F^{\prime\prime}(\xi_n)(\alpha-x_n)^2/[2F^{\prime}(x_n)]>0$。从 $x_1=1$ 归纳得 $1\le x_n<x_{n+1}<\alpha$。故极限 $L$ 存在且 $1\le L\le\alpha$；对递推式取极限，$F^{\prime}(L)>0$，得到 $F(L)=0$，故 $L=\alpha$。（5分）\par （3）由 $x_n<\xi_n<\alpha$ 得 $\xi_n\to\alpha$，代入上式误差商，所求极限为 $1/[2\alpha(\alpha+1)]$。（3分）}
+\bigskip
+\answer{18}{（1）分别对 $x,y$ 求偏导，得
+\[(e^z+1)z_x=2x+y,\qquad(e^z+1)z_y=x+1.\]
+在 $(1,0)$ 处代入 $z=0$，得 $z_x=z_y=1$。（4分）
+\par （2）再次求偏导得
+\begin{align*}(e^z+1)z_{xx}+e^zz_x^2&=2,\\(e^z+1)z_{xy}+e^zz_xz_y&=1,\\(e^z+1)z_{yy}+e^zz_y^2&=0.\end{align*}
+代入该点的函数值和一阶偏导数，得 $z_{xx}=1/2,z_{xy}=0,z_{yy}=-1/2$。（4分）
+\par （3）由复合函数求导法则，
+\[g'(0)=z_x+2z_y=3,\qquad g''(0)=z_{xx}+4z_{xy}+4z_{yy}=-\frac32.\]
+所以 $g(t)=3t-\frac34t^2+o(t^2)$。（4分）}
+\bigskip
+\clearpage
+\answer{19}{（1）令 $u=x+y,v=x-y,c=(a+b)/2,d=(a-b)/2$，该变量变换可逆，$F=\phi_c(u)+\phi_d(v)$，其中 $\phi_c(s)=e^s-cs$。驻点条件等价于 $e^u=c,e^v=d$，故仅当 $c,d>0$（即 $a>|b|$）时有唯一驻点 $((\ln c+\ln d)/2,(\ln c-\ln d)/2)$。由于 $\phi_c^{\prime\prime}=e^s>0$ 且导数在驻点左负右正，该点为严格全局极小点。（4分）\par （2）若 $c>0$，则 $\phi_c$ 的最小值为 $c(1-\ln c)$，仅在 $s=\ln c$ 达到；若 $c=0$，则 $\phi_c=e^s>0$ 且当 $s\to-\infty$ 时趋于0，因此最佳下界为0且不取等；若 $c<0$，令 $s\to-\infty$ 得 $\phi_c(s)\to-\infty$。对 $d$ 同理。由于 $u,v$ 可独立取任意实数，若至少一参数负，则固定另一个变量即可令 $F\to-\infty$；若 $c,d\ge0$，最佳下界为 $h(c)+h(d)$，其中 $h(0)=0,h(s)=s(1-\ln s)$（$s>0$）。每个单变量下界可同时任意逼近，故任何比此和更大的数都不能成为下界；仅在 $c,d>0$ 时达到。亦即 $a\ge|b|$ 时有下界，等号情形不可达。（6分）\par （3）固定 $v=0$，令 $u\to+\infty$，指数项胜过线性项，$F\to+\infty$，故任何参数下均无最大值。（2分）}
+\bigskip
+\answer{20}{（1）被积函数有界且除原点外连续，故可积。先在累次积分中令 $s=x+y$，$y=s-x$，再交换积分次序；对固定 $s>0$，$\max(0,s-1)\le x\le\min(2,s)$。令 $t=x/s$，有 $\dd x=s\dd t$。再次换序，约束成为 $0\le t\le1,\ 0\le s\le\min(2/t,1/(1-t))$，在端点按极限理解。两上界在 $t=2/3$ 相等，左段取 $1/(1-t)$，右段取 $2/t$。积分 $\int_0^{s_{\max}}s\dd s=s_{\max}^2/2$ 即得所证公式。以上换序可对远离 $s=0$ 的区域先进行，再由有界性令截断趋零。（6分）\par （2）代入 $f(t)=t$，\begin{align*}I(f)&=\tfrac12[1/(1-t)+\ln(1-t)]_0^{2/3}+2[\ln t]_{2/3}^1\\&=1-\tfrac12\ln3+2\ln(3/2)=1+\tfrac32\ln3-2\ln2.\end{align*}（3分）\par （3）将 $D$ 分成单位正方形及 $[1,2]\times[0,1]$（重合边界面积为零）。正方形内交换 $x,y$ 使被积函数变号，因此积分为0；其余矩形中 $x\ge y$ 且内部 $x>y$，被积函数非负并在内部严格为正，所以总积分严格大于0。整个 $D$ 不具交换对称性。（3分）}
+\bigskip
+\clearpage
+\answer{21}{（1）对固定 $0<x<1$，只有 $\sqrt x\le t\le1$ 的三角形包含该横坐标，截线为 $0\le y\le g_x(t)$，其中 $g_x(t)=(1-t)^2(1-x/t^2)$。所有截线从0开始，故并集上端点为该连续函数的最大值。求导得\[g_x^{\prime}(t)=2(1-t)(x/t^3-1).\]因 $\sqrt x<x^{1/3}<1$，导数在 $x^{1/3}$ 左正右负，唯一最大值点为 $t=x^{1/3}$，代入得上端点 $y=(1-x^{1/3})^3$。在 $x=0,1$ 处由退化三角形也得到相同边界值1、0，故整个区域为 $0\le x\le1,\ 0\le y\le(1-x^{1/3})^3$。（6分）\par （2）面积 $S=\int_0^1(1-x^{1/3})^3\dd x=3\int_0^1 t^2(1-t)^3\dd t=1/20$（展开多项式积分，或两次分部积分）。（3分）\par （3）固定 $x$ 的旋转截面为半径 $(1-x^{1/3})^3$ 的圆盘，故\[V=\pi\int_0^1(1-x^{1/3})^6\dd x=3\pi\int_0^1t^2(1-t)^6\dd t.\]两次分部积分得 $\int_0^1t^2(1-t)^6\dd t=2/(7\cdot8\cdot9)=1/252$，故 $V=\pi/84$。（3分）}
+\bigskip
+\answer{22}{（1）解 $Ax=0$ 得 $x_1=-x_2=x_3$，故 $Ax=0$ 的基础解系为 $r=(1,-1,1)^T$。前两行线性无关、第三行为0，故 $A^Tx=0$ 的基础解系为 $e_3=(0,0,1)^T$。（3分）\par （2）若有公共解，则 $e_3^TB=e_3^TAX=0$、$Cr=XAr=0$，且 $AC=AXA=BA$。反之，第一条件保证 $AX=B$ 有解，取任一解 $X_0$（每列 $b$ 的前两分量可由 $x_1+x_2=b_1,x_2+x_3=b_2$ 实现）。记 $E=C-X_0A$，则 $AE=AC-BA=0$，因此 $E=rw^T$，其中 $w\in\mathbb R^3$。又 $Er=Cr-X_0Ar=0$，故 $w^Tr=0$。设 $w=(w_1,w_2,w_3)^T$，则 $w^Tr=0$ 等价于 $w_2=w_1+w_3$。直接取 $z=(w_1,w_3,0)^T$，便有
+\[
+z^TA=(w_1,w_1+w_3,w_3)=w^T.
+\]
+令 $X=X_0+rz^T$，则 $AX=B$，$XA=X_0A+rw^T=C$，充分性得证。（6分）\par （3）直接相乘验证 $X_* =\begin{pmatrix}1&2&0\\0&1&3\\2&0&1\end{pmatrix}$ 满足两式。任何两个解的差 $H$ 满足 $AH=0,HA=0$。前式推出 $H=rk^T$；后式推出 $k^TA=0$，故 $k=\lambda e_3$。因此全部解为 $X=X_*+\lambda r e_3^T$，$\lambda\in\mathbb R$。反向代入验证满足两方程。（3分）}
+\bigskip
+\end{document}

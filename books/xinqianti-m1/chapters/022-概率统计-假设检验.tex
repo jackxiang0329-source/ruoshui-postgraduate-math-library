@@ -1,0 +1,237 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/概率论/122-假设检验-选择1052至1056.tex
+\section{假设检验：选择题1052—1056}
+
+\problem{选择1052}{542}
+选择：显著性水平的意义。(A)“$H_0$被拒绝的概率”；(B)“$H_0$成立但经检验被拒绝的概率”；(C)“$H_0$不成立但被接收的概率”；(D)“$H_0$被接收的概率”。
+\end{tcolorbox}
+\begin{solution}
+\textbf{应选(B)。}显著性水平 $\alpha$ 是检验控制第一类错误概率的上界。对于简单零假设及精确水平检验，$P_{H_0}(\text{拒绝 }H_0)=\alpha$；对于复合零假设，应满足
+\[
+ \sup_{\theta\in\Theta_0}P_\theta(\text{拒绝 }H_0)\le\alpha .
+\]
+例如离散检验可能因拒绝域概率只能取离散值，而使实际第一类错误概率严格小于 $\alpha$。(B) 给出了第一类错误的含义，在拒绝概率恰为标称水平时两者数值相同。(A)未限定 $H_0$ 成立，(C)为第二类错误，(D)对应未拒绝。物理第546页书后标为(A)，其解说最后一句实际写的是 $H_0$ 为真时的拒绝概率受显著性水平控制。
+\end{solution}
+
+\problem{选择1053}{542}
+选择：第一类错误。(A)真$H_0$接受；(B)假$H_0$拒绝；(C)假$H_0$接受；(D)真$H_0$拒绝。
+\end{tcolorbox}
+\begin{solution}
+第一类错误定义为在$H_0$实际成立时，检验却作出拒绝$H_0$的决策，其概率为检验的实际显著性（或不超过标称水平）。(A)和(B)属于正确决策，(C)是假零假设未被拒绝的第二类错误。
+所以$\boxed{\text{选(D)}}$。严格表述中的“接受”通常应理解为“未能拒绝”。
+\end{solution}
+
+\problem{选择1054}{542}
+选择：样本容量$n$确定，犯第一类错误与第二类错误的概率能否同时降低？(A)必相等；(B)必不等；(C)可以同时降低；(D)不可以同时降低。
+\end{tcolorbox}
+\begin{solution}
+\textbf{按题面应选(C)。} 固定任意正整数样本量 $n$，令样本独立，
+在 $H_0,H_1$ 下分别来自 $N(0,1)$、$N(1,1)$。用 $\Phi$ 表示标准正态分布函数。
+以 $\bar X<0$ 为拒绝域时，$\alpha=1/2$、$\beta=\Phi(\sqrt n)$。
+改用 $\bar X>1/2$ 为拒绝域后，
+\[
+\alpha=1-\Phi(\sqrt n/2)<\tfrac12,\qquad
+\beta=\Phi(-\sqrt n/2)<\Phi(\sqrt n).
+\]
+样本容量相同，两类错误概率同时下降。
+书后选 (D) 适用于这里的最优阈值检验之间的比较：密度比 $L_1/L_0=\exp(n\bar X-n/2)$ 随 $\bar X$ 严格递增，
+故由 Neyman--Pearson 引理，给定一类错误水平时可取 $\bar X>c$ 为最优拒绝域。
+随 $c$ 增大，$\alpha(c)=1-\Phi(\sqrt n\,c)$ 严格下降，
+$\beta(c)=\Phi(\sqrt n(c-1))$ 严格上升。题面没有对待比较的检验施加这种限制。
+\end{solution}
+
+\problem{选择1055}{542}
+设 $\bar X,S^2$ 分别为正态总体 $N(\mu,\sigma^2)$ 的样本均值和样本方差，样本容量为 $n$，$\sigma^2$ 未知。判断 $|\bar X-\mu_0|\ge t_{0.05}(n-1)S/\sqrt n$ 是下列何种检验的拒绝域。四项均取 $H_0:\mu=\mu_0$。
+(A) $H_1:\mu\ne\mu_0$，$\alpha=0.05$；
+(B) $H_1:\mu\ne\mu_0$，$\alpha=0.10$；
+(C) $H_1:\mu>\mu_0$，$\alpha=0.05$；
+(D) $H_1:\mu>\mu_0$，$\alpha=0.10$。
+\end{tcolorbox}
+\begin{solution}
+在$H_0:\mu=\mu_0$时，$T=(\bar X-\mu_0)/(S/\sqrt n)\sim t(n-1)$。采用右侧尾分位数$t_{0.05}(n-1)$，对称分布使$P(|T|\ge t_{0.05})=2\cdot0.05=0.10$，且绝对值对应双侧备择$H_1:\mu\ne\mu_0$。
+所以$\boxed{\text{选(B)}}$。原书使用的$t_p$为右尾分位数；若另采用左尾定义需调整记号。
+\end{solution}
+
+\problem{选择1056}{543}
+设总体 $N(\mu,\sigma^2)$ 的均值 $\mu$ 未知，检验 $H_0:\sigma^2=\sigma_0^2$ 对 $H_1:\sigma^2<\sigma_0^2$。样本为 $x_1,\ldots,x_n$，样本方差为 $s^2$，在显著性水平 $\alpha$ 下的拒绝域为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\sum_{i=1}^n(x_i-\mu)^2/\sigma_0^2\le\chi^2_{1-\alpha}(n)$；
+\item $\sum_{i=1}^n(x_i-\mu)^2/\sigma_0^2\ge\chi^2_{\alpha}(n)$；
+\item $(n-1)s^2/\sigma_0^2\le\chi^2_{1-\alpha}(n-1)$；
+\item $(n-1)s^2/\sigma_0^2\ge\chi^2_{\alpha}(n-1)$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+正态性下，使用样本均值去中心的统计量
+\[Q=\frac{\sum_i(X_i-\bar X)^2}{\sigma_0^2}
+=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2(n-1)\quad(H_0).\]
+备择为方差减小，应在$Q$过小时拒绝。以右尾约定$P(\chi^2_\nu\ge\chi^2_{1-\alpha;\nu})=1-\alpha$，所以
+\[\boxed{Q\le\chi^2_{1-\alpha;n-1}},\]
+对应$\boxed{\text{选(C)}}$。若均值已知才可使用$n$自由度。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/122-假设检验-选择1052至1056.tex
+
+% >>> SOURCE chapters/概率论/123-假设检验-填空1057至1060.tex
+\section{假设检验：填空题1057—1060}
+
+\problem{填空1057（均值检验）}{543}
+填空前半：$U$检验和$t$检验是正态总体中什么参数的假设检验？方差已知、未知时分别用什么？
+\end{tcolorbox}
+\begin{solution}
+检验对象为$\boxed{\text{均值}}$。已知方差$\sigma^2$的单总体正态均值检验使用
+$U=(\bar X-\mu_0)/(\sigma/\sqrt n)\sim N(0,1)$；方差未知时使用
+$T=(\bar X-\mu_0)/(S/\sqrt n)\sim t(n-1)$。
+故余下两空为$\boxed{U\text{检验}}$及$\boxed{t\text{检验}}$；需正态总体或附加近似条件保证所述参考分布。
+\end{solution}
+
+\problem{填空1057（方差检验）}{543}
+填空后半：$\chi^2$检验和$F$检验对应哪类总体参数？何时分别采用？
+\end{tcolorbox}
+\begin{solution}
+对象为$\boxed{\text{方差}}$。单个正态总体的方差枢轴量$(n-1)S^2/\sigma_0^2\sim\chi^2(n-1)$；两个相互独立的正态总体比较方差时可用
+$F=(S_1^2/\sigma_1^2)/(S_2^2/\sigma_2^2)\sim F(n_1-1,n_2-1)$。特别地，若零假设规定方差比为 $r_0>0$，则在该假设下所用统计量为 $(S_1^2/S_2^2)/r_0$。
+因此分别为$\boxed{\text{单总体}}$与$\boxed{\text{双总体}}$。
+\end{solution}
+
+\problem{填空1058（统计量）}{543}
+填空：$X_i\sim N(\mu,\sigma^2)$且$\sigma^2$已知，检验$H_0:\mu=\mu_0$，写出统计量及其零假设下分布。
+\end{tcolorbox}
+\begin{solution}
+因独立正态样本的均值满足$\bar X\sim N(\mu,\sigma^2/n)$，在$H_0$下标准化得到
+\[\boxed{U=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)}.\]
+这里总体方差已知，是精确$Z/U$检验而非$t$检验。
+\end{solution}
+
+\problem{填空1058（双侧备择）}{543}
+填空：已知方差正态总体均值检验中，拒绝域$|U|\ge U_{\alpha/2}$对应何种$H_1$？
+\end{tcolorbox}
+\begin{solution}
+标准正态分布关于0对称。$|U|$过大表示均值可向两侧偏离$\mu_0$；故备择为
+$\boxed{H_1:\mu\ne\mu_0}$。若$U_{\alpha/2}$取标准正态右尾概率$\alpha/2$的分位数，则在$H_0$下双侧概率为$\alpha$。
+\end{solution}
+
+\problem{填空1058（右侧拒绝域）}{543}
+填空：在$H_1:\mu>\mu_0$时给出已知方差正态均值检验水平$\alpha$的拒绝域。
+\end{tcolorbox}
+\begin{solution}
+均值偏大时$U=(\bar X-\mu_0)/(\sigma/\sqrt n)$倾向于正，因此采用右尾拒绝域
+\[\boxed{U\ge U_\alpha},\qquad P(Z\ge U_\alpha)=\alpha,\quad Z\sim N(0,1).\]
+不使用绝对值，否则会把左侧异常也计算进拒绝域。
+\end{solution}
+
+\problem{填空1059（卡方统计量）}{543}
+填空：正态总体均值$\mu$已知，检验$H_0:\sigma^2=\sigma_0^2$，写出统计量及其零假设分布。
+\end{tcolorbox}
+\begin{solution}
+$X_i-\mu$为独立$N(0,\sigma^2)$。在$H_0$成立时，各$(X_i-\mu)/\sigma_0$为独立标准正态，所以
+\[\boxed{Q=\frac1{\sigma_0^2}\sum_{i=1}^n(X_i-\mu)^2\sim\chi^2(n)}.\]
+均值已知所以\textbf{是$n$自由度}，不得误套用用$\bar X$去中心的$n-1$自由度。
+\end{solution}
+
+\problem{填空1059（双侧拒绝域）}{543}
+填空：沿用1059题，$H_1:\sigma^2\ne\sigma_0^2$的水平$\alpha$拒绝域。
+\end{tcolorbox}
+\begin{solution}
+记$\chi^2_{p;n}$为$n$自由度卡方分布\emph{右尾}概率$p$的分位数。双侧各取$\alpha/2$的概率，得到
+\[\boxed{Q\le\chi^2_{1-\alpha/2;n}\quad\text{或}\quad Q\ge\chi^2_{\alpha/2;n}}.\]
+两尾阈值不同，不能将上下端点写反。
+\end{solution}
+
+\problem{填空1059（左侧拒绝域）}{543}
+填空：沿用1059题，$H_1:\sigma^2<\sigma_0^2$的水平$\alpha$拒绝域。
+\end{tcolorbox}
+\begin{solution}
+方差越小，样本关于\emph{已知}均值的平方和越小。因此左侧拒绝域为
+\[\boxed{Q\le\chi^2_{1-\alpha;n}}.\]
+由卡方左侧累计概率为$\alpha$可知，该拒绝域在简单零假设下恰有错误拒绝概率$\alpha$。
+\end{solution}
+
+\problem{填空1060}{543}
+正态总体$\mu,\sigma^2$均未知，检验$H_0:\sigma^2\le10$对$H_1:\sigma^2>10$，$n=25$、$\alpha=0.05$，$s^2=12$，上侧临界值$\chi^2_{0.05;24}=36.415$。问可能犯哪类错误。
+\end{tcolorbox}
+\begin{solution}
+正态抽样方差检验统计量为
+\[Q=\frac{(n-1)s^2}{10}=\frac{24\cdot12}{10}=28.8.\]
+在 $H_0$ 下，$Q$ 与 $(\sigma^2/10)\chi^2(24)$ 同分布，故其右尾概率在 $\sigma^2=10$ 达到最大。拒绝域为 $Q>36.415$；本次$28.8<36.415$，\textbf{未能拒绝$H_0$}。若实际方差却大于10，此决定会犯第二类错误；若原假设为真则不犯错。
+故应填$\boxed{\text{第二类错误（纳伪）}}$，不能把“未拒绝”说成已经证明$H_0$为真。
+
+复合原假设的右侧 $p$ 值同样在边界 $\sigma^2=10$ 取得，
+为 $P(\chi^2(24)\ge28.8)\approx0.2277$，大于给定显著性水平。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/123-假设检验-填空1057至1060.tex
+
+% >>> SOURCE chapters/概率论/124-假设检验-解答1061至1065.tex
+\Needspace{10\baselineskip}
+\section{假设检验：解答题1061—1065}
+
+\problem{解答1061}{544}
+正态发热量总体样本$n=25$、$\bar x=11958$、$s^2=324$，显著性水平$0.05$下检验总体均值是否等于$12000$。
+\end{tcolorbox}
+\begin{solution}
+检验$H_0:\mu=12000$对$H_1:\mu\ne12000$。$\sigma$未知，使用
+\[T=\frac{\bar X-12000}{S/\sqrt{25}}\sim t(24)\quad(H_0).\]
+观测$t=(11958-12000)/(18/5)=-42/3.6=-11.6667$，而$t_{0.025;24}\approx2.0639$。
+因为$|t|>2.0639$，所以在5\%水平\textbf{拒绝$H_0$}，样本显著不支持均值为12000。不要把拒绝等同于证明具体备择参数值。
+\end{solution}
+
+\Needspace{8\baselineskip}
+\problem{解答1062}{544}
+维尼纶纤度总体正态，标准要求$\sigma^2\le0.048^2$，抽取5件得$1.55,1.36,1.44,1.40,1.32$。$\alpha=0.01$时方差是否合格？
+\end{tcolorbox}
+\begin{solution}
+检验$H_0:\sigma^2\le\sigma_0^2$对$H_1:\sigma^2>\sigma_0^2$，其中$\sigma_0=0.048$。
+数据均值$1.414$，无偏样本方差$s^2=0.00778$。边界原假设下
+\[Q=\frac{4S^2}{0.048^2}\sim\chi^2(4),\quad q_{\rm obs}=\frac{4\cdot0.00778}{0.048^2}\approx13.50694.\]
+$\chi^2_{0.01;4}=13.27670$（右尾），所以$13.50694>13.27670$，在1\%水平拒绝达标假设，判为\textbf{方差显著超标}。任意 $\sigma^2\le\sigma_0^2$ 下，$Q$ 同分布于 $(\sigma^2/\sigma_0^2)\chi^2(4)$，故右尾概率在边界最大；由 $\chi^2(4)$ 的尾公式还可算得
+\[
+ p=e^{-q_{\rm obs}/2}\left(1+\frac{q_{\rm obs}}2\right)\approx0.00905 .
+\]
+物理第547页书后有一处把标准差阈值印为 $0.48$，其后检验公式用的是原题的 $0.048$。
+\end{solution}
+
+\problem{解答1063}{544}
+两矿含灰率（\%）样本：甲$24.3,20.8,23.7,21.3,17.4$；乙$18.2,16.9,20.2,16.7$。两总体均为正态且方差相同，$\alpha=0.05$ 时检验均值是否不同。
+\end{tcolorbox}
+\begin{solution}
+在两矿样本相互独立且各自为简单随机样本的常规假设下，检验 $H_0:\mu_1=\mu_2$ 对 $H_1:\mu_1\ne\mu_2$。样本统计量分别为$n_1=5,n_2=4$，
+\[\bar x=21.5,\quad\bar y=18.0,\quad s_1^2=7.505,\quad s_2^2=2.59333.\]
+合并方差$s_p^2=(4s_1^2+3s_2^2)/7=5.4$；检验统计量为
+\[t=\frac{21.5-18.0}{\sqrt{5.4}\sqrt{1/5+1/4}}\approx2.24525,\quad\nu=7.\]
+双侧 $p$ 值为 $2P(t(7)\ge |t|)\approx0.05961$，临界值为 $t_{0.025;7}\approx2.36462$。因$|t|<2.36462$，\textbf{未拒绝均值相等}；不能由此证明均值必定相等。
+\end{solution}
+
+\problem{解答1064}{545}
+沿用1063题两矿正态样本，在$\alpha=0.05$下检验两总体方差相同的假设是否合理。
+\end{tcolorbox}
+\begin{solution}
+检验$H_0:\sigma_1^2=\sigma_2^2$对$H_1:\sigma_1^2\ne\sigma_2^2$；正态独立样本下
+\[F=\frac{S_1^2}{S_2^2}\sim F(4,3),\quad f_{\rm obs}=\frac{7.505}{2.59333}\approx2.89396.\]
+以下以 $F_{p;(4,3)}$ 表示左尾累计概率为 $p$ 的分位数。双侧 $5\%$ 等尾检验的两个边界为
+$F_{0.025;(4,3)}\approx0.10021$ 和 $F_{0.975;(4,3)}\approx15.10098$。设 $G$ 是零假设下的分布函数，双侧 $p$ 值为 $2\min\{G(f_{\rm obs}),1-G(f_{\rm obs})\}\approx0.40922$。
+由于$0.10021<2.89396<15.10098$，\textbf{不拒绝方差相同}，故1063中等方差的建模假设未被这组数据显著反驳；这不等于数据证明方差完全相同。
+\end{solution}
+
+\problem{解答1065（I）}{545}
+正态总体$X\sim N(\mu,100)$，$H_0:\mu\ge10$对$H_1:\mu<10$。样本容量25、$\bar x=9$，$\alpha=0.05$时能否支持备择假设？
+\end{tcolorbox}
+\begin{solution}
+方差已知为100，标准差为10。对固定的左尾阈值 $c$，若拒绝域为 $\bar X\le c$，则其概率 $\Phi((c-\mu)/2)$ 随 $\mu$ 严格下降，所以 $\mu=10$ 是复合原假设的最不利边界。检验统计量为
+\[U=\frac{\bar X-10}{10/\sqrt{25}},\qquad u_{\rm obs}=\frac{9-10}{2}=-0.5.\]
+左侧5\%临界值为$-1.64485$，而$-0.5>-1.64485$，因此\textbf{未拒绝$H_0$}，没有足够证据在5\%水平支持$\mu<10$。原题问“可否接受$H_1$”，统计学上应表述为是否拒绝$H_0$。
+\end{solution}
+
+\problem{解答1065（II）}{545}
+沿用1065题，若拒绝域为$W=\{\bar X\le8\}$，求第一类错误概率的最大值，并求该值不超过$0.023$时最小样本容量$n$。
+\end{tcolorbox}
+\begin{solution}
+在任意$\mu\ge10$下，
+\[P_\mu(W)=P\left(Z\le\frac{8-\mu}{10/\sqrt n}\right)
+=\Phi\left(\frac{(8-\mu)\sqrt n}{10}\right).\]
+该概率随$\mu$增大而下降，故在边界$\mu=10$达到最大值
+\[\boxed{\alpha_{\max}=\Phi(-\sqrt n/5)}.\]
+要求$\alpha_{\max}\le0.023$，即$\sqrt n/5\ge\Phi^{-1}(0.977)\approx1.99539$，从而$n\ge 25(1.99539)^2\approx99.54$，最小正整数为$\boxed{n=100}$。直接核对$\Phi(-2)=0.0227501<0.023$，而 $\Phi(-\sqrt{99}/5)\approx0.0232969>0.023$，故最小性成立。
+\end{solution}
+
+% <<< SOURCE chapters/概率论/124-假设检验-解答1061至1065.tex

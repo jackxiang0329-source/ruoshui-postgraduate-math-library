@@ -1,0 +1,35 @@
+name: Descriptive chapter TeX filenames
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Rename chapter files according to real headings
+        run: python3 tools/rename_chapter_files.py
+      - name: Check references and commit
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for main in Path("books").glob("*/main.tex"):
+              src = main.read_text(encoding="utf-8")
+              for fn in re.findall(r'\\(?:input|include)\{([^}]+)\}', src):
+                  candidate = main.parent / (fn if fn.endswith(".tex") else fn+".tex")
+                  if not candidate.is_file():
+                      raise SystemExit(f"Broken TeX reference: {candidate}")
+          for f in Path("books").glob("*/chapters/[0-9][0-9][0-9].tex"):
+              raise SystemExit(f"Still numbered-only: {f}")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books docs/chapter-index.md
+          if ! git diff --cached --quiet; then
+            git commit -m "refactor: label all chapter TeX files with actual content [skip ci]"
+            git push
+          fi

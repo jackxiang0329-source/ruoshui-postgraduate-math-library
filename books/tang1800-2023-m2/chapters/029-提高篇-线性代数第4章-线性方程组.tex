@@ -1,0 +1,393 @@
+% >>> SOURCE chapters/线性代数/101-提高篇向量证明与方程组入门物理115页.tex
+% 2023汤家凤接力题典1800 数学二 第二部分线性代数 原PDF物理115页。
+\section{提高篇·线性方程组填空与选择（原PDF物理115页）}
+
+
+
+
+
+
+
+
+
+
+
+
+\problem{提高篇线性方程组填空1}{115}
+设 $A=\begin{pmatrix}1&0&2\\1&1&b\\0&a&-2\\1&4&-2\end{pmatrix}$，存在非零的三阶矩阵 $B$ 使 $AB=O$。求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+$B\ne O$ 且 $AB=O$ 蕴含 $A$ 存在非零零向量，故 $r(A)<3$。将四个三阶子式分别展开，可得
+$\{-ab+2a-2,\,-4(b-1),\,-4(a-2),\,-ab-2a+6\}$。四者全为零的唯一解为 $\boxed{a=2,\ b=1}$。代回可直接验证 $r(A)=2$。
+充分性也可直接构造：代入 \(a=2,b=1\) 后，
+\(v=(-2,1,1)^{\mathsf T}\) 满足 \(Av=0\)，故取 \(B=(v,0,0)\) 即合题意。
+
+也可不展开四个子式。设 \(X=(x_1,x_2,x_3)^{\mathsf T}\) 为非零核向量，
+由第 \(1,4\) 行得 \(x_1=-2x_3,\ x_2=x_3\)，所以 \(x_3\ne0\)。
+再代入第 \(2,3\) 行，分别得 \((b-1)x_3=0\)、
+\((a-2)x_3=0\)，从而 \(a=2,b=1\)。
+\end{solution}
+
+\problem{提高篇线性方程组填空2}{115}
+设非零向量 $\eta$ 是
+$A=\begin{pmatrix}1&-3&3\\2&4&1\\3&3a+2&-1\end{pmatrix}$
+对应齐次线性方程组 $AX=0$ 的解。求 $a$ 和通解。
+\end{tcolorbox}
+\begin{solution}
+存在非零解等价于 $\det A=0$。直接计算 $\det A=15(a-3)$，故 $\boxed{a=3}$。代回行化简得零空间由 $(-3,1,2)^{\mathsf T}$ 张成，所以通解为 $\boxed{X=t(-3,1,2)^{\mathsf T},\ t\in\mathbb R}$。
+代入 \(a=3\) 后，左上二阶子式为 \(1\cdot4+3\cdot2=10\ne0\)，
+故零空间确为一维。将 \((-3,1,2)^{\mathsf T}\) 代入三行直接得到零。
+\end{solution}
+
+\problem{提高篇线性方程组选择1}{115}
+设 $A$ 是 $m\times s$ 阶、$B$ 是 $s\times n$ 阶矩阵。方程组 $BX=0$ 与 $ABX=0$ 同解的一个充分条件为（A）$r(A)=s$；（B）$r(A)=m$；（C）$r(B)=s$；（D）$r(B)=n$。
+\end{tcolorbox}
+\begin{solution}
+若 $r(A)=s$，则 $\ker A=\{0\}$。所以 $ABX=0$ 当且仅当 $BX=0$，
+选 $\boxed{\mathrm A}$。
+（B）取 $A=(1,0),B=E_2$，有 $r(A)=m=1$，但 $ABX=0$ 有非零解，
+$BX=0$ 无非零解。这个例子也满足 $r(B)=s=n=2$，同时否定（C）、（D）。
+对给定的 \(A,B\)，同解的精确条件为 \(\operatorname{Im}B\cap\ker A=\{0\}\)。
+若交空间中有非零向量 \(y=Bx\)，则 \(ABx=0\) 而 \(Bx\ne0\)。
+若交空间为零，则 \(ABx=0\) 迫使 \(Bx=0\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/101-提高篇向量证明与方程组入门物理115页.tex
+
+
+% >>> SOURCE chapters/线性代数/102-提高篇线性方程组判定与参数物理116页.tex
+% 2023汤家凤1800数学二原PDF物理116页。原解答3因题设B参数k=9导致通解不唯一，独立隔离。
+\section{提高篇·线性方程组选择与证明（物理116页）}
+\problem{提高篇线性方程组选择2}{115--116}
+设 $A$ 为 $n$ 阶矩阵且伴随矩阵 $A^*\ne O$，非齐次线性方程组 $AX=b$ 有两个不同的解 $\eta_1,\eta_2$。下列正确的是（\quad）：（A）通解为 $k_1\eta_1+k_2\eta_2$；（B）$\eta_1+\eta_2$ 仍是该非齐次方程的解；（C）齐次方程 $AX=0$ 的通解为 $k(\eta_1-\eta_2)$；（D）\(AX=b\) 的通解为 \(k_1\eta_1+k_2\eta_2+\frac12(\eta_1+\eta_2)\)。（选项（B）至（D）续于物理第116页。）
+\end{tcolorbox}
+\begin{solution}
+因为非齐次方程有两个不同解，$A$ 必奇异。又 $A^*\ne O$ 蕴含 $r(A)\ge n-1$，故 $r(A)=n-1$、$\dim\ker A=1$。非零向量 $\eta_1-\eta_2$ 属于零空间，因此齐次通解是 $\boxed{X=k(\eta_1-\eta_2)}$，选 C。非齐次通解为 $\eta_1+k(\eta_1-\eta_2)$。
+当 \(b\ne0\)，有 \(A(\eta_1+\eta_2)=2b\ne b\)，故（B）错误。
+（A）中的表达式取 \(k_1=k_2=0\) 得到零向量。对于（D），左乘 \(A\) 得
+\((k_1+k_2+1)b\)，只有 \(k_1+k_2=0\) 时才是解。
+\end{solution}
+
+\problem{提高篇线性方程组选择3}{116}
+设 \(AX=0\) 与 \(BX=0\) 均为齐次方程组，其中 \(A,B\) 均为 \(m\times n\) 矩阵。四个命题：（1）若 $AX=0$ 的解均为 $BX=0$ 的解，则 $r(A)\ge r(B)$；（2）若 $r(A)\ge r(B)$，则前者解均为后者的解；（3）若二者同解，则 $r(A)=r(B)$；（4）若 $r(A)=r(B)$，则二者同解。哪两个正确？（A）（1）（2）；（B）（1）（3）；（C）（2）（4）；（D）（3）（4）。
+\end{tcolorbox}
+\begin{solution}
+（1）零空间包含关系 $\ker A\subseteq\ker B$ 导致 $\dim\ker A\le\dim\ker B$，即 $r(A)\ge r(B)$。（3）同解表示零空间相同，故秩相同。（2）（4）仅秩的大小或相等不能确定零空间，例如 $A=(1,0),B=(0,1)$。故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{提高篇线性方程组选择4}{116}
+设 $A$ 为 $m\times n$、$B$ 为 $n\times m$ 阶矩阵，关于齐次方程组 $ABX=0$，何者正确？（A）$m>n$ 时有非零解；（B）$m>n$ 时只有零解；（C）$n>m$ 时有非零解；（D）$n>m$ 时只有零解。
+\end{tcolorbox}
+\begin{solution}
+$AB$ 是 $m$ 阶矩阵，$r(AB)\le n$。若 $m>n$，则 $r(AB)<m$，零空间非零，因此必有非零解；若 $n>m$ 则不能确定。选 $\boxed{\mathrm A}$。
+例如取 \(m=1,n=2\)、\(A=(1,0)\)。令 \(B=(0,1)^{\mathsf T}\) 时有非零解，
+令 \(B=(1,0)^{\mathsf T}\) 时只有零解。
+\end{solution}
+
+\problem{提高篇线性方程组选择5}{116}
+设 $A$ 为 $m\times n$ 阶矩阵，方程组 $AX=b$ 有唯一解的充要条件是（\quad）：（A）$r(A)=m$；（B）$r(A)=n$；（C）$A$ 为可逆矩阵；（D）$r(A)=n$ 且 $b$ 可由 $A$ 的列向量组线性表示。
+\end{tcolorbox}
+\begin{solution}
+唯一解等价于方程有解（$b\in\operatorname{Im}A$）且齐次零空间只有零向量（$r(A)=n$）。所以选 $\boxed{\mathrm D}$。注意 $A$ 不必是方阵。
+对（A），\(A=(1,0)\)、\(b=1\) 时满行秩却有无穷多个解。
+对（B），\(A=(1,0)^{\mathsf T}\)、\(b=(0,1)^{\mathsf T}\) 时满列秩却无解。
+同一个 \(A\) 改取 \(b=(1,0)^{\mathsf T}\) 即有唯一解，说明（C）并非必要条件。
+\end{solution}
+
+\problem{提高篇线性方程组解答1}{116}
+设 $\alpha_1,\ldots,\alpha_{n-1}$ 是 $n$ 维实空间的线性无关列向量，$\beta_1,\beta_2$ 均与这些向量正交且非零。证明 $\beta_1,\beta_2$ 线性相关。
+\end{tcolorbox}
+\begin{solution}
+由 $n-1$ 个线性无关向量张成的空间 $V$ 维数为 $n-1$，其正交补 $V^\perp$ 维数为1。$\beta_1,\beta_2\in V^\perp$，所以两者成比例，必线性相关。
+\end{solution}
+
+\problem{提高篇线性方程组解答2}{116}
+讨论 $n\ge2$ 元齐次方程组
+$a x_i+b\sum_{j\ne i}x_j=0$（$i=1,\ldots,n$），其中 $ab\ne0$：何时只有零解、何时有无穷多个解？并给出有无穷多解时的通解。
+\end{tcolorbox}
+\begin{solution}
+令 $S=\sum_{i=1}^nx_i$。每条方程可写成 $(a-b)x_i+bS=0$。
+若 $a=b$，题设 $b\ne0$，故通解是 $S=0$，可令
+$x_1,\ldots,x_{n-1}$ 自由、$x_n=-\sum_{i=1}^{n-1}x_i$。
+若 $a\ne b$，将任意两条方程相减，得 $x_i=x_j$，故 $X=t(1,\ldots,1)^{\mathsf T}$。
+代入得到 $[a+(n-1)b]t=0$。因此 $a=-(n-1)b$ 时上述 $t$ 任意，
+其余参数下只有零解。由 $b\ne0$ 与 $n\ge2$，两类非零解的参数条件互斥。
+\end{solution}
+
+\problem{提高篇线性方程组解答4}{116}
+讨论参数 $a,b$ 使方程组
+$\begin{cases}x_1+x_2+x_3+x_4=0,\\x_2+2x_3+2x_4=1,\\-x_2+(a-3)x_3-2x_4=b,\\3x_1+2x_2+x_3+ax_4=-1\end{cases}$
+有解的条件。
+\end{tcolorbox}
+\begin{solution}
+依次记方程为（1）至（4）。第（3）式加（2）式，得 $(a-1)x_3=b+1$；
+第（4）式减三倍（1）式、再加（2）式，得 $(a-1)x_4=0$。
+这两式与原（1）、（2）构成等价方程组。
+当 $a\ne1$，先得 $x_3=(b+1)/(a-1),\ x_4=0$，再由（2）、（1）唯一确定 $x_2,x_1$。
+当 $a=1$，恰在 $b=-1$ 时相容；此时令 $x_3=s,x_4=t$，
+得 $X=(-1+s+t,1-2s-2t,s,t)^{\mathsf T}$。
+所以 $\boxed{\text{有解}\iff a\ne1\ \text{或}\ (a,b)=(1,-1)}$。
+\end{solution}
+
+\problem{提高篇线性方程组解答5}{116}
+设 $A,B$ 均为 $n$ 阶矩阵，$r(A)+r(B)<n$。证明齐次方程组 $AX=0$ 与 $BX=0$ 有公共非零解。
+\end{tcolorbox}
+\begin{solution}
+$\dim\ker A=n-r(A)$、$\dim\ker B=n-r(B)$。两子空间交的维数满足
+$\dim(\ker A\cap\ker B)\ge\dim\ker A+\dim\ker B-n
+=n-r(A)-r(B)>0$。
+因此交空间中存在非零向量，同时满足 $AX=BX=0$。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/102-提高篇线性方程组判定与参数物理116页.tex
+
+
+% >>> SOURCE chapters/线性代数/157-历史回补提高篇线性方程组解答3原PDF116页.tex
+% 原PDF物理116页（印刷108页），题面不包含k的数值，按k=9分支严格分类
+\section{提高篇线性方程组：矩阵乘积零与完整通解分类}
+\problem{提高篇线性方程组解答3}{116}
+设 $A$ 为三阶矩阵，$A$ 的第一行元素为 $a,b,c$，且不全为零，
+又
+\[
+B=\begin{pmatrix}
+1&2&3\\2&4&6\\3&6&k
+\end{pmatrix},
+\qquad AB=O.
+\]
+求方程组 $AX=0$ 的通解。
+\end{tcolorbox}
+\begin{solution}
+令 $u=(1,2,3)^{\mathsf T}$、$e_3=(0,0,1)^{\mathsf T}$，
+则 $B=uu^{\mathsf T}+(k-9)e_3e_3^{\mathsf T}$。由 $AB=O$ 的第一列知 $Au=0$，
+第三列再给出 $(k-9)Ae_3=0$。又 $A$ 的第一行 $(a,b,c)$ 非零。
+
+若 $k\ne9$，$\ker A$ 含独立的 $u,e_3$，且 $A\ne O$，故 $\dim\ker A=2$。
+通解为 $\boxed{X=s(1,2,0)^{\mathsf T}+t(0,0,1)^{\mathsf T}}$。
+若 $k=9$，则 $AB=O$ 只要求 $Au=0$。当 $r(A)=2$，通解为
+$\boxed{X=tu}$。当 $r(A)=1$，其余各行均为第一行的倍数，
+通解为 $\boxed{ax_1+bx_2+cx_3=0}$，用任一个非零系数解出对应未知量，
+其余两个分量任取，且 $a+2b+3c=0$。以上各参数为实数。
+
+例如 $k=9$ 时，可令 $A$ 第一行为 $(-2,1,0)$，其余两行为零；
+也可让第二行为 $(-3,0,1)$，第三行为零。两者均满足题面条件，
+但秩分别为 $1$ 和 $2$，因此只给第一行时无法再确定唯一的解空间。
+在秩一的分支中，可按非零系数写成显式通解：
+若 \(c\ne0\)，取 \(X=(s,t,-(as+bt)/c)^{\mathsf T}\)；
+若 \(c=0,b\ne0\)，取 \(X=(s,-as/b,t)^{\mathsf T}\)。
+由 \(a+2b+3c=0\) 与首行非零可知 \(b,c\) 不会同时为零。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/157-历史回补提高篇线性方程组解答3原PDF116页.tex
+
+
+% >>> SOURCE chapters/线性代数/103-提高篇方程组同解与基础解系物理117页.tex
+% 2023汤家凤1800题 数学二原扫描PDF物理117页，方程组解答6至12，按原书子问区分。
+\section{提高篇·线性方程组基础解系与同解判定（物理117页）}
+\problem{提高篇线性方程组解答6（1）}{117}
+设方程组（I）为 $x_1+x_2=0,\ x_2-x_4=0$。求（I）的基础解系。
+\end{tcolorbox}
+\begin{solution}
+由 $x_1=-x_2,\ x_4=x_2$，取 $x_2=s,x_3=t$，通解为
+$X=s(-1,1,0,1)^{\mathsf T}+t(0,0,1,0)^{\mathsf T}$。故基础解系可取 $\boxed{(-1,1,0,1)^{\mathsf T},(0,0,1,0)^{\mathsf T}}$。
+\end{solution}
+
+\problem{提高篇线性方程组解答6（2）}{117}
+设 $\alpha_1=(1,2,3,4)^{\mathsf T}$、$\alpha_2+\alpha_3=(2,3,5,8)^{\mathsf T}$、$\alpha_4=(0,4,5,5)^{\mathsf T}$，且 $\alpha_1,\ldots,\alpha_4$ 是非齐次方程组（II）$BX=b$ 的解，$r(B)=2$。求（II）对应齐次方程组 $BX=0$ 的基础解系。
+\end{tcolorbox}
+\begin{solution}
+记 $v_1=(\alpha_2+\alpha_3)-2\alpha_1=(0,-1,-1,0)^{\mathsf T}$，
+$v_2=\alpha_4-\alpha_1=(-1,2,2,1)^{\mathsf T}$。
+由于 $B\alpha_i=b$，两式的系数和均为零，故 $Bv_1=Bv_2=0$。
+两向量线性无关，且 $\dim\ker B=4-2=2$，因此
+$\boxed{\{v_1,v_2\}}$ 是 $BX=0$ 的基础解系。
+\end{solution}
+
+\problem{提高篇线性方程组解答6（3）}{117}
+判断（I）与（II）是否有公共的非零解，若有公共解则求出。这里（II）沿用原印标号。
+\end{tcolorbox}
+\begin{solution}
+若（II）指上一问所求的齐次方程 \(BX=0\)，由（2）知其解为 \(X=sv_1+tv_2\)，即
+$X=(-t,-s+2t,-s+2t,t)^{\mathsf T}$。
+代入（I）的 $x_1+x_2=0$ 与 $x_2-x_4=0$，两式均化为 $-s+t=0$。
+所以全部公共解为 $\boxed{X=t(-1,1,1,1)^{\mathsf T},\ t\in\mathbb R}$，
+任取 $t\ne0$ 即得公共非零解。
+若按题干最初的标号，（II）指非齐次方程 \(BX=b\)，则全部解为 \(\alpha_1+sv_1+tv_2\)。
+代入（I），两式左端分别为 \(3-s+t\) 和 \(-2-s+t\)，其差恒为 \(5\)，不可能同时为零。
+因此按非齐次方程的读法没有公共解。
+\end{solution}
+
+\problem{提高篇线性方程组解答7（1）}{117}
+设（I）$x_1+x_2=0,\ x_2-x_4=0$，及（II）$x_1-x_2+x_3=0,\ x_2-x_3+x_4=0$。求两个齐次方程组各自的基础解系。
+\end{tcolorbox}
+\begin{solution}
+（I）基础解系可取 $\{(-1,1,0,1)^{\mathsf T},(0,0,1,0)^{\mathsf T}\}$。
+（II）解得 $x_1=x_2-x_3,\ x_4=x_3-x_2$，令 $x_2=s,x_3=t$，基础解系为
+$\boxed{\{(1,1,0,-1)^{\mathsf T},(-1,0,1,1)^{\mathsf T}\}}$。
+\end{solution}
+
+\problem{提高篇线性方程组解答7（2）}{117}
+沿用题7（1），求（I）、（II）的全部公共解。
+\end{tcolorbox}
+\begin{solution}
+联立四条方程可取参数 $t=x_2$，得到
+$x_1=-t,\ x_4=t,\ x_3=2t$。
+因此全部公共解为 $\boxed{X=t(-1,1,2,1)^{\mathsf T},\ t\in\mathbb R}$。
+\end{solution}
+
+\problem{提高篇线性方程组解答8}{117}
+设（I）
+$\begin{cases}-2x_1+x_2+ax_3-5x_4=1,\\x_1+x_2-x_3+bx_4=4,\\3x_1+x_2+x_3+2x_4=c,\end{cases}$
+（II）
+$\begin{cases}x_1+x_4=1,\\x_2-2x_4=2,\\x_3+x_4=-1.\end{cases}$
+求 $a,b,c$ 使两方程组同解。
+\end{tcolorbox}
+\begin{solution}
+（II）全部解为 $X=(1-t,2+2t,-1-t,t)^{\mathsf T}$。代入（I）三式后左减右依次为
+$-(a+1)(t+1)$、$(b+2)t$、$4-c$。若两者同解，这些表达式对所有 $t$ 均为零，必要得 $a=-1,b=-2,c=4$。此时（I）系数矩阵的前三列行列式为 \(-6\ne0\)，故秩为 \(3\)，全部解只有一个自由参数，且包含（II）的整条解直线，因此两组解集相同。故 $\boxed{(a,b,c)=(-1,-2,4)}$。
+\end{solution}
+
+\problem{提高篇线性方程组解答9}{117}
+设非齐次方程组（I）$AX=b$，其中 $A=(a_{ij})_{m\times n}$、\(b\) 为 \(m\) 维列向量。证明（I）有解的充要条件为两个齐次方程组（II）$A^{\mathsf T}Y=0$ 与（III）$\begin{pmatrix}A^{\mathsf T}\\b^{\mathsf T}\end{pmatrix}Y=0$ 同解。
+\end{tcolorbox}
+\begin{solution}
+记增广矩阵为 \(C=(A\ \ b)\)，则（III）的系数矩阵为 \(C^{\mathsf T}\)。
+因为 \(\ker C^{\mathsf T}\subseteq\ker A^{\mathsf T}\)，两者相等当且仅当维数相同。
+由秩与零度的关系以及转置保持秩，这等价于 \(r(C)=r(A)\)，
+又恰是 \(AX=b\) 有解的判据。
+\end{solution}
+
+\problem{提高篇线性方程组解答10}{117}
+设齐次线性方程组（I）$AX=0$ 有 $n$ 个基础解系向量 $b_1,\ldots,b_n\in\mathbb R^{2n}$，$A$ 为 $n\times 2n$ 矩阵。写出（II）$\sum_{j=1}^{2n}b_{ij}y_j=0$（$i=1,\ldots,n$）的通解并说明理由。
+\end{tcolorbox}
+\begin{solution}
+令 $B=(b_1,\ldots,b_n)$，则（II）等价于 $B^{\mathsf T}Y=0$。因为 $\ker A=\operatorname{Im}B$，有
+$\ker B^{\mathsf T}=(\ker A)^\perp=\operatorname{Im}A^{\mathsf T}$。又 $\dim\ker A=n$，所以 $r(A)=n$。因此
+$\boxed{Y=A^{\mathsf T}C,\quad C\in\mathbb R^n}$
+就是全部通解，且 $A^{\mathsf T}$ 的 $n$ 个列向量构成基础解系。
+
+也可由 \(AB=O\) 直接得 \(B^{\mathsf T}A^{\mathsf T}=O\)，
+所以 \(A^{\mathsf T}\) 的每一列都是（II）的解。
+这些列线性无关，而 \(B\) 有 \(n\) 个独立列，故（II）的零空间维数为 \(2n-n=n\)。
+因而所列恰为一组基，参数列 \(C\) 对每个解都唯一。
+\end{solution}
+
+\problem{提高篇线性方程组解答11}{117}
+设 $A$ 为 $m\times s$，$B$ 为 $s\times n$，且 $r(B)=r(AB)$。证明 $BX=0$ 与 $ABX=0$ 同解。
+\end{tcolorbox}
+\begin{solution}
+显然 $\ker B\subseteq\ker(AB)$。但
+$\dim\ker B=n-r(B)=n-r(AB)=\dim\ker(AB)$，所以两个零空间相等，方程组同解。
+\end{solution}
+
+\problem{提高篇线性方程组解答12（1）}{117}
+设 $A,B,C,D$ 均为 $n$ 阶矩阵且 $r(CA+DB)=n$。证明 $\operatorname{rank}\binom AB=n$。
+\end{tcolorbox}
+\begin{solution}
+若某列向量 $x$ 同时满足 $Ax=0$、$Bx=0$，则 $(CA+DB)x=0$。因为 $CA+DB$ 可逆，只能 $x=0$。故竖直堆叠矩阵 $\binom AB$ 的零空间为零，列秩为 $n$。
+\end{solution}
+
+\problem{提高篇线性方程组解答12（2）}{117}
+沿用题12（1）条件。设 $\xi_1,\ldots,\xi_r$ 和 $\eta_1,\ldots,\eta_s$ 分别为 $AX=0$ 与 $BX=0$ 的基础解系，证明拼接向量组 $\xi_1,\ldots,\xi_r,\eta_1,\ldots,\eta_s$ 线性无关。
+\end{tcolorbox}
+\begin{solution}
+由题12（1）知 $\ker A\cap\ker B=\{0\}$。若 $\sum_i u_i\xi_i+\sum_jv_j\eta_j=0$，则 $\sum_i u_i\xi_i=-\sum_jv_j\eta_j$ 同属于 $\ker A$ 与 $\ker B$，故为零。分别利用两个基础解系的线性无关性，所有系数均为零。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/103-提高篇方程组同解与基础解系物理117页.tex
+
+\section{提高篇·线性代数：线性方程组（原书物理第118页续题）}
+% 原合订卷30移回，来源PDF第118页
+\problem{提高篇线性方程组解答13}{118}
+设 $A$ 为 $n$ 阶矩阵，其第 $(1,1)$ 个代数余子式 $A_{11}\ne0$。证明：非齐次线性方程组 $AX=b$ 有无穷多个解的充分必要条件是 $A^*b=0$，其中 $A^*$ 是 $A$ 的伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+由 $A_{11}\ne0$，有 $r(A)\ge n-1$，且 $A^*\ne0$。
+若 $AX=b$ 有无穷多个解，$A$ 必奇异，故 $|A|=0$。
+取一个解 $x_0$，则 $A^*b=A^*Ax_0=|A|x_0=0$。
+
+反之，设 $A^*b=0$。因方程为非齐次，$b\ne0$，所以 $A^*$ 不可逆，进而 $A$ 不可逆（若 $A$ 可逆，则 $A^*=|A|A^{-1}$ 可逆）。于是 $r(A)=n-1$。
+又由 $A^*A=0$ 知 $\operatorname{Im}A\subseteq\ker A^*$。
+前者维数为 $n-1$，后者因 $A^*\ne0$ 维数至多为 $n-1$，故两空间相等。因此 $b\in\operatorname{Im}A$，方程有特解，且 $\dim\ker A=1$，所以有无穷多个解。
+这里“非齐次”要求 \(b\ne0\)。若允许 \(b=0\)，则 \(A^*b=0\) 自动成立，
+须另外加上 \(\det A=0\) 才能断定有无穷多个解。
+\end{solution}
+
+\problem{提高篇线性方程组解答14}{118}
+设 $A,B$ 为可相乘矩阵，证明 $r(AB)\le\min\{r(A),r(B)\}$。
+\end{tcolorbox}
+\begin{solution}
+$\operatorname{Im}(AB)\subseteq\operatorname{Im}A$，故 $r(AB)\le r(A)$。又 $AB$ 是 $B$ 的列向量经线性映射 $A$ 后得到的向量组，其秩不能超过原列向量组的秩，故 $r(AB)\le r(B)$。两式合并即证。
+\end{solution}
+
+% 原合订卷30移回，来源PDF第118页
+\problem{提高篇线性方程组解答15}{118}
+证明 $r(A)=r(A^{\mathsf T}A)$。
+\end{tcolorbox}
+\begin{solution}
+对实向量 $x$，若 $A^{\mathsf T}Ax=0$，两边左乘 $x^{\mathsf T}$，得到 $\|Ax\|^2=0$，从而 $Ax=0$；反向显然成立。因此 $\ker(A^{\mathsf T}A)=\ker A$。由秩—零度定理，两矩阵秩相同。
+上述结论按本章实矩阵的约定理解。若扩展到复矩阵并仍用普通转置，
+列矩阵 \(A=(1,\mathrm i)^{\mathsf T}\) 满足 \(r(A)=1\)，却有 \(A^{\mathsf T}A=(0)\)。
+在复数域使用共轭转置，才可用范数平方重新得到同样的秩等式。
+\end{solution}
+
+% 原合订卷30移回，来源PDF第118页
+\problem{提高篇线性方程组解答16}{118}
+设非齐次线性方程组 $AX=b$ 满足 $r(A)=r(A,b)=r<n$。证明其线性无关的解向量最多有 $n-r+1$ 个。
+\end{tcolorbox}
+\begin{solution}
+设 $d=n-r$，取特解 $x_0$ 和 $\ker A$ 的一组基
+$\xi_1,\ldots,\xi_d$。全部解是 $x_0+\ker A$ 中的向量，
+故均在 $\operatorname{span}\{x_0,\xi_1,\ldots,\xi_d\}$ 中，
+线性无关的解向量至多有 $d+1$ 个。
+
+因为题设是非齐次方程，$Ax_0=b\ne0$。若
+$c_0x_0+\sum_i c_i(x_0+\xi_i)=0$，作用 $A$ 得
+$c_0+\sum_i c_i=0$。剩余 $\sum_i c_i\xi_i=0$，故所有系数均为零。
+因此 $x_0,x_0+\xi_1,\ldots,x_0+\xi_d$ 是 $d+1$ 个线性无关的解，达到上界。
+\end{solution}
+
+% 原合订卷30移回，来源PDF第118页
+\problem{提高篇线性方程组解答17}{118}
+讨论线性方程组
+$\begin{cases}ax_1+x_2-x_3=1,\\x_1-x_2+x_3=b,\\2x_1+2x_2+bx_3=2\end{cases}$
+在实参数 $a,b$ 下的解。
+\end{tcolorbox}
+\begin{solution}
+前两式相加得 $(a+1)x_1=1+b$，由第二式得 $x_2=x_1+x_3-b$。
+代入第三式得 $(b+2)x_3=2(1+b)-4x_1$。据此分情形。
+\begin{itemize}
+\item $a\ne-1$ 且 $b\ne-2$ 时，唯一解由
+\[
+x_1=\frac{1+b}{a+1},\quad
+x_3=\frac{2(1+b)(a-1)}{(a+1)(b+2)},\quad
+x_2=x_1+x_3-b
+\]
+给出。
+\item $a=-1$ 时须 $b=-1$。此时 $x_3=-4x_1$，全部解为
+$\boxed{X=(-t/4,1+3t/4,t)^{\mathsf T}}$。
+\item $b=-2$ 且 $a\ne-1$ 时须 $x_1=-1/2$，即 $a=1$；
+此时全部解为 $\boxed{X=(-1/2,3/2+t,t)^{\mathsf T}}$。
+\end{itemize}
+上述参数解中 $t\in\mathbb R$；其余情形无解。
+当 \(a=-1,b=-2\)，第一条消元式变成 \(0=-1\)。
+三类参数条件涵盖所有可能有解的情形，因为系数矩阵的行列式为
+\(-(a+1)(b+2)\)，而任一因子为零时的相容条件已逐一检验。
+\end{solution}
+
+% 原合订卷30移回，来源PDF第118页
+\problem{提高篇线性方程组解答18}{118}
+设 $A=\begin{pmatrix}1&1&2\\-1&1&0\\1&0&1\end{pmatrix}$、$B=\begin{pmatrix}a&4&0\\-1&0&c\\1&b&1\end{pmatrix}$。求实参数 $a,b,c$ 使矩阵方程 $AX=B$ 有解，并写出全部矩阵解。
+\end{tcolorbox}
+\begin{solution}
+$r(A)=2$，左零空间由 $w=(-1,1,2)^{\mathsf T}$ 张成。每一列 $B_j$ 必满足 $w^{\mathsf T}B_j=0$，三式给出
+$-a-1+2=0$、$-4+2b=0$、$c+2=0$，所以 $\boxed{(a,b,c)=(1,2,-2)}$。
+此时解可写为
+\[
+\boxed{X=\begin{pmatrix}1&2&1\\0&2&-1\\0&0&0\end{pmatrix}
++\begin{pmatrix}-1\\-1\\1\end{pmatrix}(s,t,u),\quad s,t,u\in\mathbb R.}
+\]
+代入 $AX=B$ 可验证。
+具体而言，左上二阶子式等于 \(2\)，而 \(w^{\mathsf T}A=0\)，所以 \(r(A)=2\)。
+向量 \((-1,-1,1)^{\mathsf T}\) 非零且被 \(A\) 消去，因而张成 \(\ker A\)。
+任意两个矩阵解的差的每一列都在该零空间中，所列三个参数已覆盖所有解。
+\end{solution}

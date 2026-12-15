@@ -1,0 +1,442 @@
+% >>> SOURCE chapters/概率论与数理统计/147-第八章统计量及其分布强化选择1至11物理157至158页.tex
+\section{概率论第八章：统计量及其分布·强化选择1—11（原PDF物理157—158页）}
+\problem{概率论与数理统计·第八章·强化训练·选择(1)}{157}
+设$X_1,\ldots,X_n$（$n\ge2$）为来自标准正态总体的简单随机样本，$\bar X=\frac1n\sum_iX_i$、$S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2$，$Y=\bar X-S$。求$E(Y^2)$：
+(A)$1-1/n$；(B)$1+1/n$；(C)$1-1/(n-1)$；(D)$1+1/(n-1)$。
+\end{tcolorbox}
+\begin{solution}
+正态样本的$\bar X$与$S$独立，$E\bar X=0$、$E\bar X^2=1/n$、$ES^2=1$。因此
+$E(Y^2)=E(\bar X^2)+E(S^2)-2E(\bar XS)=1/n+1-2E\bar X\,ES=\boxed{1+1/n}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(2)}{157}
+设总体$X\sim B(1,p)$、简单随机样本$X_1,\ldots,X_n$，$\bar X=\frac1n\sum_iX_i$，$\Phi$为标准正态CDF。以下不正确的是（　）：
+(A)$E\bar X=p,D\bar X=p(1-p)/n$；
+(B)$n\to\infty$时$\bar X$依概率收敛于$p$；
+(C)$n\bar X\sim B(n,p)$；
+(D)$P(a<n\bar X<b)\approx\Phi(b)-\Phi(a)$。
+\end{tcolorbox}
+\begin{solution}
+(A)由二项样本矩成立，(B)由大数定律成立，(C)因$n\bar X=\sum X_i$为二项分布成立。(D)漏掉正确的中心化与方差标准化，实际当$n$充分大时应使用
+$\frac{n\bar X-np}{\sqrt{np(1-p)}}\approx N(0,1)$，而不是直接把$n\bar X$当标准正态。故选$\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(3)}{157}
+设$X\sim N(0,4)$，$X_1,\ldots,X_n$（$n>2$）为其独立简单随机样本。下列正确的是（　）：
+(A)$\frac1{2n}(\sum_iX_i)^2\sim\chi^2(1)$；
+(B)$\frac1{16}\sum_iX_i^2\sim\chi^2(n)$；
+(C)$\sqrt{\frac{(n-1)X_n^2}{\sum_{i=1}^{n-1}X_i^2}}\sim t(n-1)$；
+(D)$\frac{(n-1)X_1^2}{\sum_{i=2}^nX_i^2}\sim F(1,n-1)$。
+\end{tcolorbox}
+\begin{solution}
+令 $Z_i=X_i/2$，则 $Z_i$ 独立标准正态。
+$Z_1^2$ 与 $\sum_{i=2}^nZ_i^2$ 独立，分别服从 $\chi^2(1)$ 与 $\chi^2(n-1)$，
+故 $(n-1)X_1^2/\sum_{i=2}^nX_i^2\sim F(1,n-1)$，选 $\boxed{\mathrm D}$。
+(A) 实际等于两倍 $\chi^2(1)$ 变量；(B) 实际等于 $\chi^2(n)$ 变量的四分之一。
+而 (C) 的分子是 $X_n^2$，整项等于一个 $t(n-1)$ 变量的绝对值，
+其取值非负，排除了所声称的双侧 $t$ 分布。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(4)}{157}
+设$X,Y$相互独立且都服从$N(0,4)$。$X_1,\ldots,X_4$是总体$X$的简单随机样本，$Y_1,\ldots,Y_4$是总体$Y$的简单随机样本。下列哪项服从自由度为4的$t$分布？
+(A)$\frac{X_1+\cdots+X_4}{\sqrt{Y_1^2+\cdots+Y_4^2}}$；
+(B)将(A)分母乘2；
+(C)将(A)分子乘2；
+(D)将(A)分母乘4。
+\end{tcolorbox}
+\begin{solution}
+$\sum_{i=1}^4X_i\sim N(0,16)$，可写为$4Z$，$Z\sim N(0,1)$；而$\sum_iY_i^2=4W$，其中$W\sim\chi^2(4)$，且$Z,W$独立。于是(A)统计量为$4Z/(2\sqrt W)=Z/\sqrt{W/4}\sim\boxed{t(4)}$。其余三项增加非单位常数比例，不再服从标准$t(4)$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(5)}{157}
+设$X_1,\ldots,X_n$（$n>1$）为来自总体$N(0,1)$的简单随机样本，$\bar X=\frac1n\sum_iX_i$，$Q^2=\sum_iX_i^2$。下列正确的是（　）：
+(A)$\bar X\sim N(0,1),Q^2\sim\chi^2(n)$；
+(B)$\bar X\sim N(0,n),Q^2\sim\chi^2(n-1)$；
+(C)$\bar X\sim N(0,1/n),Q^2\sim\chi^2(n)$；
+(D)$\bar X\sim N(0,1/n),Q^2\sim\chi^2(n-1)$。
+\end{tcolorbox}
+\begin{solution}
+独立标准正态之和方差为$n$，故$\bar X\sim N(0,1/n)$。此外$Q^2=\sum_{i=1}^nX_i^2$是$n$个独立标准正态变量平方之和，故$Q^2\sim\chi^2(n)$。选$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(6)}{158}
+设$X\sim N(0,\sigma^2)$，$X_1,\ldots,X_n$（$n\ge2$）为其简单随机样本，$S^2$为无偏样本方差。下列正确的是（　）：
+(A)$\sum_iX_i^2\sim\chi^2(n)$；
+(B)$\frac{\sum_iX_i}{\sqrt n\,S}\sim t(n)$；
+(C)$\frac1n(\sum_iX_i/\sigma)^2+\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n)$；
+(D)$\frac{(n-1)X_n^2}{\sum_{i=1}^{n-1}X_i^2}\sim F(n-1,1)$。
+\end{tcolorbox}
+\begin{solution}
+令$Z=\sqrt n\,\bar X/\sigma\sim N(0,1)$及$W=(n-1)S^2/\sigma^2\sim\chi^2(n-1)$，正态样本下二者独立。于是$Z^2+W\sim\chi^2(n)$，且$Z^2=(\sum X_i)^2/(n\sigma^2)$，所以(C)成立。A少除$\sigma^2$；B实际为$t(n-1)$；D实际服从$F(1,n-1)$。选$\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(7)}{158}
+设$X_1,\ldots,X_8$与$Y_1,\ldots,Y_{10}$分别取自两个正态总体$X\sim N(0,2^2)$、$Y\sim N(0,5)$的简单随机样本，记$\bar X=\frac18\sum_{i=1}^8X_i$。下列\textbf{原印单选题}中正确的是（　）：
+(A)$\frac18\sum_{i=1}^8X_i^2\sim\chi^2(8)$；
+(B)$\frac15\sum_{i=1}^{10}Y_i^2\sim\chi^2(10)$；
+(C)$\frac{\bar X+1}{2Y_1}\sim t(1)$；
+(D)$\frac{(\sum_{i=1}^{10}Y_i^2)/50}{(\sum_{i=1}^8X_i^2)/32}\sim F(10,8)$。
+\end{tcolorbox}
+\begin{solution}
+每组内部的简单随机样本相互独立，所以
+$U=\sum_{i=1}^8X_i^2/4\sim\chi^2(8)$、
+$V=\sum_{j=1}^{10}Y_j^2/5\sim\chi^2(10)$。
+因此 (B) 成立，(A) 的统计量则是 $U/2$。
+若按通常约定两组也相互独立，(D) 恰为
+\[
+\frac{V/10}{U/8}\sim F(10,8),
+\]
+于是 (B)、(D) 同时成立。此约定下 (C) 也可在密度的原点处排除：
+$\bar X+1\sim N(1,1/2)$ 与 $2Y_1\sim N(0,20)$ 独立，
+比值密度在原点为 $f_{\bar X+1}(0) E|2Y_1|=\sqrt{40}/(\pi e)$，
+与标准 $t(1)$ 的 $1/\pi$ 不同。
+
+若仅按原印字面规定两个边缘样本，不额外约定两组独立，则 (D) 不一定成立。
+例如用同一组独立标准正态 $Z_1,\ldots,Z_{10}$，
+令 $X_i=2Z_i$（$i\le8$），$Y_j=\sqrt5 Z_j$（$j\le10$）。
+此时 $V\ge U$，(D) 的统计量几乎必然不小于 $4/5$，而 $F(10,8)$ 在 $(0,4/5)$ 上有正概率。
+所以按字面条件唯一能保证的是 $\boxed{\mathrm B}$；加上组间独立时为 $\boxed{\mathrm B,\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(8)}{158}
+设$X_1,\ldots,X_4$为来自$N(0,1)$的简单随机样本，令$Y=\frac a2\sum_{i=1}^4X_i^2+aX_1X_2+aX_3X_4$。若$Y\sim\chi^2(n)$，求$(n,a)$：
+(A)$(1,1)$；(B)$(1,2)$；(C)$(2,1)$；(D)$(2,2)$。
+\end{tcolorbox}
+\begin{solution}
+配方
+$Y=\frac a2[(X_1+X_2)^2+(X_3+X_4)^2]=a(U^2+V^2)$，
+其中$U=(X_1+X_2)/\sqrt2$、$V=(X_3+X_4)/\sqrt2$独立且均标准正态。$U^2+V^2\sim\chi^2(2)$，若 $Y\sim\chi^2(n)$，由均值和方差得到 $2a=n$、$4a^2=2n$。由于 $n>0$，解得 $a=1,n=2$。故$\boxed{(n,a)=(2,1)}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(9)}{158}
+设总体$X\sim N(\mu,\sigma^2)$，$X_1,\ldots,X_n$（$n\ge2$）为简单随机样本，均值$\bar X$、无偏方差$S^2$。下列统计量哪项服从$\chi^2(n)$？
+(A)$\bar X^2/\sigma^2+(n-1)S^2/\sigma^2$；
+(B)$n\bar X^2/\sigma^2+(n-1)S^2/\sigma^2$；
+(C)$(\bar X-\mu)^2/\sigma^2+(n-1)S^2/\sigma^2$；
+(D)$n(\bar X-\mu)^2/\sigma^2+(n-1)S^2/\sigma^2$。
+\end{tcolorbox}
+\begin{solution}
+令 $Z_i=(X_i-\mu)/\sigma$，则 $Z_i$ 独立标准正态。
+展开平方及利用 $\sum_i(X_i-\bar X)=0$，得到
+\[
+\sum_{i=1}^n Z_i^2
+=\frac{\sum_{i=1}^n(X_i-\bar X)^2+n(\bar X-\mu)^2}{\sigma^2},
+\]
+恰为 (D)，服从 $\chi^2(n)$。
+(A)、(C) 在 $\mu=0$ 时期望为 $n-1+1/n$，不同于 $n$；
+(B) 在 $\mu\ne0$ 时的期望为 $n+n\mu^2/\sigma^2$，也不等于 $n$。
+因此对一般参数应选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(10)}{158}
+设$X_1,\ldots,X_n$（$n\ge2$）为来自$N(0,1)$的简单随机样本，统计量
+$Y=\frac{\sqrt{n-1}\,X_1}{\sqrt{\sum_{i=2}^nX_i^2}}$服从哪种分布？
+(A)$\chi^2(n-1)$；(B)$t(n-1)$；(C)$F(n,1)$；(D)$F(1,n-1)$。
+\end{tcolorbox}
+\begin{solution}
+$X_1\sim N(0,1)$，$W=\sum_{i=2}^nX_i^2\sim\chi^2(n-1)$，因样本独立，$X_1$与$W$独立。故
+$Y=X_1/\sqrt{W/(n-1)}\sim\boxed{t(n-1)}$，选B。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(11)}{158}
+设$X_1,\ldots,X_{2n}$为来自标准正态总体的简单随机样本。若
+$Y=\frac{\alpha(X_1+\cdots+X_n)}{\sqrt{X_{n+1}^2+\cdots+X_{2n}^2}}$（$\alpha>0$）服从$t$分布，求$\alpha$：
+(A)1；(B)$\sqrt2$；(C)$\sqrt3$；(D)2。
+\end{tcolorbox}
+\begin{solution}
+令 \(Z=(X_1+\cdots+X_n)/\sqrt n\)，
+\(W=X_{n+1}^2+\cdots+X_{2n}^2\)，则 \(Z\sim N(0,1)\)、\(W\sim\chi^2(n)\) 且二者独立。
+因此 \(Y=\alpha Z/\sqrt{W/n}\) 与 \(\alpha T_n\) 同分布，其中 \(T_n\sim t(n)\)。
+\(t(n)\) 密度随 \(x\to+\infty\) 按 \(x^{-(n+1)}\) 的阶衰减，
+乘以正常数只改变渐近系数，不改变幂次。因此若 \(Y\) 仍为标准 \(t\) 分布，自由度必为 \(n\)。
+再比较正的上四分位数，由 \(T_n\) 与 \(\alpha T_n\) 同分布得 \(\alpha=1\)。
+故选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/147-第八章统计量及其分布强化选择1至11物理157至158页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/148-第八章统计量强化12至22物理159至160页.tex
+\section{概率论第八章：统计量及其分布·强化选择12—16、填空17—22（原PDF物理159—160页）}
+\problem{概率论与数理统计·第八章·强化训练·选择(12)}{159}
+设$X_1,\ldots,X_n$（$n>2$）来自$N(0,\sigma^2)$，$\bar X_k=\frac1k\sum_{i=1}^kX_i$（$k=n-1,n$），$S_{n-1}^2=\frac1{n-2}\sum_{i=1}^{n-1}(X_i-\bar X_{n-1})^2$。若
+$Y=\sqrt a\,\bar X_n/S_{n-1}$（$a>0$）服从自由度为$b$的$t$分布，求$(a,b)$：
+(A)$(n-1,n-1)$；(B)$(n-1,n-2)$；(C)$(n,n-1)$；(D)$(n,n-2)$。
+\end{tcolorbox}
+\begin{solution}
+$\bar X_n=((n-1)\bar X_{n-1}+X_n)/n$。
+前 $n-1$ 个正态样本的均值独立于残差平方和，而 $X_n$ 独立于这批样本；
+因此 $(\bar X_{n-1},X_n)$ 独立于 $S_{n-1}$，从而 $\bar X_n$ 也与它独立。
+又 $Z=\sqrt n\,\bar X_n/\sigma\sim N(0,1)$，
+$W=(n-2)S_{n-1}^2/\sigma^2\sim\chi^2(n-2)$。
+故 $Y=\sqrt{a/n}\,Z/\sqrt{W/(n-2)}$。
+正的比例缩放不改变 $t$ 密度在正无穷处的幂次 $-(n-1)$，故自由度必须为 $n-2$。
+再比较正的上四分位数可知比例必须为 $1$。所以 $\boxed{(a,b)=(n,n-2)}$，选 D。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(13)}{159}
+设$X_1,\ldots,X_n$（$n\ge2$）来自$N(\mu,\sigma^2)$，$\bar X$为均值，定义
+$S_1^2=\frac1{n-1}\sum(X_i-\bar X)^2$，
+$S_2^2=\frac1n\sum(X_i-\bar X)^2$，
+$S_3^2=\frac1{n-1}\sum(X_i-\mu)^2$，
+$S_4^2=\frac1n\sum(X_i-\mu)^2$。
+下列哪项服从$t(n-1)$：
+(A)$(\bar X-\mu)/(S_1/\sqrt{n-1})$；
+(B)$(\bar X-\mu)/(S_2/\sqrt{n-1})$；
+(C)$(\bar X-\mu)/(S_3/\sqrt n)$；
+(D)$(\bar X-\mu)/(S_4/\sqrt n)$。
+\end{tcolorbox}
+\begin{solution}
+记 \(T=\sqrt n(\bar X-\mu)/S_1\sim t(n-1)\)。
+由 \(S_2^2=(n-1)S_1^2/n\)，选项 B 恰等于 \(T\)，选 \(\boxed{\mathrm B}\)。
+A 等于 \(\sqrt{(n-1)/n}\,T\)，其正的上四分位数与 \(T\) 不同。
+另一方面，\(\sum_i(X_i-\mu)^2\ge n(\bar X-\mu)^2\)，由 Cauchy--Schwarz 不等式得出。
+所以 C 的统计量绝对值至多为 \(\sqrt{n-1}\)，D 的统计量绝对值至多为 \(\sqrt n\)。
+\(t(n-1)\) 的分布在全实数轴上均有正密度，故 C、D 不成立。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(14)}{159}
+设$X\sim F(n,n)$，记$p_1=P(X\ge1)$、$p_2=P(X\le1)$。比较$p_1,p_2$：
+(A)$p_1<p_2$；(B)$p_1>p_2$；(C)$p_1=p_2$；(D)无法比较。
+\end{tcolorbox}
+\begin{solution}
+若$U,V$独立同服从$\chi^2(n)$，则$X=(U/n)/(V/n)=U/V$。交换$U,V$使$1/X$与$X$同分布；又$X$连续，$P(X=1)=0$，所以$P(X>1)=P(1/X>1)=P(X<1)$。故$\boxed{p_1=p_2=1/2}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(15)}{159}
+设总体$X\sim N(\mu,\sigma^2)$，样本均值$\bar X$来自$n>1$次独立抽样。若
+$P(|X-\mu|<a)=P(|\bar X-\mu|<b)$，其中$a,b>0$，则$a/b$（　）：
+(A)与$\sigma$及$n$均有关；
+(B)与二者均无关；
+(C)与$\sigma$无关、与$n$有关；
+(D)与$\sigma$有关、与$n$无关。
+\end{tcolorbox}
+\begin{solution}
+标准化后，左侧为$2\Phi(a/\sigma)-1$，右侧为$2\Phi(b\sqrt n/\sigma)-1$。$\Phi$严格增，所以$a/\sigma=b\sqrt n/\sigma$，得到$\boxed{a/b=\sqrt n}$；与$\sigma$无关、与$n$有关，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·选择(16)}{159}
+设总体$X\sim P(\lambda)$（$\lambda>0$），$X_1,\ldots,X_n$（$n\ge2$）为样本。定义
+$T_1=\frac1n\sum_{i=1}^nX_i$、
+$T_2=\frac1{n-1}\sum_{i=1}^{n-1}X_i+\frac1nX_n$。
+比较$ET_1,ET_2$以及$DT_1,DT_2$：
+(A)$ET_1>ET_2,DT_1>DT_2$；
+(B)$ET_1>ET_2,DT_1<DT_2$；
+(C)$ET_1<ET_2,DT_1>DT_2$；
+(D)$ET_1<ET_2,DT_1<DT_2$。
+\end{tcolorbox}
+\begin{solution}
+Poisson样本均值及方差均为$\lambda$。$ET_1=\lambda$，$ET_2=\lambda+\lambda/n>\lambda$。独立性给出$DT_1=\lambda/n$，
+$DT_2=\lambda/(n-1)+\lambda/n^2>\lambda/n$。所以$\boxed{ET_1<ET_2,\ DT_1<DT_2}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(17)}{159}
+设独立随机变量$X_1,\ldots,X_n$都服从$B(1,p)$（$0<p<1$），定义$Y_1=\max_{1\le i\le n}X_i$、$Y_2=\min_{1\le i\le n}X_i$、$Y_3=Y_1-Y_2$，求$EY_3$。
+\end{tcolorbox}
+\begin{solution}
+$Y_3\in\{0,1\}$，且$Y_3=0$当且仅当所有$X_i$全为0或全为1。两事件不相交，概率分别为$(1-p)^n$与$p^n$。所以
+$\boxed{EY_3=P(Y_3=1)=1-p^n-(1-p)^n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(18)}{159}
+设$X_1,\ldots,X_n$（$n>2$）是来自$N(0,1)$的简单随机样本，$\bar X=\frac1n\sum_iX_i$，令$Y_i=X_i-\bar X$，求$DY_i$。
+\end{tcolorbox}
+\begin{solution}
+$DX_i=1$、$D\bar X=1/n$、$\operatorname{Cov}(X_i,\bar X)=1/n$，故
+$\boxed{DY_i=DX_i+D\bar X-2\operatorname{Cov}(X_i,\bar X)=1-1/n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(19)}{159}
+设$X_1,\ldots,X_{100}$独立同分布，$EX_i=0,DX_i=10$，$\bar X=\frac1{100}\sum_iX_i$。求$E[\sum_{i=1}^{100}(X_i-\bar X)^2]$。
+\end{tcolorbox}
+\begin{solution}
+恒等式$\sum_i(X_i-\bar X)^2=\sum_iX_i^2-100\bar X^2$。由$EX_i=0$，$EX_i^2=10$、$E\bar X^2=D\bar X=10/100=1/10$。因此
+$\boxed{E\sum_i(X_i-\bar X)^2=100\cdot10-100\cdot(1/10)=990}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(20)}{159}
+设$X_1,\ldots,X_n$来自$N(0,1)$的简单随机样本，统计量$T=\sum_{i=1}^nX_i^2$，求$DT$。
+\end{tcolorbox}
+\begin{solution}
+$T\sim\chi^2(n)$，其期望为$n$、方差为$2n$。亦可由$DX_i^2=EX_i^4-(EX_i^2)^2=3-1=2$及独立性求和，故$\boxed{DT=2n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(21)}{159}
+设$(X,Y)\sim N(0,0;1,4;0)$（二维正态，边缘方差为1、4，相关系数0），求$D(X^2-2Y^2)$。
+\end{tcolorbox}
+\begin{solution}
+二维正态下相关系数0等价于独立，故$X^2$与$Y^2$独立。对正态$N(0,\sigma^2)$，有$D(X^2)=2\sigma^4$。因此$D(X^2)=2$，$D(Y^2)=2\cdot4^2=32$，从而
+$\boxed{D(X^2-2Y^2)=2+4\cdot32=130}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·填空(22)}{159}
+设$X_1,\ldots,X_n$（$n\ge2$）为来自标准正态总体的简单随机样本，$\bar X$与无偏样本方差$S^2$满足
+$D(\bar X-kS^2)=\frac{3n-1}{n(n-1)}$，求$k$。（题目从物理159页延至160页。）
+\end{tcolorbox}
+\begin{solution}
+正态样本均值与无偏样本方差独立，且$D\bar X=1/n$、$D(S^2)=2/(n-1)$。故
+$D(\bar X-kS^2)=1/n+2k^2/(n-1)$。
+与题给$(3n-1)/[n(n-1)]$相等，乘$n(n-1)$得$(n-1)+2nk^2=3n-1$，因此$k^2=1$。原印未限定$k>0$，所以应给出全部实数解
+$\boxed{k=\pm1}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/148-第八章统计量强化12至22物理159至160页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/149-第八章强化解答23至25巩固1至7物理160至161页.tex
+\section{概率论第八章：强化解答23—25、巩固提高1—7（原PDF物理160—161页）}
+\problem{概率论与数理统计·第八章·强化训练·解答(23)}{160}
+设总体$X,Y$相互独立且分别服从$N(0,4)$与$N(0,7)$，$X_1,\ldots,X_8$、$Y_1,\ldots,Y_{14}$分别是独立样本，样本均值记为$\bar X,\bar Y$。求$|\bar X-\bar Y|$的数学期望与方差。
+\end{tcolorbox}
+\begin{solution}
+两组样本均值独立，且方差分别为 $4/8=1/2$、$7/14=1/2$。
+于是 $W=\bar X-\bar Y\sim N(0,1)$。利用正态密度的对称性，
+\[
+E|W|=\frac{2}{\sqrt{2\pi}}\int_0^\infty we^{-w^2/2}\,dw
+=\sqrt{\frac2\pi}.
+\]
+又 $E(|W|^2)=E(W^2)=1$，故
+$\boxed{E|\bar X-\bar Y|=\sqrt{2/\pi},\quad D|\bar X-\bar Y|=1-2/\pi}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·解答(24)(1)}{160}
+设总体$X\sim N(0,9)$，$X_1,\ldots,X_{10}$为简单随机样本，样本均值$\bar X$、样本标准差$S$，原点二阶样本矩$A_2=\frac1{10}\sum_{i=1}^{10}X_i^2$。求$E[(\bar X S)^2]$。
+\end{tcolorbox}
+\begin{solution}
+正态样本下$\bar X$与无偏样本方差$S^2$独立。$E(\bar X^2)=D\bar X=9/10$、$E(S^2)=9$。因此
+$\boxed{E[(\bar X S)^2]=E(\bar X^2)E(S^2)=\frac9{10}\cdot9=\frac{81}{10}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·解答(24)(2)}{160}
+设总体$X\sim N(0,9)$，$X_1,\ldots,X_{10}$为简单随机样本，样本均值$\bar X$、样本标准差$S$，原点二阶样本矩$A_2=\frac1{10}\sum_{i=1}^{10}X_i^2$。求$E(A_2)$和$D(A_2)$。
+\end{tcolorbox}
+\begin{solution}
+每个$X_i\sim N(0,9)$有$E(X_i^2)=9$、$D(X_i^2)=2\cdot9^2=162$。因独立，
+$\boxed{E(A_2)=9,\quad D(A_2)=\frac{162}{10}=\frac{81}{5}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·强化训练·解答(25)}{160}
+设$X_1,\ldots,X_n,X_{n+1}$（$n\ge2$）取自$N(\mu,\sigma^2)$的独立简单随机样本。定义
+$X^*=\frac1n\sum_{i=1}^nX_i$，
+$S^{*2}=\frac1n\sum_{i=1}^n(X_i-X^*)^2$。
+求统计量$T=\frac{X_{n+1}-X^*}{S^*}\sqrt{\frac{n-1}{n+1}}$的分布。
+\end{tcolorbox}
+\begin{solution}
+前$n$项构成正态样本，故$nS^{*2}/\sigma^2\sim\chi^2(n-1)$，且独立于$X^*$；$X_{n+1}$与前$n$项独立。因此$X_{n+1}-X^*\sim N(0,\sigma^2(1+1/n))$并独立于$S^*$。令$Z$为标准正态、$W\sim\chi^2(n-1)$，二者独立，则
+\[
+T=\frac{\sigma\sqrt{(n+1)/n}\,Z}{\sigma\sqrt{W/n}}\sqrt{\frac{n-1}{n+1}}
+=\frac{Z}{\sqrt{W/(n-1)}}\sim\boxed{t(n-1)}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·选择(1)}{160}
+设$n$为正整数，$X\sim t(n)$、$Y\sim F(1,n)$。常数$c$满足$P(X>c)=2/5$，求$P(Y\le c^2)$：
+(A)$1/5$；(B)$2/5$；(C)$3/5$；(D)$4/5$。
+\end{tcolorbox}
+\begin{solution}
+$X$关于0对称，$P(X>c)=2/5<1/2$，故$c>0$。$X^2\sim F(1,n)$，与$Y$同分布。于是
+$P(Y>c^2)=P(X^2>c^2)=P(X>c)+P(X<-c)=2/5+2/5=4/5$，所以
+$\boxed{P(Y\le c^2)=1/5}$，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·选择(2)}{160}
+设$X_1,\ldots,X_n$（$n>2$）来自总体$N(\mu,\sigma^2)$，定义
+$S_0^2=\frac1n\sum_i(X_i-\mu)^2$，
+$S_1^2=\frac1n\sum_i(X_i-\bar X)^2$，
+$S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2$。
+比较三个统计量的方差：
+(A)$D(S_1^2)>D(S_0^2)>D(S^2)$；
+(B)$D(S_0^2)>D(S^2)>D(S_1^2)$；
+(C)$D(S^2)>D(S_1^2)>D(S_0^2)$；
+(D)$D(S^2)>D(S_0^2)>D(S_1^2)$。
+\end{tcolorbox}
+\begin{solution}
+由$\chi^2$分布方差公式，$D(S_0^2)=2\sigma^4/n$，
+$D(S^2)=2\sigma^4/(n-1)$，
+$S_1^2=(n-1)S^2/n$，所以$D(S_1^2)=2\sigma^4(n-1)/n^2$。
+对于$n>1$，
+$\frac1{n-1}>\frac1n>\frac{n-1}{n^2}$，因此$\boxed{D(S^2)>D(S_0^2)>D(S_1^2)}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·选择(3)}{160}
+设$X\sim N(a,\sigma^2)$、$Y\sim N(b,\sigma^2)$独立，分别从$X,Y$总体抽样9件和10件，样本方差记为$S_X^2,S_Y^2$；令$S_{12}^2=\frac12(S_X^2+S_Y^2)$、$S_{XY}^2=\frac1{18}(8S_X^2+10S_Y^2)$。四者中方差最小的是：
+(A)$S_X^2$；(B)$S_Y^2$；(C)$S_{12}^2$；(D)$S_{XY}^2$。
+\end{tcolorbox}
+\begin{solution}
+无偏样本方差满足$D(S_X^2)=2\sigma^4/8=\sigma^4/4$、$D(S_Y^2)=2\sigma^4/9$；两组样本独立。于是
+$D(S_{12}^2)=\frac14(\frac14+\frac29)\sigma^4=\frac{17}{144}\sigma^4$，
+$D(S_{XY}^2)=\frac{8^2(\frac14)+10^2(\frac29)}{18^2}\sigma^4
+=\frac{86}{729}\sigma^4$。
+因 $\frac{17}{144}-\frac{86}{729}=\frac{1}{11664}>0$，且 $\frac{17}{144}$ 小于前两项的方差系数，方差最小的是$\boxed{S_{XY}^2}$，选D。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·填空(4)}{160}
+设$F\sim F(20,30)$，在$\alpha=0.95$的条件下求其上侧分位数（题给$F_{0.05}(30,20)=2.04$、$F_{0.05}(20,30)=1.93$）。
+\end{tcolorbox}
+\begin{solution}
+按上侧分位数约定，所求 $q$ 满足 $P(F>q)=0.95$。
+因 $F$ 连续且取正值，$P(1/F>1/q)=P(F<q)=0.05$。
+而 $1/F\sim F(30,20)$，所以 $1/q=F_{0.05}(30,20)$。
+代入题给值可得 $\boxed{q=1/2.04\approx0.4902}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(5)(1)}{160}
+设$X_1,\ldots,X_5$来自$N(0,2^2)$的简单随机样本，记$\bar X=(X_1+X_2+X_3)/3$。令$Y=\sum_{i=1}^3(X_i-\bar X)^2+(X_4-X_5)^2$，求$EY,DY$。
+\end{tcolorbox}
+\begin{solution}
+前三个样本残差平方和除以$4$服从$\chi^2(2)$；独立的$(X_4-X_5)/\sqrt8\sim N(0,1)$。故
+$Y=4W+8V$，$W\sim\chi^2(2),V\sim\chi^2(1)$且独立。由$\chi^2_k$均值$k$、方差$2k$，
+$\boxed{EY=4\cdot2+8\cdot1=16,\quad DY=16\cdot4+64\cdot2=192}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(5)(2)}{161}
+设$X_1,\ldots,X_5$来自$N(0,2^2)$的简单随机样本，记$\bar X=(X_1+X_2+X_3)/3$。求$Z=\frac{X_4-X_5}{\sqrt{\sum_{i=1}^3(X_i-\bar X)^2}}$的分布。
+\end{tcolorbox}
+\begin{solution}
+分子除以$\sqrt8$为独立标准正态$N$，分母除以2为$\sqrt W$、$W\sim\chi^2(2)$，两者独立。因此
+$Z=(\sqrt8 N)/(2\sqrt W)=\sqrt2 N/\sqrt W=N/\sqrt{W/2}\sim\boxed{t(2)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(5)(3)}{161}
+设$X_1,\ldots,X_5$来自$N(0,2^2)$的简单随机样本，记$\bar X=(X_1+X_2+X_3)/3$。对于第（2）问的$Z$，给定$0<\alpha<0.5$，常数$c$满足$P(Z>c)=\alpha$；另$U\sim F(2,1)$。求$P(U>1/c^2)$。
+\end{tcolorbox}
+\begin{solution}
+因$t(2)$分布关于0对称且$P(Z>c)=\alpha<1/2$，有$c>0$。$Z^2\sim F(1,2)$，其倒数$1/Z^2$服从$F(2,1)$，与$U$同分布。于是
+$P(U>1/c^2)=P(1/Z^2>1/c^2)=P(|Z|<c)=1-2P(Z>c)=\boxed{1-2\alpha}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(6)(1)}{161}
+设$X_1,X_2$来自总体$X$的简单随机样本，$\bar X=(X_1+X_2)/2$、$S_0^2=\sum_{i=1}^2(X_i-\bar X)^2$，$Y=\sqrt{X_1X_2}$。若$X$服从参数为$1/2$的指数分布，求$EY$。
+\end{tcolorbox}
+\begin{solution}
+两样本独立且非负，所以$EY=E(\sqrt{X_1})E(\sqrt{X_2})=[E(\sqrt X)]^2$。率$\lambda=1/2$的指数分布满足$EX^{1/2}=\Gamma(3/2)/\lambda^{1/2}=(\sqrt\pi/2)\sqrt2=\sqrt{\pi/2}$，故$\boxed{EY=\pi/2}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(6)(2)}{161}
+设$X_1,X_2$来自总体$X$的简单随机样本，$\bar X=(X_1+X_2)/2$、$S_0^2=\sum_{i=1}^2(X_i-\bar X)^2$。若$X\sim N(\mu,\sigma^2)$，求$E[(\bar X S_0^2)^2]$。
+\end{tcolorbox}
+\begin{solution}
+令 $W=(X_1-X_2)/(\sqrt2\,\sigma)$，则 $W\sim N(0,1)$。
+$\bar X$ 与 $W$ 是联合正态的线性组合，
+其协方差为 $(DX_1-DX_2)/(2\sqrt2\,\sigma)=0$，故独立。
+$S_0^2=(X_1-X_2)^2/2=\sigma^2W^2$，从而
+$E[(S_0^2)^2]=\sigma^4 E(W^4)=3\sigma^4$。
+同时 $E(\bar X^2)=\mu^2+\sigma^2/2$，因此
+$\boxed{E[(\bar X S_0^2)^2]=3\sigma^4(\mu^2+\sigma^2/2)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(7)(1)}{161}
+设总体$X\sim N(0,\sigma^2)$（$\sigma>0$），$X_1,\ldots,X_5$为简单随机样本，$\bar X=\frac13(X_1+X_2+X_3)$，$Z=\frac{\sqrt6\,\bar X}{|X_4-X_5|}$。证明$Z\sim t(1)$，且$Z^2\sim F(1,1)$。
+\end{tcolorbox}
+\begin{solution}
+前三个样本均值$\bar X$与后两个样本之差独立。$\sqrt6\,\bar X/(\sigma\sqrt2)\sim N(0,1)$，$(X_4-X_5)/(\sigma\sqrt2)\sim N(0,1)$。因此$Z=N_1/|N_2|$，$N_1,N_2$独立标准正态，即$Z=N_1/\sqrt{N_2^2/1}\sim\boxed{t(1)}$。平方即为两个独立$\chi^2(1)$的比值，故$\boxed{Z^2\sim F(1,1)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第八章·巩固提高·解答(7)(2)}{161}
+设总体$X\sim N(0,\sigma^2)$（$\sigma>0$），$X_1,\ldots,X_5$为简单随机样本，$\bar X=\frac13(X_1+X_2+X_3)$，$Z=\frac{\sqrt6\,\bar X}{|X_4-X_5|}$。设$S^2=\frac12\sum_{i=1}^3(X_i-\bar X)^2$，若$S^2\sim\chi^2(2)$，求$\sigma$。
+\end{tcolorbox}
+\begin{solution}
+正态样本的残差平方和满足$\sum_{i=1}^3(X_i-\bar X)^2/\sigma^2\sim\chi^2(2)$，所以$S^2\sim(\sigma^2/2)\chi^2(2)$。若其分布恰好是未经缩放的$\chi^2(2)$，期望须相同，即$\sigma^2=2$。由$\sigma>0$得$\boxed{\sigma=\sqrt2}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/149-第八章强化解答23至25巩固1至7物理160至161页.tex

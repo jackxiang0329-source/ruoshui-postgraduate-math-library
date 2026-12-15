@@ -1,0 +1,1192 @@
+% 原书章节重排：第九章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/高等数学/36-曲线曲面积分基础选择填空.tex
+% !TeX encoding = UTF-8
+% 原书第九章《曲线积分与曲面积分》PDF物理第55页（书页48）。
+% 第一类/第二类积分方向和曲面几何单独验证。
+\section{第九章：曲线积分与曲面积分——基础选择填空}
+
+\problem{第九章·基础选择(1)}{55}
+设 \(L\) 为圆周 \(x^2+y^2=2x\)，求第一类曲线积分 \(I=\int_L x\,ds\)。
+选项 A.\(2\pi\)；B.\(\pi\)；C.\(1\)；D.\(0\)。
+\end{tcolorbox}
+\begin{solution}
+圆的圆心为 \((1,0)\)，半径为 \(1\)。圆周关于直线 \(x=1\) 对称，故 \(x\) 在圆周上的弧长平均值为 \(1\)。
+圆周长为 \(2\pi\)，所以 \(\boxed{\int_Lx\,ds=2\pi}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+\problem{第九章·基础选择(2)}{55}
+设 \(S\) 为球面 \((x-a)^2+(y-b)^2+(z-c)^2=1\)，其中 \(a,b,c>0\)。
+求 \(\iint_S(x+y+z)\,dS\)。
+（A）\(4\pi\)，（B）\(4\pi(a+b+c)\)，
+（C）\(0\)，（D）\(4\pi(a+b+c)/3\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(X=x-a,Y=y-b,Z=z-c\)。单位球面上 \(X,Y,Z\) 的积分均因中心反对称为零。
+球面面积 \(4\pi\)，所以
+\(\boxed{\iint_S(x+y+z)\,dS=4\pi(a+b+c)}\)，选原书 \(\mathrm B\)。
+\end{solution}
+
+\problem{第九章·基础选择(3)}{55}
+\(S:x^2+y^2+z^2=R^2\ (z\ge0)\)，\(S_1\) 是 \(S\) 在第一卦限的部分。
+在（A）\(g=x\)、（B）\(g=y\)、（C）\(g=z\)、（D）\(g=xyz\) 中，
+判断哪一项满足 \(\iint_Sg\,dS=4\iint_{S_1}g\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+上半球 \(S\) 由 \(x,y\) 四种符号区域组成，且 \(z\) 在四份区域取相同的值，球面元保持不变，因此
+\(\boxed{\iint_S z\,dS=4\iint_{S_1}z\,dS}\)，选 \(\mathrm C\)。
+例如 \(x,y,xyz\) 在相关反射中变号，不能对它们直接取相同的四倍关系。
+\end{solution}
+
+\problem{第九章·基础填空(1)}{55}
+设 \(S\) 为平面 \(x+y+z=4\) 被圆柱面 \(x^2+y^2=1\) 截出的有界部分，求
+\(I=\iint_S z\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+取 \(z=4-x-y\)，投影域为单位圆盘 \(D\)，图形面积元
+\(dS=\sqrt{1+z_x^2+z_y^2}\,dxdy=\sqrt3\,dxdy\)。
+由圆盘对称性 \(\iint_Dx\,dA=\iint_Dy\,dA=0\)，故
+\(\boxed{I=\sqrt3\iint_D(4-x-y)dA=4\sqrt3\pi}\)。
+\end{solution}
+
+\problem{第九章·基础填空(2)}{55}
+设 \(L\) 是上半圆 \(x^2+y^2=R^2\ (R>0,y\ge0)\) 从
+\(A(-R/\sqrt2,R/\sqrt2)\) 到 \(B(R,0)\) 的弧段（沿上半圆行进）。
+求 \(\int_Ly\,ds\) 及有向曲线积分 \(\int_Ly\,dx\)。
+\end{tcolorbox}
+\begin{solution}
+用 \(x=R\cos\theta,y=R\sin\theta\)，沿 A 到 B 时 \(\theta:3\pi/4\to0\)，而 \(ds=R|d\theta|\)。
+因此
+\[
+\boxed{\int_Ly\,ds=R^2\int_0^{3\pi/4}\sin\theta\,d\theta
+=R^2\left(1+\frac{\sqrt2}{2}\right)}.
+\]
+对第二类积分保留方向，\(dx=-R\sin\theta\,d\theta\)，
+\[
+\boxed{\int_Ly\,dx=R^2\int_0^{3\pi/4}\sin^2\theta\,d\theta
+=R^2\left(\frac{3\pi}8+\frac14\right)}.
+\]
+\end{solution}
+
+\problem{第九章·基础填空(3)}{55}
+设 \(L\) 是球面 \(x^2+y^2+z^2=R^2\) 与平面 \(x+y+z=0\) 的交圆，求
+\(\int_L(z+x^2)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+交圆是过原点、法向量 \((1,1,1)\) 的半径 \(R\) 的圆。
+由中心对称性 \(\int_L z\,ds=0\)。
+交圆在坐标循环置换 \((x,y,z)\mapsto(y,z,x)\) 下保持不变，
+故 \(x^2,y^2,z^2\) 的弧长积分相等，三者之和为
+\(R^2\cdot2\pi R\)。
+故 \(\boxed{\int_L(z+x^2)\,ds=2\pi R^3/3}\)。
+\end{solution}
+
+\problem{第九章·基础填空(4)}{55}
+设 \(L\) 是球面 \(x^2+y^2+z^2=9/2\) 与平面 \(x+z=1\) 的交圆，求
+\(\int_L(x^2+y^2+z^2)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+交圆上被积函数恒等于 \(9/2\)。
+圆心到原点的距离平方为 \(1^2/(1^2+1^2)=1/2\)，交圆半径平方为 \(9/2-1/2=4\)，所以半径为 \(2\)，周长为 \(4\pi\)。
+因此 \(\boxed{I=(9/2)\cdot4\pi=18\pi}\)。
+\end{solution}
+
+\problem{第九章·基础填空(5)}{55}
+设 \(S:|x|+|y|+|z|=1\) 为八面体表面，求
+\(I=\iint_S(x+y+|z|)\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+由于八面体及面积元关于 \(x=0\)、\(y=0\) 对称，
+\(x,y\) 两项的积分均为零。\(|z|\) 在八个全等面上的积分相同。
+取第一卦限的面 \(z=1-x-y\)，投影为 \(0\le x\le1,\ 0\le y\le1-x\)，
+面积元为 \(\sqrt3\,dx\,dy\)。故
+\[
+I=8\sqrt3\int_0^1\int_0^{1-x}(1-x-y)\,dy\,dx
+=4\sqrt3\int_0^1(1-x)^2\,dx=\boxed{4\sqrt3/3}.
+\]
+\end{solution}
+
+\problem{第九章·基础填空(6)}{55}
+设 \(L\) 为从 \(A(1,-1,2)\) 到 \(B(2,1,3)\) 的直线段，求
+\(I=\int_L(x^2+y^2+z^2)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+参数化 \((x,y,z)=(1+t,-1+2t,2+t)\)，\(0\le t\le1\)，速度模为 \(\sqrt{1+4+1}=\sqrt6\)。
+被积函数 \(=6+2t+6t^2\)，故
+\(\boxed{I=\sqrt6\int_0^1(6+2t+6t^2)\,dt=9\sqrt6}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/36-曲线曲面积分基础选择填空.tex
+
+% >>> SOURCE chapters/高等数学/37-曲线曲面积分基础解答21题.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第56--57页，原印刷49--50页。
+% 基础解答(1)跨 PDF 物理页55--56已逐页恢复；(10)含两小问。
+\section{第九章：曲线积分与曲面积分——基础解答}
+
+\problem{第九章·基础解答(1)}{55--56}
+\(L\) 为极坐标中 \(r=a\ (a>0)\)、\(\theta=0\) 和
+\(\theta=\frac{\pi}{4}\) 所围扇形区域的边界，
+计算 \(\displaystyle I=\int_L e^{\sqrt{x^2+y^2}}\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+第一类曲线积分不依赖边界方向。两条径向边各贡献
+\(\int_0^a e^r\,dr=e^a-1\)。
+圆弧 \(r=a,\,0\le\theta\le\pi/4\) 上
+\(ds=a\,d\theta\)，其贡献为
+\(\int_0^{\pi/4}ae^a\,d\theta=\frac{\pi a}{4}e^a\)。
+所以
+\[
+\boxed{I=2(e^a-1)+\frac{\pi a}{4}e^a}.
+\]
+注意原题题干始于 PDF 物理第55页，积分式续于第56页。
+\end{solution}
+
+\problem{第九章·基础解答(2)}{56}
+设有向曲线 \(L:y=1-|1-x|\) 从 \(x=0\) 对应的点到 \(x=2\) 对应的点，计算
+\(\displaystyle I=\int_L(x^2+y^2)\,dx+(x^2-y^2)\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+分两段计算。\(0\le x\le1\) 时 \(y=x,dy=dx\)，积分为 \(\int_0^1 2x^2dx=2/3\)；\(1\le x\le2\) 时 \(y=2-x,dy=-dx\)，积分为 \(\int_1^22(2-x)^2dx=2/3\)。
+所以 \(\boxed{I=4/3}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(3)}{56}
+设 \(L\) 为上半圆 \((x-\tfrac12)^2+y^2=\tfrac14\;(y\ge0)\)，方向从 \(O(0,0)\) 到 \(A(1,0)\)，求
+\[
+I=\int_L[3+(2-\sqrt2)y+e^x\sin y]\,dx+[\sqrt2x+e^x\cos y]\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+注意 \(e^x\sin y\,dx+e^x\cos y\,dy=d(e^x\sin y)\)，两端 \(y=0\)，该项积分为零。
+其余 \(\int_L3dx=3\)。上半圆弧从左至右（顺时针），由与 \(x\) 轴围成的半圆面积 \(A=\pi/8\)，有
+\(\int_L y\,dx=A\)，\(\int_L x\,dy=-A\)。故
+\[
+\boxed{I=3+\frac{\pi}{8}(2-2\sqrt2)=3+\frac\pi4(1-\sqrt2)}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(4)(I)}{56}
+设 \(L\) 为逆时针圆周 \((x+2)^2+(y-2)^2=1\)，计算
+\(\displaystyle I=\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}\)。
+\end{tcolorbox}
+\begin{solution}
+设 \(P=-y/(x^2+y^2)\)、\(Q=x/(x^2+y^2)\)。
+圆心 \((-2,2)\) 到原点的距离为 \(2\sqrt2>1\)，
+故 \(P,Q\) 在闭圆盘的邻域内连续可微。
+直接求导得 \(Q_x=P_y=(y^2-x^2)/(x^2+y^2)^2\)。
+由 Green 公式，绕圆盘边界逆时针的积分为
+\(\iint_D(Q_x-P_y)\,dx\,dy=\boxed0\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(4)(II)}{56}
+\(L:x^2+y^2=1\) 逆时针，计算
+\(\displaystyle I=\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=\cos t,y=\sin t,\ 0\le t\le2\pi\)，分子 \(xdy-ydx=dt\)，分母为 \(1\)。故 \(\boxed{I=2\pi}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(4)(III)}{56}
+\(L:x^2/a^2+y^2/b^2=1\)（\(a,b>0\)）逆时针，计算
+\(\displaystyle I=\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}\)。
+\end{tcolorbox}
+\begin{solution}
+参数化 \(x=a\cos t,\ y=b\sin t\)（\(0\le t\le2\pi\)）给出逆时针方向。
+因为 \(x\,dy-y\,dx=ab\,dt\)，四象限对称给
+\[
+I=4ab\int_0^{\pi/2}\frac{dt}{a^2\cos^2t+b^2\sin^2t}.
+\]
+令 \(u=\tan t\)，得到
+\[
+I=4ab\int_0^\infty\frac{du}{a^2+b^2u^2}
+=4\left[\arctan(bu/a)\right]_0^\infty=\boxed{2\pi}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(5)}{56}
+\(L:x^2+y^2=R^2\;(R>1)\) 逆时针，计算
+\(\displaystyle I=\oint_L\frac{x\,dy-y\,dx}{4x^2+9y^2}\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(x=R\cos t,y=R\sin t\)，有
+\[
+I=\int_0^{2\pi}\frac{dt}{4\cos^2t+9\sin^2t}
+=\frac{2\pi}{\sqrt{4\cdot9}}=\boxed{\frac\pi3}.
+\]
+为计算上式，可用对称性将区间化为 \([0,\pi/2]\) 并乘 \(4\)。
+令 \(u=\tan t\)，则四分之一积分为
+\(\int_0^\infty (4+9u^2)^{-1}\,du=\pi/12\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(6)}{56}
+设 \(L:x^2+y^2=R^2\;(R>0)\) 逆时针，求
+\(I(R)=\oint_L y^3\,dx+(3x-x^3)\,dy\) 的最大值及相应 \(R\)。
+\end{tcolorbox}
+\begin{solution}
+Green 公式给
+\[
+I(R)=\iint_{x^2+y^2\le R^2}(3-3x^2-3y^2)\,dA
+=3\pi R^2-\frac{3\pi}{2}R^4.
+\]
+令 \(u=R^2>0\)，这是开口向下的二次函数 \(3\pi(u-u^2/2)\)，唯一最大点 \(u=1\)。
+故 \(\boxed{R=1,\ I_{\max}=3\pi/2}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(7)}{56}
+已知 \(f\in C^1\)，\(f(0)=0\)，且
+\(\int_L[f(x)-e^x]\sin y\,dx-f(x)\cos y\,dy\) 在平面内与路径无关，求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(P=(f-e^x)\sin y,\ Q=-f\cos y\)。两系数在全平面连续可微，
+平面又单连通，因此路径无关等价于 \(P_y=Q_x\)。
+计算得 \((f-e^x)\cos y=-f'\cos y\)；取 \(y=0\)，
+得到 \(f'+f=e^x\)。乘 \(e^x\)，从 \(0\) 积到 \(x\)，得
+\[
+e^xf(x)=\int_0^xe^{2t}\,dt=(e^{2x}-1)/2 .
+\]
+所以 \(\boxed{f(x)=(e^x-e^{-x})/2}\)。
+反代有 \(f-e^x=-f'\)，原积分的被积式就是 \(d[-f(x)\sin y]\)，
+故所得函数确实使积分路径无关。
+\end{solution}
+
+
+\problem{第九章·基础解答(8)}{56}
+给定力场
+\(\mathbf F=(2xy^3-y^2\cos x,\;1-2y\sin x+3x^2y^2)\)，沿 \(L:2x=\pi y^2\) 从 \(O(0,0)\) 到 \(A(\pi/2,1)\) 的功。
+\end{tcolorbox}
+\begin{solution}
+这是恰当一形式。记
+\(P=2xy^3-y^2\cos x,\ Q=1-2y\sin x+3x^2y^2\)，直接求导验证
+\(P_y=6xy^2-2y\cos x=Q_x\)。
+取势函数
+\[
+\Phi(x,y)=x^2y^3-y^2\sin x+y,
+\]
+则 \(\Phi_x=P,\ \Phi_y=Q\)。
+因此功只取决于端点：
+\[
+W=\Phi(\pi/2,1)-\Phi(0,0)
+=\frac{\pi^2}{4}-\sin(\pi/2)+1
+=\boxed{\frac{\pi^2}{4}}.
+\]
+这也避免了沿抛物线逐项代入所可能引入的方向符号错误。
+\end{solution}
+
+
+\problem{第九章·基础解答(9)}{56}
+计算
+\(\displaystyle I=\int_L\frac{x\,dy-y\,dx}{x^2+y^2}\)，其中 \(L\) 从 \(A(1,1)\) 沿直线到 \(B(-1,0)\)，再沿 \(y=x^2-1\) 到 \(C(1,0)\)。
+\end{tcolorbox}
+\begin{solution}
+沿不经过原点的曲线，\((x\,dy-y\,dx)/(x^2+y^2)\)
+是连续极角的微分。线段 \(A\to B\) 除终点外在上半平面，
+可取极角从 \(\pi/4\) 连续变到 \(\pi\)。
+抛物线段 \(B\to C\) 除端点外在下半平面，接续取极角
+\(\theta\in(\pi,2\pi)\)，到达 \(C\) 时为 \(2\pi\)。
+整个路径无原点，故两段极角增量相加为
+\(\boxed{(\pi-\pi/4)+(2\pi-\pi)=7\pi/4}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(10)(I)}{56}
+在上半平面 \(D=\{y>0\}\) 令
+\(P=x(x^2+y^2)^{k/2}/y,\ Q=-x^2(x^2+y^2)^{k/2}/y^2\)，
+求使 \(\int_LPdx+Qdy\) 与路径无关的 \(k\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=\sqrt{x^2+y^2}\)。在 \(y>0\) 上 \(r>0\)，两系数皆连续可微。
+计算得
+\[
+P_y=kxr^{k-2}-\frac{x r^k}{y^2},\qquad
+Q_x=-\frac{2xr^k+kx^3r^{k-2}}{y^2},
+\]
+因此 \(P_y-Q_x=(k+1)xr^k/y^2\)。
+路径无关要求这在整个半平面上恒为零，故 \(k=-1\)；
+反之，当 \(k=-1\) 时交叉偏导相等，由半平面单连通可知路径无关。
+所以 \(\boxed{k=-1}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(10)(II)}{56}
+沿用 \(k=-1\) 与 \(D=\{y>0\}\)，求 \(u(x,y)\) 使 \(du=Pdx+Qdy\)，以及从 \((1,1)\) 到 \((2,2)\) 的积分。
+\end{tcolorbox}
+\begin{solution}
+在 \(y>0\) 可取
+\[
+u(x,y)=\frac{\sqrt{x^2+y^2}}y+C.
+\]
+直接微分得到 \(u_x=x/(y\sqrt{x^2+y^2})=P\)，
+\(u_y=-x^2/(y^2\sqrt{x^2+y^2})=Q\)。
+两端 \(u(1,1)=u(2,2)=\sqrt2+C\)，故 \(\boxed{I=0}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(11)}{56}
+设 \(L\) 为 \(z=4-x^2-y^2\) 与 \(z=3\) 的交线，从 \(z\) 轴正向看逆时针，求
+\(I=\oint_Lx^2y^3\,dx+z\,dy+y\,dz\)。
+\end{tcolorbox}
+\begin{solution}
+交线是 \(x^2+y^2=1,z=3\)，故 \(dz=0\)，而 \(\oint3dy=0\)。
+Green 公式给
+\[
+I=\oint_Lx^2y^3dx=-\iint_{x^2+y^2\le1}3x^2y^2\,dA
+=-3\cdot\frac{\pi}{24}=\boxed{-\pi/8}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(12)}{56}
+单位球面 \(S:x^2+y^2+z^2=1\)，在 \(z\ge\sqrt{x^2+y^2}\) 时 \(f=x^2+y^2\)，否则 \(f=0\)；求 \(\iint_Sf\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+从正 \(z\) 轴量极角 \(\phi\)。单位球面上 \(z=\cos\phi\)、
+\(\sqrt{x^2+y^2}=\sin\phi\)，故非零区域为 \(0\le\phi\le\pi/4\)。
+该区域上，被积函数为 \(\sin^2\phi\)，面积元为
+\(\sin\phi\,d\phi\,d\theta\)。从而
+\[
+I=2\pi\left[-\cos\phi+\frac{\cos^3\phi}{3}\right]_0^{\pi/4}
+=\boxed{\frac{\pi}{6}(8-5\sqrt2)} .
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(13)}{56}
+设 \(S\) 为上半圆锥 \(z=\sqrt{x^2+y^2}\) 被圆柱面 \(x^2+y^2=2ax\;(a>0)\) 截出的有限部分，求
+\(\displaystyle I=\iint_S(x^2y+yz^2+z^2x)\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。锥面上 \(z=r\)，面积元为
+\(\sqrt2\,r\,dr\,d\theta\)（顶点可略去后取极限）。
+柱体内的投影满足 \(-\pi/2\le\theta\le\pi/2,\ 0\le r\le2a\cos\theta\)。
+因关于 \(y=0\) 对称，含奇次 \(y\) 的两项 \(x^2y,yz^2\) 积分为零。
+剩余 \(z^2x=r^3\cos\theta\)，因此
+\[
+I=\frac{\sqrt2(2a)^5}{5}\int_{-\pi/2}^{\pi/2}\cos^6\theta\,d\theta
+=\frac{\sqrt2(2a)^5}{5}\cdot\frac{5\pi}{16}
+=\boxed{2\sqrt2\,\pi a^5}.
+\]
+其中余弦六次幂的积分可用降幂递推得到。
+\end{solution}
+
+
+\problem{第九章·基础解答(14)}{56--57}
+设 \(S:z=x^2+y^2,\ 0\le z\le1\)，取下侧，求
+\(I=\iint_S x^2\,dy\,dz+z\,dx\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+对图面 \(z=x^2+y^2\)，取上侧的有向面积向量为
+\((-2x,-2y,1)\,dxdy\)，取下侧须取其负向。
+于是
+\[
+I=\iint_{x^2+y^2\le1}(2x^3-x^2-y^2)\,dxdy
+=-\iint_Dr^2\,dA
+=\boxed{-\pi/2}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(15)}{57}
+设 \(S:z=x^2+y^2,\ 0\le z\le1\)，取上侧，求
+\(I=\iint_S(x+1)\,dy\,dz+z\,dx\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+上侧面积向量为 \((-2x,-2y,1)\,dxdy\)，故
+\[
+I=\iint_D[-2x(x+1)+r^2]\,dA.
+\]
+圆盘上奇函数 \(-2x\) 积分为零，而
+\(\iint_Dr^2dA=2\iint_Dx^2dA\)，另两项抵消，所以 \(\boxed{I=0}\)。
+\end{solution}
+
+
+\problem{第九章·基础解答(16)}{57}
+设 \(S:4-y=x^2+z^2,\ y\ge0\)，取围成实体的外侧，求
+\(I=\iint_S yz\,dy\,dz+(x^2+z^2)y\,dz\,dx+xy\,dx\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+写作 \(y=g(x,z)=4-x^2-z^2\)。
+实体满足 \(0\le y\le g(x,z)\)，故抛物面的外侧指向 \(y\) 增大的方向。
+在 \(xOz\) 投影上的有向面积向量为
+\((-g_x,1,-g_z)\,dx\,dz=(2x,1,2z)\,dx\,dz\)。
+与 \((yz,(x^2+z^2)y,xy)\) 点乘后得
+\(4xyz+(x^2+z^2)y\)。第一项因关于 \(x\) 为奇函数而积分为零；
+令 \(r=\sqrt{x^2+z^2}\)，其余部分为
+\[
+2\pi\int_0^2 r^3(4-r^2)\,dr
+=2\pi[r^4-r^6/6]_0^2
+=\boxed{32\pi/3}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(17)}{57}
+设 \(S:z=\sqrt{x^2+y^2}\)，介于 \(z=1\) 与 \(z=2\) 之间，取上侧，求
+\(I=\iint_Sxz^2\,dy\,dz+y^2\,dz\,dx+zx\,dx\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+写 \(z=r\)，上侧有向面积向量为 \((-x/r,-y/r,1)\,dxdy\)。
+投影域为 \(1\le r\le2\)，通量化为
+\(-x^2r-y^3/r+xr\)。后两项在圆环上积分为零，故
+\[
+I=-\int_0^{2\pi}\cos^2\theta\,d\theta\int_1^2r^4\,dr
+=\boxed{-31\pi/5}.
+\]
+\end{solution}
+
+
+\problem{第九章·基础解答(18)}{57}
+设 \(S\) 为圆柱体 \(x^2+y^2\le1,\ -1\le z\le1\) 的全表面，外侧，求
+\[
+I=\iint_S\frac{x\,dy\,dz+z^2\,dx\,dy}{x^2+y^2+z^2}.
+\]
+\end{tcolorbox}
+\begin{solution}
+分别计算侧面和两个底面。侧面 \(x=\cos\theta,\ y=\sin\theta\)，
+外单位法向量为 \((\cos\theta,\sin\theta,0)\)，面积元是 \(d\theta\,dz\)。
+故侧面通量为
+\[
+\int_0^{2\pi}\cos^2\theta\,d\theta
+\int_{-1}^{1}\frac{dz}{1+z^2}
+=\pi\cdot\frac\pi2.
+\]
+顶、底面分别有 \(z=1,-1\)，两个底面的 \(z^2/(1+x^2+y^2)\) 相同，
+但各自外法向量相反，通量之和为零。
+故 \(\boxed{I=\pi^2/2}\)。向量场在实体原点奇异，本题直接按边界各面求积即可。
+\end{solution}
+
+
+\problem{第九章·基础解答(19)}{57}
+体积 \(V\)、表面积 \(S\)（不含底面）的雪堆满足 \(dV/dt=-aS\;(a>0)\)。
+雪堆在融化中保持抛物面形状 \(z=h-(x^2+y^2)/h>0\)，其中 \(h=h(t)>0\)。
+若初始高度 \(h_0>0\)，求融化完毕时间。
+\end{tcolorbox}
+\begin{solution}
+投影圆盘半径为 \(h\)。体积
+\(V=2\pi\int_0^hr(h-r^2/h)dr=\pi h^3/2\)。
+图面侧表面积
+\[
+S=2\pi\int_0^hr\sqrt{1+4r^2/h^2}\,dr
+=\frac{\pi h^2}{6}(5\sqrt5-1).
+\]
+代入 \(dV/dt=-aS\) 得
+\((3\pi h^2/2)h'=-a\pi h^2(5\sqrt5-1)/6\)，即
+\(h'=-a(5\sqrt5-1)/9\)。
+从 \(h_0\) 下降到零所需时间
+\(\boxed{T=9h_0/[a(5\sqrt5-1)]}\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/37-曲线曲面积分基础解答21题.tex
+
+% >>> SOURCE chapters/高等数学/38-曲线曲面积分综合与证明.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第57--59页（印刷50--52页），分段复核 Green/Gauss/径向PDE。
+% 综合选择(1)图9-1已核实并恢复；综合解答(5)已按原页恢复；填空(1)、解答(12)也已核对。
+% 物理第58页综合解答(9)现已忠实恢复题面和形式推导，并明确标注原题正则闭路与有限斜率条件相冲突，不可当无条件成立的真实存在题。
+\section{第九章：综合选择、填空及解答证明}
+
+\problem{第九章·综合选择(1)}{57}
+设单位圆周 \(x^2+y^2=1\) 取逆时针方向，
+\(f(x,y)>0,\ f(x,-y)=f(x,y)\)。
+原书图9-1中 \(L_1,L_2,L_3\) 为第一、第二、
+第三象限的四分之一圆弧：\(L_1\) 从 \((1,0)\) 到 \((0,1)\)，
+\(L_3\) 从 \((-1,0)\) 到 \((0,-1)\)。
+记
+\[
+I_1=\int_{L_1}f(x,y)\,dx,\quad
+I_2=\int_{L_2}f(x,y)\,ds,\quad
+I_3=\int_{L_3}f(x,y)\,dx.
+\]
+选 A. \(I_1>I_2>I_3\)；B. \(I_2>I_3>I_1\)；
+C. \(I_3>I_2>I_1\)；D. \(I_2>I_1>I_3\)。
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=stealth]
+\draw[->] (-1.35,0)--(1.42,0) node[right] {$x$};
+\draw[->] (0,-1.25)--(0,1.40) node[above] {$y$};
+\draw (0,0) circle (1);
+\foreach \start/\finish in {26/52,112/138,202/228}{
+  \draw[->,thick] (\start:1) arc[start angle=\start,end angle=\finish,radius=1];
+}
+\foreach \x/\y in {1/0,0/1,-1/0,0/-1}{\fill (\x,\y) circle (1.15pt);}
+\node at (.86,.85) {$L_1$};
+\node at (-.86,.85) {$L_2$};
+\node at (-.86,-.79) {$L_3$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
+\node[above] at (-1,0) {$-1$};
+\node[right] at (0,-1) {$-1$};
+\end{tikzpicture}\\
+{\footnotesize 图9-1}
+\end{center}
+\end{tcolorbox}
+\begin{solution}
+统一使用 \(x=\cos t,\ y=\sin t,\ ds=dt\)。
+\(L_1\) 对应 \(0\le t\le\pi/2\)，其内部 \(dx=-\sin t\,dt<0\)，
+故 \(I_1<0\)；\(L_3\) 对应 \(\pi\le t\le3\pi/2\)，其内部 \(dx>0\)，故 \(I_3>0\)。
+以 \(x\) 轴作镜像把 \(L_2\) 变成 \(L_3\)，弧长元保持不变，
+而 \(f(x,-y)=f(x,y)\)，所以 \(I_2=\int_{L_3}f\,ds\)。
+在 \(L_3\) 内部 \(0<-\sin t<1\)，从而 \(I_2-I_3=\int_{L_3}f(ds-dx)>0\)。
+故 \(\boxed{I_2>I_3>I_1}\)，选 B。
+\end{solution}
+
+\problem{第九章·综合选择(2)}{57}
+设 \(L:|x|+|y|=1\) 为逆时针简单闭曲线，计算
+\[
+I=\oint_L\frac{a x\,dy-b y\,dx}{|x|+|y|}.
+\]
+（A）\(8(a+b)\)，（B）\(2(a+b)\)，（C）\(8(a-b)\)，（D）\(2(a-b)\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(L\) 上 \(|x|+|y|=1\)，菱形所围面积为 \(S=2\)。Green 公式给
+\(\oint_Lx\,dy=S=2,\ \oint_Ly\,dx=-S=-2\)。故
+\(\boxed{I=2(a+b)}\)，选原书 \(\mathrm B\)。
+\end{solution}
+
+
+\problem{第九章·综合选择(3)}{57}
+设 \(L\) 是逆时针简单平面闭曲线，所围区域面积为 \(S\)。原书选项为
+\begin{enumerate}[label=\Alph*.]
+\item \(S=\oint_L(y\,dy-x\,dx)\)；
+\item \(S=\frac12\oint_L(x\,dy-y\,dx)\)；
+\item \(S=\oint_L(x\,dy-y\,dx)\)；
+\item \(S=\frac12\oint_L(y\,dy-x\,dx)\)。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+Green 公式
+\[
+\oint_L(x\,dy-y\,dx)=\iint_D
+\left(\frac{\partial x}{\partial x}-\frac{\partial(-y)}{\partial y}\right)dA
+=2S.
+\]
+因此 \(\boxed{S=\frac12\oint_L(x\,dy-y\,dx)}\)，选原书 \(\mathrm B\)。
+\end{solution}
+
+
+\problem{第九章·综合填空(1)}{57}
+设 \(L:x^2+y^2=R^2\;(R>0)\)，取顺时针方向，计算
+\[
+I=\oint_L\frac{e^{x^2}-x^2y}{x^2+y^2}\,dx+
+\frac{xy^2-e^{y^2}}{x^2+y^2}\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+圆周上分母恒为 \(R^2\)。因 \(e^{x^2}\,dx\) 与 \(e^{y^2}\,dy\)
+各是一个单变量原函数的微分，其闭路积分为零。
+余下的分子写成 \(P\,dx+Q\,dy\)，其中 \(P=-x^2y,\ Q=xy^2\)。
+两个系数都是全平面上的多项式，可直接在圆盘上用 Green 公式。
+原题取顺时针方向，所以
+\[
+I=-\frac1{R^2}\iint_{x^2+y^2\le R^2}(Q_x-P_y)\,dx\,dy
+=-\frac{2\pi}{R^2}\int_0^Rr^3\,dr
+=\boxed{-\frac{\pi R^2}2}.
+\]
+\end{solution}
+
+\problem{第九章·综合填空(2)}{57--58}
+设 \(\int_LF(x,y)(y\,dx+x\,dy)\) 与路径无关，\(F\) 可微，且 \(F(x,y)=0\) 确定的隐函数图形经过 \((1,2)\) 且与两坐标轴无交点。求该局部隐函数 \(y=y(x)\)。
+\end{tcolorbox}
+\begin{solution}
+路径无关给出势函数 \(U\)，使 \(U_x=yF,\ U_y=xF\)。
+因 \(F\) 可微，\(U\) 有二阶微分，混合偏导相等，得到
+\(F+yF_y=F+xF_x\)，即 \(xF_x-yF_y=0\)。
+在第一象限令 \(y=c/x\)，则
+\[
+\frac d{dx}F(x,c/x)
+=F_x-\frac yxF_y=0.
+\]
+因此 \(F\) 沿每条双曲线 \(xy=c>0\) 恒定。
+由 \(F(1,2)=0\)，\(xy=2\) 整支满足零方程；
+题设还要求该方程在 \((1,2)\) 确定局部隐函数，
+所以这一分支为 \(\boxed{y=2/x}\)。
+这里的结论针对经过 \((1,2)\) 的分支，方程可能还有与该点无关的其他零分支。
+\end{solution}
+
+
+\problem{第九章·综合填空(3)}{58}
+设球面 \(S:x^2+y^2+z^2=2x\)，面密度为 \(\rho=x^2+y^2+z^2\)。求球面的质量 \(m=\iint_S\rho\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+球面是圆心 \(C=(1,0,0)\)、半径 \(1\) 的单位球面。
+写 \(x=1+X,y=Y,z=Z\)，其中 \(X^2+Y^2+Z^2=1\)，则
+\(\rho=2+2X\)；由于球面关于 \(X\mapsto-X\) 对称，
+\(\iint_SX\,dS=0\)。球面积为 \(4\pi\)，故
+\(\boxed{m=8\pi}\)。
+\end{solution}
+
+
+\problem{第九章·综合填空(4)}{58}
+设光滑有向曲面 \(S\) 的边界为光滑有向闭曲线 \(L\)，
+方向符合右手法则，求
+\(\displaystyle I=\oint_L\operatorname{grad}\sin(x+y+z)\,ds\)。
+\end{tcolorbox}
+\begin{solution}
+若 \(ds\) 代表有向线元，即题意为
+\(\oint_L \nabla\phi\cdot d\mathbf r\)，其中
+\(\phi=\sin(x+y+z)\)，则参数化 \(L\) 后被积式是
+\(\frac d{dt}\phi(\mathbf r(t))\,dt\)。因曲线闭合，端点值相消，
+故 \(\boxed{I=0}\)。
+若 \(ds\) 按通常记号表示标量弧长元，则原式是向量积分，
+方向与其无关，且不必为零。
+例如 \(L\) 取平面 \(z=0\) 内以原点为圆心、半径 \(0<r<\pi/(2\sqrt2)\) 的圆，
+有 \(|x+y|\le\sqrt2r<\pi/2\)，所以
+\(\nabla\phi=\cos(x+y)(1,1,1)\) 的每个分量沿圆严格为正。
+\end{solution}
+
+\problem{第九章·综合填空(5)}{58}
+设向量场
+\(\mathbf A(x,y,z)=(x+y+z)\mathbf i+xy\,\mathbf j+z\,\mathbf k\)。
+求在 \(P(1,1,1)\) 处的旋度 \(\operatorname{rot}\mathbf A\) 与散度 \(\operatorname{div}\mathbf A\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(P=x+y+z,Q=xy,R=z\)。于是
+\[
+\operatorname{rot}\mathbf A=(R_y-Q_z,P_z-R_x,Q_x-P_y)
+=(0,1,y-1),\qquad
+\operatorname{div}\mathbf A=P_x+Q_y+R_z=x+2 .
+\]
+代入 \(P(1,1,1)\)，得
+\(\boxed{\operatorname{rot}\mathbf A=\mathbf j,\quad\operatorname{div}\mathbf A=3}\)。
+\end{solution}
+
+
+\problem{第九章·综合填空(6)}{58}
+设 \(\boldsymbol\gamma=x\mathbf i+y\mathbf j+z\mathbf k\)，\(\mathbf n\) 是单位球面 \(S:x^2+y^2+z^2=1\) 的外单位法向量。求 \(\iint_S\boldsymbol\gamma\cdot\mathbf n\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+单位球面外单位法向量恰为 \(\mathbf n=(x,y,z)\)，所以
+\(\boldsymbol\gamma\cdot\mathbf n=x^2+y^2+z^2=1\)，
+积分即球面积，\(\boxed{4\pi}\)。
+亦可用 Gauss 公式 \(\operatorname{div}\boldsymbol\gamma=3\) 乘球体积 \(4\pi/3\) 验证。
+\end{solution}
+
+
+\problem{第九章·综合解答(1)}{58}
+已知 \(f\in C^2(\mathbb R)\)、\(f(0)=0,f'(0)=1\)，且
+\[
+\int_L[xe^{2x}-6f(x)]\sin y\,dx-[5f(x)-f'(x)]\cos y\,dy
+\]
+与路径无关。求 \(f(x)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(P=(xe^{2x}-6f)\sin y,\ Q=(f'-5f)\cos y\)。
+由路径无关，取 \(P_y=Q_x\) 并令 \(y=0\)，得
+\(f''-5f'+6f=xe^{2x}\)。
+设 \(f=e^{2x}g\)，则 \(g''-g'=x\)，且
+\(g(0)=0,\ g'(0)=1\)。
+令 \(v=g'\)，解 \(v'-v=x\) 得 \(v=2e^x-x-1\)。
+从 \(0\) 积到 \(x\)，得到
+\[
+\boxed{f(x)=e^{2x}\left(2e^x-2-x-\tfrac12x^2\right)}.
+\]
+反代可得 \(P_y=Q_x\)。由于两系数在全平面连续可微，
+这个结果也满足原先的路径无关条件。
+\end{solution}
+
+
+\problem{第九章·综合解答(2)}{58}
+设 \(D:x^2+y^2\le1,\ x\ge0,y\ge0\)，\(L\) 为 \(D\) 的逆时针边界。证明
+\[
+\oint_L xe^{y^2}\,dy-ye^{-x^2}\,dx\ge\pi/2.
+\]
+\end{tcolorbox}
+\begin{solution}
+取 \(P=-ye^{-x^2},Q=xe^{y^2}\)，Green 公式得
+\[
+I=\iint_D(e^{y^2}+e^{-x^2})\,dA.
+\]
+区域在交换 \(x,y\) 后不变，因此
+\(\iint_D e^{y^2}dA=\iint_De^{x^2}dA\)，于是
+\[
+I=\iint_D(e^{x^2}+e^{-x^2})\,dA\ge 2|D|=\pi/2,
+\]
+最后一步由 \(e^u+e^{-u}\ge2\)。
+实际在正面积集合上严格大于，故结论成立。
+\end{solution}
+
+
+\problem{第九章·综合解答(3)}{58}
+设 \(f\) 在椭圆 \(x^2/4+y^2\le1\) 上有二阶连续偏导数，\(L:x^2/4+y^2=1\) 顺时针。求
+\[
+I=\oint_L[-3y+f_x(x,y)]\,dx+f_y(x,y)\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+梯度项 \(\oint_L(f_x\,dx+f_y\,dy)=\oint_Ldf=0\)。
+令 \(D\) 为椭圆所围区域。由于原印取顺时针方向，
+格林公式给 \(\oint_Ly\,dx=|D|\)。
+半轴长为 \(2,1\)，故 \(|D|=2\pi\)，得到
+\(\boxed{I=-3|D|=-6\pi}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(4)}{58}
+曲线 \(L:y=\pi\cos x\) 从 \(A(\pi,-\pi)\) 沿横坐标递减方向到 \(B(-\pi,-\pi)\)，计算
+\[
+I=\int_L\frac{(x+y)\,dx-(x-y)\,dy}{x^2+y^2}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)。被积一形式等于 \(d\ln r-d\theta\)，
+其中 \(\theta\) 沿给定路径连续选取。
+两端到原点距离同为 \(\pi\sqrt2\)，故 \(d\ln r\) 的积分为零。
+从 \(x=\pi\) 下降到 \(0\) 的半段在右半平面（终点在正 \(y\) 轴），
+角度从 \(-\pi/4\) 连续接到 \(\pi/2\)。
+从 \(0\) 下降到 \(-\pi\) 的半段在左半平面，角度可在
+\([\pi/2,3\pi/2)\) 内连续选择，终值为 \(5\pi/4\)。
+因此 \(\int_Ld\theta=3\pi/2\)，得到 \(\boxed{I=-3\pi/2}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(5)}{58}
+设 $f$ 有连续导数，$L$ 是从 $A(2,2\pi)$
+沿圆周 $(x-1)^2+(y-\pi)^2=1+\pi^2$ 的上半圆弧
+到 $O(0,0)$ 的有向曲线，计算
+\[
+I=\int_L f'(x)\sin y\,dx+[f(x)\cos y-\pi x]\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+由乘积法则，积分中的前两项为
+$d[f(x)\sin y]$。因为端点 $A$、$O$ 的纵坐标分别为
+$2\pi$ 和 $0$，该全微分的端点差为零，
+故 $I=-\pi\int_Lx\,dy$，与未知函数 $f$ 无关。
+
+圆心为 $C=(1,\pi)$，半径
+$\rho=\sqrt{1+\pi^2}$。
+记 $\alpha=\arctan\pi$，沿原题指定的上方半圆弧，
+\[
+x=1+\rho\cos t,\quad y=\pi+\rho\sin t,
+\qquad \alpha\le t\le\alpha+\pi.
+\]
+该参数方向从 $A$ 到 $O$，且
+$\rho\sin\alpha=\pi$。
+于是
+\[
+\begin{aligned}
+\int_Lx\,dy
+&=\int_\alpha^{\alpha+\pi}
+(1+\rho\cos t)\rho\cos t\,dt\\
+&=\rho[\sin t]_\alpha^{\alpha+\pi}
++\rho^2\int_\alpha^{\alpha+\pi}\cos^2t\,dt\\
+&=-2\pi+\frac{\pi}{2}(1+\pi^2)
+=\frac{\pi}{2}(\pi^2-3).
+\end{aligned}
+\]
+因此
+\[
+\boxed{I=\frac{\pi^2}{2}(3-\pi^2)}.
+\]
+本题的方向不可随意反向，否则符号改变。
+\end{solution}
+
+\problem{第九章·综合解答(6)}{58}
+设 \(f\) 有连续导数且 \(f(0)=0\)，曲线 \(\widehat{OA}\) 用极坐标 \(r=a(1-\cos\theta)\;(a>0,0\le\theta\le\pi)\) 从 \(O\) 到 \(A\) 定向，求
+\[
+I=\int_{\widehat{OA}}[f(y)e^x-\pi y]\,dx+[f'(y)e^x-\pi]\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+被积式等于 \(d[e^xf(y)]-\pi\,dy-\pi y\,dx\)。
+两端 \(O=(0,0)\)、\(A=(-2a,0)\) 均有 \(y=0\)，且 \(f(0)=0\)，
+故前两项的积分为零。
+从 \(O\) 沿上半心形线到 \(A\)，再沿 \(x\) 轴从 \(A\) 回到 \(O\)，
+得到正向边界，线段上的 \(y\,dx\) 为零。
+由 Green 公式，\(-\int_{\widehat{OA}}y\,dx\) 等于所围区域面积。
+用极坐标计算：
+\[
+A_D=\frac{a^2}{2}\int_0^\pi(1-\cos\theta)^2\,d\theta
+=\frac{3\pi a^2}{4}.
+\]
+所以 \(\boxed{I=\pi A_D=3\pi^2a^2/4}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(7)}{58}
+设 \(f\) 在 \(\mathbb R\) 有连续导数，\(L\) 为从 \(A(3,2/3)\) 至 \(B(1,2)\) 的线段，求
+\[
+I=\int_L\frac{1+y^2f(xy)}{y}\,dx+
+\frac{x}{y^2}[y^2f(xy)-1]\,dy.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(F'(u)=f(u)\)。整理一形式：
+\[
+\left(\frac1y+yf(xy)\right)dx+
+\left(xf(xy)-\frac{x}{y^2}\right)dy
+=d\!\left(\frac xy+F(xy)\right).
+\]
+两端 \(xy=2\)，\(F\) 项抵消。于是
+\(\boxed{I=1/2-9/2=-4}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(8)(I)}{58}
+设 \(f,g\) 在 \((0,+\infty)\) 内有连续导数，在 \(x,y>0\) 的区域记
+\(\omega=yf(xy)\,dx+xg(xy)\,dy\)。
+若存在可微势函数 \(u\) 满足 \(du=\omega\)，确定 \(f(t)-g(t)\) 的一般形式。
+\end{tcolorbox}
+\begin{solution}
+令 \(t=xy>0\)，势函数存在必要条件为
+\[
+\frac{\partial[yf(xy)]}{\partial y}
+=f(t)+tf'(t)
+=\frac{\partial[xg(xy)]}{\partial x}
+=g(t)+tg'(t).
+\]
+故 \(\frac d{dt}[t(f(t)-g(t))]=0\)，于是
+\(\boxed{f(t)-g(t)=C/t\quad(t>0)}\)。
+不能未经条件就把常数 \(C\) 强制设为零。
+\end{solution}
+
+
+\problem{第九章·综合解答(8)(II)}{58}
+沿用前一小题，设 \(f(t)=\varphi'(t)\)，且 \(f(t)-g(t)=C/t\)（\(t>0\)）。
+求 \(u(x,y)\) 使 \(du=yf(xy)\,dx+xg(xy)\,dy\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(g=f-C/t\)，可重写一形式为
+\(f(xy)d(xy)-C\,dy/y\)。
+故在 \(x,y>0\) 的单连通域，
+\[
+\boxed{u(x,y)=\varphi(xy)-C\ln y+C_0}.
+\]
+直接微分验证 \(u_x=yf(xy)\)，
+\(u_y=xf(xy)-C/y=xg(xy)\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(9)}{58}
+设曲线 $L$ 为微分方程
+$y'=f(x,y)$（$f(x,y)\ne0$）确定的一条简单闭曲线，
+且 $L$ 所围平面区域 $D$ 的面积为 $A$。计算
+\[
+I=\oint_L x f(x,y)\,dx-\frac{y}{f(x,y)}\,dy,
+\]
+其中 $L$ 为 $D$ 的正向边界。
+\end{tcolorbox}
+\begin{solution}
+沿任一满足 \(dy=f(x,y)\,dx\) 且 \(f\ne0\) 的光滑段，有
+\(xf\,dx-(y/f)\,dy=x\,dy-y\,dx\)。
+所以若按原题设定把这些段拼成区域 \(D\) 的正向边界，
+Green 公式给出形式结果
+\[
+\boxed{I=\oint_L(x\,dy-y\,dx)=2A}.
+\]
+但若要求整个 \(L\) 是 \(y'=f(x,y)\) 的正则光滑闭曲线，
+题设无法实现：在横坐标取得极值的点，任意光滑参数化都满足
+\(dx/dt=0\)。有限斜率又要求 \(dy/dt=f(x,y)\,dx/dt=0\)，
+与正则性矛盾。故 \(2A\) 是沿分段边界且微分关系在各光滑段成立时的计算，
+并不证明原方程存在这样的正则闭合积分曲线。
+\end{solution}
+
+\problem{第九章·综合解答(10)}{58--59}
+设 \(D=\{(x,y):y>0\}\)，\(f\in C^1(D)\) 且从不为零，满足
+\(f(tx,ty)=t^2f(x,y)\;(t>0)\)。证明对 \(D\) 内任意分段光滑有向简单闭曲线 \(L\)，均有
+\[
+\oint_L\frac y{f(x,y)}\,dx-\frac x{f(x,y)}\,dy=0.
+\]
+\end{tcolorbox}
+\begin{solution}
+Euler 齐次函数定理给 \(xf_x+yf_y=2f\)。
+令 \(P=y/f,Q=-x/f\)，计算
+\[
+Q_x-P_y=\frac{xf_x+yf_y-2f}{f^2}=0.
+\]
+半平面 \(y>0\) 单连通，且 \(P,Q\) 在其上 \(C^1\)，由 Green 定理或全微分判别法得任意闭路积分 \(\boxed0\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(11)}{59}
+设 \(S\) 是圆柱面 \(x^2+y^2=R^2\;(R>0)\) 与 \(z=0,z-x=R\) 围成的立体全表面，求第一类曲面积分
+\(I=\iint_S z\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+底面 \(z=0\) 无贡献。
+斜顶面 \(z=R+x\) 的面积元为 \(\sqrt2\,dxdy\)，在圆盘上的积分为
+\(\sqrt2\,R\pi R^2=\sqrt2\pi R^3\)。
+圆柱侧面用 \(x=R\cos\theta,y=R\sin\theta\)，
+\(0\le z\le R+R\cos\theta\)，面积元 \(R\,d\theta dz\)，故
+\[
+I_{\text{侧}}=\frac R2\int_0^{2\pi}R^2(1+\cos\theta)^2d\theta
+=\frac{3\pi R^3}{2}.
+\]
+所以 \(\boxed{I=\pi R^3(\sqrt2+3/2)}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(12)}{59}
+设球面 \(x^2+y^2+z^2=R^2\) 和柱面
+\(x^2+y^2=Rx\;(R>0)\)。
+球面在柱体内的面积为 \(S_1\)，柱面在球体内的面积为 \(S_2\)，
+求 \(\dfrac{S_1}{S_2}\)。
+\end{tcolorbox}
+\begin{solution}
+记 \(r=\sqrt{x^2+y^2}\)。柱体的水平投影
+\(D:\ 0\le r\le R\cos\theta,\ -\pi/2\le\theta\le\pi/2\)。
+球面在柱体内包含上、下两片，故
+\[
+\begin{aligned}
+S_1
+&=2\iint_D\frac{R}{\sqrt{R^2-r^2}}\,dx\,dy\\
+&=2R\int_{-\pi/2}^{\pi/2}
+ \int_0^{R\cos\theta}\frac{r}{\sqrt{R^2-r^2}}\,dr\,d\theta\\
+&=2R^2\int_{-\pi/2}^{\pi/2}(1-|\sin\theta|)\,d\theta
+=\boxed{2R^2(\pi-2)}.
+\end{aligned}
+\]
+柱面的水平截线是圆心 \((R/2,0)\)、半径 \(R/2\) 的圆。
+令
+\(x=\frac R2(1+\cos u),\
+ y=\frac R2\sin u\ (0\le u\le2\pi)\)，
+则 \(ds_{xy}=\frac R2du\)，且由 \(r^2=Rx\) 得
+\(r=R|\cos(u/2)|\)。
+在球体内每点对应的竖直高度是
+\(2\sqrt{R^2-r^2}=2R|\sin(u/2)|\)，所以
+\[
+S_2=\frac R2\int_0^{2\pi}2R|\sin(u/2)|\,du
+=\boxed{4R^2}.
+\]
+因此
+\[
+\boxed{\frac{S_1}{S_2}=\frac{\pi-2}{2}}.
+\]
+计算中 \(S_1\) 已计入球面的上下两片，\(S_2\) 已计入柱面在球内的完整竖直带。
+\end{solution}
+
+\problem{第九章·综合解答(13)(I)}{59}
+设薄壳 \(S:z=\sqrt{x^2+y^2}\) 被柱面 \(z^2=2x\) 截出的有限部分，\(C\) 是两曲面的交线。求 \(C\) 在 \(xOy\) 面上的投影方程。
+\end{tcolorbox}
+\begin{solution}
+把锥面上的 \(z^2=x^2+y^2\) 代入柱面 \(z^2=2x\)，
+得到 \(x^2+y^2=2x\)。反过来，圆周上每点取
+\(z=\sqrt{x^2+y^2}\) 都满足两曲面方程。
+故在 \(xOy\) 面上的投影为
+\[
+\boxed{\begin{cases}x^2+y^2=2x,\\ z=0.\end{cases}}
+\]
+投影是圆心 \((1,0)\)、半径 \(1\) 的圆周。
+\end{solution}
+
+
+\problem{第九章·综合解答(13)(II)}{59}
+沿用前一小题的薄壳 \(S:z=\sqrt{x^2+y^2}\)，面密度
+\(\mu(x,y,z)=9\sqrt{x^2+y^2+z^2}\)。
+求薄壳质量 \(m=\iint_S\mu\,dS\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2}\)，有 \(z=r\)，密度为 \(9\sqrt2r\)，而锥面面积元 \(dS=\sqrt2 r\,drd\theta\)，故密度乘面积元为 \(18r^2drd\theta\)。
+投影区域 \(-\pi/2\le\theta\le\pi/2,\ 0\le r\le2\cos\theta\)。
+因此
+\[
+m=18\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}r^2drd\theta
+=48\int_{-\pi/2}^{\pi/2}\cos^3\theta d\theta
+=\boxed{64}.
+\]
+\end{solution}
+
+
+\problem{第九章·综合解答(14)}{59}
+在半径 \(a>0\) 的定球面上取一点，以该点为球心作半径为 \(R>0\) 的球。求 \(R\) 使新球位于定球内部的球面面积最大。
+\end{tcolorbox}
+\begin{solution}
+设新球球心 \(C\) 与定球心 \(O\) 相距 \(a\)。在新球面上令
+\(\theta\) 为 \(CP\) 与 \(CO\) 的夹角，则
+\(OP^2=a^2+R^2-2aR\cos\theta\)。
+所以 \(OP\le a\) 等价于 \(\cos\theta\ge R/(2a)\)。
+若 \(R\ge2a\)，这部分面积为零（\(R=2a\) 时只相交于一点）。
+若 \(0<R<2a\)，对应球冠面积为
+\(A(R)=2\pi R^2(1-R/(2a))\)。
+其导数 \(\pi R(4-3R/a)\) 在 \(4a/3\) 两边先正后负，
+故全局唯一最大处为 \(\boxed{R=4a/3}\)，最大面积为 \(32\pi a^2/27\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(15)}{59}
+设 \(f\in C^1\)，闭曲面 \(S\) 为上圆锥
+\(z=\sqrt{x^2+y^2}\) 与两个上半球面
+\(z=\sqrt{1-x^2-y^2},z=\sqrt{4-x^2-y^2}\) 围成的立体全表面，取外侧。
+求
+\[
+\begin{aligned}
+I=\iint_S\biggl\{&
+\left[\frac{f(\frac{x+4}{y+3})}{y+3}+3xy^2\right]dy\,dz\\
+&+\left[\frac{f(\frac{x+4}{y+3})}{x+4}+3x^2y\right]dz\,dx
++z^3\,dx\,dy\biggr\}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+在所围立体上 \(|x|,|y|\le2\)，故令 \(u=(x+4)/(y+3)\) 后，
+两个分母都非零。记向量场三分量为 \(P,Q,W\)，则
+\[
+P_x=\frac{f'(u)}{(y+3)^2}+3y^2,\quad
+Q_y=-\frac{f'(u)}{(y+3)^2}+3x^2,\quad W_z=3z^2 .
+\]
+所以散度为 \(3(x^2+y^2+z^2)\)。
+用以正 \(z\) 轴为极轴的球坐标，立体为
+\(1\le\rho\le2,\ 0\le\phi\le\pi/4,\ 0\le\theta\le2\pi\)。
+由 Gauss 公式，外向通量为
+\[
+I=3\int_0^{2\pi}\!\!d\theta\int_0^{\pi/4}\sin\phi\,d\phi\int_1^2\rho^4\,d\rho
+=\boxed{\frac{186\pi}{5}\left(1-\frac{\sqrt2}{2}\right)} .
+\]
+\end{solution}
+
+
+\problem{第九章·综合解答(16)}{59}
+设 \(S:x^2+y^2+z^2=R^2,z\ge0\) 取外侧，\((\cos\alpha,\cos\beta,\cos\gamma)\) 为其外法向量。
+对正整数 \(n\ge1\)，求
+\[
+I=\iint_S[(z^n-y^n)\cos\alpha+(x^n-z^n)\cos\beta+
+(y^n-x^n)\cos\gamma]\,dS.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 \(\mathbf F=(z^n-y^n,x^n-z^n,y^n-x^n)\)。
+有 \(\operatorname{div}\mathbf F=0\)。把底盘 \(D:z=0,x^2+y^2\le R^2\) 加入构成闭合上半球；底盘外法线为 \(-\mathbf k\)，底盘通量
+\(-\iint_D(y^n-x^n)\,dA=0\)，因为圆盘在交换 \(x,y\) 后不变。
+Gauss 定理给 \(I+\Phi_D=0\)，故 \(\boxed{I=0}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(17)}{59}
+设 \(S:z=\sqrt{R^2-x^2-y^2}\;(R>0)\) 取下侧，求
+\[
+I=\iint_S\frac{R x\,dy\,dz+(R+z)^2\,dx\,dy}
+{\sqrt{x^2+y^2+z^2}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+在半球面上分母为 \(R\)，于是向量场取值为
+\((x,0,(R+z)^2/R)\)。
+把极角 \(\phi\) 从正 \(z\) 轴量起，半球对应 \(0\le\phi\le\pi/2\)。
+“下侧”的单位法向量是球面的内法向量 \(-(x,y,z)/R\)。
+因此通量为
+\[
+I=-\iint_S\left(\frac{x^2}{R}+\frac{z(R+z)^2}{R^2}\right)dS .
+\]
+第一项由 \(\int_0^{2\pi}\cos^2\theta\,d\theta=\pi\)、
+\(\int_0^{\pi/2}\sin^3\phi\,d\phi=2/3\) 得 \(2\pi R^3/3\)。
+第二项令 \(s=\cos\phi\)，得
+\(2\pi R^3\int_0^1 s(1+s)^2\,ds=17\pi R^3/6\)。
+计入法向负号，\(\boxed{I=-7\pi R^3/2}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(18)}{59}
+设 \(S:x^2+2y^2+3z^2=1\)，取外侧，求
+\[
+I=\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}
+{(x^2+y^2+z^2)^{3/2}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+记 \(\mathbf F=(x,y,z)/r^3,\ r=\sqrt{x^2+y^2+z^2}\)。
+当 \(r>0\)，\(\operatorname{div}\mathbf F=3/r^3-3r^2/r^5=0\)。
+从椭球内部挖去半径 \(0<\varepsilon<1/\sqrt3\) 的小球，
+在剩余立体上使用 Gauss 公式。小球边界对于剩余立体的外法线指向球心，
+其通量为 \(-\varepsilon^{-2}(4\pi\varepsilon^2)=-4\pi\)。
+因两边界的总通量为零，椭球外向通量为 \(\boxed{4\pi}\)。
+\end{solution}
+
+
+\problem{第九章·综合解答(19)}{59}
+设 \(S\) 为球面 \(x^2+y^2+z^2=4z\) 与锥面
+\(z=\sqrt{(x^2+y^2)/3}\) 所围且位于锥面上方的立体外表面。
+向量场
+\[
+\mathbf A=(x^3/3+x^2y+x^2z,\ y^3/3+y^2z,\ z^3/3).
+\]
+求 \(\mathbf A\) 从 \(S\) 内部流向外部的通量。
+\end{tcolorbox}
+\begin{solution}
+求散度得
+\(\operatorname{div}\mathbf A=x^2+y^2+z^2+2xy+2xz+2yz\)。
+所围立体分别关于 \(x=0\)、\(y=0\) 对称，
+三个交叉项各在其中一次反射下变号，故其积分均为零。
+在球坐标中，球面方程为 \(\rho^2=4\rho\cos\phi\)，
+锥面上方满足 \(\cos\phi\ge\sin\phi/\sqrt3\)，即 \(0\le\phi\le\pi/3\)。
+由 Gauss 公式及 \(u=\cos\phi\)，通量为
+\[
+\Phi=\frac{2\pi\,4^5}{5}\int_0^{\pi/3}\sin\phi\cos^5\phi\,d\phi
+=\frac{2\pi\,4^5}{30}\left(1-\frac1{2^6}\right)
+=\boxed{\frac{336\pi}{5}} .
+\]
+\end{solution}
+
+
+\problem{第九章·综合解答(20)}{59}
+设 \(f\in C^2(D)\)，\(D:x^2+y^2\le1\)，且
+\(f_{xx}+f_{yy}=e^{-(x^2+y^2)}\)。
+计算
+\(I=\iint_D(xf_x+yf_y)\,dxdy\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(0<r\le1\) 定义 \(M(r)=\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta\)。
+可在积分号下求导，且半径 \(r\) 处圆周上的外法向导数是 \(f_r\)，
+弧长元为 \(r\,d\theta\)。由二维散度定理，
+\[
+rM'(r)=\iint_{x^2+y^2\le r^2}\Delta f\,dA
+=2\pi\int_0^rs e^{-s^2}\,ds=\pi(1-e^{-r^2}).
+\]
+另一方面 \(xf_x+yf_y=r f_r\)，故
+\[
+I=\int_0^1 r^2M'(r)\,dr
+=\pi\int_0^1 r(1-e^{-r^2})\,dr=\boxed{\frac{\pi}{2e}} .
+\]
+这个推导只依赖各半径圆盘上的 Laplace 算子积分。
+\end{solution}
+
+
+\problem{第九章·综合解答(21)}{59}
+设 \(f\) 在 \(x^2+y^2\le1\) 上有一阶连续偏导数，
+且在圆周 \(x^2+y^2=1\) 上取值为零。证明
+\[
+\lim_{t\to0^+}-\frac1{2\pi}\iint_{D_t}
+\frac{xf_x(x,y)+yf_y(x,y)}{x^2+y^2}\,dx\,dy=f(0,0),
+\quad D_t:\ t^2\le x^2+y^2\le1,\ t>0.
+\]
+\end{tcolorbox}
+\begin{solution}
+在极坐标中令 \(F(r,\theta)=f(r\cos\theta,r\sin\theta)\)。
+则 \(xf_x+yf_y=r\,\partial_rF\)，
+而 \(dx\,dy=r\,dr\,d\theta\)，故当 \(0<t<1\) 时
+\[
+\begin{aligned}
+-\frac1{2\pi}\iint_{D_t}\frac{xf_x+yf_y}{x^2+y^2}\,dA
+&=-\frac1{2\pi}\int_0^{2\pi}\int_t^1\partial_rF(r,\theta)\,dr\,d\theta\\
+&=\frac1{2\pi}\int_0^{2\pi}F(t,\theta)\,d\theta,
+\end{aligned}
+\]
+其中用到 \(F(1,\theta)=0\)。
+\(f\) 在闭圆盘上连续，故 \(F(t,\theta)\to f(0,0)\)
+关于 \(\theta\) 一致成立；取极限即证。
+\end{solution}
+
+\problem{第九章·综合解答(22)}{59}
+设 \(f\in C^2(0,\infty)\)，\(r=\sqrt{x^2+y^2+z^2}>0\)，\(u=f(r)\) 满足
+\(\operatorname{div}(\operatorname{grad}u)=r\)。
+求径向函数 \(u\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(r=\sqrt{x^2+y^2+z^2}\)。在 \(r>0\) 上，
+\(\nabla u=f'(r)(x,y,z)/r\)。求散度得 \(f''(r)+2f'(r)/r=r\)。
+乘 \(r^2\)，积分得 \(r^2f'(r)=r^4/4+C_1\)，再积分得到
+\[
+\boxed{u=\frac{r^3}{12}+\frac Cr+D,\qquad r>0}.
+\]
+若要求在原点也有定义并连续，必须 \(C=0\)。
+此时 \(r^3\) 的各一阶偏导为 \(3r x_i\)（\(x_i\in\{x,y,z\}\)），
+各二阶偏导在 \(r>0\) 时为 \(3r\delta_{ij}+3x_ix_j/r\)，均趋于零；
+在原点以差商取值亦为零。因此 \(C=0\) 的解可延为全空间 \(C^2\) 解。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/38-曲线曲面积分综合与证明.tex

@@ -1,0 +1,523 @@
+% 第七章 行列式：按原书章节、来源页排序。原题、解析及每段来源信息保留。
+% >>> SOURCE chapters/线性代数/01-行列式基础选择填空解答原书55至56页.tex
+% 李林2025数学二原PDF物理55--56页：第七章行列式基础题。
+\section{第七章：行列式基础选择、填空与解答（原书物理第55—56页）}
+\noindent\textbf{质检：}余子式与代数余子式有别；带星号矩阵均按伴随矩阵处理，不与转置混淆。源页各参数、负号已与原扫描对照。
+
+\problem{第七章·基础选择（1）}{55}
+设行列式
+$D=\begin{vmatrix}3&0&4&0\\2&2&2&2\\0&-7&0&0\\5&3&-2&2\end{vmatrix}$。
+求第四行各元素的\textbf{余子式}之和 $M_{41}+M_{42}+M_{43}+M_{44}$。
+\par A. $-28$；B. $28$；C. $14$；D. $-14$。
+\end{tcolorbox}
+\begin{solution}
+“余子式”不含代数余子式的 $(-1)^{i+j}$ 符号。删除第四行、各列，得
+$M_{42}=0$，因为此时余下第三行全为零。其余三项沿 $-7$ 展开为
+\[
+\begin{aligned}
+M_{41}&=-7\begin{vmatrix}4&0\\2&2\end{vmatrix}=-56,\\
+M_{43}&=7\begin{vmatrix}3&0\\2&2\end{vmatrix}=42,\quad
+M_{44}=7\begin{vmatrix}3&4\\2&2\end{vmatrix}=-14.
+\end{aligned}
+\]
+故四项之和为 $\boxed{-28}$，选 A。
+\end{solution}
+
+\problem{第七章·基础选择（2）}{55}
+给定四维列向量 $\alpha_1,\alpha_2,\alpha_3,\beta_1,\beta_2$，且
+$|\alpha_1,\alpha_2,\alpha_3,\beta_1|=a$，
+$|\alpha_1,\alpha_2,\beta_2,\alpha_3|=b$。
+求 $|\alpha_3,\alpha_2,\alpha_1,\beta_1+\beta_2|$。
+\par A. $a+b$；B. $a-b$；C. $b-a$；D. $-(a+b)$。
+\end{tcolorbox}
+\begin{solution}
+按最后一列线性展开。第一项由 $\alpha_1,\alpha_3$ 对换一次得 $-a$。第二项从
+$(\alpha_1,\alpha_2,\beta_2,\alpha_3)$ 变成 $(\alpha_3,\alpha_2,\alpha_1,\beta_2)$ 需要两次列对换，符号为正，得 $b$。故 $\boxed{b-a}$，选 C。
+\end{solution}
+
+\problem{第七章·基础选择（3）}{55}
+设 $A=(\beta_1,\alpha_1,\alpha_2,\alpha_3)$、$B=(\beta_2,\alpha_1,3\alpha_2,\alpha_3)$，并知 $|A|=1,\ |B|=3$。求 $|A+B|$。
+\par A. $15$；B. $16$；C. $31$；D. $32$。
+\end{tcolorbox}
+\begin{solution}
+由 $|B|=3$，得到 $|(\beta_2,\alpha_1,\alpha_2,\alpha_3)|=1$。按列相加，
+$A+B=(\beta_1+\beta_2,2\alpha_1,4\alpha_2,2\alpha_3)$。
+提取后三列因子，得
+\[
+|A+B|=16\bigl(|\beta_1,\alpha_1,\alpha_2,\alpha_3|+|\beta_2,\alpha_1,\alpha_2,\alpha_3|\bigr)
+=16(1+1)=\boxed{32}.
+\]
+选 D。
+\end{solution}
+
+\problem{第七章·基础选择（4）}{55}
+三阶实矩阵 $A=(a_{ij})$ 满足 $A^{T}=kA^*$（$k>0$，$A^*$ 为伴随矩阵），且 $a_{11}=a_{12}=a_{13}=c>0$。求 $c$。
+\par A. $\sqrt3/(3k)$；B. $\sqrt3k^2/3$；C. $\sqrt3k^2$；D. $\sqrt3/k^2$。
+\end{tcolorbox}
+\begin{solution}
+右乘 $A$，利用 $A^*A=|A|I$，得到 $A^TA=k|A|I$。
+若 $|A|=0$，则 $A^TA=0$，各列长度的平方均为零，
+故 $A=0$，与第一行的 $c>0$ 矛盾。因此 $A$ 可逆。
+两边取行列式，
+$|A|^2=(k|A|)^3$，所以 $|A|=k^{-3}$，从而 $A^TA=k^{-2}I$。
+且 $A$ 可逆，从 $A^TA=k^{-2}I$ 再推出 $AA^T=k^{-2}I$。故每行欧氏长度为 $1/k$，第一行长度 $\sqrt3\,c=1/k$。因此
+$\boxed{c=\sqrt3/(3k)}$，选 A。
+\end{solution}
+
+\problem{第七章·基础填空（1）}{55}
+计算
+$\begin{vmatrix}
+k&0&-1&1\\0&k&1&-1\\-1&1&k&0\\1&-1&0&k
+\end{vmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+把矩阵写成对称分块
+$\begin{pmatrix}kI_2&B\\B^T&kI_2\end{pmatrix}$，其中
+$B=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$，且 $B^2$ 的特征值为 $0,4$。利用 Schur 补（先对 $k\ne0$ 求，再由多项式恒等延拓至所有 $k$）：
+\[
+D=\det(k^2I_2-B^TB)=k^2(k^2-4).
+\]
+故 $\boxed{D=k^2(k-2)(k+2)}$。
+
+也可用 \(B\) 的两个特征方向直接分解。令 \(u=(1,1)^{\mathsf T}\)、
+\(v=(1,-1)^{\mathsf T}\)，则 \(Bu=0,\ Bv=-2v\)。
+在四维空间中按 \((u,0),(0,u),(v,0),(0,v)\) 取基，
+原矩阵分成 \(kI_2\) 和 \(\begin{pmatrix}k&-2\\-2&k\end{pmatrix}\)
+两个块，行列式立即为 \(k^2(k^2-4)\)，包括 \(k=0\)。
+\end{solution}
+
+\problem{第七章·基础填空（2）}{55}
+若
+$\begin{vmatrix}\lambda-a&-1&-1\\-1&\lambda-a&1\\-1&1&\lambda-a\end{vmatrix}=0$，
+求 $\lambda$。
+\end{tcolorbox}
+\begin{solution}
+设 $u=\lambda-a$。按第一行展开得
+$u(u^2-1)+(1-u)+(1-u)=u^3-3u+2=(u+2)(u-1)^2$。故
+\[
+\boxed{\lambda=a-2\ \text{或}\ \lambda=a+1},
+\]
+后者为二重根。
+\end{solution}
+
+\problem{第七章·基础填空（3）}{55}
+计算
+$\begin{vmatrix}1&0&0&1\\0&2&0&1\\0&0&3&1\\1&1&1&4\end{vmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+前三行左上块为可逆对角矩阵 $\operatorname{diag}(1,2,3)$。Schur 补公式给
+$D=(1\cdot2\cdot3)[4-(1+\frac12+\frac13)]
+=6(4-\frac{11}{6})=\boxed{13}$。
+
+这里的消元可以直接写成
+\(R_4\leftarrow R_4-R_1-\tfrac12R_2-\tfrac13R_3\)。
+行列式不变，最后一行变为 \((0,0,0,13/6)\)，从而也得到 \(D=13\)。
+\end{solution}
+
+\problem{第七章·基础填空（4）}{56}
+计算
+$\begin{vmatrix}0&1&2&0\\1&0&0&2\\0&3&4&0\\3&0&0&4\end{vmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+分别将行按 $(1,3,2,4)$、列按 $(2,3,1,4)$ 重新排序，前者为奇置换，后者为偶置换，得到两个 $2\times2$ 对角块
+$\begin{pmatrix}1&2\\3&4\end{pmatrix}$ 和 $\begin{pmatrix}1&2\\3&4\end{pmatrix}$；原矩阵行列式为
+$-(1\cdot4-2\cdot3)^2=\boxed{-4}$。
+也可按第一列展开两次直接核对符号。
+\end{solution}
+
+\problem{第七章·基础填空（5）}{56}
+计算
+$\begin{vmatrix}a&-1&0&0\\0&a&-1&0\\0&0&a&-1\\4&3&2&a+1\end{vmatrix}$。
+\end{tcolorbox}
+\begin{solution}
+记 $D_1=a+1$，$D_2,D_3,D_4$ 为右下角的对应阶主子式。
+当沿 $D_j$ 的首列展开时，第一项为 $aD_{j-1}$。
+另一非零项来自末行首列元素 $j$，其余子式是对角元均为 $-1$ 的下三角行列式，
+与代数余子式的符号相消，故 $D_j=aD_{j-1}+j$（$2\le j\le4$）。
+递推得
+\[
+D=a^3(a+1)+2a^2+3a+4
+=\boxed{a^4+a^3+2a^2+3a+4}.
+\]
+此为多项式恒等式，不需要假设 $a\ne0$。
+\end{solution}
+
+\problem{第七章·基础填空（6）}{56}
+设
+$f(x)=\begin{vmatrix}x&-2x&1&2\\1&x&1&-1\\3&2&3x&1\\1&1&1&x\end{vmatrix}$，
+求 $x^3$ 的系数。
+\end{tcolorbox}
+\begin{solution}
+三次项所需的三个含 $x$ 因子必须分处不同行、不同列。
+若第一行选 $-2x$（第 $2$ 列），第三、四行只能分别选
+$3x,x$（第 $3,4$ 列），第二行则须选第 $1$ 列的 $1$。
+该置换只交换前两列，贡献 $-(-2x)\cdot 1\cdot3x\cdot x=6x^3$。
+若第一行不选 $-2x$，各个含 $x$ 的位置都在主对角线上。
+取其中三个就会强制第四个位置也在主对角线上，贡献为四次项。
+因此 $\boxed{[x^3]f(x)=6}$。
+\end{solution}
+
+\problem{第七章·基础填空（7）}{56}
+设实 $n$ 阶矩阵 $A$ 满足 $AA^T=I_n$ 且 $|A|<0$。求 $|A+I_n|$。
+\end{tcolorbox}
+\begin{solution}
+正交矩阵满足 $A^{-1}=A^T$，$|A|=\pm1$；由条件得 $|A|=-1$。一方面
+$|I+A|=|I+A^T|$（转置不改行列式），另一方面
+$|I+A|=|A|\cdot|I+A^{-1}|=-|I+A^T|$。
+故 $|I+A|=-|I+A|$，所以 $\boxed{0}$；无需分类奇偶阶。
+\end{solution}
+
+\problem{第七章·基础填空（8）}{56}
+若 $A$ 为 $n$ 阶矩阵，$A^2=A$ 且 $A\ne I_n$，求 $|A|$。
+\end{tcolorbox}
+\begin{solution}
+若 $|A|\ne0$，则 $A$ 可逆，$A^2=A$ 两边左乘 $A^{-1}$ 得 $A=I_n$，与题设矛盾。故 $\boxed{|A|=0}$。
+\end{solution}
+
+\problem{第七章·基础填空（9）}{56}
+若 $A,B$ 为 $n$ 阶可逆矩阵，且 $|A|=|B|=|A^{-1}+B|=2$，求 $|A+B^{-1}|$。
+\end{tcolorbox}
+\begin{solution}
+注意
+$A^{-1}+B=A^{-1}(I+AB)$，故
+$2=|A^{-1}+B|=|I+AB|/|A|=|I+AB|/2$，
+即 $|I+AB|=4$。又 $A+B^{-1}=(I+AB)B^{-1}$，从而
+$\boxed{|A+B^{-1}|=4/2=2}$。
+\end{solution}
+
+\problem{第七章·基础填空（10）}{56}
+设 $A,B$ 是 $n$ 阶可逆矩阵，$|A|=2,\ |B|=-2$。求 $|A^{-1}B^*-A^*B^{-1}|$（星号表示伴随矩阵）。
+\end{tcolorbox}
+\begin{solution}
+由 $B^*=|B|B^{-1}=-2B^{-1}$ 与 $A^*=|A|A^{-1}=2A^{-1}$，被求矩阵化为
+$-2A^{-1}B^{-1}-2A^{-1}B^{-1}=-4A^{-1}B^{-1}$。
+因此
+\[
+\boxed{|A^{-1}B^*-A^*B^{-1}|=\frac{(-4)^n}{|A||B|}=(-4)^{n-1}}.
+\]
+\end{solution}
+
+\problem{第七章·基础填空（11）}{56}
+三阶矩阵 $A=(\alpha_1,\alpha_2,\alpha_3)$，
+$B=(3\alpha_1-\alpha_2,\ 3\alpha_2-2\alpha_1,\ 2\alpha_3-\alpha_1-2\alpha_2)$。
+若 $|B|=14$，求 $|A|$。
+\end{tcolorbox}
+\begin{solution}
+有 $B=AC$，其中
+$C=\begin{pmatrix}3&-2&-1\\-1&3&-2\\0&0&2\end{pmatrix}$，
+故 $|C|=2(9-2)=14$。由 $|B|=|A||C|$ 得 $\boxed{|A|=1}$。
+\end{solution}
+
+\problem{第七章·基础填空（12）}{56}
+设 $A=(a_{ij})_{n\times n}$、$|A|=1$，且每列元素之和均为 $k\ne0$，求第一行代数余子式之和 $A_{11}+\cdots+A_{1n}$。
+\end{tcolorbox}
+\begin{solution}
+第一行代数余子式之和等于把 $A$ 的第一行替换成全 $1$ 行后的行列式。由于 $A$ 每列元素之和为 $k$，全 $1$ 行等于 $(1/k)$ 倍原矩阵所有行之和。行列式对第一行线性展开时，其余含重复行者均为零，只留下原第一行，故结果为
+$\boxed{1/k}$。
+\end{solution}
+
+\problem{第七章·基础解答（1）}{56}
+计算 $n$ 阶行列式 $D_n$，其主对角元均为 $b$，所有非对角元均为 $a$。
+\end{tcolorbox}
+\begin{solution}
+对应矩阵为 $(b-a)I_n+a\mathbf1\mathbf1^T$。向量 $\mathbf1=(1,\ldots,1)^T$ 对应特征值 $b+(n-1)a$；所有与 $\mathbf1$ 正交的向量对应特征值 $b-a$（重数 $n-1$）。因此
+$\boxed{D_n=(b-a)^{n-1}[b+(n-1)a]}$。不论 $a,b$ 是否零，此多项式恒等式成立。
+
+也可先把第 \(2\) 至第 \(n\) 列加到第一列，把
+\(b+(n-1)a\) 从第一列提出，剩下的第一列全为 \(1\)。
+再用第 \(2\) 至第 \(n\) 行分别减去首行，剩余右下块为
+\((b-a)I_{n-1}\)。提出公因子是行列式的多线性恒等式，
+即使该因子为零，上述推导仍然成立。
+\end{solution}
+
+\problem{第七章·基础解答（2）}{56}
+证明：以主对角线 $x$、上超对角线 $-1$、最后一行 $(a_n,a_{n-1},\ldots,a_2,x+a_1)$ 构成的 $n$ 阶行列式等于
+$x^n+\sum_{i=1}^n a_i x^{n-i}$。
+\end{tcolorbox}
+\begin{solution}
+记该行列式为 $D_n$。沿第一列展开：
+$D_n=xD_{n-1}(a_1,\ldots,a_{n-1})+a_n$，
+其中 $D_{n-1}$ 由删去首行首列所得。
+当 $n\ge2$ 时，首列的另一个可能非零元素是末行的 $a_n$。
+删去末行首列后，余下矩阵为下三角阵，对角元全为 $-1$，
+故该代数余子式为 $(-1)^{n+1}(-1)^{n-1}=1$。递推展开后
+$D_n=x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n$。
+$n=1$ 时为 $x+a_1$，与公式一致，因此对所有正整数 $n$ 成立。
+\end{solution}
+
+\problem{第七章·基础解答（3）}{56}
+计算 $n$ 阶三对角行列式 $D_n$，主对角元均为 $2$，相邻上下两对角元均为 $-1$，其余为零。
+\end{tcolorbox}
+\begin{solution}置 \(D_0=1,\ D_1=2\)。当 \(n\ge2\) 时沿首行展开，主对角元
+贡献 \(2D_{n-1}\)。另一个非零项位于第 \(2\) 列，其系数 \(-1\)
+与代数余子式的符号相消；对应余子式的首列只有一个非零元素
+\(-1\)，沿该列展开得 \(-D_{n-2}\)。
+故 \(D_n=2D_{n-1}-D_{n-2}\)，等价于
+\(D_n-D_{n-1}=D_{n-1}-D_{n-2}=D_1-D_0=1\)。
+因此 \(\boxed{D_n=n+1}\)。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/01-行列式基础选择填空解答原书55至56页.tex
+
+% >>> SOURCE chapters/线性代数/02-行列式综合选择填空原书57页.tex
+% 李林2025数学二原PDF物理第57页，第七章行列式综合题。
+\section{第七章：行列式基础解答续、综合选择与填空（原书物理第57页）}
+
+\problem{第七章·基础解答（4）}{57}
+设 $a_i,b_i\ne0$（$i=1,\ldots,n$），$U$ 的主对角元为 $a_i$，第 $(i,i+1)$ 元为 $b_i$（$1\le i<n$），第 $(n,1)$ 元为 $b_n$，其余元素为零。计算原印所给的两个 $n$ 阶行列式之和
+$D_n=\det U+\det U^{\mathsf T}$（按原印矩阵取 $n\ge2$）。
+\end{tcolorbox}
+\begin{solution}
+转置不改变行列式，因此只需计算 $\det U$。在置换展开中，每行的非零项只能取主对角元或循环移位元。若某行取移位元，则下一行的主对角列已被占用，也必须取移位元。如此绕行一周，所有行都取移位元。
+因此只有恒等置换和 $n$ 循环 $(1\ 2\ \cdots\ n)$ 两项，后者的符号是 $(-1)^{n-1}$，故
+\[
+\boxed{D_n=2\prod_{i=1}^n a_i+2(-1)^{n-1}\prod_{i=1}^n b_i}.
+\]
+\end{solution}
+
+\noindent\textbf{核验：}矩阵星号统一表示伴随矩阵；对角代数余子式和、全体代数余子式和分别单独证明，避免混淆。
+
+\problem{第七章·综合选择（1）}{57}
+设 $A$ 为三阶可逆矩阵，$A^{-1}$ 的特征值为 $3,2,1$。求 $|A|$ 的代数余子式之和 $A_{11}+A_{22}+A_{33}$。
+\par A. $1/6$；B. $1/3$；C. $1/2$；D. $1$。
+\end{tcolorbox}
+\begin{solution}
+“对角代数余子式之和”等于 $\operatorname{tr}(A^*)$。由 $A^*=|A|A^{-1}$ 和 $|A^{-1}|=3\cdot2\cdot1=6$，得 $|A|=1/6$，所以
+$\operatorname{tr}(A^*)=\frac16(3+2+1)=\boxed1$，选 D。
+\end{solution}
+
+\problem{第七章·综合选择（2）}{57}
+求原印行列式
+$|A|=\begin{vmatrix}0&0&0&1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{vmatrix}$
+的全部代数余子式之和 $\sum_{i=1}^{4}\sum_{j=1}^{4}A_{ij}$。
+\par A. $4$；B. $-4$；C. $1$；D. $-1$。
+\end{tcolorbox}
+\begin{solution}
+题给行列式为四循环置换矩阵的行列式，$|A|=(-1)^3=-1$。所求代数余子式之和即伴随矩阵的全部元素之和：
+$\mathbf1^TA^*\mathbf1=|A|\mathbf1^TA^{-1}\mathbf1$（转置排列不影响总和）。
+对置换矩阵有 $A^{-1}\mathbf1=\mathbf1$，所以
+$\boxed{-4}$，选 B。这里的 $A^{-1}\mathbf1=\mathbf1$ 由原印给出的四循环置换矩阵得到。
+\end{solution}
+
+\problem{第七章·综合选择（3）}{57}
+设 $A$ 为三阶可逆矩阵，$A^*$ 为伴随矩阵，$|A|=1/2$。求 $|(2A)^{-1}-2A^*|$。
+\par A. $1/2$；B. $-1/2$；C. $-1/4$；D. $1/4$。
+\end{tcolorbox}
+\begin{solution}
+由 $A^*=|A|A^{-1}=\frac12A^{-1}$，
+$(2A)^{-1}=\frac12A^{-1}$。所以
+$(2A)^{-1}-2A^*=-\frac12A^{-1}$。取三阶行列式：
+\[
+\left|-\frac12A^{-1}\right|=(-\tfrac12)^3\frac1{|A|}
+=-\frac18\cdot2=\boxed{-\frac14},
+\]
+选 C。
+\end{solution}
+
+\problem{第七章·综合填空（1）}{57}
+设 $A,B$ 为 $n$ 阶可逆矩阵，$|A|=6,\ |B|=1$，$A^*$ 表示伴随矩阵。令
+$C=\begin{pmatrix}A&3A^*\\(B/2)^{-1}&0\end{pmatrix}$。求 $|C|$。
+\end{tcolorbox}
+\begin{solution}
+交换两块宽为 $n$ 的列，符号为 $(-1)^{n^2}=(-1)^n$，因而
+$|C|=(-1)^n|3A^*|\cdot|(B/2)^{-1}|$。
+对 $n$ 阶矩阵有 $|A^*|=|A|^{n-1}=6^{n-1}$，
+$|3A^*|=3^n6^{n-1}$；
+$|(B/2)^{-1}|=2^n/|B|=2^n$。于是
+$\boxed{|C|=(-1)^n6^{2n-1}}$。
+\end{solution}
+
+\problem{第七章·综合填空（2）}{57}
+设 $A$ 为 $m\times n$、$B$ 为 $n\times m$ 实矩阵，且 $m>n$。求 $|AB|$。
+\end{tcolorbox}
+\begin{solution}
+由秩不等式 $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\le n<m$，所以 $m$ 阶方阵 $AB$ 不满秩，故
+$\boxed{|AB|=0}$。
+\end{solution}
+
+\problem{第七章·综合填空（3）}{57}
+设三阶方阵 $A,B$ 满足 $A^2B-A-B=I_3$，且
+$A=\begin{pmatrix}1&0&1\\0&2&0\\-2&0&1\end{pmatrix}$。
+求 $|B|$。
+\end{tcolorbox}
+\begin{solution}
+移项得 $(A^2-I)B=A+I$。由于 $A^2-I=(A+I)(A-I)$，且
+\[
+|A+I|=3(4+2)=18,\qquad |A-I|=1\cdot(0+2)=2,
+\]
+两因子均可逆。左乘 $(A+I)^{-1}$ 得 $(A-I)B=I$，
+故 $B=(A-I)^{-1}$，由该式反代也满足原式。
+因此 $\boxed{|B|=1/2}$。
+\end{solution}
+
+\problem{第七章·综合填空（4）}{57}
+三阶矩阵 $A$ 满足 $|A-I|=|A+2I|=|2A+3I|=0$。求 $|2A^*-3I|$。
+\end{tcolorbox}
+\begin{solution}
+三条件说明 $A$ 有特征值 $1,-2,-3/2$，三者不同且恰好为全部特征值。因此 $|A|=3$，$A^*=|A|A^{-1}$ 的特征值为 $3,-3/2,-2$。于是 $2A^*-3I$ 的特征值为 $3,-6,-7$，乘积
+$\boxed{|2A^*-3I|=126}$。不需要假设 $A$ 对称；三特征值不同保证可对角化。
+\end{solution}
+
+\problem{第七章·综合填空（5）}{57}
+三阶方阵 $A$ 对线性无关向量 $\alpha_1,\alpha_2,\alpha_3$ 满足
+$A\alpha_1=\alpha_1+\alpha_2$，
+$A\alpha_2=\alpha_2+\alpha_3$，
+$A\alpha_3=\alpha_3+\alpha_1$。
+求 $|A|$。
+\end{tcolorbox}
+\begin{solution}
+令 $P=(\alpha_1,\alpha_2,\alpha_3)$，线性无关使 $P$ 可逆。题设写为
+$AP=PC$，其中
+$C=\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$。
+故 $A=PCP^{-1}$，相似矩阵行列式相同，
+$\boxed{|A|=|C|=2}$。
+\end{solution}
+
+\problem{第七章·综合填空（6）}{57}
+设 $\alpha,\beta,\alpha_1,\alpha_2,\alpha_3$ 均为四维列向量，
+$A=(\alpha,\alpha_1,\alpha_2,\alpha_3)$、
+$B=(\beta,\alpha_1,\alpha_2,\alpha_3)$，
+且 $|A|=2,\ |B|=1$。求 $|A^{-1}+B^{-1}|$。
+\end{tcolorbox}
+\begin{solution}
+注意 $A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}$。按列相加
+$A+B=(\alpha+\beta,2\alpha_1,2\alpha_2,2\alpha_3)$，故由行列式对第一列的线性性，
+$|A+B|=2^3(|A|+|B|)=8(2+1)=24$。
+因此
+\[
+\boxed{|A^{-1}+B^{-1}|=\frac{|A+B|}{|A||B|}=\frac{24}{2}=12}.
+\]
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/02-行列式综合选择填空原书57页.tex
+
+% >>> SOURCE chapters/线性代数/03-行列式解答拓展原书58页.tex
+% 原书：李林880题 2025数学二 PDF物理第58页，行列式基础解答和拓展。
+\section{行列式：综合解答与拓展（原PDF第58页）}
+
+\problem{第七章·综合解答（1）}{58}
+求 $n$ 阶行列式 $D_n=\det(bI_n-\alpha\alpha^{\mathsf T})$，其中 $\alpha=(a_1,\ldots,a_n)^{\mathsf T}$。
+\end{tcolorbox}
+\begin{solution}
+设 $e_j$ 为第 $j$ 个标准基向量。第 $j$ 列为 $be_j-a_j\alpha$。
+按每一列的线性性展开，其中同时选至少两列 $-a_j\alpha$ 的项为零，
+因为这两列线性相关。全取 $be_j$ 的项为 $b^n$。
+单独在第 $j$ 列取 $-a_j\alpha$ 时，
+其余各列固定在相应标准基方向，只有该列的第 $j$ 分量
+$-a_j^2$ 有贡献，所以此项为 $-b^{n-1}a_j^2$。
+相加得
+\[
+\boxed{D_n=b^{n-1}\left(b-\sum_{j=1}^n a_j^2\right)}.
+\]
+推导允许 $b=0$，且 $n=1$ 时即为 $b-a_1^2$。
+\end{solution}
+
+\problem{第七章·综合解答（2）}{58}
+计算 $D_n=\det(\operatorname{diag}(b_1,\ldots,b_n)+a\,\mathbf1\mathbf1^{\mathsf T})$，已知 $b_i\ne0$。
+\end{tcolorbox}
+\begin{solution}
+第 $j$ 列为 $b_j e_j+a\mathbf1$。按各列的线性性展开，
+含两个及以上 $a\mathbf1$ 列的项均为零。
+全选 $b_j e_j$ 的项为 $\prod_i b_i$。
+只在第 $j$ 列选 $a\mathbf1$ 时，只有该列第 $j$ 个分量有贡献，
+得到 $a\prod_{i\ne j}b_i$。各项相加并利用 $b_i\ne0$ 提取公因子，得到
+\[
+\boxed{D_n=\left(\prod_{i=1}^n b_i\right)\left(1+a\sum_{i=1}^n\frac1{b_i}\right)}.
+\]
+\end{solution}
+
+\problem{第七章·综合解答（3）}{58}
+求原书第58页 $n$ 阶行列式：第一列是 $a_0,a_1,\ldots,a_{n-1}$；第二列第一行是 $-1$、第二行是 $x$；后续各列依次为上超对角线 $-1$、主对角线 $x$，其余为零。
+\end{tcolorbox}
+\begin{solution}
+以 $D_n(a_0,\ldots,a_{n-1})$ 记该行列式。
+沿第一行展开时，$a_0$ 的余子式是上三角行列式，值为 $x^{n-1}$。
+$-1$ 的余子式保持原结构，首列换为 $a_1,\ldots,a_{n-1}$；
+此项乘上代数余子式的符号 $(-1)^{1+2}$ 后为正。
+所以
+\[
+D_n(a_0,\ldots,a_{n-1})
+=a_0x^{n-1}+D_{n-1}(a_1,\ldots,a_{n-1}).
+\]
+用 $D_1(a_{n-1})=a_{n-1}$ 逐次展开得到
+\[
+\boxed{D_n=a_0x^{n-1}+a_1x^{n-2}+\cdots+a_{n-2}x+a_{n-1}}.
+\]
+\end{solution}
+
+\problem{第七章·综合解答（4）}{58}
+计算 $n$ 阶常系数三对角行列式 $D_n$，主对角元为 $a$、上超对角元为 $b$、下次对角元为 $c$，且 $a^2-4bc\ge0$。
+\end{tcolorbox}
+\begin{solution}
+置 $D_0=1,D_1=a$。当 $n\ge2$ 时沿末行展开：
+末列项为 $aD_{n-1}$；倒数第二列项带负号，而该余子式沿最后一列
+展开为 $bD_{n-2}$，所以 $D_n=aD_{n-1}-bcD_{n-2}$。设 $\Delta=\sqrt{a^2-4bc}$，$\lambda_\pm=(a\pm\Delta)/2$。若 $\Delta>0$，由二阶递推解得
+\[
+\boxed{D_n=\frac{\lambda_+^{\,n+1}-\lambda_-^{\,n+1}}{\lambda_+-\lambda_-}}.
+\]
+当 $\Delta=0$ 时，先把差商写成
+$\sum_{j=0}^n\lambda_+^{n-j}\lambda_-^j$。
+这是两根的多项式，令两根同时趋于 $a/2$，由行列式和递推的连续性得
+$\boxed{D_n=(n+1)(a/2)^n}$，其中 $a=0$、$n\ge1$ 时结果为零。
+当 $bc=0$ 时，直接由递推也可得 $D_n=a^n$。
+
+统一地令 \(S_n=\sum_{j=0}^{n}\lambda_+^{\,n-j}\lambda_-^{\,j}\)。
+直接展开可得
+\[
+S_n=(\lambda_++\lambda_-)S_{n-1}-\lambda_+\lambda_-S_{n-2}
+=aS_{n-1}-bcS_{n-2}.
+\]
+由于 \(S_0=1,\ S_1=a\)，递推唯一性给 \(S_n=D_n\)。
+两根相等时逐项相加即得重根公式，全程无需对根差作除法。
+\end{solution}
+
+\problem{第七章·拓展解答（1）}{58}
+设 $A$ 为三阶非零实矩阵，$A^{\mathsf T}=A^*$，并且 $\det(I+A)=\det(I-A)=0$，求 $\det(A^2-A-3I)$。
+\end{tcolorbox}
+\begin{solution}
+由 $A^{\mathsf T}=A^*$，两边右乘 $A$ 得 $A^{\mathsf T}A=(\det A)I$。若 $\det A=0$，则 $A^{\mathsf T}A=0$，在实数域意味着 $A=0$，与非零矛盾；故可逆。两边取行列式得到 $(\det A)^2=(\det A)^3$，即 $\det A=1$，再得 $A^{\mathsf T}A=I$。由于 $\det(I\pm A)=0$，$A$ 同时有特征值 $1,-1$；三阶实正交矩阵第三特征值在单位圆上、由行列式为 $1$ 知为 $-1$。于是
+\[
+\det(A^2-A-3I)=(1-1-3)(1+1-3)^2=\boxed{-3}.
+\]
+\end{solution}
+
+\problem{第七章·拓展解答（2）Ⅰ}{58}
+设 $A$ 为三阶非零实矩阵，$A^{\mathsf T}=kA^*$（$k\ne0$）。证明 $A$ 可逆。
+\end{tcolorbox}
+\begin{solution}
+右乘 $A$ 得 $A^{\mathsf T}A=k(\det A)I$。若 $\det A=0$，则 $A^{\mathsf T}A=0$；对任意实向量 $v$，$\|Av\|^2=v^{\mathsf T}A^{\mathsf T}Av=0$，推出 $A=0$，矛盾。因此 $\boxed{\det A\ne0}$。
+\end{solution}
+
+\problem{第七章·拓展解答（2）Ⅱ}{58}
+沿用上一小问，计算 $\det(A^{-1})+\det((A^*)^{-1})$。
+\end{tcolorbox}
+\begin{solution}
+取 $A^{\mathsf T}=kA^*$ 的行列式：
+$\det A=k^3(\det A)^2$。因 $A$ 可逆，有 $\det A=k^{-3}$。于是
+$\det A^{-1}=k^3$，且对三阶矩阵 $\det A^*=(\det A)^2=k^{-6}$，故
+\[
+\boxed{\det(A^{-1})+\det((A^*)^{-1})=k^3+k^6}.
+\]
+
+虽未假设 \(k>0\)，代入可得 \(A^{\mathsf T}A=k^{-2}I\)，
+所以 \(kA\) 是正交矩阵，且 \(\det(kA)=k^3 k^{-3}=1\)。
+反过来任取 \(Q^{\mathsf T}Q=I,\ \det Q=1\)，
+令 \(A=k^{-1}Q\) 即有 \(kA^*=A^{\mathsf T}\)。
+因此 \(k<0\) 同样可行，求得的和也可以等于零，例如 \(k=-1\)。
+\end{solution}
+
+\problem{第七章·拓展解答（3）}{58}
+三阶矩阵 $A$ 的特征值为 $1,-1,2$，求
+$\displaystyle\det\!\left[(\det A)\begin{pmatrix}0&A^*\\-2I&A\end{pmatrix}\right]$。
+\end{tcolorbox}
+\begin{solution}
+$\det A=-2$、$\det A^*=(\det A)^2=4$。将 $6$ 阶分块矩阵的两组各三列交换，符号为 $(-1)^{3\cdot3}=-1$，得到下三角分块矩阵，故
+\[
+\det\begin{pmatrix}0&A^*\\-2I&A\end{pmatrix}
+=-\det A^*\det(-2I)
+=-(4)(-8)=32.
+\]
+原印外层行列式中，标量 $|A|=-2$ 乘的是整个六阶分块矩阵。
+因此所求值为 $(-2)^6\cdot32=\boxed{2048}$。
+\end{solution}
+% <<< SOURCE chapters/线性代数/03-行列式解答拓展原书58页.tex

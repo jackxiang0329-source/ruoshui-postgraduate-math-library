@@ -1,0 +1,865 @@
+% >>> SOURCE chapters/高等数学/76-提高篇导数解答与中值填空原PDF90页.tex
+% 原始扫描PDF物理第90页；逐题原生LaTeX，独立解析。
+\section{提高篇·中值定理填空1—3（原PDF物理90页）}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\problem{提高篇中值填空1}{90}
+设 $f(x)=\ln(1+2x)$，且 $f(x)=xf'(\theta x)$，求 $\lim_{x\to0}\theta$。
+\end{tcolorbox}
+\begin{solution}
+由中值表示 $\ln(1+2x)=2x/(1+2\theta x)$，故
+$\theta=\frac1{2x}\bigl(\frac{2x}{\ln(1+2x)}-1\bigr)\to\boxed{1/2}$。
+因 \(f'(t)=2/(1+2t)\) 在原点邻域严格递减，\(x\ne0\) 时的中值点唯一。
+用 \(\ln(1+2x)=2x-2x^2+O(x^3)\)，可得
+\(2x/\ln(1+2x)-1=x+O(x^2)\)，故正负两侧均得到 \(1/2\)。
+\end{solution}
+
+\problem{提高篇中值填空2}{90}
+设 $\lim_{x\to\infty}f'(x)=e$，且
+$\lim_{x\to\infty}[f(x+1)-f(x-1)]
+=\lim_{x\to\infty}\left(\frac{x+a}{x-a}\right)^{2x}$，求 $a$。
+\end{tcolorbox}
+\begin{solution}
+由中值定理左边趋于 $2e$；右边趋于 $e^{4a}$。故 $e^{4a}=2e$，得到 $\boxed{a=(1+\ln2)/4}$。
+\end{solution}
+
+\problem{提高篇中值填空3}{90}
+设 $f_n(x)=2nx(1-x)^n$，记 $M_n=\max_{0<x<1}f_n(x)$，求 $\lim_{n\to\infty}M_n$。
+\end{tcolorbox}
+\begin{solution}
+$f_n'(x)=2n(1-x)^{n-1}[1-(n+1)x]$，唯一极大点 $x=1/(n+1)$。故
+$M_n=\frac{2n}{n+1}(\frac n{n+1})^n\to\boxed{2/e}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/76-提高篇导数解答与中值填空原PDF90页.tex
+
+
+% >>> SOURCE chapters/高等数学/156-历史回补提高篇隐函数导数解答5原PDF90页.tex
+% 原PDF物理90页，印刷82页；原题无初值，严格列举两个正实根分支。
+\section{导数分支解答已迁回上一章}
+
+
+% <<< SOURCE chapters/高等数学/156-历史回补提高篇隐函数导数解答5原PDF90页.tex
+
+
+% >>> SOURCE chapters/高等数学/77-提高篇中值填空选择原PDF91页.tex
+% 2023汤家凤1800题数学二：源PDF物理91页，源图题另行隔离。
+\section{提高篇·中值定理与一元函数应用（PDF物理91页）}
+\problem{提高篇中值填空4}{91}
+当 $x>0$ 时，不等式 $3x^2+\dfrac A{x^3}\ge20$ 恒成立，求 $A$ 的最小值。
+\end{tcolorbox}
+\begin{solution}
+等价于 $A\ge\sup_{x>0}(20x^3-3x^5)$。令 $h(x)=20x^3-3x^5$，则 $h'(x)=15x^2(4-x^2)$，在 $x=2$ 取得全局最大值 $h(2)=160-96=64$。故 $\boxed{A_{\min}=64}$。
+原不等式取 \(x=2\) 时直接给出 \(A\ge64\)。
+且
+\[
+3x^5-20x^3+64=(x-2)^2(3x^3+12x^2+16x+16)\ge0
+\quad(x>0).
+\]
+所以 \(A=64\) 确实对全部 \(x>0\) 适用，且此时等号只在 \(x=2\) 成立。
+\end{solution}
+
+\problem{提高篇中值填空5}{91}
+求曲线 $\displaystyle y=\frac{2x^5-4x^4+1}{x^4+1}$ 的斜渐近线。
+\end{tcolorbox}
+\begin{solution}
+多项式除法：
+$\frac{2x^5-4x^4+1}{x^4+1}=2x-4+\frac{-2x+5}{x^4+1}$。余项在 $x\to\pm\infty$ 时趋零，故斜渐近线为 $\boxed{y=2x-4}$。
+\end{solution}
+
+\problem{提高篇中值选择1}{91}
+设 $\xi$ 为 $f(x)=\arctan x$ 在区间 $[0,a]$ 上应用微分中值定理得到的中值点，求 $\lim_{a\to0}\xi^2/a^2$。（A）$1$；（B）$1/2$；（C）$1/3$；（D）$1/4$。
+\end{tcolorbox}
+\begin{solution}
+中值定理给出 $1/(1+\xi^2)=\arctan a/a=1-a^2/3+O(a^4)$，故 $\xi^2=a^2/3+O(a^4)$，所求为 $\boxed{1/3}$，选 $\boxed{\mathrm C}$。
+
+中值式也可写成
+\(\xi^2=[a-\arctan a]/\arctan a\)。
+由 \(a-\arctan a=\int_0^a t^2/(1+t^2)\,\mathrm dt\sim a^3/3\)
+直接得到所求极限。按原记号 \([0,a]\) 取 \(a>0\)；
+若 \(a<0\) 时在 \([a,0]\) 应用同一定理，结论仍成立。
+\end{solution}
+
+\problem{提高篇中值选择2}{91}
+设 $f$ 在 $x=0$ 处二阶可导，$f(0)=0$，且
+$\lim_{x\to0}\dfrac{f(x)+f'(x)}x=2$。判断 $f(0)$ 是否为极值或 $(0,f(0))$ 是否为拐点。（A）极大值；（B）极小值；（C）拐点；（D）均不是。
+\end{tcolorbox}
+\begin{solution}
+分子必须趋于零，故 $f'(0)=0$；由二阶可导，$f'(x)=f''(0)x+o(x)$、$f(x)=O(x^2)$，从给定极限得 $f''(0)=2>0$。因此原点是严格极小值点，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{提高篇中值选择3}{91}
+设 $f$ 连续可导、$g$ 连续，且 $\lim_{x\to0}g(x)/x=0$，
+又 $f'(x)=-2x^2+\int_0^x g(x-t)\,\mathrm dt$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),nosep]
+\item $x=0$ 为 $f(x)$ 的极大值点；
+\item $x=0$ 为 $f(x)$ 的极小值点；
+\item $(0,f(0))$ 为曲线 $y=f(x)$ 的拐点；
+\item $x=0$ 既非 $f(x)$ 的极值点，$(0,f(0))$ 也非曲线的拐点。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+换元得 $\int_0^xg(x-t)\,dt=\int_0^xg(u)\,du=o(x^2)$，所以 $f'(x)=-2x^2+o(x^2)<0$（$x\ne0$ 且充分小时），原点不是极值点。又 $f''(x)=-4x+g(x)$，且 $g(x)=o(x)$，故 $f''(x)$ 在原点两侧变号，$(0,f(0))$ 为拐点。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇中值选择4}{91}
+设 $f$ 二阶连续可导且 $\lim_{x\to2}\dfrac{f'(x)}{(x-2)^3}=\dfrac23$。则（A）$f(2)$ 为极小值；（B）$f(2)$ 为极大值；（C）$(2,f(2))$ 为拐点；（D）都不是。
+\end{tcolorbox}
+\begin{solution}
+$f'(x)=\frac23(x-2)^3+o((x-2)^3)$，因此在 $2$ 左侧导数负、右侧导数正，$f(2)$ 取严格极小值。选 $\boxed{\mathrm A}$。
+进一步，令 \(h=x-2\)，由 \(f'\) 的连续性和有向积分可得
+\(f(2+h)-f(2)=h^4/6+o(h^4)\)。主项在 \(h\ne0\) 时为正，
+独立核验了严格极小值。
+\end{solution}
+
+\problem{提高篇中值选择5}{91}
+设 $f$ 二阶连续可导且 $\lim_{x\to0}f''(x)/x=-1$，则（A）$f(0)$ 为极小值；（B）$f(0)$ 为极大值；（C）$(0,f(0))$ 为拐点；（D）$x=0$ 是驻点但非极值点。
+\end{tcolorbox}
+\begin{solution}
+$f''(x)=-x+o(x)$，在 $0$ 左侧为正、右侧为负，故 $f$ 的凹凸性在 $0$ 改变；不论 $f'(0)$ 是否为零，$(0,f(0))$ 都是拐点。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇中值选择6}{91}
+设 $f$ 二阶连续可导，满足 $f''(x)+[f'(x)]^2=x$ 且 $f'(0)=0$。判断 $f(0)$ 是否为极值或拐点。（A）极小值；（B）极大值；（C）拐点；（D）不是拐点。
+\end{tcolorbox}
+\begin{solution}
+方程在 $0$ 处给出 $f''(0)=0$，由二阶连续可导有 $f'(x)=o(x)$。故
+$f''(x)=x-[f'(x)]^2=x+o(x^2)$，在原点左右变号，$(0,f(0))$ 为拐点。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇中值选择7}{91--92}
+下列说法正确的是（\quad）。
+（A）$f$ 在 $x_0$ 二阶可导，则 $f''$ 在 $x_0$ 连续；
+（B）$f$ 在 $[a,b]$ 上取得的最大值一定是其极大值；
+（C）$f$ 在 $(a,b)$ 内的极大值一定是其最大值；
+（D）$f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导且仅有一个极值点，则该极值点一定是全局最值点。
+\end{tcolorbox}
+\begin{solution}
+（A）错误，例如 $f(x)=x^4\sin(1/x)$（$x\ne0$），$f(0)=0$，有 $f''(0)=0$，但 $f''$ 在 $0$ 处不连续。
+（B）错误，例如 $f(x)=x$ 在 $[0,1]$ 的最大值只在端点取得，端点不属于本题所讨论的内点极值。
+（C）错误，例如 $f(x)=x^3-3x$ 在 $(-2,3)$ 于 $x=-1$ 取局部极大值 $2$，而 $f(2.5)>2$。
+
+（D）设唯一的内点极值点 $c$ 为局部极大点。其充分小邻域内必有 $f(x)<f(c)$（$x\ne c$）；否则附近另一等值点也会是局部极大点。若某个 $y>c$ 满足 $f(y)>f(c)$，在 $c$ 和 $y$ 之间取靠近 $c$ 的 $z$ 使 $f(z)<f(c)$。$f$ 在 $[c,y]$ 的最小值便在内部取得，与唯一性矛盾。$y<c$ 的情形同理。因此 $f(c)$ 是全局最大值。局部极小的情形对 $-f$ 应用同一证明。故选 $\boxed{\mathrm D}$。
+对 (A)，所列例子的零点二阶差商趋零，而
+\(f''(x)=12x^2\sin(1/x)-6x\cos(1/x)-\sin(1/x)\)（\(x\ne0\)）。
+取 \(x=1/(2n\pi+\pi/2)\) 和 \(x=1/(2n\pi+3\pi/2)\)，
+二阶导数分别趋于 \(-1,1\)。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/77-提高篇中值填空选择原PDF91页.tex
+
+
+% >>> SOURCE chapters/高等数学/78-提高篇中值选择与证明原PDF92页.tex
+% 2023汤家凤1800题数学二：源PDF物理92页，源图题另行隔离。
+\section{提高篇·中值定理与一元函数应用（PDF物理92页）}
+\problem{提高篇中值选择8}{92}
+设 $f$ 在 $[a,+\infty)$ 上二阶可导，$f(a)<0,\ f'(a)=0$，且 $f''(x)\ge k>0$。问 $f$ 在 $(a,+\infty)$ 内的零点个数。（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=f(x)-k(x-a)^2/2$，有 $g''(x)\ge0$，所以
+$g'(x)\ge g'(a)=0$，从而 $g(x)\ge g(a)=f(a)$。
+于是对 $x>a$，$f'(x)\ge k(x-a)>0$，且
+$f(x)\ge f(a)+k(x-a)^2/2\to+\infty$。
+结合 $f(a)<0$，介值定理和严格单调性给出恰有一个零点，选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{提高篇中值选择9}{92}
+设 $k>0$，函数 $f(x)=\ln x-\dfrac{x}{e}+k$ 的零点个数为（\quad）。（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+$f'(x)=1/x-1/e$，在 $(0,e)$ 上正、$(e,\infty)$ 上负，且
+$f(e)=k>0$、$\lim_{x\to0^+}f(x)=-\infty$、$\lim_{x\to\infty}f(x)=-\infty$。故恰有两个零点，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{提高篇中值选择10}{92}
+求曲线 $\displaystyle y=\frac{x^2+1}{x+1}e^{1/(x-1)}$ 的渐近线条数。（A）0；（B）1；（C）2；（D）3。
+\end{tcolorbox}
+\begin{solution}
+$x=-1$ 处有一阶极点且指数因子非零，给出垂直渐近线 $x=-1$；$x\to1^+$ 时 $e^{1/(x-1)}\to+\infty$，故 $x=1$ 也是垂直渐近线。又有
+$\frac{x^2+1}{x+1}=x-1+2/(x+1)$ 和 $e^{1/(x-1)}=1+1/x+O(x^{-2})$，两端无穷远满足 $y-x\to0$，斜渐近线为 $y=x$。共三条，选 $\boxed{\mathrm D}$。
+为核查单侧行为，在 \(x=-1\) 附近 \((x+1)y\to2e^{-1/2}>0\)；
+在 \(x=1\) 处有 \(y(1^-)=0\) 的单侧极限以及 \(y(1^+)=+\infty\)
+的单侧极限。有限的左极限不妨碍 \(x=1\) 成为垂直渐近线。
+\end{solution}
+
+\problem{提高篇中值选择11}{92}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内连续，其导数的图像如右图所示（按原图交点及各段符号重绘），则 $f(x)$ 有（\quad）。
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.55cm]
+\draw[->] (-4.3,0)--(4.5,0) node[right] {$x$};
+\draw[->] (0,-3.1)--(0,3.5) node[above] {$y=f'(x)$};
+\draw[very thick,domain=-3.8:-0.32,samples=55] plot (\x,{0.68*(\x+3)*(\x+1)});
+\draw[very thick,domain=0.32:3.9,samples=55] plot (\x,{-0.72*(\x-1)*(\x-3)});
+\foreach \xx/\lbl in {-3/x_1,-1/x_2,1/x_3,3/x_4} {
+  \draw (\xx,0.08)--(\xx,-0.08);
+  \node[below] at (\xx,-0.12) {$\lbl$};
+}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+(A) 两个极大值点、两个极小值点、一个拐点；
+(B) 两个极大值点、两个极小值点、两个拐点；
+(C) 三个极大值点、两个极小值点、两个拐点；
+(D) 两个极大值点、三个极小值点、两个拐点。
+\end{tcolorbox}
+\begin{solution}
+原图中导函数 $f'$ 的符号从左到右依次是
+\[
++\ \big|_{x_1}\ -\ \big|_{x_2}\ +\
+\big|_{0}\ -\ \big|_{x_3}\ +\ \big|_{x_4}\ -.
+\]
+因此 $f$ 在 $x_1,x_4$ 两处由增转减，且由于 $f$ 在 $x=0$ 连续、
+左侧严格递增右侧严格递减，在 $0$ 处也取得极大值；
+在 $x_2,x_3$ 两处由减转增，取得极小值。
+导函数图像在左侧的谷底、右侧的峰顶各改变一次单调方向，
+因此 \(f\) 在这两处的凹凸性发生改变，得到两个拐点。
+在原点的左右相邻区间内，\(f'\) 都是递增的，故两侧凹凸性相同，原点不另算拐点。
+注意 $x=0$ 尽管未必可导，但仍是严格极大值点，
+不能只按导函数与横轴的四个交点计数。
+故有 $\boxed{\text{三个极大值点、两个极小值点、两个拐点（C）}}$。
+\end{solution}
+
+\problem{提高篇中值解答1}{92}
+设 $f\in C[0,1]$，在 $(0,1)$ 内二阶可导，且 $f(0)=f(1)=\int_0^1f(x)\,dx$。证明存在 $\xi\in(0,1)$ 使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+记 \(A=\int_0^1f(x)\,\mathrm dx=f(0)=f(1)\)。
+若 \(f(x)-A\) 在 \((0,1)\) 内没有零点，连续性使它在该区间严格同号，
+其积分亦严格同号，与 \(\int_0^1(f-A)=0\) 矛盾。
+故存在内部点 \(c\) 满足 \(f(c)=A\)。在 $[0,c]$ 和 $[c,1]$ 分别用罗尔定理，得 $u\in(0,c),v\in(c,1)$ 满足 $f'(u)=f'(v)=0$；再对 $f'$ 在 $[u,v]$ 应用罗尔定理，存在 $\xi\in(u,v)$ 使 $\boxed{f''(\xi)=0}$。
+\end{solution}
+
+\problem{提高篇中值解答2}{92}
+设 $f$ 二阶可导，$\lim_{x\to0}(f(x)-1)/x=1,\ f(1)=2$。证明存在 $\xi\in(0,1)$ 使 $f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+给定极限意味着 $f(0)=1$、$f'(0)=1$。令 $h(x)=f(x)-x-1$，则 $h(0)=h(1)=0,\ h'(0)=0$。罗尔定理给出 $c\in(0,1)$ 满足 $h'(c)=0$；再次对 $h'$ 在 $[0,c]$ 应用罗尔定理，得到 $\xi\in(0,c)$，$h''(\xi)=f''(\xi)=0$。
+\end{solution}
+
+\problem{提高篇中值解答3}{92}
+设 $f$ 在 $[a,b]$ 连续，在 $(a,b)$ 可导，且 $f'_+(a)f'_-(b)<0$。证明存在 $\xi\in(a,b)$ 使 $f'(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+若 $f'_+(a)>0$ 且 $f'_-(b)<0$，则 $f$ 在足够靠近 $a$ 的右侧有 $f(x)>f(a)$，在足够靠近 $b$ 的左侧有 $f(x)>f(b)$，故 $[a,b]$ 上最大值必在内部取得，由费马定理导数为零。另一种符号组合利用内部最小值同理。
+\end{solution}
+
+\problem{提高篇中值解答4}{92}
+设 $f\in C[0,1]$ 且 $\int_0^1f(x)\,dx=0$。证明存在 $\xi\in(0,1)$ 使 $f(\xi)=2\int_0^\xi f(x)\,dx$。
+\end{tcolorbox}
+\begin{solution}
+令 $F(x)=\int_0^x f(t)\,dt$，$H(x)=e^{-2x}F(x)$。由 $F(0)=F(1)=0$，有 $H(0)=H(1)=0$。罗尔定理给出 $\xi\in(0,1)$ 使
+$0=H'(\xi)=e^{-2\xi}[f(\xi)-2F(\xi)]$，即待证等式。
+\end{solution}
+
+\problem{提高篇中值解答5}{92}
+设 $f\in C[0,1]$，在 $(0,1)$ 内可导，且
+$f(1)=3\int_0^{1/3}e^{1-x}f(x)\,dx$。
+证明存在 $\xi\in(0,1)$ 使 $f'(\xi)=f(\xi)$。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=e^{-x}f(x)$。题设等价于
+$h(1)=3\int_0^{1/3}h(x)\,dx$。积分中值定理给出 $c\in(0,1/3)$，$h(c)=h(1)$。由罗尔定理得 $\xi\in(c,1)$ 满足 $h'(\xi)=0$，即 $e^{-\xi}[f'(\xi)-f(\xi)]=0$。
+\end{solution}
+
+\problem{提高篇中值解答6}{92}
+设 $f$ 在 $[0,2]$ 连续，在 $(0,2)$ 二阶可导，
+$\lim_{x\to1}\frac{\ln[f(x)+2]}{\cos(\pi x/2)}=0$，
+且 $f(2)=2\int_1^{3/2}f(x)\,dx$。证明存在 $\xi\in(0,2)$ 使 $f'(\xi)+f''(\xi)=0$。
+\end{tcolorbox}
+\begin{solution}
+分母趋零而商趋零，故 $f(1)=-1$；且 $\ln[f(x)+2]=o(x-1)$，所以 $f'(1)=0$。由积分中值定理，存在 $c\in(1,3/2)$ 使
+$f(c)=2\int_1^{3/2}f=f(2)$。对 $f$ 在 $[c,2]$ 用罗尔定理得 $d\in(c,2)$，$f'(d)=0$。令 $g(x)=e^xf'(x)$，由于 $g(1)=g(d)=0$，再用罗尔定理得 $\xi\in(1,d)$，$g'(\xi)=e^\xi[f'(\xi)+f''(\xi)]=0$。
+其中从对数过渡到导数可写得更明确：
+\(\ln[f(x)+2]=o(x-1)\) 蕴含
+\(f(x)+1=\exp(o(x-1))-1=o(x-1)\)。
+又 \(f(1)=-1\)，故以 \(1\) 为中心的差商趋零。
+\end{solution}
+
+\problem{提高篇中值解答7}{92}
+设 $f$ 在 $[0,1]$ 二阶可导且 $f(0)=f(1)=0$，证明存在 $\xi\in(0,1)$ 使
+$f''(\xi)=\frac{2f'(\xi)}{1-\xi}$。
+\end{tcolorbox}
+\begin{solution}
+先由罗尔定理得 $c\in(0,1)$ 使 $f'(c)=0$。令 $g(x)=(1-x)^2f'(x)$，则 $g(c)=g(1)=0$。对 $g$ 在 $[c,1]$ 用罗尔定理，得 $\xi\in(c,1)$ 满足
+$0=g'(\xi)=(1-\xi)[(1-\xi)f''(\xi)-2f'(\xi)]$。因为 $\xi<1$，化简即为所证。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/78-提高篇中值选择与证明原PDF92页.tex
+
+
+% >>> SOURCE chapters/高等数学/143-历史补录提高篇中值选择11物理92页.tex
+% 按原PDF物理92页（印刷84页）源图的符号和极值位置重新绘制导函数示意图。
+\section{提高篇中值定理：导函数图像原题历史补录}
+
+% <<< SOURCE chapters/高等数学/143-历史补录提高篇中值选择11物理92页.tex
+
+
+% >>> SOURCE chapters/高等数学/79-提高篇中值存在性证明原PDF93页.tex
+% 源扫描PDF物理93页；含跨页完整解答8；解答11、20暂列待审。
+\section{提高篇·中值定理证明（原PDF物理93页）}
+\problem{提高篇中值解答8（1）}{92--93}
+设 $f\in C[0,1]$，在 $(0,1)$ 内可导，$f(0)=0,\ f(1/2)=1,\ f(1)=0$。证明存在 $\eta\in(1/2,1)$，使 $f(\eta)=\eta$。
+\end{tcolorbox}
+\begin{solution}
+设 $h(x)=f(x)-x$，则 $h(1/2)=1/2>0$，$h(1)=-1<0$。由连续函数介值定理，存在 $\eta\in(1/2,1)$ 使 $h(\eta)=0$，即 $f(\eta)=\eta$。
+\end{solution}
+
+\problem{提高篇中值解答8（2）}{92--93}
+沿用上一小问条件及得到的 $\eta$。证明对任意 $k\in\mathbb R$，存在 $\xi\in(0,\eta)$，满足 $f'(\xi)-k[f(\xi)-\xi]=1$。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=e^{-kx}[f(x)-x]$。$g(0)=g(\eta)=0$，且 $g$ 在 $[0,\eta]$ 连续、内部可导。罗尔定理给出 $\xi\in(0,\eta)$ 使
+$g'(\xi)=e^{-k\xi}\{f'(\xi)-1-k[f(\xi)-\xi]\}=0$，即所证。
+\end{solution}
+
+\problem{提高篇中值解答9（1）}{93}
+设 $f\in C[a,b]$，在 $(a,b)$ 可导，$f(a)=f(b)=0$，且 $\int_a^b f(x)\,dx=0$。证明存在 $c\in(a,b)$ 使 $f(c)=0$。
+\end{tcolorbox}
+\begin{solution}
+若内部有零点则结论成立。反设内部处处非零，由连续性知 $f$ 在 $(a,b)$ 保持定号；则其定积分也严格同号而不可能为零。故必有内部零点 $c$。
+\end{solution}
+
+\problem{提高篇中值解答9（2）}{93}
+沿用题9条件。证明存在不同的 $\xi_1,\xi_2\in(a,b)$ 使 $f'(\xi_i)+f(\xi_i)=0$（$i=1,2$）。
+\end{tcolorbox}
+\begin{solution}
+由（1）得 $a<c<b$ 且 $f(a)=f(c)=f(b)=0$。取 $g(x)=e^xf(x)$，则 $g(a)=g(c)=g(b)=0$。分别在 $(a,c)$ 与 $(c,b)$ 用罗尔定理，得不同的 $\xi_1,\xi_2$ 使 $g'(\xi_i)=e^{\xi_i}[f'(\xi_i)+f(\xi_i)]=0$。
+\end{solution}
+
+\problem{提高篇中值解答9（3）}{93}
+沿用原书题9条件（仅给出 $f$ 一阶可导），原书要求证明存在 $\xi\in(a,b)$ 使 $f''(\xi)=f(\xi)$。
+\end{tcolorbox}
+\begin{solution}
+原印仅假定 $f$ 一阶可导。取一个连续且处处不可导的函数 $W$，记
+\[
+F(x)=\int_a^xW(t)\,dt,\qquad
+s=\frac{x-a}{b-a},\qquad J=\frac1{b-a}\int_a^b F(x)\,dx .
+\]
+令 $f(x)=F(x)-F(b)s+3[F(b)-2J]s(1-s)$。则 $f(a)=f(b)=0$，
+且 $f$ 在区间上的积分平均值为
+$J-F(b)/2+3[F(b)-2J]/6=0$。
+另一方面，$f'$ 为 $W$ 与一个一次多项式之和，故 $f''$ 在区间内处处不存在。
+这给出了原印条件下的反例。
+
+若补充 $f$ 在 $(a,b)$ 二阶可导，由（2）有 $\xi_1<\xi_2$ 使
+$f'(\xi_i)+f(\xi_i)=0$。令 $H(x)=e^{-x}[f'(x)+f(x)]$，
+在 $[\xi_1,\xi_2]$ 上用罗尔定理，得到某 $\xi$ 满足
+$0=H'(\xi)=e^{-\xi}[f''(\xi)-f(\xi)]$。
+
+反例中对 \(x\) 求一阶导得到
+\[
+f'(x)=W(x)-\frac{F(b)}{b-a}
++\frac{3[F(b)-2J]}{b-a}(1-2s).
+\]
+后两项之和在区间内部处处可导，故若某处 \(f''\) 存在，
+同一点的 \(W'\) 也必须存在，矛盾。加上二阶可导假设后，
+新辅助函数 \(H\) 在 \([\xi_1,\xi_2]\) 连续、内部可导，
+这正是最后一次应用罗尔定理所需的条件。
+\end{solution}
+
+\problem{提高篇中值解答9（4）}{93}
+沿用原书题9条件（仅给出 $f$ 一阶可导），原书要求证明存在 $\eta\in(a,b)$ 使 $f''(\eta)-3f'(\eta)+2f(\eta)=0$。
+\end{tcolorbox}
+\begin{solution}
+（3）中构造的 $f$ 满足原印条件且 $f''$ 处处不存在，同样是本问的反例。
+若补充 $f$ 在 $(a,b)$ 二阶可导，可按下述步骤证明：
+
+由（1）取 $a<c<b$ 且 $f(a)=f(c)=f(b)=0$。对 $e^{-x}f(x)$ 分别在 $[a,c]$、$[c,b]$ 用罗尔定理，得不同的 $u,v$ 使 $f'(u)-f(u)=f'(v)-f(v)=0$。再对
+$K(x)=e^{-2x}[f'(x)-f(x)]$ 在 $[u,v]$ 用罗尔定理，得 $K'(\eta)=e^{-2\eta}[f''(\eta)-3f'(\eta)+2f(\eta)]=0$。
+\end{solution}
+
+\problem{提高篇中值解答10（1）}{93}
+设 $f$ 二阶可导，$f(0)=0$ 且 $\int_0^1f(x)\,dx=1/2$。证明存在 $c\in(0,1)$ 满足 $f(c)=c$。
+\end{tcolorbox}
+\begin{solution}
+因为 $\int_0^1x\,dx=1/2$，有 $\int_0^1[f(x)-x]\,dx=0$。连续函数 $f(x)-x$ 在 $(0,1)$ 必有零点（否则在整个内区间保持同号，与积分为零矛盾），故存在 $c$ 使 $f(c)=c$。
+\end{solution}
+
+\problem{提高篇中值解答10（2）}{93}
+沿用题10条件，证明存在 $\xi\in(0,1)$ 使 $f'(\xi)-2f(\xi)=1-2\xi$。
+\end{tcolorbox}
+\begin{solution}
+由（1）取 $c\in(0,1)$ 使 $f(c)=c$。构造 $g(x)=e^{-2x}[f(x)-x]$，在 $0,c$ 处皆为零。罗尔定理使某 $\xi\in(0,c)$ 满足
+$g'(\xi)=e^{-2\xi}[f'(\xi)-1-2(f(\xi)-\xi)]=0$，整理即所证。
+\end{solution}
+
+\problem{提高篇中值解答11}{93}
+设函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内二阶可导，
+$f(a)=f(b)=0$，$f'_+(a)f'_-(b)>0$，
+且 $g(x)\ne0$（$x\in[a,b]$），
+$g''(x)\ne0$（$a<x<b$）。
+证明：存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(\xi)}{g(\xi)}=\frac{f''(\xi)}{g''(\xi)}.
+\]
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=f(x)/g(x)$，则 $h$ 在 $[a,b]$ 连续，在内部二阶可导，
+$h(a)=h(b)=0$。由于 $g$ 连续且不为零，$g(a)g(b)>0$。
+在端点的单侧导数满足
+\[
+h'_+(a)=\frac{f'_+(a)}{g(a)},\qquad
+h'_-(b)=\frac{f'_-(b)}{g(b)},
+\]
+因此 $h'_+(a)h'_-(b)>0$。若两者都为正，则 $h$ 在
+$a$ 右侧某些点严格大于零，在 $b$ 左侧某些点严格小于零；
+连续性保证 $h$ 在 $(a,b)$ 内既取得正的最大值、又取得负的最小值。
+若两者都为负，同理也存在内部一正一负的两个极值点。
+由费马引理，存在不同的 $c,d\in(a,b)$，使
+$h'(c)=h'(d)=0$。由
+\[
+h'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}
+\]
+得 $W(c)=W(d)=0$，其中 $W=f'g-fg'$。
+因为 $f,g$ 二阶可导，$W$ 在两点间连续、内部可导；
+由罗尔定理存在 $\xi$ 位于 $c,d$ 之间，使
+\[
+0=W'(\xi)=f''(\xi)g(\xi)-f(\xi)g''(\xi).
+\]
+根据 $g(\xi)\ne0$、$g''(\xi)\ne0$ 可合法相除，
+得到
+$\boxed{\frac{f(\xi)}{g(\xi)}=\frac{f''(\xi)}{g''(\xi)}}$。
+\end{solution}
+
+\problem{提高篇中值解答12}{93}
+设 $f\in C[1,2]$，在 $(1,2)$ 可导，且 $f(1)=1$。证明存在 $\xi\in(1,2)$ 使 $f(2)-2=\xi f'(\xi)-f(\xi)$。
+\end{tcolorbox}
+\begin{solution}
+对 $u(x)=f(x)/x$ 与 $v(x)=1-1/x$ 在 $[1,2]$ 应用柯西中值定理。$u(2)-u(1)=[f(2)-2]/2$，$v(2)-v(1)=1/2$，而
+$u'(\xi)/v'(\xi)=[(\xi f'(\xi)-f(\xi))/\xi^2]/(1/\xi^2)$。因此 $f(2)-2=\xi f'(\xi)-f(\xi)$。
+\end{solution}
+
+\problem{提高篇中值解答13（1）}{93}
+设 $f\in C[0,1]$，在 $(0,1)$ 可导，且 $f(0)=0,\ f(1)=1$。证明存在 $c\in(0,1)$ 使 $f(c)=2/3$。
+\end{tcolorbox}
+\begin{solution}
+介值定理直接给出结论，因为 $0<2/3<1$。
+\end{solution}
+
+\problem{提高篇中值解答13（2）}{93}
+沿用题13条件，证明存在 $\xi,\eta\in(0,1)$，使 $\dfrac{2}{f'(\xi)}+\dfrac1{f'(\eta)}=3$。
+\end{tcolorbox}
+\begin{solution}
+由（1）取 $c$ 使 $f(c)=2/3$。在 $[0,c]$ 用拉格朗日中值定理得 $f'(\xi)=\frac{2}{3c}>0$；在 $[c,1]$ 得 $f'(\eta)=\frac{1}{3(1-c)}>0$。故 $2/f'(\xi)+1/f'(\eta)=3c+3(1-c)=3$。
+\end{solution}
+
+\problem{提高篇中值解答14}{93}
+设 $f$ 在 $[a,b]$ 连续、严格单调，在 $(a,b)$ 可导，$f(a)=a<b=f(b)$。证明存在 $\xi_i\in(a,b)$（$i=1,\ldots,n$），使 $\frac1n\sum_{i=1}^n1/f'(\xi_i)=1$。
+\end{tcolorbox}
+\begin{solution}
+由端点条件和严格单调知 $f$ 严格递增，且从 $[a,b]$ 双射到 $[a,b]$。令 $x_i=f^{-1}(a+i(b-a)/n)$，$i=0,\ldots,n$。对每个 $[x_{i-1},x_i]$ 用中值定理，存在 $\xi_i$ 使
+$f'(\xi_i)=\frac{(b-a)/n}{x_i-x_{i-1}}>0$。
+所以 $\frac1n\sum_i1/f'(\xi_i)=\frac1{b-a}\sum_i(x_i-x_{i-1})=(b-a)/(b-a)=1$。
+这里 \(n\) 是任一正整数。所分的每一段都有
+\(f(x_i)-f(x_{i-1})=(b-a)/n>0\)，
+因此各个中值点处的导数严格为正。
+这个构造只用 \(f^{-1}\) 取分点，不需要反函数处处可导。
+\end{solution}
+
+\problem{提高篇中值解答15}{93}
+设 $f\in C[a,b]$、在 $(a,b)$ 可导，$f(a)=f(b)=1$。证明存在 $\xi,\eta\in(a,b)$ 使
+$2e^{2\xi-\eta}=(e^a+e^b)[f'(\eta)+f(\eta)]$。
+\end{tcolorbox}
+\begin{solution}
+对 $e^{2x}$ 在 $[a,b]$ 用中值定理，得
+$2e^{2\xi}=(e^{2b}-e^{2a})/(b-a)$。对 $e^xf(x)$ 用中值定理，得
+$e^\eta[f'(\eta)+f(\eta)]=(e^b-e^a)/(b-a)$。由
+$e^{2b}-e^{2a}=(e^a+e^b)(e^b-e^a)$，合并两式、除以 $e^\eta$ 即得题设。
+\end{solution}
+
+\problem{提高篇中值解答16}{93}
+设 $0<a<b$，$f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导。证明存在 $\xi,\eta\in(a,b)$ 使 $abf'(\xi)=\eta^2f'(\eta)$。
+\end{tcolorbox}
+\begin{solution}
+普通中值定理给出
+$f'(\xi)=[f(b)-f(a)]/(b-a)$。对 $f(x)$ 和 $1/x$ 在 $[a,b]$ 应用柯西中值定理，存在 $\eta$ 使
+$\frac{f(b)-f(a)}{1/b-1/a}=\frac{f'(\eta)}{-1/\eta^2}$，
+亦即 $\eta^2f'(\eta)=ab[f(b)-f(a)]/(b-a)=abf'(\xi)$。
+\end{solution}
+
+\problem{提高篇中值解答17（1）}{93}
+设 $f$ 在 $(-1,1)$ 二阶连续可导且 $f''(x)\ne0$。证明任意 $x\ne0$ 可找到唯一 $\theta(x)\in(0,1)$，使
+$f(x)=f(0)+xf'(\theta(x)x)$。
+\end{tcolorbox}
+\begin{solution}
+在 $0$ 与 $x$ 间用中值定理，有 $c$ 严格介于两者，满足 $f(x)-f(0)=xf'(c)$。因 $f''$ 连续且处处不为零，它在区间内保持定号，故 $f'$ 严格单调；这样的 $c$ 唯一。令 $\theta(x)=c/x\in(0,1)$，存在唯一性得证。
+\end{solution}
+
+\problem{提高篇中值解答17（2）}{93}
+沿用题17条件，证明 $\lim_{x\to0}\theta(x)=1/2$。
+\end{tcolorbox}
+\begin{solution}
+由二阶泰勒公式，
+$[f(x)-f(0)]/x=f'(0)+\frac12xf''(0)+o(x)$。另一方面
+$f'(\theta x)=f'(0)+\theta x f''(0)+o(x)$，这里 $0<\theta<1$ 保证 $\theta x\to0$，余项仍为 $o(x)$。因 $f''(0)\ne0$，比较并除以 $xf''(0)$，得 $\boxed{\theta(x)\to1/2}$。
+具体地，写 \(f'(s)-f'(0)-sf''(0)=s\rho(s)\)，其中 \(\rho(s)\to0\)。
+取 \(s=\theta(x)x\)，再除以 \(x\)，余项绝对值至多
+\(\sup_{0<|s|\le |x|}|\rho(s)|\to0\)。
+因此比较同阶项时，即使中值点随 \(x\) 变化，也可使用同一余项界。
+\end{solution}
+
+\problem{提高篇中值解答18}{93}
+设 $f$ 二阶连续可导、$f''(x)\ne0$，且 $f(x+h)=f(x)+f'(x+\theta h)h$（$0<\theta<1$）。证明当 $h\to0$ 时 $\theta\to1/2$。
+\end{tcolorbox}
+\begin{solution}
+由二阶泰勒展开
+$[f(x+h)-f(x)]/h=f'(x)+\frac h2f''(x)+o(h)$；
+$f'(x+\theta h)=f'(x)+\theta h f''(x)+o(h)$（余项对 $\theta\in(0,1)$ 一致）。因 $f''(x)\ne0$，比较得 $\boxed{\theta\to1/2}$。
+\end{solution}
+
+\problem{提高篇中值解答19}{93}
+设 $f$ 在 $[0,2]$ 二阶可导，$|f''(x)|\le M$，且 $f$ 在 $(0,2)$ 内取最小值。证明 $|f'(0)|+|f'(2)|\le2M$。
+\end{tcolorbox}
+\begin{solution}
+令 $c\in(0,2)$ 为最小值点，则 $f'(c)=0$。在 $[0,c]$ 上对 $f'$ 用中值定理，$|f'(0)|=|f''(\xi_1)|c\le Mc$；同理在 $[c,2]$ 得 $|f'(2)|\le M(2-c)$。相加即 $\boxed{|f'(0)|+|f'(2)|\le2M}$。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/79-提高篇中值存在性证明原PDF93页.tex
+
+
+% >>> SOURCE chapters/高等数学/150-提高篇中值解答11与20原PDF93_94页.tex
+% 2023汤家凤接力题典1800 数学二。原PDF物理93—94页。
+% 解答11在物理93页，解答20题干从93页延续至94页；一次计数。
+\section{提高篇中值定理：两个历史漏录的存在性证明}
+
+\problem{提高篇中值解答20}{93--94}
+设 $f(x)$ 在 $[-2,2]$ 上二阶连续可导，
+$|f(x)|\le1$，且 $f^2(0)+[f'(0)]^2=4$。
+证明：存在 $\xi\in(-2,2)$，使得 $f(\xi)+f''(\xi)=0$。
+（题干在原PDF物理93页末，目标等式续于物理94页页首。）
+\end{tcolorbox}
+\begin{solution}
+记 $T=\pi/2<2$，令 $q(x)=f(x)+f''(x)$。
+因 $f$ 二阶连续可导，$q$ 连续。
+假定结论不成立，则 $q$ 在 $[-T,T]$ 上从不为零，
+故由连续性 $q>0$ 恒成立或 $q<0$ 恒成立。
+对 $0\le t\le T$，定义
+\[
+U(t)=f'(t)\sin(T-t)+f(t)\cos(T-t).
+\]
+求导后两项 $f'$ 消去，得到
+$U'(t)=q(t)\sin(T-t)$，而
+$U(0)=f'(0)$、$U(T)=f(T)$。
+因此若 $q>0$，则 $f(T)>f'(0)$；
+若 $q<0$，则 $f(T)<f'(0)$。
+同样对 $-T\le t\le0$ 定义
+\[
+V(t)=f'(t)\sin(T+t)-f(t)\cos(T+t).
+\]
+其导数为 $V'(t)=q(t)\sin(T+t)$，
+且 $V(-T)=-f(-T)$、$V(0)=f'(0)$。
+因此若 $q>0$，有 $f(-T)>-f'(0)$；
+若 $q<0$，有 $f(-T)<-f'(0)$。
+
+另一方面，由 $|f(0)|\le1$ 和原题等式，
+\[
+|f'(0)|=\sqrt{4-f(0)^2}\ge\sqrt3>1.
+\]
+若 $q>0$，当 $f'(0)>1$ 时 $f(T)>1$，
+当 $f'(0)<-1$ 时 $f(-T)>1$；
+若 $q<0$，当 $f'(0)>1$ 时 $f(-T)<-1$，
+当 $f'(0)<-1$ 时 $f(T)<-1$。
+四种情况都与 $|f(\pm T)|\le1$ 矛盾。
+因此 $q$ 在 $(-2,2)$ 内必有零点，即
+$\boxed{\exists\,\xi\in(-2,2): f(\xi)+f''(\xi)=0}$。
+此证明仅用原题给定的二阶连续可导性和原闭区间函数界。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/150-提高篇中值解答11与20原PDF93_94页.tex
+
+
+% >>> SOURCE chapters/高等数学/80-提高篇凸性不等式和方程根数原PDF94页.tex
+% 2023汤家凤数学二提高篇，原PDF物理94页；解答20续页与27原题隔离。
+\section{提高篇·凸性、不等式与根的个数（物理94页）}
+\problem{提高篇中值解答21}{94}
+设 $f$ 二阶可导，$f(0)=0$ 且 $f''(x)>0$。证明对任意 $a,b>0$，有 $f(a+b)>f(a)+f(b)$。
+\end{tcolorbox}
+\begin{solution}
+令 $G(t)=f(a+t)-f(t)$（$0\le t\le b$）。
+因为 $f''>0$，由中值定理知 $f'$ 严格递增，故
+$G'(t)=f'(a+t)-f'(t)>0$，再用一次中值定理得 $G(b)>G(0)$。
+即 $f(a+b)-f(b)>f(a)-f(0)=f(a)$。
+\end{solution}
+
+\problem{提高篇中值解答22}{94}
+设 $f\in C[a,b]$，在 $(a,b)$ 二阶可导，$f(a)=f(b)=0$，且 $f'_+(a)>0$。证明存在 $\xi\in(a,b)$ 使 $f''(\xi)<0$。
+\end{tcolorbox}
+\begin{solution}
+由 $f'_+(a)>0$，在 $a$ 右侧足够近处有 $f(x)>0$。连续性及 $f(a)=f(b)=0$ 保证 $f$ 在某 $c\in(a,b)$ 处取正的内部最大值，故 $f'(c)=0$。取 $t\in(a,c)$ 使 $f(t)>f(a)=0$，由中值定理存在 $u\in(a,t)$ 满足 $f'(u)=[f(t)-f(a)]/(t-a)>0$。在完全位于 $(a,b)$ 的 $[u,c]$ 对 $f'$ 再用中值定理，得 $\xi\in(u,c)$，且 $f''(\xi)=[f'(c)-f'(u)]/(c-u)<0$。
+\end{solution}
+
+\problem{提高篇中值解答23}{94}
+设 $f$ 二阶可导且 $\lim_{x\to0}f(x)/x=1,\ f''(x)>0$。证明对任意 $x\ne0$ 有 $f(x)>x$。
+\end{tcolorbox}
+\begin{solution}
+条件给出 $f(0)=0,\ f'(0)=1$。令 $g(x)=f(x)-x$，则 $g(0)=g'(0)=0,\ g''(x)>0$，所以 $g$ 严格凸且其唯一驻点 $0$ 是严格全局最小值点。于是 $g(x)>g(0)=0$（$x\ne0$）。
+也可直接由中值定理核对两侧：\(g'\) 严格递增且 \(g'(0)=0\)，
+故 \(g'(x)<0\) 对 \(x<0\) 成立，\(g'(x)>0\) 对 \(x>0\) 成立。
+在 \(x\) 与 \(0\) 之间用中值定理，得到 \(g(x)-g(0)=xg'(\xi)>0\)。
+\end{solution}
+
+\problem{提高篇中值解答24}{94}
+设 $f$ 在 $[a,b]$ 二阶可导且 $f''(x)>0$。若 $x_i\in[a,b]$、$k_i>0$、$\sum_{i=1}^nk_i=1$，证明
+$f(\sum_i k_ix_i)\le\sum_i k_if(x_i)$。
+\end{tcolorbox}
+\begin{solution}
+记 $c=\sum_{i=1}^n k_i x_i$。若各 $x_i$ 相同，等号成立。
+否则 $c$ 处于最小和最大 $x_i$ 之间。
+由于 $f''>0$，$f'$ 严格递增。对任意 $x_i\ne c$，中值定理给出
+$f(x_i)-f(c)=f'(\eta_i)(x_i-c)$，其中 $\eta_i$ 介于 $x_i,c$ 之间。
+若 $x_i>c$，则 $f'(\eta_i)>f'(c)$；若 $x_i<c$，则 $f'(\eta_i)<f'(c)$，
+但 $x_i-c<0$。因此两种情况都给出
+$f(x_i)>f(c)+f'(c)(x_i-c)$，$x_i=c$ 时为等号。
+乘以各 $k_i$ 并求和，线性项之和为零，故 $\sum k_i f(x_i)\ge f(c)$，
+且仅当所有 $x_i$ 相同时取等。
+\end{solution}
+
+\problem{提高篇中值解答25}{94}
+设 $f$ 在 $[a,b]$ 连续，在 $(a,b)$ 二阶连续可导。证明存在 $\xi\in(a,b)$ 使
+$f(b)-2f((a+b)/2)+f(a)=\dfrac{(b-a)^2}4 f''(\xi)$。
+\end{tcolorbox}
+\begin{solution}
+记 $m=(a+b)/2$、$h=(b-a)/2$。若 $a=b$，题中要求的开区间为空；
+以下按题意取 $a<b$。设
+\[
+C=\frac{f(b)-2f(m)+f(a)}{h^2},\qquad
+G(x)=f(x)-\frac C2(x-m)^2.
+\]
+则 $G(b)-2G(m)+G(a)=0$，即 $G$ 在 $[a,m]$ 和 $[m,b]$ 上的割线斜率相同。
+在两个区间分别应用拉格朗日中值定理，得 $u\in(a,m)$、$v\in(m,b)$，
+使 $G'(u)=G'(v)$。再对 $G'$ 在 $[u,v]$ 应用罗尔定理，
+得到某 $\xi\in(u,v)$ 满足 $0=G''(\xi)=f''(\xi)-C$。
+故 $f(b)-2f(m)+f(a)=\frac{(b-a)^2}{4}f''(\xi)$。
+\end{solution}
+
+\problem{提高篇中值解答26}{94}
+设 $f$ 在 $[0,1]$ 二阶可导，$|f(x)|\le a$、$|f''(x)|\le b$（$a,b\ge0$），任取 $c\in(0,1)$。（1）写出在 $c$ 处一阶泰勒公式；（2）证明 $|f'(c)|\le 2a+b/2$。
+\end{tcolorbox}
+\begin{solution}
+对任意 $x\in[0,1]$，泰勒公式为
+$f(x)=f(c)+f'(c)(x-c)+\frac12f''(\xi_x)(x-c)^2$，$\xi_x$ 位于 $x,c$ 之间。分别令 $x=1$ 和 $x=0$ 并相减，得
+$f'(c)=f(1)-f(0)-\frac12f''(\xi_1)(1-c)^2+\frac12f''(\xi_0)c^2$。故
+$|f'(c)|\le2a+\frac b2[(1-c)^2+c^2]\le\boxed{2a+b/2}$。
+
+当 \(x=c\) 时余项为零，可直接按恒等式理解。
+而对 \(0<c<1\)，有 \((1-c)^2+c^2=1-2c(1-c)<1\)。
+因此 \(b>0\) 时最后给出的统一上界其实严格；若 \(b=0\)，
+取 \(f(x)=a(2x-1)\) 即可达到 \(2a\)。
+\end{solution}
+
+\problem{提高篇中值解答27}{94}
+设函数 $f(x)$ 在 $[-a,a]$（$a>0$）上有四阶连续导数，
+$\displaystyle\lim_{x\to0}\frac{f(x)}{x^3}$ 存在。
+(1) 写出 $f(x)$ 的带拉格朗日余项的麦克劳林公式；
+(2) 证明存在 $\xi_1,\xi_2\in[-a,a]$，使
+\[
+\begin{cases}
+a^5 f^{(4)}(\xi_1)=60\displaystyle\int_{-a}^{a}f(x)\,dx,\\[2mm]
+a^4 f^{(4)}(\xi_1)=120f(\xi_2).
+\end{cases}
+\]
+\end{tcolorbox}
+\begin{solution}
+因为 $\lim_{x\to0}f(x)/x^3$ 存在且有限，依次得到
+$f(0)=f'(0)=f''(0)=0$（先用连续性，再用两次差商或泰勒展开）。
+故对每个 $x\in[-a,a]$ 有拉格朗日型余项
+\[
+\boxed{f(x)=\frac{f^{(3)}(0)}{6}x^3
+       +\frac{f^{(4)}(\theta_x x)}{24}x^4,\quad0<\theta_x<1}
+\]
+（$x=0$ 时余项为零）。为处理对称积分，使用积分型泰勒余项：
+\[
+f(x)-\frac{f^{(3)}(0)}6x^3
+=\frac{x^4}{6}\int_0^1(1-t)^3f^{(4)}(tx)\,dt.
+\]
+于是右式对 $[-a,a]\times[0,1]$ 上连续函数
+$f^{(4)}(tx)$ 的积分，权函数 $x^4(1-t)^3/6\ge0$。
+由带权积分中值定理存在 $\xi_1\in[-a,a]$，使
+\[
+\int_{-a}^a f(x)\,dx
+=f^{(4)}(\xi_1)\frac16
+   \int_{-a}^a x^4\,dx\int_0^1(1-t)^3\,dt
+=\frac{a^5}{60}f^{(4)}(\xi_1).
+\]
+这就是第一式。再由 $f$ 连续及积分中值定理，存在
+$\xi_2\in[-a,a]$ 使
+$\int_{-a}^af(x)\,dx=2af(\xi_2)$。
+将其代入已证第一式并除以 $a>0$，即得
+$a^4f^{(4)}(\xi_1)=120f(\xi_2)$，且两式中的 $\xi_1$ 为同一点。
+带权平均的取值性可由通常的介值定理说明：归一化后的积分
+落在 \(f^{(4)}\) 在 \([-a,a]\) 的最小值与最大值之间，因为核权非负且总质量为正。
+由 \(f^{(4)}\) 连续，该平均值等于某点 \(\xi_1\) 的四阶导数值。
+\end{solution}
+
+\problem{提高篇中值解答28}{94}
+设 $f$ 在 $[0,+\infty)$ 内可导，$f(0)=1$ 且 $f'(x)<f(x)$（$x>0$）。证明 $f(x)<e^x$（$x>0$）。
+\end{tcolorbox}
+\begin{solution}
+令 $g(x)=e^{-x}f(x)$，则 $g'(x)=e^{-x}[f'(x)-f(x)]<0$（$x>0$），故 $g(x)<g(0)=1$，即 $\boxed{f(x)<e^x}$。
+\end{solution}
+
+\problem{提高篇中值解答29}{94}
+证明当 $x>0$ 时，$(x^2-1)\ln x\ge(x-1)^2$。
+\end{tcolorbox}
+\begin{solution}
+当 $x=1$ 时两端均为零。构造
+$H(x)=\ln x-\frac{2(x-1)}{x+1}$，有
+$H'(x)=\frac{(x-1)^2}{x(x+1)^2}\ge0$，且 $H(1)=0$。因此 $x>1$ 时
+$\ln x\ge\frac{2(x-1)}{x+1}$；$0<x<1$ 时方向相反。两种情况下乘以 $x^2-1$ 都得到
+$(x^2-1)\ln x\ge2(x-1)^2\ge(x-1)^2$，从而证明。
+\(H'\) 除 \(x=1\) 外处处为正，因此上面的符号比较在 \(x\ne1\)
+时严格成立。故原式仅在 \(x=1\) 取等号。
+\end{solution}
+
+\problem{提高篇中值解答30}{94}
+设 $0<a<b$，证明
+$\displaystyle\frac{2a}{a^2+b^2}<\frac{\ln b-\ln a}{b-a}<\frac1{\sqrt{ab}}$。
+\end{tcolorbox}
+\begin{solution}
+由积分平均，
+$\frac{\ln b-\ln a}{b-a}=\frac1{b-a}\int_a^b\frac{dt}{t}>\frac1b\ge\frac{2a}{a^2+b^2}$，其中后一不等式是 $(a-b)^2\ge0$。又令 $r=\sqrt{b/a}>1$，函数 $r-1/r-2\ln r$ 导数为 $(r-1)^2/r^2>0$，故
+$\ln(b/a)=2\ln r<r-1/r=(b-a)/\sqrt{ab}$，即所需严格上界。
+\end{solution}
+
+\problem{提高篇中值解答31}{94}
+当 $x>0$ 时证明 $\displaystyle\frac{\arctan x}{\ln(1+x)}\le\frac{\sqrt2+1}2$。
+\end{tcolorbox}
+\begin{solution}
+对 $\arctan t$、$\ln(1+t)$ 在 $[0,x]$ 上用柯西中值定理，
+存在 $c\in(0,x)$，使其比值等于 $(1+c)/(1+c^2)$。
+令 $H(t)=(1+t)/(1+t^2)$，则
+\[
+H'(t)=\frac{1-2t-t^2}{(1+t^2)^2}.
+\]
+故 $H$ 在 $[0,\sqrt2-1]$ 递增，在 $[\sqrt2-1,+\infty)$ 递减，
+最大值为 $H(\sqrt2-1)=(\sqrt2+1)/2$，即得所证。
+
+还可判断等号。令 \(M=(\sqrt2+1)/2\)。由于 \(H(t)<M\) 除
+\(t=\sqrt2-1\) 外处处成立，且 \(1/(1+t)>0\)，
+\[
+M\ln(1+x)-\arctan x
+=\int_0^x\frac{M-H(t)}{1+t}\,\mathrm dt>0\qquad(x>0).
+\]
+所以在题设范围内不取等。
+\end{solution}
+
+\problem{提高篇中值解答32}{94}
+当 $0<x<\pi/2$ 时，证明 $\displaystyle\frac{2x}{\pi}<\sin x<x$。
+\end{tcolorbox}
+\begin{solution}
+正弦函数在 $(0,\pi)$ 上严格凹（$\sin''x=-\sin x<0$），因此在 $[0,\pi/2]$ 上图像严格高于端点连接的弦，即 $\sin x>2x/\pi$。另一方面 $\sin x<x$ 可由 \(x-\sin x\) 在 \(0<x<\pi/2\) 的导数 \(1-\cos x>0\) 及其在 \(0\) 的取值为零得到。
+\end{solution}
+
+\problem{提高篇中值解答33}{94}
+当 $x>0$ 时，设 $f(x)=3x^2+Ax^{-3}$，$A>0$。问 $A$ 至少为多少时 $f(x)\ge20$ 对所有 $x>0$ 成立？
+\end{tcolorbox}
+\begin{solution}
+等价于 $A\ge20x^3-3x^5$ 对任意 $x>0$ 成立。后者在 $x=2$ 时最大，为 $20\cdot8-3\cdot32=64$，故 $\boxed{A_{\min}=64}$。本题与提高篇填空4命题等价，但按原书不同题号保留。
+\end{solution}
+
+\problem{提高篇中值解答34}{94}
+由曲线 $x^2+y^3-xy=0$ 确定的隐函数在 $x>0$ 有极值时，求极值点并指出极大还是极小。
+\end{tcolorbox}
+\begin{solution}
+记 $F(x,y)=x^2+y^3-xy$。对任意可微隐函数分支，纵坐标在内点取极值时
+$y'=0$，由 $F_x+F_y y'=0$ 得 $y=2x$。代回原式得到 $x^2(8x-1)=0$。
+在 $x>0$ 范围内唯一候选为 $(1/8,1/4)$。此点 $F_y=1/16\ne0$，
+隐函数定理保证存在局部光滑分支，且 $y''=-F_{xx}/F_y=-32$，所以是严格局部极大点。
+
+需检验 $F_y=0$ 的点。联立 $x=3y^2$ 和 $F=0$，在 $x>0$ 只得
+$(4/27,2/9)$。此处 $F_x=2/27\ne0$，曲线可局部用 $y$ 参数化，
+$y$ 可向两侧变化，故该竖切点也不是曲线内部的纵坐标极值点。
+另由原式 $x^2-xy+y^3=0$ 的判别式 $y^2(1-4y)\ge0$，可见 $y\le1/4$。
+因此所求极大值 $\boxed{1/4}$ 也是曲线在 $x>0$ 部分的最大纵坐标。
+若把竖切点算作单独一侧分支的端点，也可判定其一侧行为。
+对固定 \(x>0\)，三次式 \(y^3-xy+x^2\) 在 \(y>0\) 的唯一极小点是 \(y=\sqrt{x/3}\)，
+其最小值为 \(x^2-2(x/3)^{3/2}\)；因此 \(0<x<4/27\) 时有两个不同的正根，
+到 \(x=4/27\) 两者合为 \(2/9\)。由 \(F_x(4/27,2/9)>0\)，
+对充分接近 \(4/27\) 的左侧 \(x\) 有 \(F(x,2/9)<0\)，
+故两个正根分别位于 \(2/9\) 的下方和上方。
+这样，若只看低支的闭端点，它是一侧极大点；若只看高支，则是一侧极小点。
+曲线整体的最大纵坐标仍为 \(1/4\)。
+
+对于任意 \(y<0\)，二次方程 \(x^2-yx+y^3=0\) 的较大根
+\(\bigl[y+\sqrt{y^2(1-4y)}\bigr]/2\) 严格为正，
+因为平方根大于 \(|y|\)。所以任意负纵坐标都在 \(x>0\) 的曲线上出现，
+该部分没有全局最小纵坐标。
+\end{solution}
+
+\problem{提高篇中值解答35}{94}
+设 $f$ 在 $[0,+\infty)$ 二阶可导，$f(0)=-2,\ f'(0)=1,\ f''(x)\ge0$。证明 $f(x)=0$ 在 $(0,+\infty)$ 内有且仅有一个根。
+\end{tcolorbox}
+\begin{solution}
+由 $f''\ge0$，$f'$ 非减，故 $f'(x)\ge f'(0)=1$ 对 $x>0$ 成立。于是 $f$ 严格递增且 $f(x)\ge -2+x$，故 $f$ 从负值出发并趋正无穷，连续性保证唯一正根。
+\end{solution}
+
+\problem{提高篇中值解答36}{94}
+讨论参数 $k$ 取不同实数值时，方程 $x^3-3x+k=0$ 的不同实根个数。
+\end{tcolorbox}
+\begin{solution}
+设 $h(x)=x^3-3x+k$，有 $h' =3(x^2-1)$，在 $x=-1$ 取局部最大值 $k+2$，在 $x=1$ 取局部最小值 $k-2$。故
+$\boxed{|k|<2:\ 3\text{ 个不同实根};\ |k|=2:\ 2\text{ 个不同实根};\ |k|>2:\ 1\text{ 个实根}}$。当 $|k|=2$ 有一重根和二重根。
+边界情形可直接分解：
+\(x^3-3x+2=(x-1)^2(x+2)\)，
+\(x^3-3x-2=(x+1)^2(x-2)\)。
+其余情形由三个单调区间和两端无穷远行为确定，每个穿过横轴的单调区间只贡献一个根。
+\end{solution}
+
+\problem{提高篇中值解答37}{94}
+设 $a>0$，讨论方程 $ae^x=x^2$ 的不同实根个数。
+\end{tcolorbox}
+\begin{solution}
+等价于 $h(x)=x^2e^{-x}=a$。在 $(-\infty,0)$ 上 $h$ 严格递减，从 $+\infty$ 到 $0$，故总有一个负实根。在 $(0,\infty)$ 上，$h'(x)=x(2-x)e^{-x}$，在 $x=2$ 达最大值 $4e^{-2}$，两端均趋零。所以
+$\boxed{0<a<4e^{-2}:3\text{ 根};\ a=4e^{-2}:2\text{ 根};\ a>4e^{-2}:1\text{ 根}}$。
+
+临界情形 \(a=4e^{-2}\) 的正根 \(x=2\) 满足 \(h'(2)=0\)、
+\(h''(2)=-2e^{-2}\ne0\)，所以为二重根。负根处 \(h'(x)<0\)，
+为单根。这里计数的是互不相同的根。
+\end{solution}
+
+\problem{提高篇中值解答38}{94}
+求参数 $a$ 的取值范围，使方程 $\displaystyle\frac1{\ln(1+x)}-\frac1x=a$ 在 $x>0$ 有实解。
+\end{tcolorbox}
+\begin{solution}
+令 $h(x)=1/\ln(1+x)-1/x$。由 $\ln(1+x)<x$ 知 $h>0$；展开得 $\lim_{x\to0^+}h(x)=1/2$，且 $\lim_{x\to+\infty}h(x)=0$。由柯西—施瓦茨不等式，
+\[
+[\ln(1+x)]^2=\left(\int_0^x\frac{dt}{1+t}\right)^2
+<x\int_0^x\frac{dt}{(1+t)^2}=\frac{x^2}{1+x}.
+\]
+于是 $h'(x)=1/x^2-1/[(1+x)\ln^2(1+x)]<0$。故 $h$ 严格递减，其值域是 $\boxed{0<a<1/2}$。
+下端的值可直接写为
+\(h(x)=[x-\ln(1+x)]/[x\ln(1+x)]\to1/2\)。
+因为柯西不等式中的 \(1/(1+t)\) 在任何正长度区间上都不恒定，不等号严格。
+两个端点值均不在值域内，每个 \(a\in(0,1/2)\) 恰有一个解。
+\end{solution}
+
+% <<< SOURCE chapters/高等数学/80-提高篇凸性不等式和方程根数原PDF94页.tex
+
+
+\section{提高篇·高等数学第三章：原书物理第95页中值定理续题}
+% 由后续合订文件回归原印章节；来源第95页
+\problem{提高篇中值解答39}{95}
+求曲线 $y=\dfrac{x^2+3x+1}{x+1}e^{1/x}$ 的渐近线。
+\end{tcolorbox}
+\begin{solution}
+由 $x^2+3x+1=(x+1)(x+2)-1$，有 $y=(x+2-\frac1{x+1})e^{1/x}$。在 $x\to\pm\infty$ 时 $e^{1/x}=1+1/x+O(x^{-2})$，故 $y-x-3\to0$，斜渐近线为 $y=x+3$。在 $x=-1$ 处有竖直渐近线；在 $x\to0^+$ 时 $e^{1/x}\to\infty$，故 $x=0$ 亦为竖直渐近线。共 $\boxed{x=-1,\ x=0,\ y=x+3}$ 三条。
+\end{solution}

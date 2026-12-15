@@ -1,0 +1,957 @@
+% 综合篇原书整套试卷：选择、填空、解答回到同一份TeX，题号页码优先。
+\section{综合篇测试卷一}
+
+\subsection{原书 PDF 物理第109页}
+% 原分卷标题：综合篇测试卷一：选择题1—10
+% 原PDF物理109、110页按印刷原题编号录入；含选择题完整选项，题7原生TikZ重绘图。
+% 本文件只含题干，解答、官方答案校对及整书编译均待后置。
+\problem{综合篇测试卷一1}{109}
+设函数 $f(x)$ 在 $x=0$ 的某邻域内有定义，且
+\[
+\lim_{x\to0}\frac{x-f(x)}{\sin x}=1,
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f(0)=0$
+\item $\lim_{x\to0}f(x)=f(0)$
+\item $\lim_{x\to0}\dfrac{f(x)}x=1$
+\item 当 $x\to0$ 时，$f(x)$ 是 $x$ 的高阶无穷小
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+原式说明当 \(x\to0\) 且 \(x\ne0\) 时
+\[
+x-f(x)=\sin x\,[1+o(1)]=x+o(x).
+\]
+故 \(f(x)=o(x)\)，即 \(f(x)/x\to0\)，
+选 \(\boxed{\mathrm D}\)。
+须注意极限式不限制单个点 \(f(0)\) 的值，
+故不能由此断言 \(f(0)=0\) 或函数在零点连续。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一2}{109}
+设
+\[
+f(x)=\int_0^1 t|t-x|\,\mathrm dt,
+\]
+则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $f'(0)$ 存在，但 $f'(x)$ 在 $x=0$ 处不连续
+\item $f'(x)$ 在 $x=0$ 处连续，但 $f''(0)$ 不存在
+\item $f'(1)$ 存在，但 $f'(x)$ 在 $x=1$ 处不连续
+\item $f'(x)$ 在 $x=1$ 处连续，但 $f''(1)$ 不存在
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+对 \(0<x<1\)，把原积分在 \(t=x\) 处分成
+\(\int_0^x t(x-t)\,\mathrm dt+\int_x^1 t(t-x)\,\mathrm dt\)。
+令 \(x\le0\) 或 \(x\ge1\) 时，\(t-x\) 在积分区间内保持同号。
+计算三段积分得
+\[
+f(x)=
+\begin{cases}
+\frac13-\frac x2,&x\le0,\\
+\frac13-\frac x2+\frac{x^3}{3},&0\le x\le1,\\
+\frac x2-\frac13,&x\ge1.
+\end{cases}
+\]
+两处拼接值相同，且左右导数相等，故在整个实轴上
+\[
+f'(x)=
+\begin{cases}
+-\frac12,&x\le0,\\
+x^2-\frac12,&0<x<1,\\
+\frac12,&x\ge1.
+\end{cases}
+\]
+该式在 \(0,1\) 两处连续，所以两端点的
+一阶导数都存在且 \(f'\) 连续。
+但是 \(f''(0)=0\) 存在，
+而 \(f'(x)\) 在 \(x=1\) 的左、右导数分别为 \(2\) 与 \(0\)，
+所以 \(f''(1)\) 不存在。
+故选 \(\boxed{\mathrm D}\)。
+
+在 \(0\) 处，一阶导数的差商
+\(\bigl(f'(h)-f'(0)\bigr)/h\) 对小的 \(h<0\) 为 \(0\)，对小的 \(h>0\) 为 \(h\)，
+因此 \(f''(0)=0\)，且左右两侧的 \(f''\) 都趋于 \(0\)。
+但 \(f''(h)\) 在两侧分别等于 \(0\) 和 \(2h\)，
+故 \(f''\) 在 \(0\) 处的左右差商极限分别为 \(0\) 和 \(2\)，\(f'''(0)\) 不存在。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一3}{109}
+设函数 $f(x)$ 可导，则任给 $a<b$，均有
+\[
+\frac1{b-a}\int_a^b f(x)\,\mathrm dx
+=f\!\left(\frac{a+b}2\right)
+\]
+是 $f(x)$ 为直线的（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 充分不必要条件
+\item 必要不充分条件
+\item 充要条件
+\item 既不充分也不必要条件
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+若 \(f(x)=mx+c\)，区间平均值等于中点函数值，
+故题设为直线函数的必要条件。
+反之取任意 \(x\in\mathbb R,h>0\)，
+题给条件等价于
+\[
+\int_{x-h}^{x+h}f(t)\,\mathrm dt=2h f(x).
+\]
+对 \(h\) 求导（\(f\) 可导，故连续），得到
+\(f(x+h)+f(x-h)=2f(x)\)。
+令 \(u=x-h\)、\(v=x+h\)，便有
+\(f(u)+f(v)=2f((u+v)/2)\)。在 \(u<v\) 的开区域内对 \(u\) 和 \(v\)
+分别求偏导，可得 \(f'(u)=f'((u+v)/2)=f'(v)\)。
+因 \(u<v\) 任意，\(f'\) 为常数，再由中值定理得 \(f(x)=mx+c\)。
+因而是 \(\boxed{\text{充要条件}}\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一4}{109}
+计算
+\[
+\lim_{n\to\infty}\frac1n\sum_{i=1}^n
+\int_1^{i/n}\frac{\sin x}{x}\,\mathrm dx
+\]
+所得值为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1-2\cos1$\item $\cos1-1$
+\item $1-2\sin1$\item $\sin1-1$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+令 \(F(t)=\int_1^t\sin x/x\,\mathrm dx\)，
+将 \(\sin x/x\) 在零点连续延拓为 \(1\)，
+则 \(F\) 在 \([0,1]\) 连续。
+黎曼和极限是 \(\int_0^1F(t)\,\mathrm dt\)。
+按有向积分换序：
+\[
+\int_0^1F(t)\,\mathrm dt
+=-\int_0^1\mathrm dt\int_t^1\frac{\sin x}{x}\,\mathrm dx
+=-\int_0^1\sin x\,\mathrm dx
+=\boxed{\cos1-1}.
+\]
+选择 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一5}{109}
+曲线 $r=\sqrt2\,e^\theta$ 在 $\theta=\pi$ 所对应点的
+切线方程为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $y=x+\sqrt2\,e^\pi$
+\item $y=x-\sqrt2\,e^\pi$
+\item $y=x+e^\pi$
+\item $y=x-e^\pi$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+极坐标曲线 \(r=\sqrt2 e^\theta\) 给
+\(x=r\cos\theta,y=r\sin\theta\)，
+因 \(r'=r\)，有
+\[
+x'=r(\cos\theta-\sin\theta),\qquad
+y'=r(\sin\theta+\cos\theta).
+\]
+在 \(\theta=\pi\) 时
+\((x,y)=(-\sqrt2e^\pi,0)\)，
+\(x'=y'=-\sqrt2e^\pi\ne0\)，斜率为 \(1\)。
+切线
+\[
+\boxed{y=x+\sqrt2 e^\pi}
+\]
+对应选项 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一6}{109--110}
+设 $\{a_n\}$ 为非零数列，则下列命题正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若 $\{\sin a_n\}$ 收敛，则 $\{a_n\}$ 收敛
+\item 若 $\{\arcsin(\sin a_n)\}$ 收敛，则 $\{a_n\}$ 收敛
+\item 若 $\{a_n\}$ 收敛，则 $\{\sin a_n\}$ 收敛
+\item 若 $\{a_n\}$ 收敛，则 $\left\{\sin\dfrac1{a_n}\right\}$ 收敛
+\end{enumerate}
+\emph{本题（C）（D）原印在源PDF物理第110页。}
+\end{tcolorbox}
+
+\begin{solution}
+正弦函数连续，因此若 \(\{a_n\}\) 收敛，
+则 \(\{\sin a_n\}\) 必收敛，(C)正确。
+(A)、(B)可取不收敛的
+\(a_n=2\pi n\)，使
+\(\sin a_n=0\) 与 \(\arcsin(\sin a_n)=0\)
+均收敛。
+(D)可取
+\(a_n=(n\pi+\pi/2)^{-1}\to0\)，
+此时 \(\sin(1/a_n)=(-1)^n\)，故(D)不成立。
+故选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第110页}
+
+\problem{综合篇测试卷一7}{110}
+设某河流宽为 $2$，两岸是平行直线，如图所示。
+船只从点 $O(0,0)$ 出发，速度大小为 $1$，方向始终垂直于河岸；
+河中任一点处的水流速度大小与该点到两岸的距离的乘积成正比，
+比例系数为 $1$，则船只的航行路线方程为（\quad）。
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.8cm,>=stealth]
+\draw[->] (0,0)--(4,0) node[right] {$x$};
+\draw[->] (0,0)--(0,3.15) node[above] {$y$};
+\draw (0,2)--(3.8,2);
+\node[left] at (0,2) {$2$};\node[below left] at (0,0) {$O$};
+\draw[thick,->] (0,0) .. controls (.23,.55) and (.71,.83) .. (1.1,1);
+\draw[thick] (1.1,1) .. controls (1.66,1.24) and (2.7,1.15) .. (2.7,2);
+\node[above right] at (2.7,2) {$A$};
+\node[above right] at (1.1,1) {$P(x,y)$};
+\fill (2.7,2) circle (.035); \fill (1.1,1) circle (.035);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\Alph*)]
+\item $x=y^3-\dfrac{y^2}{3}$
+\item $x=y^2-\dfrac{y^3}{3}$
+\item $y=x^3-\dfrac{x^2}{3}$
+\item $y=x^2-\dfrac{x^3}{3}$
+\end{enumerate}
+\emph{原图由TikZ重新绘制，示意图不代替原题文字约束。}
+\end{tcolorbox}
+
+\begin{solution}
+取垂直河岸方向为 \(y\) 正向，两岸为 \(y=0,2\)。
+船相对水速度为 \((0,1)\)，水流方向沿 \(x\) 正向，
+由“到两岸距离之积”给其水平速度
+\(v_x=y(2-y)\)，而 \(v_y=1\)。
+因此
+\[
+\frac{\mathrm dx}{\mathrm dy}=y(2-y),\qquad x(0)=0.
+\]
+积分得
+\[
+\boxed{x=y^2-\frac{y^3}{3}},\quad 0\le y\le2,
+\]
+选 \(\boxed{\mathrm B}\)。
+该轨迹式从原题速度关系独立推得，不依赖示意图的
+手绘曲线形状。
+
+从出发时刻计时，有 \(y(t)=t\) 及 \(x'(t)=t(2-t)\)。
+因此 \(t\in[0,2]\)，船在 \(t=2\) 时到达 \(A=(4/3,2)\)。
+\(x'(t)>0\) 对 \(0<t<2\) 成立，且 \(x'(0)=x'(2)=0\)，
+所以两岸处的轨迹切线均垂直于河岸。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一8}{110}
+已知 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$
+是三维非零列向量，则下列命题中：
+
+① 若 $\alpha_4$ 可由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，
+则 $\alpha_1,\alpha_2,\alpha_3+\alpha_4$ 线性无关；
+
+② 若 $\alpha_4$ 可由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，
+则
+\[
+r(\alpha_1+\alpha_2,\alpha_2,\alpha_3)
+=r(\alpha_1,\alpha_2,\alpha_3,\alpha_4);
+\]
+
+③ 若 $\alpha_4$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，
+则 $\alpha_1,\alpha_2,\alpha_3$ 线性相关；
+
+④ 若 $\alpha_4$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，
+则
+\[
+2\le r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\le3.
+\]
+
+正确命题的个数为（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1$\item $2$\item $3$\item $4$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+记 \(U=\operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}\)。
+①取 \(\alpha_1=\alpha_2=\alpha_3=\alpha_4=(1,0,0)^{\mathsf T}\)，
+则 \(\alpha_4\in U\)，但 \(\alpha_1,\alpha_2,\alpha_3+\alpha_4\) 线性相关，故①假。
+
+② 用 \(\alpha_1+\alpha_2\) 替换 \(\alpha_1\) 后，张成的空间仍是 \(U\)，
+因为可从新向量组用 \((\alpha_1+\alpha_2)-\alpha_2\) 恢复 \(\alpha_1\)。
+若 \(\alpha_4\in U\)，加入 \(\alpha_4\) 也不改变 \(U\)，所以②真。
+
+③ 若 \(\alpha_4\notin U\)，则 \(U\) 是 \(\mathbb R^3\) 的真子空间，
+故前三个向量线性相关，③真。
+④ 在同一条件下，加入 \(\alpha_4\) 恰使秩增加 \(1\)。
+又 \(\alpha_1\ne0\) 使 \(\dim U\ge1\)，并且 \(\dim U\le2\)，所以合并后的秩为 \(2\) 或 \(3\)，④真。
+综上恰有 \(3\) 项正确，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一9}{110}
+设 $A$ 是 $n$ 阶（$n\ge2$）可逆矩阵，
+将 $A$ 的第 $1$ 行的 $-1$ 倍加到第 $2$ 行得 $B$，
+则（\quad）。这里 $A^*,B^*$ 为对应伴随矩阵。
+\begin{enumerate}[label=(\Alph*)]
+\item 将 $A^*$ 的第 $1$ 列的 $-1$ 倍加到第 $2$ 列得 $B^*$
+\item 将 $A^*$ 的第 $2$ 列的 $1$ 倍加到第 $1$ 列得 $B^*$
+\item 将 $A^*$ 的第 $1$ 列的 $-1$ 倍加到第 $2$ 列得 $-B^*$
+\item 将 $A^*$ 的第 $2$ 列的 $1$ 倍加到第 $1$ 列得 $-B^*$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+设初等行变换矩阵为 \(E=I-E_{21}\)，
+则 \(B=EA\) 且 \(\det E=1\)。
+可逆矩阵的伴随矩阵满足
+\[
+B^*=\det(B)B^{-1}
+=\det(A)A^{-1}E^{-1}
+=A^*(I+E_{21}).
+\]
+右乘 \(I+E_{21}\) 正是将 \(A^*\)
+的第2列加到第1列，其余列保持不变。
+因此选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一10}{110}
+已知
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+\quad B=\begin{pmatrix}1&-1\\0&1\end{pmatrix},
+\]
+$C,D$ 均为二阶矩阵，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $\begin{vmatrix}A&C\\B&D\end{vmatrix}=|AD-BC|$
+\item $\begin{vmatrix}A&C\\B&D\end{vmatrix}=|A|\cdot|D-CA^{-1}B|$
+\item $|E-AB|\ne|E-BA|$
+\item $|D-CA^{-1}B|\cdot|A|\ne|DA-CB|$
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{solution}
+题设 \(A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)、
+\(B=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)=A^{-1}\)，
+故 \(A,B\) 可逆且交换。
+对分块矩阵按 \(A\) 作Schur补，
+\[
+\begin{vmatrix}A&C\\B&D\end{vmatrix}
+=\det A\det(D-BA^{-1}C)
+=\det(AD-BC),
+\]
+最后一步用 \(BA^{-1}=A^{-1}B\)。
+所以 (A) 恒成立。
+(B) 改变了矩阵乘法的顺序。取
+\(C=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}\)，
+\(D=\operatorname{diag}(0,1)\)，
+则左端为 \(2\)，右端为 \(0\)，故(B)不成立。
+(C) 因 \(AB=BA=I\) 显然错误；
+(D) 的两边反而恒相等，因为
+\[
+DA-CB=(D-CA^{-1}B)A
+\]
+（这里用到 \(AB=BA\)）。
+所以选择 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+% 原分卷标题：综合篇测试卷一：填空题11—16
+% 原PDF物理110、111页按印刷原题编号录入；含选择题完整选项，题7原生TikZ重绘图。
+% 本文件只含题干，解答、官方答案校对及整书编译均待后置。
+\problem{综合篇测试卷一11}{110}
+设函数
+\[
+f(x)=\tan x-\frac{x^2}{1+ax},
+\]
+且 $f'''(0)=1$，则 $a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+在 \(x=0\) 附近展开
+\[
+\tan x=x+\frac{x^3}{3}+O(x^5),\qquad
+\frac{x^2}{1+ax}=x^2-ax^3+O(x^4).
+\]
+故 \(f(x)=x-x^2+(a+1/3)x^3+O(x^4)\)，
+从而
+\(f'''(0)=6(a+1/3)=2+6a\)。
+由其等于1得
+\(\boxed{a=-1/6}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一12}{110}
+设
+\[
+f(x)=\int_0^x\frac{t}{t^2+2t+2}\,\mathrm dt,
+\]
+则 $f(x)$ 在 $[0,1]$ 上的最大值为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+由微积分基本定理，
+\[
+f'(x)=\frac{x}{x^2+2x+2}\ge0\quad(0\le x\le1),
+\]
+故 \(f\) 单调不减，最大值为 \(f(1)\)。
+令 \(u=t+1\)，积分得
+\[
+\begin{aligned}
+f(1)&=\int_1^2\frac{u-1}{u^2+1}\,\mathrm du\\
+&=\left[\frac12\ln(u^2+1)-\arctan u\right]_1^2\\
+&=\boxed{\frac12\ln\frac52-\arctan2+\frac\pi4}.
+\end{aligned}
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷一13}{110}
+曲线
+\[
+y=\frac19\int_0^3x\sqrt{9-x^2t^2}\,\mathrm dt,\qquad x\ge0
+\]
+的长度为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+原式根号在全积分区间 \(0\le t\le3\)
+为实数要求 \(0\le x\le1\)，这才是题给曲线的自然实数域。
+对 \(x>0\) 作代换 \(u=xt/3\)，得到
+\[
+y(x)=\frac19\int_0^3x\sqrt{9-x^2t^2}\,\mathrm dt
+=\int_0^x\sqrt{1-u^2}\,\mathrm du.
+\]
+故 \(y'(x)=\sqrt{1-x^2}\)，曲线弧长为
+\[
+L=\int_0^1\sqrt{1+[y'(x)]^2}\,\mathrm dx
+=\int_0^1\sqrt{2-x^2}\,\mathrm dx
+=\boxed{\frac12+\frac\pi4}.
+\]
+在 \(x=0\) 按连续极限延拓，端点不改变弧长。
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第111页}
+
+\problem{综合篇测试卷一14}{111}
+平面区域
+\[
+D=\left\{(x,y)\ \middle|\ \frac1{1+x^2}\le y
+\le\frac1{\sqrt{1+x^2}}\right\}
+\]
+绕 $x$ 轴旋转一周形成的旋转体体积为 $\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+
+\begin{solution}
+对每个实数 \(x\)，横截面为外半径 \((1+x^2)^{-1/2}\)、
+内半径 \((1+x^2)^{-1}\) 的圆环。因此以截断体积取极限，
+\[
+V=\pi\lim_{R\to\infty}\int_{-R}^{R}
+\left[\frac1{1+x^2}-\frac1{(1+x^2)^2}\right]\mathrm dx.
+\]
+被积函数非负，且在 \(|x|\ge1\) 时不超过 \(x^{-2}\)，所以极限有限。
+令 \(x=\tan\theta\)，两项分别化为 \(1\) 和 \(\cos^2\theta\)。
+于是
+\[
+V=\pi\int_{-\pi/2}^{\pi/2}\sin^2\theta\,\mathrm d\theta
+=\pi\left[\frac{\theta}{2}-\frac{\sin2\theta}{4}\right]_{-\pi/2}^{\pi/2}
+=\boxed{\frac{\pi^2}{2}}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷一15}{111}
+设
+\[
+f(x,y)=\begin{cases}
+\dfrac{1-e^{-xy}}x,&x\ne0,\\[4pt]
+y,&x=0,
+\end{cases}
+\]
+则
+\[
+\lim_{\substack{x\to0\\y\to1}}
+\left[\frac{\partial f(x,y)}{\partial x}
+-\frac{\partial f(0,1)}{\partial x}\right]
+=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+对所有 \(x,y\)，原函数可以写为
+\[
+f(x,y)=\int_0^y e^{-xt}\,\mathrm dt
+=y\int_0^1 e^{-xys}\,\mathrm ds.
+\]
+这个表示同时覆盖 \(x=0\) 和 \(x\ne0\)。
+积分区间固定，被积函数及其 \(x\) 偏导在任意有界参数邻域内连续，
+故可在积分号下求导，得到连续函数
+\[
+f_x(x,y)=-y^2\int_0^1 s e^{-xys}\,\mathrm ds.
+\]
+特别地 \(f_x(0,1)=-1/2\)，由连续性所求极限为 \(\boxed{0}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一16}{111}
+已知矩阵
+\[
+A=\begin{pmatrix}
+2&1&-1&1\\
+-1&2&1&1\\
+1&1&2&-1\\
+2&-1&1&1
+\end{pmatrix},
+\]
+则
+\[
+(A^2-A-2E)(A+E)^{-1}=\underline{\hspace{2cm}}.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+因矩阵多项式可因式分解，
+\[
+A^2-A-2E=(A-2E)(A+E).
+\]
+又原题的 \((A+E)^{-1}\) 存在；
+独立计算 \(\det(A+E)=96\ne0\) 亦可验证。
+故原式化为 \(A-2E\)，即
+\[
+\boxed{
+\begin{pmatrix}
+0&1&-1&1\\
+-1&0&1&1\\
+1&1&0&-1\\
+2&-1&1&-1
+\end{pmatrix}}.
+\]
+\end{solution}
+
+
+% 原分卷标题：综合篇测试卷一：解答题17—22
+% 原PDF物理111、112页按印刷原题编号录入；含选择题完整选项，题7原生TikZ重绘图。
+% 本文件只含题干，解答、官方答案校对及整书编译均待后置。
+\problem{综合篇测试卷一17（1）}{111}
+设曲线 $s(x)=\int_0^x|\sin t|\,\mathrm dt$（$x>0$）。
+计算
+\[
+\lim_{x\to+\infty}\frac{s(x)}x.
+\]
+\end{tcolorbox}
+
+\begin{solution}
+函数 \(|\sin t|\) 是 \(\pi\) 周期连续函数，
+每一周期的积分为
+\(\int_0^\pi\sin t\,\mathrm dt=2\)。
+将 \(x=n\pi+r\)，其中 \(n\ge0\) 为整数且
+\(0\le r<\pi\)，便有
+\[
+s(x)=2n+\int_0^r\sin t\,\mathrm dt
+=2n+1-\cos r.
+\]
+因 \(0\le1-\cos r\le2\)，
+\[
+\frac{s(x)}x
+=\frac{2n+O(1)}{n\pi+r}
+\longrightarrow\boxed{\frac2\pi}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷一17（2）}{111}
+设曲线 $s(x)=\int_0^x|\sin t|\,\mathrm dt$（$x>0$）。
+问曲线 $s(x)$ 是否有斜渐近线？
+若有，求之；若没有，说明理由。
+\end{tcolorbox}
+
+\begin{solution}
+若存在斜渐近线 \(y=kx+b\)，
+由上一问必有 \(k=2/\pi\)，
+且须满足 \(s(x)-2x/\pi\to b\)。
+沿 \(x_n=n\pi\)，
+\[
+s(x_n)-\frac2\pi x_n=2n-2n=0,
+\]
+故 \(b=0\)。
+但沿 \(u_n=n\pi+\pi/3\)，
+\[
+s(u_n)-\frac2\pi u_n
+=\frac12-\frac23=-\frac16.
+\]
+两个趋向 \(+\infty\) 的子列给出不同极限，
+所以 \(\boxed{\text{不存在斜渐近线}}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一18（1）}{111}
+设 $f(x)$ 在 $[0,+\infty)$ 上二阶可导，$f''(x)<0$。
+任取 $0<x_1<x_2$，证明
+\[
+f(x_2)-f(x_1)=f'(\xi_2)x_2-f'(\xi_1)x_1,
+\]
+其中 $0<\xi_1<x_1$，$0<\xi_2<x_2$，
+且 $\xi_1,\xi_2$ 均唯一。
+\end{tcolorbox}
+
+\begin{solution}
+对每个 \(i=1,2\)，在 \([0,x_i]\) 上应用拉格朗日中值定理，
+得到 \(\xi_i\in(0,x_i)\)，使
+\[
+f'(\xi_i)=\frac{f(x_i)-f(0)}{x_i}.
+\]
+由 \(f''<0\)，\(f'\) 严格递减，故上述两个单独的割线斜率
+各有唯一的中值点。将两式乘以对应的 \(x_i\) 再相减，即得题中等式。
+
+若原印“均唯一”指仅凭题中这一条等式就唯一确定 \((\xi_1,\xi_2)\)，
+该说法不成立。例如取 \(f(t)=-t^2\)、\(x_1=1\)、\(x_2=2\)，
+则等式化为 \(4\xi_2-2\xi_1=3\)。
+任取 \(\xi_1\in(0,1)\)，令 \(\xi_2=(3+2\xi_1)/4\in(0,2)\)，
+均满足等式。唯一性适用于上面分别指定的两个割线条件。
+
+一般地，记上述两个分别指定的中值点为 \(\eta_i\)，记
+\(d_i=f'(\eta_i)\)。由于 \(f'\) 连续、严格递减且 \(0<\eta_i<x_i\)，
+\(d_i\) 位于 \(f'((0,x_i))\) 的内部。对充分小的任意实数 \(\varepsilon\)，
+可唯一选取 \(\xi_i\in(0,x_i)\)，使
+\[
+f'(\xi_1)=d_1+\varepsilon,\qquad
+f'(\xi_2)=d_2+\frac{x_1}{x_2}\varepsilon.
+\]
+代入组合等式时两项扰动恰好抵消。因此在本题全部假设下，
+组合等式本身总有无穷多对解。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一18（2）}{111}
+设 $f(x)$ 在 $[0,+\infty)$ 上二阶可导，$f''(x)<0$，
+任取 $0<x_1<x_2$。若
+\[
+f(x_2)-f(x_1)=f'(\xi_2)x_2-f'(\xi_1)x_1,
+\quad 0<\xi_i<x_i\ (i=1,2),
+\]
+且 $\xi_1,\xi_2$ 均唯一，证明 $\xi_1<\xi_2$。
+\end{tcolorbox}
+
+\begin{solution}
+事实上，任意一对满足第（1）问等式及区间约束的点都满足所求顺序。
+若 \(\xi_2\le\xi_1\)，由 \(f'\) 严格递减及 \(\xi_1<x_1\) 得
+\[
+\begin{aligned}
+x_2 f'(\xi_2)-x_1 f'(\xi_1)
+&\ge (x_2-x_1)f'(\xi_1)\\
+&>(x_2-x_1)f'(x_1).
+\end{aligned}
+\]
+另一方面，对 \([x_1,x_2]\) 用中值定理，存在 \(c\in(x_1,x_2)\)，使
+\[
+f(x_2)-f(x_1)=(x_2-x_1)f'(c)<(x_2-x_1)f'(x_1).
+\]
+两式与题给等式矛盾，故 \(\boxed{\xi_1<\xi_2}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一19（1）}{111}
+已知凹曲线 $L:y=y(x)$ 位于 $x$ 轴上方区域内，
+$y=y(x)$ 二阶可导，且 $L$ 上任一点 $P$ 处的法线与 $x$ 轴相交，交点记为 $Q$。
+若点 $P$ 处的曲率半径始终等于线段 $PQ$ 之长，
+且 $L$ 在点 $(0,1)$ 处的切线与 $y$ 轴垂直，
+求 $y=y(x)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+记 \(p=y'\)。点 \(P=(x,y)\) 处的法线可参数化为
+\(P+s(-p,1)\)，令其纵坐标为零，得到 \(Q=(x+yp,0)\)。
+因 \(y>0\)，所以 \(|PQ|=y\sqrt{1+p^2}>0\) 且有限。
+曲率半径等于这个有限长度，故 \(y''\ne0\)；再由凹曲线条件得 \(y''<0\)。
+于是
+\[
+\frac{(1+p^2)^{3/2}}{-y''}=y\sqrt{1+p^2},
+\qquad
+(yy')'=y'^2+yy''=-1.
+\]
+题给切线水平，故 \(y'(0)=0\)，且 \(y(0)=1\)。
+积分两次得到 \(yy'=-x\) 和 \(y^2=1-x^2\)。
+取正分支，
+\[
+\boxed{y(x)=\sqrt{1-x^2}}\qquad(-1<x<1\text{ 为最大区间}).
+\]
+代回可得 \(y''=-(1-x^2)^{-3/2}<0\)，
+曲率半径与 \(|PQ|\) 都等于 \(1\)，并满足两项初值。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一19（2）}{111}
+已知凹曲线 $L:y=y(x)$ 位于 $x$ 轴上方，
+其法线与 $x$ 轴交于 $Q$，在任意点 $P$ 处曲率半径等于 $|PQ|$，
+且在 $(0,1)$ 处切线水平。
+设
+\[
+f(x)=\int_0^x y(t)\,\mathrm dt,
+\]
+求 $f(x)$ 的拐点。
+\end{tcolorbox}
+
+\begin{solution}
+由上一问
+\(y(x)=\sqrt{1-x^2}\)，\(-1<x<1\)。
+定义 \(F(x)=\int_0^xy(t)\,\mathrm dt\)，
+则
+\[
+F'(x)=y(x),\qquad
+F''(x)=y'(x)=-\frac{x}{\sqrt{1-x^2}}.
+\]
+当 \(x<0\)，\(F''(x)>0\)；当 \(x>0\)，\(F''(x)<0\)，
+凹凸性在 \(x=0\) 改变，且 \(F(0)=0\)。
+故其唯一拐点为 \(\boxed{(0,0)}\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一20（1）}{111}
+设函数
+\[
+f(x)=\ln\frac{e^x-1}{x}\quad(x>0),
+\]
+数列 $\{x_n\}$ 满足 $x_{n+1}=f(x_n)$，
+$n=1,2,\ldots$，且 $x_1=1$。
+证明 $0<f(x)<x$。
+\end{tcolorbox}
+
+\begin{solution}
+对任意 \(x>0\)，用严格积分不等式
+\[
+x=\int_0^x1\,\mathrm dt
+<\int_0^xe^t\,\mathrm dt=e^x-1
+<\int_0^xe^x\,\mathrm dt=xe^x.
+\]
+因此
+\(1<(e^x-1)/x<e^x\)，
+取自然对数（严格单调），得到
+\[
+\boxed{0<\ln\frac{e^x-1}{x}<x}.
+\]
+即 \(0<f(x)<x\)，命题得证。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一20（2）}{111}
+设函数
+$f(x)=\ln\frac{e^x-1}{x}$（$x>0$），
+数列 $x_{n+1}=f(x_n)$，$x_1=1$。
+证明数列 $\{x_n\}$ 收敛，并求
+$\displaystyle\lim_{n\to\infty}x_n$。
+\end{tcolorbox}
+
+\begin{solution}
+由 \(x_1=1>0\) 及上一问，
+\[
+0<x_{n+1}=f(x_n)<x_n\qquad(n\ge1).
+\]
+所以正项数列严格递减且下有界，必收敛至 \(L\ge0\)。
+函数 \(f(x)=\ln[(e^x-1)/x]\) 在 \(x>0\) 连续，
+且因 \((e^x-1)/x\to1\)，可连续延拓取 \(f(0)=0\)。
+若 \(L>0\)，取极限得 \(L=f(L)<L\)，矛盾；
+故 \(\boxed{\lim_{n\to\infty}x_n=0}\)。
+
+还可由换元写成
+\[
+f(x)=\frac x2+\ln\left(\int_0^1\cosh\left(\frac{x u}{2}\right)\mathrm du\right).
+\]
+对 \(w\ge0\)，由 \((\tanh w)'=\operatorname{sech}^2 w\le1\)
+得 \(\tanh w\le w\)，积分得 \(\ln\cosh w\le w^2/2\)。
+于是 \(0\le f(x)-x/2\le x^2/8\)。
+本数列始终在 \((0,1]\) 内，故 \(x_n\le(5/8)^{n-1}\)，
+并且 \(x_{n+1}/x_n\to1/2\)。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一21（1）}{111}
+设函数 $z=f(x,y)$ 一阶偏导数连续，
+且在平面任意有界区域 $D$ 上均有
+\[
+\iint_D(f_x')^2\,\mathrm d\sigma
+=\iint_D[\,2xz f_x'-(xz)^2\,]\,\mathrm d\sigma
+\]
+成立，且 $f(0,y)=e^{y^2/2}$。
+求 $z=f(x,y)$ 的表达式。
+\end{tcolorbox}
+
+\begin{solution}
+将题设两个积分移到一侧，逐点配方得
+\[
+\iint_D[f_x(x,y)-x f(x,y)]^2\,\mathrm d\sigma=0
+\]
+对每个有界平面区域 \(D\) 成立。
+平方项连续且非负；若其在某点严格正，
+在该点周围一小圆盘上积分便严格正，矛盾。
+因此处处有
+\[
+z_x=xz.
+\]
+把 \(y\) 看作参数解此一阶线性方程，得
+\(z(x,y)=C(y)e^{x^2/2}\)。
+由初始条件 \(z(0,y)=e^{y^2/2}\)，
+\[
+\boxed{z(x,y)=e^{(x^2+y^2)/2}}.
+\]
+\end{solution}
+
+
+
+\problem{综合篇测试卷一21（2）}{111}
+设 $z=f(x,y)$ 一阶偏导连续，
+并在任意平面有界区域 $D$ 上满足
+\[
+\iint_D(f'_x)^2\,\mathrm d\sigma
+=\iint_D[\,2xz f'_x-(xz)^2\,]\,\mathrm d\sigma,
+\]
+且 $f(0,y)=e^{y^2/2}$。
+求
+\[
+\frac{\ln z}{z}
+\]
+的极值。
+\end{tcolorbox}
+
+\begin{solution}
+由上一问 \(z=e^{(x^2+y^2)/2}\)，
+令 \(t=(x^2+y^2)/2\ge0\)，所求为
+\[
+\frac{\ln z}{z}=t e^{-t}.
+\]
+其导数为 \((1-t)e^{-t}\)，故
+在 \(t=1\) 处取全局最大值 \(1/e\)，
+在 \(t=0\) 处取全局最小值0；
+在无穷远虽也趋0但并不另取到。
+因此
+\[
+\boxed{\max\frac{\ln z}{z}=\frac1e
+\quad\text{于 }x^2+y^2=2},\qquad
+\boxed{\min\frac{\ln z}{z}=0
+\quad\text{于 }(0,0)}.
+\]
+\end{solution}
+
+
+
+\subsection{原书 PDF 物理第112页}
+
+\problem{综合篇测试卷一22（1）}{112}
+设多项式
+\[
+f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2
+-2x_1x_3+x_2+\frac14.
+\]
+写出该多项式的二次型部分的矩阵 $A$。
+\end{tcolorbox}
+
+\begin{solution}
+多项式的二次项
+\(q=x_1^2+x_2^2+x_3^2-2x_1x_3\)，
+对应唯一对称矩阵
+\[
+\boxed{
+A=\begin{pmatrix}
+1&0&-1\\
+0&1&0\\
+-1&0&1
+\end{pmatrix}
+}.
+\]
+一次项 \(x_2\) 和常数 \(1/4\) 不属于二次型部分。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一22（2）}{112}
+设
+$f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2-2x_1x_3+x_2+\frac14$，
+二次型部分的矩阵为 $A$。
+求正交矩阵 $Q$，使得 $Q^{\mathrm T}AQ=\Lambda$。
+\end{tcolorbox}
+
+\begin{solution}
+上问对称矩阵 \(A\) 的三个正交特征向量为
+\[
+v_0=\tfrac1{\sqrt2}(1,0,1)^{\mathsf T},\quad
+v_1=(0,1,0)^{\mathsf T},\quad
+v_2=\tfrac1{\sqrt2}(1,0,-1)^{\mathsf T},
+\]
+对应特征值依次为 \(0,1,2\)。
+将这三个单位列向量组成
+\[
+\boxed{
+Q=\begin{pmatrix}
+1/\sqrt2&0&1/\sqrt2\\
+0&1&0\\
+1/\sqrt2&0&-1/\sqrt2
+\end{pmatrix}
+},
+\]
+则直接相乘可得
+\(\boxed{Q^{\mathsf T}Q=I,\quad
+Q^{\mathsf T}AQ=\operatorname{diag}(0,1,2)}\)。
+特征向量顺序及符号改变也可得到其他合格的正交矩阵。
+\end{solution}
+
+
+
+\problem{综合篇测试卷一22（3）}{112}
+设
+\[
+f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2
+-2x_1x_3+x_2+\frac14,
+\]
+求 $f(x_1,x_2,x_3)=0$ 的解。
+\end{tcolorbox}
+
+\begin{solution}
+直接将原多项式配方：
+\[
+\begin{aligned}
+f(x_1,x_2,x_3)
+&=x_1^2+x_3^2-2x_1x_3+
+x_2^2+x_2+\frac14\\
+&=(x_1-x_3)^2+(x_2+\tfrac12)^2.
+\end{aligned}
+\]
+在实数域，两个平方数之和为零
+当且仅当它们都为零，
+故全体实数解是
+\[
+\boxed{(x_1,x_2,x_3)=(t,-\tfrac12,t),\quad t\in\mathbb R}.
+\]
+\end{solution}
+

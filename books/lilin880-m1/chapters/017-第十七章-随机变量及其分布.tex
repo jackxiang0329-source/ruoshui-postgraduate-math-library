@@ -1,0 +1,455 @@
+% 原书章节重排：第十七章；原内容、公式和题框保留，来源注记保留于各分段。
+% >>> SOURCE chapters/概率统计/02-随机变量及其分布87-89.tex
+% !TeX encoding = UTF-8
+% 《李林880题 数学一》原PDF物理87-89页。按原书逐项转录并给独立解。
+\section{第十七章：随机变量及其分布}
+
+\problem{第十七章·基础选择(1)}{87}
+若 \(F=aF_1-bF_2\) 是分布函数，选可行参数：A.\((a,b)=(3/5,-2/5)\)；B.\((2/3,2/3)\)；C.\((-1/2,3/2)\)；D.\((1/2,-3/2)\)。
+\end{tcolorbox}
+\begin{solution}
+分布函数在 \(+\infty\) 极限为1，故 \(a-b=1\)，仅 A 满足；A 又使 \(F=3F_1/5+2F_2/5\) 为分布函数的凸组合。故 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第十七章·基础选择(2)}{87}
+密度 \(f\) 为偶函数，\(F\) 为分布函数。求任意实数 \(k\) 对应的 \(F(-k)\)。
+\[
+\begin{aligned}
+\text{A. }&1-\int_0^k f(x)\,dx,&\text{B. }&\tfrac12-\int_0^k f(x)\,dx,\\
+\text{C. }&2F(k)-1,&\text{D. }&F(k).
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{solution}
+偶密度在两个半轴上的积分相同、总和为1，故 \(F(0)=1/2\)。
+对任意实数 \(k\)，使用带方向的定积分并作代换 \(u=-x\)，
+\[
+F(-k)-F(0)=\int_0^{-k}f(x)\,\mathrm dx=-\int_0^k f(-u)\,\mathrm du
+=-\int_0^k f(u)\,\mathrm du.
+\]
+所以 \(\boxed{F(-k)=\frac12-\int_0^k f(u)\,\mathrm du}\)，选 B。
+\end{solution}
+
+
+\problem{第十七章·基础选择(3)}{87}
+哪一函数可以是分布函数？A.\(1/(1+x^2)\)；B.\(\arctan x/\pi+1/2\)；C.\(x>0\) 时 \((1-e^{-x})/2\)，否则0；D.\(\int_{-\infty}^xf\)，只知 \(\int f=1\)。
+\end{tcolorbox}
+\begin{solution}
+分布函数应单调不减、右连续，在 \(-\infty,+\infty\) 的极限分别为 \(0,1\)。
+B 连续，导数 \(1/[\pi(1+x^2)]>0\)，且满足两端极限，故选 \(\boxed{\mathrm B}\)。
+A 在 \(x>0\) 上递减，C 在 \(+\infty\) 的极限为 \(1/2\)。
+对 D，取 \(f(t)=2\mathbf1_{[0,1)}(t)-\mathbf1_{[1,2)}(t)\)，
+则 \(\int_{\mathbb R} f=1\)，其积分在 \([1,2]\) 上却从 \(2\) 下降到 \(1\)。
+\end{solution}
+
+
+\problem{第十七章·基础选择(4)}{87}
+对所有 \(x\in\mathbb R\) 满足 \(P(X=x)=0\) 的充要条件：A. 密度连续；B. 分布函数连续；C. \(X\) 离散；D. \(X\) 非离散。
+\end{tcolorbox}
+\begin{solution}
+记 \(F(x^-)=\lim_{u\uparrow x}F(u)=P(X<x)\)，所以 \(P(X=x)=F(x)-F(x^-)\)。分布函数总是右连续，因此每点无跳跃等价于处处连续，选 \(\boxed{\mathrm B}\)。
+均匀分布的密度在端点可以不连续，仍处处没有点质量。把一半质量放在单点、另一半按均匀分布分配，可得到非离散但仍有点质量的反例。
+\end{solution}
+
+
+\problem{第十七章·基础选择(5)}{87}
+\(X\sim N(\mu,4^2),Y\sim N(\mu,5^2)\)，\(p_1=P(X\le\mu-4),p_2=P(Y\ge\mu+5)\)。比较大小。
+
+A. 对任意 \(\mu\)，\(p_1>p_2\)；B. 对任意 \(\mu\)，\(p_1<p_2\)；
+C. 对任意 \(\mu\)，\(p_1=p_2\)；D. 仅 \(\mu=0\) 时 \(p_1=p_2\)。
+\end{tcolorbox}
+\begin{solution}
+\(p_1=\Phi(-1)=1-\Phi(1)=p_2\)。选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第十七章·基础选择(6)}{87}
+若 \(X\sim N(\mu,\sigma^2)\)，当 \(\sigma\) 增大时 \(P(|X-\mu|<\sigma)\) 如何变化？
+
+A. 单调减少；B. 单调增加；C. 保持不变；D. 增减不确定。
+\end{tcolorbox}
+\begin{solution}
+标准化给 \(P(|Z|<1)=2\Phi(1)-1\)，与 \(\sigma\) 无关，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第十七章·基础选择(7)}{87}
+密度 \(f(1-x)=f(1+x)\)，且 \(\int_1^2 f(x)dx=0.4\)。求 \(F(0)\)。
+
+A. 0.1；B. 0.2；C. 0.3；D. 0.4。
+\end{tcolorbox}
+\begin{solution}
+对称性得 \(F(1)=1/2\)，又 \(\int_0^1f=\int_1^2f=0.4\)，所以 \(F(0)=\boxed{0.1}\)，选 A。
+\end{solution}
+
+
+\problem{第十七章·基础填空(1)}{87}
+\(X\sim\operatorname{Exp}(\lambda)\)，求 \(P(X>16\mid X>8)\)。
+\end{tcolorbox}
+\begin{solution}
+指数分布的尾概率为 \(P(X>t)=e^{-\lambda t}\)（\(t\ge0\)）。
+由 \(\{X>16\}\subset\{X>8\}\)，
+\[
+P(X>16\mid X>8)=\frac{P(X>16)}{P(X>8)}
+=\frac{e^{-16\lambda}}{e^{-8\lambda}}=\boxed{e^{-8\lambda}}.
+\]
+\end{solution}
+
+
+\problem{第十七章·基础填空(2)}{87}
+\(X\sim N(2,\sigma^2)\)，\(P(0<X<2)=0.3\)，求 \(P(X>0)\)。
+\end{tcolorbox}
+\begin{solution}
+以2为对称中心，\(P(X>2)=0.5\)，因此 \(P(X>0)=\boxed{0.8}\)。
+\end{solution}
+
+
+\problem{第十七章·基础填空(3)}{88}
+\(X\sim N(\mu,\sigma^2)\)，密度在 \(x=1\) 处达到最大值 \(1/(2\sqrt{2\pi})\)。用标准正态分布函数 \(\Phi\) 表示 \(P(X<3)\)。
+\end{tcolorbox}
+\begin{solution}
+正态密度
+\[
+f_X(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\]
+仅在 \(x=\mu\) 处达到峰值。因此 \(\mu=1\)，再由峰值 \(1/(2\sqrt{2\pi})\) 得 \(\sigma=2\)。标准化可得 \(\boxed{P(X<3)=\Phi((3-1)/2)=\Phi(1)}\)。
+\end{solution}
+
+
+\problem{第十七章·基础填空(4)}{88}
+自动机床在任意时长为 \(t\) 的时间区间内的故障次数服从参数 \(\lambda t\) 的 Poisson 分布。
+\(Y\) 为相邻两次故障的时间间隔，求 \(t>0\) 时的 \(P(Y>t)\)。
+\end{tcolorbox}
+\begin{solution}
+按齐次 Poisson 过程理解，记 \(T\) 为某次故障的到达时刻。
+由过程的强 Markov 性，\(T\) 之后长度为 \(t\) 的时段内的故障次数仍服从 \(\operatorname{Poisson}(\lambda t)\)。
+而 \(Y>t\) 等价于这段时间内故障次数为零，故 \(\boxed{P(Y>t)=e^{-\lambda t}}\)。
+这里在故障时刻重新计时，所用过程性质应与固定时段的计数分布区分。
+\end{solution}
+
+
+\problem{第十七章·基础填空(5)}{88}
+\(X\sim N(0,1)\)，求 \(Y=|X|\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(y>0\)，\(F_Y(y)=2\Phi(y)-1\)。所以 \(\boxed{f_Y(y)=\sqrt{2/\pi}\,e^{-y^2/2}\ (y>0),\quad0\ (y\le0)}\)。
+\end{solution}
+
+
+\problem{第十七章·基础解答(1)(I)}{88}
+\(P(X=-1)=0.2,P(X=1)=0.3,P(X=2)=0.5\)。求分布函数。
+\end{tcolorbox}
+\begin{solution}
+对各区间累加 \(P(X\le x)\)，得到右连续的分布函数
+\[
+F_X(x)=\begin{cases}
+0,&x<-1,\\
+0.2,&-1\le x<1,\\
+0.5,&1\le x<2,\\
+1,&x\ge2.
+\end{cases}
+\]
+\end{solution}
+
+
+\problem{第十七章·基础解答(1)(II)}{88}
+沿用 \(P(X=-1)=0.2,P(X=1)=0.3,P(X=2)=0.5\)，求 \(P(X>1/2)\)。
+\end{tcolorbox}
+\begin{solution}
+\(X>1/2\) 包含 \(X=1,2\)，故
+\(\boxed{P(X>1/2)=0.3+0.5=0.8}\)。
+\end{solution}
+
+\problem{第十七章·基础解答(1)(III)}{88}
+沿用上题分布，求 \(P(-1\le X\le2)\)。
+\end{tcolorbox}
+\begin{solution}
+三个可能取值 \(-1,1,2\) 全部属于该闭区间，
+故 \(\boxed{P(-1\le X\le2)=0.2+0.3+0.5=1}\)。
+\end{solution}
+
+\problem{第十七章·基础解答(2)(I)}{88}
+\(a>0\)，连续型 \(F_X(x)=0\ (x\le-a),\ k_1+k_2\arcsin(x/a)\ (-a<x\le a),\ 1\ (x>a)\)。求 \(k_1,k_2\)。
+\end{tcolorbox}
+\begin{solution}
+两端连续性要求 \(k_1-\pi k_2/2=0,\ k_1+\pi k_2/2=1\)。故 \(\boxed{k_1=1/2,k_2=1/\pi}\)。
+\end{solution}
+
+
+\problem{第十七章·基础解答(2)(II)}{88}
+沿用 \(a>0,\ F_X(x)=\frac12+\frac1\pi\arcsin(x/a)\)
+（\(-a<x<a\)），求 \(X\) 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+由上一问 \(k_2=1/\pi\)，在 \(-a<x<a\) 时对分布函数求导，得到
+\[
+\boxed{f_X(x)=\begin{cases}
+1/(\pi\sqrt{a^2-x^2}),&|x|<a,\\
+0,&|x|\ge a.
+\end{cases}}
+\]
+两端虽有可积奇性，但端点本身没有质量：密度从 \(-a\) 积到 \(a\) 等于 \([\arcsin(x/a)]_{-a}^{a}/\pi=1\)，分布函数在两端连续。
+\end{solution}
+
+\problem{第十七章·基础解答(2)(III)}{88}
+沿用上一题的分布函数，求 \(P(|X|<a/2)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(F_X\) 连续，
+\[
+P(|X|<a/2)=F_X(a/2)-F_X(-a/2)
+=\frac{2}{\pi}\arcsin\frac12=\boxed{\frac13}.
+\]
+\end{solution}
+
+\problem{第十七章·基础解答(3)}{88}
+指数变量 \(X\sim\operatorname{Exp}(\lambda)\) 独立观察三次，至少有一次大于3的概率为 \(26/27\)。求 \(\lambda\)。
+\end{tcolorbox}
+\begin{solution}
+\(1-(1-e^{-3\lambda})^3=26/27\)，解得 \(\boxed{\lambda=\ln(3/2)/3}\)。
+\end{solution}
+
+
+\problem{第十七章·基础解答(4)}{88}
+\(f_X(x)=3x^2\ (0<x<1)\)，其他为0；\(Y=1/X\)。求 \(F_Y,f_Y\)。
+\end{tcolorbox}
+\begin{solution}
+因 \(0<X<1\) 几乎必然成立，\(Y>1\) 几乎必然成立。
+当 \(y>1\)，
+\[
+F_Y(y)=P(X\ge1/y)=\int_{1/y}^1 3x^2\,dx=1-y^{-3}.
+\]
+因此 \(F_Y(y)\) 在 \(y\le1\) 时为零，并且在 \(y=1\) 连续，无点质量。
+求导得
+\[
+f_Y(y)=\begin{cases}3y^{-4},&y>1,\\0,&y\le1.\end{cases}
+\]
+\end{solution}
+
+
+\problem{第十七章·基础解答(5)}{88}
+\(X\sim U(0,1)\)，求 \(Y=-2\ln X\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(y\ge0\)，\(F_Y(y)=P(X\ge e^{-y/2})=1-e^{-y/2}\)。故 \(\boxed{f_Y(y)=\tfrac12e^{-y/2}\ (y>0),\ 0\ (y\le0)}\)。
+\end{solution}
+
+
+\problem{第十七章·基础解答(6)}{88}
+\(f_X(x)=1/[\pi(1+x^2)]\)，\(Y=1-\sqrt[3]{X}\)。求分布函数和密度。
+\end{tcolorbox}
+\begin{solution}
+映射递减，\(F_Y(y)=P(X\ge(1-y)^3)=\boxed{1/2+\arctan((y-1)^3)/\pi}\)，求导得 \(\boxed{f_Y(y)=3(y-1)^2/[\pi(1+(y-1)^6)]}\)。
+\end{solution}
+
+
+\problem{第十七章·综合选择(1)}{88}
+若 \(f\) 是密度，哪个必为密度？A.\(f(1-x)\)；B.\(f(x/2)\)；C.\(f(x^2)\)；D.\(f(x)^2\)。
+\end{tcolorbox}
+\begin{solution}
+A 非负，令 \(u=1-x\)，其在全轴上的积分为 \(1\)，故选 \(\boxed{\mathrm A}\)。
+对 B 令 \(u=x/2\)，其积分为 \(2\)。
+对 C、D 可同取均匀密度 \(f(x)=\tfrac12\mathbf 1_{[2,4]}(x)\)。
+此时 \(f(x^2)\) 在 \(\sqrt2\le |x|\le2\) 上等于 \(1/2\)，积分为 \(2-\sqrt2\)；
+而 \(f(x)^2\) 在 \([2,4]\) 上等于 \(1/4\)，积分为 \(1/2\)。
+\end{solution}
+
+
+\problem{第十七章·综合选择(2)}{88--89}
+\(X_1\sim N(0,1),X_2\sim N(0,2^2),X_3\sim N(5,3^2)\)，令 \(p_i=P(-2\le X_i\le2)\)，排序。
+
+A. \(p_3>p_1>p_2\)；B. \(p_1>p_3>p_2\)；
+C. \(p_1>p_2>p_3\)；D. \(p_2>p_1>p_3\)。
+\end{tcolorbox}
+\begin{solution}
+标准化后，\(p_1,p_2\) 分别是标准正态变量落在 \([-2,2]\)、\([-1,1]\) 的概率，严格有 \(p_1>p_2\)。
+由对称性，\(p_3=\Phi(7/3)-\Phi(1)\)，是标准正态变量落在 \([1,7/3]\) 的概率。
+这个区间的长度为 \(4/3\)，其上密度不超过 \(\phi(1)\)；
+\([-1,1]\) 的长度为 2，其上密度不小于 \(\phi(1)\)。
+所以 \(p_3\le(4/3)\phi(1)<2\phi(1)\le p_2\)，选 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+
+\problem{第十七章·综合选择(3)}{89}
+若密度处处 \(0\le f(x)<1\)，四个正态分布形式 A.\(N(1,\sigma^2)\)、B.\(N(\mu,1)\)、C.\(N(\mu,\sigma^2)\)、D.\(N(0,\sigma^2)\) 中哪一个可能是 \(X\) 的分布？
+\end{tcolorbox}
+\begin{solution}
+正态密度的峰值为 \(1/(\sigma\sqrt{2\pi})\)，题给密度界对正态分布等价于
+\(\sigma>1/\sqrt{2\pi}\)，与均值无关。
+B 固定 \(\sigma=1\)，对任意 \(\mu\) 均满足。
+但原印问“可能”，其余三类也都可取 \(\sigma=2\) 得到满足条件的分布；
+在各自所列参数未受限制时，只有 B 能保证满足。
+按“可能”的字面，四项均有实例；按“哪类对任意允许参数均满足”解释才单选 B。
+\end{solution}
+
+
+\problem{第十七章·综合填空(1)}{89}
+设随机变量 \(X\sim N(\mu,\sigma^2)\)，\(\sigma>0\)，
+\((x_0,y_0)\) 为其\textbf{分布函数}曲线 \(y=F(x)\) 的拐点，
+求 \(x_0\) 和 \(y_0\)。
+\end{tcolorbox}
+\begin{solution}
+设正态密度为
+\[
+\varphi_{\mu,\sigma}(x)=\frac{1}{\sigma\sqrt{2\pi}}
+e^{-(x-\mu)^2/(2\sigma^2)}.
+\]
+因 \(F'(x)=\varphi_{\mu,\sigma}(x)>0\)，故
+\[
+F''(x)=\varphi_{\mu,\sigma}'(x)
+=-\frac{x-\mu}{\sigma^2}\varphi_{\mu,\sigma}(x).
+\]
+于是 \(F''\) 在 \(x=\mu\) 由正变负，分布函数曲线有\emph{唯一}拐点；
+对称性给 \(F(\mu)=1/2\)。故
+\(\boxed{x_0=\mu,\quad y_0=\tfrac12}\)。
+\textbf{辨误：}正态\emph{密度}曲线的拐点为 \(\mu\pm\sigma\) 两处，
+但本题问的是\emph{分布函数}曲线，不能混淆。
+\end{solution}
+
+\problem{第十七章·综合填空(2)}{89}
+\(X\sim N(\mu,\sigma^2)\)，求 \(F(\mu-x\sigma)+F(\mu+x\sigma)\)。
+\end{tcolorbox}
+\begin{solution}
+标准化为 \(\Phi(-x)+\Phi(x)=\boxed1\)。
+\end{solution}
+
+
+\problem{第十七章·综合填空(3)}{89}
+\(X\sim\operatorname{Poisson}(\lambda)\) 且 \(P(X=1)=P(X=2)\)，求 \(P(X>1)\)。
+\end{tcolorbox}
+\begin{solution}
+按 Poisson 分布的常规定义 \(\lambda>0\)，题设给
+\(e^{-\lambda}\lambda=e^{-\lambda}\lambda^2/2\)，消去正因子后得 \(\lambda=2\)。于是
+\[
+P(X>1)=1-P(X=0)-P(X=1)=\boxed{1-3e^{-2}}.
+\]
+若采用允许 \(\lambda=0\) 的扩展定义，常量 \(X=0\) 也满足题设等式，此时概率为0。
+\end{solution}
+
+
+\problem{第十七章·综合填空(4)}{89}
+伯努利试验每次成功率 \(3/4\)，\(X\) 为首次成功次数。求 \(\sum_{n=1}^\infty P(X=2n)\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(q=1/4,p=3/4\)，和为 \(\sum_{n\ge1}pq^{2n-1}=pq/(1-q^2)=\boxed{1/5}\)。
+\end{solution}
+
+
+\problem{第十七章·综合填空(5)}{89}
+\(P(X=k)=a e^{-2}/k!\ (k=0,1,2,\dots)\)，求 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+归一化给 \(ae^{-2}\sum_{k\ge0}1/k!=ae^{-1}=1\)，故 \(\boxed{a=e}\)。
+\end{solution}
+
+
+\problem{第十七章·综合填空(6)}{89}
+\(X\sim N(0,\sigma^2)\)，\(0<a<b\)。求使 \(P(a<X<b)\) 最大的 \(\sigma^2\)。
+\end{tcolorbox}
+\begin{solution}
+标准化后记 \(g(\sigma)=\Phi(b/\sigma)-\Phi(a/\sigma)\)，其中 \(0<a<b\)。
+\[
+g'(\sigma)=\frac{a\phi(a/\sigma)-b\phi(b/\sigma)}{\sigma^2}.
+\]
+因为 \(a\phi(a/\sigma)>0\)，导数符号由
+\(1-\frac ba\exp[-(b^2-a^2)/(2\sigma^2)]\) 决定。后式严格递减，由1降至 \(1-b/a<0\)，恰有一个零点。因此该点给出全局最大值。解方程得
+\(\boxed{\sigma^2=(b^2-a^2)/(2\ln(b/a))}\)。
+\end{solution}
+
+
+\problem{第十七章·综合填空(7)}{89}
+\(X\sim\operatorname{Exp}(1)\)，\(k>0\)。求 \(P(X\le k+1\mid X>k)\)。
+\end{tcolorbox}
+\begin{solution}
+在条件 \(X>k\) 下，\(\{X\le k+1\}\) 的补事件为 \(\{X>k+1\}\)。
+后者蕴含 \(X>k\)，故由指数分布尾概率
+\[
+P(X\le k+1\mid X>k)
+=1-\frac{P(X>k+1)}{P(X>k)}
+=1-\frac{e^{-(k+1)}}{e^{-k}}
+=\boxed{1-e^{-1}}.
+\]
+\end{solution}
+
+
+\problem{第十七章·综合解答(1)}{89}
+\(X\sim\operatorname{Exp}(2)\)，\(Y=1-e^{-2X}\)。求 \(F_Y,f_Y\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(0\le y<1\)，\(F_Y(y)=P(X\le-\ln(1-y)/2)=y\)。故 \(\boxed{Y\sim U(0,1)}\)，分布函数在 \(y\le0\) 为零，在 \(0<y<1\) 为 \(y\)，在 \(y\ge1\) 为 1；
+密度可取在 \((0,1)\) 上为 1、在其余处为零。
+\end{solution}
+
+
+\problem{第十七章·综合解答(2)}{89}
+设连续型随机变量 \(X\) 的概率密度为 \(f(x)\)，
+求 \(Y=\sin X\) 的分布函数和概率密度。
+\end{tcolorbox}
+\begin{solution}
+记 \(t=\arcsin y\in(-\pi/2,\pi/2)\)。
+由于每个周期 \(I_k=[2k\pi-\pi/2,\,2k\pi+3\pi/2]\) 内
+\(\sin x\le y\) 的部分恰为
+\([2k\pi-\pi/2,\,2k\pi+t]\cup[(2k+1)\pi-t,\,2k\pi+3\pi/2]\)，
+而这些周期分割整条实轴，故
+\[
+F_Y(y)=\begin{cases}
+0,&y\le-1,\\
+H(y),&-1<y<1,\\
+1,&y\ge1,
+\end{cases}
+\]
+其中
+\[
+\begin{aligned}
+H(y)=\sum_{k\in\mathbb Z}\Bigg(&
+\int_{2k\pi-\pi/2}^{2k\pi+\arcsin y} f(x)\,\mathrm dx\\
+&+\int_{(2k+1)\pi-\arcsin y}^{2k\pi+3\pi/2}f(x)\,\mathrm dx
+\Bigg).
+\end{aligned}
+\]
+由于 \(X\) 有密度，\(\Pr(Y=\pm1)=0\)。
+对 \(-1<y<1\)，\(\sin x=y\) 的全部原像为
+\(x=2k\pi+\arcsin y\) 与 \(x=(2k+1)\pi-\arcsin y\)，
+各分支雅可比绝对值均为 \(\sqrt{1-y^2}\)。
+因此对几乎处处的 \(y\in(-1,1)\)，
+\[
+\boxed{f_Y(y)=\frac{1}{\sqrt{1-y^2}}
+\sum_{k\in\mathbb Z}
+\left[f(2k\pi+\arcsin y)+f((2k+1)\pi-\arcsin y)\right]}.
+\]
+在 \(|y|\ge1\) 可取 \(f_Y(y)=0\)；端点密度值无关紧要。
+以上级数非负，按测度变换成立，允许在零测集上取无穷值；
+未对原题额外假设 \(X\) 的支持集或密度周期性。
+\end{solution}
+
+\problem{第十七章·综合解答(3)}{89}
+\(f_X(x)=\phi(x)\ (x\le0),\ e^{-2x}\ (x>0)\)，\(\phi\) 为标准正态密度；令 \(Y=X^2\)，求 \(F_Y,f_Y\)。
+\end{tcolorbox}
+\begin{solution}
+两半轴上原密度的积分各为 \(1/2\)。对 \(y>0\)，
+\[
+\begin{aligned}
+F_Y(y)&=P(-\sqrt y\le X\le\sqrt y)\\
+&=\int_{-\sqrt y}^{0}\phi(x)\,\mathrm dx+\int_0^{\sqrt y}e^{-2x}\,\mathrm dx
+=\Phi(\sqrt y)-\tfrac12 e^{-2\sqrt y}.
+\end{aligned}
+\]
+对 \(y\le0\)，\(F_Y(y)=0\)，且右极限为0，故 \(y=0\) 没有点质量。由链式法则，密度为
+\[
+\boxed{f_Y(y)=\begin{cases}
+\bigl[\phi(\sqrt y)+e^{-2\sqrt y}\bigr]/(2\sqrt y),&y>0,\\
+0,&y\le0.
+\end{cases}}
+\]
+\end{solution}
+
+
+\problem{第十七章·拓展解答（原印无编号）}{89}
+\(f_X(x)=1-|x|\ (-1<x<1)\)，其余为0；求 \(Y=X^2+1\) 的分布函数与密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(1\le y<2\)，令 \(r=\sqrt{y-1}\)，有 \(F_Y(y)=2\int_0^r(1-x)dx=2\sqrt{y-1}-(y-1)\)，在 \(y<1\) 为0，在 \(y\ge2\) 为1。故 \(\boxed{f_Y(y)=1/\sqrt{y-1}-1\ (1<y<2)}\)，其余为0。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/02-随机变量及其分布87-89.tex

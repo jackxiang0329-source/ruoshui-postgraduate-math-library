@@ -1,0 +1,550 @@
+% >>> SOURCE chapters/概率论与数理统计/127-第一章随机事件概率强化选择2至8物理126页.tex
+\section{概率论与数理统计第一章：随机事件和概率·强化选择2—8（原PDF物理126页、书内121页）}
+\problem{概率论与数理统计·第一章·强化训练·选择(1)}{126}
+射击三次，\(A_i\) 表示第 \(i\) 次命中（\(i=1,2,3\)）。下列哪个事件表示至少命中一次？
+\begin{enumerate}[label=(\Alph*)]
+\item \(\bigl((A_1\cup A_2\cup A_3)\setminus A_1A_2\setminus A_1A_3\setminus A_2A_3\bigr)\cup A_1A_2A_3\)
+\item \(A_1\cup(A_2\setminus A_1)\cup(A_3\setminus A_1\setminus A_2)\)
+\item \(A_1\overline A_2\overline A_3\cup\overline A_1 A_2\overline A_3\cup\overline A_1\overline A_2 A_3\)
+\item \(\Omega\setminus\overline{A_1A_2A_3}\)
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+按首次命中的时刻分解。首次命中可能在第 \(1\) 次、第 \(2\) 次或第 \(3\) 次，对应互不相容的事件
+\(A_1,\ \overline A_1 A_2,\ \overline A_1\overline A_2 A_3\)。
+这三个事件的并等于 \(A_1\cup A_2\cup A_3\)，即 (B)。
+(A) 包括恰中一次和三次全中，(C) 只有恰中一次，(D) 只有三次全中。
+因此选 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(2)}{126}
+设事件 $A,B$ 满足 $P(B\mid A)=1$，则（　）。
+(A) $A$ 是必然事件；(B) $P(B\mid\overline A)=0$；(C) $A$ 包含事件 $B$；(D) $P(A-B)=0$。
+\end{tcolorbox}
+\begin{solution}
+由条件概率定义，\(P(A)>0\) 且 \(P(A\cap B)=P(A)\)，
+故 \(P(A-B)=P(A)-P(A\cap B)=0\)，选 \(\boxed{\mathrm D}\)。
+例如在四个等可能的样本点中取 \(A=\{1\},B=\{1,2\}\)。
+这时 \(P(B\mid A)=1\)，但 \(P(A)=1/4\)、\(P(B\mid\overline A)=1/3\)，且 \(A\) 不包含 \(B\)。
+同一反例排除 A、B、C。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(3)}{126}
+设事件 $A,B$ 满足 $P(A)=\frac23$、$P(B)=\frac12$、$P(AB)=\frac13$，则二者之间的关系为（　）。
+(A) $A$ 包含 $B$；(B) $A$ 与 $B$ 相互独立；(C) $A$ 与 $B$ 相互对立；(D) $A$ 与 $B$ 互不相容。
+\end{tcolorbox}
+\begin{solution}
+$P(A)P(B)=\frac23\cdot\frac12=\frac13=P(A\cap B)$，
+所以按定义 $A,B$ 相互独立。
+若 $A\supseteq B$，则 $P(A\cap B)=P(B)=\frac12$，与已知值矛盾。
+又因 $P(A\cap B)>0$，两事件既不互斥也不互为对立事件。
+故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(4)}{126}
+设事件 $A,B$ 互不相容，则（　）。
+(A) $P(\overline{AB})=0$；(B) $P(AB)=P(A)P(B)$；
+(C) $P(A)=1-P(B)$；(D) $P(\overline A\cup\overline B)=1$。
+\end{tcolorbox}
+\begin{solution}
+由于 $A\cap B=\varnothing$，由德摩根律得
+$\overline A\cup\overline B=\overline{A\cap B}=\Omega$，故 (D) 必成立。
+同理 $P(\overline{AB})=1$，排除 (A)。
+若 $\Omega$ 由三个等可能样本点组成，取 $A=\{1\}, B=\{2\}$，
+则 $P(AB)=0\ne P(A)P(B)=1/9$，且 $P(A)=1/3\ne1-P(B)=2/3$，
+所以 (B)、(C) 均不必成立。故选 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(5)}{126}
+设事件 $A,B$ 满足 $0<P(A)<1$、$0<P(B)<1$，且 $P(B\mid A)=P(B\mid\overline A)$，则必有（　）。
+(A) $P(A\mid B)=P(\overline A\mid B)$；
+(B) $P(A\mid B)\ne P(\overline A\mid B)$；
+(C) $P(AB)=P(A)P(B)$；
+(D) $P(AB)\ne P(A)P(B)$。
+\end{tcolorbox}
+\begin{solution}
+设两个相等的条件概率为 $q$。由全概率公式 $P(B)=qP(A)+qP(\overline A)=q$，故 $P(B\mid A)=P(B)$，进而 $P(AB)=P(A)P(B)$。选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(6)}{126}
+设 $A,B,C$ 为随机事件，满足 $P(A\cup B)=P(A)+P(B)$、$0<P(C)<1$。下列结论中\textbf{不一定正确}的是（　）。
+(A) $P(A\cup B\mid C)=P(A\mid C)+P(B\mid C)$；
+(B) $P(A\cup B\mid\overline C)=P(A\mid\overline C)+P(B\mid\overline C)$；
+(C) $P(AC\cup BC)=P(AC)+P(BC)$；
+(D) $A,B$ 互不相容。
+\end{tcolorbox}
+\begin{solution}
+由加法公式，\(P(A\cap B)=P(A)+P(B)-P(A\cup B)=0\)。
+所以 \(P(A\cap B\cap C)=P(A\cap B\cap\overline C)=0\)。
+除以正的 \(P(C)\) 或 \(P(\overline C)\) 后，对相应条件概率应用加法公式，得 A、B。
+又 \(AC\cap BC=A\cap B\cap C\)，直接应用加法公式得 C。
+为检验 D，在 \([0,1]\) 上取均匀分布并令
+\(A=[0,1/2],\ B=[1/2,1],\ C=[0,1/4]\)。
+此时 \(A\cap B=\{1/2\}\) 非空、概率却为零，且 \(0<P(C)<1\)，满足题设而 \(A,B\) 不互斥。
+故选 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(7)}{126}
+某人向同一目标独立重复射击，每次命中的概率均为 $p$（$0<p<1$）。求他第5次射击恰好第2次命中目标的概率，选项为
+(A) $4p(1-p)^3$；(B) $24p(1-p)^3$；(C) $4p^2(1-p)^3$；(D) $24p^2(1-p)^3$。
+\end{tcolorbox}
+\begin{solution}
+第五次必须命中，前四次恰好一次命中、三次未命中。前四次首个命中位置有 $\binom41=4$ 种，因此概率 $\binom41p(1-p)^3\cdot p=\boxed{4p^2(1-p)^3}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(8)}{126}
+设事件 $A,B$ 满足 $P(B)=0.6$、$P(A\mid B)=0.5$，求 $P(A\cup\overline B)$。
+(A) $0.1$；(B) $0.3$；(C) $0.5$；(D) $0.7$。
+\end{tcolorbox}
+\begin{solution}
+$P(A\cap B)=P(A\mid B)P(B)=0.5\cdot0.6=0.3$。集合 $A\cup\overline B$ 的补集为 $\overline A\cap B$，概率 $P(B)-P(A\cap B)=0.3$，故所求 $1-0.3=\boxed{0.7}$，选D。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/127-第一章随机事件概率强化选择2至8物理126页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/128-第一章强化选择9至15填空16至20物理127页.tex
+\section{概率论与数理统计第一章：强化选择9—15及填空16—20（PDF物理127页，书内122页）}
+\problem{概率论与数理统计·第一章·强化训练·选择(9)}{127}
+设10件产品中有4件不合格品，从中任取2件，已知所取2件产品中有1件是不合格品，则另1件也是不合格品的概率是（　）。（A）$\frac12$；（B）$\frac23$；（C）$\frac15$；（D）$\frac25$。
+\end{tcolorbox}
+\begin{solution}
+将题给信息理解为两件中至少有一件不合格。共有 $\binom{10}{2}-\binom62=30$ 种等可能的合格条件样本，其中两件均不合格有 $\binom42=6$ 种。所以所求条件概率为 $\boxed{6/30=1/5}$，选C。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(10)}{127}
+口袋中有10个球，其中6个红球、4个白球。每次不放回地任取一球，共取两次。若取出的两个球中有1个是白球，则两个都是白球的概率为（　）。（A）$\frac13$；（B）$\frac14$；（C）$\frac15$；（D）$\frac16$。
+\end{tcolorbox}
+\begin{solution}
+题中的“有 1 个是白球”按至少有一个白球理解。
+无放回任取两个球时，每个无序球对等可能，满足该条件的球对数为
+\(\binom{10}2-\binom62=30\)，其中两白的球对数为 \(\binom42=6\)。
+所以 \(\boxed{P(\text{两白}\mid\text{至少一白})=1/5}\)，选 C。
+若信息是明确知道第一个球白，则只有一次从余下九球中抽取，条件概率为 \(3/9=1/3\)。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(11)}{127}
+设 $X,Y$ 为连续型随机变量，$P\{X\le0\}=\frac14$、$P\{Y\le0\}=\frac12$、$P\{\max(X,Y)>0\}=\frac34$，求 $P\{XY\le0\}$。（A）$\frac14$；（B）$\frac13$；（C）$\frac12$；（D）$\frac34$。
+\end{tcolorbox}
+\begin{solution}
+由第三个条件，$P\{X\le0,Y\le0\}=\frac14$。连续型变量在0的概率为0；事件 $XY\le0$ 除零测集外为 $\{X\le0,Y>0\}\cup\{X>0,Y\le0\}$。故概率为 $(\frac14-\frac14)+(\frac12-\frac14)=\boxed{\frac14}$，选A。无需假设独立。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(12)}{127}
+设 $A,B,C$ 是三个随机事件，$P(ABC)=0$，且 $0<P(A),P(B),P(C)<1$。下列结论正确的是（　）。
+（A）$P(ABC)=P(A)P(B)P(C)$；
+（B）$P(A\cup B\cup C)=P(A)+P(B)+P(C)$；
+（C）$P(A\cup B\mid C)=P(A\mid C)+P(B\mid C)$；
+（D）$P(A\cup B\mid\overline C)=P(A\mid\overline C)+P(B\mid\overline C)$。
+\end{tcolorbox}
+\begin{solution}
+因为 $P(ABC)=0$ 且 $P(C)>0$，有 $P(A\cap B\mid C)=0$。
+对条件概率应用并集公式，得
+$P(A\cup B\mid C)=P(A\mid C)+P(B\mid C)$，即 (C)。
+(A) 的右端严格为正，左端为零。
+在三个等可能样本点上取 $A=B=\{1\}$、$C=\{2\}$，满足题设。
+此时 $P(A\cup B\cup C)=2/3$，而三个概率之和为 $1$，排除 (B)。
+在 $\overline C=\{1,3\}$ 下，(D) 左端为 $1/2$，右端为 $1$，排除 (D)。
+因此选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(13)}{127}
+以下结论错误的是（　）。
+（A）若 $0<P(B)<1$，且 $P(A\mid B)+P(\overline A\mid\overline B)=1$，则 $A,B$ 相互独立；
+（B）若 $P(A)>0$、$P(B\mid A)=1$，则 $P(A-B)=0$；
+（C）$(A-B)\cup B=A\cup B$；
+（D）若事件 $A,B$ 同时发生时事件 $C$ 必发生，则 $P(C)<P(A)+P(B)-1$。
+\end{tcolorbox}
+\begin{solution}
+A等价于 $P(A\mid B)=P(A\mid\overline B)$，由全概率公式得独立；B由条件概率定义成立；C由集合恒等式成立。D中 $A\cap B\subseteq C$，故 $P(C)\ge P(A\cap B)\ge P(A)+P(B)-1$，方向与原结论相反。因此错误的是 $\boxed{\mathrm D}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(14)}{127}
+设 $P(B)>0$，事件 $A_1,A_2$ 互不相容。下列各式中不一定正确的是（　）。
+（A）$P(A_1A_2\mid B)=0$；
+（B）$P(A_1\cup A_2\mid B)=P(A_1\mid B)+P(A_2\mid B)$；
+（C）$P(\overline{A_1}\,\overline{A_2}\mid B)=1$；
+（D）$P(\overline{A_1}\cup\overline{A_2}\mid B)=1$。
+\end{tcolorbox}
+\begin{solution}
+互不相容说明 $A_1\cap A_2=\varnothing$，故A、B由条件加法公式成立；De Morgan律 $\overline{A_1}\cup\overline{A_2}=\Omega$，故D成立。但 $\overline{A_1}\cap\overline{A_2}=\overline{A_1\cup A_2}$，当条件于 $B$ 时未必必然发生，所以选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·选择(15)}{127}
+设 $A,B$ 满足 $P(A\mid B)=P(B\mid A)=\frac23$，$P(\overline A)=\frac34$。下列哪项成立？
+（A）$A,B$ 不独立且 $P(A\cup B)=\frac13$；
+（B）$A,B$ 不独立且 $P(A\cup B)=\frac23$；
+（C）$A,B$ 独立且 $P(A\cup B)=\frac14$；
+（D）$A,B$ 独立且 $P(A\cup B)=\frac34$。
+\end{tcolorbox}
+\begin{solution}
+$P(A)=\frac14$，从 $P(B\mid A)=\frac23$ 得 $P(AB)=\frac16$；由 $P(A\mid B)=\frac23$ 得 $P(B)=\frac14$。于是 $P(A\cup B)=\frac14+\frac14-\frac16=\boxed{\frac13}$，且 $P(AB)=\frac16\ne \frac1{16}=P(A)P(B)$，故不独立，选A。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(16)}{127}
+10张彩票中有3张有奖，现已卖出1张。在余下的9张彩票中任取2张，发现均没有奖，则已经卖出的那张彩票有奖的概率为\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+记 $H$ 为已售出的彩票有奖，$E$ 为余下9张抽出的2张均无奖。$P(H)=3/10$，$P(E\mid H)=\binom72/\binom92$，$P(E\mid\overline H)=\binom62/\binom92$。由Bayes公式
+$P(H\mid E)=\frac{(3/10)\binom72}{(3/10)\binom72+(7/10)\binom62}=\boxed{\frac38}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(17)}{127}
+有5封信投入4个信箱，假设每封信独立且等可能地投向任一信箱，求有一个信箱恰有3封信的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+总投法为 $4^5$。先选有3封信的信箱4种，选其3封信 $\binom53$ 种，剩下2封信只能投向其他3个信箱，各有3种选择。不会出现两个各有3封信的信箱，故无重复计数。所求为 $\boxed{4\binom53 3^2/4^5=45/128}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(18)}{127}
+一批产品中一、二、三等品分别占 $60\%,30\%,10\%$。从中随机取出一件，已知不是三等品，求所取产品为一等品的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+由条件概率定义，$\boxed{P(\text{一等}\mid\text{非三等})=\frac{0.6}{0.6+0.3}=\frac23}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(19)}{127}
+工厂 $A,B$ 的次品率分别为 $1\%$ 和 $2\%$，混合批次中两厂产品分别占 $60\%,40\%$。随机抽得一件次品，求它属于 $A$ 厂的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+由全概率公式与Bayes公式，
+$P(A\mid D)=\frac{P(D\mid A)P(A)}{P(D\mid A)P(A)+P(D\mid B)P(B)}
+=\frac{0.01\cdot0.6}{0.01\cdot0.6+0.02\cdot0.4}=\boxed{\frac37}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(20)}{127}
+设 $A,B$ 为两个随机事件，$P(A)=0.6$ 且 $P(B\mid\overline A)=0.5$，求 $P(\overline A\,\overline B)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+$P(\overline A)=1-0.6=0.4$，故 $P(\overline A\cap\overline B)=P(\overline B\mid\overline A)P(\overline A)=(1-0.5)0.4=\boxed{0.2}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/128-第一章强化选择9至15填空16至20物理127页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/129-第一章强化填空21至28解答29至35物理128至129页.tex
+\section{概率论与数理统计第一章：强化填空21—28及解答29—35（原PDF物理128—129页）}
+\problem{概率论与数理统计·第一章·强化训练·填空(21)}{128}
+袋中有 $a$ 个白球、$b$ 个黑球，每次摸一球且摸后放回，重复 $n$ 次。已知摸到白球 $k$ 次时，某事件 $B$ 发生的条件概率为 $k/n$，求 $P(B)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+设 $K$ 为 $n$ 次中摸到白球的次数，其中 $n\ge1$、$a+b>0$。
+对 $\{K=k\}$ 的分割使用全概率公式，仅对概率为正的项取条件概率。
+因此 $P(B)=\sum_{k:\,P(K=k)>0}(k/n)P(K=k)=\mathbb E(K)/n$。
+若 $I_j$ 为第 $j$ 次摸到白球的指标，则 $K=\sum_{j=1}^n I_j$，
+且放回抽样使每次均有 $\mathbb E(I_j)=a/(a+b)$。
+所以 $\boxed{P(B)=a/(a+b)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(22)}{128}
+设事件 $A,B$ 相互独立，$P(A\cup B)=\frac89$，且事件 $A$ 发生而 $B$ 不发生的概率等于 $B$ 发生而 $A$ 不发生的概率。求 $P(A)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+令 $p=P(A)$、$q=P(B)$。相互独立与题给相等条件说明 $p(1-q)=q(1-p)$，即 $p=q$。于是
+$1-(1-p)^2=P(A\cup B)=8/9$，故 $(1-p)^2=1/9$。由 $0\le p\le1$ 得 $\boxed{p=2/3}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(23)}{128}
+设事件 $A,B,C$ 两两独立，三个事件不能同时发生，且它们发生的概率相等。求 $P(A\cup B\cup C)$ 的最大值\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+令公共概率为 $p$。两两独立使每个二重交集的概率为 $p^2$，三重交集概率为0。容斥公式
+$P(A\cup B\cup C)=3p-3p^2=\frac34-3(p-\frac12)^2\le\frac34$。
+该上界可取到：在四个等可能样本点上令 $A=\{1,2\},B=\{1,3\},C=\{2,3\}$，每个概率均为$1/2$，每对交集概率$1/4$、三重交集空。故 $\boxed{3/4}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(24)}{128}
+事件 $A,B$ 相互独立，$P(A)=a$、$P(B)=b$。若事件 $C$ 发生必然导致 $A$ 与 $B$ 同时发生，求 $A,B,C$ 都不发生的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+已知 $C\subseteq A\cap B$，故 $\overline A\cap\overline B\subseteq\overline C$。三者都不发生的事件等于 $\overline A\cap\overline B$。由独立性，
+$\boxed{P(\overline A\,\overline B\,\overline C)=P(\overline A)P(\overline B)=(1-a)(1-b)}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(25)}{128}
+随机事件 $A,B,C$ 满足 $P(A\mid B)+P(\overline A\mid\overline B)=1$，且 $P(A\overline B)=P(\overline A B)=\frac14$、$C=A\cup B$。求 $P(AB\mid C)$\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+条件概率等式说明 $P(A\mid B)=P(A\mid\overline B)$，由全概率公式得 $A,B$ 独立。令 $p=P(A)$、$q=P(B)$，则 $p(1-q)=q(1-p)=1/4$。前两式之差得 $p=q$，进而 $p(1-p)=1/4$，所以 $p=q=1/2$。$P(AB)=1/4$，$P(C)=3/4$，故 $\boxed{P(AB\mid C)=1/3}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(26)}{128}
+设 $A,B,C$ 是三个随机事件，且 $P(A)=P(B)=P(C)=\frac14$、$P(AB)=P(CB)=0$、$P(AC)=\frac18$。求三个事件至少有一个发生的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+三重交集包含于 $AB$，故 $P(ABC)=0$。利用容斥公式：
+\[
+P(A\cup B\cup C)=3\cdot\frac14-\bigl(0+0+\frac18\bigr)+0=\boxed{\frac58}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(27)}{128}
+从区间 $[0,1]$ 中独立且均匀地随机取两个数，求其乘积大于 $\frac14$、其和小于 $\frac54$ 的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+设两数为 $X,Y$，其联合分布在单位正方形上均匀。
+对于 $x>0$，目标条件为 $1/(4x)<y<5/4-x$，并要求 $0\le y\le1$。
+下界小于上界等价于 $4x^2-5x+1=(4x-1)(x-1)<0$，
+故 $x\in(1/4,1)$。在这个区间，上界小于 $1$、下界大于 $0$，纵截面无须再截断。
+因此概率为
+\[
+\int_{1/4}^{1}\left(\frac54-x-\frac1{4x}\right)\,dx
+=\left[\frac54x-\frac{x^2}{2}-\frac14\ln x\right]_{1/4}^{1}
+=\boxed{\frac{15}{32}-\frac12\ln 2}.
+\]
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·填空(28)}{128}
+某枪手进行独立重复射击，已知3次射击中至少有1次命中目标的概率为 $0.973$。求直到第5次射击才第2次命中目标的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+设每次命中概率为 $p$。由 $1-(1-p)^3=0.973$ 得 $1-p=0.3$、$p=0.7$。前四次恰好命中一次、第五次命中，其概率为
+$\binom41p(1-p)^3p=4(0.7)^2(0.3)^3=\boxed{0.05292}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(29)(1))}{128}
+甲、乙同时射击，甲命中目标的概率为80%、乙为70%，两人是否命中相互独立。求甲、乙两人都击中的概率。
+\end{tcolorbox}
+\begin{solution}
+由独立性，$P(\text{甲中且乙中})=0.8\cdot0.7=\boxed{0.56}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(29)(2))}{128}
+沿用第29题条件，求甲、乙至少有一人击中的概率。
+\end{tcolorbox}
+\begin{solution}
+对立事件为两人都没击中，概率 $(1-0.8)(1-0.7)=0.06$，故 $\boxed{1-0.06=0.94}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(29)(3))}{128}
+沿用第29题条件，求甲、乙恰有一人击中的概率。
+\end{tcolorbox}
+\begin{solution}
+事件互斥分成甲中乙不中及甲不中乙中两种：
+$0.8(1-0.7)+(1-0.8)0.7=0.24+0.14=\boxed{0.38}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(29)(4))}{128}
+沿用第29题条件，求甲、乙两人都没有击中的概率。
+\end{tcolorbox}
+\begin{solution}
+独立性给出 $P(\text{甲不中且乙不中})=0.2\cdot0.3=\boxed{0.06}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(30)}{128}
+从10到99的全部两位整数中等可能任取一个，求这个整数能被2或3整除的概率。
+\end{tcolorbox}
+\begin{solution}
+样本数为90。能被2整除的两位数45个，被3整除的30个，既能被2又能被3整除（即被6整除）的15个。因此满足条件的数为 $45+30-15=60$ 个，所求概率 $\boxed{60/90=2/3}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(31)}{128}
+10件产品中有5件一级品、3件二级品和2件次品，依次不放回地抽取。求在第一次抽到二级品之前抽到一级品的概率。
+\end{tcolorbox}
+\begin{solution}
+将十件产品逐一编号。不放回等可能抽取可视为将十件产品等可能地排列。
+删除两件次品后，任意一组八件产品的相对排列对应
+$\binom{10}{2}\,2!$ 个完整排列，所以八件非次品的相对顺序也等可能。
+在二级品之前已经抽到一级品，当且仅当八件非次品中的第一件是一级品。
+八件中的任一件成为第一件的概率均为 $1/8$，其中有五件一级品，
+故所求概率为 $\boxed{5/8}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(32)}{128}
+甲、乙两人轮流投篮，甲先投，甲每轮只投篮1次，乙每轮投篮2次，先投中者胜。甲、乙每次投篮命中率分别为 $p,0.5$，且每次命中与否相互独立。求何时两人获胜概率相同。
+\end{tcolorbox}
+\begin{solution}
+以甲投一次、乙在甲失手后最多投两次为一轮。记 \(q=(1-p)/4\)。
+一轮内甲胜、乙胜、无人获胜的概率分别为 \(p,\ 3(1-p)/4,\ q\)。
+各次投篮相互独立，故前 \(k\) 轮均未分出胜负、第 \(k+1\) 轮由甲获胜的概率为 \(q^kp\)，
+相应由乙获胜的概率为 \(q^k3(1-p)/4\)。
+因 \(0\le q\le1/4\)，无限轮均无人获胜的概率为零。
+求和后两胜率分别为 \(p/(1-q)\) 与 \(3(1-p)/[4(1-q)]\)。
+二者相等当且仅当 \(p=3(1-p)/4\)，即 \(\boxed{p=3/7}\)。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(33)}{128}
+某彩票每周开奖一次，每次提供十万分之一的中奖机会，且各周开奖相互独立。某彩民每周购买一张彩票，持续10年（每年52周），求10年间从未中奖的概率。
+\end{tcolorbox}
+\begin{solution}
+10年共 $10\cdot52=520$ 次独立开奖，每次未中奖概率为 $1-10^{-5}$。故所求精确概率 $\boxed{(1-10^{-5})^{520}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(34)(1))}{128}
+一批每箱24只装的玻璃器皿，每箱至多有2只残品；含0、1、2只残品的箱分别占80%、15%、5%。随机取一箱，从中随机不放回抽验4只，未发现残品则通过验收。求一次通过验收的概率。
+\end{tcolorbox}
+\begin{solution}
+记 $D$ 为箱内残品数，$E$ 为抽4只均无残品。按 $D=0,1,2$ 分类，$P(E\mid D=d)=\binom{24-d}{4}/\binom{24}{4}$。所以
+\[
+P(E)=\frac45+\frac3{20}\frac{\binom{23}4}{\binom{24}4}
+ +\frac1{20}\frac{\binom{22}4}{\binom{24}4}
+=\boxed{\frac{331}{345}}.
+\]
+计算用 $\binom{23}4/\binom{24}4=5/6$，$\binom{22}4/\binom{24}4=95/138$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(34)(2))}{128}
+沿用第34题箱装玻璃器皿的条件，求通过验收的箱中确实无残品的概率。
+\end{tcolorbox}
+\begin{solution}
+利用Bayes公式，$P(D=0\mid E)=P(E\mid D=0)P(D=0)/P(E)$，故
+$\boxed{P(D=0\mid E)=\frac{4/5}{331/345}=\frac{276}{331}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·强化训练·解答(35)}{128}
+某学生想借《张宇高等数学18讲》，决定到3个图书馆去借。对任意一个图书馆，有这本书的概率为 $0.5$；如果有书，能借到的概率也为 $0.5$。假设三个图书馆采购、出借图书相互独立，求该学生能借到这本书的概率。（题干跨原PDF物理128—129页。）
+\end{tcolorbox}
+\begin{solution}
+在一个图书馆成功借到书的概率为 $\frac12\cdot\frac12=\frac14$。三个图书馆的相关事件互相独立，所以至少从一个图书馆借到书的概率为
+$\boxed{1-(1-\frac14)^3=1-(\frac34)^3=\frac{37}{64}}$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/129-第一章强化填空21至28解答29至35物理128至129页.tex
+
+
+% >>> SOURCE chapters/概率论与数理统计/130-第一章巩固选择1至6填空7解答8至10物理129至130页.tex
+\section{概率论与数理统计第一章巩固提高：选择1—6、填空7、解答8—10（PDF物理129—130页）}
+\problem{概率论与数理统计·第一章·巩固提高·选择(1)}{129}
+一家电子设备制造厂所用元件来自三家元件厂，历史数据如下：制造厂1的次品率0.02、供货份额0.15；制造厂2的次品率0.01、供货份额0.80；制造厂3的次品率0.03、供货份额0.05。三厂元件混合放置，随机取一只发现是次品，最可能来自哪家？（A）厂1；（B）厂2；（C）厂3；（D）无法判断。
+\end{tcolorbox}
+\begin{solution}
+用Bayes公式，各厂与抽得次品这一联合事件的概率分别为
+$0.15\cdot0.02=0.003$、$0.80\cdot0.01=0.008$、$0.05\cdot0.03=0.0015$。三个后验概率有相同正分母（次品总概率0.0125），以厂2分子最大，故 $\boxed{\text{厂2，选B}}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·选择(2)}{129}
+设事件 $A,B,C$ 两两独立且 $P(A)=P(B)=P(C)$，$ABC$ 为不可能事件，求 $P(\overline A\,\overline B\,\overline C)$ 的最小值。（A）$\frac1{16}$；（B）$\frac18$；（C）$\frac14$；（D）$\frac12$。
+\end{tcolorbox}
+\begin{solution}
+令 $p=P(A)=P(B)=P(C)$，两两独立使各二重交集概率为 $p^2$，三重交集概率为0。容斥得
+\[
+P(\overline A\,\overline B\,\overline C)=1-3p+3p^2=3(p-\tfrac12)^2+\tfrac14\ge\tfrac14.
+\]
+取四个等可能样本点，并令 $A=\{1,2\},B=\{1,3\},C=\{2,3\}$，三事件两两独立且三重交集空，达到下界。故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·选择(3)}{129}
+已知 $P(A)=\frac25$、$P(B)=\frac35$，求 $P(B\mid\overline A)$ 的最小值。（A）$\frac14$；（B）$\frac13$；（C）$\frac12$；（D）1。
+\end{tcolorbox}
+\begin{solution}
+由 $P(A\cap B)\le P(A)=2/5$，
+$P(B\cap\overline A)=P(B)-P(A\cap B)\ge1/5$。
+因为 $P(\overline A)=3/5$，有 $P(B\mid\overline A)\ge1/3$。
+在五个等可能样本点上取 $A=\{1,2\}$、$B=\{1,2,3\}$，
+恰有 $B\cap\overline A=\{3\}$，所以达到下界。故选 $\boxed{\mathrm B}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·选择(4)}{129}
+设 $A,B,C$ 是三个事件，事件 $A$ 与 $B$ 独立，且 $P(C)=0$，则事件 $\overline A,\overline B,\overline C$ （　）。
+（A）必相互独立；（B）两两独立但不一定相互独立；（C）不一定两两独立；（D）必不两两独立。
+\end{tcolorbox}
+\begin{solution}
+设 $a=P(A)$、$b=P(B)$。由 $A,B$ 独立，
+\[
+P(\overline A\cap\overline B)=1-a-b+ab=(1-a)(1-b)
+=P(\overline A)P(\overline B).
+\]
+又对任意事件 $D$，$P(D\cap C)\le P(C)=0$，故
+$P(D\cap\overline C)=P(D)=P(D)P(\overline C)$。
+在此式依次取 $D=\overline A,\overline B,\overline A\cap\overline B$，
+得到涉及 $\overline C$ 的两两独立等式及三重交集等式。
+因此 $\overline A,\overline B,\overline C$ 相互独立，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·选择(5)}{129}
+任意事件 $A,B$，下列结论正确的是（　）。
+（A）$P(A)P(B)\ge P(A\cup B)P(AB)$；
+（B）$P(A)+P(B)\le2P(AB)$；
+（C）$P(A)+P(AB)\ge P(A\cup B)$；
+（D）$P(A)+P(B)\le P(A\cup B)P(AB)$。
+\end{tcolorbox}
+\begin{solution}
+记 $a=P(A)$、$b=P(B)$、$c=P(AB)$，其中 $0\le c\le\min(a,b)$。因 $P(A\cup B)=a+b-c$，
+$a b-c(a+b-c)=(a-c)(b-c)\ge0$，所以（A）恒成立。取互不相容且各正概率的事件便可使（B）（C）（D）失效，故选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·选择(6)}{129}
+以下4个结论：
+① 教室中有 $r$（$r\le365$）名学生，生日均不同的概率为 $A_{365}^{r}/365^{r}$；
+② 教室中有4名学生，近似假定各月天数相同，至少两人在同一月生日的概率为 $41/96$；
+③ 将 C,C,E,E,I,N,S 这7个字母随机排成一行，恰好拼成 SCIENCE 的概率为 $1/315$；
+④ 从编号1—10的10个球中任取3个，3个球的最小编号为5的概率为 $1/12$。
+求正确结论个数：（A）1；（B）2；（C）3；（D）4。
+\end{tcolorbox}
+\begin{solution}
+①在各日期独立且等可能的模型下，生日全异概率为下降阶乘比，正确。②按独立且各月份等可能的模型，无两人同月份概率为 $12\cdot11\cdot10\cdot9/12^4=55/96$，所以有重复概率 $41/96$，正确。③ SCIENCE 中C与E各重复两次，互异排列数 $7!/(2!2!)=1260$，指定排列概率 $1/1260\ne1/315$，错误。④要最小编号为5，必选5且从6—10中选另外2个，概率 $\binom52/\binom{10}3=1/12$，正确。共3项，选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·填空(7)}{130}
+甲、乙两袋中装有同种球，甲袋原有10个红球、10个白球，乙袋原有10个红球。从甲袋一次性随机取出10个球放入乙袋，再从乙袋取出1球，求它是白球的概率\rule{2cm}{0.4pt}。
+\end{tcolorbox}
+\begin{solution}
+设转移的10个球中白球数为 $K$。每个原在甲袋的球被选中概率 $10/20$，故由期望的线性性 $E(K)=10\cdot(10/20)=5$（亦可用超几何期望）。转移后乙袋共20球，其中 $K$ 个白球，故
+$P(\text{乙袋抽白})=E(K/20)=\boxed{\frac14}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(8)}{130}
+证明：若三个随机事件 $A,B,C$ 相互独立，则 $A\cup B$ 与 $C$ 相互独立，且 $A-B$ 与 $C$ 相互独立。
+\end{tcolorbox}
+\begin{solution}
+由三事件相互独立，
+\[
+P((A\cup B)\cap C)=P(AC)+P(BC)-P(ABC)
+=(P(A)+P(B)-P(AB))P(C)=P(A\cup B)P(C).
+\]
+又 $A-B=A\cap\overline B$，则
+$P((A-B)\cap C)=P(AC)-P(ABC)=P(A)(1-P(B))P(C)=P(A-B)P(C)$。
+所以两个所述事件都与 $C$ 独立。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(9)(1))}{130}
+有5个大小相同、标号为1—5的球，及10个标号1—10的空盒。将5个球独立、等可能地放入10个盒子，每盒可放多个球。求某指定的5个盒子中各恰有一个球的概率。
+\end{tcolorbox}
+\begin{solution}
+总放置方案数为 $10^5$。所有球都必须进入指定的5个不同盒子，且一盒一个，故对应双射共有 $5!$ 种。所求为 $\boxed{5!/10^5}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(9)(2))}{130}
+有5个大小相同、标号为1—5的球，及10个标号1—10的空盒。将5个球独立、等可能地放入10个盒子，每盒可放多个球。求每个盒子至多有1个球的概率。
+\end{tcolorbox}
+\begin{solution}
+5个标号球选取互不相同的盒子，对应单射总数为 $10\cdot9\cdot8\cdot7\cdot6=(10)_5$。所求为 $\boxed{(10)_5/10^5}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(9)(3))}{130}
+有5个大小相同、标号为1—5的球，及10个标号1—10的空盒。将5个球独立、等可能地放入10个盒子，每盒可放多个球。求某个指定盒子不空的概率。
+\end{tcolorbox}
+\begin{solution}
+该指定盒子为空的概率为 $(9/10)^5$，因为5个球各自不入该盒的概率为$9/10$且相互独立。故所求为 $\boxed{1-(9/10)^5}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(10)(1))}{130}
+有 $n$ 个不同的质点，每个质点独立、等可能地落到 $N$（$n\le N$）个格子之一，各格容纳质点数没有限制。求指定的 $n$ 个格子中各有1个质点的概率。
+\end{tcolorbox}
+\begin{solution}
+总分配数为 $N^n$。使指定的$n$个格子各有1个质点，等价于 $n$ 个不同质点与这些格子的一个双射，共 $n!$ 种，故 $\boxed{n!/N^n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(10)(2))}{130}
+有 $n$ 个不同的质点，每个质点独立、等可能地落到 $N$（$n\le N$）个格子之一，各格容纳质点数没有限制。求任意 $n$ 个格子中各有1个质点的概率。
+\end{tcolorbox}
+\begin{solution}
+从 $N$ 个格子选出$n$个，再把$n$个不同质点与其一一对应，共 $\binom Nn n!=(N)_n$ 种。故 $\boxed{(N)_n/N^n}$。
+\end{solution}
+
+\problem{概率论与数理统计·第一章·巩固提高·解答(10)(3))}{130}
+有 $n$ 个不同的质点，每个质点独立、等可能地落到 $N$（$n\le N$）个格子之一，各格容纳质点数没有限制。求一个指定格子中恰有 $m$（$m\le n$）个质点的概率。
+\end{tcolorbox}
+\begin{solution}
+当 $N\ge2$ 时，先选出进入指定格子的 $m$ 个质点，有 $\binom nm$ 种选法。
+每个剩余质点可独立落在其他 $N-1$ 个格子之一，所以满足条件的分配数为
+$\binom nm(N-1)^{n-m}$。除以等可能总分配数 $N^n$，得到
+\[
+\boxed{\binom nm\left(\frac1N\right)^m
+\left(1-\frac1N\right)^{n-m}}.
+\]
+同样可将指定格子里的质点数看作参数为 $n,1/N$ 的二项随机变量。
+若 $N=1$，所有质点必进入指定格子，故所求概率在 $m=n$ 时为 $1$、其余为 $0$。
+\end{solution}
+
+% <<< SOURCE chapters/概率论与数理统计/130-第一章巩固选择1至6填空7解答8至10物理129至130页.tex

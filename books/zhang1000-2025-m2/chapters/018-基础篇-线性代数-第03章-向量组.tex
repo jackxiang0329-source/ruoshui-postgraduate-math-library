@@ -1,0 +1,252 @@
+% >>> SOURCE chapters/线性代数/01-向量组原书物理43至44页-仅题目.tex
+% 2025张宇1000题·数学二，原PDF物理43—44页（印刷32—33页）。
+% 向量组第1—10题，完整题干及原印选项；解析待统一补审。
+\section{线性代数第3章 向量组}
+
+\problem{线代第3章·1}{43}
+设 $A$ 是 $3$ 阶方阵，$\alpha_1,\alpha_2,\alpha_3$ 是线性无关的
+$3$ 维列向量组，且
+$A\alpha_1=\alpha_1-2\alpha_2$，
+$A\alpha_2=\alpha_2-2\alpha_3$，
+$A\alpha_3=\alpha_3-2\alpha_1$，
+则 $|A|=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+因 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，它们构成一组基，$A$ 在该基下的表示矩阵为
+\[
+T=\begin{pmatrix}1&0&-2\\-2&1&0\\0&-2&1\end{pmatrix}.
+\]
+相似矩阵行列式相等，所以
+$\boxed{|A|=|T|=1-8=-7}$。
+\end{solution}
+
+\problem{线代第3章·2}{43}
+设向量组 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，
+若向量 $\beta_1$ 可由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，
+向量 $\beta_2$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 向量组 $\alpha_1,\alpha_2,\beta_1$ 线性相关
+\item 向量组 $\alpha_1,\alpha_2,\beta_1$ 线性无关
+\item 向量组 $\alpha_1,\alpha_2,\beta_2$ 线性相关
+\item 向量组 $\alpha_1,\alpha_2,\beta_2$ 线性无关
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设 $c_1\alpha_1+c_2\alpha_2+c_3\beta_2=0$。
+若 $c_3\ne0$，则可用 $\alpha_1,\alpha_2$ 表示 $\beta_2$，
+违背题设，所以 $c_3=0$。由原向量组线性无关，$c_1=c_2=0$。
+故 $\alpha_1,\alpha_2,\beta_2$ 必线性无关，选 $\boxed{\mathrm D}$。
+至于 $\beta_1$，取 $\beta_1=\alpha_1$ 得线性相关，
+取 $\beta_1=\alpha_3$ 得线性无关，因此 (A)、(B) 都不具有必然性。
+\end{solution}
+
+\problem{线代第3章·3}{43}
+设 $x_1=[1,2,2,-4]^{\mathsf T}$，
+$x_2=[1,k,-1,-4]^{\mathsf T}$，
+$x_3=[-1,-3,1,k+6]^{\mathsf T}$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 对任意常数 $k$，$x_1,x_2,x_3$ 线性无关
+\item 当 $k=3$ 时，$x_1,x_2,x_3$ 线性相关
+\item 当 $k=-2$ 时，$x_1,x_2,x_3$ 线性相关
+\item 当 $k\ne3$ 且 $k\ne-2$ 时，$x_1,x_2,x_3$ 线性无关
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+令 \(M=[x_1,x_2,x_3]\)。取第 \(1,2,3\) 行和第 \(1,3,4\) 行分别得到三阶子式
+\[
+\Delta_{123}=3(k-3),\qquad \Delta_{134}=-3(k+2).
+\]
+两式的零点不同，因此每个实数 \(k\) 都至少使其中一个子式非零。
+从而 \(r(M)=3\)，三个向量对任意 \(k\) 线性无关，(A) 成立。
+原印 (D) 仅说“当 \(k\ne3\) 且 \(k\ne-2\) 时”线性无关，
+这是 (A) 的直接推论，也成立。(B)、(C) 均错误。
+所以按原印措辞，正确项为 \(\boxed{\mathrm{A,\ D}}\)，单选答案不唯一。
+
+也可把第三列换为 \(x_3+x_2=(0,k-3,0,k+2)^{\mathsf T}\)。
+若它在前两列张成的空间内，比较第 \(1,3\) 分量会得到
+\(\begin{pmatrix}1&1\\2&-1\end{pmatrix}(u,v)^{\mathsf T}=0\)，
+所以表示系数必全为零。但 \(k-3\) 与 \(k+2\) 不会同时为零，
+新第三列不是零向量。因此两种特殊参数也都给出满列秩。
+\end{solution}
+
+\problem{线代第3章·4}{43}
+设 $\alpha_1=[1,1,0,-2]^{\mathsf T}$，
+$\alpha_2=[1,k,-2,0]^{\mathsf T}$，
+$\alpha_3=[-1,-3,2,k+4]^{\mathsf T}$，则（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 对任意常数 $k$，$\alpha_1,\alpha_2,\alpha_3$ 线性无关
+\item 当 $k=3$ 时，$\alpha_1,\alpha_2,\alpha_3$ 线性相关
+\item 当 $k=-4$ 时，$\alpha_1,\alpha_2,\alpha_3$ 线性相关
+\item $k\ne3$ 且 $k\ne-4$ 是 $\alpha_1,\alpha_2,\alpha_3$ 线性无关的充要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+将三向量组成 $4\times3$ 矩阵，抽取其第1、2、4行得到子式
+\[
+\det\begin{pmatrix}1&1&-1\\1&k&-3\\-2&0&k+4\end{pmatrix}
+=k^2+k+2=(k+\tfrac12)^2+\tfrac74>0.
+\]
+所以任何实数 $k$ 下秩均为3，向量组三者始终线性无关，选 $\boxed{\mathrm A}$。
+\end{solution}
+
+\problem{线代第3章·5}{43}
+已知向量组 $\alpha,\beta,\gamma$ 线性无关，
+则 $k\ne1$ 是向量组 $\alpha+k\beta,\beta+k\gamma,\alpha-\gamma$
+线性无关的（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item 充分必要条件
+\item 充分条件，但非必要条件
+\item 必要条件，但非充分条件
+\item 既非充分条件也非必要条件
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原印的第一向量为 $\alpha+k\beta$。在基 $\alpha,\beta,\gamma$
+所张成的三维子空间内，待判三向量按题序的坐标矩阵为
+\[
+T=\begin{pmatrix}1&0&1\\k&1&0\\0&k&-1\end{pmatrix},
+\qquad \det T=k^2-1 .
+\]
+原基线性无关，故三向量线性无关当且仅当 $k\ne1$ 且 $k\ne-1$。
+所以 $k\ne1$ 是必要条件。它不充分，因为 $k=-1$ 时
+虽有 $k\ne1$，却有 $\det T=0$；此时前两向量之和正好等于第三向量。
+故选 $\boxed{\mathrm C}$。
+\end{solution}
+
+\problem{线代第3章·6}{43}
+若向量组 $\alpha_1=[1,0,2,a]^{\mathsf T}$，
+$\alpha_2=[2,1,a,4]^{\mathsf T}$，
+$\alpha_3=[0,a,5,-6]^{\mathsf T}$ 线性相关，则其中 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-1$
+\item $3$
+\item $-3$
+\item $5$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(\alpha_1,\alpha_2\) 的前两个分量组成的二阶子式为 \(1\)，故它们线性无关。
+若三向量线性相关，可写 \(\alpha_3=u\alpha_1+v\alpha_2\)。
+比较前两分量得 \(v=a,\ u=-2a\)，比较第四分量得
+\[
+-6=-2a^2+4a,\qquad (a-3)(a+1)=0.
+\]
+第三分量还要求 \(5=2u+av=a^2-4a\)，即 \((a-5)(a+1)=0\)。
+两式共同给出 \(a=-1\)。代入后 \(\alpha_3=2\alpha_1-\alpha_2\)，确实相关。
+故 \(\boxed{a=-1}\)，选 \(\mathrm A\)。
+\end{solution}
+
+\problem{线代第3章·7}{43}
+已知
+$\begin{bmatrix}1&1&1\\1&2&1\\1&1&1\end{bmatrix}
+=\begin{bmatrix}1&1\\1&2\\1&1\end{bmatrix}A$，
+则 $A=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $\begin{bmatrix}1&0&1\\0&1&0\end{bmatrix}$
+\item $\begin{bmatrix}0&1&0\\1&0&1\end{bmatrix}$
+\item $\begin{bmatrix}1&1&0\\0&0&1\end{bmatrix}$
+\item $\begin{bmatrix}1&0&1\\0&0&1\end{bmatrix}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+把等式右侧的矩阵记为 $M A$，其中 $M$ 两列为
+$(1,1,1)^{\mathsf T}$ 与 $(1,2,1)^{\mathsf T}$。左侧三列依次等于 $M$ 的第1、第2、第1列，故由 $M$ 列满秩保证系数表示唯一，
+\[
+\boxed{A=\begin{pmatrix}1&0&1\\0&1&0\end{pmatrix}},
+\]
+选 $\mathrm A$。
+\end{solution}
+
+\problem{线代第3章·8}{43}
+设向量 $\alpha_1=[1,1,2]^{\mathsf T}$，
+$\alpha_2=[2,a,4]^{\mathsf T}$，
+$\alpha_3=[a,3,6]^{\mathsf T}$，
+$\alpha_4=[0,2,2a]^{\mathsf T}$。
+若向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$
+与 $\alpha_1,\alpha_2,\alpha_3$ 不等价，则 $a=$（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $2$
+\item $3$
+\item $4$
+\item $6$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(M=[\alpha_1,\alpha_2,\alpha_3]\)。两组不等价当且仅当
+\(\alpha_4\notin\operatorname{im}M\)。因 \(\det M=-2(a-2)(a-3)\)，
+仅需检查 \(a=2,3\)。
+\begin{itemize}
+\item \(a=2\) 时，\(\alpha_2=2\alpha_1\)，且
+\(\alpha_4=\alpha_3-2\alpha_1=(0,2,4)^{\mathsf T}\)。
+\item \(a=3\) 时，\(\alpha_3=3\alpha_1\)，而
+\(\det[\alpha_1,\alpha_2,\alpha_4]=6\ne0\)，故 \(\alpha_4\) 不在前三列的张成空间。
+\end{itemize}
+因此 \(\boxed{a=3}\)，选 \(\mathrm B\)。
+\end{solution}
+
+\problem{线代第3章·9}{44}
+已知向量组
+$\alpha_1=[1,2,-3]^{\mathsf T}$，
+$\alpha_2=[3,0,-3]^{\mathsf T}$，
+$\alpha_3=[9,6,-15]^{\mathsf T}$
+与向量组
+$\beta_1=[0,1,-1]^{\mathsf T}$，
+$\beta_2=[3,a,1]^{\mathsf T}$，
+$\beta_3=[1,1,b]^{\mathsf T}$ 等价，
+则 $a,b$ 的值分别为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-4,2$
+\item $4,-2$
+\item $-4,-2$
+\item $4,2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+三个 \(\alpha_i\) 的分量之和均为零，且 \(\alpha_1,\alpha_2\) 线性无关，
+所以它们张成平面 \(U=\{(u,v,w)^{\mathsf T}:u+v+w=0\}\)。
+\(\beta_1\) 已在 \(U\) 中。两组等价要求 \(\beta_2,\beta_3\) 也在 \(U\) 中，
+即 \(3+a+1=0\)、\(1+1+b=0\)，故 \(a=-4,\ b=-2\)。
+反之，代入这组参数后，三条 \(\beta_i\) 都在 \(U\) 内，
+且 \(\beta_1,\beta_2\) 第一分量分别为 \(0,3\)，二者线性无关，
+故它们已足以张成 \(U\)。因此充要条件为 \(\boxed{(a,b)=(-4,-2)}\)，选 C。
+\end{solution}
+
+\problem{线代第3章·10}{44}
+设 $\alpha_1=\begin{bmatrix}1\\1\\0\end{bmatrix}$，
+$\alpha_2=\begin{bmatrix}1\\0\\1\end{bmatrix}$，
+$\alpha_3=\begin{bmatrix}-1\\0\\0\end{bmatrix}$；
+记 $\beta_1=\alpha_1$，
+$\beta_2=\alpha_2-k_1\beta_1$，
+$\beta_3=\alpha_3-k_2\beta_1-k_3\beta_2$。
+若 $\beta_1,\beta_2,\beta_3$ 为正交向量组，则
+$k_1,k_2,k_3$ 依次为（\quad）。
+\begin{enumerate}[label=(\Alph*),itemsep=0pt]
+\item $-\frac12,\frac12,-\frac13$
+\item $-\frac12,\frac12,\frac13$
+\item $\frac12,\frac12,\frac13$
+\item $\frac12,-\frac12,-\frac13$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 Gram--Schmidt 正交化，
+\[
+k_1=\frac{\langle\alpha_2,\beta_1\rangle}{\langle\beta_1,\beta_1\rangle}
+=\frac12,\quad \beta_2=\alpha_2-\frac12\beta_1.
+\]
+再求
+\[
+k_2=\frac{\langle\alpha_3,\beta_1\rangle}{\|\beta_1\|^2}
+=-\frac12,\quad
+k_3=\frac{\langle\alpha_3,\beta_2\rangle}{\|\beta_2\|^2}
+=-\frac13.
+\]
+因此 $\boxed{(k_1,k_2,k_3)=(1/2,-1/2,-1/3)}$，选 $\mathrm D$。
+
+其余两向量实际为
+\(\beta_2=(1/2,-1/2,1)^{\mathsf T}\)、
+\(\beta_3=(-1/3,1/3,1/3)^{\mathsf T}\)。
+可验 \(\beta_1^{\mathsf T}\beta_2=\beta_1^{\mathsf T}\beta_3=
+\beta_2^{\mathsf T}\beta_3=0\)，且各向量非零。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/01-向量组原书物理43至44页-仅题目.tex

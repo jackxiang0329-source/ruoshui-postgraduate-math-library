@@ -1,0 +1,182 @@
+% 原书目录：基础篇 / 概率统计 / 第7章
+\section{基础篇·概率统计·第7章：参数估计（续录与历史补录）}
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页105
+\subsection{跨章回补：抽样分布解答题及参数估计引入（物理第105页）}
+\problem{概率·第七章·填空(1)}{105--106}
+总体离散均匀分布 \(P(X=i)=1/\theta\ (i=1,\ldots,\theta)\)，\(\theta\) 为正整数；\(X_1,\ldots,X_n\) 为简单随机样本。求 \(\theta\) 的矩估计量（题目跨物理第105—106页）。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=\frac1\theta\sum_{i=1}^{\theta}i=(\theta+1)/2\)，令 \(EX\) 等于样本一阶矩 \(\overline X\)，解得 \(\boxed{\widehat\theta_{\rm MM}=2\overline X-1}\)。由于 \(\theta\) 是正整数，原始矩估计可能不为整数；若要求参数空间内估计，需另规定取整规则，不能无说明地取整。
+例如观测为 $1,1,2$ 时，$2\overline x-1=5/3$；
+ 在整数参数空间中，样本矩方程对这个样本无精确解。
+ 因此上述结果应理解为由矩方程得到的未取整公式。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/133-抽样分布解答与参数估计引入物理105页.tex
+% >>> SOURCE chapters/概率统计/134-参数估计-填空选择解答物理106页.tex
+% !TeX encoding = UTF-8
+% 逐项参照原PDF物理第106页，解答(4)跨107页。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页106
+\subsection{参数估计：矩法、似然法与区间估计（物理第106页）}
+\problem{概率·第七章·填空(2)}{106}
+总体分布律为 \(P(X=-1)=\theta,\ P(X=1)=1-2\theta,\ P(X=2)=\theta\)，\(\theta>0\)。样本观察值为 \(-1,2,-1,1,2\)。求 \(\theta\) 的极大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+合法参数范围 \(0<\theta\le1/2\)。样本中 \(-1,2\) 各出现两次，\(1\) 出现一次，故似然 \(L(\theta)=\theta^4(1-2\theta)\)。内点驻点由 \(\ell'(\theta)=4/\theta-2/(1-2\theta)=0\) 得 \(\theta=2/5\)。端点似然为0，且 \(\ell''=-4/\theta^2-4/(1-2\theta)^2<0\)，所以 \(\boxed{\widehat\theta_{\rm MLE}=2/5}\)。
+\end{solution}
+
+\problem{概率·第七章·填空(3)}{106}
+正态总体方差为1，容量100的简单随机样本均值为5。求总体期望的近似置信度0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+总体方差已知，\((\overline X-\mu)/(1/\sqrt{100})\sim N(0,1)\)。取 \(z_{0.975}\approx1.96\)，置信区间为 \(5\pm1.96/10\)，即 \(\boxed{(4.804,\,5.196)}\)。
+\end{solution}
+
+\problem{概率·第七章·选择(1)}{106}
+总体 \(X\sim N(\mu,5^2)\)，参数 \(\mu\) 的置信度 \(1-\alpha\) 的置信区间长度如何随 \(\alpha\) 变化？(A) 无关；(B) 增大；(C) 减小；(D) 无确定单调性。
+\end{tcolorbox}
+\begin{solution}
+对固定样本量 \(n\)，已知方差时长度 \(L(\alpha)=2(5/\sqrt n)z_{1-\alpha/2}\)。随 \(\alpha\) 增大，分位点 \(z_{1-\alpha/2}\) 严格减小，故 \(\boxed{\text{(C)}}\)。
+\end{solution}
+
+\problem{概率·第七章·选择(2)}{106}
+设 \(X\sim N(\mu,\sigma^2)\)，\(\sigma^2\) 未知，样本容量为 \(n\)，\(s^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\overline X)^2\)。下列哪项为 \(\mu\) 的置信度 \(1-\alpha\) 的置信区间？
+\begin{align*}
+\text{(A)}&\quad\left(\overline X-\frac{s}{\sqrt n}t_{\alpha/2}(n),\ \overline X+\frac{s}{\sqrt n}t_{\alpha/2}(n)\right);\\
+\text{(B)}&\quad\left(\overline X-\frac{\sigma}{\sqrt n}t_{\alpha/2}(n),\ \overline X+\frac{\sigma}{\sqrt n}t_{\alpha/2}(n)\right);\\
+\text{(C)}&\quad\left(\overline X-\frac{s}{\sqrt n}z_{\alpha/2},\ \overline X+\frac{s}{\sqrt n}z_{\alpha/2}\right);\\
+\text{(D)}&\quad\left(\overline X-\frac{s}{\sqrt n}t_{\alpha/2}(n-1),\ \overline X+\frac{s}{\sqrt n}t_{\alpha/2}(n-1)\right).
+\end{align*}
+\end{tcolorbox}
+\begin{solution}
+正态样本下 \(T=(\overline X-\mu)/(s/\sqrt n)\sim t(n-1)\)。上侧分位点 \(t_{\alpha/2}(n-1)\) 给出 \(P(|T|\le t_{\alpha/2}(n-1))=1-\alpha\)，整理即 \(\boxed{\overline X\pm\frac{s}{\sqrt n}t_{\alpha/2}(n-1)}\)，选 \(\boxed{\text{(D)}}\)。
+当 $n\ge2$ 且 $\sigma^2>0$，$S>0$ 几乎必然。
+ 因 $t$ 分布连续且关于0对称，上下两尾各为 $\alpha/2$；
+ 对不等式 $-t_{\alpha/2}(n-1)<(\overline X-\mu)\sqrt n/S<t_{\alpha/2}(n-1)$
+ 解 $\mu$ 即得上式，覆盖概率为 $1-\alpha$。
+\end{solution}
+
+\problem{概率·第七章·解答(1)}{106}
+总体服从几何分布 \(P(X=k)=(1-p)^{k-1}p\ (k=1,2,\ldots)\)，\(p\) 未知，\(X_1,\ldots,X_n\) 为简单随机样本。求 \(p\) 的矩估计量与极大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=1/p\)，一阶矩方程 \(1/p=\overline X\) 给 \(\widehat p_{\rm MM}=1/\overline X\)。似然 \(L(p)=p^n(1-p)^{\sum_iX_i-n}\)，对数导数 \(n/p-(\sum X_i-n)/(1-p)=0\) 得 \(p=n/\sum X_i\)。故 \(\boxed{\widehat p_{\rm MM}=\widehat p_{\rm MLE}=1/\overline X}\)。若全部 \(X_i=1\)，极大值在允许边界 \(p=1\)。
+令 $s=\sum_iX_i-n$。若 $s>0$，
+ 在 $0<p<1$ 时 $\ell'(p)=[n-(n+s)p]/[p(1-p)]$，
+ 因而似然在驻点前严格增、之后严格降，且两端极限均为零。
+ 若 $s=0$，$L(p)=p^n$ 严格递增，允许 $p=1$ 时最大值只在该端点取得。
+\end{solution}
+
+\problem{概率·第七章·解答(2)}{106}
+总体密度 \(f(x;\theta)=\frac1{2\theta}e^{-|x|/\theta}\ (-\infty<x<\infty)\)，\(\theta>0\)，样本 \(X_1,\ldots,X_n\)。求 \(\theta\) 的矩估计量和最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+对称性给 $EX=0$，与 $\theta$ 无关。计算二阶矩
+$EX^2=\theta^{-1}\int_0^\infty x^2e^{-x/\theta}\,\mathrm dx=2\theta^2$，
+故 $\boxed{\widehat\theta_{\rm MM}=\sqrt{\sum_iX_i^2/(2n)}}$。
+记 $M=\sum_i|X_i|$，对数似然的导数为 $(M-n\theta)/\theta^2$。
+若 $M>0$，似然先增后减，故唯一最大点为 $\boxed{\widehat\theta_{\rm MLE}=M/n}$。
+连续抽样时 $M>0$ 几乎必然成立；若观测恰全为零，则似然在 $\theta\downarrow0$ 时无界，
+在 $\theta>0$ 上没有最大点。
+\end{solution}
+
+\problem{概率·第七章·解答(3)(1)}{106}
+总体密度 \(f(x;\theta)=\theta^{-1}e^{-x/\theta}\ (x>0)\)，其余为0，\(\theta>0\)。\(X_1,\ldots,X_n\) 为简单随机样本。求 \(\theta\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+似然 \(L(\theta)=\theta^{-n}\exp[-(\sum_iX_i)/\theta]\)。令 \(\ell'=-n/\theta+\sum_iX_i/\theta^2=0\)，得 \(\widehat\theta=\overline X\)。由 \(\ell'\) 在此点由正变负，故 \(\boxed{\widehat\theta_{\rm MLE}=\overline X}\)。
+\end{solution}
+
+\problem{概率·第七章·解答(3)(2)}{106}
+承解答(3)(1)，判断 \(\widehat\theta_{\rm MLE}\) 是否为无偏估计量，并说明理由。
+\end{tcolorbox}
+\begin{solution}
+指数分布的数学期望 \(EX=\theta\)。独立同分布样本均值满足 \(E\overline X=n^{-1}\sum_iEX_i=\theta\)，故 \(\boxed{\widehat\theta=\overline X\text{ 是无偏估计量}}\)，方差为 \(\theta^2/n\)。
+\end{solution}
+
+\problem{概率·第七章·解答(4)}{106--107}
+总体密度 \(f(x;\theta)=(\theta+1)x^\theta\ (0<x<1)\)，其余为0，\(\theta>-1\) 未知，\(X_1,\ldots,X_n\) 为简单随机样本（题末跨物理第107页）。分别求矩估计量和最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+由 \(EX=(\theta+1)/(\theta+2)\)，令其等于 \(\overline X\)，解得 \(\boxed{\widehat\theta_{\rm MM}=(2\overline X-1)/(1-\overline X)}\)。对数似然 \(\ell=n\log(\theta+1)+\theta\sum_i\log X_i\)，导数 \(n/(\theta+1)+\sum\log X_i=0\)，故 \(\boxed{\widehat\theta_{\rm MLE}=-n/\sum_i\log X_i-1}\)。\(\ell''=-n/(\theta+1)^2<0\)，且 \(0<X_i<1\) 几乎必然，估计量落在 \((-1,\infty)\)。
+令 $s=\overline X\in(0,1)$，矩估计加1等于 $s/(1-s)>0$。
+ 同时 $\sum_i\ln X_i<0$，所以 $\ell'$ 从
+ $\theta\downarrow-1$ 时的正无穷严格下降到 $\theta\to\infty$ 时的负值，
+ 恰过零一次，确认所得似然驻点也是唯一全局最大点。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/134-参数估计-填空选择解答物理106页.tex
+% >>> SOURCE chapters/概率统计/135-参数估计与假设检验物理107页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第107页逐题对照；参数估计(7)原式严格支撑集须辨别边界极大值。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页107
+\subsection{参数估计进阶与假设检验（物理第107页）}
+\problem{概率·第七章·解答(5)}{107}
+原印给总体密度
+\[
+f(x;\theta)=\begin{cases}
+\dfrac{x}{\theta^2}e^{-x^2/\theta^2},&x>0,\\
+0,&x\le0.
+\end{cases}
+\]
+设 \(X_1,\ldots,X_n\) 为该总体的简单随机样本，求 \(\theta\) 的最大似然估计量。
+\end{tcolorbox}
+\begin{solution}
+原印函数的总质量为
+\[
+\int_0^\infty \frac{x}{\theta^2}e^{-x^2/\theta^2}\,dx
+=\frac12\int_0^\infty e^{-u}\,du=\frac12,
+\qquad u=x^2/\theta^2.
+\]
+因此按原印不存在该概率模型。若保留原指数并归一化，即在原函数前乘2，按尺度参数 \(\theta>0\) 约定，对正样本 \(x_i\) 的对数似然为
+\[
+\ell(\theta)=\sum_{i=1}^n\log(2x_i)-2n\log\theta
+-\frac{\sum_{i=1}^n x_i^2}{\theta^2}.
+\]
+令导数 \(-2n/\theta+2\sum_i x_i^2/\theta^3=0\)，其符号由正变负，故归一化模型下
+\[
+\boxed{\widehat\theta=\sqrt{\frac1n\sum_{i=1}^n X_i^2}}.
+\]
+若出版勘误确认应在原指数的分母补2，则得到另一种尺度参数化，其估计量为 \(\sqrt{\sum_i X_i^2/(2n)}\)。两种修法须由解答册或勘误确认。
+两种有效模型只差尺度重参数化。
+ 若保留 $x/\theta^2$ 并将指数改为 $-x^2/(2\theta^2)$，归一化积分等于1。
+ 此时得分函数是 $-2n/\theta+\sum_i x_i^2/\theta^3$，
+ 唯一过零处为 $\sqrt{\sum_i x_i^2/(2n)}$。
+\end{solution}
+
+\problem{概率·第七章·解答(6)(1)}{107}
+总体密度 \(f(x;\theta)=\frac{6x(\theta-x)}{\theta^3}\ (0<x<\theta)\)，其余为0，\(\theta>0\)。求参数 \(\theta\) 的矩估计量。
+\end{tcolorbox}
+\begin{solution}
+令 \(u=x/\theta\)，则 \(u\) 的密度为 \(6u(1-u)\ (0<u<1)\)，即 \(\mathrm{Beta}(2,2)\)。故 \(EX=\theta E(u)=\theta/2\)。令 \(EX=\overline X\)，得到 \(\boxed{\widehat\theta_{\rm MM}=2\overline X}\)。
+\end{solution}
+
+\problem{概率·第七章·解答(6)(2)}{107}
+承解答(6)(1)，求矩估计量 \(\widehat\theta=2\overline X\) 的方差。
+\end{tcolorbox}
+\begin{solution}
+由 \(E(u)=1/2,\ E(u^2)=3/10\)，\(\operatorname{Var}(u)=3/10-1/4=1/20\)，所以 \(DX=\theta^2/20\)。样本独立，\(D(2\overline X)=4DX/n=\boxed{\theta^2/(5n)}\)。
+\end{solution}
+
+\problem{概率·第七章·解答(7)}{107}
+某元件寿命密度 \(f(x;\theta)=2e^{-2(x-\theta)}\ (x>\theta)\)，其余为0，\(\theta>0\) 未知，观察值为 \(x_1,\ldots,x_n\)。求参数 \(\theta\) 的最大似然估计值。
+\end{tcolorbox}
+\begin{solution}
+令 \(x_{(1)}=\min_i x_i\)。严格依原题的 \(x>\theta\) 支撑集，\(L(\theta)=2^n e^{-2\sum_i x_i+2n\theta}\mathbf1_{\{0<\theta<x_{(1)}\}}\)，在开区间内严格递增，故\textbf{最大值不取到}，只有 \(\theta\uparrow x_{(1)}\) 时的上确界。常见教材按几乎处处等价的闭端点密度约定写 \(\boxed{\widehat\theta=x_{(1)}}\)；若逐字要求严格 \(x>\theta\)，则应说明MLE不存在而 \(x_{(1)}\) 是边界极限估计。此处不掩盖原题端点约定。
+对来自模型的观测有 $x_{(1)}>0$ 几乎必然。
+ 严格支撑版本的上确界是
+ $2^n\exp[-2\sum_i x_i+2n x_{(1)}]$，但在 $\theta=x_{(1)}$ 处似然依定义为零。
+ 若将密度值在 $x=\theta$ 改为 $2$，分布不变，端点的似然恰等于这个上确界。
+\end{solution}
+
+\problem{概率·第七章·解答(8)}{107}
+食盐包装重量服从 \(N(\mu,\sigma^2)\)，随机取9袋，\(\overline x=99.078,\ s^2=1.143^2\)。求 \(\mu\) 的置信度0.95的置信区间。
+\end{tcolorbox}
+\begin{solution}
+总体方差未知，用 \(t\) 分布，自由度8。双侧95\%区间为 \(\overline x\pm t_{0.025}(8)s/\sqrt9\)。取 \(t_{0.025}(8)\approx2.306\)，半宽 \(2.306\times1.143/3\approx0.8786\)，故 \(\boxed{(98.1994,\,99.9566)}\)，按三位小数为 \((98.199,99.957)\)。
+\end{solution}
+

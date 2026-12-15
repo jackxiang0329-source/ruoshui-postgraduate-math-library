@@ -1,0 +1,411 @@
+% 按原书题号与实际主题归档，保留原有题面、独立解析及 SOURCE 来源标记。
+% >>> SOURCE chapters/线性代数/83-二次型-选择771至781.tex
+\section{线性代数：二次型选择题771—781}
+\problem{选择771}{376}
+设 $A$ 为 $n$ 阶实对称矩阵，$B$ 为 $n$ 阶实反对称矩阵。下列可经正交变换对角化的是
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item $ABA$；\item $BAB$；\item $(AB)^2$；\item $AB^2$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案B。}实矩阵能正交对角化当且仅当它对称。因 $A^T=A$、$B^T=-B$，
+$(BAB)^T=(-B)A(-B)=BAB$。其他三项一般不对称，并非恒可正交对角化：
+对(A)，$ABA$ 是非零反对称矩阵的一般情形：取 $A=E_2$、$B=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$，则 $ABA=B\ne O$。对(C)(D)，取
+\[
+A=\begin{pmatrix}2&0&1\\0&3&0\\1&0&2\end{pmatrix},\qquad
+B=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}.
+\]
+直接相乘有
+\[
+(AB)^2=\begin{pmatrix}-6&0&0\\0&-6&0\\-3&0&0\end{pmatrix},\quad
+AB^2=\begin{pmatrix}-2&0&0\\0&-3&0\\-1&0&0\end{pmatrix},
+\]
+两者都非对称，故(C)(D)均非必然。故唯一无条件正确项为B。
+\end{solution}
+
+\problem{选择772}{376}
+二次型 $f=x^TAx$ 经非奇异变换 $x=Cy$ 变成 $y^TBy$，则 $A,B$ 必定
+(A) 相等；(B) 相似；(C) 合同；(D) 特征值相同。
+\end{tcolorbox}
+\begin{solution}
+按二次型的通常约定，$A,B$ 均表示相应的实对称矩阵。
+代入 $x=Cy$ 得 $y^TBy=y^TC^TACy$ 对所有 $y$ 成立。
+令 $H=B-C^TAC$，则 $H$ 对称，且 $y^THy=0$。
+取 $y=e_i$ 得 $h_{ii}=0$，再取 $y=e_i+e_j$ 得 $2h_{ij}=0$，
+故 $B=C^TAC$。由于 $C$ 可逆，$A$ 与 $B$ 合同，\textbf{选 C}。
+取 $A=E$、$C=2E$ 得 $B=4E$，其余三项均不成立。
+
+若允许把二次型写成任意非对称系数矩阵，等式只确定其对称部分。
+例如取 $A=O$、$C=E$、$B=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$，
+两边二次型同为零，但零矩阵与非零的 $B$ 不合同。
+\end{solution}
+
+\problem{选择773}{376}
+二次型 $2x_1^2+x_2^2-4x_3^2-4x_1x_2-2x_2x_3$ 的标准形为
+(A) $2y_1^2-y_2^2-3y_3^2$；(B) $-2y_1^2-y_2^2-3y_3^2$；
+(C) $-2y_1^2+y_2^2$；(D) $2y_1^2+y_2^2+3y_3^2$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案A。}连续配方得到
+\[
+\begin{aligned}
+f&=2(x_1-x_2)^2-x_2^2-2x_2x_3-4x_3^2\\
+ &=2(x_1-x_2)^2-(x_2+x_3)^2-3x_3^2.
+\end{aligned}
+\]
+令 $y_1=x_1-x_2,y_2=x_2+x_3,y_3=x_3$；变换是可逆上三角线性变换，故确为所求标准形。
+\end{solution}
+
+\problem{选择774}{377}
+与 $A=\begin{pmatrix}1&1&0\\1&0&0\\0&0&1\end{pmatrix}$ 合同的是
+(A) $\operatorname{diag}(1,1,1)$；(B) $\operatorname{diag}(1,1,-1)$；
+(C) $\operatorname{diag}(1,-1,-1)$；(D) $\operatorname{diag}(-1,-1,-1)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案B。}左上二阶主块 $\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ 行列式为 $-1$，故有一正一负特征值；最后的块 $1$ 为正。$A$ 的惯性指数 $(p,q,r)=(2,1,0)$，实对称矩阵按Sylvester惯性定律与且仅与(B)合同。
+\end{solution}
+
+\problem{选择775}{377}
+$A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&2\end{pmatrix}$，与 $A$ 既相似又合同的是
+(A) $\operatorname{diag}(1,2,0)$；(B) $\operatorname{diag}(1,3,0)$；
+(C) $\operatorname{diag}(2,2,0)$；(D) $\operatorname{diag}(1,1,2)$。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}向量 $(1,1,0)^T,(1,-1,0)^T,(0,0,1)^T$ 分别对应特征值 $2,0,2$，因此 $A$ 可正交相似于 $\operatorname{diag}(2,2,0)$。正交相似 $Q^TAQ=Q^{-1}AQ$ 同时给出合同。余选项的谱均不为 $\{2,2,0\}$。
+\end{solution}
+
+\problem{选择776}{377}
+二次型 $(x_1+ax_2-2x_3)^2+(2x_2+3x_3)^2+(x_1+3x_2+ax_3)^2$ 正定的充要条件是
+(A) 任意 $a$；(B) $a\ne1$；(C) $a\ne-1$；(D) $a>1$。
+\end{tcolorbox}
+\begin{solution}
+把三个线性式依次写为 $Mx$ 的各分量，其中
+$M=\begin{psmallmatrix}1&a&-2\\0&2&3\\1&3&a\end{psmallmatrix}$。
+于是 $f(x)=\|Mx\|^2$，它对每个非零 $x$ 严格为正当且仅当
+$Mx=0$ 只有零解，也就是 $\det M\ne0$。
+第三行减去第一行后，沿第一列展开得
+\[
+\det M=\begin{vmatrix}2&3\\3-a&a+2\end{vmatrix}
+=2(a+2)-3(3-a)=5(a-1).
+\]
+所以 $\boxed{a\ne1}$，选 B。边界 $a=1$ 时，
+向量 $(-7,3,-2)^T$ 代入三个括号均得零，正定性确实失效。
+\end{solution}
+
+\problem{选择777}{378}
+对称二次型 $x^TAx$ 正定的充要条件是
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item 存在可逆 $P$，$P^{-1}AP=E$；
+\item 存在方阵 $D$，$A=D^TD$；
+\item 存在正交 $Q$，$Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，所有 $\lambda_i>0$；
+\item 仅对每个坐标 $x_i\ne0$ 的向量要求 $x^TAx>0$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}谱定理给出实对称阵的正交对角化，$x^TAx$ 对每个非零向量为正当且仅当全部特征值正。(A) 只能推出 $A=E$，过强；(B) 只保证半正定，取 $D=O$ 为反例；(D) 没有覆盖带零坐标的非零向量，取 $A=\operatorname{diag}(0,1)$，坐标均非零时 $x^TAx=x_2^2>0$，但并非正定。
+\end{solution}
+
+\problem{选择778}{378}
+三阶实对称 $A$ 的二次型规范形为 $y_1^2-y_2^2+y_3^2$。判断以下六项的正确个数：第1项谱必为 $1,-1,1$；第2项秩为2；第3项行列式负；第4项必相似于 $\operatorname{diag}(1,-1,1)$；第5项合同于 $\operatorname{diag}(1,1,-1)$；第6项合同于 $\operatorname{diag}(-1,2,3)$。
+(A)1；(B)2；(C)3；(D)4。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}惯性指数 $(2,1,0)$，故 $\det A<0$、矩阵可逆，第3项正确第2项错误；按惯性定律第5项第6项正确。合同不保证特征值数值，取 $A=\operatorname{diag}(2,-3,4)$ 则条件成立，但第1项第4项均不成立。因此恰有第3项第5项第6项三项。
+\end{solution}
+
+\problem{选择779}{378}
+三阶实对称 $A$ 先交换第一、二行，再交换第一、二列得到 $B$，则
+(A) 等价而不相似；(B) 相似而不合同；(C) 等价、相似且合同；(D) 合同而不相似。
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案C。}记置换矩阵 $P=\begin{psmallmatrix}0&1&0\\1&0&0\\0&0&1\end{psmallmatrix}$，则 $P^T=P=P^{-1}$，$B=PAP=P^{-1}AP=P^TAP$，所以同时相似、合同、等价。
+\end{solution}
+
+\problem{选择780}{379}
+若 $A,B$ 都是 $n$ 阶实对称矩阵，哪一项必然正确？
+(A) 等价则相似；(B) 相似则合同；(C) 合同则相似；(D) 等价则合同。
+\end{tcolorbox}
+\begin{solution}
+\textbf{选 B。}若两实对称矩阵相似，则其计重数的特征值完全相同。
+将特征值按同一顺序排列，由实对称矩阵的谱定理可取正交矩阵 $Q,R$
+使 $Q^TAQ=R^TBR=\Lambda$。因此 $P=QR^T$ 为正交矩阵，
+并且 $P^TAP=R\Lambda R^T=B$，从而 $A$ 与 $B$ 合同。
+
+$\operatorname{diag}(1,-1)$ 与 $E_2$ 均满秩，因此等价，
+但特征值和惯性均不同，分别否定 (A)、(D)。
+$E_2$ 与 $2E_2$ 通过 $\sqrt2 E_2$ 合同，却不相似，否定 (C)。
+\end{solution}
+
+\problem{选择781}{379}
+以下哪一个是正定矩阵？
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item $\begin{pmatrix}1&2&-3\\2&7&5\\-3&5&0\end{pmatrix}$；
+\item $\begin{pmatrix}1&-2&-3\\2&7&5\\-3&-5&3\end{pmatrix}$；
+\item $\begin{pmatrix}5&2&0\\2&6&-3\\0&-3&-1\end{pmatrix}$；
+\item $\begin{pmatrix}5&-2&0\\-2&6&-2\\0&-2&4\end{pmatrix}$。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\textbf{答案D。}按实对称正定矩阵的定义，(B) 非对称。即使只检验二次型正性，(B) 在 $x=(1,0,1)^T$ 上也取值 $-2$；(A) 第三单位向量二次型值为零；(C) 第三单位向量二次型值为 $-1$。对(D)使用Sylvester判据，其顺序主子式分别是 $5$、$5\cdot6-4=26$、$5(24-4)-(-2)((-2)4)=100-16=84$，均严格大于零，因此(D)正定。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/83-二次型-选择771至781.tex
+
+% >>> SOURCE chapters/线性代数/84-二次型-填空782至787及解答788至790.tex
+\section{线性代数：二次型填空782—787及解答788—790}
+\problem{填空782}{379}
+二次型 $f=(a_1x_1+a_2x_2+a_3x_3)^2$ 的对称矩阵为\underline{\hspace{12mm}}。
+\end{tcolorbox}
+\begin{solution}
+记 $a=(a_1,a_2,a_3)^T$，则 $f=(a^Tx)^2=x^T(aa^T)x$，故
+\[
+\boxed{A=aa^T=\begin{pmatrix}a_1^2&a_1a_2&a_1a_3\\a_1a_2&a_2^2&a_2a_3\\a_1a_3&a_2a_3&a_3^2\end{pmatrix}}.
+\]
+这也逐项保证交叉项系数为 $2a_ia_j$。
+\end{solution}
+
+\problem{填空783}{380}
+若 $5x_1^2+5x_2^2+cx_3^2-2x_1x_2+6x_1x_3-6x_2x_3$ 的秩为2，求 $c$。
+\end{tcolorbox}
+\begin{solution}
+对应实对称矩阵 $A=\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{pmatrix}$。其左上二阶主子式 $25-1=24\ne0$，所以 $r(A)\ge2$。对第三行作可逆的行消元或直接展开，
+$\det A=24(c-3)$。故 $r(A)=2\iff\det A=0\iff \boxed{c=3}$。仅令行列式为零还不足以确认秩2，前面的非零二阶主子式提供了充分性。
+\end{solution}
+
+\problem{填空784}{380}
+二次曲面 $x^2+4y^2+2z^2+2txy+2xz=1$ 是椭球面时，求实数 $t$ 的范围。
+\end{tcolorbox}
+\begin{solution}
+直接配方得
+\[
+x^2+4y^2+2z^2+2txy+2xz
+=4(y+tx/4)^2+2(z+x/2)^2+\frac{2-t^2}{4}x^2.
+\]
+变换 $(x,y,z)\mapsto(x,y+tx/4,z+x/2)$ 可逆，
+所以水平集有界与否在变换前后相同。
+当 $2-t^2>0$ 时，三个平方项系数均正，水平集是非退化椭球面。
+当 $2-t^2=0$ 时，方程与第一个新坐标无关，得到无界的椭圆柱面。
+当 $2-t^2<0$ 时，为一叶双曲面，亦无界。
+故所求范围为 $\boxed{-\sqrt2<t<\sqrt2}$。
+\end{solution}
+
+\problem{填空785}{380}
+设
+$A=\begin{pmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\end{pmatrix}$，$a,b,c,d$ 为互异实数，$x\in\mathbb R^4$。求二次型 $x^TA^TAx$ 的秩。
+\end{tcolorbox}
+\begin{solution}
+任选三列，对应三阶Vandermonde行列式如
+$\det\begin{psmallmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{psmallmatrix}=(b-a)(c-a)(c-b)\ne0$，故 $r(A)=3$。在实数域，
+$\ker(A^TA)=\ker A$：从 $A^TAx=0$ 得 $0=x^TA^TAx=\|Ax\|^2$，从而 $Ax=0$。秩—零度定理给出
+$\boxed{r(A^TA)=r(A)=3}$。
+\end{solution}
+
+\problem{填空786}{381}
+四元实对称二次型 $f=x^TAx$ 的正惯性指数 $p=1$，且 $A^2-2A=3E$。求规范形。
+\end{tcolorbox}
+\begin{solution}
+每个实特征值满足 $(\lambda-3)(\lambda+1)=0$，只能为 $3$ 或 $-1$。由于 $A$ 实对称可正交对角化，正惯性指数恰为1意味着 $3$ 的重数为1，其余三个为 $-1$，且没有零特征值。故经可逆合同变换再作正系数缩放，规范形为
+$\boxed{y_1^2-y_2^2-y_3^2-y_4^2}$。
+注意规范形的系数为 $\pm1$，而谱对角形是 $3,-1,-1,-1$，二者不能混淆。
+\end{solution}
+
+\problem{填空787}{381}
+实对称 $A$ 与 $B=\begin{pmatrix}1&0&0\\0&0&2\\0&2&0\end{pmatrix}$ 合同，求 $x^TAx$ 的规范形。
+\end{tcolorbox}
+\begin{solution}
+$B$ 的末二阶块特征值为 $2,-2$，再加第一特征值 $1$，惯性指数为 $(2,1,0)$。合同保持惯性指数，所以
+$\boxed{y_1^2+y_2^2-y_3^2}$。无需也不能据合同断定 $A$ 的精确特征值是 $1,2,-2$。
+\end{solution}
+
+\problem{解答788}{381}
+二次型 $f=2x_1^2+3x_2^2+3x_3^2+2ax_1x_2$ 的矩阵有特征值 $1$。求 $a$，并判断 $f=1$ 代表何种二次曲面。
+\end{tcolorbox}
+\begin{solution}
+对应矩阵 $A=\begin{pmatrix}2&a&0\\a&3&0\\0&0&3\end{pmatrix}$。因为 $1$ 是特征值，
+$0=\det(A-E)=2[(2-1)(3-1)-a^2]=2(2-a^2)$，故 $\boxed{a=\pm\sqrt2}$。对这两个值，左上二阶块迹为5、行列式为 $6-a^2=4$，特征值为1和4；再加第三轴特征值3。故存在正交坐标 $y$ 使
+\[f=y_1^2+3y_2^2+4y_3^2.\]
+三系数均严格正，$f=1$ 是\textbf{以原点为中心的椭球面}，半轴长依次为 $1,1/\sqrt3,1/2$。两个 $a$ 仅改变其在原坐标中的取向，不改变类型。
+\end{solution}
+
+\problem{解答789}{381}
+$f=x_1^2+x_2^2+x_3^2+2\alpha x_1x_2+2\beta x_2x_3+2x_1x_3$ 经正交变换化成 $y_2^2+2y_3^2$，求 $\alpha,\beta$。
+\end{tcolorbox}
+\begin{solution}
+对称矩阵 $A=\begin{pmatrix}1&\alpha&1\\\alpha&1&\beta\\1&\beta&1\end{pmatrix}$ 正交相似于 $\operatorname{diag}(0,1,2)$。比较谱不变量：
+$\operatorname{tr}A=3$ 自动成立；比较 $\operatorname{tr}(A^2)=0^2+1^2+2^2=5$，则
+\[3+2(\alpha^2+\beta^2+1)=5\quad\Rightarrow\quad\alpha^2+\beta^2=0.\]
+因参数为实数，唯一可能是 $\boxed{\alpha=\beta=0}$。代回时 $A=\begin{psmallmatrix}1&0&1\\0&1&0\\1&0&1\end{psmallmatrix}$，特征向量 $(1,0,-1)^T,(0,1,0)^T,(1,0,1)^T$ 分别对应 $0,1,2$，经归一化构成正交基，充分性成立。
+\end{solution}
+
+\problem{解答790}{382}
+设 $n$ 元实二次型
+\[
+f=\sum_{i=1}^{n-1}(x_i+a_ix_{i+1})^2+(x_n+a_nx_1)^2,
+\]
+问实参数 $a_1,\ldots,a_n$ 满足何条件时 $f$ 正定。
+\end{tcolorbox}
+\begin{solution}
+将各括号作为线性方程组 $Mx=0$ 的各个左端，则 $f=\|Mx\|^2$。
+对 $n\ge2$，前 $n-1$ 个方程给出 $x_i=-a_i x_{i+1}$，
+递推得到 $x_i=(-1)^{n-i}(a_i\cdots a_{n-1})x_n$。
+代入最后一个方程，得
+\[
+\bigl[1+(-1)^{n-1}a_1a_2\cdots a_n\bigr]x_n=0.
+\]
+所以当且仅当 $\boxed{1+(-1)^{n-1}a_1\cdots a_n\ne0}$ 时，
+零解唯一，二次型正定。若该系数为零，令 $x_n=1$，
+上面的递推式给出一个非零零点，且所有零点都是它的数倍。
+$n=1$ 时 $f=(1+a_1)^2x_1^2$，正定条件亦与通式一致。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/84-二次型-填空782至787及解答788至790.tex
+
+% >>> SOURCE chapters/线性代数/85-二次型-解答791至800.tex
+\section{线性代数：二次型解答791—800}
+\problem{解答791（I）}{382}
+二次型
+\[f=x^T\begin{pmatrix}1-a&2a&-1\\2&1-a&1\\1&-1&2\end{pmatrix}x\]
+秩为2。求实数 $a$。
+\end{tcolorbox}
+\begin{solution}
+记题面所印矩阵为 $M$。由于 $x^TMx$ 是标量，
+$x^TMx=(x^TMx)^T=x^TM^Tx$，故
+\[
+f(x)=x^TSx,\qquad S=\frac{M+M^T}{2}
+=\begin{pmatrix}1-a&a+1&0\\a+1&1-a&0\\0&0&2\end{pmatrix}.
+\]
+二次型的秩就是其对称矩阵 $S$ 的秩。
+$S$ 在 $(1,1,0)^T,(1,-1,0)^T,(0,0,1)^T$ 上的作用分别为
+乘 $2,-2a,2$。这三个向量线性无关，故二次型秩为 $2$ 恰在 $\boxed{a=0}$ 时成立。
+两种秩确实不同：在 $a=0$ 时，原印矩阵 $M$ 的行列式为 $6$，
+而 $S$ 的行列式为零、秩为 $2$。
+\end{solution}
+
+\problem{解答791（II）}{382}
+在前述条件下，求正交变换 $x=Qy$，将二次型化为标准形。
+\end{tcolorbox}
+\begin{solution}
+令 $a=0$，有
+$S=\begin{psmallmatrix}1&1&0\\1&1&0\\0&0&2\end{psmallmatrix}$，谱为 $2,2,0$。选择对应的单位正交特征向量
+\[
+p_1=\tfrac1{\sqrt2}(1,1,0)^T,\quad p_2=(0,0,1)^T,\quad p_3=\tfrac1{\sqrt2}(-1,1,0)^T.
+\]
+令
+\[
+\boxed{Q=(p_1,p_2,p_3)=\begin{pmatrix}1/\sqrt2&0&-1/\sqrt2\\1/\sqrt2&0&1/\sqrt2\\0&1&0\end{pmatrix}},
+\]
+则直接核对 $Q^TQ=E$、$Q^TSQ=\operatorname{diag}(2,2,0)$，故 $\boxed{f=2y_1^2+2y_2^2}$。零系数第三项省略不代表维数降低。
+\end{solution}
+
+\problem{解答791（III）}{382}
+在上述二次型秩为2时，求 $f(x_1,x_2,x_3)=0$ 的全部实解。
+\end{tcolorbox}
+\begin{solution}
+因 $f=2y_1^2+2y_2^2$ 且变量为实数，$f=0$ 当且仅当 $y_1=y_2=0$；任意 $y_3=t\in\mathbb R$。由 $x=Qy=t\,p_3$，将参数 $t$ 重标定为 $c$，得
+\[\boxed{(x_1,x_2,x_3)^T=c(-1,1,0)^T,\qquad c\in\mathbb R}.\]
+代回 $a=0$ 的原题得 $f=(x_1+x_2)^2+2x_3^2=0$，充分性再次核实。
+\end{solution}
+
+\problem{解答792}{383}
+设 $A\in\mathbb R^{m\times n}$，$m<n$。证明 $AA^T$ 正定当且仅当 $r(A)=m$。
+\end{tcolorbox}
+\begin{solution}
+对于每个 $y\in\mathbb R^m$，
+\[y^TAA^Ty=\|A^Ty\|_2^2\ge0.\]
+该表达式对所有 $y\ne0$ 严格大于零，当且仅当 $\ker A^T=\{0\}$。由秩—零度定理，
+$\dim\ker A^T=m-r(A^T)=m-r(A)$，从而
+\[AA^T>0\iff \ker A^T=\{0\}\iff\boxed{r(A)=m}.\]
+此论证同时严格证明充分和必要，$m<n$ 只是允许行满秩的一项条件，并非使用了其反向。
+\end{solution}
+
+\problem{解答793}{383}
+$A,B$ 分别为 $m,n$ 阶实正定矩阵，判断 $C=\begin{pmatrix}A&O\\O&B\end{pmatrix}$ 是否正定并证明。
+\end{tcolorbox}
+\begin{solution}
+因为 $A^T=A,B^T=B$，有 $C^T=C$。任取 $(x^T,y^T)^T\ne0$，$x\in\mathbb R^m,y\in\mathbb R^n$，则
+\[(x^T,y^T)C\binom{x}{y}=x^TAx+y^TBy.\]
+两项均非负，且至少有一向量非零，于是至少一项严格为正；和严格为正。因此 $\boxed{C\text{ 正定}}$。同样可由 $C$ 特征值是 $A,B$ 的谱并集证明。
+\end{solution}
+
+\problem{解答794}{383}
+证明实对称矩阵 $A$ 正定当且仅当存在可逆实矩阵 $U$ 使 $A=U^TU$。
+\end{tcolorbox}
+\begin{solution}
+必要性：实对称正定阵有正交谱分解 $A=Q\Lambda Q^T$，其中 $Q^TQ=E$，$\Lambda=\operatorname{diag}(\lambda_i)$ 且 $\lambda_i>0$。令
+$U=\operatorname{diag}(\sqrt{\lambda_i})Q^T$，则 $U$ 可逆且
+$U^TU=Q\Lambda Q^T=A$。充分性：若 $A=U^TU$ 且 $U$ 可逆，则对任意实 $x\ne0$，
+$x^TAx=\|Ux\|^2>0$；且 $A^T=A$，故 $A$ 正定。
+\end{solution}
+
+\problem{解答795}{384}
+证明：若 $A,B$ 为同阶实对称正定矩阵，则 $AB$ 的所有特征值严格大于零。
+\end{tcolorbox}
+\begin{solution}
+由实对称谱定理，写 $A=Q\operatorname{diag}(\lambda_i)Q^T$，
+其中各 $\lambda_i>0$，令 $A^{1/2}=Q\operatorname{diag}(\sqrt{\lambda_i})Q^T$。
+它是可逆的实对称矩阵，且平方等于 $A$。于是
+\[A^{-1/2}(AB)A^{1/2}=A^{1/2}BA^{1/2}=:H.\]
+$H^T=H$，且对于任何 $x\ne0$，
+$x^THx=(A^{1/2}x)^TB(A^{1/2}x)>0$，故 $H$ 实对称正定，全部特征值为正。$AB$ 与 $H$ 相似，具有相同特征值，结论得证。\emph{不需要}断言 $AB$ 本身对称或正定。
+\end{solution}
+
+\problem{解答796}{384}
+若同阶实矩阵 $A$ 既正交又正定，证明 $A=E$。
+\end{tcolorbox}
+\begin{solution}
+正定给出 $A^T=A$、所有特征值正，正交给出 $A^TA=E$，因此 $A^2=E$。任一实特征值满足 $\lambda^2=1$，又 $\lambda>0$，故全部 $\lambda=1$。由于 $A$ 为实对称矩阵，可正交对角化为 $E$，从而
+$A=QEQ^T=\boxed{E}$。这里对称性至关重要，不能仅从“全部特征值为1”对任意方阵推出单位阵。
+\end{solution}
+
+\problem{解答797}{384}
+$A$ 为实对称正定阵，证明存在正定阵 $B$ 使得 $A=B^2$。
+\end{tcolorbox}
+\begin{solution}
+作正交谱分解
+$A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^T$，$\lambda_i>0$。令
+\[\boxed{B=Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})Q^T}.\]
+$B$ 显然对称，任意 $x\ne0$ 时
+$x^TBx=\sum_i\sqrt{\lambda_i}(Q^Tx)_i^2>0$，故其正定；且 $B^2=Q\operatorname{diag}(\lambda_i)Q^T=A$。若另有实对称正定矩阵 $C$ 满足 $C^2=A$，则 $CA=AC$，
+所以 $C$ 保持 $A$ 的每个特征空间。对 $A$ 的任一特征值 $\lambda$，
+$C$ 在该空间上的限制仍实对称正定，且平方为 $\lambda E$，
+因此该限制的全部特征值均为 $\sqrt\lambda$，由谱定理等于
+$\sqrt\lambda E$。这与 $B$ 在各特征空间上的限制一致，故 $C=B$。
+\end{solution}
+
+\problem{解答798}{384}
+实对称矩阵 $A$ 满足 $A^2-3A+2E=O$。证明 $A$ 正定。
+\end{tcolorbox}
+\begin{solution}
+对 $A$ 任一特征向量 $v\ne0$，$Av=\lambda v$，代入矩阵方程得
+$(\lambda^2-3\lambda+2)v=0$，即 $(\lambda-1)(\lambda-2)=0$，所以全部特征值只能为 $1$ 或 $2$。因 $A$ 实对称，存在正交谱分解，且全部特征值严格正。于是 $x^TAx>0$ 对所有非零实 $x$ 成立，即 $\boxed{A\text{ 正定}}$。
+\end{solution}
+
+\problem{解答799}{385}
+若 $A$ 和 $A-E$ 都为实对称正定矩阵，证明 $E-A^{-1}$ 正定。
+\end{tcolorbox}
+\begin{solution}
+$A-E>0$ 说明对 $A$ 的任一特征值 $\lambda_i$，$\lambda_i-1>0$，即 $\lambda_i>1$。作正交谱分解
+$A=Q\operatorname{diag}(\lambda_i)Q^T$。其逆存在，且
+\[E-A^{-1}=Q\operatorname{diag}\!\left(1-\frac1{\lambda_1},\ldots,1-\frac1{\lambda_n}\right)Q^T.\]
+因为 $1-1/\lambda_i>0$，故 $E-A^{-1}$ 为实对称正定阵。仅假设 $A>0$ 不足以推出结论；例如 $A=E/2$ 就有 $E-A^{-1}=-E$。
+\end{solution}
+
+\problem{解答800}{385}
+实对称二次型 $f(x)=x^TAx$，当 $\|x\|_2=1$ 时，证明其最大和最小值分别是 $A$ 的最大、最小特征值。
+\end{tcolorbox}
+\begin{solution}
+由实对称谱定理，取正交矩阵 $Q$ 使
+$Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，
+其中 $\lambda_1\le\cdots\le\lambda_n$。令 $y=Q^Tx$，则
+$\sum_i y_i^2=1$。有
+\[
+x^TAx-\lambda_1=\sum_i(\lambda_i-\lambda_1)y_i^2\ge0,\qquad
+\lambda_n-x^TAx=\sum_i(\lambda_n-\lambda_i)y_i^2\ge0.
+\]
+故最小值为 $\boxed{\lambda_1}$、最大值为 $\boxed{\lambda_n}$。
+第一式取等当且仅当所有满足 $\lambda_i>\lambda_1$ 的 $y_i$ 均为零，
+即 $x$ 为最小特征空间的单位向量；第二式同理给出最大特征空间的全部
+单位向量。当所有特征值相等时，任一单位向量同时取到两端。
+\end{solution}
+
+% <<< SOURCE chapters/线性代数/85-二次型-解答791至800.tex

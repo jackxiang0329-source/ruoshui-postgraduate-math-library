@@ -1,0 +1,132 @@
+% !TeX program = xelatex
+\makeatletter
+\def\input@path{{../../tools/latex/}}
+\makeatother
+\documentclass[lang=cn,color=cyan,openany,oneside,11pt,bibtex,math=cm,chinesefont=nofont]{elegantbook}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{pdftitle={线性代数、概率论与数理统计证明题500例解析},pdfauthor={肖马成、周概容}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+% 各篇的题号都从 1 起编，同篇各节的编号也独立。
+\newcommand{\sourcevolume}{linear-algebra}
+\newcommand{\proofkey}[1]{\sourcevolume:\sourcesection:#1}
+\newcommand{\sourcepages}[1]{\par\noindent{\small\color{gray}原书第~#1~页}\par\medskip}
+\newcommand{\variant}[1]{\par\smallskip\noindent\textbf{变式\if\relax\detokenize{#1}\relax\else~#1\fi}\enspace\ignorespaces}
+\newcommand{\checknote}{\textcolor{structurecolor}{\textbf{校订注}}\enspace\ignorespaces}
+% 星号在原印题号之前，链接键则使用同一题号字符串。
+\newcommand{\prooflabel}[1]{\prooflabelaux#1*\relax}
+\def\prooflabelaux#1*#2\relax{%
+  \if\relax\detokenize{#2}\relax\else\textsuperscript{*}\fi 第~#1~题%
+}
+\newcommand{\SourceChapter}[2]{%
+  \chapter*{#1｜#2}\markboth{#1｜#2}{}%
+  \phantomsection\addcontentsline{toc}{chapter}{#1｜#2}%
+}
+\newcommand{\proofsectionspace}{%
+  \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip
+    \newpage
+  \fi
+}
+\newenvironment{ProofSection}[3]{%
+  \proofsectionspace\def\sourcesection{#1}\section*{#1\quad #2}%
+  \phantomsection\addcontentsline{toc}{section}{#1 #2}\sourcepages{#3}%
+}{}
+\newenvironment{SolutionSection}[4]{%
+  \proofsectionspace\def\sourcesection{#1}\section*{#2\quad #3}%
+  \phantomsection\addcontentsline{toc}{section}{#2 #3}\sourcepages{#4}%
+}{}
+\newcommand{\ProofProblem}[3]{%
+  \par\addvspace{.75em}\begingroup
+  \clubpenalty=10000 \widowpenalty=10000
+  \noindent\hypertarget{q:\proofkey{#1}}{}%
+  \hyperlink{a:\proofkey{#1}}{\mbox{\textbf{\prooflabel{#1}}}}%
+  \enspace{\footnotesize\color{gray}（原书 #2 页）}\enspace #3\par
+  \endgroup
+}
+\newcommand{\ProofSolution}[2]{%
+  \par\addvspace{.9em}\begingroup
+  \clubpenalty=10000 \widowpenalty=10000
+  \noindent\hypertarget{a:\proofkey{#1}}{}%
+  \textcolor{structurecolor}{\textbf{\prooflabel{#1}}}\enspace #2\par
+  \nopagebreak[4]\noindent\hfill{\footnotesize\hyperlink{q:\proofkey{#1}}{返回原题}}\par
+  \endgroup
+}
+
+\ifdefined\ExpandedBook
+\hypersetup{pdftitle={线性代数、概率论与数理统计证明题1000题扩展版},pdfauthor={}}
+\fi
+\begin{document}
+\input{frontmatter.tex}
+\tableofcontents
+\mainmatter
+\SourceChapter{题面}{第一章 行列式}
+\input{chapters/001-行列式.tex}
+\SourceChapter{题面}{第二章 矩阵}
+\input{chapters/002-矩阵.tex}
+\SourceChapter{题面}{第三章 向量}
+\input{chapters/003-向量.tex}
+\SourceChapter{题面}{第四章 线性方程组}
+\input{chapters/004-线性方程组.tex}
+\SourceChapter{题面}{第五章 矩阵的特征值和特征向量}
+\input{chapters/005-特征值和特征向量.tex}
+\SourceChapter{题面}{第六章 二次型}
+\input{chapters/006-二次型.tex}
+\renewcommand{\sourcevolume}{probability}
+\SourceChapter{题面}{概率统计·第一章 随机事件和概率}
+\input{chapters/007-随机事件和概率.tex}
+\SourceChapter{题面}{概率统计·第二章 随机变量及其分布}
+\input{chapters/008-随机变量及其分布.tex}
+\SourceChapter{题面}{概率统计·第三章 多维随机变量的分布}
+\input{chapters/009-多维随机变量的分布.tex}
+\SourceChapter{题面}{概率统计·第四章 随机变量的数字特征}
+\input{chapters/010-随机变量的数字特征.tex}
+\SourceChapter{题面}{概率统计·第五章 中心极限定理}
+\input{chapters/011-中心极限定理.tex}
+\SourceChapter{题面}{概率统计·第六章 数理统计的基本概念（抽样分布）}
+\input{chapters/012-数理统计的基本概念.tex}
+\SourceChapter{题面}{概率统计·第七章 参数估计}
+\input{chapters/013-参数估计.tex}
+\SourceChapter{题面}{概率统计·第八章 假设检验与比较}
+\input{chapters/014-假设检验与比较.tex}
+% BEGIN MERGED: source-bibliography.tex
+\SourceChapter{卷末}{参考书目}
+\sourcepages{495--496}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.3em}
+\newcommand{\sourcebibitem}[2]{\par\hangindent=3em\hangafter=1\makebox[3em][l]{[#1]}#2}
+\sourcebibitem{1}{徐兵. 高等数学证明题 500 例解析. 北京：高等教育出版社，2007.}
+\sourcebibitem{2}{徐兵，肖马成，周概容. 考研数学焦点概念与性质. 北京：高等教育出版社，2006.}
+\sourcebibitem{3}{杨奇，孟道骥. 线性代数教程. 天津：南开大学出版社，2004.}
+\sourcebibitem{4}{北京大学数学系几何与代数教研室代数小组. 高等代数. 第二版. 北京：高等教育出版社，1988.}
+\sourcebibitem{5}{栾汝书. 线性代数. 北京：高等教育出版社，1983.}
+\sourcebibitem{6}{肖马成. 线性代数学习指导与提高（经济类）. 北京：北京航空航天大学出版社，2002.}
+\sourcebibitem{7}{胡显佑. 线性代数. 北京：中国商业出版社，2006.}
+\sourcebibitem{8}{周概容. 概率论与数理统计. 北京：高等教育出版社，1984.}
+\sourcebibitem{9}{周概容. 概率论与数理统计. 北京：中国商业出版社，2006.}
+\sourcebibitem{10}{周概容，张建华，王健. 概率论与管理统计基础. 上海：复旦大学出版社，2001.}
+\sourcebibitem{11}{盛骤，谢式千，潘承毅. 概率论与数理统计（第三版）. 北京：高等教育出版社，2001.}
+\sourcebibitem{12}{龚德恩. 经济数学基础. 第三版. 第三分册：线性代数（胡显佑）. 成都：四川人民出版社，2001.}
+\sourcebibitem{13}{龚德恩. 经济数学基础. 第三版. 第三分册：概率统计（范培华，袁荫棠）. 成都：四川人民出版社，2001.}
+\sourcebibitem{14}{龙永红. 概率论与数理统计. 北京：高等教育出版社，2001.}
+\sourcebibitem{15}{单立波，张广梵. 微积分习题集. 天津：南开大学出版社，2003.}
+\sourcebibitem{16}{胡显佑，彭勇行. 线性代数习题集. 天津：南开大学出版社，2003.}
+\sourcebibitem{17}{周概容. 概率统计习题集. 天津：南开大学出版社，2003.}
+\sourcebibitem{18}{张广梵. 微积分学习指导. 天津：南开大学出版社，2006.}
+\sourcebibitem{19}{胡显佑. 线性代数学习指导. 天津：南开大学出版社，2006.}
+\sourcebibitem{20}{周概容，王健. 概率统计学习指导. 天津：南开大学出版社，2006.}
+\sourcebibitem{21}{徐兵，肖马成，周概容. 考研数学历年真题解析与应试对策（理工类）. 北京：高等教育出版社，2006.}
+\sourcebibitem{22}{徐兵，肖马成，周概容. 考研数学历年真题解析与应试对策（经济类）. 北京：高等教育出版社，2006.}
+\sourcebibitem{23}{华东师范大学数学系. 概率论与数理统计习题集. 北京：人民教育出版社，1982.}
+\sourcebibitem{24}{{\fontspec{Noto Serif CJK SC}A. Я.} 特罗高夫切夫，等. 概率论习题集. 何声武，等译. 上海：上海翻译出版公司，1989.}
+\sourcebibitem{25}{中国科学院数学研究所. 常用数理统计表. 北京：科学出版社，1974.}
+\sourcebibitem{26}{Pearson E S, Hartley H O. Biometrika tables of statisticians. Cambridge University Press, 1966.}
+\par
+\endgroup
+% END MERGED: source-bibliography.tex
+\ifdefined\ExpandedBook\input{expansion-contents.tex}\fi
+\end{document}

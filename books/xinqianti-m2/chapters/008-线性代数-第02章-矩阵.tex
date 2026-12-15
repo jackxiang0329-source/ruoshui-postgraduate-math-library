@@ -1,0 +1,1696 @@
+% 题目按原书顺序，原题与独立解析相邻。
+
+\section{线性代数·第2章　矩阵}
+
+\subsection{选择题}
+
+\problem{选择751}{352}
+设 $A$ 是 $n$ 阶方阵，则 $|A|=0$ 的一个必要条件是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 中必有一行元素（或一列元素）全为零
+\item $A$ 中必有两行元素成正比例
+\item $A$ 中必有一行元素是其余各行的线性组合
+\item $A$ 中任意一行元素是其余各行的线性组合
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+\(\det A=0\) 当且仅当 \(A\) 的行向量组线性相关。
+记各行为 \(R_i\)。取非零系数向量 \(c\) 使
+\(\sum_{i=1}^n c_iR_i=0\)，再选一个 \(c_j\ne0\)，则
+\[
+R_j=-\sum_{i\ne j}\frac{c_i}{c_j}R_i.
+\]
+故选 \(\boxed{\mathrm C}\)。
+在 \(A=\operatorname{diag}(1,0)\) 中，第一行无法由第二行表示，
+故 (D) 不成立。矩阵
+\(\begin{pmatrix}1&1&2\\1&2&3\\2&3&5\end{pmatrix}\)
+的第三行等于前两行之和，行列式为零，但每行、每列都非零，
+也没有两行成比例，故可同时排除（A）、（B）。
+\end{solution}
+
+\problem{选择752}{352}
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times m$ 矩阵，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 当 $m>n$ 时，必有行列式 $|AB|\ne0$
+\item 当 $m>n$ 时，必有行列式 $|AB|=0$
+\item 当 $n>m$ 时，必有行列式 $|AB|\ne0$
+\item 当 $n>m$ 时，必有行列式 $|AB|=0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+当 \(m>n\) 时，
+\[
+\operatorname{rank}(AB)\le\min\{\operatorname{rank}A,
+\operatorname{rank}B\}\le n<m.
+\]
+因 \(AB\) 是 \(m\times m\) 方阵且秩不足 \(m\)，
+\(\det(AB)=0\)。
+故选择 \(\boxed{\mathrm B}\)。
+当 \(n>m\) 时取 \(A=(I_m\ \ 0_{m\times(n-m)})\)、
+\(B=A^\mathsf T\)，便有 \(AB=I_m\)，排除 (D)。
+取同样大小的 \(A=0\) 则得到 \(AB=0\)，排除 (C)。
+\end{solution}
+
+\problem{选择753}{352}
+设 $A$ 是 $n$ 阶方阵，且 $|A|=3$，则
+$\left|(A^*)^*\right|=$（\quad），其中 $A^*$ 为 $A$ 的伴随矩阵。
+\begin{enumerate}[label=(\Alph*)]
+\item $3^{(n-1)^2}$
+\item $3^{n^2-1}$
+\item $3^{n^2-n}$
+\item $3^{n-1}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对任一可逆的 \(n\) 阶方阵 \(X\)，
+\(X^*=(\det X)X^{-1}\)，所以 \(X^*\) 可逆，并且
+\[
+\det(X^*)=(\det X)^n\det(X^{-1})=(\det X)^{n-1}.
+\]
+题设 \(\det A=3\)，对 \(A\) 及 \(A^*\) 各应用一次：
+\[
+\det((A^*)^*)
+=(\det A^*)^{n-1}
+=\bigl((\det A)^{n-1}\bigr)^{n-1}
+=3^{(n-1)^2}.
+\]
+故选 \(\boxed{\mathrm A}\)。
+按对所有阶数成立的恒等式选 A。当 $n=1$ 时四个选项的值均为 $1$。当 $n=2$ 时，A 与 D 的数值相同。
+\end{solution}
+
+\problem{选择754}{352}
+一个值不为零的矩阵行列式，经过若干次矩阵的初等变换后，该行列式的值必定（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 保持不变
+\item 保持不为零
+\item 保持相同的正负号
+\item 可以变为任何值
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+任何一次初等行或列变换都等价于左乘或右乘
+某个可逆初等矩阵 \(E\)。
+其行列式不为0，因此变换后行列式为
+\(\det E\cdot\det A\)，仍非零。
+连续有限次操作也仍非零，故
+\[
+\boxed{\text{B：保持不为零}}.
+\]
+当阶数至少为 \(2\) 时，互换两行会改变符号；
+任意正阶方阵都可把一行乘以 \(-1\) 来改变行列式的符号和数值，
+排除 (A)、(C)。因为 \(0\) 始终无法取得，排除 (D)。
+\end{solution}
+
+\problem{选择755}{353}
+已知 $A,B$ 均为 $n$ 阶矩阵，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $(A+B)^2=A^2+2AB+B^2$
+\item $(AB)^{\mathrm T}=A^{\mathrm T}B^{\mathrm T}$
+\item $AB=O$ 时，$A=O$ 或 $B=O$
+\item 行列式 $|A+AB|=0$ 的充分必要条件是 $|A|=0$ 或 $|E+B|=0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+利用矩阵乘法的分配律和行列式的乘法性，
+\[
+A+AB=A(I+B),\qquad
+\det(A+AB)=\det A\,\det(I+B).
+\]
+数域上两个数的积为0当且仅当至少一个因子为0，
+故原行列式为0的充要条件是
+\(\det A=0\) 或 \(\det(I+B)=0\)。
+选择 \(\boxed{\mathrm D}\)。
+(A) 的交叉项是 \(AB+BA\)，
+(B) 的正确次序是 \((AB)^\mathsf T=B^\mathsf TA^\mathsf T\)。
+取二阶矩阵 \(A=E_{12}, B=E_{21}\)，其中 \(E_{ij}\)
+只在位置 \((i,j)\) 有一个 \(1\)。
+则 \(AB=E_{11}\ne E_{22}=BA\)，可同时排除 (A)、(B)。
+另取 \(A=\operatorname{diag}(1,0)\)、\(B=\operatorname{diag}(0,1)\)，
+两因子非零而 \(AB=0\)，排除 (C)。
+\end{solution}
+
+\problem{选择756}{353}
+设 $A,B$ 均为 $n$ 阶方阵，$E+AB$ 可逆，
+则 $E+BA$ 也可逆，且
+$(E+BA)^{-1}$ 等于（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $E+A^{-1}B^{-1}$
+\item $E+B^{-1}A^{-1}$
+\item $E-B(E+AB)^{-1}A$
+\item $B(E+AB)^{-1}A$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+记 \(U=(I+AB)^{-1}\)，它按题设存在，
+令 \(X=I-BUA\)。
+直接计算
+\[
+\begin{aligned}
+(I+BA)X
+&=I+BA-BUA-BABUA\\
+&=I+B[I-(I+AB)U]A=I.
+\end{aligned}
+\]
+方阵存在右逆即可逆，所以 \(I+BA\) 可逆，
+且 \(X\) 为其逆矩阵：
+\[
+\boxed{(I+BA)^{-1}=I-B(I+AB)^{-1}A}.
+\]
+故选 \(\boxed{\mathrm C}\)；不必假设 \(A,B\) 各自可逆。
+\end{solution}
+
+\problem{选择757}{353}
+设 $A,B$ 均为 $n$ 阶可逆矩阵，且 $(AB)^2=E$，则下列命题错误的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $(BA)^2=E$
+\item $A^{-1}=B$
+\item $B^{-1}A^{-1}=AB$
+\item $A^{-1}=BAB$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+题设 \((AB)^2=I\)，所以
+\(AB=(AB)^{-1}=B^{-1}A^{-1}\)，(C)正确。
+又
+\[
+(BA)^2=B(AB)^2B^{-1}=I,
+\]
+故(A)正确；
+由 \(ABAB=I\) 在左端乘 \(A^{-1}\) 可得
+\(BAB=A^{-1}\)，故(D)正确。
+(B)声称 \(A^{-1}=B\) 并不必要；
+例如 \(A=I,B=-I\)，此时 \((AB)^2=I\) 却
+\(A^{-1}\ne B\)。因此错误项为 \(\boxed{\mathrm B}\)。
+\end{solution}
+
+\problem{选择758}{353}
+设 $A$ 为 $n$ 阶方阵，且 $A^3=O$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 不可逆，且 $E-A$ 不可逆
+\item $A$ 可逆，但 $E+A$ 不可逆
+\item $A^2-A+E$ 及 $A^2+A+E$ 均可逆
+\item $A$ 不可逆，且必有 $A^2=O$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 \(A^3=0\) 知 \(A\) 是幂零矩阵，
+故 \(A\) 不可逆，但
+\[
+(I-A)(I+A+A^2)=I-A^3=I
+\]
+以及
+\[
+(I+A)(I-A+A^2)=I+A^3=I.
+\]
+每个乘积中的两因子都是 \(A\) 的多项式，故交换次序后仍等于 \(I\)。
+因此 \(I+A+A^2\) 的逆是 \(I-A\)，
+而 \(I-A+A^2\) 的逆是 \(I+A\)。
+选择 \(\boxed{\mathrm C}\)；
+三阶移位矩阵 $A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$
+满足 $A^3=0$、$A^2\ne0$，所以 D 不是一般结论。
+若另外限定 \(n\le2\)，幂零矩阵的特征多项式为 \(t^n\)，
+由 Cayley--Hamilton 定理得 \(A^2=O\)，此时（D）也成立。
+按题意选择对任意阶数都成立的一项，仍应选（C）。
+\end{solution}
+
+\problem{选择759}{354}
+设矩阵 $A_{m\times n}$ 的秩为 $m$（$m<n$），则下列结论正确的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A$ 的任意 $m$ 个列向量必线性无关
+\item $A$ 的任意一个 $m$ 阶子式不等于零
+\item 对任意 $m$ 维列向量 $b$，方程组 $Ax=b$ 恒有解
+\item 若矩阵 $B$ 满足 $BA=O$，则必有 $B\ne O$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+因 \(A\) 是 \(m\times n\) 且 \(\operatorname{rank}A=m\)，
+其列向量组张成整个 \(m\) 维空间。
+所以对任意 \(b\in\mathbb R^m\)，
+总存在 \(x\in\mathbb R^n\) 使 \(Ax=b\)，
+故选择 \(\boxed{\mathrm C}\)。
+取 $A=(I_m\ \ 0)$，它满行秩，但选入零列的 $m$ 阶子式为零，
+故 A、B 均非必然。若 \(BA=0\)，
+因 \(A\) 满行秩，反有 \(B=0\)。
+\end{solution}
+
+\problem{选择760}{354}
+设矩阵
+\[
+A=\begin{pmatrix}
+1-a&a&0&-a\\
+-1&2&1&-1\\
+2-a&a-2&-1&1-a
+\end{pmatrix},
+\]
+其中 $a$ 是任意常数，则 $r(A)=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $1$\item $2$\item $3$\item 与 $a$ 的取值有关
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+将矩阵三行记为 \(R_1,R_2,R_3\)，直接观察
+\[
+R_3=R_1-R_2
+\]
+对任意实参数 \(a\) 恒成立，故秩至多为2。
+但 \(R_1\) 的第三个元素为0，而 \(R_2\) 的第三个元素为1；
+且 \(R_1\ne0\)，因为其前两个元素 \(1-a,a\)
+不能同时为0。所以 \(R_1,R_2\) 线性无关，
+秩至少为2。综上
+\[
+\boxed{\operatorname{rank}(A)=2},
+\qquad\boxed{\mathrm B}.
+\]
+\end{solution}
+
+\problem{选择761}{354}
+设 $A,B$ 均为 $n$ 阶矩阵，且 $AB=O$，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item 若 $r(A)=n$，则 $B=O$
+\item 若 $A\ne O$，则 $B=O$
+\item 或者 $A=O$，或者 $B=O$
+\item $|A|+|B|=0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+若 \(\operatorname{rank}A=n\)，则方阵 \(A\) 可逆。
+由 \(AB=0\) 在左侧乘 \(A^{-1}\) 得 \(B=0\)，
+故选择 \(\boxed{\mathrm A}\)。
+以 $A=\operatorname{diag}(1,0)$、$B=\operatorname{diag}(0,1)$ 排除 B、C。
+取 $A=I_n,B=0$ 时 $AB=0$，而 $\det A+\det B=1$，排除 D。
+\end{solution}
+
+\problem{选择762}{354}
+设 $n$ 阶方阵 $A$ 与 $B$ 等价，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $|A|=|B|$
+\item $|A|\ne|B|$
+\item $|A|=-|B|$
+\item 若 $|A|\ne0$，则有 $|B|\ne0$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+矩阵等价表示存在可逆矩阵 \(P,Q\)，使
+\(B=PAQ\)。
+于是
+\[
+\det B=\det P\,\det A\,\det Q,
+\]
+其中 \(\det P,\det Q\ne0\)。
+故 \(\det A\ne0\Rightarrow\det B\ne0\)，
+选择 \(\boxed{\mathrm D}\)。
+例如 \(I_n\) 与 \(\operatorname{diag}(2,1,\ldots,1)\)
+等价，但行列式分别为 \(1,2\)，排除 (A)、(C)。
+令 \(A=B=I_n\) 则排除 (B)。
+\end{solution}
+
+\problem{选择763}{355}
+设 $A,B$ 均为 $n$ 阶矩阵，则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $|A+B|=|A|+|B|$
+\item $AB=BA$
+\item $|AB|=|BA|$
+\item $(A+B)^{-1}=A^{-1}+B^{-1}$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+任意同阶方阵 \(A,B\) 都满足
+\[
+\det(AB)=\det A\,\det B
+=\det B\,\det A=\det(BA).
+\]
+因此 \(\boxed{\mathrm C}\) 正确。
+令 \(A=B=I_2\)，有 \(\det(A+B)=4\ne 2=\det A+\det B\)，
+且 \((A+B)^{-1}=\tfrac12 I_2\ne2I_2=A^{-1}+B^{-1}\)，
+可排除 (A)、(D)。
+取只有 \((1,2)\) 处为 \(1\) 的二阶矩阵 \(A\)，取 \(B=A^\mathsf T\)，
+则 \(AB=\operatorname{diag}(1,0)\)，
+而 \(BA=\operatorname{diag}(0,1)\)，故 (B) 也不成立。
+\end{solution}
+
+\problem{选择764}{355}
+设 $A,B$ 都是 $n$（$n\ge3$）阶可逆方阵，
+$C^*$ 表示方阵 $C$ 的伴随矩阵，则
+$(AB)^*=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A^*B^*$
+\item $|AB|^{-1}(AB)$
+\item $|AB|^{n-2}(AB)$
+\item $B^*A^*$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+对于可逆矩阵，伴随矩阵
+\(X^*=\det(X)X^{-1}\)。
+因此
+\[
+\begin{aligned}
+(AB)^*&=\det(AB)(AB)^{-1}
+=(\det A)(\det B)B^{-1}A^{-1}\\
+&=(\det B\,B^{-1})(\det A\,A^{-1})
+=B^*A^*.
+\end{aligned}
+\]
+故选择 \(\boxed{\mathrm D}\)，
+关键是矩阵相乘求逆会颠倒因子次序。
+\end{solution}
+
+\problem{选择765}{355}
+设三阶方阵
+\[
+A=\begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_3\end{pmatrix},
+\qquad
+B=\begin{pmatrix}\alpha_2\\\alpha_1\\\alpha_1+\alpha_3\end{pmatrix},
+\]
+其中 $\alpha_1,\alpha_2,\alpha_3$ 均为 $3$ 维行向量，
+\[
+P_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+P_2=\begin{pmatrix}1&0&0\\0&1&0\\1&0&1\end{pmatrix}.
+\]
+则必有（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $AP_1P_2=B$
+\item $AP_2P_1=B$
+\item $P_1P_2A=B$
+\item $P_2P_1A=B$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+原矩阵 \(A\) 的三行依次为
+\(\alpha_1,\alpha_2,\alpha_3\)。
+左乘 \(P_2\) 使第三行变为 \(\alpha_1+\alpha_3\)，
+得到
+\[
+P_2A=\begin{pmatrix}
+\alpha_1\\ \alpha_2\\ \alpha_1+\alpha_3
+\end{pmatrix}.
+\]
+再左乘 \(P_1\) 交换前两行，
+\[
+P_1P_2A=\begin{pmatrix}
+\alpha_2\\ \alpha_1\\ \alpha_1+\alpha_3
+\end{pmatrix}=B.
+\]
+因此选择 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择766}{355}
+设 $A,B,C$ 均为 $n$ 阶方阵，且 $AB=BC=CA=E$，
+则 $A^2+B^2+C^2=$（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $3E$\item $2E$\item $E$\item $O$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=I\) 知 \(B=A^{-1}\)。
+再由 \(BC=I\) 得 \(C=B^{-1}=A\)。
+最后 \(CA=I\) 即 \(A^2=I\)，
+于是 \(B=A^{-1}=A\)、\(C=A\)。
+因此
+\[
+\boxed{A^2+B^2+C^2=3I},
+\qquad \boxed{\mathrm A}.
+\]
+\end{solution}
+
+\problem{选择767}{356}
+设
+\[
+Q=\begin{pmatrix}1&2&3\\2&4&t\\3&6&9\end{pmatrix},
+\]
+$P$ 为 $3$ 阶非零矩阵，且满足 $PQ=O$，则（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $t=6$ 时，$r(P)=1$
+\item $t=6$ 时，$r(P)=2$
+\item $t\ne6$ 时，$r(P)=1$
+\item $t\ne6$ 时，$r(P)=2$
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+矩阵 \(Q\) 的第三行始终等于第一行的3倍。
+当 \(t=6\) 时第二行是第一行2倍，
+故 \(\operatorname{rank}Q=1\)；
+此时各列均为 \(w=(1,2,3)^\mathsf T\) 的倍数。
+令 \(u=(2,-1,0)\)、\(v=(3,0,-1)\)，有 \(uw=vw=0\)，且 \(u,v\) 线性无关。
+因此取 \(P\) 的三行依次为 \(u,0,0\) 或 \(u,v,0\)，
+均满足 \(PQ=0\)，而秩分别为 \(1\) 和 \(2\)。
+当 \(t\ne6\) 时，第一、二行不成比例，
+故 \(\operatorname{rank}Q=2\)。
+由 \(PQ=0\)，\(P\) 的每个行向量属于
+\(Q\) 的左零空间，其维数为 \(3-\operatorname{rank}Q=1\)，
+于是 \(\operatorname{rank}P\le1\)。
+再由 \(P\ne0\)，必有 \(\operatorname{rank}P=1\)。
+故 \(\boxed{\mathrm C}\)。
+\end{solution}
+
+\problem{选择768}{356}
+设 $A,B$ 为同阶反对称矩阵，则下列说法错误的是（\quad）。
+\begin{enumerate}[label=(\Alph*)]
+\item $A^2$ 为对称矩阵
+\item 若 $A^2=O$，则 $A=O$
+\item $AB-BA$ 为反对称矩阵
+\item $AB$ 为反对称矩阵
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+设题目矩阵取值为实数且 \(A^\mathsf T=-A,\ B^\mathsf T=-B\)。
+则
+\[
+(A^2)^\mathsf T=(A^\mathsf T)^2=(-A)^2=A^2,
+\]
+(A)正确。
+若 \(A^2=0\)，则
+\(A^\mathsf TA=-A^2=0\)，
+对任意实向量 \(v\) 有
+\(\|Av\|^2=v^\mathsf TA^\mathsf TAv=0\)，
+故 \(A=0\)，(B)正确。
+另外
+\[
+(AB-BA)^\mathsf T
+=BA-AB=-(AB-BA),
+\]
+所以(C)正确。
+由 $(AB)^\mathsf T=BA$，乘积反对称的充要条件是 $BA=-AB$。
+例如 \(A=B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)
+时 \(AB=-I\) 是对称非零矩阵。
+故错误说法是 \(\boxed{\mathrm D}\)。
+\end{solution}
+
+\subsection{填空题}
+
+\problem{填空769}{357}
+设
+\[
+A=\begin{pmatrix}
+1&-1&0&0\\
+-1&1&0&0\\
+0&0&1&0\\
+0&0&-1&1
+\end{pmatrix},
+\]
+则 $A^n=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原矩阵是两个 \(2\times2\) 块的直和：
+\[
+A=\begin{pmatrix}B&0\\0&C\end{pmatrix},
+\quad B=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},
+\quad C=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+注意 \(B^2=2B\)，故对于正整数 \(n\)，
+\(B^n=2^{n-1}B\)。
+另一方面 \(C=I+N,\ N^2=0\)，
+所以 \(C^n=I+nN=\begin{pmatrix}1&0\\-n&1\end{pmatrix}\)。
+因此
+\[
+\boxed{
+A^n=
+\begin{pmatrix}
+2^{n-1}&-2^{n-1}&0&0\\
+-2^{n-1}&2^{n-1}&0&0\\
+0&0&1&0\\
+0&0&-n&1
+\end{pmatrix}},\qquad n=1,2,\ldots .
+\]
+\(n=0\) 时另有 \(A^0=I\)。
+\end{solution}
+
+\problem{填空770}{357}
+已知 $AP=PB$，其中
+\[
+B=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix},
+\qquad
+P=\begin{pmatrix}1&0&0\\2&-1&0\\2&1&1\end{pmatrix},
+\]
+则 $A^5=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原式 \(AP=PB\)，且 \(\det P=-1\ne0\)，
+故 \(A=PBP^{-1}\)。
+矩阵 \(B=\operatorname{diag}(1,0,-1)\)，所以
+\(B^5=B\)；因此
+\[
+A^5=PB^5P^{-1}=PBP^{-1}=A.
+\]
+解 \(PP^{-1}=I\) 得
+\[
+P^{-1}=\begin{pmatrix}1&0&0\\2&-1&0\\-4&1&1\end{pmatrix},
+\qquad
+PB=\begin{pmatrix}1&0&0\\2&0&0\\2&0&-1\end{pmatrix}.
+\]
+故
+\[
+\boxed{
+A^5=\begin{pmatrix}
+1&0&0\\
+2&0&0\\
+6&-1&-1
+\end{pmatrix}}.
+\]
+右乘 \(P\) 可还原为上式的 \(PB\)。
+\end{solution}
+
+\problem{填空771}{357}
+设
+\[
+A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},
+\qquad
+f(x)=1+x+x^2+\cdots+x^9,
+\]
+则 $f(A)=\underline{\hspace{2.5cm}}$，$f^9(A)=\underline{\hspace{2.5cm}}$。
+% 原印f^9(A)，按幂次保留，不改写成九阶导数f^{(9)}。
+
+\end{tcolorbox}
+\begin{solution}
+原矩阵
+\(A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\)
+满足 \(A^3=0\)，所以
+\[
+f(A)=I+A+A^2
+=\boxed{\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}}.
+\]
+原印记号 \(f^9(A)\) 按函数值矩阵的九次幂
+\([f(A)]^9\) 理解，而不是九阶导数。
+设 \(N=A+A^2\)，则 \(N^2=A^2,N^3=0\)，
+二项式定理给出
+\[
+[f(A)]^9=(I+N)^9=I+9N+\binom92N^2
+=I+9A+45A^2.
+\]
+因此第二空为
+\[
+\boxed{\begin{pmatrix}1&9&45\\0&1&9\\0&0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{填空772}{358}
+设
+\[
+A=\begin{pmatrix}
+0&0&2&3\\
+0&0&1&1\\
+3&1&0&0\\
+-2&-1&0&0
+\end{pmatrix},
+\]
+则 $A^{-1}=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+将原四阶矩阵看作块矩阵
+\[
+A=\begin{pmatrix}0&C\\D&0\end{pmatrix},
+\quad
+C=\begin{pmatrix}2&3\\1&1\end{pmatrix},
+\quad D=\begin{pmatrix}3&1\\-2&-1\end{pmatrix}.
+\]
+两块行列式均为 \(-1\ne0\)，
+故 \(A\) 可逆，且
+\[
+A^{-1}=\begin{pmatrix}0&D^{-1}\\C^{-1}&0\end{pmatrix},
+\quad
+C^{-1}=\begin{pmatrix}-1&3\\1&-2\end{pmatrix},
+\quad
+D^{-1}=\begin{pmatrix}1&1\\-2&-3\end{pmatrix}.
+\]
+因此
+\[
+\boxed{
+A^{-1}=
+\begin{pmatrix}
+0&0&1&1\\
+0&0&-2&-3\\
+-1&3&0&0\\
+1&-2&0&0
+\end{pmatrix}}.
+\]
+左右相乘得到 \(I_4\)。
+\end{solution}
+
+\problem{填空773}{358}
+已知 $A$ 是 $n$ 阶方阵，且 $A^n=O$，
+则 $(A-E)^{-1}=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题设 \(A^n=0\)，因此
+\[
+(I-A)(I+A+\cdots+A^{n-1})=I-A^n=I.
+\]
+所以 \(I-A\) 可逆，其逆为有限等比和，
+从而
+\[
+\boxed{(A-I)^{-1}=-\bigl(I+A+\cdots+A^{n-1}\bigr)}.
+\]
+不需要对零特征值矩阵 \(A\) 自身求逆。
+\end{solution}
+
+\problem{填空774}{358}
+设矩阵
+\[
+A=\begin{pmatrix}1&0&0\\2&2&0\\3&4&5\end{pmatrix},
+\]
+则 $(A^*)^{-1}=\underline{\hspace{3cm}}$，
+其中 $A^*$ 表示伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+题给 \(A\) 为下三角矩阵，
+\(\det A=1\cdot2\cdot5=10\ne0\)。
+设 \(A^*\) 为伴随矩阵，则
+\(A^*=(\det A)A^{-1}\)，故
+\[
+(A^*)^{-1}=\frac{A}{\det A}=\frac1{10}A.
+\]
+即
+\[
+\boxed{
+(A^*)^{-1}
+=\frac1{10}\begin{pmatrix}
+1&0&0\\
+2&2&0\\
+3&4&5
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{填空775}{358}
+设 $n$ 阶方阵 $A$ 的行列式 $|A|=\dfrac13$，
+则
+\[
+\left|\left(\frac13A\right)^{-1}-15A^*\right|
+=\underline{\hspace{2.5cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+由 \(|A|=1/3\ne0\) 知
+\(A^*=(\det A)A^{-1}=\frac13A^{-1}\)，且
+\(\bigl(\frac13A\bigr)^{-1}=3A^{-1}\)。
+所以
+\[
+\left(\frac13A\right)^{-1}-15A^*
+=(3-5)A^{-1}=-2A^{-1}.
+\]
+对 \(n\) 阶矩阵取行列式，
+\[
+\boxed{\left|\left(\frac13A\right)^{-1}-15A^*\right|
+=(-2)^n|A^{-1}|=3(-2)^n}.
+\]
+\end{solution}
+
+\problem{填空776}{359}
+设 $\alpha=(1,0,-1)^{\mathrm T}$，矩阵 $A=\alpha\alpha^{\mathrm T}$，
+$n$ 为正整数，$a$ 为常数，则行列式
+$|aE-A^n|=\underline{\hspace{2.5cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原给 \(\alpha=(1,0,-1)^\mathsf T\)，故
+\(\alpha^\mathsf T\alpha=2\)。
+原印矩阵 \(A=\alpha\alpha^\mathsf T\)，其中常数 \(a\) 只出现在
+所求行列式内。\(A\alpha=2\alpha\)，且 \(A\) 在
+\(\alpha^\perp\) 上为零，因此 \(A^n\) 的特征值为 \(2^n,0,0\)。
+故
+\[
+\boxed{\det(aI-A^n)=a^2(a-2^n)}.
+\]
+表达式在 \(a=0\) 时同样成立，不作无依据的除法。
+\end{solution}
+
+\problem{填空777}{359}
+设 $3$ 阶矩阵 $A,B$ 满足
+\[
+A^{-1}BA=6A+BA,
+\qquad
+A=\begin{pmatrix}
+\dfrac13&0&0\\
+0&\dfrac14&0\\
+0&0&\dfrac17
+\end{pmatrix},
+\]
+则 $B=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+题设
+\(A^{-1}BA=6A+BA\)，
+移项有
+\[
+(A^{-1}-I)BA=6A.
+\]
+因为 \(A\) 对角元均非零，右乘 \(A^{-1}\) 得
+\((A^{-1}-I)B=6I\)。
+而
+\(A^{-1}=\operatorname{diag}(3,4,7)\)，
+故
+\[
+B=6\,\operatorname{diag}(2,3,6)^{-1}
+=\boxed{\begin{pmatrix}
+3&0&0\\0&2&0\\0&0&1
+\end{pmatrix}}.
+\]
+原矩阵方程代回可核查。
+\end{solution}
+
+\problem{填空778}{359}
+设
+\[
+A=\begin{pmatrix}1&0&1\\0&2&0\\-1&0&1\end{pmatrix},
+\]
+矩阵 $X$ 满足 $AX+E=A^2+X$，
+则 $X=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由 \(AX+I=A^2+X\)，可整理为
+\[
+(A-I)X=A^2-I=(A-I)(A+I).
+\]
+对原给 \(A\)，计算
+\[
+A-I=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix},
+\qquad \det(A-I)=1\ne0.
+\]
+因此方程有唯一解
+\[
+X=A+I
+=\boxed{\begin{pmatrix}
+2&0&1\\0&3&0\\-1&0&2
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{填空779}{360}
+若 $n$ 阶方阵 $A,B$ 满足 $AB=A+B$，则
+$(A-E)^{-1}=\underline{\hspace{3cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=A+B\) 得
+\[
+(A-I)(B-I)=AB-A-B+I=I.
+\]
+两个同阶方阵乘积为单位矩阵，
+故 \(A-I\) 与 \(B-I\) 互逆。因此
+\[
+\boxed{(A-I)^{-1}=B-I}.
+\]
+并未额外假设 \(A,B\) 各自可逆。
+\end{solution}
+
+\problem{填空780}{360}
+已知
+\[
+A=\begin{pmatrix}1&2&5\\2&a&7\\1&3&2\end{pmatrix},\quad
+B=\begin{pmatrix}1&0&4\\0&2&3\\6&0&5\end{pmatrix},
+\qquad r(AB)=2,
+\]
+则 $a=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+原书矩阵
+\[
+B=\begin{pmatrix}1&0&4\\0&2&3\\6&0&5\end{pmatrix}
+\]
+的行列式为 \(2(5-24)=-38\ne0\)，
+故 \(B\) 可逆，并有
+\(\operatorname{rank}(AB)=\operatorname{rank}A\)。
+计算含参数 \(a\) 的矩阵行列式得
+\[
+\det A=
+\begin{vmatrix}
+1&2&5\\2&a&7\\1&3&2
+\end{vmatrix}
+=-3(a-5).
+\]
+若 \(\operatorname{rank}A=2\)，必须 \(\det A=0\)，
+故 \(a=5\)。此时第一、二行的前三项
+\((1,2,5),(2,5,7)\) 不成比例，
+故秩确为2。综上
+\[
+\boxed{a=5}.
+\]
+\end{solution}
+
+\problem{填空781}{360}
+设 $A,B$ 均为 $n$ 阶矩阵，如果 $AB=O$，且 $A+B=E$，
+则 $r(A)+r(B)=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由 \(A+B=I\)，\(B=I-A\)。
+又 \(AB=0\)，故 \(A(I-A)=0\)，即 \(A^2=A\)。
+因此 \(A,B\) 为互补幂等矩阵，且
+\(AB=BA=0\)。
+任意向量 \(v=Av+Bv\)，
+两像空间交集为零：
+若 \(w=Ax=By\)，
+则 \(w=Aw=ABy=0\)。
+所以空间为直和 \(\operatorname{im}A\oplus\operatorname{im}B\)，
+从而
+\[
+\boxed{\operatorname{rank}A+\operatorname{rank}B=n}.
+\]
+\end{solution}
+
+\problem{填空782}{360}
+设 $4$ 阶方阵 $A$ 的秩为 $2$，则
+$r(A^*)=\underline{\hspace{2cm}}$，其中 $A^*$ 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+对于 \(4\times4\) 方阵，伴随矩阵 \(A^*\) 的元素
+都是 \(A\) 的三阶代数余子式。
+题设 \(\operatorname{rank}A=2<3\)，
+故所有三阶子式均为零，伴随矩阵是零矩阵，
+\[
+\boxed{\operatorname{rank}(A^*)=0}.
+\]
+\end{solution}
+
+\problem{填空783}{360}
+计算
+\[
+\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}^{2008}
+\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}
+\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}^{2009}
+=\underline{\hspace{3cm}}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设
+\[
+P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},
+\qquad Q=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.
+\]
+两者都是换位矩阵，均满足 \(P^2=Q^2=I\)，
+故 \(P^{2008}=I\)，\(Q^{2009}=Q\)。
+于是原乘积等于把中间矩阵的第1、3列交换，
+结果为
+\[
+\boxed{\begin{pmatrix}
+3&2&1\\6&5&4\\9&8&7
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{填空784}{361}
+实矩阵 $A=(a_{ij})_{3\times3}$ 满足条件：
+（1）$A^*=A^{\mathrm T}$，其中 $A^*$ 是 $A$ 的伴随矩阵；
+（2）$a_{11}\ne0$。
+则 $|A|=\underline{\hspace{2cm}}$。
+\end{tcolorbox}
+\begin{solution}
+由伴随矩阵恒等式和题设 \(A^*=A^{\mathsf T}\)，
+\[
+AA^{\mathsf T}=(\det A)I_3.
+\]
+取 \((1,1)\) 元素得到
+\(\det A=a_{11}^2+a_{12}^2+a_{13}^2>0\)。
+对同一矩阵等式两端取行列式，有
+\((\det A)^2=(\det A)^3\)。
+由 \(\det A>0\) 可约去平方，故 \(\boxed{\det A=1}\)。
+此时 \(AA^{\mathsf T}=I_3\)，所以 \(A\) 是行列式为 \(1\) 的实正交矩阵。
+\end{solution}
+
+\problem{填空785}{361}
+设 $A$ 为 $n$（$n\ge2$）阶可逆矩阵，则
+$(A^*)^*=\underline{\hspace{3cm}}$，其中 $A^*$ 为伴随矩阵。
+\end{tcolorbox}
+\begin{solution}
+当 \(A\) 为 \(n\ge2\) 阶可逆方阵，
+\(A^*=(\det A)A^{-1}\)，且
+\(\det A^*=(\det A)^{n-1}\)。
+再取伴随矩阵，
+\[
+(A^*)^*=(\det A^*)(A^*)^{-1}
+=(\det A)^{n-1}\frac A{\det A},
+\]
+因此
+\[
+\boxed{(A^*)^*=(\det A)^{n-2}A}.
+\]
+\(n=2\) 时简化为 \((A^*)^*=A\)。
+\end{solution}
+
+\subsection{解答题}
+
+\problem{解答786}{361}
+设
+\[
+A=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix},
+\]
+求 $A^n$。
+\end{tcolorbox}
+\begin{solution}
+原印要求计算矩阵幂 \(A^n\)。令 \(v=(1,2,3)^\mathsf T\)，
+则 \(A=vv^\mathsf T\)，且 \(v^\mathsf Tv=14\)。
+因此 \(A^2=v(v^\mathsf Tv)v^\mathsf T=14A\)，
+反复相乘可得
+\[
+\boxed{A^n=14^{n-1}\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}}
+\quad(n\ge1).
+\]
+$n=0$ 时 $A^0=I_3$。$A$ 的秩为 $1$，不存在负整数幂。
+\end{solution}
+
+\problem{解答787}{361}
+设
+\[
+B=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix},
+\]
+且已知 $B^3=aB+bE$，求 $a,b$。
+\end{tcolorbox}
+\begin{solution}
+题给 \(B=I+J\)，其中 \(J\) 为三阶全1矩阵，
+满足 \(J^2=3J\)、\(J^3=9J\)。
+因此
+\[
+B^3=(I+J)^3=I+3J+3J^2+J^3=I+21J.
+\]
+另一方面 \(J=B-I\)，故
+\(B^3=21B-20I\)，得到
+\[
+\boxed{a=21,\qquad b=-20}.
+\]
+也可用特征值 \(4,1,1\) 代回分别验证。
+比较 \(B^3=aB+bI\) 的任一非对角元可唯一确定 \(a=21\)，
+再比较对角元得到 \(b=22-42=-20\)。
+亦可在 \((1,1,1)^{\mathsf T}\) 及分量和为零的两个子空间上，
+分别代入特征值 \(4\) 和 \(1\)，得到 \(64=4a+b,\ 1=a+b\)。
+\end{solution}
+
+\problem{解答788}{362}
+设分块矩阵
+\[
+M=\begin{pmatrix}A&B\\O&D\end{pmatrix}
+\]
+可逆，其中 $A,D$ 均为方阵。证明 $A,D$ 可逆，并求 $M^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+设
+\(M=\begin{pmatrix}A&B\\0&D\end{pmatrix}\)，
+其中 \(A,D\) 为方阵，且 \(M\) 可逆。
+分块上三角阵的行列式为
+\[
+\det M=\det A\,\det D\ne0,
+\]
+故 \(\det A\ne0\)、\(\det D\ne0\)，
+二者均可逆。
+构造
+\[
+N=\begin{pmatrix}
+A^{-1}&-A^{-1}BD^{-1}\\
+0&D^{-1}
+\end{pmatrix}.
+\]
+分块相乘可得
+\[
+MN=\begin{pmatrix}
+AA^{-1}&-AA^{-1}BD^{-1}+BD^{-1}\\
+0&DD^{-1}
+\end{pmatrix}
+=\begin{pmatrix}I&0\\0&I\end{pmatrix}.
+\]
+由于 \(M\) 可逆，故
+\[
+\boxed{
+M^{-1}=\begin{pmatrix}
+A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{解答789（I）}{362}
+设 $A=E-\alpha\alpha^{\mathrm T}$，
+其中 $\alpha=(a_1,a_2,\ldots,a_n)^{\mathrm T}\ne0$。
+证明：$A^2=A$ 的充要条件为
+$\alpha^{\mathrm T}\alpha=1$。
+\end{tcolorbox}
+\begin{solution}
+令 \(s=\alpha^\mathsf T\alpha\)，
+\(A=I-\alpha\alpha^\mathsf T\)，其中 \(\alpha\ne0\)。
+利用
+\((\alpha\alpha^\mathsf T)^2
+=(\alpha^\mathsf T\alpha)\alpha\alpha^\mathsf T
+=s\alpha\alpha^\mathsf T\)，
+有
+\[
+A^2=I-2\alpha\alpha^\mathsf T
++s\alpha\alpha^\mathsf T
+=I+(s-2)\alpha\alpha^\mathsf T.
+\]
+因此 \(A^2-A=(s-1)\alpha\alpha^\mathsf T\)。
+因为 \(\alpha\ne0\) 使
+\(\alpha\alpha^\mathsf T\ne0\)，
+该矩阵为零当且仅当 \(s=1\)，即
+\[
+\boxed{A^2=A\iff\alpha^\mathsf T\alpha=1}.
+\]
+原书推导末行将标量 \(\alpha^\mathsf T\alpha\) 误写成矩阵
+\(\alpha\alpha^\mathsf T\)。
+\end{solution}
+
+\problem{解答789（II）}{362}
+设 $A=E-\alpha\alpha^{\mathrm T}$，
+其中 $\alpha=(a_1,a_2,\ldots,a_n)^{\mathrm T}\ne0$。
+证明：当 $\alpha^{\mathrm T}\alpha=1$ 时，矩阵 $A$ 不可逆。
+\end{tcolorbox}
+\begin{solution}
+若 \(\alpha^\mathsf T\alpha=1\)，
+则
+\[
+A\alpha=(I-\alpha\alpha^\mathsf T)\alpha
+=\alpha-\alpha(\alpha^\mathsf T\alpha)=0.
+\]
+因 \(\alpha\ne0\)，
+方阵 \(A\) 存在非零核向量，故不可逆。
+\[
+\boxed{\det A=0}.
+\]
+\end{solution}
+
+\problem{解答790}{362}
+设
+\[
+(2E-C^{-1}B)A^{\mathrm T}=C^{-1},
+\]
+其中
+\[
+B=\begin{pmatrix}
+1&2&-3&-1\\0&1&2&-3\\0&0&1&2\\0&0&0&1
+\end{pmatrix},\qquad
+C=\begin{pmatrix}
+1&2&0&1\\0&1&2&0\\0&0&1&2\\0&0&0&1
+\end{pmatrix},
+\]
+$E$ 为 $4$ 阶单位矩阵，求 $A$。
+\end{tcolorbox}
+\begin{solution}
+将原式
+\((2I-C^{-1}B)A^\mathsf T=C^{-1}\)
+左乘 \(C\)，可化为
+\[
+(2C-B)A^\mathsf T=I.
+\]
+已知两矩阵均为四阶上三角，
+计算得
+\[
+2C-B=
+\begin{pmatrix}
+1&2&3&3\\
+0&1&2&3\\
+0&0&1&2\\
+0&0&0&1
+\end{pmatrix},
+\]
+其行列式为1，因此可逆。
+故 \(A^\mathsf T=(2C-B)^{-1}\)。
+令 \(N=2C-B-I\)。它是严格上三角矩阵，满足 \(N^4=0\)。
+因此 \((2C-B)^{-1}=I-N+N^2-N^3\)。
+其中
+\[
+N^2=\begin{pmatrix}0&0&4&12\\0&0&0&4\\0&0&0&0\\0&0&0&0\end{pmatrix},
+\qquad
+N^3=\begin{pmatrix}0&0&0&8\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+代入并转置得
+\[
+\boxed{
+A=\begin{pmatrix}
+1&0&0&0\\
+-2&1&0&0\\
+1&-2&1&0\\
+1&1&-2&1
+\end{pmatrix}}.
+\]
+由 \((I+N)(I-N+N^2-N^3)=I\) 可检验该矩阵满足原方程。
+\end{solution}
+
+\problem{解答791}{363}
+设 $A,B$ 是 $n$ 阶方阵，且
+$A^2=A$、$B^2=B$、$(A+B)^2=A+B$。
+证明 $AB=BA$。
+\end{tcolorbox}
+\begin{solution}
+展开题设 \((A+B)^2=A+B\)，
+再利用 \(A^2=A\)、\(B^2=B\)，得
+\[
+AB+BA=0.
+\]
+对这个等式左乘 \(A\)，
+\(AB+ABA=0\)，故 \(ABA=-AB\)；
+右乘 \(A\)，
+\(ABA+BA=0\)，故 \(ABA=-BA\)。
+于是 \(AB=BA\)，命题得证。
+进一步又由 \(AB+BA=0\) 得 \(AB=BA=0\)
+（在实数或复数域特征不等于2的情形）。
+\end{solution}
+
+\problem{解答792}{363}
+设 $A,B$ 是 $n$ 阶方阵，且满足
+$AB=A-B$。证明 $AB=BA$。
+\end{tcolorbox}
+\begin{solution}
+由 \(AB=A-B\) 整理得
+\[
+(A+I)(I-B)=A+I-AB-B=I.
+\]
+因此同阶方阵 \(A+I\) 有右逆 \(I-B\)，
+于是可逆且
+\[
+I-B=(A+I)^{-1},\qquad
+B=I-(A+I)^{-1}.
+\]
+\(A\) 显然与 \(A+I\) 交换，
+因此也与其逆交换，
+从而与 \(B\) 交换。故
+\[
+\boxed{AB=BA}.
+\]
+\end{solution}
+
+\problem{解答793}{363}
+若 $A^2=B^2=E$，且 $|A|+|B|=0$，
+证明 $A+B$ 是不可逆矩阵。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^2=B^2=I\)，知
+\((\det A)^2=(\det B)^2=1\)，
+所以 \(\det A,\det B\in\{-1,1\}\)（实数域）。
+再由 \(\det A+\det B=0\)，得
+\(\det A\det B=-1\)。
+但矩阵恒等式
+\[
+A(A+B)B=A^2B+AB^2=B+A=A+B
+\]
+取行列式得到
+\[
+\det A\,\det(A+B)\,\det B=\det(A+B).
+\]
+即 \(-\det(A+B)=\det(A+B)\)，
+故
+\[
+\boxed{\det(A+B)=0}.
+\]
+\end{solution}
+
+\problem{解答794}{363}
+设 $A$ 是正交阵，且 $|A|=-1$，
+证明 $|A+E|=0$。
+\end{tcolorbox}
+\begin{solution}
+正交矩阵 \(A\) 满足
+\(A^{-1}=A^\mathsf T\)，且题设 \(\det A=-1\)。
+于是
+\[
+\begin{aligned}
+\det(I+A)
+&=\det\!\left(A(I+A^{-1})\right)\\
+&=\det A\cdot\det(I+A^\mathsf T)
+=-\det((I+A)^\mathsf T)\\
+&=-\det(I+A).
+\end{aligned}
+\]
+因此 \(2\det(I+A)=0\)，
+\[
+\boxed{\det(A+I)=0}.
+\]
+这也说明实正交矩阵行列式为 \(-1\) 时
+必有特征值 \(-1\)。
+\end{solution}
+
+\problem{解答795}{364}
+设
+\[
+A=\begin{pmatrix}
+0&0&-1\\
+1&-2&0\\
+-1&-2&-1
+\end{pmatrix},
+\]
+矩阵 $B$ 满足 $A^*BA=4BA-8E$，
+求 $B$。
+\end{tcolorbox}
+\begin{solution}
+原式 \(A^*BA=4BA-8I\) 化为
+\[
+(A^*-4I)BA=-8I.
+\]
+对给定的矩阵 \(A\)，
+\[
+\det A=4,\quad
+A^*=\begin{pmatrix}
+2&2&-2\\
+1&-1&-1\\
+-4&0&0
+\end{pmatrix},\quad
+\det(A^*-4I)=16\ne0.
+\]
+因而
+\[
+B=-8(A^*-4I)^{-1}A^{-1}.
+\]
+计算并化简得到
+\[
+\boxed{
+B=\begin{pmatrix}
+-12&-4&6\\
+-4&-2&2\\
+10&4&-6
+\end{pmatrix}}.
+\]
+已通过独立矩阵乘法核验
+\(A^*BA-4BA=-8I\)。
+另一种做法是将化简后的方程左乘 \(A\)，利用 \(AA^*=4I\)，
+再右乘 \(A^{-1}\)，依次得到
+\(4(I-A)BA=-8A\) 和 \((A-I)B=2I\)。
+这给出 \(B=2(A-I)^{-1}\)，也独立验证了所求矩阵。
+\end{solution}
+
+\problem{解答796}{364}
+已知 $A$ 是 $3$ 阶可逆矩阵，
+\[
+B=\begin{pmatrix}
+0&1&0\\1&2&0\\0&0&3
+\end{pmatrix},
+\qquad
+(A-E)^{-1}=B^*-E.
+\]
+求 $A^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+题给
+\((A-I)^{-1}=B^*-I\)，因此 \(B^*-I\) 可逆。
+又 \(\det B=-3\)，由 \(B^*B=(\det B)I\) 得
+\((B^*)^{-1}=B/(\det B)=-B/3\)。
+整理
+\[
+A=I+(B^*-I)^{-1}
+=(B^*-I)^{-1}B^*,
+\]
+故
+\[
+A^{-1}=(B^*)^{-1}(B^*-I)
+=I-(B^*)^{-1}.
+\]
+代入 \((B^*)^{-1}=-B/3\)，得到 \(A^{-1}=I+B/3\)，即
+\[
+\boxed{
+A^{-1}=
+\begin{pmatrix}
+1&\frac13&0\\
+\frac13&\frac53&0\\
+0&0&2
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{解答797}{364}
+设 $A^*$ 为 $3$ 阶可逆方阵 $A$ 的伴随矩阵，且
+\[
+A^{-1}=\begin{pmatrix}
+1&0&1\\0&2&0\\0&0&4
+\end{pmatrix}.
+\]
+求 $(A^*)^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+给定
+\(A^{-1}=\begin{pmatrix}1&0&1\\0&2&0\\0&0&4\end{pmatrix}\)，
+故 \(\det(A^{-1})=8\)，即 \(\det A=1/8\)。
+对于可逆矩阵，
+\((A^*)^{-1}=(\det A)^{-1}A=8A\)。
+由上三角矩阵求逆，
+\[
+A=(A^{-1})^{-1}
+=\begin{pmatrix}
+1&0&-\frac14\\
+0&\frac12&0\\
+0&0&\frac14
+\end{pmatrix}.
+\]
+于是
+\[
+\boxed{
+(A^*)^{-1}=
+\begin{pmatrix}
+8&0&-2\\
+0&4&0\\
+0&0&2
+\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{解答798（I）}{365}
+设 $A$ 是 $n$ 阶可逆方阵，将其第 $i$ 行与第 $j$ 行交换得到矩阵 $B$。
+证明：$B$ 可逆。
+\end{tcolorbox}
+\begin{solution}
+令 \(P_{ij}\) 为交换第 \(i,j\) 行的置换矩阵。
+则 \(B=P_{ij}A\)。因为 \(P_{ij}^{-1}=P_{ij}\)，
+且 \(A\) 可逆，故 \(B\) 可逆并有
+\(\boxed{B^{-1}=A^{-1}P_{ij}}\)。
+\end{solution}
+
+\problem{解答798（II）}{365}
+设 $A$ 是 $n$ 阶可逆方阵，将其第 $i$ 行与第 $j$ 行交换得到矩阵 $B$。
+求 $AB^{-1}$。
+\end{tcolorbox}
+\begin{solution}
+令 \(P_{ij}\) 为交换第 \(i,j\) 行的置换矩阵。
+上一问给出 \(B=P_{ij}A\)，而 \(P_{ij}^{-1}=P_{ij}\)，因此
+\[
+\boxed{AB^{-1}=A(A^{-1}P_{ij})=P_{ij}}.
+\]
+乘法的顺序来自 \((P_{ij}A)^{-1}=A^{-1}P_{ij}\)。
+\end{solution}
+
+\problem{解答799（I）}{365}
+设方阵 $A$ 满足 $A^2+2A-3E=O$。
+问 $A+4E$ 是否可逆？若可逆，求出其逆矩阵。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^2+2A-3I=0\) 得
+\[
+(A+4I)(2I-A)=8I-2A-A^2=5I.
+\]
+两个因子同为 \(A\) 的多项式，因而交换，
+故
+\[
+\boxed{(A+4I)^{-1}=(2I-A)/5}.
+\]
+\end{solution}
+
+\problem{解答799（II）}{365}
+设方阵 $A$ 满足 $A^2+2A-3E=O$。
+问 $A+kE$（其中 $k$ 是整数）是否可逆？
+若可逆，求出其逆矩阵。
+\end{tcolorbox}
+\begin{solution}
+计算
+\[
+(A+kI)(A+(2-k)I)
+=A^2+2A+k(2-k)I=(3+2k-k^2)I.
+\]
+当 \(k\notin\{-1,3\}\) 时分母非零，
+\[
+\boxed{(A+kI)^{-1}
+=\frac{A+(2-k)I}{(3-k)(k+1)}}.
+\]
+例外 \(k=-1,3\) 不能一概判作不可逆：
+因 \((A-I)(A+3I)=0\)，当 \(k=-1\) 时
+\(A-I\) 可逆当且仅当 \(A=-3I\)，
+此时逆为 \(-I/4\)；
+当 \(k=3\) 时 \(A+3I\) 可逆当且仅当 \(A=I\)，
+此时逆为 \(I/4\)。这些是完整的参数分类。
+书后给出的通式适用于 \(k\ne-1,3\)。
+用 \(A=-3I\) 或 \(A=I\) 代入原二次矩阵方程，
+可分别核验两个例外参数下的可逆情形确实会出现。
+\end{solution}
+
+\problem{解答800}{365}
+设
+\[
+A=\begin{pmatrix}1&1&0\\0&1&1\\1&1&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix},
+\]
+求行列式
+\[
+D=\left|A\bigl[(A^{-1})^2+A^*BA^{-1}\bigr]A\right|.
+\]
+\end{tcolorbox}
+\begin{solution}
+题给矩阵 \(A\) 的行列式是1。
+利用伴随矩阵恒等式 \(AA^*=(\det A)I\)，有
+\[
+A[(A^{-1})^2+A^*BA^{-1}]A
+=I+(\det A)B=I+B.
+\]
+故对原书
+\(B=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\)，
+\[
+D=\det\begin{pmatrix}2&2&3\\4&6&6\\7&8&10\end{pmatrix}
+=\boxed{-2}.
+\]
+\end{solution}
+
+\problem{解答801}{365}
+设
+\[
+A=\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix},
+\]
+求行列式
+\[
+D=\left|\left(\frac15A\right)^{-1}
+-A^*B^{-1}\left(\frac A{|A|}\right)B\right|.
+\]
+% 原印没有列出 B 的元素，解析说明为何结果与可逆矩阵 B 的取值无关。
+
+\end{tcolorbox}
+\begin{solution}
+原印未给矩阵 \(B\) 的数值，但因出现 \(B^{-1}\)，
+表达式仅对可逆 \(B\) 有意义。
+利用 \(A^*=(\det A)A^{-1}\)，可消去对 \(B\) 的依赖：
+\[
+\begin{aligned}
+D&=\det\left[5A^{-1}
+-A^*B^{-1}\frac{A}{\det A}B\right]\\
+&=\det\left[A^{-1}(5I-B^{-1}AB)\right]\\
+&=(\det A)^{-1}\det(B^{-1}(5I-A)B)\\
+&=\frac{\det(5I-A)}{\det A}.
+\end{aligned}
+\]
+原书所给
+\(A=\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}\)
+满足 \(\det A=-1\)、\(\det(5I-A)=76\)，故
+\(\boxed{D=-76}\)。
+本解未猜测 \(B\) 的数值；该结果对任何可逆 \(B\) 相同。
+\end{solution}
+
+\problem{解答802}{366}
+证明
+\[
+\left(A^{-1}B+E\right)^{\mathrm T}
+\left(B^{\mathrm T}A-E\right)^{\mathrm T}
++(AB)^{-1}=AB,
+\]
+其中 $A$ 为对称可逆阵，$B$ 为正交阵。
+\end{tcolorbox}
+\begin{solution}
+由 \(A^\mathsf T=A\)、\(B^\mathsf TB=I\)，
+\[
+(A^{-1}B+I)^\mathsf T=B^\mathsf TA^{-1}+I,\qquad
+(B^\mathsf TA-I)^\mathsf T=AB-I.
+\]
+因此两项的乘积为
+\[
+(B^\mathsf TA^{-1}+I)(AB-I)
+=B^\mathsf TB-B^\mathsf TA^{-1}+AB-I
+=AB-B^\mathsf TA^{-1}.
+\]
+又 \((AB)^{-1}=B^{-1}A^{-1}=B^\mathsf TA^{-1}\)，
+相加恰得 \(\boxed{AB}\)，原恒等式成立。
+\end{solution}
+
+\problem{解答803}{366}
+证明 $r(A)=1$ 的充分必要条件是存在非零列向量 $\alpha$ 与非零行向量 $\beta^{\mathrm T}$，使
+$A=\alpha\beta^{\mathrm T}$。
+\end{tcolorbox}
+\begin{solution}
+若 \(\operatorname{rank}A=1\)，
+任取其一个非零列向量 \(\alpha\)，
+其余各列必为 \(\alpha\) 的数倍，
+系数排列成非零行向量 \(\beta^\mathsf T\)，
+即 \(A=\alpha\beta^\mathsf T\)。
+反之若 \(\alpha,\beta\) 均非零，
+则 \(\alpha\beta^\mathsf T\ne0\)，
+每列均在 \(\operatorname{span}(\alpha)\) 内，
+故 \(\operatorname{rank}A=1\)。
+必要性与充分性均得证。
+\end{solution}
+
+\problem{解答804}{366}
+设 $A,B$ 都是 $n$ 阶矩阵，且 $B$ 可逆，
+它们满足 $A^2+AB+B^2=O$。
+试证 $A$ 和 $A+B$ 都可逆。
+\end{tcolorbox}
+\begin{solution}
+原条件可改写为 \(A(A+B)=-B^2\)。
+因 \(B\) 可逆，\(\det(-B^2)\ne0\)，
+所以
+\[
+\det A\cdot\det(A+B)=\det(-B^2)\ne0.
+\]
+故 \(A\) 与 \(A+B\) 的行列式均不为零，
+二者皆可逆，无须假定 \(AB=BA\)。
+\end{solution}
+
+\problem{解答805（I）}{366}
+设
+\[
+A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+证明：当 $n>2$ 时，
+\[
+A^n=A^{n-2}+A^2-E.
+\]
+\end{tcolorbox}
+\begin{solution}
+原矩阵直接计算有
+\[
+A^2=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix},
+\qquad A^3=A+A^2-I.
+\]
+由此 \(A(A^2-I)=A^2-I\)。
+于是对任意非负整数 \(m\)，
+\(A^m(A^2-I)=A^2-I\)（对 \(m\) 作归纳）。
+取 \(m=n-2\)，得到对 \(n>2\) 的恒等式
+\[
+\boxed{A^n=A^{n-2}+A^2-I}.
+\]
+\end{solution}
+
+\problem{解答805（II）}{366}
+设
+\[
+A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+利用 $n>2$ 时的恒等式
+$A^n=A^{n-2}+A^2-E$，
+计算 $A^{100}$。
+\end{tcolorbox}
+\begin{solution}
+由上一问递推49次，
+\[
+A^{100}=A^{98}+(A^2-I)
+=\cdots=A^2+49(A^2-I)=50A^2-49I.
+\]
+所以
+\[
+\boxed{A^{100}
+=\begin{pmatrix}1&0&0\\50&1&0\\50&0&1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{解答806}{367}
+已知
+\[
+A=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix},\qquad
+B=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},
+\]
+且 $X(E-B^{-1}A)^{\mathrm T}B^{\mathrm T}=E$，
+求 $X$。
+\end{tcolorbox}
+\begin{solution}
+设 \(J\) 是三阶全 \(1\) 矩阵。
+由 \(B=J-I\) 可见，\(B\) 在全 \(1\) 向量方向上的特征值为 \(2\)，
+在分量和为零的平面上的特征值为 \(-1\)。
+这两个空间构成直和，所以 \(B\) 可逆。
+原式中位于 \(X\) 之后的两个因子满足
+\[
+(I-B^{-1}A)^\mathsf TB^\mathsf T
+=[B(I-B^{-1}A)]^\mathsf T=(B-A)^\mathsf T.
+\]
+由题给矩阵可算得
+\[
+B-A=\begin{pmatrix}-1&1&1\\0&-1&1\\0&0&-1\end{pmatrix},
+\]
+行列式为 \(-1\ne0\)。
+令 \(N=B-A+I\)，则 \(N^3=0\)，故
+\((B-A)^{-1}=-(I+N+N^2)\)。
+原方程的唯一解是这个逆矩阵的转置，即
+\[
+\boxed{X=\begin{pmatrix}-1&0&0\\-1&-1&0\\-2&-1&-1\end{pmatrix}}.
+\]
+\end{solution}
+
+\problem{解答807}{367}
+求 $n$（$n\ge2$）阶矩阵 $A$ 的秩，其中
+\[
+A=\begin{pmatrix}
+a&b&\cdots&b\\
+b&a&\cdots&b\\
+\vdots&\vdots&\ddots&\vdots\\
+b&b&\cdots&a
+\end{pmatrix}.
+\]
+\end{tcolorbox}
+\begin{solution}
+设 \(J_n\) 为全1矩阵，则
+\(A=(a-b)I_n+bJ_n\)。
+记 \(\mathbf1=(1,\ldots,1)^\mathsf T\)，并设
+\(H=\{v:\mathbf1^\mathsf Tv=0\}\)。
+对任意实向量 \(v\)，令 \(c=\mathbf1^\mathsf Tv/n\)，
+则 \(v=c\mathbf1+(v-c\mathbf1)\)，第二项属于 \(H\)。
+若 \(c\mathbf1\in H\)，则 \(nc=0\)，故 \(c=0\)。
+所以 \(\mathbb R^n=\operatorname{span}(\mathbf1)\oplus H\)，且 \(\dim H=n-1\)。
+由 \(J_n\mathbf1=n\mathbf1\) 及 \(J_n v=0\)（\(v\in H\)），
+\(A\) 在这两个子空间上的乘数依次为 \(a+(n-1)b\) 和 \(a-b\)。
+把乘数非零的子空间维数相加，得
+\[
+\boxed{\operatorname{rank}A=
+\begin{cases}
+n,&a-b\ne0,\ a+(n-1)b\ne0,\\
+n-1,&a-b\ne0,\ a+(n-1)b=0,\\
+1,&a=b\ne0,\\
+0,&a=b=0.
+\end{cases}}
+\]
+该分类对一切 \(n\ge2\) 成立。
+\end{solution}
+
+\problem{解答808}{367}
+设 $A,B$ 为 $n$ 阶方阵，且 $E-AB$ 为可逆矩阵，
+证明 $E-BA$ 可逆，并求其逆矩阵。
+\end{tcolorbox}
+\begin{solution}
+令 \(U=(I-AB)^{-1}\)，构造 \(X=I+BUA\)。
+则
+\[
+(I-BA)X
+=I-BA+BUA-BABUA
+=I+B[U-I-ABU]A=I,
+\]
+因为 \((I-AB)U=I\)。
+所以 \(I-BA\) 可逆，且
+\[
+\boxed{(I-BA)^{-1}=I+B(I-AB)^{-1}A}.
+\]
+\end{solution}
+
+\problem{解答809}{368}
+设 $A$ 为 $m\times n$ 矩阵，且 $r(A)=n$，
+证明：存在 $n\times m$ 矩阵 $B$，且 $r(B)=n$，
+使得 $BA=E_n$。
+\end{tcolorbox}
+\begin{solution}
+在实数域中，\(\operatorname{rank}A=n\)
+意味着 \(A\) 列满秩，因此对 \(v\ne0\)
+有 \(v^\mathsf TA^\mathsf TAv=\|Av\|^2>0\)。
+故 \(A^\mathsf TA\) 可逆，
+可构造
+\[
+\boxed{B=(A^\mathsf TA)^{-1}A^\mathsf T}.
+\]
+于是 \(BA=I_n\)，进而
+\(n=\operatorname{rank}(BA)\le\operatorname{rank}B\le n\)，
+故 \(\operatorname{rank}B=n\)。
+复数域时转置改为共轭转置即可。
+也可直接选取 \(A\) 的 \(n\) 行，使其组成一个可逆的 \(n\) 阶子矩阵。
+若 \(S\) 是选取这些行的 \(n\times m\) 矩阵，则 \(SA\) 可逆，
+取 \(B=(SA)^{-1}S\) 即有 \(BA=I_n\)，并同样可知 \(r(B)=n\)。
+\end{solution}
+
+\problem{解答810}{368}
+证明：任何方阵 $A$ 均可写成 $A=BC$，
+其中 $B^2=B$，$C$ 可逆。
+\end{tcolorbox}
+\begin{solution}
+设方阵 \(A\) 的秩为 \(r\)。
+由等价标准形，存在可逆矩阵 \(P,Q\)，使
+\(A=PDQ\)，其中
+\(D=\operatorname{diag}(I_r,0)\)。
+令
+\[
+B=PDP^{-1},\qquad C=PQ.
+\]
+由于 \(D^2=D\)，
+有 \(B^2=PD^2P^{-1}=B\)；
+又 \(C\) 可逆，且
+\(BC=PDP^{-1}PQ=PDQ=A\)。
+故任何方阵均可分解为
+\(\boxed{A=BC,\ B^2=B,\ C\text{可逆}}\)。
+当 \(r=0\) 时仍成立。
+\end{solution}

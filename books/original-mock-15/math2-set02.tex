@@ -1,0 +1,203 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163451}
+\definecolor{gold}{HTML}{BC934F}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={考研数学原创模拟卷·数学二第二套},pdfauthor={三千弱水杂谈}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 考研数学原创模拟卷}\rhead{\small 数学二 · 第二套}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,部分},number=\chinese{section}},subsection={format=\large\bfseries\color{ink},name={,、},number=\chinese{subsection}}}
+\renewcommand{\thesubsection}{\chinese{subsection}}
+\setcounter{tocdepth}{2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\itemtitle}[1]{\subsection*{#1}}
+\usepackage{needspace}
+\newcommand{\ansline}{\underline{\hspace{22mm}}}
+\newcommand{\choice}[4]{\par\noindent\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}A.\ #1 & B.\ #2\\[4pt] C.\ #3 & D.\ #4\end{tabular}\par}
+\newcommand{\question}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries #1.}\quad #2\par}
+\newcommand{\answer}[2]{\Needspace{4\baselineskip}\noindent\textcolor{ink}{\bfseries 第#1题}\quad #2\par}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[paper] (current page.north west) rectangle (current page.south east);
+\fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+\draw[gold,line width=1pt] ([xshift=24mm,yshift=-32mm]current page.north west) -- ++(32mm,0);
+\begin{scope}[shift={([xshift=-54mm,yshift=76mm]current page.south east)}]
+\foreach \r in {1.2,2.0,2.8,3.6}{\draw[ink!13,line width=.35pt] (0,0) circle (\r);}
+\draw[ink!70,line width=.8pt,domain=0:360,samples=180,smooth] plot ({3.5*cos(\x)},{2.8*sin(2*\x)});
+\draw[gold,line width=.8pt,domain=0:360,samples=180,smooth] plot ({2.8*cos(\x+35)},{3.3*sin(2*\x+35)});
+\end{scope}
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{40}{50}\selectfont\bfseries] at ([xshift=24mm,yshift=-52mm]current page.north west) {考研数学};
+\node[anchor=north west,inner sep=0,text=ink,font=\fontsize{26}{34}\selectfont] at ([xshift=24mm,yshift=-77mm]current page.north west) {原创模拟卷};
+\node[anchor=north west,inner sep=0,text=ink,font=\Large] at ([xshift=24mm,yshift=-101mm]current page.north west) {数学二\enspace·\enspace 第二套};
+\node[anchor=south west,inner sep=0,text=ink,font=\small] at ([xshift=24mm,yshift=32mm]current page.south west) {公众号：三千弱水杂谈};
+\end{tikzpicture}\null
+\end{titlepage}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]\node[rotate=35,text=ink!9,font=\fontsize{26}{32}\selectfont] at (current page.center) {公众号：三千弱水杂谈};\end{tikzpicture}}}
+\section*{作答说明}\addcontentsline{toc}{section}{作答说明}
+本卷共22题，满分150分，建议作答时间180分钟。单项选择题只有一个正确选项；填空题写出结果；解答题写出必要的推导过程。建议完成试题后再核对答案。本卷为非官方模拟练习资料。
+\tableofcontents\clearpage
+\section{试题}
+\subsection{单项选择题（50分）}
+\question{1}{设 $a_n=n\int_0^1\frac{t^n}{1+t}\dd t$，则 $\lim_{n\to\infty}a_n$ 等于}
+\choice{$0$}{$\frac12$}{$1$}{$\ln2$}
+\medskip
+\question{2}{设 $f:\mathbb R\to\mathbb R$ 满足 $f(x+y)=f(x)f(y)$，且 $f(0)=1$，$f$ 在零点可导，$f^{\prime}(0)=2$。则 $f(1)$ 等于}
+\choice{$2$}{$e$}{$e^2$}{$4$}
+\medskip
+\question{3}{反常积分 $\displaystyle\int_0^1\ln\frac{1+x}{1-x}\dd x$ 的值为}
+\choice{$\ln2$}{$2$}{$1+\ln2$}{$2\ln2$}
+\medskip
+\question{4}{设 $f$ 连续且为周期 $2$ 的函数，$\int_0^2 f(t)\dd t=3$。记 $G(x)=\int_x^{x+3}f(t)\dd t$，则对所有 $x$ 恒成立的是}
+\choice{$G(x)+G(x+1)=9$}{$G(x)=9/2$}{$G(x+1)=G(x)$}{$G(x)-G(x+1)=3$}
+\medskip
+\question{5}{设 $y\in C^1(\mathbb R)$，满足 $xy^{\prime}-2y=x^3$。下列结论正确的是}
+\choice{必有 $y(0)\ne0$}{全部解均为 $x^3+Cx^2$（同一个常数 $C$）}{全部解在原点二阶可导}{正负半轴上的积分常数可独立选取}
+\medskip
+\clearpage
+\noindent\textcolor{ink}{\bfseries 单项选择题（续）}\par\medskip
+\question{6}{参数曲线 $x=t^2,\ y=\frac23t^3$（$0\le t\le1$）的弧长为}
+\choice{$\frac23(2\sqrt2-1)$}{$\frac23(\sqrt2-1)$}{$\sqrt2$}{$\frac43$}
+\medskip
+\question{7}{设 $f(x)=\max\{x^2,x^3\}$，则 $f$ 在下列哪个点不可导？}
+\choice{$-1$}{$0$}{$1$}{$2$}
+\medskip
+\question{8}{设 $A$ 为任意二阶实矩阵，$I=I_2$，$M=\begin{pmatrix}A&I\\I&0\end{pmatrix}$，则 $\det M$ 等于}
+\choice{$\det A$}{$-1$}{$0$}{$1$}
+\medskip
+\question{9}{若存在 $n$ 阶实矩阵 $A$ 满足 $A^2=-I_n$，则关于 $n$ 下列结论正确的是}
+\choice{$n$ 必为偶数，且每个正偶数均可实现}{$n$ 必为4的倍数}{$n$ 必为奇数}{所有正整数 $n$ 均可实现}
+\medskip
+\question{10}{设 $a,b,c$ 为三维列向量，$\det(a,b,c)=2$。则 $\det(a+b,b+c,c+a)=$}
+\choice{$2$}{$4$}{$-4$}{$8$}
+\medskip
+\clearpage\subsection{填空题（30分）}
+\question{11}{$\displaystyle\int_0^1\frac{x^2}{(1+x^2)^2}\dd x=$\ansline。}
+\bigskip
+\question{12}{极坐标曲线 $r=1+\cos\theta$ 围成的区域在右半平面内的面积为\ansline。}
+\bigskip
+\question{13}{设 $f\in C^4$（零点邻域）。则\[\lim_{h\to0}\frac{f(2h)-4f(h)+6f(0)-4f(-h)+f(-2h)}{h^4}=\ansline.\]}
+\bigskip
+\question{14}{曲线 $x=t^2-1,\ y=t(t^2-1)$ 在原点的两条切线的斜率之积为\ansline。}
+\bigskip
+\question{15}{设 $f(x)=\begin{cases}(e^{ax}-1)/x,&x<0,\\b,&x=0,\\\ln(1+2x)/x,&x>0.\end{cases}$ 若 $f$ 在 $x=0$ 处连续，则 $(a,b)=$\ansline。}
+\bigskip
+\question{16}{设实向量 $u,v$ 满足 $u^Tu=5,\ v^Tv=5,\ u^Tv=3$。则矩阵 $B=(u+v,u-v)$ 所对应的矩阵 $B^TB$ 的行列式为\ansline。}
+\bigskip
+\clearpage\subsection{解答题（70分）}
+\question{17}{（10分）设 $f,g$ 在 $[0,1]$ 上连续且均单调不减。\begin{enumerate}\item 证明 $\int_0^1fg\dd x\ge(\int_0^1f\dd x)(\int_0^1g\dd x)$。\item 证明取等当且仅当 $f,g$ 中至少一个为常函数。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{18}{（12分）设 $a>0$，考虑 $x\ge1$ 上的初值问题\[y^{\prime}=\frac yx-xy^3,\qquad y(1)=a.\]\begin{enumerate}\item 令 $z=y^{-2}$（在正解上），将方程化为一阶线性方程，求正解并证明它在 $[1,+\infty)$ 存在且唯一。\item 求 $\lim_{x\to+\infty}xy(x)$。\item 分类讨论最大值点。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{19}{（12分）设 $D=\{(x,y):x\ge0,y\ge0,x+y\le1\}$，$F(x,y)=xy(1-x-y)^2$。\begin{enumerate}\item 求区域内部的全部驻点。\item 对固定的 $s=x+y\in[0,1]$，求 $F$ 的最大值及取等条件。\item 求 $F$ 在 $D$ 上的最大值、最小值及全部取等点。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{20}{（12分）设平面区域 $D=\{(x,y):0\le x+y\le2,\ -1\le x-y\le1\}$。\begin{enumerate}\item 求 $D$ 的面积。\item 计算 $\iint_D (x^2+y^2)e^{x+y}\dd x\dd y$。\item 说明在此区域积分 $xy e^{x+y}$ 是否为零，并给出依据。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage
+\question{21}{（12分）设 $f\in C^2[0,1]$，$f(0)=f(1)=0$，且 $|f^{\prime\prime}(x)|\le1$。\begin{enumerate}\item 证明 $|f(x)|\le x(1-x)/2$ 对全区间成立。\item 求 $\int_0^1 f(x)^2\dd x$ 的最大值，并确定全部取等函数。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\question{22}{（12分）记 $u=(1,2,2)^T,v=(2,1,2)^T$。实对称三阶矩阵 $A$ 满足 $Au=Av=u+v$。\begin{enumerate}\item 求满足条件的全部 $A$（允许用正交矩阵与对角矩阵的乘积表示）。\item 分类讨论 $A+I_3$ 的正定性及可逆性。\item 若 $A$ 的秩为2，求 $Ax=u$ 是否有解，并说明理由。\end{enumerate}}
+\par\smallskip\noindent{\small\color{gray} 作答区}\par\vspace{.21\textheight}
+\clearpage\section{参考答案}
+\subsection{答案速查}
+\begin{center}\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+题号 &1&2&3&4&5&6&7&8&9&10\\\midrule
+答案 &B&C&D&A&D&A&C&D&A&B\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}c*{6}{c}@{}}\toprule
+题号 &11&12&13&14&15&16\\\midrule
+答案 &$\frac\pi8-\frac14$&$\frac{3\pi}4+2$&$f^{(4)}(0)$&$-1$&$(2,2)$&$64$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\section{详细解析}
+\subsection{单项选择题解析}
+\answer{1}{\textbf{答案：}B。在 $[0,1]$ 上，$0\le(1+t)^{-1}-1/2=(1-t)/(2(1+t))\le(1-t)/2$。故 $0\le a_n-n/[2(n+1)]\le n/[2(n+1)(n+2)]$。两端误差趋零，夹逼得 $1/2$。}
+\medskip
+\answer{2}{\textbf{答案：}C。对任意 $x$，$[f(x+h)-f(x)]/h=f(x)[f(h)-1]/h$。令 $h\to0$，得到 $f$ 在全实轴可导且 $f^{\prime}(x)=2f(x)$。因此 $(e^{-2x}f(x))^{\prime}=0$，由中值定理与 $f(0)=1$ 知 $f(x)=e^{2x}$。反向代入验证满足全部条件。}
+\medskip
+\answer{3}{\textbf{答案：}D。拆成 $\int_0^1\ln(1+x)\dd x-\int_0^1\ln(1-x)\dd x$。后者经 $u=1-x$ 化为 $\int_0^1\ln u\dd u$，由 $u\ln u\to0$ 知收敛且等于 $-1$；前者为 $2\ln2-1$，相减即得。}
+\medskip
+\answer{4}{\textbf{答案：}A。任意长度2的区间积分恒为3（变限求导为零，再取 $x=0$）。因此 $G(x)=3+\int_x^{x+1}f$，$G(x+1)=3+\int_{x+1}^{x+2}f$，相加为9。取 $f(t)=3/2+\sin\pi t$，有 $G(0)=9/2+2/\pi$、$G(1)=9/2-2/\pi$，故B、C、D均不恒成立。}
+\medskip
+\answer{5}{\textbf{答案：}D。在 $x\ne0$ 时，$(y/x^2)^{\prime}=1$，故两半轴分别为 $x^3+C_\pm x^2$。原方程在零点给出 $y(0)=0$；两侧差商均趋于0，故 $y^{\prime}(0)=0$，两侧导数亦趋零。任意 $C_+,C_-$ 均给出 $C^1$ 解；若二者不等，原点二阶导不存在。}
+\medskip
+\answer{6}{\textbf{答案：}A。该曲线仅在端点速度为零，内部速度为 $2t\sqrt{1+t^2}$；弧长公式仍适用于分段光滑曲线。令 $u=1+t^2$，得 $L=\int_0^1 2t\sqrt{1+t^2}\dd t=[2(1+t^2)^{3/2}/3]_0^1$。}
+\medskip
+\answer{7}{\textbf{答案：}C。两分支之差 $x^2-x^3=x^2(1-x)$，故 $x\le1$ 时取 $x^2$，$x>1$ 时取 $x^3$。零点附近同一分支有效，故零点可导；在1处左导数2、右导数3，不相等。其他所列点均位于光滑分支内部。}
+\medskip
+\answer{8}{\textbf{答案：}D。交换前后两组各两行，相当于4次行交换，行列式符号不变，得到 $\begin{pmatrix}I&0\\A&I\end{pmatrix}$。该块下三角矩阵行列式为 $\det I\det I=1$，不要求 $A$ 可逆。}
+\medskip
+\answer{9}{\textbf{答案：}A。取行列式得 $(\det A)^2=(-1)^n$，左侧非负且非零，故 $n$ 为偶数。反之对 $n=2k$，取 $k$ 个块 $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 组成块对角矩阵，因 $J^2=-I_2$，即可实现。}
+\medskip
+\answer{10}{\textbf{答案：}B。新列组成的矩阵为 $(a,b,c)\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$。右侧系数矩阵行列式为2，故结果为4。}
+\medskip
+\subsection{填空题解析}
+\answer{11}{\textbf{答案：}$\frac\pi8-\frac14$。令 $x=\tan t$，则积分化为 $\int_0^{\pi/4}\sin^2t\dd t=[t/2-\sin(2t)/4]_0^{\pi/4}$。}
+\medskip
+\answer{12}{\textbf{答案：}$\frac{3\pi}4+2$。右半平面对应 $-\pi/2\le\theta\le\pi/2$（除原点外极角唯一）。每条射线从0至 $1+\cos\theta$，故面积为 $\frac12\int_{-\pi/2}^{\pi/2}(1+2\cos\theta+\cos^2\theta)\dd\theta=3\pi/4+2$。}
+\medskip
+\answer{13}{\textbf{答案：}$f^{(4)}(0)$。对五个函数值使用四阶泰勒公式，余项为 $o(h^4)$。先将正负自变量对应项合并，得
+\begin{align*}
+f(2h)+f(-2h)&=2f(0)+4h^2f''(0)\\
+&\quad+\frac43h^4f^{(4)}(0)+o(h^4),\\
+f(h)+f(-h)&=2f(0)+h^2f''(0)\\
+&\quad+\frac1{12}h^4f^{(4)}(0)+o(h^4).
+\end{align*}
+代入原分子，常数项和二次项抵消，仅余 $h^4f^{(4)}(0)+o(h^4)$。除以 $h^4$ 即得所求。}
+\medskip
+\answer{14}{\textbf{答案：}$-1$。原点对应且仅对应 $t=\pm1$。此时 $x^{\prime}=2t\ne0$，$y^{\prime}=3t^2-1=2$，所以两条切线斜率分别为1与 $-1$，相乘为 $-1$。}
+\medskip
+\answer{15}{\textbf{答案：}$(2,2)$。由重要极限（或基本函数在零点的导数），$\lim_{x\to0^-}(e^{ax}-1)/x=a$，$\lim_{x\to0^+}\ln(1+2x)/x=2$。连续要求左右极限均等于 $f(0)=b$，故 $a=b=2$。}
+\medskip
+\answer{16}{\textbf{答案：}$64$。两新列内积 $(u+v)^T(u-v)=5-5=0$；平方范数依次为16、4，故 $B^TB=\operatorname{diag}(16,4)$，行列式为64。}
+\medskip
+\clearpage\subsection{解答题解析与评分}
+\answer{17}{（1）对任意 $x,y$，单调性给出 $(f(x)-f(y))(g(x)-g(y))\ge0$。在单位正方形积分，利用连续性及累次积分交换，展开为\[2\int_0^1fg\dd x-2\left(\int_0^1f\dd x\right)\left(\int_0^1g\dd x\right)\ge0.\]除以2即证。（5分）\par （2）若其中一个为常函数，乘积恒为零，当然取等。反之若二者均非恒定，由连续且单调不减知 $f(1)>f(0),g(1)>g(0)$。在 $(x,y)=(1,0)$ 处乘积严格为正；由连续性，在正方形内靠近该角点的正面积小矩形上仍严格为正，故其二重积分严格为正，原不等式不取等。逆否命题即得必要性。（5分）}
+\bigskip
+\answer{18}{（1）在正解上令 $z=y^{-2}$，得 $z^{\prime}+2z/x=2x$。积分因子为 $x^2$，故 $x^2z=a^{-2}+(x^4-1)/2$。于是\[y(x)=\frac{x}{\sqrt{a^{-2}+(x^4-1)/2}}.\]分母在 $x\ge1$ 严格为正，直接代回原方程及初值成立；任一连续可导解在初值附近为正；在其正值区间上，前述线性方程的积分因子给出同一显式公式。该公式在每个有限 $x\ge1$ 都严格为正，所以若解在某个有限点首次变为零，则由连续性与公式矛盾。因而任意全区间解都保持正值并与该公式一致。（5分）\par （2）将 $xy=x^2/\sqrt{x^4/2+a^{-2}-1/2}$ 的分子分母同除 $x^2$，极限为 $\sqrt2$。（2分）\par （3）记 $C=a^{-2}-1/2$，求导得\[y^{\prime}(x)=\frac{C-x^4/2}{(x^4/2+C)^{3/2}}.\]若 $a\ge1$，则 $C\le1/2$，在 $x>1$ 时导数严格负，唯一最大值点为1，最大值为 $a$。若 $0<a<1$，则 $C>1/2$，导数在 $x_0=(2a^{-2}-1)^{1/4}>1$ 左正右负，故唯一最大值点为 $x_0$，此处 $y(x_0)=1/x_0$。（5分）}
+\bigskip
+\clearpage
+\answer{19}{（1）记 $z=1-x-y$。在内部 $x,y,z>0$，有 $F_x=yz(z-2x)$、$F_y=xz(z-2y)$。二者同时为零等价于 $z=2x=2y$，结合 $x+y+z=1$ 得唯一内部驻点 $(1/4,1/4)$。（4分）\par （2）固定 $s$ 时，$xy=[s^2-(x-y)^2]/4\le s^2/4$，故 $F\le s^2(1-s)^2/4$。若 $0\le s<1$，等号当且仅当 $x=y=s/2$；若 $s=1$，截线上所有点均取等。（4分）\par （3）由 $s(1-s)=1/4-(s-1/2)^2\le1/4$，且在 $[0,1]$ 非负，故 $F\le1/64$，等号要求 $s=1/2$ 且 $x=y=1/4$。因此全局最大值为 $1/64$，唯一取等点 $(1/4,1/4)$。$F\ge0$，且 $F=0$ 当且仅当 $x=0$、$y=0$ 或 $x+y=1$，即恰在整个边界取得最小值0。（4分）}
+\bigskip
+\answer{20}{（1）对固定的 $x$，由题意有 $-x\le y\le2-x$ 及 $x-1\le y\le x+1$。两组不等式有公共部分当且仅当 $-1/2\le x\le3/2$。在对 $y$ 的内层积分中令 $u=x+y$，则 $\dd u=\dd y$，积分范围等价于
+\[
+0\le u\le2,\qquad
+\frac{u-1}{2}\le x\le\frac{u+1}{2}.
+\]
+交换积分次序，每个 $u$ 对应的 $x$ 区间长度为1，故面积为 $\int_0^2 1\dd u=2$。（3分）
+\par （2）在上述对 $x$ 的内层积分中，再令 $v=2x-u$，则 $\dd x=\dd v/2$，且 $-1\le v\le1$。此时 $x=(u+v)/2,y=(u-v)/2$，所以
+\begin{align*}
+I&=\int_0^2 e^u\int_{(u-1)/2}^{(u+1)/2}
+[x^2+(u-x)^2]\dd x\dd u\\
+&=\frac14\int_0^2 e^u\int_{-1}^1(u^2+v^2)\dd v\dd u\\
+&=\frac12\int_0^2(u^2+1/3)e^u\dd u\\
+&=\frac12\left[(u^2-2u+7/3)e^u\right]_0^2\\
+&=\frac76(e^2-1).
+\end{align*}
+（5分）
+\par （3）由 $xy=(u^2-v^2)/4$，重复两次一元换元，得
+\begin{align*}
+\iint_D xy e^{x+y}\dd x\dd y
+&=\frac14\int_0^2(u^2-1/3)e^u\dd u\\
+&=\frac5{12}(e^2-1)>0.
+\end{align*}
+虽然区域关于 $x=y$ 对称，但交换 $x,y$ 时 $xy$ 不变号，不能据此判为零。（4分）}
+\bigskip
+\clearpage
+\answer{21}{（1）记 $p=x(1-x)/2$。函数 $f-p$ 的二阶导数为 $f^{\prime\prime}+1\ge0$，故为凸函数；端点均为0，从而 $f-p\le0$。函数 $f+p$ 的二阶导数为 $f^{\prime\prime}-1\le0$，故为凹函数；端点均为0，从而 $f+p\ge0$。合并得 $-p\le f\le p$。（6分）\par （2）平方积分给出\[\int_0^1f^2\dd x\le\frac14\int_0^1x^2(1-x)^2\dd x=\frac1{120}.\]当且仅当连续非负函数 $p^2-f^2$ 恒为零时取等。在 $(0,1)$ 上 $p>0$，故连续函数 $f/p$ 只取 $\pm1$；若它在两点分别取 $1,-1$，由介值定理必在两点间取到0，矛盾，因此只能恒取其中一值。端点由题设补齐，故全部取等函数恰为 $f=\pm p$，二者确实满足二阶导数约束。（6分）}
+\bigskip
+\answer{22}{（1）记 $p=u+v=(3,3,4)^T,q=u-v=(-1,1,0)^T,w=(2,2,-3)^T$。三者两两正交且非零，平方范数为34、2、17。由已知 $Ap=2p,Aq=0$。对称性给出 $p^TAw=(Ap)^Tw=0$、$q^TAw=(Aq)^Tw=0$，由于 $p,q,w$ 两两正交且线性无关，将 $Aw$ 表为三者的线性组合，前两个系数均为零，故 $Aw=\lambda w$。令
+\[
+P=\left(\frac p{\sqrt{34}},\frac q{\sqrt2},
+\frac w{\sqrt{17}}\right).
+\]
+则 $P^TP=I_3$，且 $AP=P\operatorname{diag}(2,0,\lambda)$。于是
+\begin{align*}
+A&=P\operatorname{diag}(2,0,\lambda)P^T\\
+&=\frac1{17}pp^T+\frac\lambda{17}ww^T,\qquad
+\lambda\in\mathbb R.
+\end{align*}反向验证该矩阵对称且 $Au=Av=p$，故无遗漏。（6分）\par （2）在上述正交基下 $A+I_3$ 特征值为 $3,1,1+\lambda$。故正定当且仅当 $\lambda>-1$；可逆当且仅当 $\lambda\ne-1$。（3分）\par （3）秩为2等价于 $\lambda\ne0$。但对任意 $x$，$q^TAx=(Aq)^Tx=0$，而 $q^Tu=1\ne0$。所以 $Ax=u$ 无解。这一结论其实与 $\lambda$ 无关。（3分）}
+\bigskip
+\end{document}

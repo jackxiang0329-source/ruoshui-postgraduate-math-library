@@ -1,0 +1,587 @@
+% 由原书同章多个TeX主卷和补遗逐框并章；保留原题面及原有解答。
+\section{高等数学第04章：微分学计算}
+
+\subsection{原书 PDF 物理第21页}
+% >>> SOURCE chapters/高等数学/11-第四章微分计算强化1至11物理21页.tex
+% !TeX encoding = UTF-8
+% 来源原扫描《2023张宇1000题·数学一》物理21页、印刷13页，第四章强化1—11。
+% 历史原节标题：第四章 一元函数微分学的计算：强化训练1—11（物理21页）
+\problem{第四章·强化训练·选择(1)}{21}
+函数 \(y=f(x)\) 在 \(x=0\) 某邻域内二阶可导，
+\(f(0)=3,\ f'(0)=f''(0)=\frac12\)。
+求 \(\displaystyle\left.\frac{d^2x}{dy^2}\right|_{y=3}\)。
+(A) \(-4\)；(B) \(-2\)；(C) \(1/3\)；(D) \(1/2\)。
+\end{tcolorbox}
+\begin{solution}
+二阶可导保证 \(f'\) 在 \(0\) 连续，故 \(f'(0)=1/2>0\) 蕴含 \(f'\) 在充分小的邻域为正。
+因此 \(f\) 在该邻域严格递增，存在局部反函数，且由反函数求导公式可求其二阶导数。
+由 \(dx/dy=1/f'(x)\) 得
+\[
+\frac{d^2x}{dy^2}=-\frac{f''(x)}{[f'(x)]^3}.
+\]
+代 \(x=0\) 得 \(\boxed{-4}\)，选 \(\boxed{\mathrm A}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·选择(2)}{21}
+设 \(f(x)=x^2\,2^x\)，对任意正整数 \(n>1\)，求
+\(f^{(n)}(0)\)（选择题）：
+(A) \(n(n-1)(\ln2)^{n-2}\)；(B) \(n(n-2)(\ln2)^{n-1}\)；
+(C) \(n(n+1)(\ln2)^{n-2}\)；(D) \(n(n+2)(\ln2)^{n-1}\)。
+\end{tcolorbox}
+\begin{solution}
+由
+\(f(x)=x^2\sum_{k=0}^{\infty}\frac{(\ln2)^kx^k}{k!}\)，
+其 \(x^n\) 项系数为 \((\ln2)^{n-2}/(n-2)!\)。
+故
+\[
+\boxed{f^{(n)}(0)=n(n-1)(\ln2)^{n-2}}\quad(n>1).
+\]
+该结果直接对应原题选项(A)。
+\end{solution}
+
+
+\problem{第四章·强化训练·选择(3)}{21}
+若 \(f(x)=(x-1)^nx^{2n}\sin\frac{\pi x}{2}\)，求
+\(f^{(n)}(1)\)（选择题）：
+(A) \((n-1)!\)；(B) \(n!\)；(C) \(n!+1\)；(D) \((n+1)!\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(h(x)=x^{2n}\sin(\pi x/2)\)，则 \(h(1)=1\)，
+\(f(x)=(x-1)^nh(x)\)。
+在 \(x=1\) 处作Leibniz求导，只有把 \(n\) 阶导数
+全部作用于 \((x-1)^n\) 的项不含零因子，故
+\(\boxed{f^{(n)}(1)=n!}\)，选(B)。
+\end{solution}
+
+
+\problem{第四章·强化训练·选择(4)}{21}
+设 \(f(x)=xe^{-x}\)，求 \(f^{(n)}(x)\)（选择题）：
+(A) \((-1)^n(1+n)xe^{-x}\)；(B) \((-1)^n(1-n)xe^{-x}\)；
+(C) \((-1)^n(x+n)e^{-x}\)；(D) \((-1)^n(x-n)e^{-x}\)。
+\end{tcolorbox}
+\begin{solution}
+\(x\) 的二阶及以上导数均为0，由Leibniz法则
+\[
+f^{(n)}(x)=x(-1)^ne^{-x}+n(-1)^{n-1}e^{-x}
+=\boxed{(-1)^n(x-n)e^{-x}}.
+\]
+对应原题(D)。
+\end{solution}
+
+
+\problem{第四章·强化训练·选择(5)}{21}
+设
+\[
+f(x)=\begin{cases}
+x^3\arctan(1/x),&x\ne0,\\0,&x=0,
+\end{cases}
+\]
+若 \(f^{(n)}(x)\) 在 \(x=0\) 处连续，
+则 \(n\) 的最大值为多少（选择题）？
+(A) 1；(B) 2；(C) 3；(D) 4。
+\end{tcolorbox}
+\begin{solution}
+利用 \(\arctan(1/x)=\frac\pi2\operatorname{sgn}x-\arctan x\)（\(x\ne0\)），
+可在整个实轴上写成 \(f(x)=\frac\pi2|x|^3-x^3\arctan x\)。
+第二项光滑，且在 \(0\) 的前三阶导数均为零。
+第一项有连续二阶导数 \(3\pi|x|\)，其在 \(0\) 的左右差商分别为 \(-3\pi,3\pi\)。
+因此 \(f''\) 在 \(0\) 连续，\(f'''(0)\) 不存在。
+所以 \(\boxed{n_{\max}=2}\)，选(B)。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(6)}{21}
+设 \(f(x)=x^3+2x-4\)，\(g(x)=f(f(x))\)，求
+\(g'(0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(f(0)=-4,\ f'(0)=2\)，且 \(f'(-4)=3(-4)^2+2=50\)。
+链式法则给
+\(\boxed{g'(0)=f'(-4)f'(0)=100}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(7)}{21}
+设 \(y=f\!\left(\dfrac{3x-2}{3x+2}\right)\)，
+\(f'(x)=\arctan x^2\)，求
+\(\displaystyle\left.\frac{dy}{dx}\right|_{x=0}\)。
+\end{tcolorbox}
+\begin{solution}
+令 $u(x)=(3x-2)/(3x+2)$。在 $x=0$ 附近分母非零，且
+$u(0)=-1$、$u'(x)=12/(3x+2)^2$，故 $u'(0)=3$。
+由 $f'(u)=\arctan(u^2)$，得到
+\[
+y'(0)=f'(-1)u'(0)=3\arctan 1=\boxed{3\pi/4}.
+\]
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(8)}{21}
+设 \(y=y(x)\) 由
+\(\ln(x^2+y)=x^3y+\sin x\) 确定，求 \(\left.dy\right|_{x=0}\)。
+\end{tcolorbox}
+\begin{solution}
+在 \(x=0\)，\(\ln y=0\)，所以 \(y(0)=1\)。
+对两侧求导：
+\[
+\frac{2x+y'}{x^2+y}=3x^2y+x^3y'+\cos x.
+\]
+在 \((0,1)\) 处代入，得 \(y'(0)=1\)，所以 \(\boxed{\left.dy\right|_{x=0}=dx}\)。
+原方程的 \(F_y(0,1)=1\ne0\)，故隐函数局部存在。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(9)}{21}
+由方程
+\(y=-ye^x+2e^y\sin x-7x\) 确定可微函数 \(y=y(x)\)，
+求 \(y''(0)\)。
+\end{tcolorbox}
+\begin{solution}
+写 \(F(x,y)=y+ye^x-2e^y\sin x+7x\)。
+由 \(F(0,y)=2y\)，得 \(y(0)=0\)。
+求偏导可得
+\[
+\begin{aligned}
+F_x&=ye^x-2e^y\cos x+7,& F_y&=1+e^x-2e^y\sin x,\\
+F_{xx}&=ye^x+2e^y\sin x,&F_{xy}&=e^x-2e^y\cos x,\\
+F_{yy}&=-2e^y\sin x.
+\end{aligned}
+\]
+在原点，\(F_y(0,0)=2\ne0\)，隐函数定理保证此处分支可二阶求导。
+又 \(F_x(0,0)=5\)，故 \(y'(0)=-5/2\)。二阶偏导在原点分别为
+\(F_{xx}=0,\ F_{xy}=-1,\ F_{yy}=0\)。
+二阶隐式求导
+\(F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_yy''=0\)，
+代入得 \(0+5+2y''(0)=0\)，
+即 \(\boxed{y''(0)=-5/2}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(10)}{21}
+设 \(x=f(y)\) 是函数 \(y=x+\ln x\) 的反函数，
+求 \(\displaystyle\frac{d^2f}{dy^2}\)。
+\end{tcolorbox}
+\begin{solution}
+原函数 \(h(x)=x+\ln x\) 的定义域为 \(x>0\)，且
+\(h'(x)=(x+1)/x>0,\ h''(x)=-1/x^2\)。
+因 \(h(0^+)=-\infty,\ h(+\infty)=+\infty\)，
+\(h\) 在 \(\mathbb R\) 上有反函数 \(f\)，且处处可以用反函数求导公式。于是
+\[
+\boxed{\frac{d^2f}{dy^2}
+=-\frac{h''(x)}{[h'(x)]^3}
+=\frac{x}{(x+1)^3}},\qquad x=f(y)>0.
+\]
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(11)}{21}
+设 \(\displaystyle y=\ln\sqrt{\frac{1-x}{1+x^2}}\)，
+求 \(\displaystyle\left.y''\right|_{x=0}\)。
+\end{tcolorbox}
+\begin{solution}
+化简为 \(y=\frac12\ln(1-x)-\frac12\ln(1+x^2)\)，
+故
+\[
+y''=-\frac1{2(1-x)^2}-\frac{1-x^2}{(1+x^2)^2},
+\quad\boxed{y''(0)=-\frac32}.
+\]
+\end{solution}
+
+
+\subsection{原书 PDF 物理第22页}
+
+\problem{第四章·巩固提高·填空(1)}{22}
+若 \(x=\arctan t,\quad 2y-ty^2+e^t=5\)，求 \(dy/dx\)。
+\end{tcolorbox}
+\begin{solution}
+\(dx/dt=1/(1+t^2)\)，
+\((2-2ty)dy/dt=y^2-e^t\)。
+在 \(1-ty\ne0\) 的点，隐函数定理保证存在光滑分支，
+且 \(\boxed{dy/dx=(1+t^2)(y^2-e^t)/[2(1-ty)]}\)。
+若 \(ty=1\) 且分支仍可微，则原方程和导数等式分别给出
+\(1/t+e^t=5\) 与 \(e^t=1/t^2\)。于是
+\(5t^2-t-1=0\)。其负根在 \((-1,0)\)，故 \(e^t<1<1/t^2\)；
+正根在 \((0,3/5)\)，故 \(e^t<e<3\)，
+并且由 \(5t^2=t+1\) 得 \(1/t^2=5/(t+1)>25/8>3\)。
+两个根均矛盾，因此 \(ty=1\) 时该方程的分支没有有限的 \(dy/dx\)。
+\end{solution}
+
+
+\problem{第四章·巩固提高·填空(2)}{22}
+设 \(x=\tan t,\ y=u(t)/\cos t\)，且
+\((1+x^2)^2y''=y\)，求 \(u''(t)\)。
+\end{tcolorbox}
+\begin{solution}
+在 $\cos t\ne0$ 的任一参数区间，$dx/dt=\sec^2t$，所以 $d/dx=\cos^2 t\,d/dt$。
+由 $y=u\sec t$，
+\[
+y'=u'\cos t+u\sin t,\qquad
+ y''=\cos^2t\bigl(u''\cos t-u'\sin t+u'\sin t+u\cos t\bigr)=\cos^3t(u''+u).
+\]
+用 $1+x^2=\sec^2t$ 代入方程，得到 $(u''+u)\sec t=u\sec t$，故 $\boxed{u''=0}$。
+\end{solution}
+
+
+\problem{第四章·巩固提高·填空(3)}{22}
+若 \(n\) 为正整数，\(f(x)=x/(2x^2-3x+1)\)，求 \(f^{(n)}(0)\)。
+\end{tcolorbox}
+\begin{solution}
+分式分解
+\(f(x)=1/(1-2x)-1/(1-x)=\sum_{k\ge1}(2^k-1)x^k\)，
+所以 \(\boxed{f^{(n)}(0)=n!(2^n-1)}\)。
+\end{solution}
+
+
+\problem{第四章·巩固提高·填空(4)}{22}
+设 \(f(x)=(x^2-3x+2)^n\cos(\pi x^2/16)\)，求 \(f^{(n)}(2)\)。
+\end{tcolorbox}
+\begin{solution}
+\(x^2-3x+2=(x-1)(x-2)\)；在 \(x=2\) 求 \(n\) 阶导数
+仅有 \((x-2)^n\) 被求足 \(n\) 阶的项留下，
+故
+\(\boxed{f^{(n)}(2)=n!\cos(\pi/4)=n!/\sqrt2}\)。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/11-第四章微分计算强化1至11物理21页.tex
+
+
+% >>> SOURCE chapters/高等数学/12-第四章微分计算强化12至21及巩固1至5物理22页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理22页，印刷14页。强化(16)的参数方程及两个导数初值均按原印核对。
+% 历史原节标题：第四章：微分计算强化12—21与巩固1—5（原PDF物理22页）
+\problem{第四章·强化训练·填空(12)}{22}
+设 \(y=\dfrac{x^2}{1-x}\sqrt[3]{\dfrac{2+x}{(2-x)^2}}+\sin x\)，求 \(y'\)。
+\end{tcolorbox}
+\begin{solution}
+令 \(A(x)=(2+x)/(2-x)^2\)，则 \(A'(x)=(x+6)/(2-x)^3\)。
+对 \(x\notin\{-2,1,2\}\)，由乘积和链式法则，
+\[
+\boxed{y'=\frac{x(2-x)}{(1-x)^2}\sqrt[3]{A(x)}
++\frac{x^2(x+6)}{3(1-x)(2-x)^3(\sqrt[3]{A(x)})^2}+\cos x}.
+\]
+在 \(x=-2\)，第一项原函数是 \(\sqrt[3]{x+2}\) 乘以在该点非零的光滑因子，故有限导数不存在。
+\(x=1,2\) 不在原函数定义域内。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(13)}{22}
+设 \(f(x)=x^5e^{6x}\)，求 \(f^{(101)}(0)\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(x^5e^{6x}=\sum_{k\ge0}6^kx^{k+5}/k!\)，
+\(x^{101}\) 系数为 \(6^{96}/96!\)，所以
+\(\boxed{f^{(101)}(0)=101!\,6^{96}/96!}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(14)}{22}
+设 \(f(x)=\dfrac{x}{1-2x^4}\)，求 \(f^{(101)}(0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(f(x)=\sum_{k\ge0}2^kx^{4k+1}\) 在零点附近收敛；
+\(4k+1=101\Rightarrow k=25\)，故
+\(\boxed{f^{(101)}(0)=101!\,2^{25}}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·填空(15)}{22}
+设 \(f'(\ln x)=x\ln x\)，求 \(f^{(n)}(x)\)（\(n\) 为正整数）。
+\end{tcolorbox}
+\begin{solution}
+原关系中的 $x>0$，因此 $t=\ln x$ 遍历全实轴，且 $f'(t)=te^t$。
+对 $n=1$，该式就是 $f^{(n)}(t)=(t+n-1)e^t$。若对某个 $n\ge1$ 成立，再求导得
+$f^{(n+1)}(t)=(t+n)e^t$，由归纳法公式对所有正整数 $n$ 成立。
+因此对任意实数 $x$，$\boxed{f^{(n)}(x)=(x+n-1)e^x}$。
+\end{solution}
+
+% 历史原节标题：2023张宇数一第四章微分学计算补遗
+\problem{第四章·强化训练·填空(16)}{22}
+设函数 $f(x)$ 二阶可导，$f'(0)=1$，$f''(0)=2$，且由参数方程
+\[
+\begin{cases}
+x=f(t)-\pi,\\
+y=f(e^{3t}-1)
+\end{cases}
+\]
+确定曲线 $y=y(x)$。
+求
+\[
+\left.\frac{\mathrm dy}{\mathrm dx}\right|_{t=0},
+\qquad
+\left.\frac{\mathrm d^2y}{\mathrm dx^2}\right|_{t=0}.
+\]
+% 源PDF物理22页第一行参数是x=f(t)-π，不是x=f(t)-x。
+
+\end{tcolorbox}
+\begin{solution}
+参数方程的切线斜率为 $y'(t)/x'(t)$。
+有 $x'(t)=f'(t)$，$x''(t)=f''(t)$，故
+$x'(0)=1$、$x''(0)=2$。令 $u=e^{3t}-1$，
+则
+\[
+y'(t)=3e^{3t}f'(u),\quad
+y''(t)=9e^{6t}f''(u)+9e^{3t}f'(u).
+\]
+代入0得 $y'(0)=3$、$y''(0)=27$。
+因此
+\[
+\left.\frac{dy}{dx}\right|_{t=0}
+=\frac{y'(0)}{x'(0)}=\boxed3,\qquad
+\left.\frac{d^2y}{dx^2}\right|_{t=0}
+=\left.\frac{y''x'-y'x''}{(x')^3}\right|_{t=0}
+=\boxed{21}.
+\]
+由于 $x'(0)=1\ne0$，局部可将参数曲线写成 $y(x)$。
+\end{solution}
+
+
+\problem{第四章·巩固提高·解答(5)(1)}{22}
+设
+\[
+f(x)=\lim_{n\to\infty}x\cos(2x)\cos\frac{x}{2}
+\cos\frac{x}{4}\cdots\cos\frac{x}{2^n},\qquad x>0.
+\]
+(1) 证明 \(f(x)=\cos(2x)\sin x\)。
+第(2)问见本章原书 PDF 物理第23页。
+\end{tcolorbox}
+\begin{solution}
+由正弦倍角公式，逐次展开
+\[
+\sin x=2^n\sin\frac{x}{2^n}
+\prod_{k=1}^{n}\cos\frac{x}{2^k}.
+\]
+固定 \(x>0\)，对充分大的 \(n\)，
+\(0<x/2^n<\pi\)，故下面的除法成立：
+\[
+x\prod_{k=1}^{n}\cos\frac{x}{2^k}
+=\sin x\cdot\frac{x}{2^n\sin(x/2^n)}
+\longrightarrow\sin x.
+\]
+乘 \(\cos2x\)，得到
+\(\boxed{f(x)=\cos2x\sin x}\)。
+注意原印乘积从 \(\cos(x/2)\) 开始，没有额外的 \(\cos x\) 因子。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(17)(1)}{22}
+\(x=1+t^2,\ y=\cos t\) 确定函数 \(y=y(x)\)。
+求 \(\dfrac{dy}{dx}\) 与 \(\dfrac{d^2y}{dx^2}\)。
+\end{tcolorbox}
+\begin{solution}
+由 $x=1+t^2$ 可知 $x\ge1$，且 $\cos t$ 为偶函数，故曲线对应单值函数 $y(x)=\cos\sqrt{x-1}$。
+对于 $x>1$，有 $t\ne0$，参数求导公式给出
+\[
+\boxed{\frac{dy}{dx}=-\frac{\sin t}{2t}},\qquad
+\boxed{\frac{d^2y}{dx^2}=\frac{1}{2t}\frac{d}{dt}\left(-\frac{\sin t}{2t}\right)
+=\frac{\sin t-t\cos t}{4t^3}}.
+\]
+两式均为 $t$ 的偶函数，因而与分支选择无关。端点 $x=1$ 不代入参数公式；
+由 $\cos\sqrt{x-1}=1-(x-1)/2+(x-1)^2/24+O((x-1)^3)$，可得端点右导数为 $-1/2$，
+并由上一阶导数 $y'(x)=-1/2+(x-1)/12+O((x-1)^2)$ 得端点右二阶导数为 $1/12$。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(17)(2)}{22}
+承(1)，求 \(\lim_{x\to1^+}dy/dx\) 与
+\(\lim_{x\to1^+}d^2y/dx^2\)。
+\end{tcolorbox}
+\begin{solution}
+\(t\to0\)，利用
+\(\sin t=t-t^3/6+O(t^5)\)，
+\(\cos t=1-t^2/2+O(t^4)\)，可得
+\(\sin t-t\cos t=t^3/3+O(t^5)\)。
+代入上一问的两式，
+\(y'=-1/2+O(t^2)\)、\(y''=1/12+O(t^2)\)。
+由于 \(x-1=t^2\)，两种取向均给出
+\(\boxed{\lim_{x\to1^+}y'=-1/2,\quad\lim_{x\to1^+}y''=1/12}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(18)}{22}
+已知 \(u=g(\sin y)\)，\(g'(v)\) 存在，且 \(y=f(x)\)
+由 \(x=a\cos t,\ y=b\sin t\)
+（\(0<t<\pi/2,\ a\ne0,\ b\ne0\)）确定，求 \(du\)。
+\end{tcolorbox}
+\begin{solution}
+由 $0<t<\pi/2$、$a\ne0$，有 $dx/dt=-a\sin t\ne0$，且 $dy/dt=b\cos t$。
+因此
+\[
+\frac{dy}{dx}=-\frac ba\cot t,\qquad
+\boxed{du=-\frac ba\cot t\,g'(\sin(b\sin t))\cos(b\sin t)\,dx}.
+\]
+代入 $dx=-a\sin t\,dt$，等价地得到
+$du=b\cos t\,g'(\sin(b\sin t))\cos(b\sin t)\,dt$。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(19)}{22}
+设 \(u=f[\varphi(x)+y^2]\)，\(y=y(x)\) 由
+\(y+e^y=x\) 确定，且 \(f,\varphi\) 均二阶可导，
+求 \(du/dx\) 与 \(d^2u/dx^2\)。
+\end{tcolorbox}
+\begin{solution}
+函数 \(h(y)=y+e^y\) 在实轴上严格递增，
+因为 \(h'(y)=1+e^y>0\)，且其两端极限分别为 \(-\infty,+\infty\)。
+故 \(y=h^{-1}(x)\) 对每个实 \(x\) 唯一且光滑。
+由 \((1+e^y)y'=1\) 再求一次导数，得到
+\(y'=1/(1+e^y)\)，\(y''=-e^y(y')^2/(1+e^y)=-e^y/(1+e^y)^3\)。
+令 \(w=\varphi(x)+y^2\)，则
+\[
+w'=\varphi'(x)+\frac{2y}{1+e^y},\quad
+w''=\varphi''(x)+\frac{2}{(1+e^y)^2}
+-\frac{2ye^y}{(1+e^y)^3}.
+\]
+故
+\(\boxed{du/dx=f'(w)w'}\)，
+\(\boxed{d^2u/dx^2=f''(w)(w')^2+f'(w)w''}\)。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(20)}{22}
+设 \(f(x)\) 满足 \(f(x)+2f(1/x)=3/x\)（\(x\ne0\)），求 \(f'(x)\)。
+\end{tcolorbox}
+\begin{solution}
+将 \(x\) 换为 \(1/x\) 再列一式
+\(f(1/x)+2f(x)=3x\)，解二元线性方程组得
+\(f(x)=2x-1/x\)。于是
+\(\boxed{f'(x)=2+x^{-2}}\)（\(x\ne0\)）。
+\end{solution}
+
+
+\problem{第四章·强化训练·解答(21)}{22}
+设 \(n\) 为正整数，\(f(x)=g'(x)\)，其中
+\[
+g(x)=\begin{cases}(e^x-1)/x,&x\ne0,\\1,&x=0,\end{cases}
+\]
+求 \(f^{(n)}(0)\)。
+\end{tcolorbox}
+\begin{solution}
+\(g(x)=\sum_{k\ge0}x^k/(k+1)!\) 在零点解析，故
+\(f^{(n)}(0)=g^{(n+1)}(0)=(n+1)!/(n+2)!\)，
+即 \(\boxed{1/(n+2)}\)。
+\end{solution}
+
+
+\subsection{原书 PDF 物理第23页}
+
+
+% <<< SOURCE chapters/高等数学/13-第四章巩固提高6至7物理23页.tex
+
+
+% >>> SOURCE chapters/高等数学/18-历史原题缺漏核销-巩固5与几何26_36_39_41物理23及27页.tex
+% !TeX encoding = UTF-8
+% Original scanned PDF physical pages 23 and 27. Six true unindexed omissions only.
+% 历史原节标题：原书跨页与几何应用：尚未登记的六个独立小问（物理23、27页）
+\problem{第四章·巩固提高·解答(5)(2)}{23}
+承第(5)(1)小问，设
+\[
+f(x)=\lim_{n\to\infty}x\cos2x
+\cos\frac x2\cos\frac x4\cdots\cos\frac{x}{2^n}
+=\cos2x\sin x\quad(x>0).
+\]
+求 \(f^{(20)}(x)\)。
+\end{tcolorbox}
+\begin{solution}
+由积化和差，\(f(x)=\tfrac12(\sin3x-\sin x)\)。
+\(d^{20}\sin(kx)/dx^{20}=k^{20}\sin(kx)\)，故
+\[
+\boxed{f^{(20)}(x)=\frac{3^{20}\sin3x-\sin x}{2}}.
+\]
+其中 \(20\) 是 \(4\) 的倍数，故逐项求导后正弦相位不变。
+\end{solution}
+
+
+
+% <<< SOURCE chapters/高等数学/12-第四章微分计算强化12至21及巩固1至5物理22页.tex
+
+
+% >>> SOURCE chapters/高等数学/13-第四章巩固提高6至7物理23页.tex
+% !TeX encoding = UTF-8
+% 源 PDF 物理23页，印刷15页；前部的巩固(5)(1)(2)是22页跨页题，已在第12章修正，不重复计入。
+% 历史原节标题：第四章 一元函数微分学的计算：巩固提高6—7（物理23页）
+\problem{第四章·巩固提高·解答(6)(1)}{23}
+设
+\[
+ f(x)=\begin{cases}
+ \dfrac{g(x)-e^{-x}}x,&x\ne0,\\
+ 0,&x=0,
+ \end{cases}
+\]
+其中 \(g\) 有二阶连续导数，且 \(g(0)=1,\ g'(0)=-1\)。求 \(f'(x)\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(x\ne0\)，由商法则
+\[
+ \boxed{f'(x)=\frac{x[g'(x)+e^{-x}]-g(x)+e^{-x}}{x^2}}.
+\]
+又 \(g(x)=1-x+\frac12g''(0)x^2+o(x^2)\)，
+\(e^{-x}=1-x+\frac12x^2+o(x^2)\)，故
+\[
+f(x)=\frac{g''(0)-1}{2}x+o(x),\qquad
+\boxed{f'(0)=\frac{g''(0)-1}{2}}.
+\]
+\end{solution}
+
+
+\problem{第四章·巩固提高·解答(6)(2)}{23}
+承(1)，讨论 \(f'(x)\) 在 \((-\infty,+\infty)\) 上的连续性。
+\end{tcolorbox}
+\begin{solution}
+在 \(x\ne0\) 处 \(g\in C^2\)，上述商法则给出连续函数。
+令 \(h(x)=g(x)-e^{-x}\)，则 \(h(0)=h'(0)=0\)，
+且 \(h''\) 连续。由Taylor积分余项
+\[
+h(x)=\int_0^x(x-u)h''(u)\,du,\quad
+h'(x)=\int_0^x h''(u)\,du.
+\]
+从而
+\[
+ f'(x)=\frac{x h'(x)-h(x)}{x^2}
+ =\frac1{x^2}\int_0^x u h''(u)\,du
+ =\int_0^1t h''(tx)\,dt.
+\]
+\(x\to0\) 时由 \(h''\) 的连续性，极限为
+\(\frac12h''(0)=\frac12[g''(0)-1]=f'(0)\)，
+所以 \(\boxed{f'\text{ 在 }\mathbb R\text{ 上连续}}\)。
+\end{solution}
+
+
+\problem{第四章·巩固提高·解答(7)(1)}{23}
+设 \(y=\arcsin x\)。证明对 \(n=0,1,2,\dots\) 有
+\[
+(1-x^2)y^{(n+2)}-(2n+1)xy^{(n+1)}-n^2y^{(n)}=0
+\quad(|x|<1).
+\]
+\end{tcolorbox}
+\begin{solution}
+因 \(y'=(1-x^2)^{-1/2}\)，直接微分有
+\((1-x^2)y''-xy'=0\)，即 \(n=0\) 情形。
+对它求 \(n\) 阶导数，Leibniz法则给
+\[
+(1-x^2)y^{(n+2)}-2nx\,y^{(n+1)}
+-n(n-1)y^{(n)}-xy^{(n+1)}-ny^{(n)}=0.
+\]
+整理成所需的
+\(\boxed{(1-x^2)y^{(n+2)}-(2n+1)xy^{(n+1)}-n^2y^{(n)}=0}\)。
+\end{solution}
+
+
+\problem{第四章·巩固提高·解答(7)(2)}{23}
+承(1)，求 \(\left.y^{(n)}\right|_{x=0}\)。
+\end{tcolorbox}
+\begin{solution}
+代 \(x=0\) 入上一问递推式得
+\(y^{(n+2)}(0)=n^2y^{(n)}(0)\)。
+由 \(y(0)=0,\ y'(0)=1\)，一切偶数阶为零；
+奇数阶逐次递推为
+\[
+\boxed{y^{(2k)}(0)=0\;(k\ge0),\qquad
+y^{(2k+1)}(0)=\prod_{j=1}^k(2j-1)^2
+=\left(\frac{(2k)!}{2^k k!}\right)^2\;(k\ge0).}
+\]
+空积定义为1，\(k=0\) 给 \(y'(0)=1\)。
+\end{solution}
+

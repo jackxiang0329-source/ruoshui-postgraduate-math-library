@@ -1,0 +1,891 @@
+% 原书目录：基础篇 / 概率统计 / 第3章
+\section{基础篇·概率统计·第3章：多维随机变量及其分布（续录与历史补录）}
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页96
+\subsection{跨章回补：概率：分段分布、变量变换及二维分布初步（PDF第96页）}
+\problem{概率·第三章·基础填空(1)}{96}
+设 \(X\sim P(1),Y\sim P(2)\)，\(X,Y\) 相互独立。
+求 \(P(X+Y=2)\)。
+\end{tcolorbox}
+\begin{solution}
+独立泊松变量的和服从参数为3的泊松分布，
+故
+\(\boxed{P(X+Y=2)=e^{-3}3^2/2!=\frac92e^{-3}}\)。
+也可将 $X=0,1,2$ 分别与 $Y=2,1,0$ 配对。
+ 由独立性，所求为 $e^{-3}(2^2/2!+2+1/2!)=(9/2)e^{-3}$。
+\end{solution}
+
+\problem{概率·第三章·基础填空(2)}{96}
+设 \(X,Y\) 相互独立且都服从 \(B(n,p)\)。
+求 \(P\{\min(X,Y)=0\}\)。
+\end{tcolorbox}
+\begin{solution}
+\(P(X=0)=P(Y=0)=q=(1-p)^n\)。
+由独立性与容斥
+\[
+\boxed{P(\min(X,Y)=0)=P(X=0\cup Y=0)
+=2q-q^2
+=2(1-p)^n-(1-p)^{2n}}.
+\]
+\end{solution}
+
+\problem{概率·第三章·基础填空(3)}{96--97}
+设联合密度
+\[
+f(x,y)=\begin{cases}ae^{-2x-3y},&x>0,y>0,\\0,&\text{其他},\end{cases}
+\]
+求 \(a\) 及 \(P(X>Y)\)。
+\end{tcolorbox}
+\begin{solution}
+归一化给
+\(a/(2\cdot3)=1\)，所以 \(\boxed{a=6}\)。
+联合密度因式分解为 \((2e^{-2x})(3e^{-3y})\)，
+故 \(X,Y\) 分别为率2和3的独立指数分布。
+于是
+\[
+\boxed{P(X>Y)=\int_0^\infty P(X>y)3e^{-3y}\,dy
+=3\int_0^\infty e^{-5y}\,dy=\frac35}.
+\]
+直接积分时，区域为 $0<y<x<\infty$，故
+ $\int_0^\infty\int_y^\infty 6e^{-2x-3y}\,\mathrm dx\,\mathrm dy
+ =\int_0^\infty3e^{-5y}\,\mathrm dy$，与条件积分相符。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/124-随机变量及二维分布-基础解答与填空物理96页.tex
+% >>> SOURCE chapters/概率统计/125-二维随机变量-基础填空选择物理97页.tex
+% !TeX encoding = UTF-8
+% 物理PDF第97页、原印091页；第三章联合分布基础填空4、选择1—8；选择7选项续于98页，已核对。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页97
+\subsection{二维随机变量：基础填空与选择（PDF第97页）}
+\problem{概率·第三章·基础填空(4)}{97}
+设 \(X\sim N(0,\sigma^2),Y\sim N(0,4\sigma^2)\)，
+且 \(P(X\le1,Y\le-2)=1/4\)。
+求 \(P(X>1,Y>-2)\)。
+题目\emph{未额外声明} \(X,Y\) 独立。
+\end{tcolorbox}
+\begin{solution}
+两边际分布关于0对称，且
+\[
+P(X\le1)+P(Y\le-2)
+=\Phi(1/\sigma)+\Phi(-1/\sigma)=1.
+\]
+设 \(A=\{X\le1\},B=\{Y\le-2\}\)，
+则
+\[
+P(X>1,Y>-2)=P(A^cB^c)
+=1-P(A)-P(B)+P(AB)
+=\boxed{\frac14}.
+\]
+不必也不能擅自假设 \(X,Y\) 独立。
+\end{solution}
+
+\problem{概率·第三章·基础选择(1)}{97}
+设 \(X_1,X_2\) 各自的分布律都为
+\[
+P(X_i=-1)=\tfrac14,\ P(X_i=0)=\tfrac12,\
+P(X_i=1)=\tfrac14,\quad i=1,2,
+\]
+且 \(P(X_1X_2=0)=1\)。求 \(P(X_1=X_2)\)；
+选项为 \(0,\frac14,\frac12,1\)。
+\end{tcolorbox}
+\begin{solution}
+由于乘积恒零，
+\(\{X_1=0\}\cup\{X_2=0\}\) 是概率1事件，
+且两事件边际概率均为1/2。
+故 \(P(X_1=0,X_2=0)=1/2+1/2-1=0\)。
+而非零且相等需 \(X_1X_2\ne0\)，也不可能。
+因此 \(\boxed{P(X_1=X_2)=0}\)，选（A）。
+\end{solution}
+
+\problem{概率·第三章·基础选择(2)}{97}
+设 \(X,Y\) 相互独立，\(X\sim U(0,2)\)，
+\(Y\sim E(1)\)，求 \(P(X+Y>1)\)。
+选项：
+(A) \(1-\frac1{2e}\)；(B) \(1-e\)；
+(C) \(e\)；(D) \(2e\)。
+\end{tcolorbox}
+\begin{solution}
+当 \(1<x<2\)，条件概率为1；
+当 \(0<x<1\)，条件概率为
+\(P(Y>1-x)=e^{-(1-x)}\)。
+\[
+P(X+Y>1)=\frac12\int_0^1e^{x-1}\,dx
++\frac12\int_1^2 dx
+=\boxed{1-\frac1{2e}},
+\]
+选（A）。
+\end{solution}
+
+\problem{概率·第三章·基础选择(3)}{97}
+二维随机变量 \((X,Y)\) 的分布函数为 \(F(x,y)\)。
+用 \(F\) 表示 \(P(-X<a,\ Y<y)\)。
+\begin{align*}
+\text{(A)}&\quad 1-F(-a,y),\qquad
+&\text{(B)}&\quad 1-F(-a,y-0),\\
+\text{(C)}&\quad F(+\infty,y-0)-F(-a,y-0),\qquad
+&\text{(D)}&\quad F(+\infty,y)-F(-a,y).
+\end{align*}
+
+\end{tcolorbox}
+\begin{solution}
+事件 \(\{-X<a\}\) 等价于 \(\{X>-a\}\)。
+由于 \(Y<y\) 是严格不等号，需对第二变量取左极限：
+\[
+\boxed{P(-X<a,Y<y)=F(+\infty,y-0)-F(-a,y-0)}.
+\]
+选（C）。若 \(Y\) 可能取原子值，不允许把 \(y-0\) 擅自换成 \(y\)。
+由测度的下连续性，
+ $F(-a,y-0)=\lim_{m\to\infty}P(X\le-a,Y\le y-1/m)=P(X\le-a,Y<y)$。
+ 边际左极限同理。两式相减得到所求；若 $P(Y=y)=0$，两个左极限
+ 才都可直接用相应的函数值替换。
+\end{solution}
+
+\problem{概率·第三章·基础选择(4)}{97}
+设 \(X,Y\) 相互独立且
+\(X\sim N(0,1)\)、\(Y\sim N(1,1)\)。
+以下哪项成立？
+(A) \(P(X+Y\le0)=1/2\)；
+(B) \(P(X+Y\le1)=1/2\)；
+(C) \(P(X-Y\le0)=1/2\)；
+(D) \(P(X-Y\le1)=1/2\)。
+\end{tcolorbox}
+\begin{solution}
+独立正态线性组合仍正态，
+\(X+Y\sim N(1,2)\)，关于均值1对称，
+故 \(\boxed{P(X+Y\le1)=1/2}\)，选（B）。
+而 \(X-Y\sim N(-1,2)\)，其对称中心是 \(-1\)。
+令 $\Phi$ 为标准正态分布函数，
+ （A）、（C）、（D）的概率分别是 $\Phi(-1/\sqrt2)$、
+ $\Phi(1/\sqrt2)$、$\Phi(\sqrt2)$，因 $\Phi$ 严格递增，均不等于 $\Phi(0)$。
+\end{solution}
+
+\problem{概率·第三章·基础选择(5)}{97}
+设 \(X,Y\) 相互独立且都服从 \(N(0,4)\)，
+判断下列何者成立：
+(A) \(P(\max(X,Y)>0)=1/4\)；
+(B) \(P(\min(X,Y)\ge0)=1/4\)；
+(C) \(P(X+Y>0)=1/4\)；
+(D) \(P(X-Y\ge0)=1/4\)。
+\end{tcolorbox}
+\begin{solution}
+对称连续分布给 \(P(X\ge0)=P(Y\ge0)=1/2\)，
+由独立性
+\[
+\boxed{P(\min(X,Y)\ge0)
+=P(X\ge0,Y\ge0)=1/4}.
+\]
+选（B）。(A)实际为3/4，(C)(D)均为1/2。
+\end{solution}
+
+\problem{概率·第三章·基础选择(6)}{97}
+已知 \(P(X\le1,Y\le1)=4/9\)，且
+\(P(X\le1)=P(Y\le1)=5/9\)。
+求 \(P(\min(X,Y)\le1)\)。
+选项：\(4/9,20/81,2/3,1/3\)。
+\end{tcolorbox}
+\begin{solution}
+事件 \(\{\min(X,Y)\le1\}\) 是
+\(\{X\le1\}\cup\{Y\le1\}\)。
+容斥公式
+\[
+\boxed{\frac59+\frac59-\frac49=\frac23},
+\]
+选（C），无需独立性。
+\end{solution}
+
+\problem{概率·第三章·基础选择(7)}{97--98}
+二维随机变量 \((X,Y)\) 在圆盘
+\(D:x^2+y^2\le9a^2\)（\(a>0\)）上均匀分布。
+令 \(p=P(X^2+9Y^2\le9a^2)\)，则下列哪项正确？
+\begin{enumerate}
+\item[(A)] \(p\) 与 \(a\) 无关，且 \(p=1/2\)。
+\item[(B)] \(p\) 与 \(a\) 无关，且 \(p=1/3\)。
+\item[(C)] \(p\) 随 \(a\) 增大而增大。
+\item[(D)] \(p\) 随 \(a\) 增大而减小。
+\end{enumerate}
+\end{tcolorbox}
+\begin{solution}
+新事件为半轴分别 \(3a,a\) 的椭圆，
+完全包含于原圆盘内。
+因此由面积比
+\[
+\boxed{p=\frac{\pi(3a)(a)}{\pi(3a)^2}=\frac13},
+\]
+与 \(a\) 无关，选（B）。
+若 $x^2+9y^2\le9a^2$，则 $x^2+y^2\le x^2+9y^2\le9a^2$。
+ 故无须再扣除圆盘之外的椭圆面积，边界也不影响连续均匀概率。
+\end{solution}
+
+\problem{概率·第三章·基础选择(8)}{98}
+设 \((X,Y)\) 服从二维正态分布，
+下列说法中不正确的是：
+(A) \(X,Y\) 一定相互独立；
+(B) 任意线性组合 \(l_1X+l_2Y\)（\(l_1,l_2\) 不全为零）服从正态分布；
+(C) \(X,Y\) 都服从正态分布；
+(D) 当相关系数 \(\rho=0\) 时 \(X,Y\) 相互独立。
+\end{tcolorbox}
+\begin{solution}
+取相关系数 $\rho=1/2$ 的二元正态分布即可反驳（A）：其协方差非零，因此两变量不独立。
+正态向量的边际和线性组合均为正态；在标准的非退化二元正态设定下，
+非零线性组合的方差严格为正。$\rho=0$ 时其联合密度分解为两个边际密度的乘积，
+所以（D）成立。故选 $\boxed{\mathrm A}$。
+若允许退化联合正态，则（B）中的“正态分布”须包括方差为零的退化情形。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/125-二维随机变量-基础填空选择物理97页.tex
+% >>> SOURCE chapters/概率统计/126-二维随机变量-联合分布基础解答1至6物理98页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第98页，印刷092页：第三章解答1—6（小问分别录入），注意解答4(2)原题要求D(Z)方差而非密度。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页98
+\subsection{二维随机变量及其分布：基础解答1—6（PDF第98页）}
+\problem{概率·第三章·解答(1)(1)}{98}
+设 \(X\in\{-1,0,1\}\)，
+\(P(X=-1,0,1)=(1/4,1/2,1/4)\)；
+\(Y\in\{0,1\}\)，\(P(Y=0,1)=(1/2,1/2)\)，
+且 \(P(XY=0)=1\)。
+求 \((X,Y)\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+因为 \(XY=0\) 几乎处处，非零 \(X\) 不能同时配 \(Y=1\)。
+又 \(P(Y=1)=1/2=P(X=0)\)，故 \(Y=1\) 恰好对应 \(X=0\)。
+因此
+\[
+\boxed{\begin{array}{c|cc}
+&Y=0&Y=1\\\hline
+X=-1&1/4&0\\
+X=0&0&1/2\\
+X=1&1/4&0
+\end{array}}
+\]
+各行、列和与原边际一致。
+\end{solution}
+
+\problem{概率·第三章·解答(1)(2)}{98}
+承上题，判断 \(X,Y\) 是否独立。
+\end{tcolorbox}
+\begin{solution}
+\(P(X=0,Y=0)=0\)，但
+\(P(X=0)P(Y=0)=\frac12\cdot\frac12=\frac14\)。
+因此 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(2)(1)}{98}
+初始乘客人数 \(X\sim P(\lambda)\)，\(\lambda>0\)；
+每位乘客途中下车概率为 \(p\in(0,1)\)，各人独立。
+以 \(Y\) 为途中下车人数。
+已知发车时 \(X=n\)，求 \(Y=m\) 的条件概率。
+\end{tcolorbox}
+\begin{solution}
+在 \(X=n\) 条件下，\(n\) 位乘客独立伯努利试验，
+\(Y\mid X=n\sim B(n,p)\)，故
+\[
+\boxed{P(Y=m\mid X=n)=\binom nm p^m(1-p)^{n-m}},
+\quad m=0,\ldots,n.
+\]
+\end{solution}
+
+\problem{概率·第三章·解答(2)(2)}{98}
+承上题，求 \((X,Y)\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+由概率乘法公式，
+\[
+\boxed{P(X=n,Y=m)=
+e^{-\lambda}\frac{\lambda^n}{n!}
+\binom nm p^m(1-p)^{n-m}},
+\qquad n\ge0,\quad 0\le m\le n,
+\]
+其他组合概率为0。
+可按 \(m\) 求和验证每个固定 \(n\) 的边际为
+\(e^{-\lambda}\lambda^n/n!\)。
+令 $j=n-m$，固定 $m\ge0$ 并对 $j\ge0$ 求和，得到
+ \[
+ P(Y=m)=e^{-\lambda}\frac{(\lambda p)^m}{m!}
+ \sum_{j=0}^\infty\frac{[\lambda(1-p)]^j}{j!}
+ =e^{-\lambda p}\frac{(\lambda p)^m}{m!}.
+ \]
+ 因而联合律也给出 $Y\sim P(\lambda p)$。
+\end{solution}
+
+\problem{概率·第三章·解答(3)(1)}{98}
+袋中有10只球，其中6红4白。
+每次取一球，第一次取球后\emph{放回}。
+令 \(X=1\) 表示第一次取红、\(X=0\) 表示取白；
+\(Y\) 相同地表示第二次颜色。
+求 \((X,Y)\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+放回抽样使两次独立且每次 \(P(\text{红})=3/5\)。
+因此
+\[
+\boxed{\begin{array}{c|cc}
+&Y=0&Y=1\\\hline
+X=0&4/25&6/25\\
+X=1&6/25&9/25
+\end{array}}.
+\]
+四格和为1。
+\end{solution}
+
+\problem{概率·第三章·解答(3)(2)}{98}
+仍是6红4白的10球袋，第一次取后\emph{不放回}，
+求两个指示变量 \(X,Y\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+依次条件相乘：
+\[
+P(1,1)=\frac6{10}\frac59=\frac13,\quad
+P(1,0)=P(0,1)=\frac6{10}\frac49=\frac4{15},
+\quad
+P(0,0)=\frac4{10}\frac39=\frac2{15}.
+\]
+故
+\[
+\boxed{\begin{array}{c|cc}
+&Y=0&Y=1\\\hline
+X=0&2/15&4/15\\
+X=1&4/15&1/3
+\end{array}}.
+\]
+该联合分布不独立。
+\end{solution}
+
+\problem{概率·第三章·解答(4)(1)}{98}
+设 \((X,Y)\) 在区域
+\(D:\ 0<x<1,\ |y|\le x\) 内均匀分布，
+求 \(X\) 的边缘密度函数。
+\end{tcolorbox}
+\begin{solution}
+区域面积
+\(|D|=\int_0^1 2x\,dx=1\)，联合密度为1。
+对 \(y\in[-x,x]\) 积分，
+\[
+\boxed{f_X(x)=\begin{cases}2x,&0<x<1,\\0,&\text{其他}.\end{cases}}
+\]
+\end{solution}
+
+\problem{概率·第三章·解答(4)(2)}{98}
+承上题，令 \(Z=2X+1\)，求方差 \(D(Z)\)。
+\end{tcolorbox}
+\begin{solution}
+利用 \(f_X(x)=2x\)：
+\(EX=\int_0^1 2x^2\,dx=2/3\)，
+\(EX^2=\int_0^1 2x^3\,dx=1/2\)，
+故 \(D(X)=1/2-4/9=1/18\)。
+常数平移不影响方差，乘2使方差乘4：
+\(\boxed{D(Z)=4D(X)=2/9}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(5)(1)}{98}
+设联合密度
+\[
+f(x,y)=\begin{cases}1,&0<x<1,\ 0<y<2x,\\
+0,&\text{其他}.\end{cases}
+\]
+求 \((X,Y)\) 的边缘密度。
+\end{tcolorbox}
+\begin{solution}
+对另一个变量积分：
+\[
+\boxed{f_X(x)=2x\ (0<x<1)},\qquad
+\boxed{f_Y(y)=1-\frac y2\ (0<y<2)},
+\]
+支持集之外均为0。
+检验 \(\int_0^12x\,dx=\int_0^2(1-y/2)\,dy=1\)。
+\end{solution}
+
+\problem{概率·第三章·解答(5)(2)}{98}
+承上题，令 \(Z=2X-Y\)，求 \(Z\) 的密度函数。
+\end{tcolorbox}
+\begin{solution}
+变换 \((x,y)\mapsto(x,z=2x-y)\) 的雅可比绝对值为1。
+在原支持区域 \(0<x<1,\ 0<y<2x\)，
+固定 \(z\) 满足 \(0<z<2,\ z/2<x<1\)。
+故
+\[
+\boxed{f_Z(z)=\int_{z/2}^1 1\,dx
+=1-\frac z2},\quad 0<z<2,
+\]
+支持集之外为0。其积分确为1。
+逆变换为 $y=2x-z$，所以原条件 $0<y<2x$ 化为 $0<z<2x$。
+ 配合 $0<x<1$ 即得 $0<z<2$、$z/2<x<1$，
+ 这两个区域由逆变换一一对应。
+\end{solution}
+
+\problem{概率·第三章·解答(6)(1)}{98}
+联合密度
+\[
+f(x,y)=\begin{cases}
+A(1-\sqrt{x^2+y^2}),&x^2+y^2\le1,\\
+0,&\text{其他},
+\end{cases}
+\]
+求常数 \(A\)。
+\end{tcolorbox}
+\begin{solution}
+用极坐标：
+\[
+1=2\pi A\int_0^1(1-r)r\,dr
+=2\pi A(\tfrac12-\tfrac13)=\frac{\pi A}{3}.
+\]
+因此 \(\boxed{A=3/\pi}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(6)(2)}{98}
+承上题，求 \(P(X^2+Y^2\le1/4)\)。
+\end{tcolorbox}
+\begin{solution}
+相当于半径 \(r\le1/2\)，
+\[
+P=2\pi\frac3\pi\int_0^{1/2}(r-r^2)\,dr
+=6(\tfrac18-\tfrac1{24})=\boxed{\frac12}.
+\]
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/126-二维随机变量-联合分布基础解答1至6物理98页.tex
+% >>> SOURCE chapters/概率统计/127-二维随机变量-基础解答7至16物理99页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理第99页（印刷093页）；第三章二维随机变量基础解答7—16(1)，第16题剩余小问跨页暂缓。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页99
+\subsection{二维随机变量：基础解答7—16（PDF第99页）}
+\problem{概率·第三章·解答(7)}{99}
+两台相同记录仪各自无故障工作时间服从参数为5的指数分布，
+首先运行其中一台，故障时自动切换另一台。
+求两台仪器无故障工作的\emph{总时间} \(T\) 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+记两台记录仪各自的无故障时长为 \(T_1,T_2\)，总时长为 \(T=T_1+T_2\)。原印给出边际分布 \(T_i\sim E(5)\)。若另按两台时长相互独立建模，对 \(t>0\) 用卷积得
+\[
+f_T(t)=\int_0^t5e^{-5s}\,5e^{-5(t-s)}\,ds
+=\boxed{25t e^{-5t}},
+\]
+而 \(t\le0\) 时密度取0。
+原印未明写独立性，故单凭边际不能确定总时长的分布。例如 \(T_1=T_2=W\sim E(5)\) 时 \(T=2W\sim E(5/2)\)，密度与上式不同。
+独立模型所得密度满足
+ $\int_0^\infty25t e^{-5t}\,\mathrm dt=1$（令 $s=5t$）。
+ 反例中 $T=2W$ 的密度是 $(5/2)e^{-5t/2}$（$t>0$），
+ 所以即使两条边际密度相同，卷积也需要独立性。
+\end{solution}
+
+\problem{概率·第三章·解答(8)}{99}
+设 \(X,Y\) 相互独立，
+\(X\sim N(1,2),\ Y\sim N(0,1)\)。
+令 \(Z=2X-Y+3\)，求 \(Z\) 的密度。
+\end{tcolorbox}
+\begin{solution}
+正态独立线性组合仍正态。
+均值 \(EZ=2\cdot1-0+3=5\)，
+方差 \(D(Z)=4D(X)+D(Y)=8+1=9\)，故
+\[
+\boxed{f_Z(z)=\frac1{3\sqrt{2\pi}}
+\exp\!\left(-\frac{(z-5)^2}{18}\right)},\quad z\in\mathbb R.
+\]
+\end{solution}
+
+\problem{概率·第三章·解答(9)(1)}{99}
+设 \(X\sim U[-2,2]\)，
+\[
+Y=\begin{cases}-1,&X\le-1,\\1,&X>-1,\end{cases}
+\quad
+Z=\begin{cases}-1,&X\le1,\\1,&X>1.\end{cases}
+\]
+求 \((Y,Z)\) 的联合分布律。
+\end{tcolorbox}
+\begin{solution}
+按照区间 \([-2,-1]\)、\((-1,1]\)、\((1,2]\)
+的长度1、2、1计算：
+\[
+\boxed{\begin{array}{c|cc}
+&Z=-1&Z=1\\\hline
+Y=-1&1/4&0\\
+Y=1&1/2&1/4
+\end{array}}.
+\]
+注意 \(Y=-1,Z=1\) 无法同时发生。
+\end{solution}
+
+\problem{概率·第三章·解答(9)(2)}{99}
+承前题，求 \(D(Y+Z)\)。
+\end{tcolorbox}
+\begin{solution}
+由联合分布，
+\(W=Y+Z\) 取值为 \(-2,0,2\)，概率分别为
+\(1/4,1/2,1/4\)。
+所以 \(EW=0,\ EW^2=4(1/4+1/4)=2\)，
+\(\boxed{D(Y+Z)=2}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(10)}{99}
+二维随机变量的联合分布为
+\[
+\begin{array}{c|cc}
+&Y=0&Y=1\\\hline
+X=0&0.1&0.3\\
+X=1&0.3&0.3
+\end{array}.
+\]
+求在 \(Y=1\) 条件下 \(X\) 的条件分布律。
+\end{tcolorbox}
+\begin{solution}
+\(P(Y=1)=0.3+0.3=0.6\)，
+故
+\[
+\boxed{P(X=0\mid Y=1)=\tfrac12,\qquad
+P(X=1\mid Y=1)=\tfrac12}.
+\]
+\end{solution}
+
+\problem{概率·第三章·解答(11)(1)}{99}
+设联合概率密度
+\[
+f(x,y)=\begin{cases}
+cx e^{-x(y+1)},&x>0,y>0,\\
+0,&\text{其他}.
+\end{cases}
+\]
+求常数 \(c\)。
+\end{tcolorbox}
+\begin{solution}
+先对 \(y\) 积分：
+\(\int_0^\infty x e^{-x(y+1)}\,dy=e^{-x}\)，
+再积分 \(\int_0^\infty e^{-x}\,dx=1\)。
+归一化给 \(\boxed{c=1}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(11)(2)}{99}
+承前题，求 \(X,Y\) 的边缘密度并判断是否独立。
+\end{tcolorbox}
+\begin{solution}
+边缘密度是 $f_X(x)=e^{-x}$（$x>0$）与
+$f_Y(y)=\int_0^\infty xe^{-(1+y)x}\,\mathrm dx=(1+y)^{-2}$（$y>0$），
+各自在其余处取零。在 $(1,1)$ 处，$f(1,1)=e^{-2}$，而
+$f_X(1)f_Y(1)=e^{-1}/4$。两个函数在第一象限连续，故在该点附近一个正面积小区域内也不相等。
+因此 $\boxed{X,Y\text{ 不独立}}$。
+\end{solution}
+
+\problem{概率·第三章·解答(11)(3)}{99}
+承前题，令 \(Z=\max(X,Y)\)，求其概率密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(z>0\)，
+\[
+\begin{aligned}
+F_Z(z)&=P(X\le z,Y\le z)\\
+&=\int_0^z\int_0^z xe^{-x(y+1)}\,dy\,dx\\
+&=\int_0^z e^{-x}(1-e^{-xz})\,dx\\
+&=(1-e^{-z})-\frac{1-e^{-z(1+z)}}{1+z}.
+\end{aligned}
+\]
+求导可写为两条边界的积分和：
+\[
+\boxed{f_Z(z)=
+e^{-z}(1-e^{-z^2})+
+\frac{1-[1+z(1+z)]e^{-z(1+z)}}{(1+z)^2}},\quad z>0.
+\]
+\(z\le0\) 时密度为0。
+由 \(F_Z(0)=0,\lim_{z\to\infty}F_Z(z)=1\)
+检验密度归一化。
+对积分式 $\int_0^z e^{-x}(1-e^{-xz})\,\mathrm dx$ 求导，
+ 上限项为 $e^{-z}(1-e^{-z^2})$，被积式的导数项为
+ $\int_0^z x e^{-(1+z)x}\,\mathrm dx$。后者由分部积分得到上式的分式，
+ 两项都非负。
+\end{solution}
+
+\problem{概率·第三章·解答(12)(1)}{99}
+设
+\[
+f(x,y)=\begin{cases}3x,&0<x<1,\ 0<y<x,\\
+0,&\text{其他}.
+\end{cases}
+\]
+求 \(X,Y\) 的边缘密度。
+\end{tcolorbox}
+\begin{solution}
+对 \(y\) 积分得
+\(\boxed{f_X(x)=3x^2\ (0<x<1)}\)；
+对 \(x\) 积分得
+\[
+\boxed{f_Y(y)=\int_y^1 3x\,dx=\frac32(1-y^2)\ (0<y<1)}.
+\]
+其他处为0，两边各积分为1。
+\end{solution}
+
+\problem{概率·第三章·解答(12)(2)}{99}
+承前题，求 \(P(Y<1/8\mid X=1/4)\)。
+\end{tcolorbox}
+\begin{solution}
+采用由题给连续区域内的联合密度确定的标准条件密度版本。对 $0<x<1$，
+\[
+f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}
+=\frac1x\mathbf1_{\{0<y<x\}}.
+\]
+于 $x=1/4$ 代入，有 $\boxed{P(Y<1/8\mid X=1/4)=\int_0^{1/8}4\,\mathrm dy=1/2}$。
+由于 $P(X=1/4)=0$，这个数不能用两个事件概率相除。
+等价地，可先令 $X$ 落在 $1/4$ 的小邻域内，再令邻域收缩；该极限仍为 $1/2$。
+令 $c=1/4$、$0<\varepsilon<1/8$，取 $I_\varepsilon=(c-\varepsilon,c+\varepsilon)$。
+ 在此区间，$P(Y<1/8,\ X\in I_\varepsilon)=\int_{I_\varepsilon}(3x/8)\,\mathrm dx$，
+ 且 $P(X\in I_\varepsilon)=\int_{I_\varepsilon}3x^2\,\mathrm dx$。
+ 由两个被积函数在 $c$ 处连续且分母密度为正，比例趋于 $(3c/8)/(3c^2)=1/2$。
+\end{solution}
+
+\problem{概率·第三章·解答(13)(1)}{99}
+设
+\[
+f(x,y)=\begin{cases}axe^{-y},&0<x<y,\\
+0,&\text{其他}.
+\end{cases}
+\]
+求常数 \(a\)。
+\end{tcolorbox}
+\begin{solution}
+先固定 \(y\)：
+\[
+1=a\int_0^\infty e^{-y}
+\left(\int_0^y x\,dx\right)dy
+=\frac a2\int_0^\infty y^2e^{-y}\,dy
+=\frac a2\cdot 2!,
+\]
+因此 \(\boxed{a=1}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(13)(2)}{99}
+承前题，求 \(X,Y\) 的边缘密度，并判断是否独立。
+\end{tcolorbox}
+\begin{solution}
+由 \(a=1\)，
+\[
+\boxed{f_X(x)=\int_x^\infty xe^{-y}\,dy
+=xe^{-x}\ (x>0)},
+\quad
+\boxed{f_Y(y)=\int_0^y xe^{-y}\,dx
+=\tfrac12y^2e^{-y}\ (y>0)}.
+\]
+其他处为0。实际联合支持集为三角楔形 \(0<x<y\)，
+而边际支持集笛卡尔积包含 \(x>y\) 的正面积，
+故 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(13)(3)}{99}
+承前题，求 \(X\) 在给定 \(Y=y\) 下的条件密度
+\(f_{X\mid Y}(x\mid y)\)。
+\end{tcolorbox}
+\begin{solution}
+对 \(y>0\) 且 \(0<x<y\)，
+\[
+\boxed{f_{X\mid Y}(x\mid y)=
+\frac{xe^{-y}}{\frac12y^2e^{-y}}=\frac{2x}{y^2}},
+\]
+其他 \(x\) 处取0。
+检验 \(\int_0^y 2x/y^2\,dx=1\)。
+\end{solution}
+
+\problem{概率·第三章·解答(14)}{99}
+某设备无故障工作时间 \(X\) 服从平均值为5小时的指数分布，
+设备出现故障自动关闭，否则连续无故障工作2小时也自动关闭。
+求每次开机的工作时间 \(Y\) 的分布。
+\end{tcolorbox}
+\begin{solution}
+按规则 \(Y=\min(X,2)\)，且 \(X\) 具有率 \(1/5\)。
+因此
+\[
+\boxed{F_Y(y)=\begin{cases}
+0,&y<0,\\
+1-e^{-y/5},&0\le y<2,\\
+1,&y\ge2.
+\end{cases}}
+\]
+\(0<y<2\) 有连续密度 \((1/5)e^{-y/5}\)；
+\emph{在 \(y=2\) 有正概率质量}
+\(\boxed{P(Y=2)=P(X\ge2)=e^{-2/5}}\)。
+绝不能把 \(Y\) 误作纯连续分布。
+连续部分的总质量为 $\int_0^2(1/5)e^{-y/5}\,\mathrm dy=1-e^{-2/5}$；
+ 加上 $y=2$ 的跳量恰为1，且 $y=0$ 没有跳跃。
+\end{solution}
+
+\problem{概率·第三章·解答(15)(1)}{99}
+设联合密度
+\[
+f(x,y)=\begin{cases}12y^2,&0\le y\le x\le1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+判断 \(X,Y\) 是否独立，并说明理由。
+\end{tcolorbox}
+\begin{solution}
+在三角区域积分得到
+\[
+f_X(x)=4x^3\ (0<x<1),\quad
+f_Y(y)=12y^2(1-y)\ (0<y<1).
+\]
+两边际密度在整个单位正方形内部均为正，
+但实际联合密度在 \(x<y\) 处为0，
+所以 \(\boxed{X,Y\text{ 不独立}}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(15)(2)}{99}
+承前题，判断 \(X,Y\) 是否不相关。
+\end{tcolorbox}
+\begin{solution}
+计算
+\[
+EX=\int_0^1x\,4x^3dx=\frac45,\quad
+EY=\int_0^1 y\,12y^2(1-y)dy=\frac35,
+\]
+\[
+E(XY)=12\int_0^1x\int_0^x y^3dy\,dx
+=3\int_0^1x^5dx=\frac12.
+\]
+协方差
+\[
+\boxed{\operatorname{Cov}(X,Y)=\frac12-\frac45\frac35
+=\frac1{50}>0},
+\]
+故 \(\boxed{X,Y\text{ 相关}}\)。
+\end{solution}
+
+\problem{概率·第三章·解答(15)(3)}{99}
+承前题，令 \(Z=X+Y\)，求 \(Z\) 的密度函数。
+\end{tcolorbox}
+\begin{solution}
+令 \(z=x+y\)，固定 \(z\) 时
+\(0\le z-x\le x\le1\) 等价于
+\(z/2\le x\le\min(z,1)\)，且 \(0<z<2\)。
+雅可比绝对值为1，
+\[
+\begin{aligned}
+f_Z(z)&=\int_{z/2}^{\min(z,1)}12(z-x)^2\,dx\\
+&=4\left[(z/2)^3-(z-\min(z,1))^3\right].
+\end{aligned}
+\]
+故
+\[
+\boxed{f_Z(z)=\begin{cases}
+z^3/2,&0<z<1,\\
+z^3/2-4(z-1)^3,&1\le z<2,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+分段积分分别为 \(1/8,7/8\)，总质量为1。
+当 $1\le z<2$ 时有 $0\le z-1\le z/2$，因此第二段非负。
+ 在 $z=1$，两侧都取 $1/2$。第二段积分为
+ $[z^4/8-(z-1)^4]_1^2=7/8$。
+\end{solution}
+
+\problem{概率·第三章·解答(16)(1)}{99}
+设 \(X,Y\) 相互独立且均服从标准正态分布，
+令 \(U=X^2+Y^2\)，求 \(U\) 的密度函数。
+\end{tcolorbox}
+\begin{solution}
+\(U\) 是两个独立标准正态的平方和，
+服从自由度2的卡方分布，等价于率 \(1/2\) 的指数分布。
+也可由二维正态密度转极坐标直接积分，
+\[
+\boxed{f_U(u)=\begin{cases}
+\frac12e^{-u/2},&u>0,\\
+0,&\text{其他}.
+\end{cases}}
+\]
+\(\int_0^\infty f_U(u)\,du=1\)。
+对 $u\ge0$，
+ $P(U\le u)=\int_0^{2\pi}\int_0^{\sqrt u}(2\pi)^{-1}e^{-r^2/2}r\,\mathrm dr\,\mathrm d\theta
+ =1-e^{-u/2}$。对 $u<0$ 该概率为0，故在 $u>0$ 求导即得密度。
+\end{solution}
+
+
+% <<< SOURCE chapters/概率统计/127-二维随机变量-基础解答7至16物理99页.tex
+% >>> SOURCE chapters/概率统计/128-随机变量数字特征-填空1至12及跨页物理100页.tex
+% !TeX encoding = UTF-8
+% 原PDF物理页100--103，人工对照原扫描；终审/双编尚未完成。
+
+% 来源：008-随机事件与概率-入门填空1-11及选择1-物理92页.tex，源PDF物理页100
+\subsection{二维随机变量：跨页解答（16）}
+\problem{概率·第三章·解答(16)(2)}{99--100}
+承上题：独立标准正态变量 \(X,Y\)，\(U=X^2+Y^2\)。求 \(P\{U>D(U)\mid U>E(U)\}\)。
+\end{tcolorbox}
+\begin{solution}
+由 \(U\sim\chi^2(2)\)，\(E(U)=2,D(U)=4\)，且 \(P(U>t)=e^{-t/2}\ (t\ge0)\)。由于 \(\{U>4\}\subset\{U>2\}\)，条件概率为 \(\dfrac{P(U>4)}{P(U>2)}=\boxed{e^{-1}}\)。注意这里 \(D(U)\) 是方差4而不是标准差2。
+\end{solution}
+
+
+% 来源：014-提高篇概率统计-统计量分布-原-PDF-物理170页.tex，源PDF物理页100
+\subsection{二维随机变量：原PDF物理100页基础解答17—19历史缺项}
+
+\problem{概率·第三章·解答(17)}{100}
+设随机变量 \(X,Y\) 相互独立，且 \(X\sim B(3,\frac12)\)，\(Y\sim N(0,1)\)，令 \(U=\max\{X,Y\}\)。计算
+\[
+P(1<U<1.96)
+\]
+（已知 \(\Phi(1)=0.841,\ \Phi(1.96)=0.975\)）。
+\end{tcolorbox}
+\begin{solution}
+由于 $X$ 取整数，$1<U<1.96$ 等价于 $X\le1$、$1<Y<1.96$。
+注意 $U$ 在 $1$ 处可能有原子，因而左端的严格不等号不能改成非严格的；
+而 $P(U=1.96)=0$，因为 $1.96$ 不是 $X$ 的取值，且 $P(Y=1.96)=0$。
+由独立性得
+\[
+P(1<U<1.96)
+=\frac{\binom30+\binom31}{2^3}[\Phi(1.96)-\Phi(1)]
+\approx\boxed{0.067},
+\]
+近似值按原题给出的正态分布表计算。
+$F_U(t)=F_X(t)\Phi(t)$。在 $1\le t<2$，$F_X(t)=1/2$，
+ 且最大值在 $1.96$ 没有跳跃。因此
+ $P(1<U<1.96)=F_U(1.96)-F_U(1)=\tfrac12[\Phi(1.96)-\Phi(1)]$。
+\end{solution}
+
+\problem{概率·第三章·解答(18)}{100}
+\(X\sim U(0,1)\)、\(Y\sim E(1)\)，二者独立。求 \(Z=X+Y\) 的概率密度。
+\end{tcolorbox}
+\begin{solution}
+由独立变量和的卷积公式，
+\[
+f_Z(z)=\int_{\mathbb R}f_X(x)f_Y(z-x)\,dx
+=e^{-z}\int_0^{\min(1,z)}e^x\,dx,\qquad z>0.
+\]
+当 \(0<z\le1\) 时为 \(1-e^{-z}\)；当 \(z>1\) 时为 \((e-1)e^{-z}\)；当 \(z\le0\) 时密度为零。因此
+\[
+\boxed{
+f_Z(z)=\begin{cases}
+0,&z\le0,\\
+1-e^{-z},&0<z\le1,\\
+(e-1)e^{-z},&z>1.
+\end{cases}}
+\]
+验算 \(\int_0^1(1-e^{-z})dz+\int_1^\infty(e-1)e^{-z}dz=1\)，且 \(z=1\) 左右连续。
+\end{solution}
+
+\problem{概率·第三章·解答(19)(1)}{100}
+设 \((X,Y)\sim N(1,1;1,4;0)\)，即二元正态均值分别为1、1，方差分别为1、4，相关系数为0。求 \(P(X+Y\le2)\)。
+\end{tcolorbox}
+\begin{solution}
+二元正态分布中零相关意味着独立。\(X+Y\sim N(2,5)\)，故
+\[
+P(X+Y\le2)=P\!\left(\frac{X+Y-2}{\sqrt5}\le0\right)=\boxed{\frac12}.
+\]
+\end{solution}
+
+\problem{概率·第三章·解答(19)(2)}{100}
+承上题，求 \(P(XY+1<X+Y)\)。
+\end{tcolorbox}
+\begin{solution}
+移项并因式分解得
+\(XY+1-X-Y=(X-1)(Y-1)\)。因此所求事件是两独立中心化正态变量异号：
+\[
+\begin{aligned}
+P((X-1)(Y-1)<0)
+&=P(X>1,Y<1)+P(X<1,Y>1)\\
+&=\frac12\cdot\frac12+\frac12\cdot\frac12
+=\boxed{\frac12}.
+\end{aligned}
+\]
+正态分布连续，边界等号事件概率为0。
+\end{solution}
+
+% <<< SOURCE chapters/概率统计/217-历史缺题回补-二维随机变量解答17至19物理100页.tex
+% >>> SOURCE chapters/概率统计/218-历史缺题回补-概率入门填空12选择2及统计选择1物理92至104页.tex
+% !TeX encoding = UTF-8

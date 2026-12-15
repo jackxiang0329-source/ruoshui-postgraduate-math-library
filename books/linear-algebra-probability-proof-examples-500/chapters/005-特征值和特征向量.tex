@@ -1,0 +1,234 @@
+% BEGIN ORIGINAL SOURCE: 009-特征值和特征向量-题面.tex
+\begin{ProofSection}{1.5.1}{矩阵的特征值和特征向量}{24--26}
+
+\ProofProblem{1}{24}{设 \(A\) 为 \(n\) 阶矩阵，\(\alpha\) 是属于特征值 \(\lambda_0\) 的特征向量，\(k\ne0\)。证明 \(k\alpha\) 是同一特征值的特征向量。}
+
+\ProofProblem{2}{24}{设 \(\alpha_1,\alpha_2\) 都是 \(n\) 阶矩阵 \(A\) 属于 \(\lambda_0\) 的特征向量，且 \(\alpha_1+\alpha_2\ne0\)。证明它们的和仍是属于 \(\lambda_0\) 的特征向量。}
+
+\ProofProblem{3}{24}{设 \(\lambda_0\) 是 \(n\) 阶矩阵 \(A\) 的特征值。证明（1）对任意常数 \(k\)，\(k\lambda_0\) 为 \(kA\) 的特征值；（2）\(\lambda_0^2\) 为 \(A^2\) 的特征值。}
+
+\ProofProblem{4}{24}{设 \(\lambda_0\) 是 \(A\) 的特征值，\(f(x)=a_0x^m+a_1x^{m-1}+\cdots+a_m\)。证明 \(f(\lambda_0)\) 是 \(f(A)=a_0A^m+a_1A^{m-1}+\cdots+a_m E\) 的特征值。}
+
+\ProofProblem{5}{24}{设 \(A^2=E\)。证明 \(A\) 的特征值只能是 \(1\) 或 \(-1\)。}
+
+\ProofProblem{6}{24}{设 \(A^2=A\)。证明 \(A\) 的特征值只能是 \(0\) 或 \(1\)。}
+
+\ProofProblem{7}{24}{设 \(A^\ell=O\)，其中 \(\ell\ge2\) 为自然数。证明其特征值只能是 \(0\)。}
+
+\ProofProblem{8}{24--25}{设 \(A=(a_{ij})\) 在复数域的全部特征值按代数重数列为 \(\lambda_1,\ldots,\lambda_n\)。证明（1）\(\det(\lambda E-A)=\lambda^n-(\sum_i a_{ii})\lambda^{n-1}+\cdots+(-1)^n\det A\)；（2）\(\sum_i\lambda_i=\operatorname{tr}A,\ \prod_i\lambda_i=\det A\)。}
+
+\ProofProblem{9}{25}{证明 \(n\) 阶矩阵 \(A\) 可逆当且仅当它的每个特征值都非零。}
+
+\ProofProblem{10}{25}{设 \(\lambda_0\) 是可逆矩阵 \(A\) 的特征值。证明（1）\(1/\lambda_0\) 是 \(A^{-1}\) 的特征值；（2）\((\det A)/\lambda_0\) 是伴随矩阵 \(A^*\) 的特征值。}
+
+\ProofProblem{11}{25}{设 \(\alpha\) 是 \(A\) 属于特征值 \(\lambda_0\) 的特征向量，\(P\) 可逆且 \(B=P^{-1}AP\)。证明 \(P^{-1}\alpha\) 是 \(B\) 属于 \(\lambda_0\) 的特征向量。}
+
+\ProofProblem{12}{25}{设 \(A\) 为对称矩阵，\(P\) 可逆，\(\alpha\) 是 \(A\) 属于 \(\lambda\) 的特征向量。证明 \(P^{\mathsf T}\alpha\) 是 \((P^{-1}AP)^{\mathsf T}\) 属于 \(\lambda\) 的特征向量。}
+
+\ProofProblem{13}{25}{证明任意 \(n\) 阶方阵 \(A\) 和 \(A^{\mathsf T}\) 有相同的特征值。}
+
+\ProofProblem{14}{25}{设 \(A,B\) 为 \(n\) 阶方阵，证明 \(AB\) 和 \(BA\) 有相同的特征值。}
+
+\ProofProblem{15}{25}{设 \(\lambda_1\ne\lambda_2\) 是 \(A\) 的特征值，\(\alpha_i\) 是相应特征向量。证明 \(\alpha_1+\alpha_2\) 不是 \(A\) 的特征向量。}
+
+\ProofProblem{16}{25}{设 \(n\) 阶矩阵 \(A\) 的特征值为 \(0,1,\ldots,n-1\)。证明 \(A+2E\) 可逆。}
+
+\ProofProblem{17}{25}{设 \(\lambda_1\ne\lambda_2\) 是 \(A\) 的两个特征值。若 \(\alpha_1,\ldots,\alpha_r\) 是属于 \(\lambda_1\) 的线性无关特征向量，\(\beta_1,\ldots,\beta_s\) 是属于 \(\lambda_2\) 的线性无关特征向量，证明合并后的向量组线性无关。}
+
+\ProofProblem{18}{25}{设 \(\lambda_1\ne\lambda_2\) 是 \(A\) 的特征值，\(\alpha_1,\alpha_2\) 是对应特征向量。证明 \(\alpha_1,A(\alpha_1+\alpha_2)\) 线性无关当且仅当 \(\lambda_2\ne0\)。}
+
+\ProofProblem{19}{26}{设 \(A\) 为实正交矩阵。证明它的每个复特征值的模为 \(1\)，因而实特征值只能是 \(1\) 或 \(-1\)。}
+
+\ProofProblem{20}{26}{设 \(A\) 为 \(n\) 阶正交矩阵。证明（1）若 \(\det A=-1\)，则 \(-1\) 是特征值；（2）若 \(n\) 奇数且 \(\det A=1\)，则 \(1\) 是特征值。}
+
+\ProofProblem{21}{26}{证明 \(n\) 阶数量矩阵 \(aE\) 只有一个不同的特征值，且任意 \(n\) 维非零列向量都是它的特征向量。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.5.2}{相似矩阵及矩阵的对角化}{26--27}
+
+\ProofProblem{1}{26}{若 \(A\) 相似于 \(B\)，证明它们有相同的特征值。}
+
+\ProofProblem{2}{26}{设 \(A\sim B\)，且 \(t\) 为任意常数。证明 \(tE-A\sim tE-B\)。}
+
+\ProofProblem{3}{26}{证明相似矩阵的秩相等。}
+
+\ProofProblem{4}{26}{设 \(A\sim B\)，证明 \(A^m\sim B^m\)，其中 \(m\) 为正整数。}
+
+\ProofProblem{5}{26}{若 \(A\sim B\) 且 \(A\) 可逆，证明 \(B\) 也可逆且 \(A^{-1}\sim B^{-1}\)。}
+
+\ProofProblem{6}{26}{若 \(A\sim B\)，证明 \(\operatorname{tr}A=\operatorname{tr}B\)。}
+
+\ProofProblem{7}{26}{若 \(A\sim B\)，证明 \(A^{\mathsf T}\sim B^{\mathsf T}\)。}
+
+\ProofProblem{8}{26}{设 \(A,B\) 为 \(n\) 阶方阵且 \(A\) 可逆，证明 \(AB\sim BA\)。}
+
+\ProofProblem{9}{26}{设 \(A\) 是非零方阵，且 \(A^k=O\)（\(k\) 为正整数）。证明 \(A\) 不可能与对角矩阵相似。}
+
+\ProofProblem{10}{26}{若 \(A\sim B\) 且 \(A^2=A\)，证明 \(B^2=B\)。}
+
+\ProofProblem{11}{26}{若 \(A\sim B,\ C\sim D\)，且四者均为 \(n\) 阶矩阵，证明 \(\operatorname{diag}(A,C)\sim\operatorname{diag}(B,D)\)。}
+
+\ProofProblem{12}{27}{设上三角矩阵 \(A\) 的主对角元素 \(a_{11},\ldots,a_{nn}\) 两两不同。证明 \(A\) 可对角化。}
+
+\ProofProblem{13}{27}{设任意 \(n\) 维非零列向量都是 \(n\) 阶矩阵 \(A\) 的特征向量。证明 \(A\) 是数量矩阵。}
+
+\ProofProblem{14}{27}{设 \(A,B\) 都为 \(n\) 阶矩阵，且 \(r(A)+r(B)<n\)。证明二者有公共的特征向量。}
+
+\ProofProblem{15}{27}{设 \(\lambda_1\ne\lambda_2\)，且 \((A-\lambda_1E)(A-\lambda_2E)=O\)。证明 \(A\) 相似于所有对角元均取自 \(\{\lambda_1,\lambda_2\}\) 的对角矩阵。}
+
+\end{ProofSection}
+
+\begin{ProofSection}{1.5.3}{实对称矩阵的对角化}{27--28}
+
+\ProofProblem{1}{27}{若 \(A,B\) 都是 \(n\) 阶实对称矩阵，且特征多项式相同，证明 \(A\sim B\)。}
+
+\ProofProblem{2}{27--28}{设 \(A\) 为 \(n\) 阶实对称矩阵且 \(A^2=A\)。证明存在正交矩阵 \(T\)，使 \(T^{-1}AT=\operatorname{diag}(E_r,O_{n-r})\)。}
+
+\ProofProblem{3}{28}{设 \(A\) 为 \(n\) 阶实对称矩阵且 \(A^2=E\)。证明存在正交矩阵 \(T\)，使 \(T^{-1}AT=\operatorname{diag}(E_r,-E_{n-r})\)。}
+
+\ProofProblem{4}{28}{设 \(A,B\) 为 \(n\) 阶方阵，\(T\) 为 \(n\) 阶正交矩阵，且 \(T^{-1}AT,T^{-1}BT\) 均为对角矩阵。证明 \(AB=BA\)。}
+
+\end{ProofSection}
+% END ORIGINAL SOURCE: 009-特征值和特征向量-题面.tex
+\ifdefined\SourceSolutionsDivider
+  \SourceSolutionsDivider
+\else
+  \SourceChapter{解析}{第五章 矩阵的特征值和特征向量}
+\fi
+% BEGIN ORIGINAL SOURCE: 010-特征值和特征向量-解析.tex
+\begin{SolutionSection}{1.5.1}{2.5.1}{矩阵的特征值和特征向量}{127--137}
+
+\ProofSolution{1}{\(k\alpha\ne0\)，且 \(A(k\alpha)=kA\alpha=\lambda_0(k\alpha)\)。
+\par 原印第 127 页的定义要求特征向量非零。零向量虽满足 \(Av=\lambda v\)，却不能用于判定 \(\lambda\) 是特征值。}
+
+\ProofSolution{2}{由线性性，\(A(\alpha_1+\alpha_2)=\lambda_0(\alpha_1+\alpha_2)\)，而和向量非零。一般地，\(\ker(A-\lambda_0 E)\) 中任意非零线性组合仍为这一特征值的特征向量。}
+
+\ProofSolution{3}{取相应非零特征向量 \(\alpha\)。直接有 \((kA)\alpha=k\lambda_0\alpha\)、\(A^2\alpha=\lambda_0^2\alpha\)。
+\par 原印第 128 页的评注把平方推广到正整数幂。若 \(A^j\alpha=\lambda_0^j\alpha\)，再左乘 \(A\) 即得下一幂。标量 \(k=0\) 时同一非零 \(\alpha\) 仍是零矩阵的特征向量。}
+
+\ProofSolution{4}{取 \(A\alpha=\lambda_0\alpha,\ \alpha\ne0\)。归纳得 \(A^j\alpha=\lambda_0^j\alpha\)（\(j\ge0\)），线性组合即 \(f(A)\alpha=f(\lambda_0)\alpha\)。
+\par 约定 \(A^0=E\)，常数项也适用。有时不同的 \(\lambda\) 映到同一个 \(f(\lambda)\)，例如 \(\pm1\) 对平方均映到 \(1\)。在复数域上也可反推谱中的每个 \(\mu\) 来自某个 \(\lambda\)。若 \(f\) 非常数且 \(f(A)-\mu E\) 奇异，将 \(f(z)-\mu\) 分解为线性因子，至少一个对应因子 \(A-\lambda E\) 奇异。常数多项式直接化为数量矩阵。}
+
+\ProofSolution{5}{若 \(A\alpha=\lambda\alpha\)，则 \(\alpha=A^2\alpha=\lambda^2\alpha\)，故 \(\lambda^2=1\)。
+\par 「只能」给出可能值的集合。例如 \(A=E\) 只取 \(1\)，\(A=-E\) 只取 \(-1\)。}
+
+\ProofSolution{6}{对非零特征向量作用得 \(\lambda^2\alpha=\lambda\alpha\)，所以 \(\lambda(\lambda-1)=0\)。
+\par 这补齐原印留作练习的步骤。\(A^2\alpha=A(A\alpha)=\lambda A\alpha=\lambda^2\alpha\)，再与 \(A^2\alpha=A\alpha\) 比较。}
+
+\ProofSolution{7}{若 \(A\alpha=\lambda\alpha,\ \alpha\ne0\)，则 \(0=A^\ell\alpha=\lambda^\ell\alpha\)，故 \(\lambda=0\)。
+\par 对正阶方阵，\(\det(A)^\ell=\det(A^\ell)=0\)，故 \(A\) 奇异，\(0\) 确实是特征值。}
+
+\ProofSolution{8}{在行列式展开中，非恒等置换至少移动两个下标，故只可能贡献次数至多 \(n-2\) 的项；恒等置换给出 \(\lambda^{n-1}\) 的系数 \(-\sum_i a_{ii}\)。置 \(\lambda=0\) 得常数项。与 \(\prod_{i=1}^n(\lambda-\lambda_i)\) 比较，即得（2），特征根按代数重数计。
+\par 原印的按列展开可保留下来。把第 \(i\) 列写作 \(\lambda e_i-Ae_i\)。选取所有 \(\lambda e_i\) 得 \(\lambda^n\)，仅把第 \(j\) 列换成 \(-Ae_j\) 得 \(-a_{jj}\lambda^{n-1}\)，全选 \(-Ae_i\) 得常数项 \((-1)^n\det A\)。对实矩阵可在复数域计入全部特征根，非实根也参与韦达公式。}
+
+\ProofSolution{9}{特征值 \(0\) 存在当且仅当 \(A\alpha=0\) 有非零解，亦即 \(A\) 不可逆。
+\par 原印也由第 8 题的 \(\det A=\prod_i\lambda_i\) 得到同一可逆性判据。}
+
+\ProofSolution{10}{取 \(A\alpha=\lambda_0\alpha\)。左乘 \(A^{-1}\) 给出 \(A^{-1}\alpha=\lambda_0^{-1}\alpha\)。由 \(A^*=(\det A)A^{-1}\) 得（2）。
+\par 两个结论用的是同一个非零 \(\alpha\)。在 \(A\) 可逆时，\(A^*=(\det A)A^{-1}\)；若 \(A\) 奇异，这个逆矩阵表达式不能使用。}
+
+\ProofSolution{11}{有 \(P^{-1}\alpha\ne0\)，且 \(B(P^{-1}\alpha)=P^{-1}A\alpha=\lambda_0P^{-1}\alpha\)。
+\par 反过来，若 \(Bv=\lambda v\)，则 \(Pv\) 是 \(A\) 对应的特征向量。两个映射互为逆，给出对应特征空间的线性同构。}
+
+\ProofSolution{12}{转置式为 \(P^{\mathsf T}A(P^{\mathsf T})^{-1}\)，因为 \(A^{\mathsf T}=A\)。故乘 \(P^{\mathsf T}\alpha\) 得 \(\lambda P^{\mathsf T}\alpha\)，而该向量非零。原印第 132 页证明末行和随后的结论误成 \(P^{-1}\alpha\)，应为 \(P^{\mathsf T}\alpha\)。
+\par 写成 \((P^{-1}AP)^{\mathsf T}P^{\mathsf T}=P^{\mathsf T}A^{\mathsf T}\) 后可直接逐项核对。对称性用来把 \(A^{\mathsf T}\alpha\) 换成 \(A\alpha\)。一般矩阵可对 \(A^{\mathsf T}\) 的特征向量使用这个恒等式。}
+
+\ProofSolution{13}{行列式在转置下不变，故两者的特征多项式相同，根及其重数都相同。
+\par 更进一步，\(\lambda E-A\) 与其转置等秩，因而对应特征空间的维数也相同。向量本身可以不同，例如 \(A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 与 \(A^{\mathsf T}\) 在特征值 \(0\) 处分别以 \(e_1\) 和 \(e_2\) 为特征空间的基。}
+
+\ProofSolution{14}{对任意 \(t\)，块矩阵 \(\begin{pmatrix}E&A\\tB&E\end{pmatrix}\) 的行列式，消去左下块和消去右上块分别得到 \(\det(E-tBA)\) 和 \(\det(E-tAB)\)。对 \(\lambda\ne0\) 取 \(t=1/\lambda\) 得特征多项式相等，再用多项式恒等原理推广到 \(\lambda=0\)，故代数重数也相同。\par
+按原印的特征向量证法，也可先处理非零特征值。若 \(ABv=\lambda v\)、\(\lambda\ne0\)，则 \(Bv\ne0\)，且 \(BA(Bv)=\lambda Bv\)。反向交换 \(A,B\)；零特征值则由 \(\det(AB)=\det(BA)\) 处理。
+\par 恢复原印第 132--133 页的块消元。对 \(\lambda\ne0\)，矩阵
+\(\begin{pmatrix}\lambda E&A\\B&E\end{pmatrix}\)
+可把上块行减去 \(A\) 倍下块行，得到块三角行列式 \(\det(\lambda E-AB)\)。也可把下块行减去 \(\lambda^{-1}B\) 倍上块行，得到 \(\lambda^n\det(E-\lambda^{-1}BA)=\det(\lambda E-BA)\)。两种左乘因子的行列式均为 \(1\)。原印中间式的 \(\lambda_0^{-1}\) 应与多项式变量统一写作 \(\lambda^{-1}\)。\par
+当 \(\lambda\ne0\) 时，向量映射 \(v\mapsto Bv\) 在这两个特征空间之间有逆 \(w\mapsto Aw/\lambda\)。零特征值的几何重数则可能不同，见下一节第 8 题的反例。}
+
+\ProofSolution{15}{若两向量成比例，它们会有相同特征值，故线性无关。若其和属于 \(\lambda\)，则 \((\lambda_1-\lambda)\alpha_1+(\lambda_2-\lambda)\alpha_2=0\)，迫使 \(\lambda_1=\lambda_2=\lambda\)，矛盾。}
+
+\ProofSolution{16}{若 \((A+2E)\alpha=0\) 有非零解，则 \(-2\) 为 \(A\) 的特征值，与题设矛盾。
+\par 原印由矩阵多项式推得 \(2,\ldots,n+1\) 为 \(A+2E\) 的特征值。它们是 \(n\) 个不同的根，已经列尽全部。也可用反变换 \(A=(A+2E)-2E\) 直接验证特征值的平移关系。}
+
+\ProofSolution{17}{对任意零组合施加 \(A-\lambda_1E\)，得到 \((\lambda_2-\lambda_1)\sum_j b_j\beta_j=0\)，故所有 \(b_j=0\)。回到原关系，所有 \(\alpha\) 的系数也为零。对于多个相异特征值，把零组合按各特征空间分组为 \(\sum_i v_i=0\)。固定 \(j\)，施加 \(\prod_{i\ne j}(A-\lambda_i E)\)，得到 \(\prod_{i\ne j}(\lambda_j-\lambda_i)v_j=0\)，故每组的 \(v_j\) 均为零。这证明了原印第 134–135 页评注中的一般结论。}
+
+\ProofSolution{18}{由不同特征值的向量线性无关及 \(A(\alpha_1+\alpha_2)=\lambda_1\alpha_1+\lambda_2\alpha_2\)，这两个向量的系数矩阵的行列式正是 \(\lambda_2\)。
+\par 原印第一证也可逐系数比较。若 \(c_1\alpha_1+c_2A(\alpha_1+\alpha_2)=0\)，则 \(c_1+\lambda_1c_2=0,\ \lambda_2c_2=0\)。当 \(\lambda_2=0\)，第二向量为 \(\lambda_1\alpha_1\)，给出相关性；当 \(\lambda_2\ne0\)，系数只能全零。}
+
+\ProofSolution{19}{对任意复特征向量 \(\alpha\)，正交性和 \(A\) 为实矩阵给出 \(\|A\alpha\|^2=\overline{\alpha}^{\mathsf T}A^{\mathsf T}A\alpha=\|\alpha\|^2\)，从而 \(|\lambda|=1\)。若 \(\lambda\) 为实数，则只能是 \(\pm1\)。\par
+\checknote 原结论应限定为实特征值；原印第 136 页的二次式 \(\alpha^{\mathsf T}\alpha\) 对复特征向量可能为零。例如 \(A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) 有复特征值 \(\pm\mathrm i\)。
+\par 若只讨论实特征值，可以取实特征向量并恢复原印的平方和法。\((A\alpha)^{\mathsf T}(A\alpha)=\lambda^2\alpha^{\mathsf T}\alpha=\alpha^{\mathsf T}\alpha\)，由 \(\alpha^{\mathsf T}\alpha>0\) 得 \(\lambda^2=1\)。}
+
+\newpage
+\ProofSolution{20}{（1）\(A+E=A(E+A^{\mathsf T})\)，取行列式得 \(\det(A+E)=\det A\,\det(A+E)=-\det(A+E)\)。（2）\(E-A=A(A^{\mathsf T}-E)\)，取行列式得 \(\det(E-A)=(-1)^n\det A\,\det(E-A)\)，也只能为零。两问都只需正交关系 \(A^{\mathsf T}=A^{-1}\)。原印第 136 页第（2）问开头误写为 \(A^{\mathsf T}=A\)。
+\par 还可用特征值计数。实正交矩阵的非实特征值成共轭对，按代数重数计，每对的积为 \(1\)。若 \(\det A=-1\)，则 \(-1\) 的重数为奇数。若 \(n\) 为奇数且 \(\det A=1\)，则实特征根总重数为奇数而 \(-1\) 的重数为偶数，所以 \(1\) 的重数为奇数。}
+
+\ProofSolution{21}{任取 \(\alpha\ne0\)，\((aE)\alpha=a\alpha\)，故所有非零向量都属于 \(a\)，并且不可能属于别的值。
+\par 原印也从 \(\det(\lambda E-aE)=(\lambda-a)^n\) 出发。其唯一特征值 \(a\) 的代数重数与几何重数均为 \(n\)。}
+
+\end{SolutionSection}
+
+\par\penalty0
+\begin{SolutionSection}{1.5.2}{2.5.2}{相似矩阵及矩阵的对角化}{137--144}
+
+\ProofSolution{1}{写 \(B=P^{-1}AP\)。于是 \(\lambda E-B=P^{-1}(\lambda E-A)P\)，两边取行列式得特征多项式相同。反过来，同特征多项式未必相似，例如 \(O_2\) 与 \(\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 特征多项式均为 \(\lambda^2\)，但秩不同。
+\par 原印第 137--138 页的评注还列出相似的自反性、对称性和传递性。分别取变换矩阵 \(E\)、\(P^{-1}\) 和 \(PQ\)。最后一种情形中，若 \(B=P^{-1}AP\)、\(C=Q^{-1}BQ\)，则 \(C=(PQ)^{-1}A(PQ)\)。}
+
+\ProofSolution{2}{若 \(B=P^{-1}AP\)，则 \(P^{-1}(tE-A)P=tE-B\)。
+\par 这个相似关系由同一个 \(P\) 给出，即使 \(tE-A\) 奇异仍成立。}
+
+\ProofSolution{3}{\(P^{-1}AP\) 中左、右两侧的可逆矩阵不改变秩。}
+
+\ProofSolution{4}{由 \(B=P^{-1}AP\) 得 \(B^m=P^{-1}A^mP\)，因为相邻的 \(PP^{-1}\) 逐一消去。
+\par 对任意多项式 \(p\)，逐项相加可得 \(p(B)=P^{-1}p(A)P\)。零次幂由 \(P^{-1}EP=E\) 覆盖。}
+
+\ProofSolution{5}{从 \(B=P^{-1}AP\) 得 \(B\) 是可逆矩阵之积，且 \(B^{-1}=P^{-1}A^{-1}P\)。
+\par 原印也先由相似保秩得 \(r(B)=r(A)=n\)，据此判定 \(B\) 可逆，再按乘积取逆的反序规则得到相似式。}
+
+\ProofSolution{6}{由迹的循环性，\(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A\)。
+\par 还可由相同的特征多项式比较 \(\lambda^{n-1}\) 的系数，即分别为 \(-\operatorname{tr}A\) 和 \(-\operatorname{tr}B\)。}
+
+\ProofSolution{7}{转置 \(B=P^{-1}AP\)，得 \(B^{\mathsf T}=P^{\mathsf T}A^{\mathsf T}(P^{\mathsf T})^{-1}\)，仍是相似关系。
+\par 依 \(B^{\mathsf T}=Q^{-1}A^{\mathsf T}Q\) 的记法，应取 \(Q=(P^{\mathsf T})^{-1}\)，乘法的次序由转置规则决定。}
+
+\ProofSolution{8}{\(A^{-1}(AB)A=BA\)。两个因子都奇异时，相似性可能失效。例如 \(A=\operatorname{diag}(1,0)\)，\(B=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，则 \(AB=B\) 而 \(BA=O\)，两者秩不同。
+\par 若 \(B\) 可逆，同样有 \(B(AB)B^{-1}=BA\)。原印评注由相似推出特征值相同；上一节第 14 题证明两因子均奇异时仍有同一特征多项式。}
+
+\ProofSolution{9}{若对角矩阵 \(D\) 与 \(A\) 相似，则 \(D^k=O\)，每个对角元素的 \(k\) 次幂都是零，从而 \(D=O\) 且 \(A=O\)，矛盾。
+\par 由上一节第 7 题知幂零矩阵的特征值全为零。可对角化时对角线全零，因此原矩阵只能为零。}
+
+\ProofSolution{10}{写 \(B=P^{-1}AP\)，则 \(B^2=P^{-1}A^2P=B\)。
+\par 原印的等式也说明幂等性双向保持。更一般地，若 \(p(A)=O\)，则 \(p(B)=P^{-1}p(A)P=O\)。}
+
+\ProofSolution{11}{分别取 \(P^{-1}AP=B,\ Q^{-1}CQ=D\)，用可逆的块对角矩阵 \(\operatorname{diag}(P,Q)\) 作相似变换。
+\par 两个块可以有不同的阶数，只要 \(A,B\) 同阶而 \(C,D\) 同阶。对角块的两个相似变换分别作用在各自子空间。}
+
+\ProofSolution{12}{特征多项式是 \(\prod_i(\lambda-a_{ii})\)。每个根取一个对应特征向量，因 \(n\) 个特征值互异，这些向量线性无关并组成一组基。在该基下矩阵为对角阵。不同特征值对应的向量线性无关，见前节第 17 题后的论证。对角元两两不同是充分条件；例如 \(E\) 的对角元相同，仍已是对角矩阵。
+\par 原印第 141 页评注给出了三个判据。可对角化等价于存在 \(n\) 个线性无关的特征向量。特征多项式在所讨论的数域上分裂时，这又等价于每个特征值 \(\lambda\) 的几何重数 \(d=\dim\ker(A-\lambda E)\) 等于其代数重数。事实上，把该核的一组基补成全空间的基，则矩阵的左上块为 \(\lambda E_d\)、左下块为零，故 \((t-\lambda)^d\) 整除特征多项式。不同特征空间的基合并后无关，只有各个几何重数之和达到 \(n\) 才能组成全空间的一组基。\(n\) 个互异特征值是其中一个充分条件。}
+
+\ProofSolution{13}{标准基均为特征向量，故 \(Ae_i=\lambda_i e_i\)。对 \(i\ne j\)，\(e_i+e_j\) 也是特征向量，比较两个坐标迫使 \(\lambda_i=\lambda_j\)。于是 \(A=\lambda E\)。原印第 142 页误引前节第 21 题；该题从数量矩阵出发，不能用来证明其逆命题。这里比较坐标即可。
+\par 原印只列出 \(e_1+e_2\) 的比较，至多直接得到 \(\lambda_1=\lambda_2\)。本稿对任意 \(i\ne j\) 比较，或固定 \(i=1\) 比较所有 \(j>1\)，即可覆盖任意阶数。\(n=1\) 本身就是数量矩阵。}
+
+\ProofSolution{14}{从 \(\mathbb R^n\) 到 \(\mathbb R^n\times\mathbb R^n\) 的映射 \(x\mapsto(Ax,Bx)\) 的秩至多 \(r(A)+r(B)\)，故零空间非零。其任一非零向量是二者属于 \(0\) 的公共特征向量。一般地，指定 \(A,B\) 的特征值分别为 \(\lambda,\mu\) 时，存在对应的公共特征向量当且仅当纵向拼接的矩阵 \(\binom{A-\lambda E}{B-\mu E}\) 的秩小于 \(n\)。
+\par 原印第 143 页把公共向量条件写成秩判据。给定 \(\lambda,\mu\)，只需看堆叠矩阵是否有非零核向量；若有，它同时满足两条特征向量方程。原题则取 \(\lambda=\mu=0\)，并用堆叠矩阵的行空间由两块行空间共同张成。}
+
+\ProofSolution{15}{令 \(U=(A-\lambda_2E)/(\lambda_1-\lambda_2)\)，\(V=(A-\lambda_1E)/(\lambda_2-\lambda_1)\)。则 \(U+V=E\)，且 \(Ux\in\ker(A-\lambda_1E)\)、\(Vx\in\ker(A-\lambda_2E)\)。两个核交集为零，所以全空间是这两个核的直和，合并它们的基即得。允许某一块为空，其充要条件是 \(A\) 恰等于另一个特征值对应的数量矩阵。例如 \(A=\lambda_1 E\) 满足题设，第二块为空。
+\par 若两个算子 \(A-\lambda_iE\) 都非零，可按原印取一个不为零的 \((A-\lambda_1E)x\)，它属于 \(\lambda_2\) 的特征空间；交换下标得到另一块也非空。上述 \(U,V\) 还满足 \(U^2=U,\ V^2=V,\ UV=VU=O\)。原书评注中的 \(A^2=A\) 和 \(A^2=E\) 分别对应 \((\lambda_1,\lambda_2)=(1,0)\) 和 \((1,-1)\)，后者要求 \(1\ne-1\)。}
+
+\end{SolutionSection}
+
+\begin{SolutionSection}{1.5.3}{2.5.3}{实对称矩阵的对角化}{145--148}
+
+\ProofSolution{1}{实对称矩阵都可正交对角化。将共同的特征值（含重数）按相同顺序排列，便得到同一个对角矩阵。
+\par 还可取正交的相似变换。设 \(P^{\mathsf T}AP=Q^{\mathsf T}BQ=D\)，令 \(T=PQ^{\mathsf T}\)，则 \(T\) 正交且 \(T^{\mathsf T}AT=B\)。原印也由相似的传递性得到结论。}
+
+\ProofSolution{2}{实对称谱定理给出正交对角化，幂等关系使每个对角元是 \(0\) 或 \(1\)，按两类排序即可，其中 \(r=\operatorname{rank} A=\operatorname{tr} A\)，允许 \(r=0\) 或 \(r=n\)。
+\par 原印评注中的正交谱定理给出 \(T^{\mathsf T}=T^{-1}\)。此处特征值 \(1\) 的重数即像空间维数，特征值 \(0\) 的重数即零空间维数。也可分别取 \(\operatorname{im}A\)、\(\ker A\) 的标准正交基；它们因 \(A^{\mathsf T}=A\) 互相正交。}
+
+\ProofSolution{3}{正交对角化后，每个特征值满足 \(\lambda^2=1\)，把两类对角元分组。\(r=\dim\ker(A-E)=(n+\operatorname{tr} A)/2\)，因为 \(\operatorname{tr} A=r-(n-r)\)。
+\par 正交基可由 \(A\) 的两个特征空间分别选取。对 \(Au=u,\ Av=-v\)，对称性给 \(u^{\mathsf T}Av=(Au)^{\mathsf T}v\)，所以 \(u^{\mathsf T}v=0\)。当 \(A=\pm E\) 时允许其中一块为空。}
+
+\ProofSolution{4}{两对角矩阵可交换，展开其两种乘积即 \(T^{-1}ABT=T^{-1}BAT\)。左乘 \(T\)、右乘 \(T^{-1}\) 得结论。此证明对任何可逆 \(T\) 都成立。
+\par 按原印记两个对角矩阵为 \(D_A,D_B\)，则 \(AB=TD_AD_BT^{-1}\)、\(BA=TD_BD_AT^{-1}\)，因对角乘积可交换而相等。若反过来给定实对称 \(A,B\) 且 \(AB=BA\)，则 \(B\) 保持 \(A\) 的每个特征空间，在各空间内正交对角化 \(B\)，也可得到一组共同的正交特征基。}
+
+\end{SolutionSection}
+% END ORIGINAL SOURCE: 010-特征值和特征向量-解析.tex

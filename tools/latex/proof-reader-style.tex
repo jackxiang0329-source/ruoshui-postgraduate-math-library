@@ -1,0 +1,183 @@
+% Proof reader, third edition: a quiet mathematical monograph.
+% Typography and layout only; mathematical text remains unchanged.
+\definecolor{proofink}{HTML}{1A3035}
+\definecolor{proofaccent}{HTML}{37636B}
+\definecolor{proofcopper}{HTML}{B07B4F}
+\definecolor{proofmuted}{HTML}{607275}
+\definecolor{proofrule}{HTML}{D7DFDB}
+\definecolor{proofmist}{HTML}{FAFBF9}
+\definecolor{proofpaper}{HTML}{F4F6F3}
+% Backwards-compatible color names in original source chapters.
+\colorlet{proofblue}{proofaccent}
+\colorlet{proofnavy}{proofink}
+\colorlet{proofline}{proofrule}
+\colorlet{proofwash}{proofmist}
+\geometry{inner=27mm,outer=26mm,top=26mm,bottom=26mm,headheight=23pt,headsep=7mm,footskip=13mm}
+\setmainfont{TeXGyrePagella}
+\setsansfont{Noto Sans}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+% Preserve enclosed numerals in historical chapters.
+\xeCJKDeclareCharClass{CJK}{`①,`②,`③}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=proofaccent,urlcolor=proofaccent,
+ bookmarksnumbered=true,bookmarksdepth=2,pdfstartview=FitH}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.24}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{0}
+\setlist{nosep,topsep=5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\bfseries\color{proofaccent}\thepage}
+\fancyhead[LO,RE]{\sffamily\footnotesize\color{proofmuted}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.27pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{proofrule}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{proofmuted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\ctexset{
+ chapter={format={\huge\bfseries\color{proofink}},beforeskip=16pt,afterskip=15pt},
+ section={format={\large\bfseries\color{proofink}},beforeskip=17pt,afterskip=9pt},
+ subsection={format={\normalsize\bfseries\color{proofink}},beforeskip=10pt,afterskip=6pt},
+ part={format={\centering\Huge\bfseries\color{proofink}}}
+}
+% The main table of contents is an index of chapters; detailed subheads are in PDF bookmarks.
+\usepackage{titletoc}
+\titlecontents{part}[0em]{\addvspace{11pt}\sffamily\small\bfseries\color{proofink}}
+ {\contentslabel{5.7em}}{} {\hfill\color{proofaccent}\contentspage}[\addvspace{3pt}]
+\titlecontents{chapter}[.15em]{\addvspace{3pt}\small\color{proofink}}
+ {\contentslabel{6.1em}}{} {\hfill\color{proofmuted}\contentspage}[\addvspace{2pt}]
+\titlecontents{section}[5.0em]{\small\color{proofmuted}}
+ {\contentslabel{3em}}{} {\hfill\contentspage}
+\newcommand{\ProofChapterLine}{%
+ \par\noindent{\color{proofcopper}\rule{24mm}{1.1pt}}\hspace{2mm}%
+ {\color{proofrule}\rule{\dimexpr\linewidth-26mm\relax}{.55pt}}\par\vspace{8pt}}
+\newcommand{\ProofTopicChapter}[1]{%
+ \chapter{#1}\markboth{#1}{#1}\ProofChapterLine}
+
+% Breakable, almost-white statement panel with a single warm copper hairline.
+\usepackage[most]{tcolorbox}
+\newtcolorbox{ProofStatement}{enhanced,breakable,frame hidden,
+ colback=proofmist,colframe=proofmist,
+ borderline west={1.0pt}{0pt}{proofcopper},
+ boxsep=0pt,left=10pt,right=8pt,top=6.5pt,bottom=6.5pt,
+ arc=0pt,outer arc=0pt,before skip=5pt,after skip=7pt,parbox=false}
+\newcommand{\ProofExampleHeading}[2]{%
+ \par\Needspace{9\baselineskip}\addvspace{1.00em}%
+ \noindent\hypertarget{ext:ex:#1}{}%
+ {\sffamily\footnotesize\bfseries\color{proofaccent}例~#1}\hspace{.75em}%
+ {\bfseries\color{proofink}#2}\par\nobreak\vspace{2pt}}
+% Numbered subquestions start new lines with identical hanging indents.
+% References to previous steps, such as 用（1）, remain in the prose.
+\newcommand{\ProofSubStep}[1]{%
+  \par\addvspace{.28\baselineskip}\noindent
+  \hangindent=2.85em\hangafter=1%
+  \makebox[2.85em][l]{\sffamily\small\bfseries\color{proofaccent}（#1）}%
+  \ignorespaces}
+\ExplSyntaxOn
+\cs_new_protected:Npn \proof_format_subitems:n #1
+ {
+  \tl_set:Nn \l_tmpa_tl {#1}
+  % Starting items.
+  \regex_replace_once:nnN
+   { \A \s* （([1-9])） }
+   { \c{ProofSubStep}\cB\{\1\cE\} } \l_tmpa_tl
+  \regex_replace_once:nnN
+   { \A \s* \(([1-9])\) }
+   { \c{ProofSubStep}\cB\{\1\cE\} } \l_tmpa_tl
+  % New numbered items follow punctuation rather than a reference phrase.
+  \regex_replace_all:nnN
+   { ([。；：]|证明) \s* （([1-9])） }
+   { \1\c{ProofSubStep}\cB\{\2\cE\} } \l_tmpa_tl
+  \regex_replace_all:nnN
+   { ([。；：]) \s* \(([1-9])\) }
+   { \1\c{ProofSubStep}\cB\{\2\cE\} } \l_tmpa_tl
+  % Original sources also separate numbered steps with \par.
+  \regex_replace_all:nnN
+   { \c{par} \s* （([1-9])） }
+   { \c{ProofSubStep}\cB\{\1\cE\} } \l_tmpa_tl
+  \regex_replace_all:nnN
+   { \c{par} \s* \(([1-9])\) }
+   { \c{ProofSubStep}\cB\{\1\cE\} } \l_tmpa_tl
+  \tl_use:N \l_tmpa_tl
+ }
+\NewDocumentCommand{\ProofFormatSubsteps}{+m}{\proof_format_subitems:n {#1}}
+\ExplSyntaxOff
+
+% Both restored original solutions and expansion proofs share this rhythm.
+\newenvironment{ProofReading}{%
+  \par\begingroup
+  \setlength{\parskip}{.43em plus .14em}%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{7pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 2pt}%
+  \linespread{1.33}\selectfont
+  \noindent\ignorespaces
+}{\par\endgroup}
+\newcommand{\ProofAnswerLabelHead}{%
+  \par\Needspace{5\baselineskip}\noindent
+  {\color{proofcopper}\rule[3pt]{9pt}{1pt}}\hspace{.5em}%
+  {\sffamily\footnotesize\bfseries\color{proofaccent}证明}%
+  \par\nobreak\smallskip}
+% Delimited body transform changes only TeX presentation, not original source.
+\long\def\ProofAnswerLabel#1\ProofExampleEnd{%
+  \ProofAnswerLabelHead
+  \begin{ProofReading}\ProofFormatSubsteps{#1}\end{ProofReading}%
+  \ProofExampleEnd}
+\newcommand{\ProofExampleEnd}{\par\addvspace{.83em}}
+
+% Asymmetric, editorial cover. Graphic motif is defined entirely by TikZ paths.
+\newcommand{\ProofCover}[4]{%
+ \begin{titlepage}\thispagestyle{empty}\setlength{\parindent}{0pt}
+ \begin{tikzpicture}[remember picture,overlay]
+   \fill[proofpaper] (current page.south west) rectangle (current page.north east);
+   \fill[proofink] (current page.north west) rectangle ([yshift=-6.5mm]current page.north east);
+   \fill[proofcopper] ([xshift=29mm,yshift=-6.5mm]current page.north west) rectangle
+       ([xshift=56mm,yshift=-8mm]current page.north west);
+   \draw[proofrule,line width=.6pt] ([xshift=29mm,yshift=-28mm]current page.north west) --
+       ([xshift=-28mm,yshift=-28mm]current page.north east);
+   \begin{scope}[shift={([xshift=-24mm,yshift=75mm]current page.south east)}]
+      \foreach \k in {0,...,11}{%
+        \draw[proofaccent,opacity=.10,line width=.5pt]
+          plot[domain=-3.3:3.3,samples=76,smooth]
+          ({-5.4+1.58*\x},{.3*\k+1.2*sin(54*\x+12*\k)});
+      }
+      \draw[proofcopper,opacity=.65,line width=1.0pt]
+        plot[domain=-3.2:3.2,samples=80,smooth]
+        ({-5.4+1.58*\x},{1.75+1.2*sin(54*\x+24)});
+   \end{scope}
+   \draw[proofaccent,opacity=.32,line width=.6pt]
+       ([xshift=29mm,yshift=33mm]current page.south west) --
+       ([xshift=-28mm,yshift=33mm]current page.south east);
+ \end{tikzpicture}
+ \vspace*{26mm}
+ \noindent\begin{minipage}[t]{\linewidth}
+  {\sffamily\fontsize{10}{14}\selectfont\bfseries\color{proofaccent}M A T H E M A T I C A L\quad P R O O F S}\par\vspace{4mm}
+  {\sffamily\small\color{proofmuted}数学证明题专题文库\quad{}·\quad{}精排修订版}\par
+ \end{minipage}
+ \vspace*{32mm}
+ \noindent\begin{minipage}{\linewidth}
+  \setlength{\parindent}{0pt}%
+  {\fontsize{29}{39}\selectfont\bfseries\color{proofink}#1}\par\vspace{1mm}
+  {\fontsize{29}{39}\selectfont\bfseries\color{proofink}#2}\par
+ \end{minipage}\par\vspace{9mm}
+ {\color{proofcopper}\rule{30mm}{1.4pt}}\par\vspace{10mm}
+ {\normalsize\color{proofaccent}原书习题与解析\quad{}/\quad{}扩展证明题\quad{}/\quad{}历年真题}\par
+ \vspace{8mm}{\normalsize\color{proofmuted}#3}\par
+ \vfill
+ \noindent\begin{minipage}[b]{.65\linewidth}
+  {\sffamily\footnotesize\color{proofmuted}编排与整理}\par\vspace{3mm}
+  {\Large\bfseries\color{proofink}三千弱水}\par\vspace{5mm}
+  {\sffamily\small\color{proofmuted}#4}
+ \end{minipage}\hfill
+ \begin{minipage}[b]{.27\linewidth}
+  \raggedleft{\fontsize{43}{47}\selectfont\color{proofcopper}1000}\par\vspace{2mm}
+  {\sffamily\scriptsize\color{proofaccent}PROOF EXERCISES}
+ \end{minipage}
+ \vspace*{21mm}
+ \end{titlepage}}
